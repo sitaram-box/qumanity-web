@@ -395,6 +395,23 @@ body.qm-cosmic-register {
   height: auto;
   min-height: 100vh;
 }
+
+/* ---------------------------------------------------------------------------------------------
+   12b. DASHBOARD HEADER — dark universe (Admin request, 2026-11-29): the dedicated --qm-header-*
+   tokens above were introduced to keep .qm-header light sitewide (see style.css's own "lightened
+   sitewide" comment) -- this scopes them back to dark, but ONLY for the Dashboard, so About,
+   Register and every other page keep the light header exactly as it is today.
+   --------------------------------------------------------------------------------------------- */
+body.qm-cosmic-dashboard {
+  --qm-header-bg: var(--qm-bg-deep);
+  --qm-header-border: var(--qm-cosmic-border);
+  --qm-header-text: var(--qm-text-primary);
+  --qm-header-text-dim: var(--qm-text-muted);
+  --qm-header-input-bg: rgba(10, 10, 26, 0.55);
+  --qm-header-hover-bg: rgba(212, 175, 55, 0.12);
+  --qm-header-gold-text: var(--qm-accent-gold);
+}
+
 body.qm-about .ab-card,
 body.qm-about .ab-stats > div,
 body.qm-cosmic-dashboard .qm-dash-card,
