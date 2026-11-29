@@ -48,7 +48,12 @@ body.hm {
 .hm-nav-inner { width: calc(100% - 2 * var(--hm-gutter)); max-width: 1200px; margin: 0 auto; display: flex; align-items: center; gap: 28px; height: 76px; }
 .hm-brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
 .hm-brand img { height: 48px; width: 48px; flex: 0 0 auto; }
-.hm-brand span { font-family: var(--hm-display); font-size: 1.5rem; font-weight: 600; letter-spacing: 0.01em; background: linear-gradient(90deg, var(--qm-saffron), var(--qm-gold)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+/* Nav bar and footer (2026-11-29): both now use the full lockup (icon + wordmark baked into one
+   SVG) in place of the old icon + separate <span>Qumanity</span> pairing, so .hm-brand img needs
+   its own wide aspect ratio per context instead of the square icon size above. The old
+   .hm-brand span rules this replaced are gone -- nothing renders a <span> inside .hm-brand
+   anymore on this page. */
+.hm-nav .hm-brand img { height: 40px; width: auto; }
 .hm-links { display: flex; gap: 4px; margin-left: 12px; }
 .hm-links a { padding: 8px 12px; border-radius: 999px; font-size: 0.9rem; color: rgba(255, 255, 255, 0.78); text-decoration: none; transition: color 0.15s, background 0.15s; }
 .hm-links a:hover { color: #fff; background: rgba(255, 255, 255, 0.08); }
@@ -128,7 +133,6 @@ body.hm {
 .hm-hero-orbit::after { bottom: 8%; right: 6%; }
 @keyframes hm-orbit-spin { to { transform: rotate(360deg); } }
 .hm-hero-wordmark { position: relative; z-index: 1; text-align: center; padding-top: 12px; }
-.hm-hero-wordmark-en { display: block; font-family: var(--hm-display); font-weight: 700; font-size: clamp(2.6rem, 7vw, 5rem); line-height: 1; letter-spacing: -0.02em; background: linear-gradient(120deg, var(--qm-saffron), var(--qm-gold)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .hm-hero-inner { position: relative; z-index: 1; }
 @media (prefers-reduced-motion: reduce) { .hm-hero-orbit { animation: none; } }
 
@@ -306,8 +310,7 @@ body.hm {
 .hm-vasu { margin-top: 34px !important; margin-bottom: 0 !important; font-size: 1.05rem !important; color: var(--qm-gold-text) !important; letter-spacing: 0.04em; }
 
 /* ---------- Footer ---------- */
-.hm-footer .hm-brand img { height: 44px; width: 44px; }
-.hm-footer .hm-brand span { font-size: 1.3rem; background: linear-gradient(90deg, var(--qm-saffron), var(--qm-gold)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hm-footer .hm-brand img { height: 38px; width: auto; }
 .hm-footer { padding: 56px 0 24px; background: var(--qm-navy); color: rgba(255, 255, 255, 0.72); border-top: 1px solid rgba(255, 255, 255, 0.08); }
 .hm-foot-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 40px; }
 .hm-foot-grid p { margin: 14px 0 0; max-width: 340px; font-size: 0.88rem; color: rgba(255, 255, 255, 0.55); }
@@ -347,7 +350,7 @@ body.hm {
   .hm-problem { padding: 44px 0; }
   .hm-nav-inner { gap: 10px; height: 68px; }
   .hm-brand img { height: 40px; width: 40px; }
-  .hm-brand span { font-size: 1.2rem; }
+  .hm-nav .hm-brand img { height: 32px; width: auto; }
   .hm-nav-cta { gap: 6px; }
   .hm-hero { padding-top: 40px; }
   .hm-statgrid, .hm-bars-2col { grid-template-columns: minmax(0, 1fr); }

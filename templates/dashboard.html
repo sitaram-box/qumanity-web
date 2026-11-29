@@ -18,9 +18,9 @@
   <link rel="stylesheet" href="{{ url_for('static', filename='css/cosmic.css') }}" />
   <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='images/logo-qumanity-icon.svg') }}" />
 </head>
-<body class="qm-cosmic-dashboard">
+<body class="qm-cosmic-dashboard" data-logo-nav="dashboard-private">
   <header class="qm-header">
-    <a href="{{ url_for('index') }}" style="display:contents">
+    <a href="{{ logo_href }}" style="display:contents">
       {% include "partials/_logo_inline.html" %}
     </a>
     <div class="qm-header-text">

@@ -6,22 +6,20 @@
   <title>Qumanity — Login</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
   <link rel="stylesheet" href="{{ url_for('static', filename='css/register.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/cosmic.css') }}" />
   <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='images/logo-qumanity-icon.svg') }}" />
 </head>
-<body>
+<body class="qm-cosmic-login">
   <header class="qm-header">
-    <a href="{{ url_for('index') }}" style="display:contents">
-      <img class="qm-logo" src="{{ url_for('static', filename='images/logo-qumanity-sm.svg') }}" alt="Qumanity" />
+    <a href="{{ logo_href }}" style="display:contents" aria-label="Qumanity home">
+      <img class="qm-logo-lockup" src="{{ url_for('static', filename='images/logo-qumanity-lockup-dark.svg') }}" alt="Qumanity" />
     </a>
-    <div class="qm-header-text">
-      <h1>Login</h1>
-      <p>Sign in with your 9-digit Private ID and 5-character PIN.</p>
-    </div>
   </header>
 
-  <main class="qm-register-main">
-    <section class="qm-screen is-active">
+  <main class="qm-login-main">
+    <section class="qm-screen is-active qm-glass-panel qm-login-card">
       <h2>Sign in</h2>
+      <p class="qm-login-sub">Sign in with your 9-digit Private ID and 5-character PIN.</p>
       <form id="login-form" class="qm-form" novalidate>
         <label class="qm-field">
           <span>🔢 9-digit Private ID</span>

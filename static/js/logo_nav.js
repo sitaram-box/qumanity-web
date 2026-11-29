@@ -1,20 +1,30 @@
 /**
- * logo_nav.js — Item 12: consistent logo click behavior sitewide.
+ * logo_nav.js — consistent logo click behavior sitewide (rewritten 2026-11-29, Admin request:
+ * the logo should actually go somewhere now, server-rendered per page via `{{ logo_href }}` on
+ * the logo's own <a> -- see app.py's inject_logo_href()). Three modes, set via
+ * <body data-logo-nav="...">:
  *
- * Default ("noop"): never navigates away. Scrolls to top instead. Covers
- * Homepage, About, Sign In, Dashboard (set no data-logo-nav attribute, or
- * "noop" explicitly).
+ * "home" (default; Homepage, About, Login): if already on "/", clicking just scrolls to top
+ * instead of a no-op full reload; everywhere else the <a href> (already `/`) navigates normally.
  *
- * Registration ("confirm-exit", set via <body data-logo-nav="confirm-exit">
- * on register.html): clicking the logo opens a confirm popup before
- * leaving, since the wizard holds in-progress, not-yet-saved data.
+ * "dashboard-private" (Dashboard, Qmail): if already on /dashboard, jumps straight to the
+ * Private tab client-side instead of reloading; everywhere else the <a href>
+ * (/dashboard#private) navigates there, and dashboard.js's own boot code reads that hash.
+ *
+ * "confirm-exit" (Registration): clicking the logo opens a confirm popup before leaving, since
+ * the wizard holds in-progress, not-yet-saved data.
  */
 (function () {
   "use strict";
-  var mode = document.body.getAttribute("data-logo-nav") || "noop";
+  var mode = document.body.getAttribute("data-logo-nav") || "home";
 
   function scrollTop() {
     window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function jumpToPrivateTab() {
+    var tab = document.querySelector('.qm-dash-tab[data-tab="private"]');
+    if (tab) tab.click();
   }
 
   function buildConfirmPopup() {
@@ -70,8 +80,17 @@
         confirmPopup.hidden = false;
         return;
       }
-      e.preventDefault();
-      scrollTop();
+      if (mode === "dashboard-private" && window.location.pathname === "/dashboard") {
+        e.preventDefault();
+        jumpToPrivateTab();
+        return;
+      }
+      if (mode === "home" && window.location.pathname === "/") {
+        e.preventDefault();
+        scrollTop();
+        return;
+      }
+      // Otherwise let the <a href> (logo_href, set server-side) navigate normally.
     });
   }
 

@@ -230,8 +230,9 @@ body.hm .dq-modal {
 body.hm .hm-hero-inner { max-width: 1140px; text-align: left; padding-bottom: var(--qm-space-16); }
 
 .hm-hero-wordmark { display: flex; align-items: center; gap: var(--qm-space-4); padding-top: 0; text-align: left; margin-bottom: var(--qm-space-4); }
-.qm-hero-logo { width: 72px; height: 72px; flex: 0 0 auto; filter: drop-shadow(var(--qm-glow-gold)); }
-.qm-cosmic-hero-copy .hm-hero-wordmark-en { font-size: clamp(2rem, 4.4vw, 3.2rem); }
+/* Full lockup (2026-11-29) replaces the old icon + separate <span>Qumanity</span> pair here --
+   same gold glow the icon had, sized for hero prominence. */
+.qm-hero-logo-lockup { height: 84px; width: auto; flex: 0 0 auto; filter: drop-shadow(var(--qm-glow-gold)); }
 
 .qm-cosmic-hero-grid {
   position: relative;
@@ -360,11 +361,12 @@ body.hm .hm-marquee span {
    ================================================================================================= */
 
 /* ---------------------------------------------------------------------------------------------
-   12. SHARED SCOPED DARK-THEME TOKEN OVERRIDE (About / Dashboard / Register)
+   12. SHARED SCOPED DARK-THEME TOKEN OVERRIDE (About / Dashboard / Register / Login)
    --------------------------------------------------------------------------------------------- */
 body.qm-about,
 body.qm-cosmic-dashboard,
-body.qm-cosmic-register {
+body.qm-cosmic-register,
+body.qm-cosmic-login {
   --qm-bg: var(--qm-bg-deep);
   --qm-panel-bg: var(--qm-surface-1);
   --qm-text: var(--qm-text-primary);
@@ -397,12 +399,14 @@ body.qm-cosmic-register {
 }
 
 /* ---------------------------------------------------------------------------------------------
-   12b. DASHBOARD HEADER — dark universe (Admin request, 2026-11-29): the dedicated --qm-header-*
-   tokens above were introduced to keep .qm-header light sitewide (see style.css's own "lightened
-   sitewide" comment) -- this scopes them back to dark, but ONLY for the Dashboard, so About,
-   Register and every other page keep the light header exactly as it is today.
+   12b. DASHBOARD / LOGIN HEADER — dark universe (Admin request, 2026-11-29): the dedicated
+   --qm-header-* tokens above were introduced to keep .qm-header light sitewide (see style.css's
+   own "lightened sitewide" comment) -- this scopes them back to dark, but ONLY for the Dashboard
+   and the Login page, so About, Register and every other page keep the light header exactly as
+   it is today.
    --------------------------------------------------------------------------------------------- */
-body.qm-cosmic-dashboard {
+body.qm-cosmic-dashboard,
+body.qm-cosmic-login {
   --qm-header-bg: var(--qm-bg-deep);
   --qm-header-border: var(--qm-cosmic-border);
   --qm-header-text: var(--qm-text-primary);

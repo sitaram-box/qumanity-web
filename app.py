@@ -202,6 +202,17 @@ def login_required(view):
     return wrapped
 
 
+@app.context_processor
+def inject_logo_href():
+    """Sitewide logo-click target (Admin request, 2026-11-29): signed-out visitors go to the
+    Homepage; a signed-in member goes straight to their Dashboard's Private tab instead, since the
+    Homepage is never meant to be seen signed in (see index()'s own redirect, above). Templates
+    use `{{ logo_href }}` on the logo's own <a> -- never on an unrelated "back to home" link."""
+    if session.get("user_id"):
+        return {"logo_href": url_for("dashboard") + "#private"}
+    return {"logo_href": url_for("index")}
+
+
 # ---- Phone app (Desktop/Qumanity_App) sign-in ----
 # The app sends "Authorization: Bearer <token>" instead of a browser cookie. A valid
 # token signs the request in exactly like a website session, so every /api route

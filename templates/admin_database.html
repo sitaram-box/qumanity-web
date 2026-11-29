@@ -30,7 +30,7 @@
 </head>
 <body>
   <header class="qm-header">
-    <a href="{{ url_for('dashboard') }}" style="display:contents">
+    <a href="{{ logo_href }}" style="display:contents">
       <img class="qm-logo" src="{{ url_for('static', filename='images/logo-qumanity-sm.svg') }}" alt="Qumanity" />
     </a>
     <div class="qm-header-text">
@@ -88,5 +88,6 @@
       {% endif %}
     </section>
   </main>
+  <script src="{{ url_for('static', filename='js/logo_nav.js') }}"></script>
 </body>
 </html>

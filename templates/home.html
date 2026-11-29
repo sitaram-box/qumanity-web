@@ -29,9 +29,8 @@
   <!-- ============ Navigation ============ -->
   <header class="hm-nav" id="hm-nav">
     <div class="hm-nav-inner">
-      <a class="hm-brand" href="{{ url_for('index') }}" aria-label="Qumanity home">
-        <img src="{{ url_for('static', filename='images/logo-qumanity-sm-dark.svg') }}" alt="" />
-        <span>Qumanity</span>
+      <a class="hm-brand" href="{{ logo_href }}" aria-label="Qumanity home">
+        <img src="{{ url_for('static', filename='images/logo-qumanity-lockup-dark.svg') }}" alt="Qumanity" />
       </a>
       <nav class="hm-links" id="hm-links" aria-label="Primary">
         <a href="{{ url_for('about') }}#why" data-i18n="nav_vision">Vision</a>
@@ -76,8 +75,7 @@
                only wrapped and reflowed for the new two-column cosmic layout. -->
           <div class="qm-cosmic-hero-copy">
             <div class="hm-hero-wordmark" aria-hidden="true">
-              <img class="qm-hero-logo" src="{{ url_for('static', filename='images/logo-qumanity.svg') }}" alt="" width="96" height="96" />
-              <span class="hm-hero-wordmark-en">Qumanity</span>
+              <img class="qm-hero-logo-lockup" src="{{ url_for('static', filename='images/logo-qumanity-lockup-dark.svg') }}" alt="" />
             </div>
             <p class="hm-chip"><span class="hm-chip-dot"></span> <span data-i18n="hero_chip">Quantum&nbsp;+&nbsp;Humanity</span></p>
             <h1><span data-i18n="hero_title">One Humanity. Infinite Possibilities. Connected Communities.</span></h1>
@@ -471,7 +469,7 @@
   <footer class="hm-footer">
     <div class="hm-wrap hm-foot-grid">
       <div>
-        <a class="hm-brand" href="{{ url_for('index') }}"><img src="{{ url_for('static', filename='images/logo-qumanity-sm-dark.svg') }}" alt="" /><span>Qumanity</span></a>
+        <a class="hm-brand" href="{{ logo_href }}"><img src="{{ url_for('static', filename='images/logo-qumanity-lockup-dark.svg') }}" alt="Qumanity" /></a>
         <p>Quantum + Humanity. One open record of people and places — kept honest, kept permanent.</p>
       </div>
       <div><h4>Explore</h4><a href="{{ url_for('about') }}#why">Vision</a><a href="{{ url_for('about') }}#triune">How it works</a><a href="{{ url_for('about') }}#punch">Governance</a><a href="{{ url_for('about') }}#qoins">Qoins</a><a href="{{ url_for('about') }}#roadmap">Roadmap</a><a href="{{ url_for('about') }}#services">Every module</a></div>

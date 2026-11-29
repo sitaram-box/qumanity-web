@@ -36,6 +36,14 @@
     });
   });
 
+  // Deep link from elsewhere (logo_nav.js's "dashboard-private" mode lands here via
+  // /dashboard#private) -- reuses the exact same click handler above rather than duplicating the
+  // tab/panel-switching logic.
+  if (window.location.hash === "#private") {
+    var privateTab = document.querySelector('.qm-dash-tab[data-tab="private"]');
+    if (privateTab) privateTab.click();
+  }
+
   // ==================== Home tab: Unified Chat (Chat-as-Dashboard Phase 2 Step 2, 2026-11-24) ====================
   // Promoted verbatim from the standalone /chat page (templates/chat.html + static/js/chat.js,
   // now retired -- app.py's /chat redirects here). The ONLY thing dropped is that page's own
