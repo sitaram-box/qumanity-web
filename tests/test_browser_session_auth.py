@@ -145,7 +145,7 @@ r = a_browser.get("/api/me")
 check("active session: /api/me -> 200 with that member's profile", r.status_code == 200 and (r.get_json() or {}).get("name") == "Active Browser 1")
 r = a_browser.post("/api/board/post", json={"level": "village", "content": "Active browser post"})
 check("active session: village board post -> 201 and the row exists", r.status_code == 201 and post_count(alice["user_id"]) == 1)
-check("active session: /dashboard -> 200", a_browser.get("/dashboard").status_code == 200)
+check("active session: /dashboard -> 200", a_browser.get("/dashboard", follow_redirects=True).status_code == 200)
 status, ref = assisted_register(a_browser, "Helped By Active")
 check("active session: assisted registration credits the signed-in member as helper (201)",
       status == 201 and ref == alice["user_id"])

@@ -225,8 +225,19 @@ def inject_logo_href():
     """Sitewide logo-click target (Admin request, 2026-11-29): signed-out visitors go to the
     Homepage; a signed-in member goes straight to their Dashboard's Private tab instead, since the
     Homepage is never meant to be seen signed in (see index()'s own redirect, above). Templates
-    use `{{ logo_href }}` on the logo's own <a> -- never on an unrelated "back to home" link."""
+    use `{{ logo_href }}` on the logo's own <a> -- never on an unrelated "back to home" link.
+
+    2026-12-01 (Account-ID dashboard URL): points directly at the signed-in member's own
+    /dashboard/<account_id> URL, not the bare /dashboard -- this runs on EVERY page render
+    sitewide, so it's a single light column lookup here, never _profile_for()'s full profile
+    build. Falls back to the bare /dashboard (which itself redirects, see dashboard()) in the
+    extremely unlikely case a signed-in user row has no account_id yet."""
     if session.get("user_id"):
+        conn = get_db()
+        row = conn.execute("SELECT account_id FROM users WHERE id = ?", (session["user_id"],)).fetchone()
+        conn.close()
+        if row and row["account_id"]:
+            return {"logo_href": url_for("dashboard_for_account", account_id=row["account_id"]) + "#private"}
         return {"logo_href": url_for("dashboard") + "#private"}
     return {"logo_href": url_for("index")}
 
@@ -4448,16 +4459,47 @@ def api_user_languages():
 @app.route("/dashboard")
 @login_required
 def dashboard():
+    """Bare /dashboard, kept only as a redirect to the Account-ID-addressed URL below
+    (dashboard_for_account) -- 2026-12-01, Dashboard Redesign Phase 1 follow-up. This endpoint
+    NAME is still "dashboard" on purpose: every existing `url_for("dashboard")` call site
+    (login/card-login's JSON `redirect` field, index()'s already-signed-in bounce, the retired
+    /chat and /qmail-not-activated redirects, registration completion, etc. -- 13 call sites) and
+    any stale bookmark to the old bare /dashboard keeps resolving exactly as before, lands here,
+    and gets redirected on to the correct URL -- none of those call sites needed to change."""
+    conn = get_db()
+    row = conn.execute("SELECT account_id FROM users WHERE id = ?", (session["user_id"],)).fetchone()
+    conn.close()
+    if not row:
+        session.pop("user_id", None)
+        return redirect(url_for("login"))
+    return redirect(url_for("dashboard_for_account", account_id=row["account_id"]))
+
+
+@app.route("/dashboard/<account_id>")
+@login_required
+def dashboard_for_account(account_id):
     """User dashboard: Home (the Unified Chat Architecture's list+feed, promoted here from the
     now-retired standalone /chat page, 2026-11-24) plus the original Private/Personal/Public/
     Global tabs, reached via a left icon rail instead of the old horizontal tab bar -- same
     panels, same ids, same backing JS, just restyled navigation. Karma/Activities have zero real
     backing data anywhere in this repo yet, so they're shown as honest empty-state sections, not
-    fabricated numbers."""
+    fabricated numbers.
+
+    2026-12-01 (Account-ID dashboard URL): the URL path segment is cosmetic/bookmarkable, never an
+    access-control mechanism -- WHOSE dashboard renders is still decided purely by
+    session["user_id"] via _profile_for() below, exactly as before this change. The account_id in
+    the URL is only ever compared against the signed-in member's own CURRENT account_id; it is
+    never used to look up or render a different account. A stale one (an old bookmark from before
+    the member moved and got a new account_id, a typo, someone else's copy-pasted link) redirects
+    to the member's own correct, current URL instead of silently rendering under the wrong
+    address -- it never renders a mismatched account_id's dashboard, and never reveals whether any
+    particular account_id string exists."""
     profile = _profile_for(session["user_id"])
     if not profile:
         session.pop("user_id", None)
         return redirect(url_for("login"))
+    if account_id != profile["account_id"]:
+        return redirect(url_for("dashboard_for_account", account_id=profile["account_id"]))
     all_langs = [l for g in ("common", "indian", "subcontinent") for l in _load_json(LANGUAGES_FILE)[g]]
     # Q-Play (Phase 7, 2026-11-30): the ribbon tracks the member's own VILLAGE, not whichever
     # level tab happens to be selected in the Public board widget below it -- News/Announcements/

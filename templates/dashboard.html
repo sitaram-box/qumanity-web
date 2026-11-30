@@ -26,11 +26,29 @@
          not relocated. The lockup itself needed its own sizing rule (.qm-dash-header-logo, in
          dashboard.css) rather than the shared .qm-logo class, which forces a 60x60 SQUARE box --
          fine for the icon-only mark elsewhere, but it squished this wide (660x240) wordmark SVG
-         down to an illegibly tiny, distorted image. -->
-    <a href="{{ logo_href }}" class="qm-dash-brand">
-      {% include "partials/_logo_inline.html" %}
-      <small class="qm-dash-brand-label" data-i18n="dashboard">Dashboard</small>
-    </a>
+         down to an illegibly tiny, distorted image.
+
+         Second pass, same day: the brief "Dashboard" label below the logo is now the member's own
+         identity instead -- their name, then their 12-digit Public ID (the SAME value already
+         shown on the Private panel as "Public search ID", pv-search-code -- dash_extras.js's
+         existing /api/people/me fetch now also fills this header copy, no second network call).
+         The Public ID is a <button>, deliberately NOT inside the logo's own <a> (a nested click
+         target that both copied AND navigated would be a confusing double-action) -- it sits in
+         its own .qm-dash-brand-id block beside/below the logo link, inside the same flex-column
+         .qm-dash-brand wrapper. logo_nav.js's click-jump behavior is wired to .qm-dash-brand-logo
+         specifically, not this whole wrapper, for the same reason. -->
+    <div class="qm-dash-brand">
+      <a href="{{ logo_href }}" class="qm-dash-brand-logo">
+        {% include "partials/_logo_inline.html" %}
+      </a>
+      <div class="qm-dash-brand-id">
+        <span class="qm-dash-brand-name">{{ profile.name }}</span>
+        <button type="button" class="qm-dash-brand-pid" id="qm-dash-brand-pid" title="Click to copy your Public ID" aria-label="Copy your Public ID">
+          <span id="qm-dash-brand-pid-text">…</span>
+          <span class="qm-dash-brand-copy-icon" aria-hidden="true">⧉</span>
+        </button>
+      </div>
+    </div>
     <!-- Language/Notifications/Timebox/Logout (2026-11-25): restored here from the rail's bottom
          cluster, where Task 1 of the rail-refinement pass put them only a day earlier -- same ids,
          same working dash_extras.js/i18n.js logic, never rebuilt. Settings is NOT restored: it has

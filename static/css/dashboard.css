@@ -1,19 +1,47 @@
-/* ---- Header brand (2026-12-01, header fix): logo + a small "Dashboard" label stacked under it,
-   replacing the old side-by-side logo + gold "Qumanity" h1 + member-name p. ---- */
+/* ---- Header brand (2026-12-01, header fix + identity pass): logo, then the member's own name
+   and clickable-to-copy Public ID stacked under it -- replacing first a side-by-side logo + gold
+   "Qumanity" h1 + member-name p, then briefly a generic "Dashboard" label. ---- */
 .qm-dash-brand {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 2px;
-  text-decoration: none;
 }
+.qm-dash-brand-logo { display: block; text-decoration: none; }
 .qm-dash-header-logo { height: 72px; width: auto; display: block; }
-.qm-dash-brand-label {
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+.qm-dash-brand-id { display: flex; align-items: center; gap: 8px; }
+.qm-dash-brand-name {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--qm-header-text);
+}
+.qm-dash-brand-pid {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: none;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  font: 600 0.72rem "Inter", system-ui, sans-serif;
+  letter-spacing: 0.02em;
   color: var(--qm-header-text-dim);
+}
+.qm-dash-brand-pid:hover { color: var(--qm-gold-text); }
+.qm-dash-brand-copy-icon { font-size: 0.78rem; }
+.qm-dash-brand-pid.is-copied::after {
+  content: "Copied!";
+  position: absolute;
+  left: 0; top: calc(100% + 4px);
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--qm-navy);
+  color: #fff;
+  font-size: 0.68rem;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
 }
 @media (max-width: 720px) {
   .qm-dash-header-logo { height: 48px; }

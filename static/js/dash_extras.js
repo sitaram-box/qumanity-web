@@ -188,8 +188,14 @@
 
   // ---- Public search ID + past Account IDs ----
   var scEl = $("pv-search-code");
+  // Header copy (2026-12-01, Dashboard Redesign Phase 1): the SAME value as pv-search-code above,
+  // just also mirrored into the header brand block -- one /api/people/me fetch, two display spots.
+  var brandPidTextEl = $("qm-dash-brand-pid-text"), brandPidBtn = $("qm-dash-brand-pid");
   if (scEl) api("/api/people/me").then(function (d) {
-    scEl.textContent = d.search_code ? d.search_code.replace(/(\d{4})(?=\d)/g, "$1 ") : "—";
+    var formatted = d.search_code ? d.search_code.replace(/(\d{4})(?=\d)/g, "$1 ") : "—";
+    scEl.textContent = formatted;
+    if (brandPidTextEl) brandPidTextEl.textContent = formatted;
+    if (brandPidBtn) brandPidBtn.dataset.raw = d.search_code || "";
     var histBtn = $("account-history-btn"), histBox = $("account-history-box");
     function renderHistory() {
       histBox.innerHTML = "";
@@ -229,6 +235,27 @@
       renderHistory();
     });
   }).catch(function () {});
+
+  // ---- Header Public ID: click to copy (2026-12-01, Dashboard Redesign Phase 1) ----
+  if (brandPidBtn) brandPidBtn.addEventListener("click", function (e) {
+    // Nested inside .qm-dash-brand, beside (not inside) the logo's own <a> -- stopPropagation
+    // isn't strictly needed given the current markup, but keeps this button's click from ever
+    // being treated as a logo click if the markup around it changes later.
+    e.preventDefault();
+    e.stopPropagation();
+    var raw = brandPidBtn.dataset.raw;
+    if (!raw) return;
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(raw);
+    var icon = brandPidBtn.querySelector(".qm-dash-brand-copy-icon");
+    var original = icon ? icon.textContent : null;
+    brandPidBtn.classList.add("is-copied");
+    if (icon) icon.textContent = "✓";
+    clearTimeout(brandPidBtn._copyResetTimer);
+    brandPidBtn._copyResetTimer = setTimeout(function () {
+      brandPidBtn.classList.remove("is-copied");
+      if (icon && original !== null) icon.textContent = original;
+    }, 1500);
+  });
 
   // ---- Election history ----
   var ehCard = $("election-history-card");

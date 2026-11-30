@@ -162,7 +162,10 @@ check("present_location_json has NO zone/state/district/tehsil/village (no fabri
 check("account_access_type() on the SAVED row is 'global'", appmod.account_access_type(japan_loc_saved) == "global")
 
 login(japan["private_code"])
-dash = client.get("/dashboard")
+# /dashboard itself 302s to /dashboard/<account_id> (2026-12-01, Account-ID dashboard URL) --
+# follow_redirects=True lands on the real rendered page, same as every check below always
+# expected to see.
+dash = client.get("/dashboard", follow_redirects=True)
 check("Japan Global Account can load the Dashboard (200)", dash.status_code == 200)
 dash_html = dash.get_data(as_text=True)
 check('Dashboard shows the Global tab', 'data-tab="global"' in dash_html)
@@ -190,7 +193,7 @@ check("Kenya present_location_json has no subordinate levels either",
 login(kenya["private_code"])
 kenya_me = client.get("/api/me").get_json()
 check("Kenya /api/me reports is_global_account=True", kenya_me.get("is_global_account") is True)
-kenya_dash = client.get("/dashboard").get_data(as_text=True)
+kenya_dash = client.get("/dashboard", follow_redirects=True).get_data(as_text=True)
 check("Kenya Dashboard also has no Public tab", 'data-tab="public"' not in kenya_dash)
 logout()
 
@@ -239,7 +242,7 @@ check("account_access_type() on the saved India row is 'public'", appmod.account
 login(india["private_code"])
 india_me = client.get("/api/me").get_json()
 check("India /api/me reports is_global_account=False", india_me.get("is_global_account") is False)
-india_dash = client.get("/dashboard").get_data(as_text=True)
+india_dash = client.get("/dashboard", follow_redirects=True).get_data(as_text=True)
 check("India Dashboard DOES show the Public tab", 'data-tab="public"' in india_dash)
 check("India Dashboard DOES render the Public panel", 'id="qm-dash-public"' in india_dash)
 india_user_id = india["user_id"]

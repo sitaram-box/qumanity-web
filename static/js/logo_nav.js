@@ -7,9 +7,11 @@
  * "home" (default; Homepage, About, Login): if already on "/", clicking just scrolls to top
  * instead of a no-op full reload; everywhere else the <a href> (already `/`) navigates normally.
  *
- * "dashboard-private" (Dashboard, Qmail): if already on /dashboard, jumps straight to the
- * Private tab client-side instead of reloading; everywhere else the <a href>
- * (/dashboard#private) navigates there, and dashboard.js's own boot code reads that hash.
+ * "dashboard-private" (Dashboard, Qmail): if already on /dashboard/<account_id>, jumps straight
+ * to the Private tab client-side instead of reloading; everywhere else the <a href>
+ * (/dashboard/<account_id>#private) navigates there, and dashboard.js's own boot code reads that
+ * hash. (2026-12-01: the URL gained the member's own Account ID as a path segment -- see app.py's
+ * dashboard_for_account() -- so this checks a path PREFIX now, not an exact "/dashboard" match.)
  *
  * "confirm-exit" (Registration): clicking the logo opens a confirm popup before leaving, since
  * the wizard holds in-progress, not-yet-saved data.
@@ -80,7 +82,7 @@
         confirmPopup.hidden = false;
         return;
       }
-      if (mode === "dashboard-private" && window.location.pathname === "/dashboard") {
+      if (mode === "dashboard-private" && window.location.pathname.indexOf("/dashboard/") === 0) {
         e.preventDefault();
         jumpToPrivateTab();
         return;
@@ -94,5 +96,10 @@
     });
   }
 
-  Array.prototype.forEach.call(document.querySelectorAll(".qm-logo, .hm-brand"), wireLogo);
+  // .qm-dash-brand-logo (2026-12-01): the dashboard header's own logo link -- added when its
+  // image stopped using the shared .qm-logo class (which forced a 60x60 square box, wrong for
+  // this wide lockup SVG; see dashboard.css's .qm-dash-header-logo). Deliberately just the logo's
+  // own <a> -- not the wrapping .qm-dash-brand block, which also holds the name/Public-ID copy
+  // button below the logo and must never trigger this navigation-jump behavior on a copy click.
+  Array.prototype.forEach.call(document.querySelectorAll(".qm-logo, .hm-brand, .qm-dash-brand-logo"), wireLogo);
 })();
