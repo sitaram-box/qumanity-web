@@ -57,6 +57,7 @@ import announcements_core
 import admin_queries_core
 import q_card_core
 import reports_core
+import qplay_core
 import board_core
 import case_core
 import karma_core
@@ -8746,6 +8747,7 @@ def ensure_database_ready() -> None:
         logout_review_core.ensure_tables(conn)
         announcements_core.ensure_tables(conn)
         reports_core.ensure_tables(conn)
+        qplay_core.ensure_tables(conn)
     finally:
         conn.close()
 
