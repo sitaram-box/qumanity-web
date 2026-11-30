@@ -10,6 +10,7 @@ village level today -- every other level falls back to Admin-only, same as Annou
 from __future__ import annotations
 
 import datetime as dt
+import json
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS qplay_news (
@@ -27,6 +28,17 @@ CREATE TABLE IF NOT EXISTS qplay_news (
     status TEXT NOT NULL DEFAULT 'active'        -- active | expired | removed
 );
 CREATE INDEX IF NOT EXISTS idx_qplay_news_location ON qplay_news(location_id, location_level, status);
+
+-- Games Placeholder (Phase 6, 2026-11-30): no game engine exists yet -- this table is only the
+-- minimal real place give_blessing() checks the "session ended <= 7 days ago" rule against, so
+-- it has something to validate rather than taking a bare date on faith. The future game engine
+-- is what will actually INSERT these rows; nothing in this codebase does yet.
+CREATE TABLE IF NOT EXISTS game_sessions (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    balak_user_id INTEGER NOT NULL,
+    ended_at TIMESTAMP NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
 """
 
 EXPIRY_WINDOW = {
@@ -158,3 +170,88 @@ def build_payload(conn, user_id, location_level, location_id) -> dict:
         ],
         "schedule": SCHEDULE_BY_LEVEL.get(location_level, _DEFAULT_SCHEDULE),
     }
+
+
+# ---- Games Placeholder + Qoin Blessing (Phase 6, 2026-11-30) ----
+# No game engine, no SocketIO, no leaderboard UI -- this is only the transaction logic, written
+# now so the future game engine has a real function to call the moment a Balak wins a session.
+# Not wired to any route or UI yet.
+
+DAILY_BLESSING_LIMIT = 10
+BLESSING_WINDOW_DAYS = 7
+BLESSING_REASON = "Blessing for Balak game win"
+BALAK_AGE_CODE = "A1"  # id_generator.age_code(): A1 = Balak (age < 25), see its own docstring
+
+
+def _village_id(user_row) -> str | None:
+    loc = json.loads(user_row["present_location_json"] or "{}")
+    return (loc.get("village") or {}).get("id")
+
+
+def give_blessing(conn, giver_user_id: int, balak_user_id: int, game_session_id: int) -> int:
+    """Transfers exactly 1 Qoin (= Rs 1, per wallet_core.py's own "1 Qoin = Rs 1 flat" design)
+    from giver to Balak as a "blessing" for a game win. Raises LookupError for a missing user/
+    session (a caller/route bug, not a user-facing rule), PermissionError for every real
+    eligibility rule below (the kind of thing a route should show the giver as a message), and
+    lets wallet_core.debit_qoins()'s own ValueError surface if the balance check below is somehow
+    stale by the time it runs (a genuine race, not expected in normal use).
+
+    Checks, in order:
+      1. giver and Balak are real users, in the SAME village (by present_location_json, not by
+         the game session's own location -- the session only carries the Balak's identity and
+         when it ended, not a village of its own to duplicate).
+      2. giver is NOT themselves in the Balak age category (id_generator.age_code() computed
+         fresh from their CURRENT age, not a frozen one -- someone who aged out of Balak since
+         registering is correctly no longer blocked).
+      3. the game session exists, belongs to THIS Balak, and ended at most BLESSING_WINDOW_DAYS
+         (7) days ago.
+      4. this Balak has received fewer than DAILY_BLESSING_LIMIT (10) blessings (from anyone)
+         today -- counted directly from wallet_transactions (there is no separate ledger; reason
+         text is the only "transaction kind" this schema has, see wallet_core.py's own
+         wallet_transactions.reason column comment).
+      5. the giver actually holds >= 1 Qoin (debit_qoins() would also raise on this, but with a
+         generic "Not enough Qoins" message -- this gives the real, specific reason first).
+
+    Returns the Balak's new wallet_transactions id is NOT returned (credit_qoins() doesn't
+    expose one); returns 1 (the amount blessed) on success, mirroring the "amount moved" shape
+    other wallet_core helpers return."""
+    import id_generator
+    import wallet_core
+
+    giver = conn.execute("SELECT * FROM users WHERE id = ?", (giver_user_id,)).fetchone()
+    balak = conn.execute("SELECT * FROM users WHERE id = ?", (balak_user_id,)).fetchone()
+    if not giver or not balak:
+        raise LookupError("Giver or Balak not found")
+
+    giver_village = _village_id(giver)
+    if not giver_village or giver_village != _village_id(balak):
+        raise PermissionError("You can only bless a Balak in your own village")
+
+    if id_generator.age_code(dt.date.fromisoformat(giver["dob"])) == BALAK_AGE_CODE:
+        raise PermissionError("A Balak cannot give blessings to another Balak")
+
+    session = conn.execute("SELECT * FROM game_sessions WHERE id = ?", (game_session_id,)).fetchone()
+    if not session or session["balak_user_id"] != balak_user_id:
+        raise LookupError("Game session not found for this Balak")
+    ended_at = dt.datetime.fromisoformat(session["ended_at"])
+    if ended_at.tzinfo is None:
+        ended_at = ended_at.replace(tzinfo=dt.timezone.utc)
+    if dt.datetime.now(dt.timezone.utc) - ended_at > dt.timedelta(days=BLESSING_WINDOW_DAYS):
+        raise PermissionError(f"This game session's {BLESSING_WINDOW_DAYS}-day blessing window has closed")
+
+    today_count = conn.execute(
+        """SELECT COUNT(*) FROM wallet_transactions wt JOIN wallets w ON w.id = wt.wallet_id
+           WHERE w.owner_type = 'user' AND w.owner_id = ? AND wt.reason = ? AND wt.amount_qoins > 0
+             AND date(wt.created_at) = date('now')""",
+        (str(balak_user_id), BLESSING_REASON),
+    ).fetchone()[0]
+    if today_count >= DAILY_BLESSING_LIMIT:
+        raise PermissionError(f"This Balak has already received {DAILY_BLESSING_LIMIT} blessings today")
+
+    if wallet_core.wallet_balance(conn, "user", str(giver_user_id)) < 1:
+        raise PermissionError("You need at least 1 Qoin to give a blessing")
+
+    wallet_core.debit_qoins(conn, "user", str(giver_user_id), 1, BLESSING_REASON, related_user_id=balak_user_id)
+    wallet_core.credit_qoins(conn, "user", str(balak_user_id), 1, BLESSING_REASON, related_user_id=giver_user_id)
+    conn.commit()
+    return 1

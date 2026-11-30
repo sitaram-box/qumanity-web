@@ -38,6 +38,7 @@ import announcements_core
 import board_core
 import election_core
 import qplay_core
+import wallet_core
 
 NOW = dt.datetime.now(dt.timezone.utc)
 FAILS = []
@@ -88,13 +89,14 @@ VILLAGE_ID = LOCATION["village"]["id"]
 _counter = [0]
 
 
-def make_user(conn, name, gender="female", sign=None, private_id=None, is_demo=0):
+def make_user(conn, name, gender="female", sign=None, private_id=None, is_demo=0, dob="1990-01-01", location=None):
     _counter[0] += 1
+    loc = location if location is not None else LOCATION
     cur = conn.execute(
         """INSERT INTO users (name, gender, dob, tob, birth_location_json, present_location_json,
                                private_id_9digit, is_demo, is_removed)
-           VALUES (?, ?, '1990-01-01', '08:00', ?, ?, ?, ?, 0)""",
-        (name, gender, json.dumps(LOCATION), json.dumps(LOCATION), private_id or f"T{_counter[0]:08d}", is_demo),
+           VALUES (?, ?, ?, '08:00', ?, ?, ?, ?, 0)""",
+        (name, gender, dob, json.dumps(loc), json.dumps(loc), private_id or f"T{_counter[0]:08d}", is_demo),
     )
     conn.commit()
     uid = cur.lastrowid
@@ -238,6 +240,95 @@ conn.commit()
 fallback_feed = qplay_core.list_for_qplay(conn, fresh_village, "village")
 check("an item past its own window, but < 90 days old, appears via the Recent fallback", any(i["id"] == recent_id for i in fallback_feed))
 check("it's flagged recent_fallback=True", all(i["recent_fallback"] for i in fallback_feed))
+
+print("\n=== Phase 6: Qoin blessing (give_blessing()) -- same-village, non-Balak, daily limit, 7-day window ===")
+OTHER_VILLAGE_LOCATION = dict(LOCATION, village={"id": "CS.DL.3.4.1B", "name": "Some Other Village"})
+
+# "today" minus ~20 years -> a real Balak (age < 25); "today" minus ~40 years -> a real adult giver.
+today = dt.date.today()
+balak_dob = dt.date(today.year - 10, 1, 1).isoformat()
+adult_dob = dt.date(today.year - 40, 1, 1).isoformat()
+
+balak_id = make_user(conn, "Balak Player", gender="male", dob=balak_dob)
+giver_id = make_user(conn, "Village Adult", gender="female", dob=adult_dob)
+outsider_giver_id = make_user(conn, "Outsider Adult", gender="female", dob=adult_dob, location=OTHER_VILLAGE_LOCATION)
+balak_giver_id = make_user(conn, "Another Balak", gender="male", dob=balak_dob)
+
+wallet_core.credit_qoins(conn, "user", str(giver_id), 20, "test seed")
+wallet_core.credit_qoins(conn, "user", str(outsider_giver_id), 20, "test seed")
+wallet_core.credit_qoins(conn, "user", str(balak_giver_id), 20, "test seed")
+conn.commit()
+
+
+def make_session(balak, ended_days_ago):
+    cur = conn.execute(
+        "INSERT INTO game_sessions (balak_user_id, ended_at) VALUES (?, ?)",
+        (balak, (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=ended_days_ago)).isoformat()),
+    )
+    conn.commit()
+    return cur.lastrowid
+
+
+fresh_session = make_session(balak_id, ended_days_ago=1)
+
+try:
+    qplay_core.give_blessing(conn, outsider_giver_id, balak_id, fresh_session)
+    check("a giver from a DIFFERENT village is rejected", False)
+except PermissionError:
+    check("a giver from a DIFFERENT village is rejected", True)
+
+try:
+    qplay_core.give_blessing(conn, balak_giver_id, balak_id, fresh_session)
+    check("a Balak giver (age < 25) is rejected", False)
+except PermissionError:
+    check("a Balak giver (age < 25) is rejected", True)
+
+old_session = make_session(balak_id, ended_days_ago=10)
+try:
+    qplay_core.give_blessing(conn, giver_id, balak_id, old_session)
+    check("a session that ended > 7 days ago is rejected", False)
+except PermissionError:
+    check("a session that ended > 7 days ago is rejected", True)
+
+balance_before_giver = wallet_core.wallet_balance(conn, "user", str(giver_id))
+balance_before_balak = wallet_core.wallet_balance(conn, "user", str(balak_id))
+qplay_core.give_blessing(conn, giver_id, balak_id, fresh_session)
+check(f"giver's balance drops by exactly 1 Qoin (got {balance_before_giver} -> {wallet_core.wallet_balance(conn, 'user', str(giver_id))})",
+      wallet_core.wallet_balance(conn, "user", str(giver_id)) == balance_before_giver - 1)
+check(f"Balak's balance rises by exactly 1 Qoin (got {balance_before_balak} -> {wallet_core.wallet_balance(conn, 'user', str(balak_id))})",
+      wallet_core.wallet_balance(conn, "user", str(balak_id)) == balance_before_balak + 1)
+
+# 9 more blessings today (10 total) should all succeed; the 11th must be rejected.
+other_givers = [make_user(conn, f"Giver {i}", gender="female", dob=adult_dob) for i in range(9)]
+for g in other_givers:
+    wallet_core.credit_qoins(conn, "user", str(g), 5, "test seed")
+conn.commit()
+for g in other_givers:
+    qplay_core.give_blessing(conn, g, balak_id, fresh_session)
+eleventh_giver = make_user(conn, "Eleventh Giver", gender="female", dob=adult_dob)
+wallet_core.credit_qoins(conn, "user", str(eleventh_giver), 5, "test seed")
+conn.commit()
+try:
+    qplay_core.give_blessing(conn, eleventh_giver, balak_id, fresh_session)
+    check("the 11th blessing today for the same Balak is rejected (daily limit 10)", False)
+except PermissionError:
+    check("the 11th blessing today for the same Balak is rejected (daily limit 10)", True)
+
+print("\n=== Phase 6: a giver with 0 Qoins is rejected before any wallet mutation ===")
+broke_giver = make_user(conn, "Broke Adult", gender="female", dob=adult_dob)
+another_balak = make_user(conn, "Another Fresh Balak", gender="male", dob=balak_dob)
+another_session = make_session(another_balak, ended_days_ago=1)
+try:
+    qplay_core.give_blessing(conn, broke_giver, another_balak, another_session)
+    check("a giver with 0 Qoins is rejected", False)
+except PermissionError:
+    check("a giver with 0 Qoins is rejected", True)
+check("the would-be Balak's balance is untouched (still 0)", wallet_core.wallet_balance(conn, "user", str(another_balak)) == 0)
+
+print("\n=== Phase 6: Games placeholder buttons are present in the template, disabled ===")
+qplay_html = open(os.path.join(ROOT, "templates", "_qplay.html")).read()
+check("'Play Games' button is present and disabled", 'id="qplay-games-btn" disabled' in qplay_html)
+check("'Leaderboard' button is present and disabled", 'id="qplay-leaderboard-btn" disabled' in qplay_html)
 
 os.remove(_DB_PATH)
 print()
