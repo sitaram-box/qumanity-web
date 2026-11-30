@@ -143,3 +143,46 @@ def unread_recent(conn, user_id, location_chain: list[tuple[str, str]], limit=5)
         }
         for r in rows
     ]
+
+
+def list_for_qplay(conn, user_id, location_level, location_id, limit=20) -> list[dict]:
+    """Q-Play Phase 2 (2026-11-30): the ticker's announcement stream over list_for_location() --
+    same rows, minus whatever that viewer shouldn't be interrupted with: already-read (is_read,
+    which list_for_location() already computes), past its own expires_at, and -- for an
+    'election_auto' row -- not this viewer's own zodiac sign. Over-fetches list_for_location()
+    before filtering since dropping rows here can leave fewer than `limit`; this is a ticker feed,
+    not a paginated list, so an approximate count is fine.
+    See docs/dynamic_marquee_plan_2026_11_29.md Section 2.1."""
+    rows = list_for_location(conn, user_id, location_level, location_id, limit=100)
+    if not rows:
+        return []
+    ids = [r["id"] for r in rows]
+    qmarks = ",".join("?" * len(ids))
+    extra = {r["id"]: r for r in conn.execute(
+        f"SELECT id, kind, zodiac_sign, gender_target, expires_at FROM announcements WHERE id IN ({qmarks})", ids
+    )}
+    viewer = conn.execute(
+        "SELECT u.gender, z.sun_sign FROM users u LEFT JOIN user_zodiac z ON z.user_id = u.id WHERE u.id = ?",
+        (user_id,),
+    ).fetchone()
+    my_sign = viewer["sun_sign"] if viewer else None
+    my_gender = (viewer["gender"] or "").lower() if viewer else ""
+    now = dt.datetime.now(dt.timezone.utc).isoformat()
+    out = []
+    for r in rows:
+        if r["is_read"]:
+            continue
+        e = extra.get(r["id"])
+        if e is None:
+            continue
+        if e["expires_at"] and e["expires_at"] < now:
+            continue
+        if e["kind"] == "election_auto":
+            if e["zodiac_sign"] != my_sign:
+                continue
+            if e["gender_target"] not in (None, "both") and e["gender_target"] != my_gender:
+                continue
+        out.append(r)
+        if len(out) >= limit:
+            break
+    return out

@@ -346,7 +346,67 @@ def current_cycle_for_village(conn, village_id: str, today: dt.date | None = Non
         ).fetchone()
         cycle["male_winner_user_id"] = winner_row["male_winner_user_id"]
         cycle["female_winner_user_id"] = winner_row["female_winner_user_id"]
+    else:
+        # Q-Play Phase 2 (2026-11-30): lazy, idempotent -- same pattern as this function's own
+        # get-or-create above, not a scheduled job (docs/dynamic_marquee_plan_2026_11_29.md,
+        # Section 3). Only while the cycle is actually live (nomination/voting); a cycle first
+        # read long after it closed has nothing left to announce.
+        _ensure_election_announcement(conn, cycle, today)
     return cycle
+
+
+def _ensure_election_announcement(conn, cycle: dict, today: dt.date) -> None:
+    """Creates this cycle's Q-Play election announcement the first time anyone's read of
+    current_cycle_for_village() sees it live, if one isn't already live. Deliberately has no
+    election_cycle_id of its own to check against (announcements.kind='election_auto' is the
+    only new column this needed) -- a NON-EXPIRED election_auto row for this village+sign is
+    already a reliable "already announced" signal, since each sign's cycle runs once a year and
+    the previous cycle's own announcement will have expired long before the next one starts.
+
+    Takes `today` (not wall-clock dt.datetime.now()) for the "already live" check, same as every
+    other date computation in current_cycle_for_village() -- using wall-clock time here instead
+    would desync from a caller-supplied `today` (tests, or any future backfill/replay use) and
+    could judge a just-created announcement "already expired" purely because real time has moved
+    past the SIMULATED cycle's own dates."""
+    import announcements_core
+    now_ref = dt.datetime.combine(today, dt.time(0, 0), tzinfo=dt.timezone.utc).isoformat()
+    exists = conn.execute(
+        """SELECT 1 FROM announcements WHERE location_id = ? AND location_level = 'village'
+           AND kind = 'election_auto' AND zodiac_sign = ?
+           AND (expires_at IS NULL OR expires_at > ?) LIMIT 1""",
+        (cycle["village_id"], cycle["zodiac_sign"], now_ref),
+    ).fetchone()
+    if exists:
+        return
+    senders = _system_author_id(conn)
+    if senders is None:
+        return
+    # cycle["voting_end"] is a plain date string ("YYYY-MM-DD", from _sign_window()'s date math,
+    # not a timestamp) -- voting closes at the end of that calendar day, so "+12 hours" lands at
+    # noon the following day.
+    voting_end_midnight = dt.datetime.combine(dt.date.fromisoformat(cycle["voting_end"]), dt.time(0, 0), tzinfo=dt.timezone.utc)
+    expires_at = (voting_end_midnight + dt.timedelta(days=1, hours=12)).isoformat()
+    ann_id = announcements_core.create(
+        conn, senders, cycle["village_id"], "village",
+        title=f"{cycle['zodiac_sign']} election is live",
+        body=(f"This village's {cycle['zodiac_sign']} election is open. If your zodiac sign is "
+              f"{cycle['zodiac_sign']}, check your eligibility and stand or vote in Q-Punch."),
+    )
+    conn.execute(
+        "UPDATE announcements SET kind = 'election_auto', zodiac_sign = ?, gender_target = 'both', expires_at = ? WHERE id = ?",
+        (cycle["zodiac_sign"], expires_at, ann_id),
+    )
+    conn.commit()
+
+
+def _system_author_id(conn):
+    """The author_user_id an auto-generated announcement needs (announcements.author_user_id is
+    NOT NULL) -- reuses the same QM_ADMIN_PRIVATE_IDS-derived id qmail_core.send_system_message()
+    uses for its own system messages, rather than inventing a second "no human author" convention.
+    Returns None (caller skips, logs nothing further) if no admin is configured."""
+    import qmail_core
+    senders = qmail_core._admin_fallback_user_ids(conn)
+    return senders[0] if senders else None
 
 
 def _ensure_tallied(conn, cycle: dict) -> None:
