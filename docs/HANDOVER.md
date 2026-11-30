@@ -1222,7 +1222,11 @@ re-confirmed against the code this session where practical:
 - **Q-Play's Games Engine does not exist** (§22.3) — `qplay_core.give_blessing()` is real, tested
   transaction logic with no route or UI calling it anywhere; a `game_sessions` placeholder table
   exists only so it has something to validate against. Building the actual game engine, wiring a
-  route to `give_blessing()`, and the Leaderboard UI are all unstarted.
+  route to `give_blessing()`, and the Leaderboard UI are all unstarted. **Q-Play itself is now also
+  deactivated** (§22.6) — the ribbon is hidden site-wide pending real users/posts/games to populate
+  it; all code and tables remain in place. The planned Games Engine content is now called
+  **Chausar** — design notes in `docs/chausar_game_logic.md` — and is a different, larger scope
+  than the old placeholder's "Games/Leaderboard" buttons.
 - **Qumanity Lok LLP is still in registration** — the IP has not yet been formally assigned;
   copyright assignment, trademark filing, and domain transfer are all gated on that completing.
 
@@ -2438,6 +2442,29 @@ from earlier, unrelated sessions (several `docs/*_2026_11_*.md` audit/design wri
 of one-off `scripts/*.py` location-data fixes, some `static/data/*.before_regen_*.json` backups) —
 never committed, never cleaned up, sitting in `git status` as `??`. None of them belong to Q-Play;
 listed here only so a future developer doesn't mistake them for in-progress Q-Play work.
+
+### 22.6 Deactivation — November 2026
+
+The Q-Play MVP described above (§22.1–§22.5) was fully built, tested, and committed across seven
+commits (`816d2d2` through `60d8463`), then immediately paused by the owner: with no active users,
+board posts, or games yet to populate its three streams, an empty ribbon pinned to the bottom of
+every dashboard page added visual clutter without showing anything real. Rather than delete the
+work, the single `{% include '_qplay.html' %}` line in `templates/dashboard.html` was removed —
+that is the entire change. `templates/_qplay.html`, `static/css/qplay.css`, `static/js/qplay.js`,
+and `qplay_core.py` are untouched and still fully correct; so are the `qplay_news` and
+`game_sessions` tables, the `/api/qplay/<location_level>/<location_id>/payload` and
+`/api/village/<village_id>/winners-archive` routes, and `tests/test_qplay.py` (all 37 checks still
+pass — nothing about deactivating the include affects any of this backend logic). `qplay_core.py`
+is simply **dormant**: fully wired and tested, reachable only by its own test file, called by no
+live page. Re-activating Q-Play in the future is a one-line change (re-adding the include), not a
+rebuild.
+
+The future Games Engine content has since been named and scoped as **Chausar**, a traditional
+4-team dice-and-token board game (not a generic "games" placeholder) — full design notes,
+including the planned `chausar_sessions`/`chausar_players`/`chausar_tokens`/`chausar_moves` tables
+and Flask-SocketIO backend, are recorded in `docs/chausar_game_logic.md` so the design survives
+this pause. None of that is built; `qplay_core`'s existing `game_sessions` placeholder table is
+unrelated to it (see that doc's closing note on the two tables' relationship).
 
 ---
 
