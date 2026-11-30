@@ -75,5 +75,22 @@
   "hero_cta": "നിങ്ങളുടെ ക്യുമാനിറ്റി അക്കൗണ്ട് സൃഷ്ടിക്കുക",
   "hero_see_live": "ഇത് തത്സമയം കാണുക",
   "founder_msg_title": "ക്യുമാനിറ്റി കഥ",
-  "read_full_message": "പൂർണ്ണ സന്ദേശം വായിക്കുക"
+  "read_full_message": "പൂർണ്ണ സന്ദേശം വായിക്കുക",
+  "karma": "കർമ്മം",
+  "election_history": "തിരഞ്ഞെടുപ്പ് ചരിത്രം",
+  "my_reports": "എന്റെ റിപ്പോർട്ടുകൾ",
+  "removed_posts": "നീക്കം ചെയ്ത പോസ്റ്റുകൾ",
+  "country_perception": "രാജ്യ ധാരണ",
+  "zone_perception": "സോൺ ധാരണ",
+  "village_council_elections": "ഗ്രാമ കൗൺസിൽ തിരഞ്ഞെടുപ്പ്",
+  "results": "ഫലങ്ങൾ",
+  "stand_for_election": "തിരഞ്ഞെടുപ്പിൽ മത്സരിക്കുക",
+  "candidates": "സ്ഥാനാർത്ഥികൾ",
+  "village_council": "ഗ്രാമ കൗൺസിൽ",
+  "find_connect": "കണ്ടെത്തി ബന്ധപ്പെടുക",
+  "requests": "അഭ്യർത്ഥനകൾ",
+  "dob": "ജനന തീയതി",
+  "settings": "ക്രമീകരണങ്ങൾ",
+  "change_pin": "പിൻ മാറ്റുക",
+  "update_pin": "പിൻ അപ്ഡേറ്റ് ചെയ്യുക"
 }

@@ -1,0 +1,475 @@
+{
+ "_comment": "Best-effort majority/official-language defaults used only to pre-order the mother-tongue dropdown at registration (static/js/register.js computeSuggestedLanguages()). Every name here must exist in static/data/languages.json. Not a census -- the full language list is always still available, this only changes what's suggested first.",
+ "by_state": {
+  "CS.CH": [
+   "Punjabi",
+   "Hindi"
+  ],
+  "CS.DL": [
+   "Hindi",
+   "Punjabi",
+   "Urdu"
+  ],
+  "CS.JK": [
+   "Urdu",
+   "Hindi"
+  ],
+  "CS.LA": [
+   "Hindi"
+  ],
+  "CS.DN": [
+   "Gujarati",
+   "Marathi",
+   "Hindi"
+  ],
+  "CS.DD": [
+   "Gujarati",
+   "Marathi"
+  ],
+  "CS.AN": [
+   "Hindi",
+   "Bengali",
+   "Tamil"
+  ],
+  "CS.LD": [
+   "Malayalam"
+  ],
+  "CS.PY": [
+   "Tamil",
+   "Telugu",
+   "Malayalam"
+  ],
+  "CS.AR": [
+   "Hindi",
+   "Assamese"
+  ],
+  "CS.AS": [
+   "Assamese",
+   "Bengali"
+  ],
+  "CS.SK": [
+   "Nepali"
+  ],
+  "CS.TR": [
+   "Bengali"
+  ],
+  "NS.HR": [
+   "Hindi",
+   "Punjabi"
+  ],
+  "NS.HP": [
+   "Hindi",
+   "Punjabi"
+  ],
+  "NS.PB": [
+   "Punjabi",
+   "Hindi"
+  ],
+  "NS.RJ": [
+   "Hindi"
+  ],
+  "NS.UP": [
+   "Hindi",
+   "Urdu"
+  ],
+  "NS.UT": [
+   "Hindi"
+  ],
+  "WS.CT": [
+   "Hindi"
+  ],
+  "WS.GA": [
+   "Marathi"
+  ],
+  "WS.GJ": [
+   "Gujarati"
+  ],
+  "WS.MP": [
+   "Hindi"
+  ],
+  "WS.MH": [
+   "Marathi"
+  ],
+  "SS.AP": [
+   "Telugu"
+  ],
+  "SS.KA": [
+   "Kannada"
+  ],
+  "SS.KL": [
+   "Malayalam"
+  ],
+  "SS.TN": [
+   "Tamil"
+  ],
+  "SS.TS": [
+   "Telugu",
+   "Urdu"
+  ],
+  "ES.BH": [
+   "Hindi"
+  ],
+  "ES.JH": [
+   "Hindi"
+  ],
+  "ES.OR": [
+   "Odia"
+  ],
+  "ES.WB": [
+   "Bengali"
+  ],
+  "NP.BA": [
+   "Nepali"
+  ],
+  "NP.GA": [
+   "Nepali"
+  ],
+  "NP.KA": [
+   "Nepali"
+  ],
+  "NP.KO": [
+   "Nepali"
+  ],
+  "NP.LU": [
+   "Nepali"
+  ],
+  "NP.MA": [
+   "Nepali"
+  ],
+  "NP.SU": [
+   "Nepali"
+  ],
+  "BT.1": [
+   "Dzongkha"
+  ],
+  "BT.2": [
+   "Dzongkha"
+  ],
+  "BT.3": [
+   "Dzongkha"
+  ],
+  "BT.4": [
+   "Dzongkha"
+  ],
+  "BT.5": [
+   "Dzongkha"
+  ],
+  "BT.6": [
+   "Dzongkha"
+  ],
+  "BT.7": [
+   "Dzongkha"
+  ],
+  "BT.8": [
+   "Dzongkha"
+  ],
+  "BT.9": [
+   "Dzongkha"
+  ],
+  "BT.A": [
+   "Dzongkha"
+  ],
+  "BT.B": [
+   "Dzongkha"
+  ],
+  "BT.C": [
+   "Dzongkha"
+  ],
+  "BT.D": [
+   "Dzongkha"
+  ],
+  "BT.E": [
+   "Dzongkha"
+  ],
+  "BT.F": [
+   "Dzongkha"
+  ],
+  "BT.10": [
+   "Dzongkha"
+  ],
+  "BT.11": [
+   "Dzongkha"
+  ],
+  "BT.12": [
+   "Dzongkha"
+  ],
+  "BT.13": [
+   "Dzongkha"
+  ],
+  "BT.14": [
+   "Dzongkha"
+  ],
+  "BD.1": [
+   "Bengali"
+  ],
+  "BD.2": [
+   "Bengali"
+  ],
+  "BD.3": [
+   "Bengali"
+  ],
+  "BD.4": [
+   "Bengali"
+  ],
+  "BD.5": [
+   "Bengali"
+  ],
+  "BD.6": [
+   "Bengali"
+  ],
+  "BD.7": [
+   "Bengali"
+  ],
+  "BD.8": [
+   "Bengali"
+  ],
+  "MM.1": [
+   "Burmese"
+  ],
+  "MM.2": [
+   "Burmese"
+  ],
+  "MM.3": [
+   "Burmese"
+  ],
+  "MM.4": [
+   "Burmese"
+  ],
+  "MM.5": [
+   "Burmese"
+  ],
+  "MM.6": [
+   "Burmese"
+  ],
+  "MM.7": [
+   "Burmese"
+  ],
+  "MM.8": [
+   "Burmese"
+  ],
+  "MM.9": [
+   "Burmese"
+  ],
+  "MM.A": [
+   "Burmese"
+  ],
+  "MM.B": [
+   "Burmese"
+  ],
+  "MM.C": [
+   "Burmese"
+  ],
+  "MM.D": [
+   "Burmese"
+  ],
+  "MM.E": [
+   "Burmese"
+  ],
+  "MM.F": [
+   "Burmese"
+  ],
+  "LK.1": [
+   "Sinhala"
+  ],
+  "LK.2": [
+   "Sinhala",
+   "Tamil"
+  ],
+  "LK.3": [
+   "Sinhala"
+  ],
+  "LK.4": [
+   "Tamil"
+  ],
+  "LK.5": [
+   "Tamil",
+   "Sinhala"
+  ],
+  "LK.6": [
+   "Sinhala"
+  ],
+  "LK.7": [
+   "Sinhala"
+  ],
+  "LK.8": [
+   "Sinhala",
+   "Tamil"
+  ],
+  "LK.9": [
+   "Sinhala"
+  ],
+  "PK.1": [
+   "Punjabi",
+   "Saraiki",
+   "Urdu"
+  ],
+  "PK.2": [
+   "Sindhi",
+   "Urdu"
+  ],
+  "PK.3": [
+   "Pashto"
+  ],
+  "PK.4": [
+   "Urdu"
+  ],
+  "PK.5": [
+   "Urdu"
+  ],
+  "PK.6": [
+   "Urdu"
+  ],
+  "BL.1": [
+   "Balochi",
+   "Pashto"
+  ],
+  "AF.1": [
+   "Dari"
+  ],
+  "AF.2": [
+   "Dari",
+   "Pashto"
+  ],
+  "AF.3": [
+   "Dari",
+   "Pashto"
+  ],
+  "AF.4": [
+   "Dari"
+  ],
+  "AF.5": [
+   "Dari"
+  ],
+  "AF.6": [
+   "Dari"
+  ],
+  "AF.7": [
+   "Pashto",
+   "Dari"
+  ],
+  "AF.8": [
+   "Dari"
+  ],
+  "AF.9": [
+   "Pashto",
+   "Dari"
+  ],
+  "AF.A": [
+   "Dari"
+  ],
+  "AF.B": [
+   "Pashto"
+  ],
+  "AF.C": [
+   "Dari"
+  ],
+  "AF.D": [
+   "Dari"
+  ],
+  "AF.E": [
+   "Dari",
+   "Pashto"
+  ],
+  "AF.F": [
+   "Pashto"
+  ],
+  "AF.10": [
+   "Dari",
+   "Pashto"
+  ],
+  "AF.11": [
+   "Pashto"
+  ],
+  "AF.12": [
+   "Pashto"
+  ],
+  "AF.13": [
+   "Dari",
+   "Pashto"
+  ],
+  "AF.14": [
+   "Pashto",
+   "Dari"
+  ],
+  "AF.15": [
+   "Pashto",
+   "Dari"
+  ],
+  "AF.16": [
+   "Pashto",
+   "Dari"
+  ],
+  "AF.17": [
+   "Pashto"
+  ],
+  "AF.18": [
+   "Dari"
+  ],
+  "AF.19": [
+   "Pashto"
+  ],
+  "AF.1A": [
+   "Pashto"
+  ],
+  "AF.1B": [
+   "Pashto"
+  ],
+  "AF.1C": [
+   "Dari"
+  ],
+  "AF.1D": [
+   "Dari",
+   "Pashto"
+  ],
+  "AF.1E": [
+   "Dari"
+  ],
+  "AF.1F": [
+   "Dari"
+  ],
+  "AF.20": [
+   "Dari"
+  ],
+  "AF.21": [
+   "Pashto"
+  ],
+  "AF.22": [
+   "Pashto"
+  ],
+  "MV.1": [
+   "Dhivehi"
+  ]
+ },
+ "by_country": {
+  "IND": [
+   "Hindi"
+  ],
+  "NPL": [
+   "Nepali"
+  ],
+  "BTN": [
+   "Dzongkha"
+  ],
+  "BGD": [
+   "Bengali"
+  ],
+  "MMR": [
+   "Burmese"
+  ],
+  "LKA": [
+   "Sinhala"
+  ],
+  "PAK": [
+   "Urdu"
+  ],
+  "BLC": [
+   "Balochi"
+  ],
+  "AFG": [
+   "Pashto"
+  ],
+  "MDV": [
+   "Dhivehi"
+  ]
+ }
+}

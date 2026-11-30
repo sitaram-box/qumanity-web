@@ -38,6 +38,7 @@
   var indiaStates = null; // { zones: [...all 9 countries' zones, each tagged with country_id] }
   var indiaDistricts = null; // { states: { <stateId>: { districts: [...] } } } for all 9 countries
   var countryLabels = {}; // country id -> tier names (Zone/State/District/Tehsil/Village for India, each country's own for the rest)
+  var locationLanguages = { by_state: {}, by_country: {} }; // static/data/location_languages.json -- drives computeSuggestedLanguages()
 
   var screens = {
     private: document.getElementById("screen-private"),
@@ -241,7 +242,7 @@
 
   // ---- Keep what was typed: a draft of Step 1 survives a page refresh (passwords are never stored) ----
   var DRAFT_KEY = "qm_reg_draft";
-  var draftFields = ["field-first-name", "field-middle-name", "field-last-name", "field-language", "field-religion", "field-email", "field-phone", "field-referred-by"];
+  var draftFields = ["field-first-name", "field-middle-name", "field-last-name", "field-religion", "field-email", "field-phone", "field-referred-by"];
   function saveDraft() {
     try {
       var d = { gender: genderInput.value, dob: [dobDaySelect.value, dobMonthSelect.value, dobYearSelect.value], tob: document.getElementById("field-tob").value };
@@ -350,11 +351,6 @@
       privateFormError.hidden = false;
       return;
     }
-    if (!document.getElementById("field-language").value) {
-      privateFormError.textContent = "Please select your mother tongue";
-      privateFormError.hidden = false;
-      return;
-    }
     var tobUnknown = document.getElementById("field-tob-unknown").checked;
     if (!tobUnknown && !document.getElementById("field-tob").value) {
       privateFormError.textContent = "Please select your time of birth on the clock, or check “I don’t remember my exact birth time”";
@@ -390,7 +386,6 @@
       dob: document.getElementById("field-dob").value,
       tob: document.getElementById("field-tob").value,
       tobUnknown: tobUnknown,
-      language: document.getElementById("field-language").value.trim(),
       religion: document.getElementById("field-religion").value,
       email: email,
       phone: document.getElementById("field-phone").value.trim(),
@@ -1353,6 +1348,45 @@
     return dobDisplay + "  —  Time: " + timeDisplay;
   }
 
+  // Draws from both birth and present location (state-level first, else country-level, else
+  // nothing) to pin a short "Suggested for you" optgroup atop the Step 4 Mother Tongue select --
+  // see static/data/location_languages.json. English is always appended as the universal pick.
+  // The full catalog stays reachable below it either way, so this only changes the default order.
+  function computeSuggestedLanguages() {
+    var names = [];
+    function add(name) { if (name && names.indexOf(name) === -1) names.push(name); }
+    function fromLocation(loc, pub) {
+      if (!loc) return;
+      var stateId = pub && pub.state && pub.state.id;
+      var byState = stateId && locationLanguages.by_state[stateId];
+      if (byState && byState.length) { byState.forEach(add); return; }
+      var byCountry = locationLanguages.by_country[loc.country.code];
+      if (byCountry) byCountry.forEach(add);
+    }
+    fromLocation(state.birthLocation, state.birthPublic);
+    fromLocation(state.presentLocation, state.presentPublic);
+    add("English");
+    return names;
+  }
+
+  function renderLanguageSuggestions() {
+    var select = document.getElementById("field-language");
+    var previousValue = select.value;
+    var existingGroup = document.getElementById("language-suggested-group");
+    if (existingGroup) existingGroup.remove();
+    var suggested = computeSuggestedLanguages();
+    if (!suggested.length) return;
+    var group = document.createElement("optgroup");
+    group.id = "language-suggested-group";
+    group.label = "Suggested for you";
+    suggested.forEach(function (name) {
+      var existing = select.querySelector('option[value="' + name.replace(/"/g, '\\"') + '"]');
+      if (existing) group.appendChild(existing.cloneNode(true));
+    });
+    select.insertBefore(group, select.children[1] || null);
+    select.value = previousValue;
+  }
+
   function renderReview() {
     var f = state.form;
     if (!state.zodiacPreview) {
@@ -1367,7 +1401,7 @@
       ["📅 Date & Time of Birth", formatDobTimeDisplay(f.dob, f.tob)],
       ["🎂 Age Category", zp ? (zp.age_code + " (" + zp.age_name + " – " + zp.age_range + ")") : "—"],
       ["✨ Zodiac", zp ? ("Sun in " + zp.sign + " (" + zp.element + ")") : "—"],
-      ["🌐 Mother tongue", f.language], ["📧 Email", f.email || "—"], ["📱 Phone", f.phone || "—"],
+      ["📧 Email", f.email || "—"], ["📱 Phone", f.phone || "—"],
     ]);
     renderList("review-global-list", [
       ["🌍 Birth Location", state.birthLocation ? state.birthLocation.continent.name + " → " + state.birthLocation.country.name : "—"],
@@ -1381,6 +1415,7 @@
     } else {
       renderList("review-public-list", [["🗺️ Public Account", "Not applicable"]]);
     }
+    renderLanguageSuggestions();
     document.getElementById("review-result").hidden = true;
     document.getElementById("review-submit-actions").hidden = false;
   }
@@ -1405,13 +1440,21 @@
   reviewSubmitBtn.addEventListener("click", function () {
     var errorEl = document.getElementById("review-error");
     errorEl.hidden = true;
+
+    var language = document.getElementById("field-language").value.trim();
+    if (!language) {
+      errorEl.textContent = "Please select your mother tongue";
+      errorEl.hidden = false;
+      return;
+    }
+
     reviewSubmitBtn.disabled = true;
     reviewSubmitBtn.textContent = "Creating your account…";
 
     var payload = {
       name: state.form.name, middle_name: state.form.middle_name, gender: state.form.gender, dob: state.form.dob, tob: state.form.tob,
       tob_unknown: state.form.tobUnknown,
-      language: state.form.language, religion_belief: state.form.religion, email: state.form.email, phone: state.form.phone, pin: state.form.pin,
+      language: language, religion_belief: state.form.religion, email: state.form.email, phone: state.form.phone, pin: state.form.pin,
       birth_location: buildLocationPayload(state.birthLocation, state.birthPublic),
       present_location: buildLocationPayload(state.presentLocation, state.presentPublic),
       assisted: hasHelper,
@@ -1494,6 +1537,7 @@
       fetch("/api/subcontinent").then(function (r) { return r.json(); }),
       fetch("/api/subcontinent/districts").then(function (r) { return r.json(); }),
       QMSubcontinent.loadData(),
+      fetch("/static/data/location_languages.json").then(function (r) { return r.json(); }),
     ]).then(function (results) {
       worldData = results[0];
       indiaStates = { zones: [] };
@@ -1504,6 +1548,7 @@
         });
       });
       indiaDistricts = results[2];
+      locationLanguages = results[4];
       populateContinentDropdown(birthContinentSelect);
       birthContinentSelect.value = "AS";
       populateCountryDropdown(birthCountrySelect, findContinentByCode("AS"), "birth");

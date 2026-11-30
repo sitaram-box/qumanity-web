@@ -75,5 +75,22 @@
   "hero_cta": "మీ క్యుమానిటీ ఖాతాను సృష్టించండి",
   "hero_see_live": "దీన్ని ప్రత్యక్షంగా చూడండి",
   "founder_msg_title": "క్యుమానిటీ కథ",
-  "read_full_message": "పూర్తి సందేశాన్ని చదవండి"
+  "read_full_message": "పూర్తి సందేశాన్ని చదవండి",
+  "karma": "కర్మ",
+  "election_history": "ఎన్నికల చరిత్ర",
+  "my_reports": "నా నివేదికలు",
+  "removed_posts": "తొలగించిన పోస్టులు",
+  "country_perception": "దేశ అభిప్రాయం",
+  "zone_perception": "జోన్ అభిప్రాయం",
+  "village_council_elections": "గ్రామ మండలి ఎన్నికలు",
+  "results": "ఫలితాలు",
+  "stand_for_election": "ఎన్నికలలో పోటీ చేయండి",
+  "candidates": "అభ్యర్థులు",
+  "village_council": "గ్రామ మండలి",
+  "find_connect": "వెతకండి & కనెక్ట్ అవ్వండి",
+  "requests": "అభ్యర్థనలు",
+  "dob": "పుట్టిన తేదీ",
+  "settings": "సెట్టింగ్‌లు",
+  "change_pin": "పిన్ మార్చండి",
+  "update_pin": "పిన్ అప్‌డేట్ చేయండి"
 }

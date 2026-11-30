@@ -51,6 +51,7 @@ import scripts.rename_migrated_folders as rename_migrated_folders  # reused by a
 import identity_core
 import kundali_analyser
 import local_area_core
+import location_i18n_core
 import lunar_core
 import logout_review_core
 import announcements_core
@@ -796,12 +797,19 @@ def api_admin_logout_reviews():
     return jsonify(result)
 
 
-def _location_display(location: dict) -> str:
+def _location_display(location: dict, conn=None, lang_code: str | None = None) -> str:
+    """conn + lang_code are optional and both required together: pass the caller's own open
+    connection and the viewing user's preferred_language to get each node lazily translated
+    (location_i18n_core.get_or_translate_location_name) instead of the raw English name. Omit
+    both (the default) for English-only call sites, e.g. the admin panel feed, unchanged."""
     parts = []
     for key in ("continent", "country", "state", "district", "tehsil", "village"):
         node = location.get(key)
         if node and node.get("name"):
-            parts.append(node["name"])
+            name = node["name"]
+            if conn is not None and lang_code:
+                name = location_i18n_core.get_or_translate_location_name(conn, node.get("id"), name, lang_code)
+            parts.append(name)
     return " › ".join(parts) if parts else "—"
 
 
@@ -4669,8 +4677,8 @@ def _profile_for(user_id):
     elemental = conn.execute(
         "SELECT * FROM user_elemental_profile WHERE user_id = ?", (user_id,)
     ).fetchone()
-    conn.close()
     if not user:
+        conn.close()
         return None
 
     dob = dt.date.fromisoformat(user["dob"])
@@ -4722,8 +4730,8 @@ def _profile_for(user_id):
         "planets": planets,
         "elemental_balance": dict(elemental) if elemental else None,
         "element_bars": element_bars,
-        "birth_location": _location_display(json.loads(user["birth_location_json"])),
-        "present_location": _location_display(json.loads(user["present_location_json"])),
+        "birth_location": _location_display(json.loads(user["birth_location_json"]), conn, user["preferred_language"]),
+        "present_location": _location_display(json.loads(user["present_location_json"]), conn, user["preferred_language"]),
         "birth_location_struct": json.loads(user["birth_location_json"]),
         "present_location_struct": json.loads(user["present_location_json"]),
         # Global Account (2026-11-08): derived live from present_location_json via
@@ -4737,6 +4745,7 @@ def _profile_for(user_id):
         "has_profile_picture": bool(user["profile_picture"]),
         "profile_picture_updated_at": user["profile_picture_updated_at"] or "",
     }
+    conn.close()
     return profile
 
 
@@ -8785,6 +8794,7 @@ def ensure_database_ready() -> None:
         announcements_core.ensure_tables(conn)
         reports_core.ensure_tables(conn)
         qplay_core.ensure_tables(conn)
+        location_i18n_core.ensure_tables(conn)
     finally:
         conn.close()
 

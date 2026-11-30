@@ -104,17 +104,6 @@
               </div>
             </div>
 
-            <label class="qm-field"><span>🌐 Mother Tongue<span class="req-star">*</span></span>
-              <select id="field-language" aria-label="Mother tongue">
-                <option value="">Select your mother tongue…</option>
-                {% for group in ["common", "indian", "subcontinent"] %}
-                <optgroup label="{{ languages.labels[group] }}">
-                  {% for l in languages[group] %}<option value="{{ l.name }}">{{ l.name }}{% if l.native != l.name %} — {{ l.native }}{% endif %}</option>{% endfor %}
-                </optgroup>
-                {% endfor %}
-              </select>
-            </label>
-
             <label class="qm-field"><span>🕉️ Spiritual Path <small class="pv-hint">optional</small></span>
               <select id="field-religion" aria-label="Spiritual path">
                 <option value="">Prefer not to answer now…</option>
@@ -391,6 +380,25 @@
       <div class="qm-review-card" style="margin-bottom:16px;">
         <h3 class="qm-panel-subhead">🗺️ Public Account (Indian Sub-continent)</h3>
         <dl class="qm-summary-list" id="review-public-list"></dl>
+      </div>
+
+      <div class="qm-review-card" style="margin-bottom:16px;">
+        <h3 class="qm-panel-subhead">🌐 Mother Tongue</h3>
+        <!-- Asked here, not in Step 1 -- by the time the user reaches Review, their birth and
+             present locations above are known, so register.js (computeSuggestedLanguages(),
+             called from renderReview()) can pin a "Suggested for you" optgroup of 2-3 languages
+             drawn from those locations at the top of this list. The full catalog stays below it
+             either way, so picking something else is always one click away. -->
+        <label class="qm-field"><span>Mother Tongue<span class="req-star">*</span></span>
+          <select id="field-language" aria-label="Mother tongue">
+            <option value="">Select your mother tongue…</option>
+            {% for group in ["common", "indian", "subcontinent"] %}
+            <optgroup label="{{ languages.labels[group] }}">
+              {% for l in languages[group] %}<option value="{{ l.name }}">{{ l.name }}{% if l.native != l.name %} — {{ l.native }}{% endif %}</option>{% endfor %}
+            </optgroup>
+            {% endfor %}
+          </select>
+        </label>
       </div>
 
       <p class="qm-summary-error" id="review-error" hidden></p>

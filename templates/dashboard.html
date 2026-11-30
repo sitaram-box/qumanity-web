@@ -284,7 +284,7 @@
         </article>
 
         <article class="pv-card" id="qm-karma-card">
-          <h3><span class="pv-ico">🪷</span> Your Karma <small class="pv-hint">a Social Credit score — never money, separate from Qoins</small></h3>
+          <h3><span class="pv-ico">🪷</span> Your <span data-i18n="karma">Karma</span> <small class="pv-hint">a Social Credit score — never money, separate from Qoins</small></h3>
           <p class="qm-wallet-balance"><span id="qm-karma-total">0</span> Karma</p>
           <p class="qm-dash-empty">Commercial: <span id="qm-karma-commercial">0</span> · Non-commercial: <span id="qm-karma-noncommercial">0</span></p>
           <button class="qm-btn qm-btn-ghost" id="qm-karma-history-btn" type="button">📜 History</button>
@@ -293,7 +293,7 @@
         </article>
 
         <article class="pv-card pv-card-wide" id="election-history-card">
-          <h3><span class="pv-ico">🗳️</span> Election history <small class="pv-hint">private &amp; optional — only you see this</small></h3>
+          <h3><span class="pv-ico">🗳️</span> <span data-i18n="election_history">Election history</span> <small class="pv-hint">private &amp; optional — only you see this</small></h3>
           <div class="eh-grid">
             <div>
               <h4>National Election</h4>
@@ -312,13 +312,13 @@
         </article>
 
         <article class="pv-card" id="qm-myreports-card">
-          <h3><span class="pv-ico">🚨</span> My Reports <small class="pv-hint">private — only you and the holding council see these</small></h3>
+          <h3><span class="pv-ico">🚨</span> <span data-i18n="my_reports">My Reports</span> <small class="pv-hint">private — only you and the holding council see these</small></h3>
           <ul class="qm-myreports-list" id="qm-myreports-list"></ul>
           <p class="qm-dash-empty" id="qm-myreports-empty" hidden>You haven't submitted a Report yet.</p>
         </article>
 
         <article class="pv-card" id="removed-card" hidden>
-          <h3><span class="pv-ico">🗂️</span> Removed posts <small class="pv-hint">saved here, only you can see them</small></h3>
+          <h3><span class="pv-ico">🗂️</span> <span data-i18n="removed_posts">Removed posts</span> <small class="pv-hint">saved here, only you can see them</small></h3>
           <ul class="bd-removed" id="removed-list"></ul>
         </article>
 
@@ -592,7 +592,7 @@
         {{ board('bd-global', 'earth') }}
 
         <div class="qm-dash-card" id="qm-perception-country-card" hidden>
-          <h2>🧭 Country Perception</h2>
+          <h2>🧭 <span data-i18n="country_perception">Country Perception</span></h2>
           <p class="qm-dash-empty">Pro/Anti sentiment on this country — not your own birth country. Voting is open October 1 – December 31; results shown here are last year's frozen tally.</p>
           <p><strong id="qm-perception-country-name">—</strong> · results for <span id="qm-perception-country-year">—</span></p>
           <p class="qm-dash-empty" id="qm-perception-country-hidden-note" hidden></p>
@@ -642,7 +642,7 @@
         {{ board('bd-public', 'zone') }}
 
         <div class="qm-dash-card" id="qm-perception-zone-card" hidden>
-          <h2>🧭 Zone Perception</h2>
+          <h2>🧭 <span data-i18n="zone_perception">Zone Perception</span></h2>
           <p class="qm-dash-empty">Pro/Anti sentiment on this zone — not your own birth zone. Voting is open October 1 – December 31; results shown here are last year's frozen tally.</p>
           <p><strong id="qm-perception-zone-name">—</strong> · results for <span id="qm-perception-zone-year">—</span></p>
           <p class="qm-dash-empty" id="qm-perception-zone-hidden-note" hidden></p>
@@ -658,7 +658,7 @@
         </div>
 
         <div class="qm-dash-card" id="qm-elections-card" hidden>
-          <h2>Village Council Elections</h2>
+          <h2 data-i18n="village_council_elections">Village Council Elections</h2>
           <p><strong id="qm-election-sign">—</strong> cycle · <span id="qm-election-phase">—</span></p>
           <p class="qm-dash-empty" id="qm-election-window"></p>
 
@@ -677,12 +677,12 @@
           </div>
 
           <div id="qm-election-results" hidden>
-            <h3 class="qm-panel-subhead">🏆 Results</h3>
+            <h3 class="qm-panel-subhead">🏆 <span data-i18n="results">Results</span></h3>
             <div id="qm-election-results-body"></div>
           </div>
 
           <div id="qm-election-nominate-block" hidden>
-            <h3 class="qm-panel-subhead">Stand for election</h3>
+            <h3 class="qm-panel-subhead" data-i18n="stand_for_election">Stand for election</h3>
             <form id="qm-election-nominate-form" class="qm-form">
               <label class="qm-field"><span>Why do you want to stand?</span><textarea id="qm-election-reason" rows="2" required></textarea></label>
               <label class="qm-field"><span>Why should members vote for you?</span><textarea id="qm-election-why-vote" rows="2" required></textarea></label>
@@ -693,11 +693,11 @@
           </div>
           <p class="qm-dash-empty" id="qm-election-nominate-note" hidden></p>
 
-          <h3 class="qm-panel-subhead">Candidates</h3>
+          <h3 class="qm-panel-subhead" data-i18n="candidates">Candidates</h3>
           <div id="qm-election-candidates"></div>
           <p class="qm-dash-empty" id="qm-election-candidates-empty" hidden>No approved candidates yet.</p>
 
-          <h3 class="qm-panel-subhead">Village Council</h3>
+          <h3 class="qm-panel-subhead" data-i18n="village_council">Village Council</h3>
           <ul class="qm-council-roster" id="qm-election-council"></ul>
           <p class="qm-dash-empty" id="qm-election-council-empty" hidden>No council seats elected yet.</p>
         </div>
@@ -926,7 +926,7 @@
 
         <aside class="pt-side">
           <div class="qm-dash-card">
-            <h2>🔎 Find &amp; connect</h2>
+            <h2>🔎 <span data-i18n="find_connect">Find &amp; connect</span></h2>
             <p class="qm-dash-empty">Search a 12-digit search ID, an Account ID, or a name.</p>
             <div class="pt-search-row">
               <input type="text" class="qm-explorer-search" id="pt-search-input" placeholder="e.g. 123456789012 or a name" />
@@ -936,7 +936,7 @@
           </div>
 
           <div class="qm-dash-card">
-            <h2>📥 Requests</h2>
+            <h2>📥 <span data-i18n="requests">Requests</span></h2>
             <ul class="pt-inbox" id="pt-inbox-list"></ul>
             <p class="qm-dash-empty" id="pt-inbox-empty" hidden>No pending requests.</p>
           </div>
@@ -958,7 +958,7 @@
       <div class="dq-modal" id="pt-members-modal" hidden role="dialog" aria-modal="true">
         <div class="dq-modal-box dq-modal-wide">
           <button type="button" class="dq-modal-back" data-close aria-label="Close" title="Close">← Close</button>
-          <h3>Members</h3>
+          <h3 data-i18n="members">Members</h3>
           <ul class="ft-members-list" id="pt-members-list"></ul>
 
           <div id="pt-members-add-section" hidden>
@@ -1048,7 +1048,7 @@
       <div class="dq-modal" id="ft-members-modal" hidden role="dialog" aria-modal="true">
         <div class="dq-modal-box dq-modal-wide">
           <button type="button" class="dq-modal-back" data-close aria-label="Close" title="Close">← Close</button>
-          <h3>Members</h3>
+          <h3 data-i18n="members">Members</h3>
           <ul class="ft-members-list" id="ft-members-list"></ul>
 
           <h4 class="qm-form-section-title">Add Member by Public ID</h4>

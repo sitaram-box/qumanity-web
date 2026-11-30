@@ -75,5 +75,22 @@
   "hero_cta": "உங்கள் குமானிட்டி கணக்கை உருவாக்கவும்",
   "hero_see_live": "நேரடியாகப் பார்க்கவும்",
   "founder_msg_title": "குமானிட்டி கதை",
-  "read_full_message": "முழு செய்தியையும் படிக்கவும்"
+  "read_full_message": "முழு செய்தியையும் படிக்கவும்",
+  "karma": "கர்மா",
+  "election_history": "தேர்தல் வரலாறு",
+  "my_reports": "எனது அறிக்கைகள்",
+  "removed_posts": "நீக்கப்பட்ட பதிவுகள்",
+  "country_perception": "நாட்டு கருத்து",
+  "zone_perception": "மண்டல கருத்து",
+  "village_council_elections": "கிராம கவுன்சில் தேர்தல்",
+  "results": "முடிவுகள்",
+  "stand_for_election": "தேர்தலில் போட்டியிடுங்கள்",
+  "candidates": "வேட்பாளர்கள்",
+  "village_council": "கிராம கவுன்சில்",
+  "find_connect": "தேடி இணையுங்கள்",
+  "requests": "கோரிக்கைகள்",
+  "dob": "பிறந்த தேதி",
+  "settings": "அமைப்புகள்",
+  "change_pin": "பின் மாற்றவும்",
+  "update_pin": "பின்னைப் புதுப்பிக்கவும்"
 }

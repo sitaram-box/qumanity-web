@@ -75,5 +75,22 @@
   "hero_cta": "আপনার কিউম্যানিটি অ্যাকাউন্ট তৈরি করুন",
   "hero_see_live": "লাইভ দেখুন",
   "founder_msg_title": "কিউম্যানিটির গল্প",
-  "read_full_message": "সম্পূর্ণ বার্তা পড়ুন"
+  "read_full_message": "সম্পূর্ণ বার্তা পড়ুন",
+  "karma": "কর্ম",
+  "election_history": "নির্বাচনের ইতিহাস",
+  "my_reports": "আমার রিপোর্ট",
+  "removed_posts": "অপসারিত পোস্ট",
+  "country_perception": "দেশের ধারণা",
+  "zone_perception": "অঞ্চলের ধারণা",
+  "village_council_elections": "গ্রাম পরিষদ নির্বাচন",
+  "results": "ফলাফল",
+  "stand_for_election": "নির্বাচনে দাঁড়ান",
+  "candidates": "প্রার্থী",
+  "village_council": "গ্রাম পরিষদ",
+  "find_connect": "খুঁজুন ও যুক্ত হন",
+  "requests": "অনুরোধ",
+  "dob": "জন্ম তারিখ",
+  "settings": "সেটিংস",
+  "change_pin": "পিন পরিবর্তন করুন",
+  "update_pin": "পিন আপডেট করুন"
 }

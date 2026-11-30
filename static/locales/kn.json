@@ -75,5 +75,22 @@
   "hero_cta": "ನಿಮ್ಮ ಕ್ಯುಮ್ಯಾನಿಟಿ ಖಾತೆಯನ್ನು ರಚಿಸಿ",
   "hero_see_live": "ಇದನ್ನು ಲೈವ್ ನೋಡಿ",
   "founder_msg_title": "ಕ್ಯುಮ್ಯಾನಿಟಿ ಕಥೆ",
-  "read_full_message": "ಪೂರ್ಣ ಸಂದೇಶವನ್ನು ಓದಿ"
+  "read_full_message": "ಪೂರ್ಣ ಸಂದೇಶವನ್ನು ಓದಿ",
+  "karma": "ಕರ್ಮ",
+  "election_history": "ಚುನಾವಣಾ ಇತಿಹಾಸ",
+  "my_reports": "ನನ್ನ ವರದಿಗಳು",
+  "removed_posts": "ತೆಗೆದುಹಾಕಿದ ಪೋಸ್ಟ್‌ಗಳು",
+  "country_perception": "ದೇಶದ ಗ್ರಹಿಕೆ",
+  "zone_perception": "ವಲಯದ ಗ್ರಹಿಕೆ",
+  "village_council_elections": "ಗ್ರಾಮ ಕೌನ್ಸಿಲ್ ಚುನಾವಣೆ",
+  "results": "ಫಲಿತಾಂಶಗಳು",
+  "stand_for_election": "ಚುನಾವಣೆಗೆ ಸ್ಪರ್ಧಿಸಿ",
+  "candidates": "ಅಭ್ಯರ್ಥಿಗಳು",
+  "village_council": "ಗ್ರಾಮ ಕೌನ್ಸಿಲ್",
+  "find_connect": "ಹುಡುಕಿ ಮತ್ತು ಸಂಪರ್ಕಿಸಿ",
+  "requests": "ವಿನಂತಿಗಳು",
+  "dob": "ಹುಟ್ಟಿದ ದಿನಾಂಕ",
+  "settings": "ಸೆಟ್ಟಿಂಗ್‌ಗಳು",
+  "change_pin": "ಪಿನ್ ಬದಲಾಯಿಸಿ",
+  "update_pin": "ಪಿನ್ ಅಪ್‌ಡೇಟ್ ಮಾಡಿ"
 }

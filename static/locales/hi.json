@@ -75,5 +75,22 @@
   "hero_cta": "अपना क्यूमैनिटी खाता बनाएं",
   "hero_see_live": "इसे लाइव देखें",
   "founder_msg_title": "क्यूमैनिटी की कहानी",
-  "read_full_message": "पूरा संदेश पढ़ें"
+  "read_full_message": "पूरा संदेश पढ़ें",
+  "karma": "कर्म",
+  "election_history": "चुनाव इतिहास",
+  "my_reports": "मेरी रिपोर्ट",
+  "removed_posts": "हटाई गई पोस्ट",
+  "country_perception": "देश की धारणा",
+  "zone_perception": "ज़ोन की धारणा",
+  "village_council_elections": "ग्राम परिषद चुनाव",
+  "results": "परिणाम",
+  "stand_for_election": "चुनाव लड़ें",
+  "candidates": "उम्मीदवार",
+  "village_council": "ग्राम परिषद",
+  "find_connect": "खोजें और जुड़ें",
+  "requests": "अनुरोध",
+  "dob": "जन्म तिथि",
+  "settings": "सेटिंग्स",
+  "change_pin": "पिन बदलें",
+  "update_pin": "पिन अपडेट करें"
 }
