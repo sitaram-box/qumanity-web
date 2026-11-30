@@ -54,54 +54,64 @@
          same working dash_extras.js/i18n.js logic, never rebuilt. Settings is NOT restored: it has
          always lived inside the Private panel's own pv-settings card, and the rail's dedicated
          gear shortcut to it is removed outright per that same pass, not relocated. -->
+    <!-- Header layout, 2nd pass (2026-12-01): Admin/Language/Notifications/Logout stay a single
+         row pinned to the top-right corner (.qm-header-actions-top); the Time Box -- too wide to
+         sit comfortably in that same row once it carries Day/Time/Sun/Moon -- moves to its own row
+         directly below, still right-aligned, now on a solid (not translucent) background so it
+         reads as its own distinct element rather than floating. .qm-header-actions itself is just
+         the column wrapper now. -->
     <nav class="qm-header-actions">
-      {% if is_admin_panel_user %}
-      <button type="button" class="qm-btn qm-btn-ghost qm-admin-header-btn" id="qm-explorer-fab" title="Explore locations">Admin</button>
-      {% endif %}
-      <div class="dq-pop" id="ui-lang-wrap">
-        <button type="button" class="dq-dot dq-dot-lang" id="ui-lang-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Language" title="Change language"></button>
-        <ul class="dq-menu" id="ui-lang-menu" role="listbox" hidden></ul>
-      </div>
-      <div class="dq-pop" id="notif-wrap">
-        <button type="button" class="dq-dot dq-dot-icon" id="notif-btn" aria-haspopup="true" aria-expanded="false" aria-label="Notifications" title="New messages and requests">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 00-6 6v3.5L4 16h16l-2-3.5V9a6 6 0 00-6-6z"/><path d="M9.5 19a2.5 2.5 0 005 0"/></svg>
-          <span class="dq-badge" id="notif-badge" hidden>0</span>
-        </button>
-        <div class="dq-menu qm-notif-dropdown" id="notif-menu" hidden>
-          <div class="qm-notif-section">
-            <p class="qm-notif-section-title">Announcements</p>
-            <ul class="qm-announce-dropdown" id="notif-announce-list"></ul>
-            <button type="button" class="qm-btn qm-btn-ghost qm-notif-viewall" id="notif-announce-viewall">View all</button>
-          </div>
-          <div class="qm-notif-section">
-            <p class="qm-notif-section-title">Notifications</p>
-            <ul class="qm-announce-dropdown" id="notif-personal-list"></ul>
-            <button type="button" class="qm-btn qm-btn-ghost qm-notif-viewall" id="notif-personal-viewall">View all</button>
-          </div>
-          <!-- The Approver View (Chat-as-Dashboard Phase 2 Step 3, 2026-11-24): hidden outright
-               (not just empty) for anyone with zero decision authority anywhere -- see
-               dashboard.js's renderAccessRequests(), which only shows this section at all once
-               GET /api/chat/temporary-access/pending returns at least one row. A council member
-               or the Founder only ever sees requests they can ACTUALLY decide right now. -->
-          <div class="qm-notif-section" id="notif-access-requests-section" hidden>
-            <p class="qm-notif-section-title">🔑 Access Requests</p>
-            <ul class="qm-announce-dropdown" id="notif-access-requests-list"></ul>
+      <div class="qm-header-actions-top">
+        {% if is_admin_panel_user %}
+        <button type="button" class="qm-btn qm-btn-ghost qm-admin-header-btn" id="qm-explorer-fab" title="Explore locations">Admin</button>
+        {% endif %}
+        <div class="dq-pop" id="ui-lang-wrap">
+          <button type="button" class="dq-dot dq-dot-lang" id="ui-lang-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Language" title="Change language"></button>
+          <ul class="dq-menu" id="ui-lang-menu" role="listbox" hidden></ul>
+        </div>
+        <div class="dq-pop" id="notif-wrap">
+          <button type="button" class="dq-dot dq-dot-icon" id="notif-btn" aria-haspopup="true" aria-expanded="false" aria-label="Notifications" title="New messages and requests">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 00-6 6v3.5L4 16h16l-2-3.5V9a6 6 0 00-6-6z"/><path d="M9.5 19a2.5 2.5 0 005 0"/></svg>
+            <span class="dq-badge" id="notif-badge" hidden>0</span>
+          </button>
+          <div class="dq-menu qm-notif-dropdown" id="notif-menu" hidden>
+            <div class="qm-notif-section">
+              <p class="qm-notif-section-title">Announcements</p>
+              <ul class="qm-announce-dropdown" id="notif-announce-list"></ul>
+              <button type="button" class="qm-btn qm-btn-ghost qm-notif-viewall" id="notif-announce-viewall">View all</button>
+            </div>
+            <div class="qm-notif-section">
+              <p class="qm-notif-section-title">Notifications</p>
+              <ul class="qm-announce-dropdown" id="notif-personal-list"></ul>
+              <button type="button" class="qm-btn qm-btn-ghost qm-notif-viewall" id="notif-personal-viewall">View all</button>
+            </div>
+            <!-- The Approver View (Chat-as-Dashboard Phase 2 Step 3, 2026-11-24): hidden outright
+                 (not just empty) for anyone with zero decision authority anywhere -- see
+                 dashboard.js's renderAccessRequests(), which only shows this section at all once
+                 GET /api/chat/temporary-access/pending returns at least one row. A council member
+                 or the Founder only ever sees requests they can ACTUALLY decide right now. -->
+            <div class="qm-notif-section" id="notif-access-requests-section" hidden>
+              <p class="qm-notif-section-title">🔑 Access Requests</p>
+              <ul class="qm-announce-dropdown" id="notif-access-requests-list"></ul>
+            </div>
           </div>
         </div>
+        <button type="button" class="qm-btn qm-btn-ghost qm-logout-btn" id="logout-btn" data-i18n="logout">Logout</button>
       </div>
-      <!-- Time Box, expanded (2026-12-01, Dashboard Redesign Phase 1): was a bare clock icon that
-           only revealed anything on click; now shows the headline fields inline, always -- Day,
-           Month, Year, Time, Sun Sign, Moon Sign (the new timebox_core.panchang() field). Clicking
-           it still opens #timebox-modal for the full panchang/sky detail, exactly as the old icon
-           did -- dash_extras.js's render() keeps filling that modal body, just ALSO now fills
-           these inline spans on load rather than only once the modal is opened. -->
-      <button type="button" class="qm-timebox-box" id="timebox-btn" aria-label="Time, weather and Vedic calendar — click for more detail" title="Time · weather · Vedic calendar — click for more detail">
-        <span class="tb-inline-date" id="tb-inline-date">—</span>
-        <span class="tb-inline-time" id="tb-inline-time">—</span>
-        <span class="tb-inline-sun" id="tb-inline-sun">☉ —</span>
-        <span class="tb-inline-moon" id="tb-inline-moon">☾ —</span>
-      </button>
-      <button type="button" class="qm-btn qm-btn-ghost qm-logout-btn" id="logout-btn" data-i18n="logout">Logout</button>
+      <div class="qm-header-actions-bottom">
+        <!-- Time Box, expanded (2026-12-01, Dashboard Redesign Phase 1): was a bare clock icon
+             that only revealed anything on click; now shows the headline fields inline, always --
+             Day, Month, Year, Time, Sun Sign, Moon Sign (the new timebox_core.panchang() field).
+             Clicking it still opens #timebox-modal for the full panchang/sky detail, exactly as
+             the old icon did -- dash_extras.js's render() keeps filling that modal body, just
+             ALSO now fills these inline spans on load rather than only once the modal is opened. -->
+        <button type="button" class="qm-timebox-box" id="timebox-btn" aria-label="Time, weather and Vedic calendar — click for more detail" title="Time · weather · Vedic calendar — click for more detail">
+          <span class="tb-inline-date" id="tb-inline-date">—</span>
+          <span class="tb-inline-time" id="tb-inline-time">—</span>
+          <span class="tb-inline-sun" id="tb-inline-sun">☉ —</span>
+          <span class="tb-inline-moon" id="tb-inline-moon">☾ —</span>
+        </button>
+      </div>
     </nav>
   </header>
 

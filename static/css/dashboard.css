@@ -81,16 +81,24 @@ span.qm-help-trigger { display: inline-flex; flex: 0 0 auto; align-items: center
 .qm-help-icon:hover { background: var(--qm-saffron, #ff9933); }
 
 /* Item 6: dark chrome band -- visually separates nav "chrome" from the
-   light body content below it. Same slate as the Item 13/14/15 section
-   headers (#2A3441), reused here for consistency. */
+   light body content below it. Premium tab redesign (2026-12-01, Layout &
+   Flow fixes): the flat slab + thin gold-underline read as dull/hard to
+   read -- this now shares the EXACT same container recipe as the Public/
+   Global breadcrumb tabs' .qm-location-tabs-row (rounded dark bar, filled
+   gold-gradient active pill instead of an underline) so Personal, Public
+   and Global all look like one cohesive tab system, not three similar-but-
+   different ones. See .qm-ptab, just below .qm-dash-tab, for the matching
+   button-level styling. */
 .qm-dash-tabs {
   display: flex;
   width: 100%;
-  gap: 2px;
+  gap: 4px;
   margin-bottom: 20px;
   background: #2A3441;
   border: none;
-  border-radius: 10px;
+  border-radius: 12px;
+  padding: 5px;
+  box-shadow: 0 4px 14px rgba(10, 25, 41, 0.25);
   overflow: hidden;
 }
 .qm-dash-tab {
@@ -250,31 +258,33 @@ span.qm-help-trigger { display: inline-flex; flex: 0 0 auto; align-items: center
    the shared .qm-panel-tabs/.qm-panel-tab base rules stay untouched. */
 .qm-location-tabs-row {
   grid-column: 1 / -1;
-  gap: 2px;
+  gap: 4px;
   margin-bottom: 0;
   background: #2A3441;
   border: none;
-  border-radius: 10px;
-  overflow: hidden;
+  border-radius: 12px;
+  padding: 5px;
+  box-shadow: 0 4px 14px rgba(10, 25, 41, 0.25);
 }
 .qm-location-tabs-row .qm-panel-tab {
   font-size: 0.82rem;
-  padding: 13px 8px;
+  font-weight: 600;
+  padding: 11px 10px;
   border: none;
-  border-radius: 0;
-  border-bottom: 3px solid transparent;
+  border-radius: 8px;
   background: transparent;
-  color: rgba(255, 255, 255, 0.7);
+  color: rgba(255, 255, 255, 0.68);
+  transition: background 0.15s ease, color 0.15s ease;
 }
-.qm-location-tabs-row .qm-panel-tab:hover:not(:disabled) {
-  color: rgba(255, 255, 255, 0.9);
-  background: #354052;
+.qm-location-tabs-row .qm-panel-tab:hover:not(:disabled):not(.is-active) {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
 }
 .qm-location-tabs-row .qm-panel-tab.is-active {
-  background: transparent;
-  color: #FFD700;
-  font-weight: 600;
-  border-bottom-color: #FFD700;
+  background: linear-gradient(135deg, #ff8a1f, #ffd24a);
+  color: #1a1205;
+  font-weight: 700;
+  box-shadow: 0 3px 10px rgba(255, 153, 51, 0.35);
 }
 .qm-location-tabs-row .qm-panel-tab:disabled { opacity: 0.35; cursor: not-allowed; }
 
@@ -656,17 +666,26 @@ span.qm-help-trigger { display: inline-flex; flex: 0 0 auto; align-items: center
 }
 .dq-badge[hidden] { display: none; }
 
+/* ---- Header layout, 2nd pass (2026-12-01): Admin/Language/Notifications/Logout in one top-right
+   row, the Time Box in its own row directly below (still right-aligned) -- style.css's own
+   .qm-header-actions (a single flex row, shared sitewide by about.html/home.html/login.html's
+   much simpler header actions) is overridden here, scoped to dashboard.css so no other page is
+   affected. ---- */
+.qm-header-actions { flex-direction: column; align-items: flex-end; gap: 8px; }
+.qm-header-actions-top { display: flex; align-items: center; gap: 10px; }
+.qm-header-actions-bottom { display: flex; }
+
 /* ---- Time Box, expanded (2026-12-01, Dashboard Redesign Phase 1): headline fields always
    visible in the header, click still opens the full panchang/sky modal (#timebox-modal,
-   unchanged). Compact enough to sit among the other header actions without crowding them on a
-   narrower viewport -- the sign fields hide first, date/time last. ---- */
+   unchanged). Solid background (2nd pass, same day) now that it sits alone on its own row below
+   the other actions -- the original translucent gold tint read as floating/unanchored there. ---- */
 .qm-timebox-box {
   height: 30px; padding: 0 10px; border-radius: 999px; cursor: pointer;
-  border: 1.5px solid #B8860B; background: rgba(255, 210, 74, 0.18); color: var(--qm-gold-text);
+  border: 1.5px solid #B8860B; background: #2A3441; color: #FFD700;
   font: 700 0.72rem "Inter", system-ui, sans-serif; display: inline-flex; align-items: center; gap: 8px; line-height: 1;
   white-space: nowrap;
 }
-.qm-timebox-box:hover { background: rgba(255, 210, 74, 0.32); }
+.qm-timebox-box:hover { background: #354052; }
 @media (max-width: 900px) {
   .qm-timebox-box .tb-inline-sun, .qm-timebox-box .tb-inline-moon { display: none; }
 }
@@ -1361,10 +1380,14 @@ span.qm-help-trigger { display: inline-flex; flex: 0 0 auto; align-items: center
 .qm-myreports-list { list-style: none; margin: 8px 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
 
 /* Item 6: shares the .qm-dash-tabs dark chrome band as its container
-   (see templates/dashboard.html's #personal-top-tabs). */
-.qm-ptab { flex: 1; font-family: inherit; font-size: 0.85rem; padding: 14px 8px; text-align: center; border: none; background: transparent; color: rgba(255, 255, 255, 0.7); cursor: pointer; border-bottom: 3px solid transparent; transition: all 0.2s ease; }
-.qm-ptab:hover { color: rgba(255, 255, 255, 0.9); background: #354052; }
-.qm-ptab.is-active { background: transparent; color: #FFD700; font-weight: 600; border-bottom-color: #FFD700; }
+   (see templates/dashboard.html's #personal-top-tabs). Premium tab redesign
+   (2026-12-01): same filled gold-gradient pill + rounded-corner recipe as
+   .qm-location-tabs-row .qm-panel-tab (Public/Global), not just a visually
+   similar one -- same colors, same shadow, so Personal/Public/Global read
+   as one tab system site-wide. */
+.qm-ptab { flex: 1; font-family: inherit; font-size: 0.85rem; font-weight: 600; padding: 14px 8px; text-align: center; border: none; border-radius: 8px; background: transparent; color: rgba(255, 255, 255, 0.68); cursor: pointer; transition: background 0.15s ease, color 0.15s ease; }
+.qm-ptab:hover:not(.is-active) { color: #fff; background: rgba(255, 255, 255, 0.1); }
+.qm-ptab.is-active { background: linear-gradient(135deg, #ff8a1f, #ffd24a); color: #1a1205; font-weight: 700; box-shadow: 0 3px 10px rgba(255, 153, 51, 0.35); }
 
 /* Item 6: sits on top of the dark .bd-head band in group/chat modals */
 .dq-modal-back { position: absolute; top: 10px; left: 12px; padding: 6px 14px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.3); background: rgba(255, 255, 255, 0.08); color: #FFFFFF; font: 700 0.85rem "Inter", system-ui, sans-serif; cursor: pointer; z-index: 5; }
