@@ -1219,6 +1219,10 @@ re-confirmed against the code this session where practical:
     failure); and the dedicated
     `tests/test_election_winner_tally.py` (25/25 passing), which reproduces the exact real-database
     failure (a cycle tallied with zero votes on record) before proving it self-corrects.
+- **Q-Play's Games Engine does not exist** (§22.3) — `qplay_core.give_blessing()` is real, tested
+  transaction logic with no route or UI calling it anywhere; a `game_sessions` placeholder table
+  exists only so it has something to validate against. Building the actual game engine, wiring a
+  route to `give_blessing()`, and the Leaderboard UI are all unstarted.
 - **Qumanity Lok LLP is still in registration** — the IP has not yet been formally assigned;
   copyright assignment, trademark filing, and domain transfer are all gated on that completing.
 
@@ -2287,6 +2291,153 @@ status-driven object (its own TID Comments log, its own status bar and action bu
 Governance Channel, even though both are technically "location-scoped." Cases are fetched via
 their own `GET /api/cases/my-cases` call (`chat_core.list_my_conversations()` itself is untouched)
 and merged into the client-side conversation list by `dashboard.js`'s `loadConversations()`.
+
+---
+
+## 22. Q-Play: the Dashboard Ticker and Post-Lifecycle Redesign — November 2026
+
+Covers seven commits, built in this order: `816d2d2` (Phase 1, post lifecycle), `daeb211` (Phase
+2, announcements), `94c37c3` (Phase 3, Winners Archive), `a65f6de` (Phase 4, news module),
+`25f125e` (Phase 5, ribbon frontend), `8aac4fb` (Phase 7, dashboard wiring + tests), `60d8463`
+(Phase 6, Games placeholder + Qoin blessing — built last despite the lower number, at the
+owner's explicit sequencing). Design doc: `docs/dynamic_marquee_plan_2026_11_29.md` — written
+*after* reading this codebase's real schema, specifically to correct an earlier draft that would
+have duplicated `announcements_core.py`, `election_core.council_roster()`, and
+`election_core.member_guide()` from scratch. **Naming note, enforced throughout:** the word
+"marquee" does not appear anywhere in this feature's code, commits, or UI — see §9's own Religious
+Marquee history for why that word is retired in this codebase (a prior "Poems Marquee" feature was
+built, then removed entirely 2026-11-08 over a rights issue; "Q-Play" is a deliberately distinct
+name for a deliberately unrelated feature).
+
+**What it is.** A fixed-bottom ribbon (`templates/_qplay.html`, `static/css/qplay.css`,
+`static/js/qplay.js`), included once in `templates/dashboard.html`, that rotates three content
+streams: **Winners** (the village's own zodiac-election history), **News** (short-lived posted
+items), and **Announcements** (interrupts the other two on a timer, dismissible). It tracks the
+*member's own village* (from `present_location_struct`), not whichever level tab happens to be
+selected in the Public board widget elsewhere on the same page — a deliberate v1 scoping choice,
+since Winners is village-only anyway and "your own village's news" is a more stable concept than
+"whatever you're currently browsing." A member with no village (present outside the Indian
+sub-continent's village-depth data) simply gets no ribbon; `qplay.js` hides itself cleanly rather
+than erroring.
+
+### 22.1 The post lifecycle, redesigned
+
+`board_core.py`'s `settle()` (§9's existing elevation/threshold logic, otherwise untouched) now
+produces only two terminal public-board statuses instead of the old three:
+
+- **`returned_to_author`** (was `'removed'`; a zero score now also lands here, not just negative)
+  — taken off the public board, kept in the author's own private account
+  (`board_core.returned_posts()`, renamed from `removed_posts()`), and the author is notified by a
+  new Qmail system message (`qmail_core.send_system_message()`, sent from the same
+  `QM_ADMIN_PRIVATE_IDS`-derived sender `_admin_fallback_user_ids()` already used for council
+  addressing — there is no separate "System" account). A negative score still costs the author
+  individual "penalty" karma exactly as before; a zero score still costs nothing either way.
+- **`freeze`** (was `'frozen'` for a non-winner, `'elevated'` for a winner — both merged into this
+  one status). A post that clears `THRESHOLD[level]` still elevates exactly as before (a fresh
+  `'active'` copy opens at the next level, linked via the pre-existing `elevated_to` column) — but
+  the *original* post's own row now also becomes `'freeze'` rather than a separate `'elevated'`
+  status, so it stays visible on its own level's board (and in Q-Play) instead of disappearing
+  into a status nothing else reads. **`elevated_to` being set — not the status string — is now the
+  only signal that a post won.** `migrations/051_qplay_lifecycle.py` is a pure data migration (no
+  new columns) that remaps every existing row's old status string to the new one; three
+  diagnostic tools (`tools/simulate_lunar_year.py`, `verify_pipeline.py`, `verify_archive_writer.py`)
+  that seeded raw `'frozen'` rows were updated to match.
+
+### 22.2 New/extended modules
+
+- **`qplay_core.py`** (new). Two unrelated things share this one file: the **News** stream
+  (`qplay_news` table — `daily`/`weekly`/`monthly`/`yearly` items with real expiry windows
+  24h/7d/30d/365d, a 90-day "Recent" fallback when nothing is currently active, and a hard empty
+  feed — no placeholder row — when even that's empty; posting/editing restricted to Admin or an
+  active village council member, identical authority to `announcements_core.can_publish_
+  announcement()`, reused directly rather than re-derived); and **Qoin Blessing**
+  (`give_blessing()`, §22.3 below) plus the `build_payload()` function behind
+  `GET /api/qplay/<location_level>/<location_id>/payload` (the route has a `<location_level>`
+  segment the original spec's URL shape didn't — every function it calls needs one).
+- **`announcements_core.py`** (extended, not replaced). Four new columns on the existing
+  `announcements` table — `kind` (`'manual'` | `'election_auto'`), `zodiac_sign`, `gender_target`,
+  `expires_at` — plus one new function, `list_for_qplay()`, layered over the existing
+  `list_for_location()`: drops already-read rows (reusing that function's own `is_read`), drops
+  anything past `expires_at`, and for `election_auto` rows additionally requires the viewer's own
+  `user_zodiac.sun_sign` to match. A village's active election cycle gets its own `election_auto`
+  announcement created **lazily** (`election_core._ensure_election_announcement()`, called from
+  inside the existing `current_cycle_for_village()`) the first time anyone's page load sees that
+  cycle live — no new cron job; this codebase already prefers compute-on-read (there is exactly
+  one real scheduled job in the whole app, the midnight folder-export sync) and Q-Play follows
+  that same convention throughout.
+- **`election_core.council_roster_window()`** (new, thin wrapper over the existing
+  `council_roster()`). Returns exactly 24 entries (12 zodiac signs × Nayak/Nayika) for a village's
+  trailing 12 months, with an explicit `"no_election": true` placeholder for any sign/gender slot
+  with no winner in that window — never fewer than 24 entries. Exposed publicly (no login) at
+  `GET /api/village/<village_id>/winners-archive`, same visibility as the pre-existing
+  `/api/election/council`.
+
+### 22.3 Games: placeholder only, not yet wired to anything
+
+**No game engine exists.** The "Play Games" / "Leaderboard" buttons in `_qplay.html` are real
+markup, visibly disabled ("— Coming Soon"), with no backing logic. What *does* exist, written
+ahead of the engine so it has somewhere real to call: `qplay_core.give_blessing(conn,
+giver_user_id, balak_user_id, game_session_id)` — a tested, correct, but **completely unreachable**
+function. It transfers exactly 1 Qoin (= ₹1, confirmed from `wallet_core.py`'s own "1 Qoin = ₹1
+flat" design, not assumed) from giver to Balak via the existing `debit_qoins()`/`credit_qoins()`,
+after checking: same village (by `present_location_json`, both users); giver is not themselves a
+Balak (`id_generator.age_code()` computed fresh from their *current* age — not a value frozen at
+registration, so someone who ages out of the Balak bracket since registering is correctly no
+longer blocked); a `game_sessions` row (new, minimal placeholder table — just `id`,
+`balak_user_id`, `ended_at`; the real game engine is what will eventually populate it, nothing
+does yet) exists for that Balak and ended within the last 7 days; the Balak has received fewer
+than 10 blessings *from anyone* so far today (counted directly from `wallet_transactions`, since
+that table has no `type`/`kind` column of its own — only free-text `reason`, matched literally);
+and the giver holds at least 1 Qoin. **No route calls this function.** It is exercised only by
+`tests/test_qplay.py`. Wiring a real route to it is future-engine work, not done here.
+
+### 22.4 Verification
+
+No new test framework — same throwaway-DB-via-the-real-migration-pipeline convention as every
+other `tests/*.py` file. `tests/test_qplay.py` (new) covers the Phase 1 lifecycle transitions, the
+Phase 2 zodiac/gender announcement filter, the Phase 4 news expiry/fallback rules, and the Phase 6
+blessing checks (same-village, non-Balak, the 7-day window, the 10-blessing daily cap, and a
+0-Qoin giver) — 37 checks, all passing. Phases 3 and 5 were verified with throwaway scratch
+scripts during development (council archive edge cases; a real live-browser check of the ribbon's
+scroll animation, stream switching, and mobile layout) rather than folded into a committed test
+file — the same kind of gap §21 already flags for its own arc, not hidden here either.
+
+**Full suite re-run for this handover update, measured, not assumed:** `for f in tests/*.py; do
+python3 "$f" ...; done` across all **45** files in `tests/` — every file exited `0` (no failures),
+and a literal count of this project's own `"[PASS]"`/`"[FAIL]"` convention across all their
+combined output gives **2007 `[PASS]` lines, 0 `[FAIL]` lines**. (Not every test file necessarily
+uses that exact bracket convention for every internal check — the authoritative signal is the
+all-`0`-exit-codes result; the 2007/0 count is the finer-grained figure layered on top of it.)
+
+A real, production-affecting bug was caught and fixed during this arc, worth recording as a
+pattern: including `_qplay.html` in `dashboard.html` initially caused a `RecursionError` on every
+`/dashboard` load, because the comment at the top of `_qplay.html` demonstrated its own Jinja
+include syntax *literally*, inside an HTML comment — Jinja parses its own tags in the template
+source before HTML comments mean anything to it, so the file recursively included itself. Caught
+by the full-suite re-run (six unrelated tests failed on `/dashboard`), not by inspection. Any
+future template comment describing Jinja syntax should describe it in prose, never spell out the
+real delimiter characters.
+
+### 22.5 Known state of the concurrently-running homepage fork
+
+While this Q-Play arc was being built, a separate, linked Claude Code session ("Qumanity homepage
+and location selection") was working in this **same shared working directory** on an unrelated
+redesign (new Orbital Q logo, login page, and — most recently — dashboard i18n/dynamic location
+translation). For most of this arc its edits to `static/js/register.js`, `templates/register.html`,
+and `static/data/location_languages.json` sat modified-but-uncommitted alongside Q-Play's own
+in-progress work; every Q-Play commit staged its own named files only and left those three
+untouched. **They are no longer uncommitted** — that session committed them itself, bundled into
+`efc0e2a` (`feat(i18n): implement dashboard localization and dynamic location translation engine`),
+pushed before this handover section was written. Flagging the sequence here, not a still-open
+item: a future developer diffing `git log` around this period will see Q-Play's seven commits and
+the homepage fork's own commits (including `711c2d7`, the logo work, and `efc0e2a`) interleaved in
+one linear history, from two different sessions committing to the same branch in the same
+checkout — not a merge, not a conflict, just two agents taking turns on one working tree. Separately,
+and unrelated to the fork: this checkout also still has a substantial pile of **untracked** files
+from earlier, unrelated sessions (several `docs/*_2026_11_*.md` audit/design write-ups, a handful
+of one-off `scripts/*.py` location-data fixes, some `static/data/*.before_regen_*.json` backups) —
+never committed, never cleaned up, sitting in `git status` as `??`. None of them belong to Q-Play;
+listed here only so a future developer doesn't mistake them for in-progress Q-Play work.
 
 ---
 
