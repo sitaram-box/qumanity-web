@@ -1,7 +1,11 @@
 <!-- Q-Play (Phase 5, 2026-11-30): the bottom news-ribbon partial. Self-contained -- includes its
-     own stylesheet and script, so wiring this into a page (Phase 7) is a single
-     {% include '_qplay.html' %} with qplay_level/qplay_location_id already in that page's own
-     template context. Deliberately NOT the word "marquee" anywhere in this feature -- see
+     own stylesheet and script, so wiring this into a page (Phase 7) is a single Jinja include of
+     this file, with qplay_level/qplay_location_id already set in that page's own template
+     context. (The include directive itself is deliberately not spelled out literally in this
+     comment, not even its delimiter characters -- Jinja parses its own tags in the template
+     SOURCE before HTML comments mean anything to it, so writing the real syntax here, or even
+     just its opening/closing marks, would make this file include itself.)
+     Deliberately NOT the word "marquee" anywhere in this feature -- see
      docs/dynamic_marquee_plan_2026_11_29.md, Section 1 (the removed Poems Marquee). -->
 <link rel="stylesheet" href="{{ url_for('static', filename='css/qplay.css') }}" />
 <div class="qplay-ribbon" id="qplay-ribbon" role="region" aria-label="Q-Play"

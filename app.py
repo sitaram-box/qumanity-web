@@ -4435,6 +4435,14 @@ def dashboard():
         session.pop("user_id", None)
         return redirect(url_for("login"))
     all_langs = [l for g in ("common", "indian", "subcontinent") for l in _load_json(LANGUAGES_FILE)[g]]
+    # Q-Play (Phase 7, 2026-11-30): the ribbon tracks the member's own VILLAGE, not whichever
+    # level tab happens to be selected in the Public board widget below it -- News/Announcements/
+    # Winners are a property of a real place the member belongs to, not of whatever location
+    # they're currently browsing. Village-only (not "deepest available level") is a deliberate v1
+    # scoping choice: Winners is Village-only anyway, and a member with no village (outside the
+    # Indian sub-continent's village-depth data) simply gets no ribbon -- qplay.js already hides
+    # itself cleanly when data-location-id is empty.
+    qplay_location_id = (profile["present_location_struct"].get("village") or {}).get("id")
     # Gates the Test Cycle admin panel's markup at render time (2026-10-17) -- its DATA still
     # comes from /api/admin/test-cycle/panel (which re-checks _is_admin() itself), this only
     # decides whether the empty shell exists in the page at all for a non-admin viewer.
@@ -4446,6 +4454,7 @@ def dashboard():
     return render_template(
         "dashboard.html", profile=profile, all_languages=all_langs,
         is_admin=_is_admin(), is_admin_panel_user=_is_admin_panel_user(),
+        qplay_level="village", qplay_location_id=qplay_location_id,
     )
 
 
