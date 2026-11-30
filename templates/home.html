@@ -18,7 +18,7 @@
        can scope-override home.css's own tokens for body.hm only -- see cosmic.css's own header
        comment for why this never touches any other page. -->
   <link rel="stylesheet" href="{{ url_for('static', filename='css/cosmic.css') }}" />
-  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='images/logo-qumanity-icon.svg') }}" />
+  <link rel="icon" type="image/svg+xml" href="{{ static_versioned('images/logo-qumanity-icon.svg') }}" />
 </head>
 <body class="hm">
   <!-- Phase A cosmic particle field (static/js/cosmic.js) -- decorative only, aria-hidden, never
@@ -30,7 +30,7 @@
   <header class="hm-nav" id="hm-nav">
     <div class="hm-nav-inner">
       <a class="hm-brand" href="{{ logo_href }}" aria-label="Qumanity home">
-        <img src="{{ url_for('static', filename='images/logo-qumanity-lockup-dark.svg') }}" alt="Qumanity" />
+        <img src="{{ static_versioned('images/logo-qumanity-lockup-dark.svg') }}" alt="Qumanity" />
       </a>
       <nav class="hm-links" id="hm-links" aria-label="Primary">
         <a href="{{ url_for('about') }}#why" data-i18n="nav_vision">Vision</a>
@@ -75,7 +75,7 @@
                only wrapped and reflowed for the new two-column cosmic layout. -->
           <div class="qm-cosmic-hero-copy">
             <div class="hm-hero-wordmark" aria-hidden="true">
-              <img class="qm-hero-logo-lockup" src="{{ url_for('static', filename='images/logo-qumanity-lockup-dark.svg') }}" alt="" />
+              <img class="qm-hero-logo-lockup" src="{{ static_versioned('images/logo-qumanity-lockup-dark.svg') }}" alt="" />
             </div>
             <p class="hm-chip"><span class="hm-chip-dot"></span> <span data-i18n="hero_chip">Quantum&nbsp;+&nbsp;Humanity</span></p>
             <h1><span data-i18n="hero_title">One Humanity. Infinite Possibilities. Connected Communities.</span></h1>
@@ -124,7 +124,7 @@
 
             <div class="hm-signin-wrap qm-mandala-panel qm-glass-panel" id="hm-signin-slot">
               <div class="hm-panel hm-glass hm-signin-panel">
-                <div class="qm-mandala-badge"><img src="{{ url_for('static', filename='images/logo-qumanity-sm-dark.svg') }}" alt="Qumanity" width="56" height="56" /></div>
+                <div class="qm-mandala-badge"><img src="{{ static_versioned('images/logo-qumanity-sm-dark.svg') }}" alt="Qumanity" width="56" height="56" /></div>
                 <h3 class="hm-signin-title qm-mandala-title">Already a member? Sign in</h3>
                 <form id="hm-login-form" class="qm-form" novalidate>
                   <label class="qm-field">
@@ -469,7 +469,7 @@
   <footer class="hm-footer">
     <div class="hm-wrap hm-foot-grid">
       <div>
-        <a class="hm-brand" href="{{ logo_href }}"><img src="{{ url_for('static', filename='images/logo-qumanity-lockup-dark.svg') }}" alt="Qumanity" /></a>
+        <a class="hm-brand" href="{{ logo_href }}"><img src="{{ static_versioned('images/logo-qumanity-lockup-dark.svg') }}" alt="Qumanity" /></a>
         <p>Quantum + Humanity. One open record of people and places — kept honest, kept permanent.</p>
       </div>
       <div><h4>Explore</h4><a href="{{ url_for('about') }}#why">Vision</a><a href="{{ url_for('about') }}#triune">How it works</a><a href="{{ url_for('about') }}#punch">Governance</a><a href="{{ url_for('about') }}#qoins">Qoins</a><a href="{{ url_for('about') }}#roadmap">Roadmap</a><a href="{{ url_for('about') }}#services">Every module</a></div>

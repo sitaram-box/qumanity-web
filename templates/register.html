@@ -13,12 +13,12 @@
        only -- see cosmic.css's own header comment. The form's own action/method/field names/
        validation/consent logic below are completely untouched by this stylesheet. -->
   <link rel="stylesheet" href="{{ url_for('static', filename='css/cosmic.css') }}" />
-  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='images/logo-qumanity-icon.svg') }}" />
+  <link rel="icon" type="image/svg+xml" href="{{ static_versioned('images/logo-qumanity-icon.svg') }}" />
 </head>
 <body class="qm-cosmic-register" data-logo-nav="confirm-exit" data-allow-provisional-locations="{{ 'true' if allow_provisional_locations else 'false' }}">
   <header class="qm-header">
     <a href="{{ logo_href }}" style="display:contents">
-      <img class="qm-logo" src="{{ url_for('static', filename='images/logo-qumanity-sm.svg') }}" alt="Qumanity" />
+      <img class="qm-logo" src="{{ static_versioned('images/logo-qumanity-sm.svg') }}" alt="Qumanity" />
     </a>
     <div class="qm-header-text">
       <h1>Register</h1>

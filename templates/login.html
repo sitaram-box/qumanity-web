@@ -7,12 +7,12 @@
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
   <link rel="stylesheet" href="{{ url_for('static', filename='css/register.css') }}" />
   <link rel="stylesheet" href="{{ url_for('static', filename='css/cosmic.css') }}" />
-  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='images/logo-qumanity-icon.svg') }}" />
+  <link rel="icon" type="image/svg+xml" href="{{ static_versioned('images/logo-qumanity-icon.svg') }}" />
 </head>
 <body class="qm-cosmic-login">
   <header class="qm-header">
     <a href="{{ logo_href }}" style="display:contents" aria-label="Qumanity home">
-      <img class="qm-logo-lockup" src="{{ url_for('static', filename='images/logo-qumanity-lockup-dark.svg') }}" alt="Qumanity" />
+      <img class="qm-logo-lockup" src="{{ static_versioned('images/logo-qumanity-lockup-dark.svg') }}" alt="Qumanity" />
     </a>
   </header>
 

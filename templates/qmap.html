@@ -12,12 +12,12 @@
        register.html, india_map.html and location_select.html. Never a second Leaflet version. -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <link rel="stylesheet" href="{{ url_for('static', filename='css/qmap.css') }}" />
-  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='images/logo-qumanity-icon.svg') }}" />
+  <link rel="icon" type="image/svg+xml" href="{{ static_versioned('images/logo-qumanity-icon.svg') }}" />
 </head>
 <body class="qmap-body">
   <header class="qm-header">
     <a href="{{ logo_href }}" style="display:contents">
-      <img class="qm-logo" src="{{ url_for('static', filename='images/logo-qumanity-sm.svg') }}" alt="Qumanity" />
+      <img class="qm-logo" src="{{ static_versioned('images/logo-qumanity-sm.svg') }}" alt="Qumanity" />
     </a>
     <div class="qm-header-text">
       <h1>Qumanity</h1>

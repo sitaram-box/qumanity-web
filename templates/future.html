@@ -14,7 +14,7 @@
        using those tokens via var(), never a new/competing color system. -->
   <link rel="stylesheet" href="{{ url_for('static', filename='css/cosmic.css') }}" />
   <link rel="stylesheet" href="{{ url_for('static', filename='css/future.css') }}" />
-  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='images/logo-qumanity-icon.svg') }}" />
+  <link rel="icon" type="image/svg+xml" href="{{ static_versioned('images/logo-qumanity-icon.svg') }}" />
 </head>
 <body class="qmf-body">
 
@@ -34,7 +34,7 @@
   <a class="qmf-skip" id="qmf-skip" href="{{ url_for('login') }}">Skip — Go to Login</a>
 
   <a class="qmf-home-link" href="{{ url_for('index') }}" aria-label="Qumanity home">
-    <img src="{{ url_for('static', filename='images/logo-qumanity-sm.svg') }}" alt="" width="28" height="28" />
+    <img src="{{ static_versioned('images/logo-qumanity-sm.svg') }}" alt="" width="28" height="28" />
   </a>
 
   <!-- 2026-11-09 (content expansion, 4 -> 8 scenes): progress dots now one per scene, built from

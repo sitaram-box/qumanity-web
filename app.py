@@ -195,6 +195,22 @@ if os.environ.get("RAILWAY_ENVIRONMENT") and app.secret_key == _INSECURE_DEFAULT
 app.config["MAX_CONTENT_LENGTH"] = 3 * 1024 * 1024
 
 
+def static_versioned(filename: str) -> str:
+    """url_for('static', ...) plus a `?v=<mtime>` cache-buster, so a redeployed file (e.g. a
+    logo swap that reuses the old filename) gets a new URL automatically and browsers stop
+    serving their cached copy -- no manual version bump needed. Falls back to no query string
+    if the file can't be stat'd (e.g. missing in a given environment)."""
+    path = os.path.join(app.static_folder, filename)
+    try:
+        version = int(os.path.getmtime(path))
+    except OSError:
+        return url_for("static", filename=filename)
+    return url_for("static", filename=filename) + f"?v={version}"
+
+
+app.jinja_env.globals["static_versioned"] = static_versioned
+
+
 def login_required(view):
     @functools.wraps(view)
     def wrapped(*args, **kwargs):

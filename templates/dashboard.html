@@ -16,7 +16,7 @@
        body.qm-cosmic-dashboard only -- see cosmic.css's own header comment; this never touches
        Q-Map, QMail, or any other authenticated page that doesn't load this stylesheet. -->
   <link rel="stylesheet" href="{{ url_for('static', filename='css/cosmic.css') }}" />
-  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='images/logo-qumanity-icon.svg') }}" />
+  <link rel="icon" type="image/svg+xml" href="{{ static_versioned('images/logo-qumanity-icon.svg') }}" />
 </head>
 <body class="qm-cosmic-dashboard" data-logo-nav="dashboard-private">
   <header class="qm-header">

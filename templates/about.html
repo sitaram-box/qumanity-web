@@ -11,7 +11,7 @@
        Loaded last so it can scope-override about.css's own tokens for body.qm-about only -- see
        cosmic.css's own header comment; this never touches any page outside this authorized set. -->
   <link rel="stylesheet" href="{{ url_for('static', filename='css/cosmic.css') }}" />
-  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='images/logo-qumanity-icon.svg') }}" />
+  <link rel="icon" type="image/svg+xml" href="{{ static_versioned('images/logo-qumanity-icon.svg') }}" />
 </head>
 <body class="qm-about">
   <!-- Contextual Help System (2026-11-16): shown only when this page was reached via a dashboard
@@ -21,7 +21,7 @@
   <a href="#" class="ab-back-dashboard" id="ab-back-dashboard" hidden>← Back to Dashboard</a>
   <header class="qm-header qm-about-header">
     <a href="{{ logo_href }}" style="display:contents">
-      <img class="qm-logo" src="{{ url_for('static', filename='images/logo-qumanity-sm-dark.svg') }}" alt="Qumanity" />
+      <img class="qm-logo" src="{{ static_versioned('images/logo-qumanity-sm-dark.svg') }}" alt="Qumanity" />
     </a>
     <div class="qm-header-text">
       <h1>Qumanity</h1>
@@ -922,7 +922,7 @@
         <h2>The invitation</h2>
         <p class="ab-lead">The manuscripts describe what Qumanity intends to become. What exists today is the beginning of that. Thinkers, engineers, farmers, teachers, dreamers — there's a role here whether you want to build the next piece of this or simply register and take part in your own village. Nothing about this needs permission from anyone above you. What comes next depends on who shows up.</p>
         <figure class="ab-figure">
-          <img class="ab-mark" src="{{ url_for('static', filename='images/logo-qumanity-icon.svg') }}" alt="The Qumanity mark" width="86" height="86" />
+          <img class="ab-mark" src="{{ static_versioned('images/logo-qumanity-icon.svg') }}" alt="The Qumanity mark" width="86" height="86" />
         </figure>
       <details class="ab-collapse">
         <summary>Where this is going, and how to help</summary>
