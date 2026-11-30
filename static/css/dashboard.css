@@ -1,7 +1,31 @@
+/* ---- Header brand (2026-12-01, header fix): logo + a small "Dashboard" label stacked under it,
+   replacing the old side-by-side logo + gold "Qumanity" h1 + member-name p. ---- */
+.qm-dash-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  text-decoration: none;
+}
+.qm-dash-header-logo { height: 72px; width: auto; display: block; }
+.qm-dash-brand-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--qm-header-text-dim);
+}
+@media (max-width: 720px) {
+  .qm-dash-header-logo { height: 48px; }
+}
+
 .qm-dashboard-main {
-  max-width: 2000px;
-  margin: 0 auto;
-  padding: 24px clamp(20px, 3.2vw, 64px) 60px;
+  /* flex: 1 (2026-12-01): .qm-dash-shell's only remaining child since the rail was removed --
+     explicit, rather than relying on shrink-to-fit sizing, so it reliably fills the full width
+     now that there's no 72px sibling to size against. */
+  flex: 1;
+  min-width: 0;
+  padding: 24px clamp(20px, 3.2vw, 64px) 100px;
 }
 
 /* ---- Contextual Help System (2026-11-16): a small "?" that appears on hover over a widget,
@@ -603,6 +627,24 @@ span.qm-help-trigger { display: inline-flex; flex: 0 0 auto; align-items: center
   border: 2px solid var(--qm-panel-bg);
 }
 .dq-badge[hidden] { display: none; }
+
+/* ---- Time Box, expanded (2026-12-01, Dashboard Redesign Phase 1): headline fields always
+   visible in the header, click still opens the full panchang/sky modal (#timebox-modal,
+   unchanged). Compact enough to sit among the other header actions without crowding them on a
+   narrower viewport -- the sign fields hide first, date/time last. ---- */
+.qm-timebox-box {
+  height: 30px; padding: 0 10px; border-radius: 999px; cursor: pointer;
+  border: 1.5px solid #B8860B; background: rgba(255, 210, 74, 0.18); color: var(--qm-gold-text);
+  font: 700 0.72rem "Inter", system-ui, sans-serif; display: inline-flex; align-items: center; gap: 8px; line-height: 1;
+  white-space: nowrap;
+}
+.qm-timebox-box:hover { background: rgba(255, 210, 74, 0.32); }
+@media (max-width: 900px) {
+  .qm-timebox-box .tb-inline-sun, .qm-timebox-box .tb-inline-moon { display: none; }
+}
+@media (max-width: 680px) {
+  .qm-timebox-box .tb-inline-date { display: none; }
+}
 .dq-menu {
   position: absolute; right: 0; top: calc(100% + 8px); z-index: 60; min-width: 190px; margin: 0; padding: 6px; list-style: none;
   background: var(--qm-panel-bg); border: 1px solid rgba(201, 150, 12, 0.4); border-radius: 14px; box-shadow: 0 16px 40px rgba(10, 25, 41, 0.22);
@@ -867,8 +909,6 @@ span.qm-help-trigger { display: inline-flex; flex: 0 0 auto; align-items: center
 .qp-bar { height: 6px; margin-top: 6px; border-radius: 3px; background: rgba(10, 25, 41, 0.08); overflow: hidden; } .qp-bar i { display: block; height: 100%; background: linear-gradient(90deg, #ff8a1f, #ffd24a); }
 
 @media (max-width: 720px) {
-  .qm-logo { height: 42px; width: 42px; }
-  .qm-header-text h1 { font-size: 1.05rem; margin: 0; }
   .qm-header-actions .qm-btn { padding: 6px 10px; font-size: 0.8rem; }
   /* 2026-11-08: .qm-logout-btn's own margin-left: 4px (desktop-only breathing room from the
      icon-button cluster) is exactly the width that pushed the header into horizontal overflow
@@ -1414,12 +1454,14 @@ span.qm-help-trigger { display: inline-flex; flex: 0 0 auto; align-items: center
    that hides/shows .bd elements one at a time within an already-visible container. */
 .qm-dock-panel .bd[hidden] { display: none; }
 
-/* ==================== Chat-as-Dashboard Phase 2 Step 2 (2026-11-24) ====================
-   The far-left icon rail (replacing the old horizontal .qm-dash-tabs bar) and the Home tab's
-   Unified Chat shell, promoted verbatim from the retired standalone /chat page's own chat.css
-   (minus that page's own icon rail -- .qm-dash-rail below replaces it; see dashboard.js's own
-   comment on why). Reuses style.css's --qm-navy/--qm-gold/--qm-saffron/--qm-border/--qm-panel-bg/
-   --qm-text-dim tokens, same as the retired file did -- no new color tokens. */
+/* ==================== Chat-as-Dashboard Phase 2 Step 2 (2026-11-24), restructured by the
+   Dashboard Redesign Phase 1 (2026-12-01) ====================
+   The far-left icon rail is gone -- its 4 location tabs are now .qm-bottom-nav (fixed, full-width,
+   below); the Unified Chat shell (.qm-chat-dash-shell, promoted verbatim from the retired
+   standalone /chat page's own chat.css) is no longer one of the switchable panels -- it's a fixed
+   overlay now, opened only by QMOpenHomeChat(), see its own rule further below. Reuses style.css's
+   --qm-navy/--qm-gold/--qm-saffron/--qm-border/--qm-panel-bg/--qm-text-dim tokens, same as the
+   retired file did -- no new color tokens. */
 
 /* The browser's own UA stylesheet rule for [hidden] (display: none) ties in specificity with any
    single-class author rule below (e.g. .qm-chat-feed-active { display: flex }), and author rules
@@ -1434,25 +1476,19 @@ span.qm-help-trigger { display: inline-flex; flex: 0 0 auto; align-items: center
   min-height: calc(100vh - var(--qm-header-h, 72px));
 }
 
-/* ---- Far-left icon rail ---- */
-.qm-dash-rail {
+/* ---- Bottom navigation: Private/Personal/Public/Global (2026-12-01) ---- */
+.qm-bottom-nav {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  z-index: 140;
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-  width: 72px;
-  flex: 0 0 72px;
-  padding: 14px 0;
   background: var(--qm-navy);
-  min-height: calc(100vh - var(--qm-header-h, 72px));
-  position: sticky;
-  top: var(--qm-header-h, 72px);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 -6px 20px rgba(10, 25, 41, 0.3);
 }
-.qm-dash-rail-btn {
-  width: 52px;
-  height: 52px;
+.qm-bottom-nav-btn {
+  flex: 1;
   border: none;
-  border-radius: 10px;
   background: transparent;
   color: rgba(255, 255, 255, 0.65);
   cursor: pointer;
@@ -1461,28 +1497,47 @@ span.qm-help-trigger { display: inline-flex; flex: 0 0 auto; align-items: center
   align-items: center;
   justify-content: center;
   gap: 2px;
+  padding: 8px 0 10px;
   font: inherit;
-  text-decoration: none;
 }
-.qm-dash-rail-btn span { font-size: 1.15rem; }
-.qm-dash-rail-btn small { font-size: 0.6rem; font-weight: 600; letter-spacing: 0.02em; }
-.qm-dash-rail-btn:hover { background: rgba(255, 255, 255, 0.08); color: #fff; }
-.qm-dash-rail-btn.is-active { background: rgba(255, 210, 74, 0.16); color: var(--qm-gold); }
-/* .qm-dash-rail-spacer and .qm-dash-rail-pop (the bottom icon cluster's own flyout-positioning
-   rules) were removed 2026-11-25 along with the markup they styled -- Language/Notifications/
-   Timebox/Logout moved back to the header's .qm-header-actions (its own long-standing dq-dot/
-   dq-pop/.dq-menu rules, elsewhere in this file, cover them unchanged), and Settings was dropped
-   outright. The rail is now ONLY the 5 nav buttons above. */
+.qm-bottom-nav-btn span { font-size: 1.25rem; }
+.qm-bottom-nav-btn small { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.02em; }
+.qm-bottom-nav-btn:hover { background: rgba(255, 255, 255, 0.08); color: #fff; }
+.qm-bottom-nav-btn.is-active { background: rgba(255, 210, 74, 0.16); color: var(--qm-gold); }
 
-/* ---- The Home tab: Unified Chat (list pane + feed; the rail above replaces chat.html's own) --- */
+/* ---- The Admin button, moved from a bottom-left FAB into the header (2026-12-01) ---- */
+.qm-admin-header-btn { white-space: nowrap; }
+
+/* ---- Universal Inbox overlay (2026-12-01): QMOpenHomeChat() un-hides this + the backdrop below
+   instead of switching to a "home" tab that no longer exists. Fixed, centered, capped size rather
+   than the old full-panel layout -- the chat shell's own internal grid/scroll is unchanged. ---- */
+.qm-home-overlay-backdrop {
+  position: fixed; inset: 0; z-index: 180;
+  background: rgba(10, 16, 28, 0.6);
+}
 .qm-chat-dash-shell {
+  position: fixed;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 181;
+  width: min(1100px, 94vw);
   display: grid;
   grid-template-columns: 320px 1fr;
-  height: calc(100vh - var(--qm-header-h, 72px) - 48px);
-  min-height: 520px;
+  height: min(calc(100vh - 64px), 720px);
+  min-height: 420px;
   background: var(--qm-navy);
   border-radius: 14px;
   overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+}
+.qm-home-overlay-close {
+  position: absolute; top: 10px; right: 10px; z-index: 5;
+  width: 32px; height: 32px; border-radius: 50%; border: none;
+  background: rgba(255, 255, 255, 0.12); color: #fff; font-size: 1rem; cursor: pointer;
+}
+.qm-home-overlay-close:hover { background: rgba(255, 255, 255, 0.22); }
+@media (max-width: 760px) {
+  .qm-chat-dash-shell { width: 100vw; height: 100vh; max-height: none; top: 0; left: 0; transform: none; border-radius: 0; }
 }
 
 .qm-chat-list-pane {

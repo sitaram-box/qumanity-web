@@ -20,19 +20,26 @@
 </head>
 <body class="qm-cosmic-dashboard" data-logo-nav="dashboard-private">
   <header class="qm-header">
-    <a href="{{ logo_href }}" style="display:contents">
+    <!-- Header fix (2026-12-01, Dashboard Redesign Phase 1): the old .qm-header-text block (a
+         gold "Qumanity" h1 + the member's own name as a <p>) duplicated what the lockup SVG
+         already says and read as visual clutter once the logo was enlarged -- removed outright,
+         not relocated. The lockup itself needed its own sizing rule (.qm-dash-header-logo, in
+         dashboard.css) rather than the shared .qm-logo class, which forces a 60x60 SQUARE box --
+         fine for the icon-only mark elsewhere, but it squished this wide (660x240) wordmark SVG
+         down to an illegibly tiny, distorted image. -->
+    <a href="{{ logo_href }}" class="qm-dash-brand">
       {% include "partials/_logo_inline.html" %}
+      <small class="qm-dash-brand-label" data-i18n="dashboard">Dashboard</small>
     </a>
-    <div class="qm-header-text">
-      <h1 data-i18n="dashboard">Qumanity</h1>
-      <p>{{ profile.name }}</p>
-    </div>
     <!-- Language/Notifications/Timebox/Logout (2026-11-25): restored here from the rail's bottom
          cluster, where Task 1 of the rail-refinement pass put them only a day earlier -- same ids,
          same working dash_extras.js/i18n.js logic, never rebuilt. Settings is NOT restored: it has
          always lived inside the Private panel's own pv-settings card, and the rail's dedicated
          gear shortcut to it is removed outright per that same pass, not relocated. -->
     <nav class="qm-header-actions">
+      {% if is_admin_panel_user %}
+      <button type="button" class="qm-btn qm-btn-ghost qm-admin-header-btn" id="qm-explorer-fab" title="Explore locations">Admin</button>
+      {% endif %}
       <div class="dq-pop" id="ui-lang-wrap">
         <button type="button" class="dq-dot dq-dot-lang" id="ui-lang-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Language" title="Change language"></button>
         <ul class="dq-menu" id="ui-lang-menu" role="listbox" hidden></ul>
@@ -64,53 +71,45 @@
           </div>
         </div>
       </div>
-      <button type="button" class="dq-dot dq-dot-icon" id="timebox-btn" aria-label="Time, weather and Vedic calendar" title="Time · weather · Vedic calendar">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      <!-- Time Box, expanded (2026-12-01, Dashboard Redesign Phase 1): was a bare clock icon that
+           only revealed anything on click; now shows the headline fields inline, always -- Day,
+           Month, Year, Time, Sun Sign, Moon Sign (the new timebox_core.panchang() field). Clicking
+           it still opens #timebox-modal for the full panchang/sky detail, exactly as the old icon
+           did -- dash_extras.js's render() keeps filling that modal body, just ALSO now fills
+           these inline spans on load rather than only once the modal is opened. -->
+      <button type="button" class="qm-timebox-box" id="timebox-btn" aria-label="Time, weather and Vedic calendar — click for more detail" title="Time · weather · Vedic calendar — click for more detail">
+        <span class="tb-inline-date" id="tb-inline-date">—</span>
+        <span class="tb-inline-time" id="tb-inline-time">—</span>
+        <span class="tb-inline-sun" id="tb-inline-sun">☉ —</span>
+        <span class="tb-inline-moon" id="tb-inline-moon">☾ —</span>
       </button>
       <button type="button" class="qm-btn qm-btn-ghost qm-logout-btn" id="logout-btn" data-i18n="logout">Logout</button>
     </nav>
   </header>
 
-  <!-- Chat-as-Dashboard Phase 2 Step 2 (2026-11-24): the far-left icon rail. The 5 main icons
-       reuse the SAME qm-dash-tab/data-tab class+attribute the old horizontal tab bar used --
-       dashboard.js's own tab-switch block (the `panels` map, below in that file) is UNCHANGED,
-       just restyled vertical; "home" is the one new tab value, added to that map. Rail-refinement
-       pass (2026-11-25): Notifications/Settings/Logout/Language/Timebox, briefly relocated here,
-       are gone again -- Language/Notifications/Timebox/Logout moved back to the header above
-       (same ids), and the Settings shortcut is dropped outright (Settings has always lived inside
-       the Private panel's own pv-settings card). The rail is now ONLY the 5 nav icons. The header
-       itself stays (logo + title only, now also the 4 action icons again) rather than being
-       removed outright: multiview.js's measureDockOffsets() measures .qm-header's own height for
-       its admin-only full-screen board dock, and leaving a real, similarly-sized header in place is
-       lower-risk than relying on that function's fallback default for every admin session. -->
+  <!-- Dashboard Redesign Phase 1 (2026-12-01): the far-left icon rail from the Chat-as-Dashboard
+       pass (2026-11-24) is retired -- its 4 location tabs (Private/Personal/Public/Global) moved
+       to a fixed bottom nav spanning the full screen width (markup just after .qm-dash-shell
+       closes, below), and "Home" (the Universal Inbox) is no longer a nav destination at all --
+       see #qm-dash-home's own updated comment for what replaced it. Same qm-dash-tab/data-tab
+       class+attribute the bottom nav buttons now carry -- dashboard.js's tab-switch block (the
+       `panels` map) needed NO changes, since it only ever queries by class/attribute, never DOM
+       position. Private is the new default-active panel (no "home" destination to default to
+       any more). -->
   <div class="qm-dash-shell">
-    <nav class="qm-dash-rail" aria-label="Dashboard navigation">
-      <button class="qm-dash-tab qm-dash-rail-btn is-active" data-tab="home" type="button" title="Home">
-        <span aria-hidden="true">🏠</span><small>Home</small>
-      </button>
-      <button class="qm-dash-tab qm-dash-rail-btn" data-tab="private" type="button" title="Private">
-        <span aria-hidden="true">👤</span><small data-i18n="tab_private">Private</small>
-      </button>
-      <button class="qm-dash-tab qm-dash-rail-btn" data-tab="personal" type="button" title="Personal">
-        <span aria-hidden="true">❤️</span><small data-i18n="tab_personal">Personal</small>
-      </button>
-      {% if not profile.is_global_account %}
-      <button class="qm-dash-tab qm-dash-rail-btn" data-tab="public" type="button" title="Public">
-        <span aria-hidden="true">🏘️</span><small data-i18n="tab_public">Public</small>
-      </button>
-      {% endif %}
-      <button class="qm-dash-tab qm-dash-rail-btn" data-tab="global" type="button" title="Global">
-        <span aria-hidden="true">🌍</span><small data-i18n="tab_global">Global</small>
-      </button>
-    </nav>
-
   <main class="qm-dashboard-main">
-    <!-- The new Home tab (2026-11-24): the Teams-style unified inbox, promoted from the
-         standalone /chat page (now retired -- see app.py's own redirect). Reuses chat.js/
-         chat.css's list+feed markup verbatim, MINUS that page's own icon rail -- this dashboard's
-         new rail (above) replaces it; chat.html's rail was always non-functional placeholders
-         for exactly this page anyway (see its own module docstring). -->
-    <section class="qm-dash-panel qm-chat-dash-shell is-active" id="qm-dash-home">
+    <!-- The Universal Inbox (2026-11-24, originally "Home"; turned into a contextual overlay in
+         the Dashboard Redesign Phase 1, 2026-12-01): promoted from the standalone /chat page (now
+         retired -- see app.py's own redirect). Reuses chat.js's list+feed markup verbatim. It is
+         no longer a 5th nav tab (nothing defaults to showing it, and there's no standing button
+         for it) -- every "Open Chat" action anywhere in the app (Friend/Business/Custom Groups,
+         Family Tree units, Village Local-Area groups, Governance Channels) already goes through
+         the single QMOpenHomeChat(kind, id, title) function (dashboard.js), which now opens this
+         panel as a fixed overlay on top of whichever timeline is active, with the backdrop
+         (#qm-home-overlay-backdrop, just after .qm-dash-shell closes below) and the close button
+         just below both dismissing it -- no other call site needed to change. -->
+    <section class="qm-dash-panel qm-chat-dash-shell" id="qm-dash-home" hidden>
+      <button type="button" class="qm-home-overlay-close" id="qm-home-overlay-close" aria-label="Close">✕</button>
       <section class="qm-chat-list-pane">
         <div class="qm-chat-list-header">
           <h1>Chat</h1>
@@ -1063,6 +1062,28 @@
   </main>
   </div>
 
+  <nav class="qm-bottom-nav" aria-label="Timelines">
+    <button class="qm-dash-tab qm-bottom-nav-btn is-active" data-tab="private" type="button" title="Private">
+      <span aria-hidden="true">👤</span><small data-i18n="tab_private">Private</small>
+    </button>
+    <button class="qm-dash-tab qm-bottom-nav-btn" data-tab="personal" type="button" title="Personal">
+      <span aria-hidden="true">❤️</span><small data-i18n="tab_personal">Personal</small>
+    </button>
+    {% if not profile.is_global_account %}
+    <button class="qm-dash-tab qm-bottom-nav-btn" data-tab="public" type="button" title="Public">
+      <span aria-hidden="true">🏘️</span><small data-i18n="tab_public">Public</small>
+    </button>
+    {% endif %}
+    <button class="qm-dash-tab qm-bottom-nav-btn" data-tab="global" type="button" title="Global">
+      <span aria-hidden="true">🌍</span><small data-i18n="tab_global">Global</small>
+    </button>
+  </nav>
+
+  <!-- Universal Inbox overlay backdrop (Dashboard Redesign Phase 1, 2026-12-01): shown/hidden in
+       lockstep with #qm-dash-home by QMOpenHomeChat()/the new close button, clicking it closes the
+       overlay the same as the close button does. -->
+  <div class="qm-home-overlay-backdrop" id="qm-home-overlay-backdrop" hidden></div>
+
   <div class="qm-chat-members-overlay" id="qm-chat-members-overlay" hidden>
     <div class="qm-chat-members-panel">
       <div class="qm-chat-members-head">
@@ -1074,13 +1095,13 @@
   </div>
 
   {% if is_admin_panel_user %}
-  <!-- 2026-10-28 (Hierarchical Explorer redesign): replaces the old top-level Admin/Multi-View
-       tabs with one floating action button, gated by the SAME is_admin_panel_user context var
-       those tabs used -- Founder ("global" scope) or a currently-serving council head ("limited"
-       scope, zodiac-month-windowed, re-checked fresh by GET /api/admin/viewable-locations every
-       time this opens, never cached across the session). -->
-  <button type="button" class="qm-explorer-fab" id="qm-explorer-fab" title="Explore locations">🗺️</button>
-
+  <!-- 2026-10-28 (Hierarchical Explorer redesign): the trigger button itself moved into the header
+       (.qm-header-actions, next to the language selector) in the Dashboard Redesign Phase 1
+       (2026-12-01) -- was a floating action button at the bottom-left corner before that. Gated on
+       the SAME is_admin_panel_user context var -- Founder ("global" scope) or a currently-serving
+       council head ("limited" scope, zodiac-month-windowed, re-checked fresh by
+       GET /api/admin/viewable-locations every time this opens, never cached across the session).
+       Only the modal lives here now; the button is above, in the header. -->
   <div class="dq-modal qm-explorer-modal" id="qm-explorer-modal" hidden role="dialog" aria-modal="true">
     <div class="dq-modal-box dq-modal-wide">
       <button type="button" class="dq-modal-back" data-close aria-label="Close" title="Close">← Close</button>

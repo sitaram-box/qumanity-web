@@ -15,15 +15,23 @@
 
   var tabs = Array.prototype.slice.call(document.querySelectorAll(".qm-dash-tab"));
   var panels = {
-    // "home" (2026-11-24, Chat-as-Dashboard Phase 2 Step 2): the only new entry -- everything
-    // else in this map, and the click-handling loop below it, is unchanged from the old
-    // horizontal tab bar.
+    // "home" (2026-11-24, Chat-as-Dashboard Phase 2 Step 2; turned into the Universal Inbox
+    // overlay by the Dashboard Redesign Phase 1, 2026-12-01): no tab button targets this key any
+    // more (there's no `.qm-dash-tab[data-tab="home"]` left in the DOM), so the click loop below
+    // never SHOWS it -- it only ever hides it, same as every other panel, whenever a real tab is
+    // clicked. Showing it is QMOpenHomeChat()'s job now, further down this file.
     home: document.getElementById("qm-dash-home"),
     private: document.getElementById("qm-dash-private"),
     personal: document.getElementById("qm-dash-personal"),
     public: document.getElementById("qm-dash-public"),
     global: document.getElementById("qm-dash-global"),
   };
+  var homeOverlayBackdrop = document.getElementById("qm-home-overlay-backdrop");
+
+  function closeHomeOverlay() {
+    if (panels.home) panels.home.hidden = true;
+    if (homeOverlayBackdrop) homeOverlayBackdrop.hidden = true;
+  }
 
   tabs.forEach(function (tab) {
     tab.addEventListener("click", function () {
@@ -33,8 +41,13 @@
         var panel = panels[key];
         if (panel) panel.hidden = key !== name;
       });
+      closeHomeOverlay();
     });
   });
+
+  var homeOverlayCloseBtn = document.getElementById("qm-home-overlay-close");
+  if (homeOverlayCloseBtn) homeOverlayCloseBtn.addEventListener("click", closeHomeOverlay);
+  if (homeOverlayBackdrop) homeOverlayBackdrop.addEventListener("click", closeHomeOverlay);
 
   // Deep link from elsewhere (logo_nav.js's "dashboard-private" mode lands here via
   // /dashboard#private) -- reuses the exact same click handler above rather than duplicating the
@@ -468,11 +481,12 @@
   // same pass generalizes it to every group/channel type -- social.js's Friend/Business/Custom
   // group rows and 1:1 rows, board.js's subgroup "Open chat" button). Every one of these used to
   // open a second, local chat surface of its own -- now all retired -- instead of the one real
-  // Unified Chat feed on the Home tab. Switches to Home (clicking the rail button, not a second
-  // copy of the panel-switch logic above) and opens that exact conversation once the list has it.
-  // chatState.conversations is almost always already populated (loadConversations() below runs on
-  // page load regardless of which rail tab is active) -- the re-fetch is only a fallback for the
-  // rare case a conversation's very first message was just sent and hasn't been aggregated yet.
+  // Unified Chat feed. Opens it as a fixed overlay on top of whichever timeline is currently
+  // active (Dashboard Redesign Phase 1, 2026-12-01) -- there's no "home" tab to click any more --
+  // and opens that exact conversation once the list has it. chatState.conversations is almost
+  // always already populated (loadConversations() below runs on page load regardless of which
+  // timeline is active) -- the re-fetch is only a fallback for the rare case a conversation's
+  // very first message was just sent and hasn't been aggregated yet.
   //
   // `title` (optional): used ONLY if chat_core.list_my_conversations() doesn't surface this
   // conversation for THIS user at all -- e.g. the Founder/an admin opening a Governance Channel
@@ -480,8 +494,8 @@
   // aggregator's membership-based query doesn't list. Builds a minimal synthetic row so Open Chat
   // still works for them, exactly as it did before this pass routed it through Home.
   window.QMOpenHomeChat = function (kind, id, title) {
-    var homeTab = document.querySelector('.qm-dash-tab[data-tab="home"]');
-    if (homeTab) homeTab.click();
+    if (panels.home) panels.home.hidden = false;
+    if (homeOverlayBackdrop) homeOverlayBackdrop.hidden = false;
     function tryOpen() {
       var match = chatState.conversations.filter(function (x) { return x.kind === kind && x.id === id; })[0];
       if (match) { openConversation(match); return true; }

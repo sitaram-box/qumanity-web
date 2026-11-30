@@ -93,6 +93,11 @@ def panchang(now_utc: dt.datetime, tz: ZoneInfo):
         "tithi": f"{paksha} {tithi}", "vaar": VAAR[now_utc.astimezone(tz).weekday()],
         "nakshatra": f"{NAKSHATRAS[nak_i]} (pada {pada})",
         "chandra_maas": f"{maas} ({paksha} paksha)", "surya_maas": f"{RASHI[int(sun // 30)]} ({SIGNS[int(sun // 30)]})",
+        # Moon sign (2026-12-01, Dashboard Redesign Phase 1): same RASHI/SIGNS lookup already used
+        # for the Sun above, against the `moon` longitude this function already computes for the
+        # tithi/nakshatra math -- no new astronomical calculation, just a name for a value that was
+        # already here.
+        "chandra_rashi": f"{RASHI[int(moon // 30)]} ({SIGNS[int(moon // 30)]})",
     }
 
 

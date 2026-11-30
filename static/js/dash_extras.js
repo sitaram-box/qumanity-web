@@ -616,8 +616,25 @@
     } catch (e) { c.textContent = tData.time; }
   }
 
+  // Headline fields, always visible in the header (2026-12-01, Dashboard Redesign Phase 1) --
+  // Present Day/Month/Year come straight from d.date (already "Weekday, DD Month YYYY"), Time
+  // from d.time, Sun/Moon Sign from panchang's surya_maas/chandra_rashi ("Rashi (Sign)" -- just
+  // the bracketed Sign half is shown here, the fuller Rashi name stays in the modal's own tiles).
+  function signOnly(rashiAndSign) {
+    var m = /\(([^)]+)\)/.exec(rashiAndSign || "");
+    return m ? m[1] : (rashiAndSign || "—");
+  }
+  function renderInline(d) {
+    var dateEl = $("tb-inline-date"), timeEl = $("tb-inline-time"), sunEl = $("tb-inline-sun"), moonEl = $("tb-inline-moon");
+    if (dateEl) dateEl.textContent = d.date;
+    if (timeEl) timeEl.textContent = d.time;
+    if (sunEl) sunEl.textContent = "☉ " + signOnly(d.panchang.surya_maas);
+    if (moonEl) moonEl.textContent = "☾ " + signOnly(d.panchang.chandra_rashi);
+  }
+
   function render(d) {
     tData = d; tBody.innerHTML = "";
+    renderInline(d);
     var top = el("div", "tb-clock");
     var big = el("span", "tb-time", d.time); big.id = "tb-clock-time"; top.appendChild(big);
     top.appendChild(el("span", "", d.date));
@@ -630,7 +647,7 @@
 
     tBody.appendChild(el("div", "tb-sec", "Vedic calendar"));
     var p = d.panchang, vr = el("div", "tb-row");
-    [["Tithi", p.tithi], ["Vaar", p.vaar], ["Nakshatra", p.nakshatra], ["Chandra Maas", p.chandra_maas], ["Surya Maas", p.surya_maas]].forEach(function (x) { vr.appendChild(tile(x[0], x[1])); });
+    [["Tithi", p.tithi], ["Vaar", p.vaar], ["Nakshatra", p.nakshatra], ["Chandra Maas", p.chandra_maas], ["Surya Maas", p.surya_maas], ["Chandra Rashi", p.chandra_rashi]].forEach(function (x) { vr.appendChild(tile(x[0], x[1])); });
     tBody.appendChild(vr);
 
     tBody.appendChild(el("div", "tb-sec", "Planets today · 12 houses (rising sign " + d.sky.ascendant + ")"));
@@ -654,11 +671,20 @@
     clock(); clearInterval(timer); timer = setInterval(clock, 1000);
   }
 
-  if (tBtn) tBtn.addEventListener("click", function () {
-    openModal(tModal);
-    fetch("/api/timebox").then(function (r) { if (!r.ok) throw new Error(); return r.json(); }).then(render)
-      .catch(function () { tBody.innerHTML = ""; tBody.appendChild(el("p", "qm-dash-empty", "Could not load the time-box right now.")); });
-  });
+  function loadTimebox() {
+    return fetch("/api/timebox").then(function (r) { if (!r.ok) throw new Error(); return r.json(); }).then(render)
+      .catch(function () { if (tBody) { tBody.innerHTML = ""; tBody.appendChild(el("p", "qm-dash-empty", "Could not load the time-box right now.")); } });
+  }
+  if (tBtn) {
+    // Loaded immediately (2026-12-01, Dashboard Redesign Phase 1), not only on click, so the
+    // header's inline Day/Month/Year/Time/Sun/Moon fields are populated right away rather than
+    // staying at "—" until someone opens the modal.
+    loadTimebox();
+    tBtn.addEventListener("click", function () {
+      openModal(tModal);
+      if (!tData) loadTimebox();
+    });
+  }
   tModal.addEventListener("click", function () { if (tModal.hidden) clearInterval(timer); });
 
   // ---- Item 9: My Reports (Private tab) ----
