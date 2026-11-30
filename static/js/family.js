@@ -156,6 +156,12 @@
       if (e.target.closest('[data-ptab="family"]')) refreshFamilyPanel();
     });
   }
+  // Family Tree is now the default/left-most Personal sub-tab (2026-12-01, Dashboard Redesign
+  // Phase 2), server-rendered already active rather than reached by a click -- the click-driven
+  // refresh above never fires for it on a fresh page load, so load it once here too, matching
+  // whatever the server actually rendered as active (never hardcoded), in case a future change
+  // moves the default again.
+  if (topTabs && topTabs.querySelector('[data-ptab="family"].is-active')) refreshFamilyPanel();
 
   // ---- Start / reset the wizard ----
   document.getElementById("family-activate-start-btn").addEventListener("click", function () {

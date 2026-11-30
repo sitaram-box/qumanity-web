@@ -2411,7 +2411,12 @@ def my_family_groups(conn, user_id: int) -> list[dict]:
         if _group_is_dormant(conn, r["id"]):
             continue
         role = "admin" if _is_admin_of_group(conn, user_id, r["id"]) else "member"
-        out.append({**dict(r), "is_founder": bool(r["is_founder"]), "role": role})
+        # Dynamic, viewer-relative name (2026-12-01) -- see group_relationship_label()'s own
+        # docstring. `user_id` IS the viewer here (this whole function is "groups FOR this user"),
+        # so no separate viewer param is needed. Falls back to the raw stored fg.name (already in
+        # `r`/the spread below) when it resolves to None (outside the bounded relationship set).
+        name = group_relationship_label(conn, user_id, r["id"]) or r["name"]
+        out.append({**dict(r), "is_founder": bool(r["is_founder"]), "role": role, "name": name})
     return out
 
 
@@ -2441,23 +2446,28 @@ def _gendered_relationship(bucket, gender):
     return labels.get(gender, labels[None])
 
 
-def _relationship_label(conn, viewer_user_id, node_id):
-    """See this section's own module-level note above. Returns None for the viewer's own node, a
-    viewer with no self-node yet, or any relationship outside the fixed list this covers: parent,
-    sibling, spouse, child, grandparent, grandchild, aunt/uncle, nephew/niece, cousin."""
+def _node_gender_for_relationship(conn, node_id):
+    r = conn.execute(
+        "SELECT fn.gender AS node_gender, u.gender AS user_gender FROM family_nodes fn "
+        "LEFT JOIN users u ON u.id = fn.claimed_user_id WHERE fn.id = ?", (node_id,),
+    ).fetchone()
+    return (r["user_gender"] or r["node_gender"]) if r else None
+
+
+def _relationship_bucket(conn, viewer_user_id, node_id):
+    """The graph-walk half of _relationship_label() below, split out (Dashboard Redesign Phase 2,
+    2026-12-01) so group_relationship_label() can reuse the exact same bounded walk against a
+    GROUP's founders -- never a second, parallel implementation of it. Returns just the bucket
+    name ('parent', 'sibling', 'spouse', 'child', 'grandparent', 'grandchild', 'aunt_uncle',
+    'niece_nephew', 'cousin'), not a gendered label -- _relationship_label() adds the gendering on
+    top. Same None conditions and same 3-hop bound _relationship_label() has always documented;
+    behavior is otherwise unchanged from the walk that used to live inline in that function."""
     if not node_id:
         return None
     self_row = conn.execute("SELECT id FROM family_nodes WHERE claimed_user_id = ?", (viewer_user_id,)).fetchone()
     if not self_row or node_id == self_row["id"]:
         return None
     self_id = self_row["id"]
-
-    def gender_of(nid):
-        r = conn.execute(
-            "SELECT fn.gender AS node_gender, u.gender AS user_gender FROM family_nodes fn "
-            "LEFT JOIN users u ON u.id = fn.claimed_user_id WHERE fn.id = ?", (nid,),
-        ).fetchone()
-        return (r["user_gender"] or r["node_gender"]) if r else None
 
     def founders_of(group_id):
         g = conn.execute("SELECT husband_node_id, wife_node_id FROM family_groups WHERE id = ?", (group_id,)).fetchone()
@@ -2477,21 +2487,21 @@ def _relationship_label(conn, viewer_user_id, node_id):
     birth_founders = founders_of(birth_group_id) if birth_group_id else (None, None)
 
     if birth_group_id and node_id in birth_founders:
-        return _gendered_relationship("parent", gender_of(node_id))
+        return "parent"
 
     sibling_ids = plain_members_of(birth_group_id, birth_founders) if birth_group_id else []
     if node_id in sibling_ids:
-        return _gendered_relationship("sibling", gender_of(node_id))
+        return "sibling"
 
     own_group = active_unit_of(self_id)
     own_founders = (own_group["husband_node_id"], own_group["wife_node_id"]) if own_group else (None, None)
 
     if own_group and node_id in own_founders:
-        return "Spouse"
+        return "spouse"
 
     child_ids = plain_members_of(own_group["id"], own_founders) if own_group else []
     if node_id in child_ids:
-        return _gendered_relationship("child", gender_of(node_id))
+        return "child"
 
     grandparent_group_ids = []
     if birth_group_id:
@@ -2501,7 +2511,7 @@ def _relationship_label(conn, viewer_user_id, node_id):
     for gpg_id in grandparent_group_ids:
         gpg_founders = founders_of(gpg_id)
         if node_id in gpg_founders:
-            return _gendered_relationship("grandparent", gender_of(node_id))
+            return "grandparent"
 
     if own_group:
         for r in conn.execute(
@@ -2509,23 +2519,90 @@ def _relationship_label(conn, viewer_user_id, node_id):
             (own_group["id"], own_group["id"]),
         ):
             if node_id in plain_members_of(r["id"], founders_of(r["id"])):
-                return _gendered_relationship("grandchild", gender_of(node_id))
+                return "grandchild"
 
     for gpg_id in grandparent_group_ids:
         if node_id in plain_members_of(gpg_id, founders_of(gpg_id)):
-            return _gendered_relationship("aunt_uncle", gender_of(node_id))
+            return "aunt_uncle"
 
     for sib_id in sibling_ids:
         sib_group = active_unit_of(sib_id)
         if sib_group and node_id in plain_members_of(sib_group["id"], (sib_group["husband_node_id"], sib_group["wife_node_id"])):
-            return _gendered_relationship("niece_nephew", gender_of(node_id))
+            return "niece_nephew"
 
     for gpg_id in grandparent_group_ids:
         for aunt_uncle_id in plain_members_of(gpg_id, founders_of(gpg_id)):
             au_group = active_unit_of(aunt_uncle_id)
             if au_group and node_id in plain_members_of(au_group["id"], (au_group["husband_node_id"], au_group["wife_node_id"])):
-                return "Cousin"
+                return "cousin"
 
+    return None
+
+
+def _relationship_label(conn, viewer_user_id, node_id):
+    """See this section's own module-level note above. Returns None for the viewer's own node, a
+    viewer with no self-node yet, or any relationship outside the fixed list this covers: parent,
+    sibling, spouse, child, grandparent, grandchild, aunt/uncle, nephew/niece, cousin."""
+    bucket = _relationship_bucket(conn, viewer_user_id, node_id)
+    if bucket is None:
+        return None
+    if bucket == "spouse":
+        return "Spouse"
+    if bucket == "cousin":
+        return "Cousin"
+    return _gendered_relationship(bucket, _node_gender_for_relationship(conn, node_id))
+
+
+# ---- Dynamic, viewer-relative family GROUP names (Dashboard Redesign Phase 2, 2026-12-01):
+# replaces the static surname-code name (_group_name_from_couple(), e.g. "PS-MR-Sharma Family") at
+# every DISPLAY call site with a name computed fresh, relative to whoever is actually looking --
+# "My Family" for the viewer's own founded unit, "My Parents"/"My Grandparents"/etc. for someone
+# else's, by reusing _relationship_bucket()'s existing bounded graph walk against the GROUP's own
+# founders rather than building a second graph traversal. family_groups.name itself is NEVER
+# touched by this -- it stays the internal/audit label (search, admin tooling, Discover-step
+# suggestions in family.js); only the handful of places a group's name is actually shown to a
+# signed-in viewer (my_family_groups(), _group_brief(), neighborhood_for_group(), the legacy
+# tree_for_group()) swap to this. ----
+
+_GROUP_RELATIONSHIP_PHRASES = {
+    "parent": "My Parents",
+    "sibling": "My Sibling's Family",
+    "child": "My Child's Family",
+    "grandparent": "My Grandparents",
+    "grandchild": "My Grandchild's Family",
+    "aunt_uncle": "My Uncle/Aunt's Family",
+    "niece_nephew": "My Niece/Nephew's Family",
+    "cousin": "My Cousin's Family",
+}
+
+
+def group_relationship_label(conn, viewer_user_id, group_id):
+    """The viewer-relative name for one family GROUP (a unit), or None if it falls outside the
+    same bounded relationship set _relationship_label() covers -- callers fall back to the
+    group's own stored name in that case, exactly like a person's Profile Card does for an
+    unlabeled relationship, never a guess.
+
+    "My Family" is a short-circuit, not a bucket lookup: true whenever the viewer is themselves
+    one of this group's two founders (husband_node_id/wife_node_id) -- this is the EXACT
+    "is_founder" check my_family_groups() already computes separately for its own founder/joined
+    badge, just inlined here since this function has no access to that caller's own query. Every
+    other group resolves relative to its founders: try the husband's bucket first, then the
+    wife's, so an unclaimed/missing founder slot doesn't block resolution when the other one is
+    known -- both founders of one unit are always the same generational distance from the viewer,
+    so whichever one resolves gives the right answer."""
+    row = conn.execute("SELECT husband_node_id, wife_node_id FROM family_groups WHERE id = ?", (group_id,)).fetchone()
+    if not row:
+        return None
+    founder_ids = [f for f in (row["husband_node_id"], row["wife_node_id"]) if f]
+
+    self_row = conn.execute("SELECT id FROM family_nodes WHERE claimed_user_id = ?", (viewer_user_id,)).fetchone()
+    if self_row and self_row["id"] in founder_ids:
+        return "My Family"
+
+    for founder_id in founder_ids:
+        bucket = _relationship_bucket(conn, viewer_user_id, founder_id)
+        if bucket:
+            return _GROUP_RELATIONSHIP_PHRASES.get(bucket)
     return None
 
 
@@ -2761,7 +2838,7 @@ def _group_brief(conn, group_id, viewer_user_id):
     if not g:
         return None
     return {
-        "group_id": g["id"], "name": g["name"],
+        "group_id": g["id"], "name": group_relationship_label(conn, viewer_user_id, group_id) or g["name"],
         "husband": _person_summary(conn, g["husband_node_id"], viewer_user_id),
         "wife": _person_summary(conn, g["wife_node_id"], viewer_user_id),
         "is_dormant": _group_is_dormant(conn, group_id),
@@ -2814,7 +2891,7 @@ def neighborhood_for_group(conn, viewer_user_id: int, group_id: int):
 
     return {
         "group_id": group_id,
-        "name": group["name"],
+        "name": group_relationship_label(conn, viewer_user_id, group_id) or group["name"],
         "husband": _person_summary(conn, group["husband_node_id"], viewer_user_id),
         "wife": _person_summary(conn, group["wife_node_id"], viewer_user_id),
         "is_dormant": _group_is_dormant(conn, group_id),
@@ -2877,7 +2954,7 @@ def tree_for_group(conn, viewer_user_id: int, group_id: int):
                 spouse_links.append({"node_lo_id": lo, "node_hi_id": hi, "status": "active"})
 
     return {
-        "group_id": group_id, "group_name": group["name"], "kind": group["kind"],
+        "group_id": group_id, "group_name": group_relationship_label(conn, viewer_user_id, group_id) or group["name"], "kind": group["kind"],
         "created_by_user_id": group["created_by_user_id"], "is_admin": bool(member_row["is_admin"]),
         "nodes": nodes, "parent_links": parent_links, "spouse_links": spouse_links,
     }
