@@ -8024,6 +8024,23 @@ def api_village_winners_archive(village_id):
     return jsonify({"village_id": village_id, "months": 12, "entries": entries})
 
 
+@app.route("/api/qplay/<location_level>/<location_id>/payload")
+@login_required
+def api_qplay_payload(location_level, location_id):
+    """Q-Play Phase 5 (2026-11-30): the ticker's combined payload. @login_required because the
+    Announcements stream is filtered per-viewer (read state, zodiac/gender eligibility) -- unlike
+    the standalone /api/village/<id>/winners-archive route above, there is no anonymous-safe
+    version of this combined call. Spec named the route /api/qplay/<location_id>/payload with no
+    level segment; added one, since every function this calls (council_roster_window is
+    Village-only, announcements_core/qplay_core's own list_for_qplay()s) needs location_level to
+    do anything -- a bare location_id can't tell village 'CS.DL.3.4.1A' apart from a tehsil or
+    district sharing a similarly-shaped id."""
+    conn, user, _loc = _board_user()
+    payload = qplay_core.build_payload(conn, user["id"], location_level, location_id)
+    conn.close()
+    return jsonify(payload)
+
+
 # ---- Upper House Sovereignty, Phase 5 (2026-11-16): the People's Vote -- a direct referendum the
 # Upper House (a location's own general population) can call on any question. See
 # election_core.py's own "Upper House Sovereignty" section for the full reasoning. ----

@@ -1,0 +1,30 @@
+<!-- Q-Play (Phase 5, 2026-11-30): the bottom news-ribbon partial. Self-contained -- includes its
+     own stylesheet and script, so wiring this into a page (Phase 7) is a single
+     {% include '_qplay.html' %} with qplay_level/qplay_location_id already in that page's own
+     template context. Deliberately NOT the word "marquee" anywhere in this feature -- see
+     docs/dynamic_marquee_plan_2026_11_29.md, Section 1 (the removed Poems Marquee). -->
+<link rel="stylesheet" href="{{ url_for('static', filename='css/qplay.css') }}" />
+<div class="qplay-ribbon" id="qplay-ribbon" role="region" aria-label="Q-Play"
+     data-level="{{ qplay_level or '' }}" data-location-id="{{ qplay_location_id or '' }}">
+  <div class="qplay-label" id="qplay-label">NEWS</div>
+
+  <div class="qplay-scroll-wrap">
+    <div class="qplay-scroll" id="qplay-scroll" aria-live="polite"></div>
+  </div>
+
+  <div class="qplay-static" id="qplay-static" hidden>
+    <span id="qplay-static-text"></span>
+    <button type="button" class="qplay-static-next" id="qplay-static-next" hidden>Next</button>
+  </div>
+
+  <div class="qplay-announce" id="qplay-announce" hidden role="alert">
+    <span class="qplay-announce-text" id="qplay-announce-text"></span>
+    <button type="button" class="qplay-announce-read" id="qplay-announce-read">✓ Mark as read</button>
+  </div>
+
+  <div class="qplay-corner">
+    <button type="button" class="qplay-btn" id="qplay-games-btn" disabled>Play Games — Coming Soon</button>
+    <button type="button" class="qplay-btn" id="qplay-leaderboard-btn" disabled>Leaderboard — Coming Soon</button>
+  </div>
+</div>
+<script src="{{ url_for('static', filename='js/qplay.js') }}" defer></script>

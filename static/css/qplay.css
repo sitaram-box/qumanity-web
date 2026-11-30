@@ -1,0 +1,142 @@
+/* Q-Play (Phase 5, 2026-11-30): the bottom news-ribbon.
+   Dedicated --qplay-* tokens, deliberately NOT the shared --qm-panel-bg/--qm-border/--qm-text-dim
+   tokens -- the sitewide header redesign (2026-11-28) already hit this exact trap once:
+   cosmic.css redefines those same variable names for body.qm-about/.qm-cosmic-dashboard/
+   .qm-cosmic-register, and this ribbon sits at the bottom of EVERY page, those included. Its own
+   namespace means cosmic.css's dark theme can never silently reach in and change it. */
+:root {
+  --qplay-bg: #0A1929;
+  --qplay-border: rgba(255, 215, 0, 0.35);
+  --qplay-text: #FFFFFF;
+  --qplay-text-dim: rgba(255, 255, 255, 0.72);
+  --qplay-label-bg: #FFD700;
+  --qplay-label-text: #1D2733;
+  --qplay-announce-bg: #3a2d00;
+  --qplay-btn-bg: rgba(255, 255, 255, 0.08);
+  --qplay-btn-text: rgba(255, 255, 255, 0.55);
+  --qplay-height: 40px;
+}
+
+.qplay-ribbon {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  height: var(--qplay-height);
+  display: flex;
+  align-items: center;
+  background: var(--qplay-bg);
+  border-top: 1px solid var(--qplay-border);
+  font-size: 13px;
+  color: var(--qplay-text);
+  overflow: hidden;
+}
+
+.qplay-label {
+  flex: 0 0 auto;
+  padding: 0 12px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  background: var(--qplay-label-bg);
+  color: var(--qplay-label-text);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  font-size: 11px;
+}
+
+.qplay-scroll-wrap {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 100%;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.qplay-scroll {
+  white-space: nowrap;
+  padding-left: 100%;
+  color: var(--qplay-text);
+  animation: qplay-scroll-left linear 1;
+}
+
+@keyframes qplay-scroll-left {
+  from { transform: translateX(0); }
+  to { transform: translateX(-100%); }
+}
+
+.qplay-static,
+.qplay-announce {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 12px;
+  overflow: hidden;
+}
+
+.qplay-static span,
+.qplay-announce-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--qplay-text-dim);
+}
+
+.qplay-announce {
+  background: var(--qplay-announce-bg);
+}
+
+.qplay-announce-text {
+  flex: 1 1 auto;
+  color: var(--qplay-text);
+  font-weight: 600;
+}
+
+.qplay-static-next,
+.qplay-announce-read {
+  flex: 0 0 auto;
+  border: 1px solid var(--qplay-border);
+  background: transparent;
+  color: var(--qplay-text);
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 12px;
+  cursor: pointer;
+}
+.qplay-static-next:hover,
+.qplay-announce-read:hover { background: rgba(255, 255, 255, 0.1); }
+
+.qplay-corner {
+  flex: 0 0 auto;
+  display: flex;
+  gap: 6px;
+  padding: 0 10px;
+  height: 100%;
+  align-items: center;
+}
+
+.qplay-btn {
+  border: 1px solid var(--qplay-border);
+  background: var(--qplay-btn-bg);
+  color: var(--qplay-btn-text);
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 11px;
+  cursor: not-allowed;
+  white-space: nowrap;
+}
+
+@media (max-width: 720px) {
+  .qplay-corner { display: none; }
+  .qplay-label { font-size: 10px; padding: 0 8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .qplay-scroll { animation: none !important; }
+}

@@ -128,3 +128,33 @@ def list_for_qplay(conn, location_id, location_level, limit=20) -> list[dict]:
     ]
     out.sort(key=lambda d: _TYPE_ORDER.get(d["news_type"], 99))
     return out[:limit]
+
+
+# Minutes each base stream plays before switching, how long an announcement overlay stays up,
+# and how often (minutes) the ticker checks for one to interrupt with -- Village per the spec's
+# 10-15/1-2 min ranges; Tehsil+ longer, and with no Winners stream at all (elections are
+# Village-only -- see docs/dynamic_marquee_plan_2026_11_29.md, Section 5's open-question #3).
+SCHEDULE_BY_LEVEL = {
+    "village": {"winner": 12, "news": 10, "announcement": 2, "interrupt_every": 12},
+}
+_DEFAULT_SCHEDULE = {"winner": 0, "news": 18, "announcement": 3, "interrupt_every": 25}
+
+
+def build_payload(conn, user_id, location_level, location_id) -> dict:
+    """Q-Play Phase 5 (2026-11-30): the ticker's single payload call -- GET
+    /api/qplay/<location_level>/<location_id>/payload. Winners is Village-only (empty list
+    everywhere else, not omitted, so the frontend's stream list shape never changes); News and
+    Announcements are already per-location/per-viewer filtered by their own modules."""
+    import announcements_core
+    import election_core
+    winner_items = election_core.council_roster_window(conn, location_id, months=12) if location_level == "village" else []
+    news_items = list_for_qplay(conn, location_id, location_level)
+    announcement_items = announcements_core.list_for_qplay(conn, user_id, location_level, location_id)
+    return {
+        "streams": [
+            {"type": "winner", "items": winner_items},
+            {"type": "news", "items": news_items},
+            {"type": "announcement", "items": announcement_items},
+        ],
+        "schedule": SCHEDULE_BY_LEVEL.get(location_level, _DEFAULT_SCHEDULE),
+    }
