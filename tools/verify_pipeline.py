@@ -105,7 +105,7 @@ def _seed_activity(conn, user_ids: list[int], cycle_id: str) -> dict:
     chain = json.dumps([{"level": "village", "id": VILLAGE_ID, "name": "Rohini Sector 24"}])
     cur = conn.execute(
         "INSERT INTO board_posts (author_id, level, group_id, group_name, content, status, score, voting_start, voting_end, chain_json, created_at, cycle_id, pipeline_level) "
-        "VALUES (?, 'village', ?, 'Rohini Sector 24', 'Test post for verify_pipeline', 'frozen', 5, ?, ?, ?, ?, ?, 'village')",
+        "VALUES (?, 'village', ?, 'Rohini Sector 24', 'Test post for verify_pipeline', 'freeze', 5, ?, ?, ?, ?, ?, 'village')",
         (user_ids[0], VILLAGE_ID, now, now, chain, now, cycle_id),
     )
     post_id = cur.lastrowid

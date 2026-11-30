@@ -787,7 +787,10 @@
 
       var meta = el("div", "bd-meta");
       var status = p.status === "active" ? "🗳️ Voting · " + left(p.voting_end)
-        : p.status === "elevated" ? "⬆️ Elevated to " + p.elevated_to : "❄️ Frozen · voting closed " + ago(p.voting_end);
+        // 2026-11-30 (Q-Play Phase 1): there is no 'elevated' status any more -- a winning post's
+        // own row is 'freeze' too, same as a non-winner; elevated_to (set either way) is the only
+        // signal it won.
+        : p.elevated_to ? "⬆️ Elevated to " + p.elevated_to : "❄️ Frozen · voting closed " + ago(p.voting_end);
       meta.appendChild(el("span", "bd-status", status));
       meta.appendChild(el("span", "bd-score", "Final score " + fmt(p.score)));
       if (p.status === "active") meta.lastChild.textContent = "Score " + fmt(p.score);

@@ -18,6 +18,7 @@ from __future__ import annotations
 import datetime as dt
 import os
 import re
+import sqlite3
 
 QMAIL_USERNAME_RE = re.compile(r"^[a-z0-9._-]{8,15}$")
 FORWARD_WINDOW_DAYS = 30
@@ -112,6 +113,152 @@ def activate(conn, user_id: int, raw_username: str) -> str:
     return full_address
 
 
+# ---- Automatic ("hybrid") activation (2026-11-13) ----
+# The ADDRESS FORMAT is unchanged: [username]-[account_id]@qumanity.in, same as activate() above
+# and docs/QMAIL.md. What's new is that `username` is now generated automatically for anyone who
+# hasn't manually activated, instead of staying unset until a member chooses one themselves.
+# activate() itself is untouched -- manual activation (and every one of its existing tests) works
+# exactly as it did before this section existed. auto_activate() is a second, independent entry
+# point that only ever acts when qmail_username IS NULL; the moment either path sets it, the other
+# becomes a permanent no-op for that member (see auto_activate()'s own first check).
+
+def _letters_only(s: str) -> str:
+    return re.sub(r"[^A-Za-z]", "", s or "")
+
+
+def generate_default_username(first: str, last: str) -> str:
+    """The automatic username: first 2 letters of the first name + first 2 letters of the last
+    name, a hyphen, then the LAST 2 letters of each -- e.g. "romu-ital" for ("Rohit", "Mudgal").
+    Always 9 characters (never the bare 4-letter initials alone): migrations/021_qmail.py's own
+    CHECK constraint (length BETWEEN 8 AND 15) predates this feature and is not loosened for it,
+    so the shortest real username this function ever produces already clears that floor -- there
+    is no shorter tier for two people to be occupying that would later need "extending," which is
+    why two different people's own full names collide here only when their names reduce to the
+    exact same 9 characters (handled by the numeric-suffix escalation in auto_activate(), not by
+    this function). Safe fallback for a name shorter than 2 letters: pads from the same name's own
+    remaining letters first (mirroring family_core._name_code()'s existing "self-pad from its own
+    pool" convention), only ever falling back to a literal "x" once there is truly nothing left --
+    never invents a letter that isn't part of the member's own name where any exists."""
+    f, l = _letters_only(first), _letters_only(last)
+    pool = f + l
+    head_f = (f[:2] or pool[:2] or "xx").lower().ljust(2, "x")[:2]
+    head_l = (l[:2] or pool[2:4] or pool[:2] or "xx").lower().ljust(2, "x")[:2]
+    tail_f = (f[-2:] if len(f) >= 2 else (pool[:2] if f else "xx")).lower().ljust(2, "x")[:2]
+    tail_l = (l[-2:] if len(l) >= 2 else (pool[-2:] if l else tail_f)).lower().ljust(2, "x")[:2]
+    return f"{head_f}{head_l}-{tail_f}{tail_l}"
+
+
+def _candidate_usernames(first: str, last: str):
+    """Yields the deterministic candidate sequence for one member: the 9-character default, then
+    "-2", "-3", ... for however many are actually needed. Same two names always produce the same
+    sequence -- there is nothing random in it, per Part 2.3's own requirement."""
+    base = generate_default_username(first, last)
+    yield base
+    n = 2
+    while True:
+        yield f"{base}-{n}"
+        n += 1
+
+
+def _insert_username(conn, user_id: int, username: str, account_id: str) -> str:
+    """The same two writes activate() performs (users.qmail_username + the first qmail_addresses
+    row), factored out so auto_activate()'s retry loop can drive it without touching activate()
+    itself at all. Deliberately does NOT pre-check uniqueness with its own SELECT first -- the
+    real race-safety mechanism is the EXISTING idx_users_qmail_username UNIQUE INDEX
+    (migrations/021_qmail.py), already in force before this function existed. A caller MUST be
+    prepared to catch sqlite3.IntegrityError and retry with the next candidate; that is the
+    expected, designed-for outcome of a genuine collision or a simultaneous-registration race
+    (Part 2.6), not a bug."""
+    full_address = build_full_address(username, account_id)
+    conn.execute("UPDATE users SET qmail_username = ? WHERE id = ?", (username, user_id))
+    conn.execute(
+        "INSERT INTO qmail_addresses (user_id, account_id, full_address, is_current, created_at) VALUES (?, ?, ?, 1, ?)",
+        (user_id, account_id, full_address, _now()),
+    )
+    conn.commit()
+    return full_address
+
+
+MAX_USERNAME_ATTEMPTS = 50
+
+
+def auto_activate(conn, user_id: int) -> str | None:
+    """Idempotent, automatic Qmail activation. Returns the member's current full address (creating
+    one if they don't have one yet), or None if activation can't safely happen right now.
+
+    Already activated (qmail_username IS NOT NULL, whether chosen manually via activate() or
+    assigned automatically by an earlier call to this function): a pure no-op, returns the
+    existing current address unchanged. This is the one check that makes repeated calls from both
+    registration and every login safe (Part 2.6/Part 4) -- an auto-assigned username is never
+    regenerated once set, exactly like a manually-chosen one never was.
+
+    No account_id yet (defensive only -- a real registered user always has one by the time this
+    row exists): returns None without writing anything, a safe pending state rather than ever
+    minting an address with a missing identity (Part 2.7/Part 4's "pending state" requirement).
+
+    Collision handling (Part 2.2/2.3): walks _candidate_usernames() in order, attempting
+    _insert_username() for each and catching sqlite3.IntegrityError (the real UNIQUE INDEX
+    rejecting a taken username) to advance to the next candidate -- an attempt-and-retry loop, not
+    a pre-check-then-write, so two simultaneous registrations that compute the same first
+    candidate can never both succeed (Part 2.6): whichever transaction's INSERT commits first wins
+    it, the other's exception drives it straight to the next candidate on its very next attempt.
+
+    On the "rename the existing holder too" requirement (Part 2.2): because generate_default_
+    username() already produces each member's own distinct 9-character form from their own full
+    name (see its own docstring for why there is no shorter, pre-extension tier left to collide
+    at), an existing holder of a given candidate already has their OWN correct, final username --
+    there is nothing to rename them TO that would be more "extended" than what they already have.
+    What Part 2.2 is really describing collapses, under this length-constrained design, into: the
+    NEW arrival is the only one who ever needs to move to a further candidate (the numeric-suffix
+    tier, Part 2.3) when their own default collides with someone else's already-assigned one.
+    This is a deliberate adaptation flagged explicitly in the handover report, not a silent
+    reinterpretation."""
+    print(f"[qmail] QMAIL_AUTO_ACTIVATE_CALLED user_id={user_id}")
+    user = conn.execute(
+        "SELECT qmail_username, account_id, name, middle_name FROM users WHERE id = ?", (user_id,)
+    ).fetchone()
+    if not user:
+        return None
+    if user["qmail_username"]:
+        return current_address(conn, user_id)
+    if not user["account_id"]:
+        print(f"[qmail] QMAIL_AUTO_ACTIVATE_PENDING user_id={user_id} reason=no_account_id")
+        return None
+
+    import family_core  # local import: avoids a module-load-order dependency for every other caller of qmail_core
+    first, _middle, last = family_core._split_name_parts(user["name"], user["middle_name"])
+
+    for attempt, candidate in enumerate(_candidate_usernames(first, last)):
+        if attempt >= MAX_USERNAME_ATTEMPTS:
+            print(f"[qmail] QMAIL_AUTO_ACTIVATE_FAILED user_id={user_id} reason=exhausted_candidates")
+            return None
+        try:
+            full_address = _insert_username(conn, user_id, candidate, user["account_id"])
+        except sqlite3.IntegrityError as e:
+            # The real UNIQUE INDEX (idx_users_qmail_username) rejecting a taken username -- the
+            # one, specific, expected outcome of a genuine collision or a simultaneous-registration
+            # race. Narrowed from a previous broad `except Exception` (2026-11-14 security
+            # correction): that version misclassified ANY failure here -- a locked database, a
+            # disk error, a real bug in _insert_username -- as "just try the next candidate,"
+            # which could silently burn through all 50 attempts and leave a member unactivated
+            # while masking an actual infrastructure problem. Only the UNIQUE INDEX violation is
+            # a collision; everything else is a genuine error and must be seen as one.
+            conn.rollback()
+            print(f"[qmail] QMAIL_AUTO_ACTIVATE_COLLISION user_id={user_id} candidate={candidate} error_class={type(e).__name__}")
+            continue
+        except Exception as e:
+            # Not a uniqueness collision -- rollback to leave the connection clean for the caller
+            # (register/login's own try/except around auto_activate() already logs and continues
+            # regardless of exception type, so re-raising here does not block registration or
+            # login; it just stops this one real error from being logged as a false collision).
+            conn.rollback()
+            print(f"[qmail] QMAIL_AUTO_ACTIVATE_ERROR user_id={user_id} candidate={candidate} error_class={type(e).__name__} error={e}")
+            raise
+        print(f"[qmail] QMAIL_AUTO_ACTIVATE_ASSIGNED user_id={user_id} username={candidate}")
+        return full_address
+    return None
+
+
 def resolve_address(conn, full_address: str):
     """Resolves a Qmail address and tells the caller how to deliver to it -- not just who to.
     Returns one of:
@@ -202,6 +349,25 @@ def _admin_fallback_user_ids(conn) -> list[int]:
         f"SELECT id FROM users WHERE private_id_9digit IN ({placeholders})", tuple(allowed)
     ).fetchall()
     return [r["id"] for r in rows]
+
+
+def send_system_message(conn, to_user_id: int, subject: str, body: str) -> int | None:
+    """Sends a one-way Qmail message with no human author -- e.g. board_core.settle() notifying a
+    member their post was returned to them (Q-Play Phase 1, 2026-11-30). Reuses
+    _admin_fallback_user_ids() (the same QM_ADMIN_PRIVATE_IDS-derived id app.py's council-address
+    routing already sends from) as the sender rather than inventing a separate "System" account.
+    Returns the new qmail_messages id, or None (logging only) if no admin user is configured --
+    a missing notification must never block the caller's own state change."""
+    senders = _admin_fallback_user_ids(conn)
+    if not senders:
+        print("[qmail] send_system_message skipped: no admin user configured (QM_ADMIN_PRIVATE_IDS)")
+        return None
+    cur = conn.execute(
+        "INSERT INTO qmail_messages (from_user_id, to_user_id, subject, body, created_at) VALUES (?, ?, ?, ?, ?)",
+        (senders[0], to_user_id, subject, body, _now()),
+    )
+    conn.commit()
+    return cur.lastrowid
 
 
 def build_qpunch_address(level: str, location_id: str) -> str:

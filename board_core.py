@@ -2,11 +2,17 @@
 
 Rules (from the Qumanity spec, mirrored in Qumanity_App/docs/DEVELOPMENT_PLAN.md §8):
   * Only present residents of a Village post there; every other level is read + vote (+ comment once voting is over).
-  * Each level has its own voting window and elevation score. When the window closes:
-        score >= threshold  -> ELEVATE to the next level (a fresh voting window starts there)
-        0 < score < threshold -> FREEZE (voting closed, readable, comments open)
-        score <= 0           -> REMOVE (the post goes back to the author's Private timeline)
-  * Comments are allowed only on frozen / elevated posts.
+  * Each level has its own voting window and elevation score. When the window closes (Q-Play
+    Phase 1, 2026-11-30 -- see docs/dynamic_marquee_plan_2026_11_29.md):
+        score >= threshold  -> ELEVATE: a fresh voting window opens for a copy at the next level
+                                (elevated_to points to it); the ORIGINAL post's own row becomes
+                                status='freeze' too, same as a non-winning positive post --
+                                elevated_to, not the status string, is what marks it a winner.
+        0 < score < threshold -> FREEZE (voting closed, readable, comments open, stays public)
+        score <= 0            -> RETURN TO AUTHOR: removed from the public board, saved to the
+                                author's private account (returned_posts()), author notified by
+                                Qmail (qmail_core.send_system_message())
+  * Comments are allowed only on status='freeze' posts (both outcomes above that stay public).
   * Only people living in a group's location now may vote there; birth-village members read only.
 Windows are settled lazily: any read calls settle(), which closes everything that is due.
 """
@@ -37,7 +43,7 @@ CREATE TABLE IF NOT EXISTS board_posts (
     group_id TEXT NOT NULL,
     group_name TEXT,
     content TEXT NOT NULL,
-    status TEXT NOT NULL DEFAULT 'active',      -- active | frozen | elevated | removed
+    status TEXT NOT NULL DEFAULT 'active',      -- active | freeze | returned_to_author | published (council_update only)
     score INTEGER NOT NULL DEFAULT 0,
     voting_start TEXT NOT NULL,
     voting_end TEXT NOT NULL,
@@ -185,8 +191,9 @@ def create_council_update(conn, user_id, present_location, content, level="villa
 
 
 def settle(conn, now=None):
-    """Close every voting window that is due: elevate, freeze or remove -- then, independently of
-    that, pay every POSITIVE-score post its rank-based reward for the level it just cleared
+    """Close every voting window that is due: elevate, freeze or return to author -- then,
+    independently of that, pay every POSITIVE-score post its rank-based reward for the level it
+    just cleared
     (2026-10-17 design). The two are separate questions: elevation depends on whether score
     cleared THRESHOLD[level]; the reward depends only on the post's RANK among its positive peers
     at the same (level, cycle) -- so a positive post that falls short of the elevation threshold
@@ -218,14 +225,17 @@ def settle(conn, now=None):
 
     for (level, cycle_id), posts in groups.items():
         for p in posts:
-            if p["score"] < 0:
-                conn.execute("UPDATE board_posts SET status='removed' WHERE id=?", (p["id"],))
+            if p["score"] <= 0:
+                # Q-Play Phase 1 (2026-11-30): zero AND negative scores both return the post to
+                # its author now -- removed from the public board, kept in the author's private
+                # account (returned_posts()), and notified by Qmail. Only a NEGATIVE score still
+                # costs individual karma; a zero score still costs nothing either way, same as
+                # before this change, it just no longer stays visible on the public board.
+                conn.execute("UPDATE board_posts SET status='returned_to_author' WHERE id=?", (p["id"],))
                 if p["post_kind"] != "test":
-                    _penalty_karma(conn, p, level)
-            elif p["score"] == 0:
-                # Zero-score posts freeze (2026-10-17 change, was 'removed'): a neutral, visible,
-                # permanent record -- no reward, no recognition star, no karma either way.
-                conn.execute("UPDATE board_posts SET status='frozen' WHERE id=?", (p["id"],))
+                    if p["score"] < 0:
+                        _penalty_karma(conn, p, level)
+                    _notify_returned(conn, p, level)
 
         positive = sorted((p for p in posts if p["score"] > 0), key=lambda p: p["score"], reverse=True)
         n = len(positive)
@@ -266,9 +276,13 @@ def settle(conn, now=None):
                 # anyone, and real-rewarded, defeating the entire point of testing elevation.
                 new_id = _open_window(conn, p["author_id"], chain, nxt, p["content"], p["id"], _parse(p["voting_end"]),
                                        post_kind=p["post_kind"], is_demo_post=bool(p["is_demo_post"]))
-                conn.execute("UPDATE board_posts SET status='elevated', elevated_to=? WHERE id=?", (new_id, p["id"]))
+                # Q-Play Phase 1 (2026-11-30): the ORIGINAL post's own row no longer gets a
+                # distinct 'elevated' status -- it becomes 'freeze' just like a non-winning
+                # positive post (so it keeps showing on the current level's board, and in
+                # Q-Play), and elevated_to (set either way) is now the only signal that it won.
+                conn.execute("UPDATE board_posts SET status='freeze', elevated_to=? WHERE id=?", (new_id, p["id"]))
             else:
-                conn.execute("UPDATE board_posts SET status='frozen' WHERE id=?", (p["id"],))
+                conn.execute("UPDATE board_posts SET status='freeze' WHERE id=?", (p["id"],))
 
     if due:
         conn.commit()
@@ -290,7 +304,23 @@ def _penalty_karma(conn, post, level):
     import karma_core
     karma_core.add_individual_karma(
         conn, post["author_id"], "penalty", PENALTY_KARMA_POINTS,
-        f"Post removed at {LEVEL_LABEL[level]} (score {post['score']:+d})",
+        f"Post returned to author at {LEVEL_LABEL[level]} (score {post['score']:+d})",
+    )
+
+
+def _notify_returned(conn, post, level):
+    """Q-Play Phase 1 (2026-11-30): the Qmail half of returning a post to its author -- the
+    private-account visibility itself comes from the status write in settle() (returned_posts()
+    reads it back); this just tells the author it happened. Best-effort: a missing admin/sender
+    (send_system_message() returns None) never blocks settle()."""
+    import qmail_core
+    preview = post["content"][:120] + ("…" if len(post["content"]) > 120 else "")
+    qmail_core.send_system_message(
+        conn, post["author_id"],
+        subject="Your post was returned to you",
+        body=(f"Your post at {LEVEL_LABEL[level]} level didn't receive enough positive votes and "
+              f"has been taken off the public board. It's saved in your private account.\n\n"
+              f"“{preview}”"),
     )
 
 
@@ -344,7 +374,7 @@ def add_comment(conn, user_id, present_location, post_id, text, now=None):
     post = conn.execute("SELECT * FROM board_posts WHERE id = ?", (post_id,)).fetchone()
     if not post:
         raise LookupError("Post not found")
-    if post["status"] not in ("frozen", "elevated"):
+    if post["status"] != "freeze":
         raise PermissionError("Comments open once voting has finished")
     if not _is_resident(chain_of(present_location), post):
         raise PermissionError("Only people living in this group can comment")
@@ -394,7 +424,7 @@ def board_view(conn, user_id, present_location, level, now=None, is_admin=False)
            FROM board_posts p
            JOIN users u ON u.id = p.author_id
            LEFT JOIN board_votes v ON v.post_id = p.id AND v.user_id = ?
-           WHERE p.group_id = ? AND p.level = ? AND p.status != 'removed'
+           WHERE p.group_id = ? AND p.level = ? AND p.status != 'returned_to_author'
              AND (p.is_test = 0 OR p.status != 'active' OR ? = 1 OR ? = 1)
            ORDER BY p.created_at DESC, p.id DESC LIMIT 100""",
         (user_id, g["id"], level, int(is_admin), int(is_demo_viewer)),
@@ -425,7 +455,7 @@ def board_view(conn, user_id, present_location, level, now=None, is_admin=False)
     # per level a post actually cleared, since elevation creates a NEW post row per level -- see
     # settle()'s own docstring). Batch-fetched once here, same shape as demo_voter_counts above,
     # rather than a per-post query.
-    settled_ids = [p["id"] for p in rows if p["post_kind"] != "test" and p["status"] in ("frozen", "elevated") and p["score"] > 0]
+    settled_ids = [p["id"] for p in rows if p["post_kind"] != "test" and p["status"] == "freeze" and p["score"] > 0]
     reward_by_post: dict[int, dict] = {}
     if settled_ids:
         qmarks = ",".join("?" * len(settled_ids))
@@ -472,7 +502,7 @@ def board_view(conn, user_id, present_location, level, now=None, is_admin=False)
         }
         if p["post_kind"] == "council_update":
             post_dict["reactions"] = reaction_counts.get(p["id"])
-        elif p["post_kind"] == "test" and p["status"] in ("frozen", "elevated"):
+        elif p["post_kind"] == "test" and p["status"] == "freeze":
             # The frozen test record (design doc Section 3 / Section 8's "test -- not credited"
             # note) -- only once voting has actually closed; an active test post has no final
             # score or reward to show yet.
@@ -515,9 +545,11 @@ def board_view(conn, user_id, present_location, level, now=None, is_admin=False)
     }
 
 
-def removed_posts(conn, user_id):
+def returned_posts(conn, user_id):
+    """A member's own posts returned to them (score <= 0 when their window closed) -- renamed
+    from removed_posts() in Q-Play Phase 1 (2026-11-30) to match status='returned_to_author'."""
     return [{"id": r["id"], "level": LEVEL_LABEL[r["level"]], "group": r["group_name"], "content": r["content"], "score": r["score"], "at": r["voting_end"]}
-            for r in conn.execute("SELECT * FROM board_posts WHERE author_id=? AND status='removed' ORDER BY id DESC LIMIT 50", (user_id,))]
+            for r in conn.execute("SELECT * FROM board_posts WHERE author_id=? AND status='returned_to_author' ORDER BY id DESC LIMIT 50", (user_id,))]
 
 
 # ---- Village sub-groups (societies / RWAs), group chat, volunteers ----

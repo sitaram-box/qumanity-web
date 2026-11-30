@@ -108,7 +108,7 @@ def _seed_cycle_activity(conn, uids: list[int], wallets: dict[int, int], cycle_i
     for i in range(3):
         cur = conn.execute(
             "INSERT INTO board_posts (author_id,level,group_id,group_name,content,status,score,voting_start,voting_end,chain_json,created_at,cycle_id,pipeline_level) "
-            "VALUES (?, 'village', ?, 'Rohini Sector 24', ?, 'frozen', 3, ?, ?, ?, ?, ?, 'village')",
+            "VALUES (?, 'village', ?, 'Rohini Sector 24', ?, 'freeze', 3, ?, ?, ?, ?, ?, 'village')",
             (uids[i % len(uids)], VILLAGE_ID, f"Sim post {i} for {cycle_id}", now, now, chain, now, cycle_id),
         )
         n += 1

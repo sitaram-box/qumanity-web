@@ -101,6 +101,19 @@ voters = [make_user(conn, f"Voter {i}") for i in range(10)]  # 10 ordinary membe
 
 print("=== Scenario: a member post, voted to clear Village's threshold (10), elevates ===")
 member_pid = board_core.create_post(conn, admin_id, LOCATION, "Real civic post.", level="village", now=NOW)
+
+view_owner = board_core.board_view(conn, admin_id, LOCATION, "village", now=NOW, is_admin=True)
+own_payload = next(p for p in view_owner["posts"] if p["id"] == member_pid)
+check("2026-10-27: the post's own author cannot vote on it (can_vote False)", own_payload["can_vote"] is False)
+view_other = board_core.board_view(conn, real_member_id, LOCATION, "village", now=NOW, is_admin=False)
+other_payload = next(p for p in view_other["posts"] if p["id"] == member_pid)
+check("...but any other resident can", other_payload["can_vote"] is True)
+try:
+    board_core.cast_vote(conn, admin_id, LOCATION, member_pid, 1, now=NOW)
+    check("author voting on their own member post is rejected server-side", False)
+except PermissionError:
+    check("author voting on their own member post is rejected server-side", True)
+
 for v in voters:
     board_core.cast_vote(conn, v, LOCATION, member_pid, 1, now=NOW)
 row = conn.execute("SELECT score FROM board_posts WHERE id=?", (member_pid,)).fetchone()
@@ -110,7 +123,7 @@ conn.execute("UPDATE board_posts SET voting_end = ? WHERE id = ?", ((NOW - dt.ti
 conn.commit()
 board_core.settle(conn, NOW)
 row = conn.execute("SELECT status, elevated_to, post_kind, is_demo_post FROM board_posts WHERE id=?", (member_pid,)).fetchone()
-check("member post elevated (score >= threshold)", row["status"] == "elevated")
+check("member post elevated (score >= threshold): own row freezes, elevated_to is set", row["status"] == "freeze" and row["elevated_to"])
 check("post_kind in payload-backing row is 'member'", row["post_kind"] == "member")
 check("is_demo_post is 0 for a real member post", row["is_demo_post"] == 0)
 child = conn.execute("SELECT level, post_kind FROM board_posts WHERE id=?", (row["elevated_to"],)).fetchone()
@@ -120,6 +133,23 @@ bal = wallet_core.wallet_balance(conn, "user", str(admin_id))
 check(f"real author's wallet WAS credited for real (got {bal})", bal > 0)
 star_count = conn.execute("SELECT COUNT(*) FROM recognition_stars WHERE post_id=?", (member_pid,)).fetchone()[0]
 check("a real recognition star WAS written for the real post", star_count == 1)
+
+print("\n=== 2026-10-27: Frozen Posts' missing data -- the reward amount and the escalation path ===")
+view_village_elevated = board_core.board_view(conn, admin_id, LOCATION, "village", now=NOW, is_admin=True)
+elevated_payload = next(p for p in view_village_elevated["posts"] if p["id"] == member_pid)
+check("the elevated village post carries its OWN earned reward", elevated_payload.get("reward") is not None)
+if elevated_payload.get("reward"):
+    check(f"reward.qoins == the author's credited balance (got {elevated_payload['reward']['qoins']})",
+          elevated_payload["reward"]["qoins"] == bal)
+    check("reward.inr is present", elevated_payload["reward"]["inr"] is not None)
+view_tehsil = board_core.board_view(conn, admin_id, LOCATION, "tehsil", now=NOW, is_admin=True)
+child_payload = next(p for p in view_tehsil["posts"] if p["id"] == row["elevated_to"])
+check("the NEW tehsil-level post shows its escalation origin", child_payload.get("origin") is not None)
+if child_payload.get("origin"):
+    check(f"origin.from_level == 'Village' (got {child_payload['origin']['from_level']!r})", child_payload["origin"]["from_level"] == "Village")
+    check(f"origin.to_level == 'Tehsil' (got {child_payload['origin']['to_level']!r})", child_payload["origin"]["to_level"] == "Tehsil")
+check("the freshly-elevated child (still active, not yet settled itself) has NO reward of its own yet",
+      child_payload.get("reward") is None)
 
 print("\n=== Scenario: a test post, voted under threshold, freezes -- never rewarded for real ===")
 test_pid = board_core.create_post(conn, admin_id, LOCATION, "Admin-tagged test post.", level="village",
@@ -134,11 +164,26 @@ check("real member does NOT see the active test post", test_pid not in {p["id"] 
 check("demo viewer DOES see the active test post", test_pid in {p["id"] for p in view_demo_active["posts"]})
 check("Admin DOES see the active test post", test_pid in {p["id"] for p in view_admin_active["posts"]})
 
+print("\n=== 2026-10-27 fix: an ACTIVE test post is votable (can_vote matches cast_vote()'s own "
+      "rule), except by its own author -- this is the exact bug report (escalated test post "
+      "couldn't be voted on at its new level): can_vote never matched post_kind='test' at all ===")
+demo_view_of_test = next(p for p in view_demo_active["posts"] if p["id"] == test_pid)
+check("a non-author viewer CAN vote on an active test post", demo_view_of_test["can_vote"] is True)
+admin_view_of_test = next(p for p in view_admin_active["posts"] if p["id"] == test_pid)
+check("the post's OWN AUTHOR cannot vote on it, even though it's an active test post", admin_view_of_test["can_vote"] is False)
+score_before = board_core.cast_vote(conn, demo_id, LOCATION, test_pid, 1, now=NOW)
+check(f"casting that vote actually succeeds end-to-end (score now {score_before})", score_before == 1)
+try:
+    board_core.cast_vote(conn, admin_id, LOCATION, test_pid, 1, now=NOW)
+    check("author voting on their own post is rejected server-side", False)
+except PermissionError as e:
+    check(f"author voting on their own post raises PermissionError ({e})", True)
+
 conn.execute("UPDATE board_posts SET voting_end = ? WHERE id = ?", ((NOW - dt.timedelta(days=1)).isoformat(), test_pid))
 conn.commit()
 board_core.settle(conn, NOW)
 row = conn.execute("SELECT status, post_kind, is_demo_post, test_reward_inr FROM board_posts WHERE id=?", (test_pid,)).fetchone()
-check("test post froze (score 1 < threshold 10)", row["status"] == "frozen")
+check("test post froze (score 1 < threshold 10)", row["status"] == "freeze")
 check("post_kind is 'test'", row["post_kind"] == "test")
 check("is_demo_post is 0 (Admin-tagged, not scheduler-created)", row["is_demo_post"] == 0)
 check(f"test_reward_inr WAS computed and stored (got {row['test_reward_inr']})", row["test_reward_inr"] == 10)  # rank 1 of 1 -> village max

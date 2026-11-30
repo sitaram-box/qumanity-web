@@ -1594,7 +1594,7 @@ def api_board_comment():
 @login_required
 def api_board_removed():
     conn, user, _loc = _board_user()
-    posts = board_core.removed_posts(conn, user["id"])
+    posts = board_core.returned_posts(conn, user["id"])
     conn.close()
     return jsonify({"posts": posts})
 
