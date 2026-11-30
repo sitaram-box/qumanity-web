@@ -221,7 +221,12 @@ print("D. Controls")
 print("=" * 70)
 check("another member's active browser session is unaffected (/api/me -> 200)", a_browser.get("/api/me").status_code == 200)
 r = a_browser.get("/logout")
-check("logout: redirects to /login (unchanged)", to_login(r))
+# 2026-12-01 (Layout & Flow fixes): logout() now redirects to the Homepage, not the retired
+# /login page -- sign-in lives in the homepage's hero section now (see app.py's logout()/login()
+# docstrings). Everything else on this line is unaffected: login_required's OWN redirect target
+# for an unauthenticated request (to_login(), used everywhere else on this page) is unchanged.
+check("logout: redirects to / (Homepage, not the retired /login page)",
+      r.status_code == 302 and r.headers.get("Location") == "/")
 check("after logout: /api/me -> redirect to /login (unchanged)", to_login(a_browser.get("/api/me")))
 a_again = browser_login(alice)
 check("an active member can sign in again after logout (/api/me -> 200)", a_again.get("/api/me").status_code == 200)

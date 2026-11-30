@@ -7,6 +7,10 @@
   <meta name="description" content="Qumanity — quantum plus humanity: a nested, transparent planetary ledger of Space, Time and Consciousness — identity, timelines, the Qoin economy, Quantum Punch governance and more." />
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
   <link rel="stylesheet" href="{{ url_for('static', filename='css/about.css') }}" />
+  <!-- Sign In popup (2026-12-01): pulls in the shared .qm-form/.qm-field/.qm-form-submit styles
+       the homepage hero's own sign-in form already uses (register.css), rather than duplicating
+       them in about.css. -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/register.css') }}" />
   <!-- Phase A completion, 2026-11-03: extends the homepage's Cosmic Design System to this page.
        Loaded last so it can scope-override about.css's own tokens for body.qm-about only -- see
        cosmic.css's own header comment; this never touches any page outside this authorized set. -->
@@ -20,19 +24,48 @@
        "the dashboard" generically. -->
   <a href="#" class="ab-back-dashboard" id="ab-back-dashboard" hidden>← Back to Dashboard</a>
   <header class="qm-header qm-about-header">
-    <a href="{{ logo_href }}" style="display:contents">
-      <img class="qm-logo" src="{{ static_versioned('images/logo-qumanity-sm-dark.svg') }}" alt="Qumanity" />
+    <!-- Enlarged logo (2026-12-01, Layout & Flow fixes): the old icon-only .qm-logo (a 60x60
+         square box) plus a separate "Qumanity" h1 read as tiny and cramped next to the nav
+         buttons -- replaced with the same lockup wordmark SVG + sizing rule the Homepage nav
+         already uses (home.css's .hm-nav .hm-brand img), just under this page's own class name
+         since about.html doesn't load home.css. The h1/p pair is dropped outright, not relocated:
+         the lockup SVG already says "Qumanity" -- same reasoning as the Dashboard header's own
+         2026-12-01 fix (see templates/dashboard.html's header comment). -->
+    <a href="{{ logo_href }}" class="ab-header-logo-link">
+      <img class="ab-header-logo" src="{{ static_versioned('images/logo-qumanity-lockup-dark.svg') }}" alt="Qumanity" />
     </a>
-    <div class="qm-header-text">
-      <h1>Qumanity</h1>
-      <p>Quantum + Humanity — for humanity, harmony &amp; peace.</p>
-    </div>
     <nav class="qm-header-actions">
       <a class="qm-btn qm-btn-ghost" href="{{ url_for('index') }}">Home</a>
-      <a class="qm-btn qm-btn-ghost" href="{{ url_for('login') }}">Login</a>
+      <!-- Sign In popup (2026-12-01, Layout & Flow fixes): was a plain link to the now-retired
+           /login page -- clicking any of this page's 3 "Login" buttons (this one, plus the two
+           ab-login-trigger buttons further down the page) now opens the SAME shared popup
+           (#ab-login-popup, just after this header) positioned directly below whichever button
+           was clicked -- see about_signin.js. -->
+      <button type="button" class="qm-btn qm-btn-ghost ab-login-trigger" id="ab-login-trigger-header">Login</button>
       <a class="qm-btn qm-btn-primary" href="{{ url_for('register') }}">Register</a>
     </nav>
   </header>
+
+  <!-- Sign In popup (2026-12-01): one shared instance, re-positioned under whichever
+       .ab-login-trigger button opened it (about_signin.js). Same POST /login JSON contract as
+       the homepage hero's #hm-login-form (home_signin.js) -- reuses the shared .qm-form/.qm-field
+       styles from register.css, now loaded on this page for exactly this. Pre-fills the Private ID
+       from localStorage when a previous successful sign-in (here or on the homepage) remembered
+       one, so a returning member only has to type their PIN. -->
+  <div class="ab-login-popup" id="ab-login-popup" hidden>
+    <form id="ab-login-form" class="qm-form" novalidate>
+      <label class="qm-field">
+        <span>🔢 9-digit Private ID</span>
+        <input type="text" id="ab-field-private-id" required inputmode="numeric" pattern="[0-9]{9}" maxlength="9" autocomplete="off" autocorrect="off" autocapitalize="off" placeholder="e.g. 583294017" />
+      </label>
+      <label class="qm-field">
+        <span>🔑 5-character PIN</span>
+        <input type="password" id="ab-field-pin" required pattern="(?=.*[A-Za-z0-9])[A-Za-z0-9!@#$%^&amp;*()_+\-=\[\]{}|;:'&quot;,.&lt;&gt;/?]{5}" maxlength="5" autocomplete="current-password" placeholder="•••••" />
+      </label>
+      <button type="submit" class="qm-btn qm-btn-primary qm-form-submit">Sign in →</button>
+    </form>
+    <p class="qm-summary-error" id="ab-login-error" hidden></p>
+  </div>
 
   <!-- ============================== HERO ============================== -->
   <section class="ab-hero">
@@ -941,7 +974,7 @@
                   </div>
                   <div class="ab-hero-cta ab-join-cta">
                     <a class="qm-btn qm-btn-primary" href="{{ url_for('register') }}">Register</a>
-                    <a class="qm-btn qm-btn-ghost" href="{{ url_for('login') }}">Login</a>
+                    <button type="button" class="qm-btn qm-btn-ghost ab-login-trigger">Login</button>
                     <a class="qm-btn qm-btn-ghost" href="{{ url_for('index') }}">See the Sub-continent map</a>
                   </div>
                   <p class="ab-contact">
@@ -1090,7 +1123,7 @@
       </details>
         <div class="ab-hero-cta ab-join-cta">
           <a class="qm-btn qm-btn-primary" href="{{ url_for('register') }}">Register</a>
-          <a class="qm-btn qm-btn-ghost" href="{{ url_for('login') }}">Login</a>
+          <button type="button" class="qm-btn qm-btn-ghost ab-login-trigger">Login</button>
           <a class="qm-btn qm-btn-ghost" href="{{ url_for('founders_message') }}">Read the Qumanity Story</a>
         </div>
         <p class="ab-contact">Collaborate with the steward — write to <b>founder@qumanity.in</b></p>
@@ -1192,5 +1225,6 @@
 
   <script src="{{ url_for('static', filename='js/about.js') }}"></script>
   <script src="{{ url_for('static', filename='js/logo_nav.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/about_signin.js') }}"></script>
 </body>
 </html>

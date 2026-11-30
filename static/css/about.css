@@ -6,6 +6,40 @@ html { scroll-behavior: smooth; scroll-padding-top: 20px; }
 
 .qm-about-header { position: sticky; top: 0; z-index: 40; background: rgba(10, 25, 41, 0.92); backdrop-filter: blur(10px); }
 
+/* Enlarged header logo (2026-12-01, Layout & Flow fixes): same lockup wordmark + height the
+   Homepage nav uses (home.css's .hm-nav .hm-brand img), under this page's own class name since
+   about.html doesn't load home.css. */
+.ab-header-logo-link { display: block; line-height: 0; }
+.ab-header-logo { height: 44px; width: auto; display: block; }
+@media (max-width: 760px) {
+  .ab-header-logo { height: 34px; }
+}
+
+/* Sign In popup (2026-12-01, Layout & Flow fixes): a small card positioned (via JS,
+   about_signin.js) directly below whichever .ab-login-trigger button opened it -- fixed
+   positioning so it reads correctly regardless of scroll position for the two in-page CTA
+   triggers, not just the sticky header's. Visually a smaller, simpler cousin of the homepage
+   hero's glass sign-in panel -- same dark/gold cosmic palette, no decorative rings. */
+.ab-login-popup {
+  position: fixed;
+  z-index: 50;
+  width: 280px;
+  padding: 18px;
+  background: var(--qm-surface-1, #12122a);
+  border: 1px solid var(--qm-cosmic-border, rgba(212, 175, 55, 0.28));
+  border-radius: 14px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+}
+.ab-login-popup[hidden] { display: none; }
+.ab-login-popup .qm-field span { color: var(--qm-text-muted, #a0a0b0); }
+.ab-login-popup .qm-field input {
+  background: rgba(10, 10, 26, 0.55);
+  border-color: var(--qm-cosmic-border, rgba(212, 175, 55, 0.28));
+  color: var(--qm-text-primary, #f5f5dc);
+}
+.ab-login-popup .qm-form-submit { width: 100%; text-align: center; }
+.ab-login-popup .qm-summary-error { margin-top: 10px; }
+
 /* ---------- Hero ---------- */
 .ab-hero {
   position: relative;

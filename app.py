@@ -573,9 +573,14 @@ def verify_user_pin_and_login(conn, user, pin: str):
 
 @app.route("/login", methods=["GET", "POST"])
 def login():
-    """Sign in with the 9-digit Private ID and a 5-digit PIN. Five wrong PINs lock that ID for 15 minutes."""
+    """Sign in with the 9-digit Private ID and a 5-digit PIN. Five wrong PINs lock that ID for 15 minutes.
+    The POST half is a JSON API only now -- called by the homepage hero sign-in box
+    (home_signin.js) and the About page's Sign In popup (about_signin.js). The standalone
+    login.html page is retired (2026-12-01, Layout & Flow fixes): a GET here just bounces to the
+    homepage's own sign-in section instead of rendering a page that no longer exists, so any
+    lingering `url_for('login')` link elsewhere in the app keeps working, just via the homepage."""
     if request.method == "GET":
-        return render_template("login.html")
+        return redirect(url_for("index") + "#hm-signin-slot")
 
     data = request.get_json(silent=True) or request.form
     code = re.sub(r"\D", "", data.get("private_id") or "")
@@ -767,8 +772,10 @@ def recover_id_page():
 
 @app.route("/logout")
 def logout():
+    """Redirects to the Homepage, not the retired /login page (2026-12-01, Layout & Flow fixes) --
+    sign-in lives in the homepage's hero section now (see login()'s own docstring, above)."""
     session.pop("user_id", None)
-    return redirect(url_for("login"))
+    return redirect(url_for("index"))
 
 
 @app.route("/api/user/review-status")
