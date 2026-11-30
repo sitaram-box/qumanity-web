@@ -748,6 +748,61 @@ def council_roster(conn, village_id: str) -> list[dict]:
     return out
 
 
+def _months_ago(today: dt.date, months: int) -> dt.date:
+    """Calendar-month subtraction (not a fixed 30-day approximation), same care as this file's
+    own _sign_window() uses for its own date math. Clamps the day-of-month if the target month is
+    shorter (e.g. 12 months back from Jan 31 lands on the prior Jan 31 -- never an error)."""
+    import calendar
+    total = today.year * 12 + (today.month - 1) - months
+    year, month0 = divmod(total, 12)
+    month = month0 + 1
+    day = min(today.day, calendar.monthrange(year, month)[1])
+    return dt.date(year, month, day)
+
+
+def council_roster_window(conn, village_id: str, months: int = 12, today: dt.date | None = None) -> list[dict]:
+    """Q-Play Phase 3 (2026-11-30): the Winners Archive -- always 24 entries (12 signs x Nayak +
+    Nayika), for the trailing `months` window, straight from council_roster() rather than a
+    second query against village_council (see docs/dynamic_marquee_plan_2026_11_29.md Section
+    2.3). Each sign contributes its single most-recent row whose leadership_start falls in the
+    window (there is normally at most one per sign in a 12-month window, since each sign elects
+    once a year, but 'most recent' is kept explicit in case months is widened later); a sign with
+    no such row, or a row missing one gender's head (e.g. an ungendered-winner election), gets a
+    'No election held' placeholder for that slot rather than being omitted, so the 24-slot shape
+    never changes."""
+    today = today or dt.date.today()
+    cutoff = _months_ago(today, months).isoformat()
+    best_by_sign: dict[str, dict] = {}
+    for seat in council_roster(conn, village_id):
+        if not seat["leadership_start"] or seat["leadership_start"] < cutoff:
+            continue
+        cur = best_by_sign.get(seat["zodiac_sign"])
+        if cur is None or seat["leadership_start"] > cur["leadership_start"]:
+            best_by_sign[seat["zodiac_sign"]] = seat
+
+    out = []
+    for sign in _SIGN_ORDER:
+        seat = best_by_sign.get(sign)
+        for gender, role, name_key, uid_key, karma_key in (
+            ("male", "Nayak", "male_head_name", "male_head_user_id", "male_head_karma"),
+            ("female", "Nayika", "female_head_name", "female_head_user_id", "female_head_karma"),
+        ):
+            if seat and seat.get(uid_key):
+                out.append({
+                    "zodiac_sign": sign, "gender": gender, "role": role, "user_id": seat[uid_key],
+                    "name": seat[name_key], "leadership_start": seat["leadership_start"],
+                    "leadership_end": seat["leadership_end"], "karma": seat.get(karma_key),
+                    "no_election": False,
+                })
+            else:
+                out.append({
+                    "zodiac_sign": sign, "gender": gender, "role": role, "user_id": None,
+                    "name": None, "leadership_start": None, "leadership_end": None, "karma": None,
+                    "no_election": True,
+                })
+    return out
+
+
 # ---- Q-Punch cascade, Phase 3 (2026-11-16): Tehsil-to-Earth nomination, voting, and the
 # quarterly rotating Head. village_council/election_candidates/election_votes and every function
 # above this point keep their exact existing village behavior -- level='village' (the default

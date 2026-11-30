@@ -8013,6 +8013,17 @@ def api_election_council():
     return jsonify({"village_id": election_core.PILOT_VILLAGE_ID, "council": roster})
 
 
+@app.route("/api/village/<village_id>/winners-archive")
+def api_village_winners_archive(village_id):
+    """Q-Play Phase 3 (2026-11-30): the ticker's Winners stream -- always 24 entries (12 signs x
+    Nayak + Nayika) for the trailing 12 months. Public, same visibility as /api/election/council
+    above (council_roster() is not sign-gated -- results stay visible to everyone)."""
+    conn = get_db()
+    entries = election_core.council_roster_window(conn, village_id, months=12)
+    conn.close()
+    return jsonify({"village_id": village_id, "months": 12, "entries": entries})
+
+
 # ---- Upper House Sovereignty, Phase 5 (2026-11-16): the People's Vote -- a direct referendum the
 # Upper House (a location's own general population) can call on any question. See
 # election_core.py's own "Upper House Sovereignty" section for the full reasoning. ----
