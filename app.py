@@ -1578,9 +1578,35 @@ def api_board_post():
     # true, same pattern as every other is_admin-gated parameter in this codebase.
     is_test = _is_admin() and bool(data.get("is_test"))
     post_kind = "test" if is_test else "member"
-    pid = board_core.create_post(conn, user["id"], loc, data.get("content"), data.get("level", "village"), post_kind=post_kind)
+    pid = board_core.create_post(conn, user["id"], loc, data.get("content"), data.get("level", "village"),
+                                  post_kind=post_kind, title=data.get("title"))
     conn.close()
     return jsonify({"id": pid}), 201
+
+
+@app.route("/api/board/<int:post_id>/edit", methods=["POST"])
+@login_required
+@_board_error
+def api_board_edit(post_id):
+    data = request.get_json(silent=True) or {}
+    conn, user, _loc = _board_user()
+    try:
+        board_core.edit_post(conn, user["id"], post_id, data.get("title"), data.get("content"))
+    finally:
+        conn.close()
+    return jsonify({"status": "ok"})
+
+
+@app.route("/api/board/<int:post_id>/delete", methods=["POST"])
+@login_required
+@_board_error
+def api_board_delete(post_id):
+    conn, user, _loc = _board_user()
+    try:
+        board_core.delete_post(conn, user["id"], post_id)
+    finally:
+        conn.close()
+    return jsonify({"status": "ok"})
 
 
 @app.route("/api/board/council-update", methods=["POST"])
@@ -6747,6 +6773,8 @@ def api_admin_board(level):
     view["can_pay_post"] = False
     for p in view["posts"]:
         p["can_vote"] = False
+        p["can_edit"] = False
+        p["can_delete"] = False
     view["readonly"] = True
     return jsonify(view)
 

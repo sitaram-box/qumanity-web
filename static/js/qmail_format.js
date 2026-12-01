@@ -17,6 +17,13 @@
  * Must load BEFORE dashboard.js and dash_extras.js in templates/dashboard.html (and before the
  * /qmail page's own script, once it exists) -- each calls window.qmRenderFormattedText at
  * render time, and it must already be defined when they run.
+ *
+ * qmRenderBlockFormattedText (2026-12-01, Collective Board overhaul): a second entry point, for
+ * board.js only -- Qmail's own qmRenderFormattedText above is untouched and still line-based,
+ * inline-only. Board posts additionally allow block-level constructs ("- item" / "1. item" lists,
+ * and a pipe-table block) written by board_editor.js's Quill-to-markup conversion -- still plain
+ * text, still built into real DOM nodes via createElement/textContent, never innerHTML or a parsed
+ * HTML string. Reuses qmRenderLineInto for the inline bold/italic/link run inside each line/cell.
  */
 (function () {
   "use strict";
@@ -58,5 +65,78 @@
     if (last < line.length) frag.appendChild(document.createTextNode(line.slice(last)));
   }
 
+  function qmRenderBlockFormattedText(text) {
+    var frag = document.createDocumentFragment();
+    var lines = String(text || "").split("\n");
+    var paraBuffer = [];
+
+    function flushPara() {
+      if (!paraBuffer.length) return;
+      var p = document.createElement("p");
+      paraBuffer.forEach(function (ln, idx) {
+        if (idx > 0) p.appendChild(document.createElement("br"));
+        qmRenderLineInto(p, ln);
+      });
+      frag.appendChild(p);
+      paraBuffer = [];
+    }
+
+    var i = 0;
+    while (i < lines.length) {
+      var line = lines[i];
+      var headerMatch = /^\|(.+)\|\s*$/.exec(line);
+      if (headerMatch && i + 1 < lines.length && /^\|(\s*:?-+:?\s*\|)+\s*$/.test(lines[i + 1])) {
+        flushPara();
+        var headerCells = headerMatch[1].split("|").map(function (c) { return c.trim(); });
+        var bodyRows = [];
+        i += 2;
+        while (i < lines.length && /^\|(.+)\|\s*$/.test(lines[i])) {
+          bodyRows.push(lines[i].replace(/^\||\|\s*$/g, "").split("|").map(function (c) { return c.trim(); }));
+          i++;
+        }
+        var table = document.createElement("table");
+        table.className = "bd-table";
+        var thead = document.createElement("thead"), headTr = document.createElement("tr");
+        headerCells.forEach(function (c) { var th = document.createElement("th"); qmRenderLineInto(th, c); headTr.appendChild(th); });
+        thead.appendChild(headTr);
+        table.appendChild(thead);
+        var tbody = document.createElement("tbody");
+        bodyRows.forEach(function (r) {
+          var tr = document.createElement("tr");
+          r.forEach(function (c) { var td = document.createElement("td"); qmRenderLineInto(td, c); tr.appendChild(td); });
+          tbody.appendChild(tr);
+        });
+        table.appendChild(tbody);
+        frag.appendChild(table);
+        continue;
+      }
+      var bulletMatch = /^-\s+(.*)$/.exec(line);
+      var orderedMatch = /^\d+\.\s+(.*)$/.exec(line);
+      if (bulletMatch || orderedMatch) {
+        flushPara();
+        var ordered = !!orderedMatch;
+        var list = document.createElement(ordered ? "ol" : "ul");
+        while (i < lines.length) {
+          var bm = !ordered && /^-\s+(.*)$/.exec(lines[i]);
+          var om = ordered && /^\d+\.\s+(.*)$/.exec(lines[i]);
+          var content = ordered ? (om && om[1]) : (bm && bm[1]);
+          if (content === undefined || content === false || content === null) break;
+          var li = document.createElement("li");
+          qmRenderLineInto(li, content);
+          list.appendChild(li);
+          i++;
+        }
+        frag.appendChild(list);
+        continue;
+      }
+      if (line === "") { flushPara(); i++; continue; }
+      paraBuffer.push(line);
+      i++;
+    }
+    flushPara();
+    return frag;
+  }
+
   window.qmRenderFormattedText = qmRenderFormattedText;
+  window.qmRenderBlockFormattedText = qmRenderBlockFormattedText;
 })();

@@ -11,6 +11,9 @@
        Sub-continent wizard the registration page and the /location-select demo already use. -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <link rel="stylesheet" href="{{ url_for('static', filename='css/india_map.css') }}" />
+  <!-- Collective Board overhaul (2026-12-01): Quill is the Collective Board's post editor only --
+       see static/js/board_editor.js's own header comment for why rendering never uses it. -->
+  <link rel="stylesheet" href="https://unpkg.com/quill@2.0.3/dist/quill.snow.css" />
   <!-- Phase A completion, 2026-11-03: extends the homepage's Cosmic Design System to the
        Dashboard. Loaded last so it can scope-override dashboard.css's own tokens for
        body.qm-cosmic-dashboard only -- see cosmic.css's own header comment; this never touches
@@ -581,7 +584,8 @@
       <div class="bd-feed" aria-live="polite"></div>
       <div class="bd-foot"><button type="button" class="bd-toggle" title="Switch between live voting and frozen posts">❄️ <span>Frozen posts</span></button></div>
       <form class="bd-compose" hidden>
-        <textarea rows="2" maxlength="1000" placeholder="Post to your village — it is voted on for 7 days…" required></textarea>
+        <input type="text" class="bd-title-input" maxlength="150" placeholder="Title (optional)" />
+        <div class="bd-editor"></div>
         <label class="bd-test-toggle" hidden><input type="checkbox"> 🧪 Mark as test</label>
         <button type="submit" class="qm-btn qm-btn-primary">Post</button>
         <button type="button" class="qm-btn qm-btn-ghost bd-report-btn" hidden>🚨 Report</button>
@@ -603,11 +607,11 @@
     <template id="qm-dock-board-template">{{ board('qm-dock-template', 'village') }}</template>
     {% endif %}
 
-    <section class="qm-dash-panel qm-dash-3col" id="qm-dash-global" hidden>
+    <section class="qm-dash-panel qm-dash-3col stats-collapsed" id="qm-dash-global" hidden>
       <div class="qm-panel-tabs qm-location-tabs-row" id="global-root-tabs">
-        <button class="qm-panel-tab is-active" data-root="earth" type="button">🌍 Earth</button>
+        <button class="qm-panel-tab is-active" data-root="country" type="button">🌏 {{ profile.present_location_struct.country.name or "Country" }}</button>
         <button class="qm-panel-tab" data-root="continent" type="button">🌎 {{ profile.present_location_struct.continent.name or "Continent" }}</button>
-        <button class="qm-panel-tab" data-root="country" type="button">🌏 {{ profile.present_location_struct.country.name or "Country" }}</button>
+        <button class="qm-panel-tab" data-root="earth" type="button">🌍 Earth</button>
       </div>
       <div class="dr-backdrop" hidden></div>
       <div class="qm-explorer-col dr">
@@ -616,7 +620,7 @@
         <ul class="qm-explorer-tree" id="global-explorer-tree"></ul>
       </div>
       <div class="qm-center-col">
-        {{ board('bd-global', 'earth') }}
+        {{ board('bd-global', 'country') }}
 
         <div class="qm-dash-card" id="qm-perception-country-card" hidden>
           <h2>🧭 <span data-i18n="country_perception">Country Perception</span></h2>
@@ -634,19 +638,24 @@
           <p class="qm-dash-empty" id="qm-perception-country-note"></p>
         </div>
       </div>
-      <div class="qm-stats-col">{{ stat_block("qm-dg-stats") }}</div>
+      <div class="qm-stats-col"><button type="button" class="qm-stats-toggle" data-stats-toggle>📊 Show Stats</button>{{ stat_block("qm-dg-stats") }}</div>
     </section>
 
     {% if not profile.is_global_account %}
-    <section class="qm-dash-panel {{ 'qm-dash-3col' if profile.present_location_struct.zone }}" id="qm-dash-public" hidden>
+    <section class="qm-dash-panel {{ 'qm-dash-3col stats-collapsed' if profile.present_location_struct.zone }}" id="qm-dash-public" hidden>
       {% set p = profile.present_location_struct %}
       {% if p.zone %}
+      {# Tab reversal (2026-12-01): the default drill-down level flips with the visual reorder, so
+         the active tab is still left-most -- falls back down the chain to the lowest level this
+         viewer actually has, since Village/Tehsil/District can be legitimately absent (disabled
+         below) while Zone/State never are (this whole section is gated on p.zone existing). #}
+      {% set default_level = 'village' if p.village else ('tehsil' if p.tehsil else ('district' if p.district else ('state' if p.state else 'zone'))) %}
       <div class="qm-panel-tabs qm-location-tabs-row" id="public-root-tabs">
-        <button class="qm-panel-tab is-active" data-root="zone" type="button">🗺️ {{ p.zone.name }}</button>
-        <button class="qm-panel-tab" data-root="state" type="button">🏛️ {{ p.state.name }}</button>
-        <button class="qm-panel-tab" data-root="district" type="button" {{ "disabled" if not p.district }}>🏙️ {{ p.district.name if p.district else "District" }}</button>
-        <button class="qm-panel-tab" data-root="tehsil" type="button" {{ "disabled" if not p.tehsil }}>🏘️ {{ p.tehsil.name if p.tehsil else "Tehsil" }}</button>
-        <button class="qm-panel-tab" data-root="village" type="button" {{ "disabled" if not p.village }}>🌳 {{ p.village.name if p.village else "Village" }}</button>
+        <button class="qm-panel-tab{{ ' is-active' if default_level == 'village' else '' }}" data-root="village" type="button" {{ "disabled" if not p.village }}>🌳 {{ p.village.name if p.village else "Village" }}</button>
+        <button class="qm-panel-tab{{ ' is-active' if default_level == 'tehsil' else '' }}" data-root="tehsil" type="button" {{ "disabled" if not p.tehsil }}>🏘️ {{ p.tehsil.name if p.tehsil else "Tehsil" }}</button>
+        <button class="qm-panel-tab{{ ' is-active' if default_level == 'district' else '' }}" data-root="district" type="button" {{ "disabled" if not p.district }}>🏙️ {{ p.district.name if p.district else "District" }}</button>
+        <button class="qm-panel-tab{{ ' is-active' if default_level == 'state' else '' }}" data-root="state" type="button">🏛️ {{ p.state.name }}</button>
+        <button class="qm-panel-tab{{ ' is-active' if default_level == 'zone' else '' }}" data-root="zone" type="button">🗺️ {{ p.zone.name }}</button>
       </div>
       <div class="dr-backdrop" hidden></div>
       <div class="qm-explorer-col dr">
@@ -666,7 +675,7 @@
       </div>
 
       <div class="qm-center-col">
-        {{ board('bd-public', 'zone') }}
+        {{ board('bd-public', default_level) }}
 
         <div class="qm-dash-card" id="qm-perception-zone-card" hidden>
           <h2>🧭 <span data-i18n="zone_perception">Zone Perception</span></h2>
@@ -730,7 +739,7 @@
         </div>
       </div>
 
-      <div class="qm-stats-col">{{ stat_block("qm-dp-stats") }}</div>
+      <div class="qm-stats-col"><button type="button" class="qm-stats-toggle" data-stats-toggle>📊 Show Stats</button>{{ stat_block("qm-dp-stats") }}</div>
       {% else %}
       <p class="qm-dash-empty">No Public Timeline yet — location data for your present country is still being compiled.</p>
       {% endif %}
@@ -1098,19 +1107,19 @@
   </div>
 
   <nav class="qm-bottom-nav" aria-label="Timelines">
-    <button class="qm-dash-tab qm-bottom-nav-btn is-active" data-tab="private" type="button" title="Private">
-      <span aria-hidden="true">👤</span><small data-i18n="tab_private">Private</small>
-    </button>
-    <button class="qm-dash-tab qm-bottom-nav-btn" data-tab="personal" type="button" title="Personal">
-      <span aria-hidden="true">❤️</span><small data-i18n="tab_personal">Personal</small>
+    <button class="qm-dash-tab qm-bottom-nav-btn" data-tab="global" type="button" title="Global">
+      <span aria-hidden="true">🌍</span><small data-i18n="tab_global">Global</small>
     </button>
     {% if not profile.is_global_account %}
     <button class="qm-dash-tab qm-bottom-nav-btn" data-tab="public" type="button" title="Public">
       <span aria-hidden="true">🏘️</span><small data-i18n="tab_public">Public</small>
     </button>
     {% endif %}
-    <button class="qm-dash-tab qm-bottom-nav-btn" data-tab="global" type="button" title="Global">
-      <span aria-hidden="true">🌍</span><small data-i18n="tab_global">Global</small>
+    <button class="qm-dash-tab qm-bottom-nav-btn" data-tab="personal" type="button" title="Personal">
+      <span aria-hidden="true">❤️</span><small data-i18n="tab_personal">Personal</small>
+    </button>
+    <button class="qm-dash-tab qm-bottom-nav-btn is-active" data-tab="private" type="button" title="Private">
+      <span aria-hidden="true">👤</span><small data-i18n="tab_private">Private</small>
     </button>
   </nav>
 
@@ -1545,6 +1554,37 @@
     </div>
   </div>
 
+  <!-- Collective Board overhaul (2026-12-01): the full-read modal -- board.js's openReadModal().
+       One shared modal for every board on the page (Global, Public, and the admin dock's
+       read-only boards); content is filled dynamically per click, never server-rendered here.
+       Edit/Delete only ever shown when the clicked post's own can_edit/can_delete said so --
+       board_core.py's board_view() computes those server-side, this modal just reads them. -->
+  <div class="dq-modal dq-modal-wide" id="bd-read-modal" hidden role="dialog" aria-modal="true" aria-labelledby="bd-read-title">
+    <div class="dq-modal-box">
+      <button type="button" class="dq-modal-close" data-close aria-label="Close">×</button>
+      <div class="bd-read-head">
+        <div class="bd-read-author" id="bd-read-author"></div>
+        <div class="bd-read-meta" id="bd-read-meta"></div>
+      </div>
+      <h3 id="bd-read-title"></h3>
+      <div class="bd-read-body" id="bd-read-body"></div>
+      <div id="bd-read-voting"></div>
+      <div class="bd-read-actions" id="bd-read-actions" hidden>
+        <button type="button" class="qm-btn qm-btn-ghost" id="bd-read-edit-btn">✏️ Edit</button>
+        <button type="button" class="qm-btn qm-btn-ghost" id="bd-read-delete-btn">🗑️ Delete</button>
+      </div>
+      <div class="bd-read-edit" id="bd-read-edit" hidden>
+        <input type="text" class="bd-title-input" id="bd-read-edit-title" maxlength="150" placeholder="Title (optional)" />
+        <div class="bd-editor" id="bd-read-edit-editor"></div>
+        <div class="bd-read-edit-actions">
+          <button type="button" class="qm-btn qm-btn-primary" id="bd-read-save-btn">Save Changes</button>
+          <button type="button" class="qm-btn qm-btn-ghost" id="bd-read-cancel-btn">Cancel</button>
+        </div>
+      </div>
+      <div id="bd-read-comments"></div>
+    </div>
+  </div>
+
   <!-- Economic Engine, Member UI Task 1 (2026-11-25): the "Contact Agent" modal -- see
        board.js's openContactAgentModal(). Submits to POST /api/cases/create, then hands the new
        Case straight to the Home tab's Case Chat via window.QMOpenHomeChat(). -->
@@ -1598,6 +1638,8 @@
   <script src="{{ url_for('static', filename='js/location_select.js') }}"></script>
   <script src="{{ url_for('static', filename='js/dash_extras.js') }}"></script>
   <script src="{{ url_for('static', filename='js/tutorial.js') }}"></script>
+  <script src="https://unpkg.com/quill@2.0.3/dist/quill.js"></script>
+  <script src="{{ url_for('static', filename='js/board_editor.js') }}"></script>
   <script src="{{ url_for('static', filename='js/board.js') }}"></script>
   {% if is_admin_panel_user %}
   <!-- 2026-10-28: the Hierarchical Explorer's generic level-by-level drill-down (multiview.js)

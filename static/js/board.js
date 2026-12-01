@@ -511,7 +511,15 @@
     var pinnedLocation = (opts && opts.pinnedLocation) || null;
     var level = root.getAttribute("data-level");
     var titleEl = root.querySelector(".bd-title"), subEl = root.querySelector(".bd-sub"), feed = root.querySelector(".bd-feed");
-    var form = root.querySelector(".bd-compose"), ta = form.querySelector("textarea"), note = root.querySelector(".bd-note");
+    var form = root.querySelector(".bd-compose"), note = root.querySelector(".bd-note");
+    var titleInput = form.querySelector(".bd-title-input");
+    // Collective Board overhaul (2026-12-01): the Quill editor is the compose UI only -- never
+    // created at all for a pinned/admin-dock board, since its compose form stays hidden there
+    // (read-only view) and there'd be nothing to ever submit from it. See board_editor.js's own
+    // header comment for why Quill never touches this codebase's "no innerHTML on stored content"
+    // rule: what's read back out of it (editor.getMarkup()) is the same safe whitelist markup
+    // qmail_format.js already renders, never HTML.
+    var editor = pinnedLocation ? null : window.QMBoardEditor.create(form.querySelector(".bd-editor"), { placeholder: "Write your post…" });
     // Admin-only "Mark as test" toggle (2026-10-17) -- the markup lives in dashboard.html
     // (file 6); guarded with `if` everywhere below so this file works unchanged whether or not
     // that markup has landed yet.
@@ -577,10 +585,8 @@
       reportBtn.hidden = !v.can_post;
       if (testToggleBox) testToggleBox.hidden = !v.is_admin;
       if (v.can_post) {
-        ta.placeholder = "Post to your village — it is voted on for 7 days…";
         form.querySelector("button").textContent = "Post";
       } else if (v.can_pay_post) {
-        ta.placeholder = "Write your post…";
         form.querySelector("button").textContent = "Post · " + priceLine(v);
       }
       note.hidden = v.can_post || v.can_pay_post;
@@ -603,12 +609,12 @@
           if (v.empty_prompt) feed.appendChild(emptyPromptBlock(v.empty_prompt));
           else feed.appendChild(el("p", "bd-empty", v.can_post ? "Nothing is being voted on — start the conversation below." : "Nothing is open for voting at this level."));
         }
-        live.forEach(function (p) { feed.appendChild(bubble(p, v)); });
+        live.forEach(function (p) { feed.appendChild(p.post_kind === "council_update" ? bubble(p, v) : previewCard(p, v)); });
       } else {
         toggle.querySelector("span").textContent = "← Back to live voting";
         feed.appendChild(section("❄️ Frozen & elevated posts", "best scores first · comments open"));
         if (!done.length) feed.appendChild(el("p", "bd-empty", "No closed posts yet."));
-        done.forEach(function (p, i) { feed.appendChild(bubble(p, v, i)); });
+        done.forEach(function (p, i) { feed.appendChild(p.post_kind === "council_update" ? bubble(p, v, i) : previewCard(p, v, i)); });
       }
       // Skipped for a pinned/remote board: both target the FIXED qm-dg-stats/qm-dp-stats sidebar
       // ids by level (document.getElementById, not scoped to `root`) -- a multi-view tab shares
@@ -752,67 +758,131 @@
       return box;
     }
 
-    function bubble(p, v, rank) {
-      var b = el("article", "bd-post" + (p.mine ? " is-mine" : "") + " is-" + p.status);
+    function bubble(p, v) {
+      // Council updates only (2026-12-01, Collective Board overhaul) -- a council update is
+      // never a proposal, so it keeps rendering full-inline here; every other post now goes
+      // through previewCard()/openReadModal() below instead, feed-preview + full-read-modal.
+      var b = el("article", "bd-post is-" + p.status);
       var head = el("div", "bd-post-head");
-      if (rank === 0 && p.score > 0) head.appendChild(el("span", "bd-crown", "🏆"));
       if (window.QMAvatar) head.appendChild(window.QMAvatar.render({ name: p.author, gender: p.author_gender, profile_picture_url: p.author_profile_picture_url }, 28));
       head.appendChild(el("b", "", p.author));
       var badge = postBadge(p);
       if (badge) head.appendChild(el("span", "bd-badge bd-badge-" + p.post_kind, badge));
       head.appendChild(el("small", "", ago(p.created_at)));
       b.appendChild(head);
-      if (p.origin) b.appendChild(el("div", "bd-origin", "⬆️ Escalated from " + p.origin.from_level + " to " + p.origin.to_level + " · final score " + fmt(p.origin.score)));
       b.appendChild(el("p", "bd-text", p.content));
-
-      if (p.post_kind === "council_update") {
-        // No vote buttons, no score/countdown line -- a council update is never a proposal.
-        // Thumbs up/down + counts instead, via the existing generic reaction route (scope=
-        // "board_post"); clicking the already-selected one clears the reaction (same toggle
-        // behaviour as reactions_core.set_reaction's own None-clears contract).
-        var reactBar = el("div", "bd-reactions");
-        [["agree", "👍"], ["disagree", "👎"]].forEach(function (x) {
-          var count = (p.reactions && p.reactions[x[0]]) || 0;
-          var mine = p.reactions && p.reactions.mine === x[0];
-          var btn = el("button", "bd-react" + (mine ? " is-on" : ""), x[1] + " " + count);
-          btn.type = "button";
-          btn.addEventListener("click", function () {
-            api("/api/reactions/board_post/" + p.id, { reaction: mine ? null : x[0] }).then(load).catch(function (e) { alert(e.message); });
-          });
-          reactBar.appendChild(btn);
+      // No vote buttons, no score/countdown line -- thumbs up/down + counts instead, via the
+      // existing generic reaction route (scope="board_post"); clicking the already-selected one
+      // clears the reaction (same toggle behaviour as reactions_core.set_reaction's own
+      // None-clears contract).
+      var reactBar = el("div", "bd-reactions");
+      [["agree", "👍"], ["disagree", "👎"]].forEach(function (x) {
+        var count = (p.reactions && p.reactions[x[0]]) || 0;
+        var mine = p.reactions && p.reactions.mine === x[0];
+        var btn = el("button", "bd-react" + (mine ? " is-on" : ""), x[1] + " " + count);
+        btn.type = "button";
+        btn.addEventListener("click", function () {
+          api("/api/reactions/board_post/" + p.id, { reaction: mine ? null : x[0] }).then(load).catch(function (e) { alert(e.message); });
         });
-        b.appendChild(reactBar);
-        return b;
-      }
+        reactBar.appendChild(btn);
+      });
+      b.appendChild(reactBar);
+      return b;
+    }
 
+    // ---- Feed preview card (2026-12-01, Collective Board overhaul) -- title, author, Public ID,
+    // timestamp and voting time-left only; NEVER the full body. Opens the shared full-read modal
+    // (openReadModal, below) on click, which is where the actual content/votes/comments/edit live.
+    function previewCard(p, v, rank) {
+      var b = el("article", "bd-preview" + (p.mine ? " is-mine" : "") + " is-" + p.status);
+      if (rank === 0 && p.score > 0) b.appendChild(el("span", "bd-crown", "🏆"));
+      var head = el("div", "bd-preview-head");
+      if (window.QMAvatar) head.appendChild(window.QMAvatar.render({ name: p.author, gender: p.author_gender, profile_picture_url: p.author_profile_picture_url }, 32));
+      var who = el("div", "bd-preview-who");
+      who.appendChild(el("b", "", p.author));
+      if (p.author_public_id) who.appendChild(el("small", "bd-preview-pid", "ID " + p.author_public_id.replace(/(\d{4})(?=\d)/g, "$1 ")));
+      head.appendChild(who);
+      head.appendChild(el("small", "bd-preview-time", ago(p.created_at)));
+      b.appendChild(head);
+      var badge = postBadge(p);
+      if (badge) b.appendChild(el("span", "bd-badge bd-badge-" + p.post_kind, badge));
+      b.appendChild(el("h4", "bd-preview-title", p.title || (p.content.length > 90 ? p.content.slice(0, 90) + "…" : p.content)));
+      var status = p.status === "active" ? "🗳️ " + left(p.voting_end)
+        : p.elevated_to ? "⬆️ Elevated to " + p.elevated_to : "❄️ Frozen · closed " + ago(p.voting_end);
+      var statusLine = el("div", "bd-preview-status");
+      statusLine.appendChild(el("span", "", status));
+      statusLine.appendChild(el("span", "", (p.status === "active" ? "Score " : "Final score ") + fmt(p.score)));
+      b.appendChild(statusLine);
+      if (p.edited_at) b.appendChild(el("small", "bd-preview-edited", "edited"));
+      b.addEventListener("click", function () { openReadModal(p, v); });
+      return b;
+    }
+
+    // ---- Full-read modal (2026-12-01, Collective Board overhaul) -- everything bubble() used to
+    // render inline for a votable post now lives here instead: full formatted body, vote buttons,
+    // score bar, test/reward record, comments, and (when the payload says so) Edit/Delete. One
+    // shared modal in the page (#bd-read-modal) -- action buttons are wired with .onclick (not
+    // addEventListener) so re-opening a DIFFERENT post, possibly from a different Board instance
+    // (bd-global vs bd-public), replaces the previous handlers instead of stacking duplicates.
+    var readModal = document.getElementById("bd-read-modal");
+    var readAuthorEl = document.getElementById("bd-read-author");
+    var readMetaEl = document.getElementById("bd-read-meta");
+    var readTitleEl = document.getElementById("bd-read-title");
+    var readBodyEl = document.getElementById("bd-read-body");
+    var readVotingEl = document.getElementById("bd-read-voting");
+    var readActionsEl = document.getElementById("bd-read-actions");
+    var readEditBtn = document.getElementById("bd-read-edit-btn");
+    var readDeleteBtn = document.getElementById("bd-read-delete-btn");
+    var readEditBox = document.getElementById("bd-read-edit");
+    var readEditTitleInput = document.getElementById("bd-read-edit-title");
+    var readSaveBtn = document.getElementById("bd-read-save-btn");
+    var readCancelBtn = document.getElementById("bd-read-cancel-btn");
+    var readCommentsEl = document.getElementById("bd-read-comments");
+    var readEditor = null; // one lazily-created Quill instance, reused across every post this modal ever opens
+
+    function renderReadView(p) {
+      readEditBox.hidden = true;
+      readBodyEl.hidden = false;
+      readActionsEl.hidden = !(p.can_edit || p.can_delete);
+      readEditBtn.hidden = !p.can_edit;
+      readDeleteBtn.hidden = !p.can_delete;
+      readAuthorEl.innerHTML = "";
+      if (window.QMAvatar) readAuthorEl.appendChild(window.QMAvatar.render({ name: p.author, gender: p.author_gender, profile_picture_url: p.author_profile_picture_url }, 36));
+      var who = el("div");
+      who.appendChild(el("b", "", p.author));
+      if (p.author_public_id) who.appendChild(el("div", "bd-preview-pid", "ID " + p.author_public_id.replace(/(\d{4})(?=\d)/g, "$1 ")));
+      readAuthorEl.appendChild(who);
+      readMetaEl.textContent = ago(p.created_at) + (p.edited_at ? " · edited " + ago(p.edited_at) : "");
+      readTitleEl.textContent = p.title || "";
+      readTitleEl.hidden = !p.title;
+      readBodyEl.innerHTML = "";
+      readBodyEl.appendChild(window.qmRenderBlockFormattedText(p.content));
+      readVotingEl.innerHTML = "";
+      if (p.origin) readVotingEl.appendChild(el("div", "bd-origin", "⬆️ Escalated from " + p.origin.from_level + " to " + p.origin.to_level + " · final score " + fmt(p.origin.score)));
       var meta = el("div", "bd-meta");
       var status = p.status === "active" ? "🗳️ Voting · " + left(p.voting_end)
-        // 2026-11-30 (Q-Play Phase 1): there is no 'elevated' status any more -- a winning post's
-        // own row is 'freeze' too, same as a non-winner; elevated_to (set either way) is the only
-        // signal it won.
         : p.elevated_to ? "⬆️ Elevated to " + p.elevated_to : "❄️ Frozen · voting closed " + ago(p.voting_end);
       meta.appendChild(el("span", "bd-status", status));
-      meta.appendChild(el("span", "bd-score", "Final score " + fmt(p.score)));
-      if (p.status === "active") meta.lastChild.textContent = "Score " + fmt(p.score);
-      b.appendChild(meta);
+      meta.appendChild(el("span", "bd-score", (p.status === "active" ? "Score " : "Final score ") + fmt(p.score)));
+      readVotingEl.appendChild(meta);
       var bar = el("div", "bd-bar"), fill = el("i"); fill.style.width = Math.max(0, Math.min(100, Math.round(100 * p.score / p.threshold))) + "%";
-      bar.appendChild(fill); b.appendChild(bar);
-
-      if (p.test_record) b.appendChild(testRecordBlock(p.test_record));
-      else if (p.reward) b.appendChild(rewardBlock(p));
-      else if (p.status !== "active") b.appendChild(el("div", "bd-meta-timeline", "Voted " + fmtDate(p.created_at) + " – " + fmtDate(p.voting_end)));
-
+      bar.appendChild(fill); readVotingEl.appendChild(bar);
+      if (p.test_record) readVotingEl.appendChild(testRecordBlock(p.test_record));
+      else if (p.reward) readVotingEl.appendChild(rewardBlock(p));
+      else if (p.status !== "active") readVotingEl.appendChild(el("div", "bd-meta-timeline", "Voted " + fmtDate(p.created_at) + " – " + fmtDate(p.voting_end)));
       if (p.can_vote) {
         var votes = el("div", "bd-votes");
         [[1, "👍 +1"], [0, "➖ 0"], [-1, "👎 −1"]].forEach(function (x) {
           var btn = el("button", "bd-vote" + (p.my_vote === x[0] ? " is-on" : ""), x[1]); btn.type = "button";
           btn.addEventListener("click", function () {
-            api("/api/board/vote", { post_id: p.id, value: x[0] }).then(load).catch(function (e) { alert(e.message); load(); });
+            api("/api/board/vote", { post_id: p.id, value: x[0] }).then(function () { closeReadModal(); load(); }).catch(function (e) { alert(e.message); });
           });
           votes.appendChild(btn);
         });
-        b.appendChild(votes);
-      } else {
+        readVotingEl.appendChild(votes);
+      }
+      readCommentsEl.innerHTML = "";
+      if (!p.can_vote) {
         var cm = el("div", "bd-comments");
         cm.appendChild(el("small", "", p.comments.length ? p.comments.length + " comment" + (p.comments.length === 1 ? "" : "s") : "No comments yet"));
         p.comments.forEach(function (c) {
@@ -822,11 +892,38 @@
         });
         var f = el("form", "bd-cform"), i = el("input"); i.type = "text"; i.maxLength = 500; i.placeholder = "Write a comment…"; i.required = true;
         var go = el("button", "", "Send"); go.type = "submit"; f.appendChild(i); f.appendChild(go);
-        f.addEventListener("submit", function (e) { e.preventDefault(); api("/api/board/comment", { post_id: p.id, text: i.value }).then(load).catch(function (er) { alert(er.message); }); });
-        cm.appendChild(f); b.appendChild(cm);
+        f.addEventListener("submit", function (e) {
+          e.preventDefault();
+          api("/api/board/comment", { post_id: p.id, text: i.value }).then(function () { closeReadModal(); load(); }).catch(function (er) { alert(er.message); });
+        });
+        cm.appendChild(f); readCommentsEl.appendChild(cm);
       }
-      return b;
     }
+
+    function openReadModal(p) {
+      renderReadView(p);
+      readModal.hidden = false;
+      readEditBtn.onclick = function () {
+        readBodyEl.hidden = true;
+        readActionsEl.hidden = true;
+        readEditBox.hidden = false;
+        readEditTitleInput.value = p.title || "";
+        if (!readEditor) readEditor = window.QMBoardEditor.create(document.getElementById("bd-read-edit-editor"), { placeholder: "Edit your post…" });
+        readEditor.setMarkup(p.content);
+      };
+      readCancelBtn.onclick = function () { renderReadView(p); };
+      readSaveBtn.onclick = function () {
+        if (!readEditor || readEditor.isEmpty()) { alert("Write something to post"); return; }
+        api("/api/board/" + p.id + "/edit", { title: readEditTitleInput.value, content: readEditor.getMarkup() })
+          .then(function () { closeReadModal(); load(); })
+          .catch(function (e) { alert(e.message); });
+      };
+      readDeleteBtn.onclick = function () {
+        if (!window.confirm("Delete this post? This cannot be undone.")) return;
+        api("/api/board/" + p.id + "/delete", {}).then(function () { closeReadModal(); load(); }).catch(function (e) { alert(e.message); });
+      };
+    }
+    function closeReadModal() { readModal.hidden = true; }
 
     // renderChat()/subgroupBubble() (the in-board village-group chat view this panel used to
     // switch into, via self.setChat()) are removed as of 2026-11-25's Universal Inbox pass -- a
@@ -842,10 +939,11 @@
     }
     form.addEventListener("submit", function (e) {
       e.preventDefault();
+      if (!editor || editor.isEmpty()) { alert("Write something to post"); return; }
       if (lastView && lastView.can_pay_post && !window.confirm(priceLine(lastView) + " — from your wallet. Continue?")) return;
-      var postBody = { content: ta.value, level: level };
+      var postBody = { title: titleInput.value, content: editor.getMarkup(), level: level };
       if (testToggle && testToggle.checked) postBody.is_test = true;
-      api("/api/board/post", postBody).then(function () { ta.value = ""; if (testToggle) testToggle.checked = false; load(); }).catch(function (er) { alert(er.message); });
+      api("/api/board/post", postBody).then(function () { titleInput.value = ""; editor.clear(); if (testToggle) testToggle.checked = false; load(); }).catch(function (er) { alert(er.message); });
     });
     toggle.addEventListener("click", function () { view = view === "live" ? "frozen" : "live"; if (lastView) render(lastView); feed.scrollTop = 0; });
     self.setLevel = function (l) { view = "live"; level = l; root.setAttribute("data-level", l); return load(); };
@@ -1076,6 +1174,16 @@
       e.preventDefault();
       api("/api/subgroups", { name: document.getElementById("subgroup-name").value, admin_label: document.getElementById("subgroup-admin-label").value }).then(function () { document.getElementById("subgroup-name").value = ""; document.getElementById("subgroup-admin-label").value = ""; loadSubgroups(); }).catch(function (er) { alert(er.message); });
     });
+  });
+
+  // ---- Stats sidebar collapse toggle (2026-12-01, Collective Board overhaul) -- collapsed by
+  // default (see the "stats-collapsed" class in templates/dashboard.html); independent of any
+  // Board instance, so wired once here rather than inside Board() above.
+  Array.prototype.forEach.call(document.querySelectorAll("[data-stats-toggle]"), function (btn) {
+    var col = btn.closest(".qm-dash-3col");
+    function sync() { btn.textContent = col.classList.contains("stats-collapsed") ? "📊 Show Stats" : "📊 Hide Stats"; }
+    btn.addEventListener("click", function () { col.classList.toggle("stats-collapsed"); sync(); });
+    sync();
   });
 
   // ---- removed posts, kept in the author's Private timeline ----

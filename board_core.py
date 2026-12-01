@@ -32,8 +32,10 @@ THRESHOLD = {"village": 10, "tehsil": 100, "district": 1_000, "state": 10_000, "
              "country": 1_000_000, "continent": 10_000_000, "earth": 100_000_000}
 MIN_RESIDENTS = {"village": 100, "tehsil": 1_000, "district": 10_000, "state": 100_000, "zone": 100_000,
                  "country": 1_000_000, "continent": 1_000_000, "earth": 10_000_000}
-MAX_POST_CHARS = 1000
+MAX_POST_CHARS = 10_000
 MAX_COMMENT_CHARS = 500
+MAX_TITLE_CHARS = 150
+EDIT_WINDOW_HOURS = 24  # Village-only; above Village, create_post()'s level check means edit_post()/delete_post() never reach a true branch at all
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS board_posts (
@@ -106,18 +108,21 @@ def group_for(chain: list[dict], level: str):
     return next((g for g in chain if g["level"] == level), None)
 
 
-def _open_window(conn, author_id, chain, idx, content, origin_id, now, post_kind="member", is_demo_post=False):
+def _open_window(conn, author_id, chain, idx, content, origin_id, now, post_kind="member", is_demo_post=False, title=None):
     """post_kind/is_demo_post are written in THIS SAME INSERT, never by a follow-up UPDATE --
     is_test is computed from post_kind right here in SQL (1 only when post_kind='test'), so the
     invariant is_test == (post_kind == 'test') holds from the instant the row exists; there is no
-    window, however small, where a test post could exist without its test flag set (2026-10-17)."""
+    window, however small, where a test post could exist without its test flag set (2026-10-17).
+
+    title (2026-12-01): carried forward unchanged on elevation, same as content -- a post that
+    climbs from Village to Tehsil keeps the headline it was given, it isn't re-titled."""
     g = chain[idx]
     end = now + dt.timedelta(days=WINDOW_DAYS[g["level"]])
     cur = conn.execute(
-        """INSERT INTO board_posts (author_id, level, group_id, group_name, content, status, score, voting_start, voting_end,
+        """INSERT INTO board_posts (author_id, level, group_id, group_name, content, title, status, score, voting_start, voting_end,
                                     origin_post_id, chain_json, created_at, cycle_id, post_kind, is_test, is_demo_post)
-           VALUES (?, ?, ?, ?, ?, 'active', 0, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
-        (author_id, g["level"], g["id"], g["name"], content, _iso(now), _iso(end), origin_id, json.dumps(chain), _iso(now),
+           VALUES (?, ?, ?, ?, ?, ?, 'active', 0, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+        (author_id, g["level"], g["id"], g["name"], content, title, _iso(now), _iso(end), origin_id, json.dumps(chain), _iso(now),
          cycle_middleware.get_active_cycle_id(conn), post_kind, 1 if post_kind == "test" else 0, 1 if is_demo_post else 0),
     )
     return cur.lastrowid
@@ -126,21 +131,32 @@ def _open_window(conn, author_id, chain, idx, content, origin_id, now, post_kind
 PAID_LEVELS = ("tehsil", "district", "state", "zone")  # text-only paid posting; Country/Continent/Earth are broadcast + voting only
 
 
-def create_post(conn, user_id, present_location, content, level="village", now=None, post_kind="member", is_demo_post=False):
+def create_post(conn, user_id, present_location, content, level="village", now=None, post_kind="member", is_demo_post=False,
+                 title=None):
     """Village posting is free. Tehsil→Zone posting is a paid text-only service (qoin_core.post_price);
     the price is debited from the poster's wallet before the post opens for voting.
 
     post_kind/is_demo_post (2026-10-17): 'member' (default, every existing caller) | 'test'
     (Admin-tagged or scheduler-created -- see test_cycle_scheduler.py and the tagging route in
     app.py). A real member never passes these; only the Admin's tagging route and the test-cycle
-    scheduler ever pass post_kind='test'."""
+    scheduler ever pass post_kind='test'.
+
+    title (2026-12-01, Collective Board overhaul): optional headline, independent of content --
+    every caller before this date passes none, so NULL is a normal, expected value, not a
+    data gap. content itself stays the safe whitelist-markup text qmail_format.js already knows
+    how to render (never raw HTML) -- extended client-side (static/js/board_editor.js) with list/
+    table syntax, same convention as Qmail; this function has no formatting opinion either way,
+    it only enforces length."""
     import wallet_core
     now = now or dt.datetime.now(dt.timezone.utc)
     content = (content or "").strip()
+    title = (title or "").strip() or None
     if not content:
         raise ValueError("Write something to post")
     if len(content) > MAX_POST_CHARS:
         raise ValueError(f"Posts can be at most {MAX_POST_CHARS} characters")
+    if title and len(title) > MAX_TITLE_CHARS:
+        raise ValueError(f"Titles can be at most {MAX_TITLE_CHARS} characters")
     chain = chain_of(present_location)
     if level == "village":
         if chain[0]["level"] != "village":
@@ -157,9 +173,61 @@ def create_post(conn, user_id, present_location, content, level="village", now=N
         if balance < price:
             raise ValueError(f"Posting here costs {price} Qoins and your wallet has {balance}")
         wallet_core._credit(conn, "user", str(user_id), -price, f"Paid post at {LEVEL_LABEL[level]}")
-    pid = _open_window(conn, user_id, chain, idx, content, None, now, post_kind=post_kind, is_demo_post=is_demo_post)
+    pid = _open_window(conn, user_id, chain, idx, content, None, now, post_kind=post_kind, is_demo_post=is_demo_post, title=title)
     conn.commit()
     return pid
+
+
+def edit_post(conn, user_id, post_id, title, content, now=None):
+    """Village-only, author-only, within EDIT_WINDOW_HOURS of creation -- matches create_post()'s
+    own validation for content/title length. Votes already cast are left standing on purpose
+    (2026-12-01 decision): resetting them on every edit would let an author farm repeated "fresh"
+    voting windows on the same post by editing it over and over. The server is the only gate here
+    (the edit/delete buttons are also hidden client-side past the window, for a clean UI, but that
+    never substitutes for this check -- same "never trust the client" rule as create_post()'s own
+    is_test gate in app.py)."""
+    now = now or dt.datetime.now(dt.timezone.utc)
+    content = (content or "").strip()
+    title = (title or "").strip() or None
+    if not content:
+        raise ValueError("Write something to post")
+    if len(content) > MAX_POST_CHARS:
+        raise ValueError(f"Posts can be at most {MAX_POST_CHARS} characters")
+    if title and len(title) > MAX_TITLE_CHARS:
+        raise ValueError(f"Titles can be at most {MAX_TITLE_CHARS} characters")
+    post = conn.execute("SELECT * FROM board_posts WHERE id = ?", (post_id,)).fetchone()
+    if not post:
+        raise LookupError("Post not found")
+    if post["author_id"] != user_id:
+        raise PermissionError("You can only edit your own posts")
+    if post["level"] != "village":
+        raise PermissionError("Posts above Village cannot be edited")
+    if now - _parse(post["created_at"]) > dt.timedelta(hours=EDIT_WINDOW_HOURS):
+        raise PermissionError("The 24-hour edit window has closed")
+    conn.execute("UPDATE board_posts SET title = ?, content = ?, edited_at = ? WHERE id = ?", (title, content, _iso(now), post_id))
+    conn.commit()
+
+
+def delete_post(conn, user_id, post_id, now=None):
+    """Same author/level/window gate as edit_post(). A true DELETE, not a status flag -- within
+    the 24-hour Village window the post has never left draft-equivalent status in the community's
+    eyes (nobody's voting window has closed on it yet), unlike returned_to_author/freeze, which
+    stay forever for transparency once a window actually runs. Any votes already cast are removed
+    with it; there's no "vote on a post that no longer exists" state to preserve."""
+    now = now or dt.datetime.now(dt.timezone.utc)
+    post = conn.execute("SELECT * FROM board_posts WHERE id = ?", (post_id,)).fetchone()
+    if not post:
+        raise LookupError("Post not found")
+    if post["author_id"] != user_id:
+        raise PermissionError("You can only delete your own posts")
+    if post["level"] != "village":
+        raise PermissionError("Posts above Village cannot be deleted")
+    if now - _parse(post["created_at"]) > dt.timedelta(hours=EDIT_WINDOW_HOURS):
+        raise PermissionError("The 24-hour delete window has closed")
+    conn.execute("DELETE FROM board_votes WHERE post_id = ?", (post_id,))
+    conn.execute("DELETE FROM board_comments WHERE post_id = ?", (post_id,))
+    conn.execute("DELETE FROM board_posts WHERE id = ?", (post_id,))
+    conn.commit()
 
 
 def create_council_update(conn, user_id, present_location, content, level="village", now=None):
@@ -275,7 +343,7 @@ def settle(conn, now=None):
                 # 'member' (the default), immediately visible to real members, votable by
                 # anyone, and real-rewarded, defeating the entire point of testing elevation.
                 new_id = _open_window(conn, p["author_id"], chain, nxt, p["content"], p["id"], _parse(p["voting_end"]),
-                                       post_kind=p["post_kind"], is_demo_post=bool(p["is_demo_post"]))
+                                       post_kind=p["post_kind"], is_demo_post=bool(p["is_demo_post"]), title=p["title"])
                 # Q-Play Phase 1 (2026-11-30): the ORIGINAL post's own row no longer gets a
                 # distinct 'elevated' status -- it becomes 'freeze' just like a non-winning
                 # positive post (so it keeps showing on the current level's board, and in
@@ -420,10 +488,12 @@ def board_view(conn, user_id, present_location, level, now=None, is_admin=False)
     is_demo_viewer = bool(conn.execute("SELECT is_demo FROM users WHERE id = ?", (user_id,)).fetchone()[0])
     rows = conn.execute(
         """SELECT p.*, u.name AS author_name, u.gender AS author_gender,
-                  u.profile_picture IS NOT NULL AS author_has_picture, v.value AS my_vote
+                  u.profile_picture IS NOT NULL AS author_has_picture, v.value AS my_vote,
+                  aid.search_code AS author_public_id
            FROM board_posts p
            JOIN users u ON u.id = p.author_id
            LEFT JOIN board_votes v ON v.post_id = p.id AND v.user_id = ?
+           LEFT JOIN account_ids aid ON aid.user_id = p.author_id AND aid.is_current = 1
            WHERE p.group_id = ? AND p.level = ? AND p.status != 'returned_to_author'
              AND (p.is_test = 0 OR p.status != 'active' OR ? = 1 OR ? = 1)
            ORDER BY p.created_at DESC, p.id DESC LIMIT 100""",
@@ -486,11 +556,20 @@ def board_view(conn, user_id, present_location, level, now=None, is_admin=False)
         if p["elevated_to"]:
             e = conn.execute("SELECT level FROM board_posts WHERE id=?", (p["elevated_to"],)).fetchone()
             nxt = LEVEL_LABEL[e["level"]] if e else None
+        # Edit/delete window (2026-12-01): Village-only, author-only, within EDIT_WINDOW_HOURS of
+        # creation -- the exact same condition edit_post()/delete_post() enforce server-side.
+        # Computed here too so the feed can hide the buttons for a clean UI; the real gate is
+        # still those two functions re-checking it themselves on the actual edit/delete request,
+        # never trusting that a button being shown means the window is still open.
+        within_edit_window = (p["level"] == "village" and p["author_id"] == user_id
+                               and now - _parse(p["created_at"]) <= dt.timedelta(hours=EDIT_WINDOW_HOURS))
         post_dict = {
             "id": p["id"], "author": p["author_name"], "author_id": p["author_id"], "author_gender": p["author_gender"],
             "author_profile_picture_url": f"/api/users/{p['author_id']}/profile-picture" if p["author_has_picture"] else None,
-            "mine": p["author_id"] == user_id, "content": p["content"], "status": p["status"],
+            "author_public_id": p["author_public_id"],
+            "mine": p["author_id"] == user_id, "title": p["title"], "content": p["content"], "status": p["status"],
             "score": p["score"], "my_vote": p["my_vote"], "created_at": p["created_at"], "voting_end": p["voting_end"],
+            "edited_at": p["edited_at"],
             "threshold": THRESHOLD[level], "window_days": WINDOW_DAYS[level], "origin": origin, "elevated_to": nxt, "comments": comments,
             # 2026-10-27: test posts are votable too (cast_vote() already allowed this -- this
             # flag just never matched it, which is exactly why an escalated test post couldn't be
@@ -499,6 +578,7 @@ def board_view(conn, user_id, present_location, level, now=None, is_admin=False)
             "can_vote": active and p["post_kind"] in ("member", "test") and p["author_id"] != user_id,
             "can_comment": not active, "post_kind": p["post_kind"],
             "is_demo_post": bool(p["is_demo_post"]),
+            "can_edit": within_edit_window, "can_delete": within_edit_window,
         }
         if p["post_kind"] == "council_update":
             post_dict["reactions"] = reaction_counts.get(p["id"])
