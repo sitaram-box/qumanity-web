@@ -940,19 +940,37 @@ span.qm-help-trigger { display: inline-flex; flex: 0 0 auto; align-items: center
 .bd-cform { display: flex; gap: 6px; margin-top: 4px; }
 .bd-cform input { flex: 1; min-width: 0; padding: 6px 10px; border-radius: 999px; border: 1px solid var(--qm-input-border); background: var(--qm-panel-bg); color: var(--qm-text); font: inherit; font-size: 0.82rem; }
 .bd-cform button { padding: 6px 12px; border-radius: 999px; border: 0; cursor: pointer; background: #ffd24a; color: #1a1205; font-weight: 700; font-size: 0.8rem; }
-.bd-compose { display: flex; gap: 8px; align-items: flex-end; padding: 10px 12px; border-top: 1px solid rgba(201, 150, 12, 0.25); background: var(--qm-input-bg); position: sticky; bottom: 0; z-index: 2; }
-.bd-compose[hidden], .bd-note[hidden] { display: none; }
+/* Compose trigger bar (2026-12-01, LinkedIn-style redesign) -- a slim always-visible row; the
+   real Title input + Quill editor live in #bd-compose-modal instead (board.js's
+   openComposeModal()), which is what gives .bd-feed its height back for multiple preview cards. */
+.bd-compose-bar { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-top: 1px solid rgba(201, 150, 12, 0.25); background: var(--qm-input-bg); position: sticky; bottom: 0; z-index: 2; }
+.bd-compose-bar[hidden], .bd-note[hidden] { display: none; }
+.bd-compose-open { flex: 1; min-width: 0; text-align: left; padding: 10px 14px; border-radius: 999px; border: 1px solid var(--qm-input-border); background: var(--qm-panel-bg); color: var(--qm-text-dim); font: 500 0.85rem "Inter", system-ui, sans-serif; cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bd-compose-open:hover { border-color: #B8860B; color: var(--qm-text); }
+.bd-compose-bar .bd-report-btn { flex-shrink: 0; padding: 8px 12px; }
 .bd-title-input { width: 100%; min-width: 0; box-sizing: border-box; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--qm-input-border); background: var(--qm-panel-bg); color: var(--qm-text); font: 600 0.9rem "Inter", system-ui, sans-serif; }
+.bd-compose-footer { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; }
 
 /* Collective Board overhaul (2026-12-01): Quill is themed to sit inside this dark compose bar --
-   see static/js/board_editor.js for what it does and doesn't do with the content. */
-.bd-editor { background: var(--qm-panel-bg); border-radius: 10px; overflow: hidden; }
-.bd-editor .ql-toolbar.ql-snow { border: 1px solid var(--qm-input-border); border-bottom: none; border-radius: 10px 10px 0 0; background: var(--qm-input-bg); }
-.bd-editor .ql-container.ql-snow { border: 1px solid var(--qm-input-border); border-radius: 0 0 10px 10px; min-height: 70px; max-height: 260px; overflow-y: auto; }
+   see static/js/board_editor.js for what it does and doesn't do with the content.
+   Quill does NOT nest its toolbar/editing-surface inside the container element it's given --
+   .bd-editor itself BECOMES .ql-container.ql-snow (same node, all three classes), and the
+   toolbar is inserted as a preceding SIBLING of it, not a child. The ".bd-editor .ql-toolbar"/
+   ".bd-editor .ql-container" descendant selectors this block used to have never matched anything
+   because of that -- fixed below by styling .bd-editor directly (compound, no space) for the
+   container, and the toolbar/icon rules with no .bd-editor prefix at all, since every Quill
+   toolbar in this app (compose and the read-modal's Edit mode) needs the same look regardless of
+   which container it sits beside. */
+.bd-editor.ql-container.ql-snow { width: 100%; box-sizing: border-box; background: var(--qm-panel-bg); border: 1px solid var(--qm-input-border); border-radius: 0 0 10px 10px; min-height: 260px; max-height: 60vh; overflow-y: auto; }
+/* !important here matches this codebase's existing convention for overriding a loaded third-party
+   stylesheet (see india_map.css's .leaflet-* rules) -- quill.snow.css loads AFTER dashboard.css in
+   templates/dashboard.html and sets its own .ql-toolbar.ql-snow border at the same specificity, so
+   source order alone would otherwise let Quill's default light-grey border win. */
+.ql-toolbar.ql-snow { border: 1px solid var(--qm-input-border) !important; border-bottom: none !important; border-radius: 10px 10px 0 0 !important; background: var(--qm-input-bg); box-sizing: border-box; }
 .bd-editor .ql-editor { color: var(--qm-text); font-size: 0.9rem; }
 .bd-editor .ql-editor.ql-blank::before { color: var(--qm-text-dim); font-style: normal; }
-.bd-editor .ql-snow .ql-stroke { stroke: var(--qm-text-dim); }
-.bd-editor .ql-snow .ql-picker-label { color: var(--qm-text-dim); }
+.ql-toolbar.ql-snow .ql-stroke { stroke: var(--qm-text-dim); }
+.ql-toolbar.ql-snow .ql-picker-label { color: var(--qm-text-dim); }
 .ql-table-insert { margin: 3px 0 3px 4px; padding: 3px 9px; border-radius: 6px; border: 1px solid var(--qm-input-border); background: var(--qm-panel-bg); color: var(--qm-text-dim); font: 600 0.78rem "Inter", system-ui, sans-serif; cursor: pointer; vertical-align: top; }
 .ql-table-insert:hover { color: var(--qm-text); border-color: #B8860B; }
 .bd-note { margin: 0; padding: 8px 14px; font-size: 0.74rem; color: var(--qm-text-dim); border-top: 1px solid rgba(10, 25, 41, 0.08); }
@@ -1423,8 +1441,6 @@ span.qm-help-trigger { display: inline-flex; flex: 0 0 auto; align-items: center
 #qm-dg-stats-announce-viewall, #qm-dp-stats-announce-viewall, #qm-dg-stats-announce-new, #qm-dp-stats-announce-new { margin-top: 6px; width: 100%; }
 
 /* ---- Item 9: Citizen Report (FIR) ---- */
-.bd-compose { position: relative; display: flex; flex-direction: column; gap: 8px; }
-.bd-report-btn { align-self: flex-end; }
 .qm-report-timeline { list-style: none; margin: 8px 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
 .qm-report-update { padding: 8px 10px; border-radius: 10px; background: rgba(139, 123, 255, 0.08); border: 1px solid rgba(139, 123, 255, 0.25); }
 .qm-report-update b { display: block; font-size: 0.82rem; text-transform: capitalize; }

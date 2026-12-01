@@ -583,13 +583,15 @@
       </div>
       <div class="bd-feed" aria-live="polite"></div>
       <div class="bd-foot"><button type="button" class="bd-toggle" title="Switch between live voting and frozen posts">❄️ <span>Frozen posts</span></button></div>
-      <form class="bd-compose" hidden>
-        <input type="text" class="bd-title-input" maxlength="150" placeholder="Title (optional)" />
-        <div class="bd-editor"></div>
-        <label class="bd-test-toggle" hidden><input type="checkbox"> 🧪 Mark as test</label>
-        <button type="submit" class="qm-btn qm-btn-primary">Post</button>
-        <button type="button" class="qm-btn qm-btn-ghost bd-report-btn" hidden>🚨 Report</button>
-      </form>
+      <!-- Compose trigger bar (2026-12-01, LinkedIn-style redesign): a slim always-visible row,
+           not a full inline editor -- clicking it opens #bd-compose-modal (below, shared across
+           every board on the page) with the real Title input + Quill editor at a proper reading
+           size. Keeping the editor OUT of this panel's own fixed height is what gives .bd-feed its
+           room back to show more than a single post at a time; see board.js's openComposeModal(). -->
+      <div class="bd-compose-bar" hidden>
+        <button type="button" class="bd-compose-open">✏️ <span class="bd-compose-open-text">Share something with your village…</span></button>
+        <button type="button" class="qm-btn qm-btn-ghost bd-report-btn" hidden title="Report a concern instead of posting">🚨</button>
+      </div>
       <p class="bd-note" hidden></p>
     </section>
     {% endmacro %}
@@ -1582,6 +1584,25 @@
         </div>
       </div>
       <div id="bd-read-comments"></div>
+    </div>
+  </div>
+
+  <!-- Compose modal (2026-12-01, LinkedIn-style redesign) -- opened by board.js's
+       openComposeModal() from the .bd-compose-bar trigger in any board; one shared instance,
+       re-wired (title/placeholder/submit handler/test-toggle visibility) per open, same pattern
+       as the read-modal's Edit mode above. -->
+  <div class="dq-modal dq-modal-wide" id="bd-compose-modal" hidden role="dialog" aria-modal="true" aria-labelledby="bd-compose-title">
+    <div class="dq-modal-box">
+      <button type="button" class="dq-modal-close" data-close aria-label="Close">×</button>
+      <h3 id="bd-compose-title">Share something with your village</h3>
+      <form id="bd-compose-form">
+        <input type="text" class="bd-title-input" id="bd-compose-title-input" maxlength="150" placeholder="Title (optional)" />
+        <div class="bd-editor" id="bd-compose-editor"></div>
+        <div class="bd-compose-footer">
+          <label class="bd-test-toggle" id="bd-compose-test-toggle" hidden><input type="checkbox" id="bd-compose-test-checkbox"> 🧪 Mark as test</label>
+          <button type="submit" class="qm-btn qm-btn-primary" id="bd-compose-submit-btn">Post</button>
+        </div>
+      </form>
     </div>
   </div>
 

@@ -511,20 +511,15 @@
     var pinnedLocation = (opts && opts.pinnedLocation) || null;
     var level = root.getAttribute("data-level");
     var titleEl = root.querySelector(".bd-title"), subEl = root.querySelector(".bd-sub"), feed = root.querySelector(".bd-feed");
-    var form = root.querySelector(".bd-compose"), note = root.querySelector(".bd-note");
-    var titleInput = form.querySelector(".bd-title-input");
-    // Collective Board overhaul (2026-12-01): the Quill editor is the compose UI only -- never
-    // created at all for a pinned/admin-dock board, since its compose form stays hidden there
-    // (read-only view) and there'd be nothing to ever submit from it. See board_editor.js's own
-    // header comment for why Quill never touches this codebase's "no innerHTML on stored content"
-    // rule: what's read back out of it (editor.getMarkup()) is the same safe whitelist markup
-    // qmail_format.js already renders, never HTML.
-    var editor = pinnedLocation ? null : window.QMBoardEditor.create(form.querySelector(".bd-editor"), { placeholder: "Write your post…" });
-    // Admin-only "Mark as test" toggle (2026-10-17) -- the markup lives in dashboard.html
-    // (file 6); guarded with `if` everywhere below so this file works unchanged whether or not
-    // that markup has landed yet.
-    var testToggleBox = form.querySelector(".bd-test-toggle");
-    var testToggle = testToggleBox ? testToggleBox.querySelector("input") : null;
+    var note = root.querySelector(".bd-note");
+    // LinkedIn-style compose redesign (2026-12-01): the Quill editor lives in one SHARED modal
+    // (#bd-compose-modal) now, not inline in every board -- this trigger bar is all that sits in
+    // the panel itself, which is what gives .bd-feed its height back to show more than one post at
+    // a time. Never wired at all for a pinned/admin-dock board, since composeBar stays hidden
+    // there (read-only view) and there'd be nothing to ever open.
+    var composeBar = root.querySelector(".bd-compose-bar");
+    var composeOpenBtn = composeBar.querySelector(".bd-compose-open");
+    var composeOpenText = composeBar.querySelector(".bd-compose-open-text");
     var view = "live";                     // "live" (default) or "frozen" — each fills the whole board
     var toggle = root.querySelector(".bd-toggle"), foot = root.querySelector(".bd-foot"), lastView = null;
     var self = {};
@@ -581,14 +576,9 @@
       subEl.appendChild(el("span", "bd-count", "\uD83D\uDD37 " + v.qoins.toLocaleString() + " Qoins"));
       if (level === "country" || level === "state") loadSentiment(level, v.group_id); else if (sentimentBox) sentimentBox.hidden = true;
       if (contactAgentBtn && !pinnedLocation) contactAgentBtn.hidden = v.level !== "village";
-      form.hidden = !(v.can_post || v.can_pay_post);
+      composeBar.hidden = !(v.can_post || v.can_pay_post);
       reportBtn.hidden = !v.can_post;
-      if (testToggleBox) testToggleBox.hidden = !v.is_admin;
-      if (v.can_post) {
-        form.querySelector("button").textContent = "Post";
-      } else if (v.can_pay_post) {
-        form.querySelector("button").textContent = "Post · " + priceLine(v);
-      }
+      composeOpenText.textContent = v.can_post ? "Share something with your village…" : v.can_pay_post ? "Write your post · " + priceLine(v) : "";
       note.hidden = v.can_post || v.can_pay_post;
       note.textContent = "Posts are made in your Village and rise here through votes. You can read, vote and — after voting ends — comment.";
       feed.innerHTML = "";
@@ -880,6 +870,11 @@
           votes.appendChild(btn);
         });
         readVotingEl.appendChild(votes);
+      } else if (p.status === "active" && p.mine) {
+        // Clarifies why no vote buttons show here -- can_vote already (correctly, unchanged)
+        // excludes the post's own author; this just makes that visible instead of silent, since a
+        // blank space where the vote buttons would be reads as broken rather than as a rule.
+        readVotingEl.appendChild(el("p", "bd-note", "You can't vote on your own post."));
       }
       readCommentsEl.innerHTML = "";
       if (!p.can_vote) {
@@ -925,6 +920,39 @@
     }
     function closeReadModal() { readModal.hidden = true; }
 
+    // ---- Compose modal (2026-12-01, LinkedIn-style redesign) -- shared across every board on the
+    // page, same .onsubmit-reassignment pattern as the read-modal's edit/delete buttons above, so
+    // opening it from a DIFFERENT board (bd-global vs bd-public) replaces the previous submit
+    // target instead of stacking handlers. Never opened at all for a pinned/admin-dock board
+    // (composeOpenBtn only exists behind composeBar, which stays hidden there). -->
+    var composeModal = document.getElementById("bd-compose-modal");
+    var composeModalTitle = document.getElementById("bd-compose-title");
+    var composeForm = document.getElementById("bd-compose-form");
+    var composeTitleInput = document.getElementById("bd-compose-title-input");
+    var composeTestToggleBox = document.getElementById("bd-compose-test-toggle");
+    var composeTestCheckbox = document.getElementById("bd-compose-test-checkbox");
+    var composeSubmitBtn = document.getElementById("bd-compose-submit-btn");
+    var composeEditor = null; // one lazily-created Quill instance, reused for every board's compose modal
+
+    function openComposeModal(v, lvl, reload) {
+      composeModalTitle.textContent = v.can_post ? "Share something with your village" : "Write your post";
+      composeTitleInput.value = "";
+      if (!composeEditor) composeEditor = window.QMBoardEditor.create(document.getElementById("bd-compose-editor"), { placeholder: "Write your post…" });
+      else composeEditor.clear();
+      composeTestToggleBox.hidden = !v.is_admin;
+      composeTestCheckbox.checked = false;
+      composeSubmitBtn.textContent = v.can_post ? "Post" : "Post · " + priceLine(v);
+      composeModal.hidden = false;
+      composeForm.onsubmit = function (e) {
+        e.preventDefault();
+        if (composeEditor.isEmpty()) { alert("Write something to post"); return; }
+        if (v.can_pay_post && !window.confirm(priceLine(v) + " — from your wallet. Continue?")) return;
+        var postBody = { title: composeTitleInput.value, content: composeEditor.getMarkup(), level: lvl };
+        if (composeTestCheckbox.checked) postBody.is_test = true;
+        api("/api/board/post", postBody).then(function () { composeModal.hidden = true; reload(); }).catch(function (er) { alert(er.message); });
+      };
+    }
+
     // renderChat()/subgroupBubble() (the in-board village-group chat view this panel used to
     // switch into, via self.setChat()) are removed as of 2026-11-25's Universal Inbox pass -- a
     // Governance Channel's conversation now opens on the dashboard's Home tab instead (see
@@ -934,17 +962,10 @@
     function load() {
       var req = pinnedLocation ? api("/api/admin/board/" + level, { present_location: pinnedLocation }) : api("/api/board/" + level);
       return req.then(render).catch(function (e) {
-        titleEl.textContent = "Collective Board"; subEl.textContent = ""; feed.innerHTML = ""; feed.appendChild(el("p", "bd-empty", e.message)); form.hidden = true;
+        titleEl.textContent = "Collective Board"; subEl.textContent = ""; feed.innerHTML = ""; feed.appendChild(el("p", "bd-empty", e.message)); composeBar.hidden = true;
       });
     }
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
-      if (!editor || editor.isEmpty()) { alert("Write something to post"); return; }
-      if (lastView && lastView.can_pay_post && !window.confirm(priceLine(lastView) + " — from your wallet. Continue?")) return;
-      var postBody = { title: titleInput.value, content: editor.getMarkup(), level: level };
-      if (testToggle && testToggle.checked) postBody.is_test = true;
-      api("/api/board/post", postBody).then(function () { titleInput.value = ""; editor.clear(); if (testToggle) testToggle.checked = false; load(); }).catch(function (er) { alert(er.message); });
-    });
+    composeOpenBtn.addEventListener("click", function () { if (lastView) openComposeModal(lastView, level, load); });
     toggle.addEventListener("click", function () { view = view === "live" ? "frozen" : "live"; if (lastView) render(lastView); feed.scrollTop = 0; });
     self.setLevel = function (l) { view = "live"; level = l; root.setAttribute("data-level", l); return load(); };
     self.load = load;

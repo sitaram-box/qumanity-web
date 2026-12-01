@@ -32,7 +32,7 @@ THRESHOLD = {"village": 10, "tehsil": 100, "district": 1_000, "state": 10_000, "
              "country": 1_000_000, "continent": 10_000_000, "earth": 100_000_000}
 MIN_RESIDENTS = {"village": 100, "tehsil": 1_000, "district": 10_000, "state": 100_000, "zone": 100_000,
                  "country": 1_000_000, "continent": 1_000_000, "earth": 10_000_000}
-MAX_POST_CHARS = 10_000
+MAX_POST_CHARS = 100_000  # 2026-12-01: raised from 10,000 per Founder decision -- a hard ceiling stays (SQLite TEXT has no practical limit either way), but 100,000 is generous enough for a genuine long-form article
 MAX_COMMENT_CHARS = 500
 MAX_TITLE_CHARS = 150
 EDIT_WINDOW_HOURS = 24  # Village-only; above Village, create_post()'s level check means edit_post()/delete_post() never reach a true branch at all
