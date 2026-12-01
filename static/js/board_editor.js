@@ -101,6 +101,51 @@
     return lines.join("\n");
   }
 
+  // ---- Table grid picker (2026-12-01): replaces the old window.prompt()-based row/column entry
+  // with a standard visual grid, same interaction as Word/Google Docs/Notion's "Insert table" --
+  // hover to preview a size up to 10x10, click to insert. Still builds the exact same pipe-markup
+  // code-block template as before; only the way rows/columns are CHOSEN changed. The grid's first
+  // row becomes the template's header row (so picking 3x2 makes a 1-header + 2-data-row table).
+  var GRID_SIZE = 10;
+  function buildTableTemplate(rows, cols) {
+    var headerCells = [], sepCells = [], dataRow = [];
+    for (var c = 0; c < cols; c++) { headerCells.push("Column " + (c + 1)); sepCells.push("---"); dataRow.push(""); }
+    var tpl = "| " + headerCells.join(" | ") + " |\n| " + sepCells.join(" | ") + " |\n";
+    for (var r = 0; r < rows - 1; r++) tpl += "| " + dataRow.join(" | ") + " |\n";
+    return tpl;
+  }
+
+  function createGridPicker(onPick) {
+    var wrap = el("div", "ql-table-picker");
+    var label = el("div", "ql-table-picker-label", "Insert table");
+    var grid = el("div", "ql-table-picker-grid");
+    var cells = [];
+    for (var r = 0; r < GRID_SIZE; r++) {
+      for (var c = 0; c < GRID_SIZE; c++) {
+        var cell = el("div", "ql-table-picker-cell");
+        cell.dataset.row = r;
+        cell.dataset.col = c;
+        (function (rr, cc) {
+          cell.addEventListener("mouseenter", function () {
+            cells.forEach(function (x) {
+              x.classList.toggle("is-active", +x.dataset.row <= rr && +x.dataset.col <= cc);
+            });
+            label.textContent = (rr + 1) + " × " + (cc + 1);
+          });
+          cell.addEventListener("click", function (e) {
+            e.stopPropagation();
+            onPick(rr + 1, cc + 1);
+          });
+        })(r, c);
+        cells.push(cell);
+        grid.appendChild(cell);
+      }
+    }
+    wrap.appendChild(label);
+    wrap.appendChild(grid);
+    return wrap;
+  }
+
   function create(container, opts) {
     var quill = new Quill(container, {
       theme: "snow",
@@ -113,17 +158,22 @@
       var tableBtn = el("button", "ql-table-insert", "📊 Table");
       tableBtn.type = "button";
       tableBtn.title = "Insert a table";
-      tableBtn.addEventListener("click", function () {
-        var rows = parseInt(window.prompt("How many rows (not counting the header)?", "2"), 10);
-        var cols = parseInt(window.prompt("How many columns?", "2"), 10);
-        if (!rows || !cols || rows < 1 || cols < 1) return;
-        var headerCells = [], sepCells = [], dataRow = [];
-        for (var c = 0; c < cols; c++) { headerCells.push("Column " + (c + 1)); sepCells.push("---"); dataRow.push(""); }
-        var tpl = "| " + headerCells.join(" | ") + " |\n| " + sepCells.join(" | ") + " |\n";
-        for (var r = 0; r < rows; r++) tpl += "| " + dataRow.join(" | ") + " |\n";
-        var range = quill.getSelection(true) || { index: quill.getLength(), length: 0 };
-        quill.insertText(range.index, tpl, "code-block", true);
-        quill.setSelection(range.index + tpl.length, 0);
+      var picker = null;
+      function closePicker() { if (picker && picker.parentNode) picker.parentNode.removeChild(picker); picker = null; }
+      tableBtn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        if (picker) { closePicker(); return; }
+        picker = createGridPicker(function (rows, cols) {
+          var tpl = buildTableTemplate(rows, cols);
+          var range = quill.getSelection(true) || { index: quill.getLength(), length: 0 };
+          quill.insertText(range.index, tpl, "code-block", true);
+          quill.setSelection(range.index + tpl.length, 0);
+          closePicker();
+        });
+        toolbar.appendChild(picker);
+      });
+      document.addEventListener("click", function (e) {
+        if (picker && !picker.contains(e.target) && e.target !== tableBtn) closePicker();
       });
       toolbar.appendChild(tableBtn);
     }

@@ -924,9 +924,12 @@ span.qm-help-trigger { display: inline-flex; flex: 0 0 auto; align-items: center
 .bd-post.is-elevated { border-color: rgba(201, 150, 12, 0.45); }
 .bd-post.is-frozen { border-color: rgba(139, 123, 255, 0.4); }
 .bd-post-head { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
-.bd-post-head b { color: var(--qm-gold-text); font-size: 0.85rem; } .bd-post-head small { color: var(--qm-text-dim); font-size: 0.72rem; margin-left: auto; }
+/* Same explicit-dark-color fix as .bd-preview-* above (2026-12-01) -- .bd-post's own background
+   is this same light cream/mint, so var(--qm-text)/var(--qm-text-dim)'s dark-theme beige/grey was
+   just as unreadable here (council_update posts render through bubble(), not previewCard()). */
+.bd-post-head b { color: #1a1a1a; font-size: 0.85rem; } .bd-post-head small { color: #4a4a4a; font-size: 0.72rem; margin-left: auto; }
 .bd-origin { margin: 2px 0 4px; font-size: 0.74rem; color: #1a8a67; }
-.bd-text { margin: 4px 0 8px; color: var(--qm-text); font-size: 0.95rem; line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere; }
+.bd-text { margin: 4px 0 8px; color: #1a1a1a; font-size: 0.95rem; line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere; }
 .bd-meta { display: flex; justify-content: space-between; gap: 8px; font-size: 0.74rem; color: var(--qm-text-dim); }
 .bd-score { color: var(--qm-gold-text); font-weight: 700; }
 .bd-bar { height: 4px; margin: 5px 0 8px; border-radius: 2px; background: rgba(10, 25, 41, 0.08); overflow: hidden; }
@@ -948,7 +951,21 @@ span.qm-help-trigger { display: inline-flex; flex: 0 0 auto; align-items: center
 .bd-compose-open { flex: 1; min-width: 0; text-align: left; padding: 10px 14px; border-radius: 999px; border: 1px solid var(--qm-input-border); background: var(--qm-panel-bg); color: var(--qm-text-dim); font: 500 0.85rem "Inter", system-ui, sans-serif; cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .bd-compose-open:hover { border-color: #B8860B; color: var(--qm-text); }
 .bd-compose-bar .bd-report-btn { flex-shrink: 0; padding: 8px 12px; }
-.bd-title-input { width: 100%; min-width: 0; box-sizing: border-box; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--qm-input-border); background: var(--qm-panel-bg); color: var(--qm-text); font: 600 0.9rem "Inter", system-ui, sans-serif; }
+/* Pure white/black, not var(--qm-panel-bg)/var(--qm-text) (2026-12-01 legibility fix): those
+   resolve to this app's dark-theme pair (#12122a navy panel, #f5f5dc beige text), which is exactly
+   right for the surrounding dark modal chrome but unreadable as a WRITING surface -- a live
+   screenshot showed the loaded text rendering as a solid highlighted block, illegible either way. */
+.bd-title-input { width: 100%; min-width: 0; box-sizing: border-box; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--qm-input-border); background: #FFFFFF; color: #000000; font: 600 0.9rem "Inter", system-ui, sans-serif; }
+.bd-title-input::selection { background: #b4d7ff; color: #000000; }
+/* cosmic.css's own "FALLBACK: unstyled form controls" rule (its §16) themes every plain <input>
+   on this page via body.qm-cosmic-dashboard input:not([type=checkbox]):not(...):not(...):not(...)
+   -- that rule's four :not() clauses push its specificity above a bare single class like
+   .bd-title-input above, so it was winning here despite loading first; cosmic.css's own comment
+   assumes every real override reaches it "through at least one class selector... equal-or-higher
+   specificity," which held for every rule that already existed when that comment was written, just
+   not for a plain single-class rule added afterward. IDs beat it outright, same fix this codebase
+   already uses elsewhere for the same reason. */
+#bd-compose-title-input, #bd-read-edit-title { background: #FFFFFF; color: #000000; }
 .bd-compose-footer { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; }
 
 /* Collective Board overhaul (2026-12-01): Quill is themed to sit inside this dark compose bar --
@@ -961,18 +978,32 @@ span.qm-help-trigger { display: inline-flex; flex: 0 0 auto; align-items: center
    container, and the toolbar/icon rules with no .bd-editor prefix at all, since every Quill
    toolbar in this app (compose and the read-modal's Edit mode) needs the same look regardless of
    which container it sits beside. */
-.bd-editor.ql-container.ql-snow { width: 100%; box-sizing: border-box; background: var(--qm-panel-bg); border: 1px solid var(--qm-input-border); border-radius: 0 0 10px 10px; min-height: 260px; max-height: 60vh; overflow-y: auto; }
+.bd-editor.ql-container.ql-snow { width: 100%; box-sizing: border-box; background: #FFFFFF; border: 1px solid var(--qm-input-border); border-radius: 0 0 10px 10px; min-height: 260px; max-height: 60vh; overflow-y: auto; }
 /* !important here matches this codebase's existing convention for overriding a loaded third-party
    stylesheet (see india_map.css's .leaflet-* rules) -- quill.snow.css loads AFTER dashboard.css in
    templates/dashboard.html and sets its own .ql-toolbar.ql-snow border at the same specificity, so
    source order alone would otherwise let Quill's default light-grey border win. */
-.ql-toolbar.ql-snow { border: 1px solid var(--qm-input-border) !important; border-bottom: none !important; border-radius: 10px 10px 0 0 !important; background: var(--qm-input-bg); box-sizing: border-box; }
-.bd-editor .ql-editor { color: var(--qm-text); font-size: 0.9rem; }
-.bd-editor .ql-editor.ql-blank::before { color: var(--qm-text-dim); font-style: normal; }
+.ql-toolbar.ql-snow { position: relative; border: 1px solid var(--qm-input-border) !important; border-bottom: none !important; border-radius: 10px 10px 0 0 !important; background: var(--qm-input-bg); box-sizing: border-box; }
+.bd-editor .ql-editor { color: #000000; font-size: 0.9rem; }
+.bd-editor .ql-editor.ql-blank::before { color: #6b6b6b; font-style: normal; }
+.bd-editor .ql-editor ::selection { background: #b4d7ff; color: #000000; }
+/* A visible text-input caret needs an explicit color when the editor's own text is black on
+   white and nothing else in this app sets caret-color -- without this it can inherit a pale
+   value from the surrounding dark-theme scope and look like it's missing entirely. */
+.bd-editor .ql-editor { caret-color: #000000; }
 .ql-toolbar.ql-snow .ql-stroke { stroke: var(--qm-text-dim); }
 .ql-toolbar.ql-snow .ql-picker-label { color: var(--qm-text-dim); }
 .ql-table-insert { margin: 3px 0 3px 4px; padding: 3px 9px; border-radius: 6px; border: 1px solid var(--qm-input-border); background: var(--qm-panel-bg); color: var(--qm-text-dim); font: 600 0.78rem "Inter", system-ui, sans-serif; cursor: pointer; vertical-align: top; }
 .ql-table-insert:hover { color: var(--qm-text); border-color: #B8860B; }
+
+/* Table grid picker (2026-12-01) -- replaces window.prompt() row/column entry with a standard
+   hoverable grid (Word/Google Docs/Notion style), anchored under the Table button via the
+   toolbar's own position: relative above. */
+.ql-table-picker { position: absolute; top: 100%; left: 0; z-index: 10; margin-top: 4px; padding: 10px; border-radius: 10px; border: 1px solid var(--qm-input-border); background: #1a1a2e; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4); }
+.ql-table-picker-label { margin-bottom: 6px; font: 600 0.78rem "Inter", system-ui, sans-serif; color: #f5f5dc; text-align: center; }
+.ql-table-picker-grid { display: grid; grid-template-columns: repeat(10, 18px); grid-template-rows: repeat(10, 18px); gap: 2px; }
+.ql-table-picker-cell { width: 18px; height: 18px; border-radius: 2px; background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.18); cursor: pointer; }
+.ql-table-picker-cell.is-active { background: #d4af37; border-color: #d4af37; }
 .bd-note { margin: 0; padding: 8px 14px; font-size: 0.74rem; color: var(--qm-text-dim); border-top: 1px solid rgba(10, 25, 41, 0.08); }
 .bd-removed { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
 .bd-removed li { display: flex; flex-direction: column; gap: 2px; font-size: 0.85rem; color: var(--qm-text); } .bd-removed b { font-size: 0.72rem; color: var(--qm-text-dim); }
@@ -1063,17 +1094,23 @@ span.qm-help-trigger { display: inline-flex; flex: 0 0 auto; align-items: center
 .bd-test-record-row { margin: 0; font-size: 0.8rem; color: var(--qm-text); }
 
 /* ---- Feed preview cards + full-read modal (2026-12-01, Collective Board overhaul) ---- */
+/* Fixed, explicit dark colors below (2026-12-01 legibility fix) -- not var(--qm-text)/
+   var(--qm-text-dim): those resolve (cosmic.css) to #f5f5dc beige / #a0a0b0 light grey, meant for
+   this app's DARK panels elsewhere on the page. This card's own background has always been a
+   light cream/mint (#F1EEE6 / #E4F3EB, unchanged since the original bubble() design), so beige-
+   on-cream text was reading as nearly invisible -- confirmed against a live screenshot of the real
+   feed, not just the variables on paper. */
 .bd-preview { max-width: min(560px, 92%); align-self: flex-start; padding: 12px 14px; border-radius: 14px; background: #F1EEE6; border: 1px solid rgba(10, 25, 41, 0.07); cursor: pointer; transition: box-shadow 0.15s ease, border-color 0.15s ease; }
 .bd-preview:hover { border-color: rgba(201, 150, 12, 0.4); box-shadow: 0 4px 16px rgba(10, 25, 41, 0.1); }
 .bd-preview.is-mine { align-self: flex-end; background: #E4F3EB; border-color: rgba(26, 138, 103, 0.25); }
 .bd-preview-head { display: flex; align-items: center; gap: 8px; }
 .bd-preview-who { display: flex; flex-direction: column; line-height: 1.2; }
-.bd-preview-who b { color: var(--qm-gold-text); font-size: 0.85rem; }
-.bd-preview-pid { color: var(--qm-text-dim); font-size: 0.68rem; letter-spacing: 0.02em; }
-.bd-preview-time { color: var(--qm-text-dim); font-size: 0.72rem; margin-left: auto; }
-.bd-preview-title { margin: 8px 0 6px; color: var(--qm-text); font-size: 1rem; font-weight: 700; line-height: 1.3; }
-.bd-preview-status { display: flex; justify-content: space-between; gap: 8px; font-size: 0.78rem; color: var(--qm-text-dim); }
-.bd-preview-edited { display: block; margin-top: 2px; color: var(--qm-text-dim); font-size: 0.68rem; font-style: italic; }
+.bd-preview-who b { color: #1a1a1a; font-size: 0.85rem; }
+.bd-preview-pid { color: #4a4a4a; font-size: 0.68rem; letter-spacing: 0.02em; }
+.bd-preview-time { color: #4a4a4a; font-size: 0.72rem; margin-left: auto; }
+.bd-preview-title { margin: 8px 0 6px; color: #1a1a1a; font-size: 1rem; font-weight: 700; line-height: 1.3; }
+.bd-preview-status { display: flex; justify-content: space-between; gap: 8px; font-size: 0.78rem; color: #4a4a4a; }
+.bd-preview-edited { display: block; margin-top: 2px; color: #4a4a4a; font-size: 0.68rem; font-style: italic; }
 
 .bd-read-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
 .bd-read-author { display: flex; align-items: center; gap: 10px; }

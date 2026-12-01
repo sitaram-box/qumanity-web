@@ -599,7 +599,13 @@
           if (v.empty_prompt) feed.appendChild(emptyPromptBlock(v.empty_prompt));
           else feed.appendChild(el("p", "bd-empty", v.can_post ? "Nothing is being voted on — start the conversation below." : "Nothing is open for voting at this level."));
         }
-        live.forEach(function (p) { feed.appendChild(p.post_kind === "council_update" ? bubble(p, v) : previewCard(p, v)); });
+        // Chat-style order (2026-12-01): v.posts arrives newest-first (board_core.py's own
+        // created_at DESC) -- reversed here so the OLDEST live post is at the top and the newest
+        // is at the bottom, then scrolled to that bottom below so the newest is what's actually on
+        // screen first, same as any chat thread. The frozen/elevated list below keeps its own
+        // best-score-first order; reversing by time wouldn't mean anything there.
+        live.slice().reverse().forEach(function (p) { feed.appendChild(p.post_kind === "council_update" ? bubble(p, v) : previewCard(p, v)); });
+        feed.scrollTop = feed.scrollHeight;
       } else {
         toggle.querySelector("span").textContent = "← Back to live voting";
         feed.appendChild(section("❄️ Frozen & elevated posts", "best scores first · comments open"));

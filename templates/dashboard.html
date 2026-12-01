@@ -609,7 +609,7 @@
     <template id="qm-dock-board-template">{{ board('qm-dock-template', 'village') }}</template>
     {% endif %}
 
-    <section class="qm-dash-panel qm-dash-3col stats-collapsed" id="qm-dash-global" hidden>
+    <section class="qm-dash-panel qm-dash-3col" id="qm-dash-global" hidden>
       <div class="qm-panel-tabs qm-location-tabs-row" id="global-root-tabs">
         <button class="qm-panel-tab is-active" data-root="country" type="button">🌏 {{ profile.present_location_struct.country.name or "Country" }}</button>
         <button class="qm-panel-tab" data-root="continent" type="button">🌎 {{ profile.present_location_struct.continent.name or "Continent" }}</button>
@@ -644,7 +644,7 @@
     </section>
 
     {% if not profile.is_global_account %}
-    <section class="qm-dash-panel {{ 'qm-dash-3col stats-collapsed' if profile.present_location_struct.zone }}" id="qm-dash-public" hidden>
+    <section class="qm-dash-panel {{ 'qm-dash-3col' if profile.present_location_struct.zone }}" id="qm-dash-public" hidden>
       {% set p = profile.present_location_struct %}
       {% if p.zone %}
       {# Tab reversal (2026-12-01): the default drill-down level flips with the visual reorder, so
