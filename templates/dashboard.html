@@ -1561,8 +1561,8 @@
        read-only boards); content is filled dynamically per click, never server-rendered here.
        Edit/Delete only ever shown when the clicked post's own can_edit/can_delete said so --
        board_core.py's board_view() computes those server-side, this modal just reads them. -->
-  <div class="dq-modal dq-modal-wide" id="bd-read-modal" hidden role="dialog" aria-modal="true" aria-labelledby="bd-read-title">
-    <div class="dq-modal-box">
+  <div class="dq-modal" id="bd-read-modal" hidden role="dialog" aria-modal="true" aria-labelledby="bd-read-title">
+    <div class="dq-modal-box dq-modal-wide">
       <button type="button" class="dq-modal-close" data-close aria-label="Close">×</button>
       <div class="bd-read-head">
         <div class="bd-read-author" id="bd-read-author"></div>
@@ -1591,8 +1591,8 @@
        openComposeModal() from the .bd-compose-bar trigger in any board; one shared instance,
        re-wired (title/placeholder/submit handler/test-toggle visibility) per open, same pattern
        as the read-modal's Edit mode above. -->
-  <div class="dq-modal dq-modal-wide" id="bd-compose-modal" hidden role="dialog" aria-modal="true" aria-labelledby="bd-compose-title">
-    <div class="dq-modal-box">
+  <div class="dq-modal" id="bd-compose-modal" hidden role="dialog" aria-modal="true" aria-labelledby="bd-compose-title">
+    <div class="dq-modal-box dq-modal-wide">
       <button type="button" class="dq-modal-close" data-close aria-label="Close">×</button>
       <h3 id="bd-compose-title">Share something with your village</h3>
       <form id="bd-compose-form">
