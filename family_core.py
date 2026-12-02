@@ -2875,18 +2875,25 @@ def full_tree_for_viewer(conn, viewer_user_id: int):
     )}
 
     units, edges, unit_gen, unit_lane = [], [], {}, {}
+    unit_path = {gid: closest_founder_path(gid) for gid in unit_ids}
+    for gid in unit_ids:
+        unit_gen[gid] = _path_generation(unit_path[gid])
+        unit_lane[gid] = _path_lane(unit_path[gid])
     for gid in unit_ids:
         u = g.units[gid]
-        path = closest_founder_path(gid)
-        gen = _path_generation(path)
-        unit_gen[gid] = gen
-        unit_lane[gid] = _path_lane(path)
+        path = unit_path[gid]
+        gen = unit_gen[gid]
         parent_ids, has_parents = {}, {}
         for side, col in (("husband", "husband_node_id"), ("wife", "wife_node_id")):
             founder = u[col]
-            bu = g.birth_unit(founder) if founder else None
-            has_parents[side] = bool(bu)
-            if bu in unit_set and bu != gid:
+            # The unit's own parent-group link first (the same link family_kinship's
+            # _infer_from_links() names units from), else the founder's birth-unit membership --
+            # and only ever an edge UP a generation, so a stray membership (a parent listed as a
+            # plain member of their own child's unit) can never draw an upside-down line.
+            link = u[side + "_parent_group_id"]
+            bu = link if link in unit_set else (g.birth_unit(founder) if founder else None)
+            has_parents[side] = bool(link or (g.birth_unit(founder) if founder else None))
+            if bu in unit_set and bu != gid and unit_gen[bu] > gen:
                 parent_ids[side] = bu
                 edges.append({"from": bu, "to": gid, "kind": "unit", "side": side})
         is_member = gid in viewer_member_of
@@ -2894,6 +2901,7 @@ def full_tree_for_viewer(conn, viewer_user_id: int):
         units.append({
             "group_id": gid, "name": labels[gid],
             "relation": rel["label"] if rel else None,
+            "inferred": bool(rel and rel.get("inferred")),
             "generation": gen, "lane": unit_lane[gid], "distance": len(path),
             "marriage_status": u["marriage_status"],
             "husband": _person_summary(conn, u["husband_node_id"], viewer_user_id, kin),

@@ -209,6 +209,30 @@ def _next_moves(g, node_id, path):
     return out
 
 
+def _path_allowed(path):
+    """True if every step of `path` is one _next_moves() could have taken -- the same shape rules
+    and limits, checked on a path built outside the walk (_infer_from_links())."""
+    for i, step in enumerate(path):
+        prefix = path[:i]
+        shape = _shape(prefix)
+        if shape == "inlaw" or len(prefix) >= MAX_STEPS:
+            return False
+        ups, downs = _counts(prefix)
+        last = prefix[-1][0] if prefix else None
+        move = step[0]
+        if move == "P":
+            ok = (downs == 0 and ups < MAX_UP and shape in ("blood", "lead")) or (shape == "trail" and last == "S")
+        elif move == "C":
+            ok = shape in ("blood", "lead") and (downs + 1 - ups) <= MAX_DOWN
+            if ok and last == "P":
+                ok = prefix[-1][2] == step[2]   # full blood: back down through the same unit
+        else:
+            ok = not prefix or (shape == "blood" and last == "C")
+        if not ok:
+            return False
+    return True
+
+
 def _path_key(path):
     """Tie-break among equal-length paths: fewer spouse steps, then father's side first, then
     stable ids so the result never depends on query order."""
@@ -229,14 +253,17 @@ class Kinship:
         row = conn.execute("SELECT id FROM family_nodes WHERE claimed_user_id = ?", (viewer_user_id,)).fetchone()
         self.self_node = row["id"] if row else None
         self.paths = {}
+        self.inferred = set()      # nodes whose path came from _infer_from_links(), not the walk
         self._unit_labels = None
         if self.self_node:
-            self._walk()
+            self.paths = {self.self_node: ()}
+            frontier = [self.self_node]
+            while frontier:                       # walk, then resume it from whatever the
+                self._walk(frontier)              # parent-group links reach (bounded: every
+                frontier = self._infer_from_links()  # round adds new people, the limits cap it)
 
-    def _walk(self):
+    def _walk(self, frontier):
         g = self.g
-        self.paths = {self.self_node: ()}
-        frontier = [self.self_node]
         while frontier:
             g.load_nodes(frontier)
             # Units whose children a C move may read: units the frontier founds, plus the unit a
@@ -262,6 +289,74 @@ class Kinship:
             self.paths.update(best)
             frontier = sorted(best)
 
+    def _infer_from_links(self):
+        """Fallback (2026-12-02, owner request): a unit the walk can't reach because a person's
+        BIRTH-unit membership is missing or points elsewhere -- e.g. the father is a plain member
+        of some other unit first, so family_group_nodes says his birth unit is that one -- is
+        still named from the unit-to-unit links family_groups itself holds:
+          - up: a reached unit's husband_parent_group_id / wife_parent_group_id is that founder's
+            parents' unit, so its founders are reached by one more P (father/mother) step --
+            "Paternal Grandparents" from "My Parents", never "Ramkishor and Santara's Family";
+          - down: a unit whose husband_/wife_parent_group_id points at a reached unit has that
+            founder as a C step from it, and (next round) their spouse one S further.
+        Each new path must still obey the walk's own rules and limits (_path_allowed()), so a guess
+        is never a relation the walk itself would refuse; shortest path wins, the walk's own
+        tie-break applies, and a person the walk DID reach is never overridden. Returns the newly
+        reached nodes, from which __init__ resumes the ordinary walk (so an uncle's unmarried son,
+        linked only by membership, is reached too), then calls this again until nothing new is
+        found. Nodes reached this way are listed in self.inferred."""
+        g = self.g
+        cols = (("husband_parent_group_id", "husband_node_id", "father"),
+                ("wife_parent_group_id", "wife_node_id", "mother"))
+        reached = {gid for gid, u in g.units.items()
+                   if u["husband_node_id"] in self.paths or u["wife_node_id"] in self.paths}
+        if not reached:
+            return []
+        g._load_units({g.units[r][c] for r in reached for c, _, _ in cols})
+        for chunk in _chunks(reached):
+            marks = ",".join("?" * len(chunk))
+            for r in self.conn.execute(
+                f"SELECT * FROM family_groups WHERE husband_parent_group_id IN ({marks}) OR wife_parent_group_id IN ({marks})",
+                chunk + chunk,
+            ):
+                g.units.setdefault(r["id"], dict(r))
+        cands = {}
+
+        def offer(path):
+            target = path[-1][1]
+            if not target or target in self.paths or not _path_allowed(path):
+                return
+            if target not in cands or (len(path), _path_key(path)) < (len(cands[target]), _path_key(cands[target])):
+                cands[target] = path
+
+        for gid, u in list(g.units.items()):
+            for col, fcol, _slot in cols:
+                founder, pg = u[fcol], u[col]
+                # Up: the founder's parents' unit, by this unit's own link to it.
+                if founder in self.paths and pg and pg != gid and pg in g.units:
+                    ph, pw = g.founders(pg)
+                    for parent, pslot in ((ph, "father"), (pw, "mother")):
+                        if parent:
+                            offer(self.paths[founder] + (("P", parent, pg, pslot),))
+                # Down: this unit's founder is a child of the reached unit it links to.
+                if pg in reached and pg != gid and founder:
+                    h, w = g.founders(pg)
+                    for parent in (h, w):
+                        if parent in self.paths:
+                            offer(self.paths[parent] + (("C", founder, pg, None),))
+            # Across: the spouse of a founder this fallback reached in an earlier round.
+            if u["marriage_status"] == "active":
+                for a, b in ((u["husband_node_id"], u["wife_node_id"]), (u["wife_node_id"], u["husband_node_id"])):
+                    if a in self.inferred and b:
+                        offer(self.paths[a] + (("S", b, gid, "active"),))
+        if not cands:
+            return []
+        g.load_nodes(cands)
+        self.paths.update(cands)
+        self.inferred.update(cands)
+        self._unit_labels = None
+        return sorted(cands)
+
     # ---- People ----
 
     def relation(self, node_id):
@@ -270,7 +365,7 @@ class Kinship:
         path = self.paths.get(node_id)
         if not path:
             return None
-        return _describe(self, path)
+        return {**_describe(self, path), "inferred": node_id in self.inferred}
 
     def person_label(self, node_id):
         rel = self.relation(node_id)

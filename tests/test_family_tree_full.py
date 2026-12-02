@@ -288,6 +288,42 @@ conn.set_trace_callback(None)
 check(f"whole tree for Rohit costs {len(queries)} queries (bounded, < 400)", len(queries) < 400)
 
 print()
+print("=" * 70)
+print("5. Broken birth link: grandparents still named from the parents' unit's own link")
+print("=" * 70)
+# The production shape (2026-12-02 screenshot): the parents' unit links to the paternal
+# grandparents (husband_parent_group_id), but Pardeep's EARLIEST plain membership is some other
+# unit -- here his own son's -- so the walk takes that as his birth unit and never reaches PGF/PGM.
+conn.execute("INSERT INTO family_group_nodes (group_id, node_id, added_by_user_id, added_at) VALUES (?, ?, ?, '2025-01-01T00:00:00+00:00')",
+             (U["rohit"], N["Pardeep"], USERS["Rohit"]))
+conn.commit()
+eq("the walk now misreads Pardeep's birth unit", family_core._find_parents_group_for_node(conn, N["Pardeep"]), U["rohit"])
+kin = family_kinship.kinship_for(conn, USERS["Rohit"])
+eq("grandparents' unit: named from the link, not the founders' names", kin.unit_label(U["pgp"]), "Paternal Grandparents")
+eq("grandfather's person label", kin.person_label(N["PGF"]), "Paternal Grandfather")
+check("...and flagged as inferred", kin.relation(N["PGF"])["inferred"])
+eq("uncle reached down from the inferred grandparents", kin.person_label(N["Ramesh"]), "Paternal Uncle")
+eq("uncle's unit", kin.unit_label(U["ramesh"]), "Paternal Uncle's Family")
+eq("cousin, linked only by membership, reached by the resumed walk", kin.person_label(N["Ravi"]), "Paternal Cousin")
+eq("maternal side unchanged", kin.unit_label(U["mgp"]), "Maternal Grandparents")
+eq("parents unchanged", kin.unit_label(U["parents"]), "My Parents")
+check("a walked relation is not flagged inferred", not kin.relation(N["Pardeep"])["inferred"])
+t5 = full("Rohit")
+u5 = by_key(t5)
+eq("full tree: grandparents' unit generation / lane / name",
+   (u5["pgp"]["generation"], u5["pgp"]["lane"], u5["pgp"]["name"], u5["pgp"]["inferred"]), (2, "paternal", "Paternal Grandparents", True))
+e5 = edge_set(t5)
+check("full tree: grandparents -> parents edge from the link", ("pgp", "parents", "husband") in e5)
+check("full tree: no upside-down edge from the stray membership", ("rohit", "parents", "husband") not in e5)
+check("full tree: Pardeep is not drawn as a loose child card", "Pardeep" not in people_by_name(t5))
+conn.execute("DELETE FROM family_group_nodes WHERE group_id = ? AND node_id = ?", (U["rohit"], N["Pardeep"]))
+conn.commit()
+
+# A unit nothing links to at all still falls back to its founders' first names.
+eq("an unlinked, unreached unit keeps the first-names fallback",
+   family_core.group_relationship_label(conn, USERS["Rohit"], U["stranger"]), "Stranger and Other's Family")
+
+print()
 if FAILS:
     print(f"{len(FAILS)} check(s) FAILED:")
     for f in FAILS:
