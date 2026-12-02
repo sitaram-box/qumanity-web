@@ -2,7 +2,7 @@
 ordinary registration form, and the weekly referral-volume bonus.
 
 Covers:
-  - api_auth_register resolves `referred_by_public_id` (a 12-digit account_ids.search_code) to a
+  - api_auth_register resolves `referred_by_public_id` (the 12-digit users.public_id_12) to a
     referrer_user_id when present and valid, feeding the EXISTING, UNCHANGED
     wallet_core.apply_free_registration() split (80% location / 10% referrer / 10% new user).
   - A blank or unrecognized Public ID is never an error -- the new user gets the full 20 paise
@@ -87,9 +87,11 @@ def register(name_prefix, referred_by_public_id=""):
 
 def search_code_for(user_id):
     conn = dbmod.get_db()
-    row = conn.execute("SELECT search_code FROM account_ids WHERE user_id = ? AND is_current = 1", (user_id,)).fetchone()
+    # 2026-12-02: the permanent users.public_id_12 (the Q-Card number) -- account_ids.search_code is
+    # only a lookup fallback until social_core.LEGACY_SEARCH_CODE_FALLBACK_UNTIL now.
+    row = conn.execute("SELECT public_id_12 FROM users WHERE id = ?", (user_id,)).fetchone()
     conn.close()
-    return row["search_code"]
+    return row["public_id_12"]
 
 
 def paisa_balance(owner_type, owner_id):

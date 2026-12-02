@@ -33,7 +33,7 @@
 
          Second pass, same day: the brief "Dashboard" label below the logo is now the member's own
          identity instead -- their name, then their 12-digit Public ID (the SAME value already
-         shown on the Private panel as "Public search ID", pv-search-code -- dash_extras.js's
+         shown on the Private panel as "Public ID", pv-search-code -- dash_extras.js's
          existing /api/people/me fetch now also fills this header copy, no second network call).
          The Public ID is a <button>, deliberately NOT inside the logo's own <a> (a nested click
          target that both copied AND navigated would be a confusing double-action) -- it sits in
@@ -253,8 +253,8 @@
             <div class="pv-secret"><code id="private-code">•••••••••</code><button type="button" class="sg-btn" id="private-code-btn">Show</button></div>
             <small class="pv-hint pv-hintline">Keep it private — it is your sign-in ID.</small></div>
           <div class="pv-field"><label data-i18n="account_id">Account ID</label><code>{{ profile.account_id }}</code></div>
-          <div class="pv-field"><label>🔎 Public search ID <small class="pv-hint">safe to share</small></label><code id="pv-search-code">…</code>
-            <small class="pv-hintline">Others can find you with this 12-digit ID.</small></div>
+          <div class="pv-field"><label>🔎 Public ID <small class="pv-hint">safe to share</small></label><code id="pv-search-code">…</code>
+            <small class="pv-hintline">Others can find you with this 12-digit ID. It is the same number printed on your Q-Card and never changes.</small></div>
           <div class="pv-mini" style="margin-top:8px;">
             <div><label data-i18n="dob">Date of birth</label><b>{{ profile.dob }}</b><small>{{ profile.tob }}</small></div>
             <div><label data-i18n="email">Email</label><b>{{ profile.email or "—" }}</b></div>
@@ -940,7 +940,7 @@
                   <label class="qm-field"><span>Spouse's Name</span><input type="text" id="fw-spouse-name" maxlength="80" /></label>
                   <label class="fw-deceased-check"><input type="checkbox" id="fw-spouse-onapp" /><span>Is your spouse already on Qumanity?</span></label>
                   <div id="fw-spouse-search-row" hidden>
-                    <label class="qm-field"><span>Spouse's Public ID or 12-digit search code</span>
+                    <label class="qm-field"><span>Spouse's 12-digit Public ID</span>
                       <input type="text" id="fw-spouse-search-input" placeholder="e.g. 123456789012 or X7K-RM-..." />
                     </label>
                     <button type="button" class="qm-btn qm-btn-ghost" id="fw-spouse-search-btn">Find</button>
@@ -1031,7 +1031,7 @@
         <aside class="pt-side" hidden>
           <div class="qm-dash-card">
             <h2>🔎 <span data-i18n="find_connect">Find &amp; connect</span></h2>
-            <p class="qm-dash-empty">Search a 12-digit search ID, an Account ID, or a name.</p>
+            <p class="qm-dash-empty">Search a 12-digit Public ID, an Account ID, or a name.</p>
             <div class="pt-search-row">
               <input type="text" class="qm-explorer-search" id="pt-search-input" placeholder="e.g. 123456789012 or a name" />
               <button type="button" class="qm-btn qm-btn-ghost" id="pt-search-btn">Search</button>

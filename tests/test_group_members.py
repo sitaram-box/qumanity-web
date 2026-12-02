@@ -102,9 +102,11 @@ def logout():
 
 def search_code_for(user_id):
     conn = dbmod.get_db()
-    row = conn.execute("SELECT search_code FROM account_ids WHERE user_id = ? AND is_current = 1", (user_id,)).fetchone()
+    # 2026-12-02: the permanent users.public_id_12 (the Q-Card number) -- account_ids.search_code is
+    # only a lookup fallback until social_core.LEGACY_SEARCH_CODE_FALLBACK_UNTIL now.
+    row = conn.execute("SELECT public_id_12 FROM users WHERE id = ?", (user_id,)).fetchone()
     conn.close()
-    return row["search_code"]
+    return row["public_id_12"]
 
 
 print("=" * 70)

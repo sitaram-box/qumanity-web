@@ -496,20 +496,23 @@ def _resolve_target_user_id(conn, raw) -> int:
     real bug this fixed, 2026-10-20: the previous version had NO path for a search code at all --
     an all-digit string was treated as a raw family_nodes/users primary key, which a real 12-digit
     code never is, so every correctly-typed Public ID was silently rejected as 'not found').
-    Looked up the same way social_core.find_person() resolves one, via account_ids.search_code
-    (is_current=1 -- a user's search code can change, e.g. after a present-location switch; only
-    their CURRENT one is live). Raises ValueError if it isn't a valid 12-digit code or doesn't
+    Looked up the same way social_core.find_person() resolves one (see the 2026-12-02 note
+    below -- this used to read account_ids.search_code directly). Raises ValueError if it isn't a valid 12-digit code or doesn't
     resolve to a real user -- never leaks which case failed, same as every other identity lookup
-    in this project."""
+    in this project.
+
+    2026-12-02 (Public ID unification): resolves the permanent users.public_id_12 -- the Q-Card
+    number -- via social_core.resolve_public_id(), which still accepts a current
+    account_ids.search_code until its 60-day fallback date. The digit-count check below stays
+    here so a wrong-length entry keeps its own clearer message."""
+    import social_core
     digits = re.sub(r"\D", "", str(raw or ""))
     if len(digits) != 12:
         raise ValueError("Enter a 12-digit Public ID")
-    row = conn.execute(
-        "SELECT user_id FROM account_ids WHERE search_code = ? AND is_current = 1", (digits,)
-    ).fetchone()
-    if not row:
+    user_id = social_core.resolve_public_id(conn, digits)
+    if not user_id:
         raise ValueError("No member found with that Public ID")
-    return row["user_id"]
+    return user_id
 
 
 def _grant_founder_admin_if_applicable(conn, node_id: int, newly_claimed_user_id: int) -> None:

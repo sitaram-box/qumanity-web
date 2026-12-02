@@ -489,11 +489,10 @@ def board_view(conn, user_id, present_location, level, now=None, is_admin=False)
     rows = conn.execute(
         """SELECT p.*, u.name AS author_name, u.gender AS author_gender,
                   u.profile_picture IS NOT NULL AS author_has_picture, v.value AS my_vote,
-                  aid.search_code AS author_public_id
+                  u.public_id_12 AS author_public_id
            FROM board_posts p
            JOIN users u ON u.id = p.author_id
            LEFT JOIN board_votes v ON v.post_id = p.id AND v.user_id = ?
-           LEFT JOIN account_ids aid ON aid.user_id = p.author_id AND aid.is_current = 1
            WHERE p.group_id = ? AND p.level = ? AND p.status != 'returned_to_author'
              AND (p.is_test = 0 OR p.status != 'active' OR ? = 1 OR ? = 1)
            ORDER BY p.created_at DESC, p.id DESC LIMIT 100""",

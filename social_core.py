@@ -235,6 +235,52 @@ def my_search_code(conn, user_id):
     return row["search_code"] if row else None
 
 
+# ---- The ONE Public ID (2026-12-02, Public ID unification -- Family Tree overhaul Step 1) ----
+# users.public_id_12 (migrations/050) is the canonical, permanent 12-digit Public ID: the number
+# printed on the Q-Card, shown in the dashboard header, and accepted by every "enter a Public ID"
+# box. account_ids.search_code (above -- rotates on every present-location change) is no longer
+# shown anywhere; it is still ACCEPTED as a lookup fallback until LEGACY_SEARCH_CODE_FALLBACK_UNTIL,
+# so a search code someone already copied or shared before this switch keeps working for 60 days.
+# After that date the fallback switches itself off -- no deploy or migration needed.
+LEGACY_SEARCH_CODE_FALLBACK_UNTIL = dt.date(2027, 1, 31)  # 2026-12-02 + 60 days
+
+
+def my_public_id(conn, user_id):
+    row = conn.execute("SELECT public_id_12 FROM users WHERE id = ?", (user_id,)).fetchone()
+    return row["public_id_12"] if row else None
+
+
+def normalize_public_id(raw):
+    """The 12 digits of a typed/pasted Public ID, or None. Spaces and dashes are allowed
+    ("4060 2408 5969", "4060-2408-5969"); any other character means it isn't a Public ID."""
+    import re
+    text = str(raw or "").strip()
+    if not text or re.search(r"[^\d\s-]", text):
+        return None
+    digits = re.sub(r"\D", "", text)
+    return digits if len(digits) == 12 else None
+
+
+def resolve_public_id(conn, raw, today=None):
+    """user_id for a Public ID, or None. users.public_id_12 first; then, only until
+    LEGACY_SEARCH_CODE_FALLBACK_UNTIL, the user's CURRENT account_ids.search_code (same is_current=1
+    rule every lookup used before the switch). `today` is for tests only. Never says which of the
+    two matched, and never distinguishes "malformed" from "not found" -- both are None."""
+    code = normalize_public_id(raw)
+    if not code:
+        return None
+    row = conn.execute("SELECT id FROM users WHERE public_id_12 = ?", (code,)).fetchone()
+    if row:
+        return row["id"]
+    if (today or dt.date.today()) <= LEGACY_SEARCH_CODE_FALLBACK_UNTIL:
+        row = conn.execute(
+            "SELECT user_id FROM account_ids WHERE search_code = ? AND is_current = 1", (code,)
+        ).fetchone()
+        if row:
+            return row["user_id"]
+    return None
+
+
 # ---- Identity masking: for an account with users.hide_identity set (the Founder's own, as of
 # 2026-10-04), a stranger never sees the real name or any location finer than State -- only Gender,
 # Age-Category and Zodiac Sun-Element, plus their Account ID as the thing to actually contact them
@@ -369,7 +415,7 @@ def member_display_row(conn, user_id, viewer_user_id, is_admin) -> dict:
 
 
 def find_person(conn, query, viewer_user_id=None):
-    """Search by 12-digit search code, a readable Account ID string, or (2026-10-27) a NAME --
+    """Search by 12-digit Public ID, a readable Account ID string, or (2026-10-27) a NAME --
     tried in that order, falling through to the next only when the one before found nothing.
     Returns a public-safe profile or None. Never returns the private (9-digit) ID, email or phone
     -- matches the village-member-list privacy scoping. A hide_identity account (see
@@ -383,10 +429,13 @@ def find_person(conn, query, viewer_user_id=None):
     query = (query or "").strip()
     if not query:
         return None
-    if query.isdigit() and len(query) == 12:
+    if normalize_public_id(query):
+        # 2026-12-02: the permanent users.public_id_12, with the 60-day search_code fallback --
+        # see resolve_public_id(). Spaced/dashed input ("4060 2408 5969") now works here too.
+        public_user_id = resolve_public_id(conn, query)
         row = conn.execute(
-            "SELECT user_id, account_id FROM account_ids WHERE search_code = ? AND is_current = 1", (query,)
-        ).fetchone()
+            "SELECT user_id, account_id FROM account_ids WHERE user_id = ? AND is_current = 1", (public_user_id,)
+        ).fetchone() if public_user_id else None
     else:
         row = conn.execute(
             "SELECT user_id, account_id FROM account_ids WHERE account_id = ? AND is_current = 1", (query.upper(),)
@@ -425,6 +474,7 @@ def find_person(conn, query, viewer_user_id=None):
     result = {
         "user_id": u["id"], "name": identity["name"], "gender": u["gender"], "place": identity["place"],
         "account_id": row["account_id"],
+        "public_id": my_public_id(conn, u["id"]),
         "profile_picture_url": f"/api/users/{u['id']}/profile-picture" if u["has_picture"] and not identity["hidden"] else None,
         "age_group": _age_group(identity["dob"]) if identity.get("dob") else None,
         "location": location,

@@ -191,11 +191,14 @@
   // Header copy (2026-12-01, Dashboard Redesign Phase 1): the SAME value as pv-search-code above,
   // just also mirrored into the header brand block -- one /api/people/me fetch, two display spots.
   var brandPidTextEl = $("qm-dash-brand-pid-text"), brandPidBtn = $("qm-dash-brand-pid");
+  // 2026-12-02 (Public ID unification): d.public_id is the permanent users.public_id_12 -- the
+  // same number printed on the Q-Card. d.search_code is only a server-side alias of it now.
   if (scEl) api("/api/people/me").then(function (d) {
-    var formatted = d.search_code ? d.search_code.replace(/(\d{4})(?=\d)/g, "$1 ") : "—";
+    var publicId = d.public_id || d.search_code || "";
+    var formatted = publicId ? publicId.replace(/(\d{4})(?=\d)/g, "$1 ") : "—";
     scEl.textContent = formatted;
     if (brandPidTextEl) brandPidTextEl.textContent = formatted;
-    if (brandPidBtn) brandPidBtn.dataset.raw = d.search_code || "";
+    if (brandPidBtn) brandPidBtn.dataset.raw = publicId;
     var histBtn = $("account-history-btn"), histBox = $("account-history-box");
     function renderHistory() {
       histBox.innerHTML = "";

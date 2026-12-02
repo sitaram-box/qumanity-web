@@ -291,10 +291,10 @@ print("=" * 70)
 activated_member = register("Activated", ROHINI)
 login(activated_member["private_code"])
 activate("imactivated1")
-activated_code = raw("SELECT search_code FROM account_ids WHERE user_id = ? AND is_current = 1", (activated_member["user_id"],))["search_code"]
+activated_code = raw("SELECT public_id_12 FROM users WHERE id = ?", (activated_member["user_id"],))["public_id_12"]
 
 not_activated_member = register("NotActivated", ROHINI)
-not_activated_code = raw("SELECT search_code FROM account_ids WHERE user_id = ? AND is_current = 1", (not_activated_member["user_id"],))["search_code"]
+not_activated_code = raw("SELECT public_id_12 FROM users WHERE id = ?", (not_activated_member["user_id"],))["public_id_12"]
 
 login(asker["private_code"])
 res = client.get(f"/api/qmail/resolve-public-id?code={activated_code}")

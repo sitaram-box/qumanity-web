@@ -359,15 +359,13 @@ def register():
     own_public_id = None
     if session.get("user_id"):
         conn = get_db()
-        row = conn.execute("SELECT name, account_id FROM users WHERE id = ?", (session["user_id"],)).fetchone()
-        code_row = conn.execute(
-            "SELECT search_code FROM account_ids WHERE user_id = ? AND is_current = 1", (session["user_id"],)
-        ).fetchone()
+        row = conn.execute("SELECT name, account_id, public_id_12 FROM users WHERE id = ?", (session["user_id"],)).fetchone()
         conn.close()
         if row:
             helper = {"name": row["name"], "account_id": row["account_id"]}
-        if code_row:
-            own_public_id = code_row["search_code"]
+            # 2026-12-02: the permanent users.public_id_12 (the Q-Card number), no longer the
+            # rotating account_ids.search_code -- see social_core.resolve_public_id().
+            own_public_id = row["public_id_12"]
     return render_template("register.html", languages=_load_json(LANGUAGES_FILE),
                            test_pin=os.environ.get("QM_TEST_PIN", ""), helper=helper, own_public_id=own_public_id,
                            allow_provisional_locations=provisional_location_core.allow_provisional_locations())
@@ -2580,24 +2578,23 @@ def api_qmail_resolve_username():
 @app.route("/api/qmail/resolve-public-id")
 @login_required
 def api_qmail_resolve_public_id():
-    # Strips spaces/dashes before matching -- a user pastes "4060 2408 5969", search_code stores
-    # plain digits only (same normalization bug fixed in family_core._resolve_target_user_id()).
+    # Strips spaces/dashes before matching -- a user pastes "4060 2408 5969" (same normalization
+    # bug fixed in family_core._resolve_target_user_id()). 2026-12-02: resolves the permanent
+    # users.public_id_12, with the 60-day search_code fallback -- see social_core.resolve_public_id().
     code = re.sub(r"\D", "", request.args.get("code") or "")
     conn = get_db()
     try:
-        row = conn.execute(
-            "SELECT user_id FROM account_ids WHERE search_code = ? AND is_current = 1", (code,)
-        ).fetchone()
-        if not row:
+        target_user_id = social_core.resolve_public_id(conn, code)
+        if not target_user_id:
             return jsonify({"error": "No member found with that Public ID"}), 404
         target = conn.execute(
             "SELECT name, qmail_username, profile_picture IS NOT NULL AS has_picture FROM users WHERE id = ?",
-            (row["user_id"],),
+            (target_user_id,),
         ).fetchone()
-        picture_url = f"/api/users/{row['user_id']}/profile-picture" if target and target["has_picture"] else None
+        picture_url = f"/api/users/{target_user_id}/profile-picture" if target and target["has_picture"] else None
         if not target or not target["qmail_username"]:
             return jsonify({"activated": False, "message": "This member has not activated Qmail", "profile_picture_url": picture_url})
-        address = qmail_core.current_address(conn, row["user_id"])
+        address = qmail_core.current_address(conn, target_user_id)
     finally:
         conn.close()
     return jsonify({"activated": True, "name": target["name"], "address": address, "profile_picture_url": picture_url})
@@ -2631,11 +2628,16 @@ def api_qmail_status():
 @login_required
 def api_people_me():
     conn = _social(get_db())
-    code = social_core.my_search_code(conn, session["user_id"])
+    public_id = social_core.my_public_id(conn, session["user_id"])
     history = social_core.my_account_history(conn, session["user_id"])
     requests = social_core.my_account_requests(conn, session["user_id"])
     conn.close()
-    return jsonify({"search_code": code, "account_history": history, "account_requests": requests})
+    # 2026-12-02 (Public ID unification): `public_id` is the permanent users.public_id_12 -- the
+    # same number the Q-Card prints. `search_code` is kept as an alias carrying that SAME value,
+    # so existing clients (the phone app, dash_extras.js before this change) that read
+    # `search_code` now show the Q-Card number too, with no client update needed.
+    return jsonify({"public_id": public_id, "search_code": public_id,
+                    "account_history": history, "account_requests": requests})
 
 
 @app.route("/api/people/groups")
@@ -4329,15 +4331,17 @@ def api_public_ids_suggest():
         return jsonify({"error": "Too many requests — please slow down"}), 429
     conn = get_db()
     try:
+        # 2026-12-02: suggests the permanent users.public_id_12 (the Q-Card number), never the
+        # rotating search_code -- a referrer types the number printed on their card.
         rows = conn.execute(
-            """SELECT a.search_code FROM account_ids a JOIN users u ON u.id = a.user_id
-               WHERE a.search_code LIKE ? AND a.is_current = 1 AND u.is_demo = 0 AND u.is_removed = 0
-               ORDER BY a.search_code LIMIT 8""",
+            """SELECT public_id_12 FROM users
+               WHERE public_id_12 LIKE ? AND is_demo = 0 AND is_removed = 0
+               ORDER BY public_id_12 LIMIT 8""",
             (q + "%",),
         ).fetchall()
     finally:
         conn.close()
-    return jsonify({"suggestions": [r["search_code"] for r in rows]})
+    return jsonify({"suggestions": [r["public_id_12"] for r in rows]})
 
 
 def _qpunch_message_in_scope(conn, scope, message_id):
@@ -6255,19 +6259,18 @@ def api_auth_register():
     # The assisted flow (helper_user_id, "Register a new member" -- a logged-in member physically
     # doing the registering) still wins when present. Otherwise (2026-10-25), a visible, optional
     # "Referred By (Public ID)" field on the ordinary form lets ANYONE name a referrer who need
-    # not be present at all -- resolved the same 12-digit account_ids.search_code way every other
-    # Public ID lookup in this file is (see api_qmail_resolve_public_id above), deliberately with
+    # not be present at all -- resolved the same way every other Public ID lookup in this file is
+    # (2026-12-02: users.public_id_12 via social_core.resolve_public_id(), with its 60-day
+    # search_code fallback -- see api_qmail_resolve_public_id above), deliberately with
     # no PIN/identity check: naming someone as your referrer doesn't let you act as them, so it
     # doesn't need that bar. A blank or unrecognized Public ID is never an error -- same as today.
     referrer_user_id = helper_user_id
     if referrer_user_id is None and data.get("referred_by_public_id"):
         referred_code = re.sub(r"\D", "", str(data["referred_by_public_id"]))
         if referred_code:
-            row = conn.execute(
-                "SELECT user_id FROM account_ids WHERE search_code = ? AND is_current = 1", (referred_code,)
-            ).fetchone()
-            if row and row["user_id"] != user_id:
-                referrer_user_id = row["user_id"]
+            resolved_referrer_id = social_core.resolve_public_id(conn, referred_code)
+            if resolved_referrer_id and resolved_referrer_id != user_id:
+                referrer_user_id = resolved_referrer_id
                 # The assisted path's referred_by_user_id write happens earlier (right after the
                 # INSERT, gated on helper_user_id); this is the equivalent write for a referrer
                 # resolved from the "Referred By" field instead, which isn't known until here.
