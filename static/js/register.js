@@ -1,37 +1,26 @@
 /**
  * register.js — registration wizard orchestration (4 steps).
  *
- * 2026-12-02 redesign, commit 1: the stepper now reads About you -> Your places -> Sign-in ->
- * Review. "About you" is screen-private (name, gender, birth date/time, spiritual path);
- * "Your places" is still the two location screens below (screen-global, then screen-public when
- * needed) until commit 2 merges them; "Sign-in" is the new screen-signin (PIN, email, phone,
- * referral), moved out of the old Step 1. Nothing sent to /api/auth/register changed.
+ * 2026-12-02 redesign:
+ *   1 About you   (screen-private)  name, gender, birth date/time, spiritual path
+ *   2 Your places (screen-places)   Born in + Live in on one map (register_map.js) with
+ *                                   type-to-search menus (register_combobox.js), and mother tongue
+ *   3 Sign-in     (screen-signin)   PIN, email, phone, referral
+ *   4 Review      (screen-review)   everything, then one POST to /api/auth/register, which also
+ *                                   signs the new member in and returns the Private ID
+ * The old Global Account / Public Account screens and their 3D globe are gone (commit 2).
  *
- * Older notes, still accurate for the location screens:
- * Step 2 (Global Account): Birth Location + Present Location, both on one
- * screen, Continent -> Country dropdowns (worldwide). The map is the Indian
- * Sub-continent as ONE highlighted region (no inner borders, no whole-Earth
- * view — see subcontinent.js); its 9 countries are also offered as quick-pick
- * chips under the map.
- * Step 3 (Public Account, conditional on the present location being in the
- * Indian Sub-continent: India, Nepal, Bhutan, Bangladesh, Myanmar, Sri Lanka,
- * Pakistan, Balochistan, Afghanistan): Birth/Present tabs, Zone/State/
- * District/Tehsil/Village dropdowns for whichever of the 9 countries is
- * selected. India additionally gets its clickable state map; the other 8 show
- * the Sub-continent map.
- * Step 4 (Review & Submit): shows everything collected, then POSTs the
- * whole thing to /api/auth/register in one call (which also sets the
- * session), and reveals the real Private ID / Account ID in place of the
- * Submit button. No Kundali screen here — that now lives on /dashboard.
+ * A refresh keeps the person's progress from Step 2 on (the draft remembers the step, the places
+ * and the language; never the PIN). A refresh on Step 1 starts again from an empty form.
  */
 (function () {
   "use strict";
 
-  var STEP_ORDER = ["private", "global", "public", "signin", "review"];
+  var STEP_ORDER = ["private", "places", "signin", "review"];
   // Which of the 4 stepper items each screen belongs to.
-  var STEPPER_FOR = { private: "about", global: "places", public: "places", signin: "signin", review: "review" };
+  var STEPPER_FOR = { private: "about", places: "places", signin: "signin", review: "review" };
   var STEPPER_ORDER = ["about", "places", "signin", "review"];
-  var STEPPER_FIRST_SCREEN = { about: "private", places: "global", signin: "signin", review: "review" };
+  var STEPPER_FIRST_SCREEN = { about: "private", places: "places", signin: "signin", review: "review" };
   var state = {
     currentStep: "private",
     maxStepIndex: 0,
@@ -44,15 +33,14 @@
   };
 
   var worldData = null;
-  var indiaStates = null; // { zones: [...all 9 countries' zones, each tagged with country_id] }
-  var indiaDistricts = null; // { states: { <stateId>: { districts: [...] } } } for all 9 countries
+  var indiaStates = null; // { zones: [...all 10 countries' zones, each tagged with country_id] }
+  var indiaDistricts = null; // { states: { <stateId>: { districts: [...] } } } for all 10 countries
   var countryLabels = {}; // country id -> tier names (Zone/State/District/Tehsil/Village for India, each country's own for the rest)
   var locationLanguages = { by_state: {}, by_country: {} }; // static/data/location_languages.json -- drives computeSuggestedLanguages()
 
   var screens = {
     private: document.getElementById("screen-private"),
-    global: document.getElementById("screen-global"),
-    public: document.getElementById("screen-public"),
+    places: document.getElementById("screen-places"),
     signin: document.getElementById("screen-signin"),
     review: document.getElementById("screen-review"),
   };
@@ -75,58 +63,14 @@
         Array.prototype.forEach.call(document.querySelectorAll("[data-i18n]"), function (el) {
           if (T[el.getAttribute("data-i18n")]) el.textContent = T[el.getAttribute("data-i18n")];
         });
+        Array.prototype.forEach.call(document.querySelectorAll("[data-i18n-ph]"), function (el) {
+          if (T[el.getAttribute("data-i18n-ph")]) el.placeholder = T[el.getAttribute("data-i18n-ph")];
+        });
         updateCompactStepper();
       })
       .catch(function () {});
   })();
 
-  // ---- Shared lookups ----
-  function findWorldEntry(qmCountryId) {
-    if (!worldData || !qmCountryId) return null;
-    for (var i = 0; i < worldData.continents.length; i++) {
-      var c = worldData.continents[i];
-      for (var j = 0; j < c.countries.length; j++) {
-        if (c.countries[j].id === qmCountryId) return { continent: c, country: c.countries[j] };
-      }
-    }
-    return null;
-  }
-  function findWorldEntryByCode(countryCode) {
-    if (!worldData) return null;
-    for (var i = 0; i < worldData.continents.length; i++) {
-      var c = worldData.continents[i];
-      for (var j = 0; j < c.countries.length; j++) {
-        if (c.countries[j].code === countryCode) return { continent: c, country: c.countries[j] };
-      }
-    }
-    return null;
-  }
-  function findContinentByCode(code) {
-    if (!worldData) return null;
-    for (var i = 0; i < worldData.continents.length; i++) {
-      if (worldData.continents[i].code === code) return worldData.continents[i];
-    }
-    return null;
-  }
-  function findZoneById(id) {
-    if (!indiaStates || !id) return null;
-    return indiaStates.zones.filter(function (z) { return z.id === id; })[0] || null;
-  }
-  function findStateById(id) {
-    if (!indiaStates || !id) return null;
-    for (var i = 0; i < indiaStates.zones.length; i++) {
-      var z = indiaStates.zones[i];
-      for (var j = 0; j < z.states.length; j++) {
-        if (z.states[j].id === id) return z.states[j];
-      }
-    }
-    return null;
-  }
-  function findDistrictInState(stateId, districtId) {
-    var stateData = indiaDistricts && indiaDistricts.states[stateId];
-    if (!stateData || !districtId) return null;
-    return stateData.districts.filter(function (d) { return d.id === districtId; })[0] || null;
-  }
   function copyToClipboard(text) {
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text);
   }
@@ -152,9 +96,9 @@
     });
     updateCompactStepper();
 
-    if (stepName === "global") enterGlobalStep();
-    if (stepName === "public") enterPublicStep();
+    if (stepName === "places") enterPlacesStep();
     if (stepName === "review") renderReview();
+    saveDraft();
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
   // Phone stepper: "Step 2 of 4 · Your places".
@@ -313,34 +257,73 @@
     });
   });
 
-  // ---- Keep what was typed: a draft of Step 1 survives a page refresh (passwords are never stored) ----
+  // ---- What a refresh keeps (owner's rule, 2026-12-02) ----
+  // On Step 1 a refresh, or leaving and coming back, starts again from an empty form. From Step 2
+  // on, everything is put back and the person lands on the same step. The PIN is never stored, so
+  // a refresh on Sign-in or Review returns to Sign-in to type it again. sessionStorage only: the
+  // draft lives in this tab, and goes when the tab closes or the account is created.
   var DRAFT_KEY = "qm_reg_draft";
   var draftFields = ["field-first-name", "field-middle-name", "field-last-name", "field-religion", "field-email", "field-phone", "field-referred-by"];
+  var draftPaused = true;   // until the saved draft (if any) has been put back
+  function placeIds(target) {
+    var loc = state[target + "Location"], b = state[target + "Public"];
+    if (!loc) return null;
+    var out = { country: loc.country.id };
+    ["state", "district", "tehsil", "village"].forEach(function (k) { if (b[k]) out[k] = b[k].id; });
+    return out;
+  }
   function saveDraft() {
+    if (draftPaused) return;
     try {
-      var d = { gender: genderInput.value, dob: [dobDaySelect.value, dobMonthSelect.value, dobYearSelect.value], tob: document.getElementById("field-tob").value };
+      if (state.currentStep === "private") { sessionStorage.removeItem(DRAFT_KEY); return; }
+      var d = {
+        step: state.currentStep, maxStep: state.maxStepIndex,
+        gender: genderInput.value, dob: [dobDaySelect.value, dobMonthSelect.value, dobYearSelect.value],
+        tob: document.getElementById("field-tob").value, tobUnknown: document.getElementById("field-tob-unknown").checked,
+        places: { birth: placeIds("birth"), present: placeIds("present"), newPlaces: state.newPlaces },
+        language: document.getElementById("field-language").value,
+      };
       draftFields.forEach(function (id) { d[id] = document.getElementById(id).value; });
       sessionStorage.setItem(DRAFT_KEY, JSON.stringify(d));
     } catch (e) {}
   }
-  function restoreDraft() {
+  function readDraft() {
     var d = null;
     try { d = JSON.parse(sessionStorage.getItem(DRAFT_KEY) || "null"); } catch (e) {}
-    if (!d) return;
+    if (!d || !d.step || d.step === "private" || STEP_ORDER.indexOf(d.step) === -1) {
+      try { sessionStorage.removeItem(DRAFT_KEY); } catch (e) {}
+      return null;
+    }
+    return d;
+  }
+  // An empty Step 1, even where the browser itself refills fields on reload (Firefox, Safari) or
+  // brings the page back from its back/forward cache.
+  function clearForms() {
+    privateForm.reset(); signinForm.reset();
+    genderInput.value = "";
+    genderButtons.forEach(function (b) { b.classList.remove("is-active"); b.setAttribute("aria-checked", "false"); });
+    hasMiddleCheckbox.checked = false; middleNameWrap.hidden = true;
+    dobHidden.value = ""; document.getElementById("field-tob").value = "";
+    document.getElementById("field-tob-unknown").dispatchEvent(new Event("change"));
+  }
+  window.addEventListener("pageshow", function (e) {
+    if (e.persisted && state.currentStep === "private") clearForms();
+  });
+  function restoreAbout(d) {
     draftFields.forEach(function (id) { if (d[id]) document.getElementById(id).value = d[id]; });
     if (d["field-middle-name"]) { hasMiddleCheckbox.checked = true; middleNameWrap.hidden = false; }
     if (d.gender) genderButtons.forEach(function (b) { if (b.getAttribute("data-gender") === d.gender) b.click(); });
     if (d.dob && d.dob[1] && d.dob[2]) {
       dobYearSelect.value = d.dob[2]; dobMonthSelect.value = d.dob[1]; populateDobDays(); dobDaySelect.value = d.dob[0]; syncDobHidden();
     }
-    if (/^\d{2}:\d{2}$/.test(d.tob || "")) {
+    if (d.tobUnknown) { document.getElementById("field-tob-unknown").checked = true; document.getElementById("field-tob-unknown").dispatchEvent(new Event("change")); }
+    else if (/^\d{2}:\d{2}$/.test(d.tob || "")) {
       var h = parseInt(d.tob.slice(0, 2), 10);
       document.getElementById("field-tob").value = d.tob;
       document.getElementById("field-tob-display").value =
         String(h % 12 === 0 ? 12 : h % 12).padStart(2, "0") + ":" + d.tob.slice(3) + " " + (h >= 12 ? "PM" : "AM");
     }
   }
-  restoreDraft();
   privateForm.addEventListener("input", saveDraft);
   signinForm.addEventListener("input", saveDraft);
 
@@ -446,6 +429,10 @@
     ], privateFormError);
     if (!ok) return;
 
+    collectAbout();
+    goToStep("places");
+  });
+  function collectAbout() {
     state.form = Object.assign(state.form || {}, {
       name: firstNameEl.value.trim() + " " + lastNameEl.value.trim(),
       middle_name: document.getElementById("field-middle-name").value.trim(),
@@ -460,8 +447,7 @@
       .then(function (r) { return r.json(); })
       .then(function (data) { state.zodiacPreview = data; })
       .catch(function (err) { console.error("Failed to load zodiac preview", err); });
-    goToStep("global");
-  });
+  }
 
   // ---- Sign-in: PIN, contact, referral (moved out of the old Step 1, 2026-12-02) ----
   var pinEl = document.getElementById("field-password");
@@ -504,761 +490,553 @@
     goToStep("review");
   });
   document.getElementById("signin-back-btn").addEventListener("click", function () {
-    goToStep(needsPublicStep() ? "public" : "global");
+    goToStep("places");
   });
 
-  // ==================== Step 2: Global Account ====================
-  var globalTarget = "birth";
-  var targetBirthBtn = document.getElementById("target-birth-btn");
-  var targetPresentBtn = document.getElementById("target-present-btn");
-  function setGlobalTarget(target) {
-    if (target === "present" && targetPresentBtn.disabled) return;
-    globalTarget = target;
-    targetBirthBtn.classList.toggle("is-active", target === "birth");
-    targetPresentBtn.classList.toggle("is-active", target === "present");
-    syncGlobalMapToTarget();
-  }
-  targetBirthBtn.addEventListener("click", function () { setGlobalTarget("birth"); });
-  targetPresentBtn.addEventListener("click", function () { setGlobalTarget("present"); });
+  // ==================== Step 2: Your places ====================
+  // One screen for "Born in" (gold) and "Live in" (saffron). Each has its own type-to-search
+  // menus (register_combobox.js); the map (register_map.js) follows whichever one is open.
+  // Continent comes from the country and Zone from the state -- neither is asked. A birth place
+  // stops at State; where you live goes down to Village inside the Indian Sub-continent.
+  var SUB_CODES = ["IND", "NPL", "BTN", "BGD", "MMR", "LKA", "PAK", "BLC", "AFG", "MDV"];
+  function isSub(country) { return !!country && SUB_CODES.indexOf(country.code) !== -1; }
+  function $id(id) { return document.getElementById(id); }
+  function compact(x) { return x ? { id: x.id, name: x.name } : null; }
+  // The continent as stored on the account: no countries list riding along (it used to add ~5KB).
+  function continentOnly(c) { return { id: c.id, code: c.code, name: c.name, lat: c.lat, lng: c.lng }; }
+  var BLANK_BUCKET = { zone: null, state: null, district: null, tehsil: null, village: null };
+  var allowNewPlaces = document.body.dataset.allowProvisionalLocations === "true";
+  state.newPlaces = { tehsil: "", village: "" };   // names typed under "Can't find it?" (Live in only)
 
-  var countryChipsEl = document.getElementById("global-country-chips");
+  var placesTarget = "birth";
+  var placesMap = null;
+  var combos = {};
+  var placesErrorEl = $id("places-form-error");
 
-  // Flat Leaflet map of the 10 Sub-continent countries (Item 14c) --
-  // replaces the old 3D globe on this screen. Clicking a country on the
-  // map behaves exactly like clicking its chip below the map.
-  var globalMap = QMSubcontinentMap.create(document.getElementById("global-subcontinent-map"), {
-    onCountrySelect: function (qmCountryId) {
-      var entry = findWorldEntry(qmCountryId);
-      if (entry) applyLocationSelection(globalTarget, entry);
-    },
-  });
+  function bucketOf(target) { return target === "birth" ? state.birthPublic : state.presentPublic; }
+  function locOf(target) { return target === "birth" ? state.birthLocation : state.presentLocation; }
+  function labelsFor(country) { return (country && countryLabels[country.id]) || {}; }
+  function levelLabel(country, level, fallback) { return labelsFor(country)[level] || fallback; }
 
-  function breadcrumbFor(loc) {
-    if (!loc) return QMSubcontinent.NAME;
-    if (QMSubcontinent.isMember(loc.country.code)) return QMSubcontinent.NAME + " › " + loc.country.name;
-    return loc.continent.name + " › " + loc.country.name;
-  }
+  function birthInSubcontinent() { return !!(state.birthLocation && isSub(state.birthLocation.country)); }
+  function presentInSubcontinent() { return !!(state.presentLocation && isSub(state.presentLocation.country)); }
 
-  function updateCountryChips() {
-    var loc = globalTarget === "birth" ? state.birthLocation : state.presentLocation;
-    Array.prototype.forEach.call(countryChipsEl.querySelectorAll("button"), function (btn) {
-      btn.classList.toggle("is-active", !!loc && btn.getAttribute("data-country-id") === loc.country.id);
+  // ---- Menus ----
+  function countryItems() {
+    var subs = [], rest = [];
+    (worldData ? worldData.continents : []).forEach(function (c) {
+      c.countries.forEach(function (co) {
+        var it = { id: co.id, label: co.name, sub: c.name, continent: c, country: co };
+        (SUB_CODES.indexOf(co.code) !== -1 ? subs : rest).push(it);
+      });
     });
+    rest.sort(function (a, b) { return a.label.localeCompare(b.label); });
+    return subs.concat(rest);
   }
-
-  function buildCountryChips() {
-    countryChipsEl.innerHTML = "";
-    QMSubcontinent.CODES.forEach(function (code) {
-      var entry = findWorldEntryByCode(code);
-      if (!entry) return;
-      var btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "qm-subcontinent-chip";
-      btn.setAttribute("data-country-id", entry.country.id);
-      btn.textContent = entry.country.name;
-      btn.addEventListener("click", function () { applyLocationSelection(globalTarget, entry); });
-      countryChipsEl.appendChild(btn);
+  function stateItems(country) {
+    var out = [];
+    indiaStates.zones.forEach(function (z) {
+      if (z.country_id !== country.id) return;
+      z.states.forEach(function (st) { out.push({ id: st.id, label: st.name, sub: z.name, entry: st, zone: z }); });
     });
+    return out.sort(function (a, b) { return a.label.localeCompare(b.label); });
   }
 
-  function syncGlobalMapToTarget() {
-    var loc = globalTarget === "birth" ? state.birthLocation : state.presentLocation;
-    globalMap.select(loc ? loc.country.id : null);
-    updateCountryChips();
+  function makeCombo(id, onSelect, extra) {
+    return QMCombo.create($id(id), Object.assign({
+      onSelect: onSelect,
+      emptyText: t("reg_no_matches", "No matches"),
+      moreText: t("reg_type_more", "Type to search the full list"),
+    }, extra || {}));
   }
 
-  var birthContinentSelect = document.getElementById("birth-continent-select");
-  var birthCountrySelect = document.getElementById("birth-country-select");
-  var presentContinentSelect = document.getElementById("present-continent-select");
-  var presentCountrySelect = document.getElementById("present-country-select");
-  QMSearchableSelect.enhance(birthContinentSelect, { placeholder: "Select a continent…" });
-  QMSearchableSelect.enhance(birthCountrySelect, { placeholder: "Select a country…" });
-  QMSearchableSelect.enhance(presentContinentSelect, { placeholder: "Select a continent…" });
-  QMSearchableSelect.enhance(presentCountrySelect, { placeholder: "Select a country…" });
+  function showField(id, on) { $id(id).hidden = !on; }
+  function setLabel(id, text) { $id(id).textContent = text; }
+  function setHint(id, text) { var h = $id(id); h.textContent = text || ""; h.hidden = !text; }
 
-  // Birth Location: anywhere on Earth (people are born everywhere), Asia
-  // pre-selected. Present Location: Asia only, and only the 10 Sub-continent
-  // countries -- Qumanity's Public timeline lives there.
-  function populateContinentDropdown(select, onlyCode) {
-    select.innerHTML = onlyCode ? "" : '<option value="">Select a continent…</option>';
-    worldData.continents.filter(function (c) { return !onlyCode || c.code === onlyCode; }).forEach(function (c) {
-      var opt = document.createElement("option");
-      opt.value = c.code; opt.textContent = c.name;
-      select.appendChild(opt);
-    });
-    if (onlyCode) { select.value = onlyCode; select.disabled = true; }
-    QMSearchableSelect.refresh(select);
-  }
-  function countriesFor(continent, target) {
-    // Present Location (2026-11-08): used to be filtered down to only the 10 Sub-continent
-    // countries here -- now it lists every country in the picked continent, same as Birth
-    // Location, with the 10 Sub-continent countries still sorted to the top as a convenience
-    // (most registrants are still from one of them). Which pathway a selection actually leads
-    // to (Public Account vs. Global Account) is decided by updatePublicAccountEligibility()
-    // below, not by what this dropdown offers.
-    var list = continent.countries.slice();
-    var codes = QMSubcontinent.CODES;
-    list.sort(function (a, b) {
-      var ia = codes.indexOf(a.code), ib = codes.indexOf(b.code);
-      if (ia !== -1 || ib !== -1) return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
-      return a.name.localeCompare(b.name);
-    });
-    return list;
-  }
-  function populateCountryDropdown(select, continent, target) {
-    select.innerHTML = '<option value="">Select a country…</option>';
-    if (!continent) { select.disabled = true; QMSearchableSelect.refresh(select); return; }
-    countriesFor(continent, target).forEach(function (co) {
-      var opt = document.createElement("option");
-      opt.value = co.id; opt.textContent = co.name;
-      select.appendChild(opt);
-    });
-    select.disabled = false;
-    QMSearchableSelect.refresh(select);
-  }
-
-  var presentGlobalAccountNote = document.getElementById("present-global-account-note");
-
-  function applyLocationSelection(target, entry) {
-    // 2026-11-08: a Present Location outside the 10 Sub-continent countries is no longer
-    // rejected -- it's the Global Account pathway (see account_access_type() in app.py). The
-    // quick-pick map/chips below only ever offer the 10 Sub-continent countries (so clicking
-    // one of those always keeps a user on the Public Account pathway); a country picked from
-    // the full dropdown can be either, decided below by whether it's a Sub-continent member.
-    var loc = { continent: entry.continent, country: entry.country };
-    if (target === "birth") {
-      state.birthLocation = loc;
-      document.getElementById("selected-birth-location").textContent = entry.continent.name + " → " + entry.country.name;
-      birthContinentSelect.value = entry.continent.code;
-      populateCountryDropdown(birthCountrySelect, entry.continent, "birth");
-      birthCountrySelect.value = entry.country.id;
-    } else {
-      state.presentLocation = loc;
-      document.getElementById("selected-present-location").textContent = entry.continent.name + " → " + entry.country.name;
-      presentContinentSelect.value = entry.continent.code;
-      populateCountryDropdown(presentCountrySelect, entry.continent, "present");
-      presentCountrySelect.value = entry.country.id;
-      presentCountryHint.hidden = true;
-      if (presentGlobalAccountNote) presentGlobalAccountNote.hidden = QMSubcontinent.isMember(entry.country.code);
-    }
-    QMSearchableSelect.refreshAll();
-    updatePublicAccountEligibility();
-
-    if (target === globalTarget) syncGlobalMapToTarget();
-    if (target === "birth") updateConfirmBirthCountryButtonState();
-  }
-
-  birthContinentSelect.addEventListener("change", function () {
-    setGlobalTarget("birth");
-    var code = birthContinentSelect.value;
-    if (!code) {
-      birthCountrySelect.disabled = true;
-      birthCountrySelect.innerHTML = '<option value="">Select a country…</option>';
-      QMSearchableSelect.refresh(birthCountrySelect);
-      return;
-    }
-    populateCountryDropdown(birthCountrySelect, findContinentByCode(code), "birth");
-  });
-  birthCountrySelect.addEventListener("change", function () {
-    setGlobalTarget("birth");
-    var entry = findWorldEntry(birthCountrySelect.value);
-    if (entry) applyLocationSelection("birth", entry);
-  });
-  presentContinentSelect.addEventListener("change", function () {
-    if (presentContinentSelect.disabled) return;
-    setGlobalTarget("present");
-    var code = presentContinentSelect.value;
-    if (!code) {
-      presentCountrySelect.disabled = true;
-      presentCountrySelect.innerHTML = '<option value="">Select a country…</option>';
-      QMSearchableSelect.refresh(presentCountrySelect);
-      return;
-    }
-    populateCountryDropdown(presentCountrySelect, findContinentByCode(code), "present");
-  });
-  presentCountrySelect.addEventListener("change", function () {
-    if (presentCountrySelect.disabled) return;
-    setGlobalTarget("present");
-    var entry = findWorldEntry(presentCountrySelect.value);
-    if (entry) applyLocationSelection("present", entry);
-  });
-
-  // Present Location may be any country on Earth (2026-11-08) -- one of the 10 Sub-continent
-  // countries leads to the Public Account step; any other leads straight to Review as a Global
-  // Account (see updatePublicAccountEligibility()/goToStep() below). A single "Next ->" button always
-  // sits bottom-right next to "<- Back" (Item: button rename/reposition, 2026-10-11) --
-  // previously a separate long-labelled CTA replaced "Next" entirely when eligible, which
-  // broke the consistent Back-left/Next-right pairing used on every other step.
-  function updatePublicAccountEligibility() {
-    return !!(state.presentLocation && QMSubcontinent.isMember(state.presentLocation.country.code));
-  }
-  // 2026-12-02 hotfix: a birth in the Sub-continent needs its State (account_core.
-  // validate_birth_location), even when the present location is outside it (a Global Account),
-  // so Step 3 runs whenever EITHER place is in the Sub-continent.
-  function birthInSubcontinent() {
-    return !!(state.birthLocation && QMSubcontinent.isMember(state.birthLocation.country.code));
-  }
-  function needsPublicStep() {
-    return updatePublicAccountEligibility() || birthInSubcontinent();
-  }
-
-  // Birth Location (Item 14d) must be confirmed before Present Location
-  // unlocks -- same lock-confirm flow as Public Account (Item 15a), adapted
-  // to this screen's two-always-visible-rows layout instead of tab panels.
-  var birthCountryConfirmed = false;
-  var confirmBirthCountryBtn = document.getElementById("confirm-birth-country-btn");
-  var birthCountryConfirmedNote = document.getElementById("birth-country-confirmed-note");
-  var editBirthCountryLink = document.getElementById("edit-birth-country-link");
-  var presentCountryHint = document.getElementById("present-country-hint");
-
-  function updateConfirmBirthCountryButtonState() {
-    confirmBirthCountryBtn.disabled = !state.birthLocation;
-  }
-  function setPresentCountryLocked(locked) {
-    presentCountrySelect.disabled = locked;
-    // Present Location's continent select (2026-11-08: no longer permanently Asia-only) locks
-    // and unlocks together with the country select -- same gate, same reason.
-    presentContinentSelect.disabled = locked;
-    // Setting .disabled directly on the native <select> fires no event, so the
-    // QMSearchableSelect wrapper around it (the actual clickable control the user sees)
-    // never learns its disabled state changed and stays stuck un-clickable even after
-    // this unlocks -- explicitly refresh it to sync (Item 9 registration P0, 2026-10-11).
-    QMSearchableSelect.refresh(presentCountrySelect);
-    QMSearchableSelect.refresh(presentContinentSelect);
-    targetPresentBtn.disabled = locked;
-    targetPresentBtn.classList.toggle("is-locked", locked);
-  }
-  confirmBirthCountryBtn.addEventListener("click", function () {
-    if (!state.birthLocation) return;
-    birthCountryConfirmed = true;
-    birthContinentSelect.disabled = true;
-    birthCountrySelect.disabled = true;
-    confirmBirthCountryBtn.hidden = true;
-    birthCountryConfirmedNote.hidden = false;
-    editBirthCountryLink.hidden = false;
-    setPresentCountryLocked(false);
-    presentCountryHint.hidden = !!state.presentLocation;
-    setGlobalTarget("present");
-  });
-  editBirthCountryLink.addEventListener("click", function () {
-    birthCountryConfirmed = false;
-    birthContinentSelect.disabled = false;
-    birthCountrySelect.disabled = !state.birthLocation && !birthContinentSelect.value;
-    confirmBirthCountryBtn.hidden = false;
-    birthCountryConfirmedNote.hidden = true;
-    editBirthCountryLink.hidden = true;
-    presentCountryHint.hidden = true;
-    setPresentCountryLocked(true);
-    setGlobalTarget("birth");
-  });
-  setPresentCountryLocked(true);
-
-  function enterGlobalStep() {
-    globalMap.resize();
-  }
-
-  function requireBothLocations() {
-    var errorEl = document.getElementById("global-form-error");
-    errorEl.hidden = true;
-    if (!state.birthLocation || !state.presentLocation) {
-      errorEl.textContent = "Please select both Birth Location and Present Location.";
-      errorEl.hidden = false;
-      return false;
-    }
-    return true;
-  }
-
-  document.getElementById("global-back-btn").addEventListener("click", function () { goToStep("private"); });
-  document.getElementById("global-next-btn").addEventListener("click", function () {
-    if (!requireBothLocations()) return;
-    goToStep(needsPublicStep() ? "public" : "signin");
-  });
-
-  // ==================== Step 3: Public Account (conditional) ====================
-  var activePublicTab = "birth";
-  var publicBirthApplicable = false;
-  var publicPresentApplicable = false;
-  var indiaMap = null;
-  var publicTabBirthBtn = document.getElementById("public-tab-birth");
-  var publicTabPresentBtn = document.getElementById("public-tab-present");
-  var publicPanelBirth = document.getElementById("public-panel-birth");
-  var publicPanelPresent = document.getElementById("public-panel-present");
-
-  var publicCountryIds = { birth: null, present: null };
-  var subGlobe = null;
-
-  function locOfTarget(target) { return target === "birth" ? state.birthLocation : state.presentLocation; }
-  function isIndiaTarget(target) {
-    var loc = locOfTarget(target);
-    return !!(loc && loc.country.code === "IND");
-  }
-  function indiaMapActiveFor(target) {
-    return !!indiaMap && activePublicTab === target && isIndiaTarget(target);
-  }
-
-  // India keeps its clickable state map (state selection needs the state
-  // borders); the other 8 countries show the Sub-continent as one region.
-  // One map per tab, re-synced whenever the active tab changes.
-  function syncPublicMapToActiveTab() {
-    var india = isIndiaTarget(activePublicTab);
-    document.getElementById("public-india-map-wrap").hidden = !india;
-    document.getElementById("public-subcontinent-stage").hidden = india;
-    if (india) {
-      ensureIndiaMapPublic();
-      indiaMap.resize();
-      var bucket = activePublicTab === "birth" ? state.birthPublic : state.presentPublic;
-      if (bucket.state) {
-        indiaMap.zoomToState(bucket.state.id);
-        if (bucket.district) indiaMap.highlightDistrictByName(bucket.district.name);
-      } else if (bucket.zone) {
-        indiaMap.setZoneFilter(bucket.zone.id);
-      } else {
-        indiaMap.reset();
+  // ---- Choosing a country ----
+  function pickCountry(target, item, opts) {
+    opts = opts || {};
+    var prev = locOf(target);
+    var loc = { continent: continentOnly(item.continent), country: item.country };
+    if (target === "birth") state.birthLocation = loc; else state.presentLocation = loc;
+    combos[target + "-country"].setValue(item.id, item);
+    clearFieldError($id(target + "-country"));
+    setHint(target + "-continent-hint", t("reg_continent_is", "Continent: {c}").replace("{c}", item.continent.name));
+    if (!prev || prev.country.id !== item.country.id) {
+      Object.assign(bucketOf(target), BLANK_BUCKET);
+      if (target === "present") clearNewPlaces();
+      var sub = isSub(item.country);
+      showField(target + "-state-f", sub);
+      if (sub) {
+        setLabel(target + "-state-label", levelLabel(item.country, "state", "State"));
+        combos[target + "-state"].setItems(stateItems(item.country));
+        combos[target + "-state"].clear();
+        setHint(target + "-zone-hint", "");
       }
+      if (target === "present") resetBelow("state");
+      if (target === "birth") $id("birth-stop-note").hidden = !sub;
+      // A country with one state (Balochistan, Maldives) needs no question.
+      var only = sub && stateItems(item.country);
+      if (only && only.length === 1) pickState(target, only[0], { quiet: true });
+    }
+    afterPlaceChange(target, opts);
+  }
+
+  // ---- Choosing a state (zone follows from it) ----
+  function pickState(target, item, opts) {
+    opts = opts || {};
+    var b = bucketOf(target);
+    var changed = !b.state || b.state.id !== item.id;
+    b.zone = { id: item.zone.id, name: item.zone.name };
+    b.state = item.entry;   // full entry: its lat/lng place the kundali (app.py _location_lat_lng)
+    combos[target + "-state"].setValue(item.id, item);
+    clearFieldError($id(target + "-state"));
+    var country = locOf(target).country;
+    setHint(target + "-zone-hint", levelLabel(country, "zone", "Zone") + ": " + item.zone.name);
+    if (target === "present" && changed) {
+      resetBelow("state");
+      var data = indiaDistricts.states[item.id];
+      var label = levelLabel(country, "district", null);
+      if (data && data.districts.length && label) {
+        setLabel("present-district-label", label);
+        combos["present-district"].setItems(data.districts.map(function (d) { return { id: d.id, label: d.name, district: d }; })
+          .sort(function (a, c) { return a.label.localeCompare(c.label); }));
+        showField("present-district-f", true);
+      }
+    }
+    if (!opts.quiet) afterPlaceChange(target, opts);
+  }
+
+  // ---- Live in: district, tehsil, village ----
+  function resetBelow(level) {
+    var order = ["state", "district", "tehsil", "village"];
+    var b = state.presentPublic;
+    for (var i = order.indexOf(level) + 1; i < order.length; i++) {
+      var lvl = order[i];
+      b[lvl] = null;
+      if (combos["present-" + lvl]) { combos["present-" + lvl].clear(); combos["present-" + lvl].setItems([]); }
+      showField("present-" + lvl + "-f", false);
+      if (lvl === "tehsil" || lvl === "village") setCantFind(lvl, false, true);
+    }
+  }
+
+  function pickDistrict(item) {
+    var b = state.presentPublic;
+    if (b.district && b.district.id === item.id) return;
+    resetBelow("district");
+    b.district = compact(item.district);
+    combos["present-district"].setValue(item.id, item);
+    clearFieldError($id("present-district"));
+    var country = state.presentLocation.country;
+    var tehsilLabel = levelLabel(country, "tehsil", null);
+    if (tehsilLabel && item.district.tehsils && item.district.tehsils.length) {
+      setLabel("present-tehsil-label", tehsilLabel);
+      combos["present-tehsil"].setItems(item.district.tehsils.map(function (x) { return { id: x.id, label: x.name, tehsil: x }; })
+        .sort(function (a, c) { return a.label.localeCompare(c.label); }));
+      showField("present-tehsil-f", true);
+      $id("present-tehsil-cant-wrap").hidden = true;
     } else {
-      ensureSubGlobe();
-      subGlobe.resize();
-      var loc = locOfTarget(activePublicTab);
-      document.getElementById("public-subcontinent-breadcrumb").textContent = breadcrumbFor(loc);
+      // No tehsil tier here: villages hang straight off the district.
+      loadVillages(item.id);
     }
+    afterPlaceChange("present");
   }
 
-  function ensureSubGlobe() {
-    if (subGlobe) return;
-    subGlobe = QMEarthGlobe.create(document.getElementById("public-subcontinent-canvas"),
-      QMSubcontinent.globeOptions({ onCountryPick: function () {} }));
-    QMSubcontinent.loadData().then(function (data) { QMSubcontinent.apply(subGlobe, data); });
+  function pickTehsil(item) {
+    var b = state.presentPublic;
+    if (b.tehsil && b.tehsil.id === item.id) return Promise.resolve();
+    resetBelow("tehsil");
+    b.tehsil = compact(item.tehsil || item);
+    combos["present-tehsil"].setValue(item.id, item);
+    clearFieldError($id("present-tehsil"));
+    afterPlaceChange("present");
+    return loadVillages(item.id);
   }
 
-  function setActivePublicTab(tab) {
-    activePublicTab = tab;
-    publicTabBirthBtn.classList.toggle("is-active", tab === "birth");
-    publicTabPresentBtn.classList.toggle("is-active", tab === "present");
-    publicPanelBirth.hidden = tab !== "birth";
-    publicPanelPresent.hidden = tab !== "present";
-    syncPublicMapToActiveTab();
-  }
-  publicTabBirthBtn.addEventListener("click", function () { setActivePublicTab("birth"); });
-  publicTabPresentBtn.addEventListener("click", function () {
-    if (publicTabPresentBtn.disabled) return;
-    setActivePublicTab("present");
-  });
-
-  // Birth Location must be filled down to State and explicitly confirmed before
-  // Present Location unlocks. 2026-12-02 hotfix: State is as deep as a birth place goes now
-  // (account_core.validate_birth_location rejects District/Tehsil/Village since 2026-11-19);
-  // those three birth rows stay hidden (applyTierLabels). If birth isn't applicable at all (location outside the
-  // Sub-continent), Present is unlocked from the start (see
-  // publicBirthApplicable below).
-  var birthLocationConfirmed = false;
-  var confirmBirthBtn = document.getElementById("confirm-birth-location-btn");
-  var birthConfirmedNote = document.getElementById("birth-location-confirmed-note");
-  var editBirthLocationLink = document.getElementById("edit-birth-location-link");
-  var birthDropdownEls = ["birth-zone-select", "birth-state-select", "birth-district-select", "birth-tehsil-select", "birth-village-select"]
-    .map(function (id) { return document.getElementById(id); });
-
-  function updateConfirmBirthButtonState() {
-    confirmBirthBtn.disabled = !state.birthPublic.state;
-  }
-  function setPresentTabLocked(locked) {
-    publicTabPresentBtn.disabled = locked;
-    publicTabPresentBtn.classList.toggle("is-locked", locked);
-  }
-  confirmBirthBtn.addEventListener("click", function () {
-    if (!state.birthPublic.state) return;
-    birthLocationConfirmed = true;
-    birthDropdownEls.forEach(function (el) { el.disabled = true; });
-    confirmBirthBtn.hidden = true;
-    birthConfirmedNote.hidden = false;
-    setPresentTabLocked(false);
-    if (publicPresentApplicable) setActivePublicTab("present");
-    updatePublicNextButtonState();
-  });
-  editBirthLocationLink.addEventListener("click", function () {
-    birthLocationConfirmed = false;
-    birthDropdownEls.forEach(function (el) {
-      // Re-enable only up to the point the cascade actually supports -- a
-      // disabled select whose parent was never filled should stay disabled.
-      el.disabled = false;
-    });
-    document.getElementById("birth-state-select").disabled = !state.birthPublic.zone;
-    document.getElementById("birth-district-select").disabled = !state.birthPublic.state;
-    document.getElementById("birth-tehsil-select").disabled = !state.birthPublic.district;
-    document.getElementById("birth-village-select").disabled = !state.birthPublic.tehsil;
-    confirmBirthBtn.hidden = false;
-    birthConfirmedNote.hidden = true;
-    setPresentTabLocked(true);
-    setActivePublicTab("birth");
-    updatePublicNextButtonState();
-  });
-
-  function ensureIndiaMapPublic() {
-    if (indiaMap) return;
-    indiaMap = QMIndiaMap.create(document.getElementById("public-india-map"), {
-      onStateConfirm: function (stateProps) { applyPublicStateSelection(activePublicTab, stateProps); },
-    });
-  }
-
-  // Placeholder text for a public-step select, in the country's own tier name.
-  function ph(select, level) {
-    var target = select.id.split("-")[0];
-    var labels = countryLabels[publicCountryIds[target]] || {};
-    return "Select a " + (labels[level] || level).toLowerCase() + "…";
-  }
-
-  // Progressive disclosure: the placeholder shown while a level is still locked names the
-  // SPECIFIC parent it's waiting on -- "Select a state first" -- using the same per-country tier
-  // label map as ph(), rather than letting every not-yet-reachable level look like an identical
-  // empty dropdown. Paired with register.css's .qm-ss.is-disabled collapse styling.
-  function blockedPh(select, parentLevel) {
-    var target = select.id.split("-")[0];
-    var labels = countryLabels[publicCountryIds[target]] || {};
-    return "Select a " + (labels[parentLevel] || parentLevel).toLowerCase() + " first";
-  }
-
-  // Zone/State/District/Tehsil/Village for India; each other country uses its
-  // own tier names (Province / District / Local Level / Ward ...) and hides
-  // tiers it doesn't have (the single zone, Afghanistan's tehsil).
-  function applyTierLabels(target, countryId) {
-    var labels = countryLabels[countryId] || {};
-    ["zone", "state", "district", "tehsil", "village"].forEach(function (level) {
-      var select = document.getElementById(target + "-" + level + "-select");
-      var row = select.closest("label");
-      var text = labels[level];
-      row.hidden = !text || (target === "birth" && ["district", "tehsil", "village"].indexOf(level) !== -1);
-      var span = row.querySelector(":scope > span");
-      if (span && text) span.textContent = text;
-    });
-  }
-
-  function zonesForCountry(countryId) {
-    return indiaStates.zones.filter(function (z) { return z.country_id === countryId; });
-  }
-  function populateZoneDropdown(select, countryId) {
-    select.innerHTML = '<option value="">' + ph(select, "zone") + '</option>';
-    zonesForCountry(countryId).forEach(function (z) {
-      var opt = document.createElement("option");
-      opt.value = z.id; opt.textContent = z.name;
-      select.appendChild(opt);
-    });
-    QMSearchableSelect.refresh(select);
-  }
-  function populateStateDropdown(select, zone) {
-    if (!zone) {
-      select.innerHTML = '<option value="">' + blockedPh(select, "zone") + '</option>';
-      select.disabled = true; QMSearchableSelect.refresh(select); return;
-    }
-    select.innerHTML = '<option value="">' + ph(select, "state") + '</option>';
-    zone.states.slice().sort(function (a, b) { return a.name.localeCompare(b.name); }).forEach(function (s) {
-      var opt = document.createElement("option");
-      opt.value = s.id; opt.textContent = s.name;
-      select.appendChild(opt);
-    });
-    select.disabled = false;
-    QMSearchableSelect.refresh(select);
-  }
-  function populateDistrictDropdown(select, stateEntry) {
-    var stateData = stateEntry && indiaDistricts.states[stateEntry.id];
-    if (!stateData) {
-      select.innerHTML = '<option value="">' + blockedPh(select, "state") + '</option>';
-      select.disabled = true; QMSearchableSelect.refresh(select); return;
-    }
-    select.innerHTML = '<option value="">' + ph(select, "district") + '</option>';
-    stateData.districts.forEach(function (d) {
-      var opt = document.createElement("option");
-      opt.value = d.id; opt.textContent = d.name;
-      select.appendChild(opt);
-    });
-    select.disabled = false;
-    QMSearchableSelect.refresh(select);
-  }
-  function populateTehsilDropdown(select, district) {
-    if (!district) {
-      select.innerHTML = '<option value="">' + blockedPh(select, "district") + '</option>';
-      select.disabled = true; QMSearchableSelect.refresh(select); return;
-    }
-    if (!district.tehsils.length) {
-      select.innerHTML = '<option value="">No tehsils in this district</option>';
-      select.disabled = true;
-      QMSearchableSelect.refresh(select);
-      return;
-    }
-    select.innerHTML = '<option value="">' + ph(select, "tehsil") + '</option>';
-    district.tehsils.forEach(function (t) {
-      var opt = document.createElement("option");
-      opt.value = t.id; opt.textContent = t.name;
-      select.appendChild(opt);
-    });
-    select.disabled = false;
-    QMSearchableSelect.refresh(select);
-  }
-
-  // "Maldives → Maldives → Haa Dhaalu Atoll" reads better as "Maldives → Haa Dhaalu Atoll".
-  function dedupe(parts) {
-    return parts.filter(function (p, i) { return i === 0 || p !== parts[i - 1]; });
-  }
-
-  function updatePublicNextButtonState() {
-    document.getElementById("public-next-btn").disabled =
-      (publicPresentApplicable && !state.presentPublic.state) || (publicBirthApplicable && !birthLocationConfirmed);
-  }
-  function recordPublicSelection(target, partial) {
-    var bucket = target === "birth" ? state.birthPublic : state.presentPublic;
-    Object.assign(bucket, partial);
-    updatePublicSummary(target);
-    if (target === "present") updatePublicNextButtonState();
-  }
-  function updatePublicSummary(target) {
-    var bucket = target === "birth" ? state.birthPublic : state.presentPublic;
-    var el = document.getElementById(target === "birth" ? "selected-birth-zone-state" : "selected-present-zone-state");
-    if (!bucket.zone) { el.textContent = "—"; return; }
-    var parts = [bucket.zone.name];
-    if (bucket.state) parts.push(bucket.state.name);
-    if (bucket.district) parts.push(bucket.district.name);
-    if (bucket.tehsil) parts.push(bucket.tehsil.name);
-    if (bucket.village) parts.push(bucket.village.name);
-    el.textContent = dedupe(parts).join(" → ");
-  }
-
-  function populateVillageDropdown(select, tehsilId) {
-    if (!tehsilId) {
-      select.innerHTML = '<option value="">' + blockedPh(select, "tehsil") + '</option>';
-      select.disabled = true;
-      QMSearchableSelect.refresh(select);
-      return;
-    }
-    select.innerHTML = '<option value="">' + ph(select, "village") + '</option>';
-    select.disabled = true;
-    QMSearchableSelect.refresh(select);
-    fetch("/api/india-villages/" + encodeURIComponent(tehsilId))
+  var villageRequest = 0;
+  function loadVillages(parentId) {
+    var label = levelLabel(state.presentLocation.country, "village", null);
+    if (!label) return Promise.resolve();
+    setLabel("present-village-label", label);
+    showField("present-village-f", true);
+    var c = combos["present-village"];
+    c.setItems([]);
+    c.setDisabled(true, t("reg_loading", "Loading…"));
+    var mine = ++villageRequest;
+    return fetch("/api/india-villages/" + encodeURIComponent(parentId))
       .then(function (r) { return r.json(); })
       .then(function (data) {
-        (data.villages || []).forEach(function (v) {
-          var opt = document.createElement("option");
-          opt.value = v.id; opt.textContent = v.name;
-          select.appendChild(opt);
-        });
-        select.disabled = false;
-        QMSearchableSelect.refresh(select);
+        if (mine !== villageRequest) return;
+        c.setItems((data.villages || []).map(function (v) { return { id: v.id, label: v.name }; }));
+        c.setDisabled(false, t("reg_type_search", "Type to search"));
       })
-      .catch(function (err) { console.error("Failed to load villages", err); });
+      .catch(function () { c.setDisabled(false, t("reg_type_search", "Type to search")); });
   }
 
-  function applyPublicStateSelection(target, stateProps) {
-    var prefix = target === "birth" ? "birth" : "present";
-    var zoneSelect = document.getElementById(prefix + "-zone-select");
-    var stateSelect = document.getElementById(prefix + "-state-select");
-    var districtSelect = document.getElementById(prefix + "-district-select");
-    var tehsilSelect = document.getElementById(prefix + "-tehsil-select");
-    var villageSelect = document.getElementById(prefix + "-village-select");
-
-    var zone = { id: stateProps.qm_zone_id, name: stateProps.qm_zone_name };
-    var st = { id: stateProps.qm_state_id, name: stateProps.name };
-
-    zoneSelect.value = zone.id;
-    populateStateDropdown(stateSelect, findZoneById(zone.id));
-    stateSelect.value = st.id;
-    populateDistrictDropdown(districtSelect, st);
-    populateTehsilDropdown(tehsilSelect, null);
-    populateVillageDropdown(villageSelect, null);
-
-    recordPublicSelection(target, { zone: zone, state: st, district: null, tehsil: null, village: null });
-    QMSearchableSelect.refreshAll();
-    if (indiaMapActiveFor(target)) indiaMap.zoomToState(st.id);
-    if (target === "birth") updateConfirmBirthButtonState();
+  function pickVillage(item) {
+    state.presentPublic.village = { id: item.id, name: item.label || item.name };
+    combos["present-village"].setValue(item.id, item);
+    clearFieldError($id("present-village"));
+    afterPlaceChange("present");
   }
 
-  function wirePublicDropdowns(target) {
-    var prefix = target === "birth" ? "birth" : "present";
-    var zoneSelect = document.getElementById(prefix + "-zone-select");
-    var stateSelect = document.getElementById(prefix + "-state-select");
-    var districtSelect = document.getElementById(prefix + "-district-select");
-    var tehsilSelect = document.getElementById(prefix + "-tehsil-select");
-    var villageSelect = document.getElementById(prefix + "-village-select");
+  // ---- "Can't find it?" (Tehsil and Village, Live in only) ----
+  // The last row of the open menu is a small tick box. Ticking it greys the menu out and shows a
+  // text box for the new name; unticking brings the menu (and the earlier pick) back. Nothing is
+  // created here: the name goes with the sign-up, and the server makes the provisional place once
+  // the account exists (it needs a member to record as its creator).
+  var cantFindSaved = { tehsil: null, village: null };
+  function cantFindAllowed(level) {
+    if (!allowNewPlaces) return false;
+    if (level === "tehsil") return !!state.presentPublic.district;
+    // A new village needs a tehsil to hang from: a listed one, or a new one.
+    return !!(state.presentPublic.tehsil || state.newPlaces.tehsil !== "" || isCantFind("tehsil"));
+  }
+  function isCantFind(level) { return $id("present-" + level + "-cant").checked; }
 
-    zoneSelect.addEventListener("change", function () {
-      var zone = findZoneById(zoneSelect.value);
-      populateStateDropdown(stateSelect, zone);
-      populateDistrictDropdown(districtSelect, null);
-      populateTehsilDropdown(tehsilSelect, null);
-      populateVillageDropdown(villageSelect, null);
-      recordPublicSelection(target, { zone: zone, state: null, district: null, tehsil: null, village: null });
-      if (indiaMapActiveFor(target)) indiaMap.setZoneFilter(zone ? zone.id : null);
+  function setCantFind(level, on, silent) {
+    var box = $id("present-" + level + "-cant");
+    var combo = combos["present-" + level];
+    box.checked = on;
+    $id("present-" + level + "-cant-wrap").hidden = !on;
+    $id("present-" + level + "-new").hidden = !on;
+    $id("present-" + level).closest(".qm-combo").classList.toggle("is-replaced", on);
+    if (on) {
+      cantFindSaved[level] = combo.value();
+      state.presentPublic[level] = null;
+      combo.clear();
+      combo.setDisabled(true, t("reg_not_in_list", "Not in the list"));
+      var nameEl = $id("present-" + level + "-name");
+      nameEl.placeholder = t("reg_new_" + level + "_ph", level === "tehsil" ? "Name of your tehsil" : "Name of your village");
+      $id("present-" + level + "-new-hint").textContent = newPlaceHint(level);
+      if (!silent) setTimeout(function () { nameEl.focus(); }, 0);
+      if (level === "tehsil") {
+        // A new tehsil has no village list yet, so the village becomes a typed name too.
+        showField("present-village-f", !!levelLabel(state.presentLocation.country, "village", null));
+        setCantFind("village", true, true);
+      }
+    } else {
+      state.newPlaces[level] = "";
+      $id("present-" + level + "-name").value = "";
+      $id("present-" + level + "-matches").hidden = true;
+      combo.setDisabled(false, t("reg_type_search", "Type to search"));
+      var back = cantFindSaved[level];
+      if (back) {
+        combo.setValue(back.id, back);
+        state.presentPublic[level] = { id: back.id, name: back.label };
+      }
+      if (level === "tehsil" && isCantFind("village")) {
+        setCantFind("village", false, true);
+        if (state.presentPublic.tehsil) loadVillages(state.presentPublic.tehsil.id);
+        else showField("present-village-f", false);
+      }
+    }
+    clearFieldError($id("present-" + level));
+    if (!silent) afterPlaceChange("present");
+  }
+  function newPlaceHint(level) {
+    var b = state.presentPublic;
+    var parent = level === "tehsil" ? (b.district && b.district.name)
+      : (state.newPlaces.tehsil || (b.tehsil && b.tehsil.name) || (b.district && b.district.name));
+    var text = level === "tehsil" ? t("reg_new_tehsil_hint", "A new tehsil in {p}. It stays provisional until enough members live there.")
+      : t("reg_new_village_hint", "A new village in {p}. It stays provisional until enough members live there.");
+    return text.replace("{p}", parent || "");
+  }
+  function clearNewPlaces() {
+    state.newPlaces.tehsil = ""; state.newPlaces.village = "";
+    ["tehsil", "village"].forEach(function (lvl) { if (isCantFind(lvl)) setCantFind(lvl, false, true); });
+  }
+
+  // While a new name is typed, places other members already added (or listed ones spelled the
+  // same way) show under it, so the same village isn't added twice.
+  ["tehsil", "village"].forEach(function (level) {
+    var input = $id("present-" + level + "-name");
+    var list = $id("present-" + level + "-matches");
+    var timer = null;
+    input.addEventListener("input", function () {
+      state.newPlaces[level] = input.value.replace(/\s+/g, " ").trim();
+      if (level === "tehsil") $id("present-village-new-hint").textContent = newPlaceHint("village");
+      clearFieldError($id("present-" + level));
+      clearTimeout(timer);
+      var q = state.newPlaces[level];
+      if (q.length < 2 || !state.presentPublic.state) { list.hidden = true; return; }
+      timer = setTimeout(function () {
+        fetch("/api/locations/search?level=" + level + "&state_id=" + encodeURIComponent(state.presentPublic.state.id) + "&q=" + encodeURIComponent(q))
+          .then(function (r) { return r.json(); })
+          .then(function (data) {
+            if (input.value.replace(/\s+/g, " ").trim() !== q) return;
+            var d = state.presentPublic.district;
+            var hits = (data.results || []).filter(function (r) { return !d || r.district_name === d.name; }).slice(0, 3);
+            list.textContent = "";
+            hits.forEach(function (r) {
+              var li = document.createElement("li");
+              var btn = document.createElement("button");
+              btn.type = "button";
+              btn.textContent = t("reg_did_you_mean", "Did you mean {n}?").replace("{n}", r.name) +
+                (r.kind === "provisional" ? " " + t("reg_added_by_members", "(added by members)") : "");
+              btn.addEventListener("click", function () { useExistingPlace(level, r); });
+              li.appendChild(btn);
+              list.appendChild(li);
+            });
+            list.hidden = !hits.length;
+          })
+          .catch(function () {});
+      }, 300);
     });
-    stateSelect.addEventListener("change", function () {
-      var st = findStateById(stateSelect.value);
-      populateDistrictDropdown(districtSelect, st);
-      populateTehsilDropdown(tehsilSelect, null);
-      populateVillageDropdown(villageSelect, null);
-      recordPublicSelection(target, { state: st, district: null, tehsil: null, village: null });
-      if (st && indiaMapActiveFor(target)) indiaMap.zoomToState(st.id);
-      if (target === "birth") updateConfirmBirthButtonState();
-    });
-    districtSelect.addEventListener("change", function () {
-      var st = findStateById(stateSelect.value);
-      var district = st && findDistrictInState(st.id, districtSelect.value);
-      populateTehsilDropdown(tehsilSelect, district);
-      populateVillageDropdown(villageSelect, district && district.direct_villages ? district.id : null);
-      recordPublicSelection(target, { district: district, tehsil: null, village: null });
-      if (district && indiaMapActiveFor(target)) indiaMap.highlightDistrictByName(district.name);
-      if (target === "birth") updateConfirmBirthButtonState();
-      // Crowdsourced Location System MVP: the Tehsil fallback only ever appears once a verified
-      // District is selected (never before -- there would be nothing to scope the search to).
-      if (target === "present" && window.QMProvisionalLocations) window.QMProvisionalLocations.onDistrictChanged(st, district);
-    });
-    tehsilSelect.addEventListener("change", function () {
-      var st = findStateById(stateSelect.value);
-      var district = st && findDistrictInState(st.id, districtSelect.value);
-      var tehsil = district && district.tehsils.filter(function (t) { return t.id === tehsilSelect.value; })[0];
-      var villageParent = tehsil ? tehsil.id : (district && district.direct_villages ? district.id : null);
-      populateVillageDropdown(villageSelect, villageParent);
-      recordPublicSelection(target, { tehsil: tehsil || null, village: null });
-      if (target === "birth") updateConfirmBirthButtonState();
-      if (target === "present" && window.QMProvisionalLocations) window.QMProvisionalLocations.onTehsilChanged(st, district, tehsil);
-    });
-    villageSelect.addEventListener("change", function () {
-      var village = villageSelect.value ? { id: villageSelect.value, name: villageSelect.options[villageSelect.selectedIndex].textContent } : null;
-      recordPublicSelection(target, { village: village });
-      if (target === "birth") updateConfirmBirthButtonState();
+  });
+  function useExistingPlace(level, r) {
+    var item = { id: r.id, label: r.name };
+    setCantFind(level, false, true);
+    if (level === "tehsil") {
+      pickTehsil({ id: r.id, label: r.name, tehsil: { id: r.id, name: r.name } }).then(function () {
+        if (String(r.id).indexOf("PROV-") === 0) {
+          // A member-added tehsil has no village list yet.
+          showField("present-village-f", true);
+          setCantFind("village", true);
+        }
+      });
+    } else {
+      pickVillage(item);
+    }
+  }
+
+  // ---- Map ----
+  function mapViewFor(target) {
+    var loc = locOf(target);
+    if (!loc) return "subcontinent";
+    if (loc.country.code === "IND") return "india";
+    return isSub(loc.country) ? "subcontinent" : "earth";
+  }
+  function pinFor(target) {
+    var b = bucketOf(target), loc = locOf(target);
+    if (!loc) return null;
+    if (b.state && b.state.lat !== undefined && b.state.lat !== null) return { lat: b.state.lat, lng: b.state.lng };
+    var c = placesMap && placesMap.centerOf(loc.country.id);
+    if (c) return c;
+    return loc.continent.lat !== undefined && loc.continent.lat !== null ? { lat: loc.continent.lat, lng: loc.continent.lng } : null;
+  }
+  function syncMap(focus) {
+    if (!placesMap) return;
+    var ids = function (target) {
+      var loc = locOf(target), b = bucketOf(target), out = [];
+      if (loc) out.push(loc.country.id);
+      if (b.state) out.push(b.state.id);
+      return out;
+    };
+    placesMap.setTarget(placesTarget);
+    placesMap.setSelected({ birth: ids("birth"), present: ids("present") });
+    var b = bucketOf(placesTarget), loc = locOf(placesTarget);
+    var focusId = focus ? (b.state ? b.state.id : loc ? loc.country.id : null) : null;
+    placesMap.show(mapViewFor(placesTarget), { id: focusId }).then(function () {
+      placesMap.setPins({ birth: pinFor("birth"), present: pinFor("present") });
     });
   }
-  wirePublicDropdowns("birth");
-  wirePublicDropdowns("present");
-
-  // ---- Crowdsourced Location System MVP (2026-11): "Can't find my Tehsil?"/"Can't find my
-  // Village?" fallback, present-location only, per Section 3.2's explicit restriction. Backend
-  // independently enforces QM_ALLOW_PROVISIONAL_LOCATIONS and the Village/Tehsil-only rule either
-  // way -- this flag only controls whether the BUTTON is shown, never the actual authorization. ----
-  window.QMProvisionalLocations = (function () {
-    var allowed = document.body.dataset.allowProvisionalLocations === "true";
-    var tehsilBtn = document.getElementById("present-tehsil-fallback-btn");
-    var tehsilPanel = document.getElementById("present-tehsil-fallback-panel");
-    var villageBtn = document.getElementById("present-village-fallback-btn");
-    var villagePanel = document.getElementById("present-village-fallback-panel");
-    if (!tehsilBtn || !villageBtn) return null;
-    var currentState = null, currentDistrict = null, currentTehsil = null;
-
-    function onDistrictChanged(st, district) {
-      currentState = st; currentDistrict = district; currentTehsil = null;
-      tehsilBtn.hidden = !(allowed && st && district);
-      tehsilPanel.hidden = true; tehsilPanel.innerHTML = "";
-      villageBtn.hidden = true; villagePanel.hidden = true; villagePanel.innerHTML = "";
+  function onMapPick(hit) {
+    var target = placesTarget;
+    if (hit.level === "country") {
+      var item = countryItems().filter(function (it) { return it.id === hit.id; })[0];
+      if (item) pickCountry(target, item, { fromMap: true });
+    } else if (hit.level === "state") {
+      var india = countryItems().filter(function (it) { return it.country.code === "IND"; })[0];
+      var loc = locOf(target);
+      if (india && (!loc || loc.country.id !== india.id)) pickCountry(target, india, { fromMap: true, quiet: true });
+      var st = stateItems(india.country).filter(function (it) { return it.id === hit.id; })[0];
+      if (st) pickState(target, st, { fromMap: true });
     }
-    function onTehsilChanged(st, district, tehsil) {
-      currentTehsil = tehsil ? { id: tehsil.id, name: tehsil.name } : null;
-      villageBtn.hidden = !(allowed && st && district && tehsil);
-      villagePanel.hidden = true; villagePanel.innerHTML = "";
-    }
+  }
 
-    function confirmAndClose(panel, level, name, isNew) {
-      panel.innerHTML = "";
-      panel.hidden = false;
-      var msg = document.createElement("p");
-      msg.className = "qm-provisional-confirm-msg";
-      msg.textContent = isNew
-        ? "Your " + level + " “" + name + "” has been submitted as a provisional Qumanity location. It is not yet an active geographical location."
-        : "Selected: " + name;
-      panel.appendChild(msg);
-    }
-
-    function renderSearchPanel(panel, level, onPick, onCreate) {
-      panel.innerHTML = ""; panel.hidden = false;
-      var input = document.createElement("input");
-      input.type = "text"; input.placeholder = "Type the " + level + " name…";
-      panel.appendChild(input);
-      var resultsEl = document.createElement("ul");
-      resultsEl.className = "qm-provisional-match-list";
-      panel.appendChild(resultsEl);
-      var note = document.createElement("p");
-      note.className = "qm-provisional-note";
-      note.textContent = "Type a name to search within " + (currentState ? currentState.name : "this State") + ". If nothing matches, submit it as new below.";
-      panel.appendChild(note);
-      var createBtn = document.createElement("button");
-      createBtn.type = "button"; createBtn.className = "qm-btn qm-btn-primary";
-      createBtn.textContent = "None of these match — submit as a new provisional " + level;
-      createBtn.disabled = true;
-      panel.appendChild(createBtn);
-
-      var searchTimer = null;
-      input.addEventListener("input", function () {
-        clearTimeout(searchTimer);
-        createBtn.disabled = !input.value.trim();
-        searchTimer = setTimeout(function () {
-          resultsEl.innerHTML = "";
-          if (!input.value.trim()) return;
-          fetch("/api/locations/search?level=" + level + "&state_id=" + encodeURIComponent(currentState.id) + "&q=" + encodeURIComponent(input.value.trim()))
-            .then(function (r) { return r.json(); })
-            .then(function (data) {
-              resultsEl.innerHTML = "";
-              (data.results || []).forEach(function (res) {
-                var li = document.createElement("li");
-                var strong = document.createElement("strong");
-                strong.textContent = res.name + (res.kind === "provisional" ? " (provisional)" : "");
-                var span = document.createElement("span");
-                span.className = "qm-match-hierarchy";
-                var hierarchy = [res.district_name];
-                if (res.tehsil_name) hierarchy.push(res.tehsil_name);
-                span.textContent = hierarchy.join(" → ");
-                li.appendChild(strong); li.appendChild(span);
-                li.addEventListener("click", function () { onPick(res); });
-                resultsEl.appendChild(li);
-              });
-            })
-            .catch(function () {});
-        }, 300);
-      });
-      createBtn.addEventListener("click", function () { onCreate(input.value.trim()); });
-    }
-
-    tehsilBtn.addEventListener("click", function () {
-      tehsilBtn.hidden = true;
-      renderSearchPanel(tehsilPanel, "tehsil", function (match) {
-        recordPublicSelection("present", { tehsil: { id: match.id, name: match.name }, village: null });
-        currentTehsil = { id: match.id, name: match.name };
-        confirmAndClose(tehsilPanel, "tehsil", match.name, false);
-        villageBtn.hidden = !allowed;
-      }, function (name) {
-        if (!name) return;
-        fetch("/api/locations/provisional", {
-          method: "POST", headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ location_type: "tehsil", name: name, state_id: currentState.id, district_id: currentDistrict.id }),
-        })
-          .then(function (r) { return r.json().then(function (b) { return { ok: r.ok, body: b }; }); })
-          .then(function (result) {
-            if (!result.ok) { alert(result.body.error || "Could not submit that Tehsil"); return; }
-            recordPublicSelection("present", { tehsil: { id: result.body.id, name: result.body.name }, village: null });
-            currentTehsil = { id: result.body.id, name: result.body.name };
-            confirmAndClose(tehsilPanel, "tehsil", result.body.name, true);
-            villageBtn.hidden = !allowed;
-          });
-      });
+  // ---- Born in / Live in switch ----
+  function openTarget(target) {
+    placesTarget = target;
+    ["birth", "present"].forEach(function (tg) {
+      var on = tg === target;
+      $id("who-" + tg).classList.toggle("is-open", on);
+      $id("who-" + tg + "-head").setAttribute("aria-expanded", on ? "true" : "false");
+      $id("who-" + tg + "-body").hidden = !on;
     });
+    // "Same country as where I was born" -- a one-tap shortcut when it's true.
+    $id("present-same-wrap").hidden = !(target === "present" && state.birthLocation && !state.presentLocation);
+    syncMap(true);
+  }
+  $id("who-birth-head").addEventListener("click", function () { openTarget("birth"); });
+  $id("who-present-head").addEventListener("click", function () { openTarget("present"); });
+  $id("present-same").addEventListener("change", function (e) {
+    if (!e.target.checked || !state.birthLocation) return;
+    var item = countryItems().filter(function (it) { return it.id === state.birthLocation.country.id; })[0];
+    if (item) pickCountry("present", item);
+    var bs = state.birthPublic.state;
+    if (bs) {
+      var st = stateItems(item.country).filter(function (it) { return it.id === bs.id; })[0];
+      if (st) pickState("present", st);
+    }
+    $id("present-same-wrap").hidden = true;
+    e.target.checked = false;
+  });
 
-    villageBtn.addEventListener("click", function () {
-      villageBtn.hidden = true;
-      renderSearchPanel(villagePanel, "village", function (match) {
-        recordPublicSelection("present", { village: { id: match.id, name: match.name } });
-        confirmAndClose(villagePanel, "village", match.name, false);
-      }, function (name) {
-        if (!name) return;
-        var body = { location_type: "village", name: name, state_id: currentState.id, district_id: currentDistrict.id };
-        if (currentTehsil && String(currentTehsil.id).indexOf("PROV-") === 0) body.provisional_tehsil_id = currentTehsil.id;
-        else if (currentTehsil) body.verified_tehsil_id = currentTehsil.id;
-        fetch("/api/locations/provisional", {
-          method: "POST", headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(body),
-        })
-          .then(function (r) { return r.json().then(function (b) { return { ok: r.ok, body: b }; }); })
-          .then(function (result) {
-            if (!result.ok) { alert(result.body.error || "Could not submit that Village"); return; }
-            recordPublicSelection("present", { village: { id: result.body.id, name: result.body.name } });
-            confirmAndClose(villagePanel, "village", result.body.name, true);
-          });
-      });
+  function placeSummary(target) {
+    var loc = locOf(target), b = bucketOf(target);
+    if (!loc) return t("reg_not_chosen", "Not chosen yet");
+    var parts = [loc.country.name];
+    if (b.state && b.state.name !== loc.country.name) parts.push(b.state.name);
+    if (target === "present") {
+      if (b.district) parts.push(b.district.name);
+      var te = state.newPlaces.tehsil || (b.tehsil && b.tehsil.name);
+      if (te) parts.push(te);
+      var vi = state.newPlaces.village || (b.village && b.village.name);
+      if (vi) parts.push(vi);
+    }
+    return parts.join(" · ");
+  }
+  function targetComplete(target) {
+    var loc = locOf(target);
+    if (!loc) return false;
+    return !isSub(loc.country) || !!bucketOf(target).state;
+  }
+
+  function afterPlaceChange(target, opts) {
+    opts = opts || {};
+    ["birth", "present"].forEach(function (tg) {
+      $id("who-" + tg + "-sum").textContent = placeSummary(tg);
+      $id("who-" + tg + "-tick").hidden = !targetComplete(tg);
     });
+    var badge = $id("places-account-badge");
+    if (state.presentLocation) {
+      badge.hidden = false;
+      badge.textContent = presentInSubcontinent()
+        ? t("reg_badge_public", "Global + Public Account: you'll see your village, tehsil and state timelines too.")
+        : t("reg_badge_global", "Global Account: Global, Personal and Private timelines.");
+    } else badge.hidden = true;
+    $id("gps-consent-card").hidden = !presentInSubcontinent();
+    if (state.presentLocation) $id("present-same-wrap").hidden = true;
+    // Tick boxes only appear once the level above them is chosen.
+    if (!isCantFind("tehsil")) $id("present-tehsil-cant-wrap").hidden = true;
+    if (!isCantFind("village")) $id("present-village-cant-wrap").hidden = true;
+    renderTongueChips();
+    if (!opts.quiet) syncMap(true);
+    // Born in done -> move on to Live in by itself, once.
+    if (target === "birth" && targetComplete("birth") && !state.presentLocation && !opts.restoring) {
+      setTimeout(function () { openTarget("present"); }, 350);
+    }
+    saveDraft();
+  }
 
-    return { onDistrictChanged: onDistrictChanged, onTehsilChanged: onTehsilChanged };
-  })();
+  // ---- Mother tongue: chips suggested from both places, plus a full menu ----
+  var languageList = [];
+  function computeSuggestedLanguages() {
+    var names = [];
+    function add(name) { if (name && names.indexOf(name) === -1) names.push(name); }
+    var known = languageList.map(function (l) { return l.id; });
+    // Up to two from where you live, then up to two from where you were born, then English.
+    function fromLocation(loc, pub) {
+      if (!loc) return;
+      var stateId = pub && pub.state && pub.state.id;
+      var list = (stateId && locationLanguages.by_state[stateId]) || locationLanguages.by_country[loc.country.code] || [];
+      list.filter(function (n) { return known.indexOf(n) !== -1; }).slice(0, 2).forEach(add);
+    }
+    fromLocation(state.presentLocation, state.presentPublic);
+    fromLocation(state.birthLocation, state.birthPublic);
+    add("English");
+    return names;
+  }
+  function pickLanguage(name) {
+    var item = languageList.filter(function (l) { return l.id === name; })[0];
+    if (!item) return;
+    $id("field-language").value = name;
+    combos.language.setValue(name, item);
+    clearFieldError($id("field-language-search"));
+    if (state.form) state.form.language = name;
+    renderTongueChips();
+    saveDraft();
+  }
+  function renderTongueChips() {
+    var wrap = $id("tongue-chips");
+    wrap.textContent = "";
+    var current = $id("field-language").value;
+    computeSuggestedLanguages().forEach(function (name) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "qm-chip" + (name === current ? " is-on" : "");
+      b.textContent = name;
+      b.setAttribute("aria-pressed", name === current ? "true" : "false");
+      b.addEventListener("click", function () { pickLanguage(name); });
+      wrap.appendChild(b);
+    });
+  }
+
+  // ---- Step enter / leave ----
+  function enterPlacesStep() {
+    if (!placesMap) {
+      var subIds = [];
+      countryItems().forEach(function (it) { if (SUB_CODES.indexOf(it.country.code) !== -1) subIds.push(it.id); });
+      placesMap = QMRegisterMap.create($id("places-map"), { onPick: onMapPick, subcontinent: subIds });
+    }
+    setTimeout(function () {
+      placesMap.resize();
+      openTarget(state.birthLocation && targetComplete("birth") && !state.presentLocation ? "present" : placesTarget);
+    }, 30);
+  }
+
+  $id("places-back-btn").addEventListener("click", function () { goToStep("private"); });
+  $id("places-next-btn").addEventListener("click", function () {
+    var checks = [];
+    var firstTarget = null;
+    function need(target, inputId, ok, msg) {
+      checks.push([$id(inputId), ok ? null : msg]);
+      if (!ok && !firstTarget) firstTarget = target;
+    }
+    need("birth", "birth-country", !!state.birthLocation, t("reg_err_birth_country", "Choose the country you were born in"));
+    if (birthInSubcontinent()) need("birth", "birth-state", !!state.birthPublic.state,
+      t("reg_err_choose_level", "Choose your {l}").replace("{l}", levelLabel(state.birthLocation.country, "state", "State").toLowerCase()));
+    need("present", "present-country", !!state.presentLocation, t("reg_err_present_country", "Choose the country you live in"));
+    if (presentInSubcontinent()) {
+      var b = state.presentPublic, country = state.presentLocation.country;
+      need("present", "present-state", !!b.state,
+        t("reg_err_choose_level", "Choose your {l}").replace("{l}", levelLabel(country, "state", "State").toLowerCase()));
+      ["tehsil", "village"].forEach(function (lvl) {
+        if (isCantFind(lvl)) {
+          var n = state.newPlaces[lvl];
+          need("present", "present-" + lvl, n.length >= 2 && n.length <= 80,
+            t("reg_err_new_place", "Type the name of your {l}").replace("{l}", levelLabel(country, lvl, lvl).toLowerCase()));
+        }
+      });
+    }
+    checks.push([$id("field-language-search"), $id("field-language").value ? null : t("reg_err_language", "Choose the language you speak most")]);
+    if (firstTarget && firstTarget !== placesTarget) openTarget(firstTarget);
+    if (!runChecks(checks, placesErrorEl)) return;
+    state.form = Object.assign(state.form || {}, { language: $id("field-language").value });
+    goToStep("signin");
+  });
+
+  // ---- Wire the menus ----
+  function initPlaces() {
+    combos["birth-country"] = makeCombo("birth-country", function (it) { pickCountry("birth", it); });
+    combos["birth-state"] = makeCombo("birth-state", function (it) { pickState("birth", it); });
+    combos["present-country"] = makeCombo("present-country", function (it) { pickCountry("present", it); });
+    combos["present-state"] = makeCombo("present-state", function (it) { pickState("present", it); });
+    combos["present-district"] = makeCombo("present-district", pickDistrict);
+    ["tehsil", "village"].forEach(function (lvl) {
+      var cant = {
+        label: function () { return t("reg_cant_find", "Can't find it?"); },
+        when: function () { return cantFindAllowed(lvl); },
+        onTick: function (q) {
+          setCantFind(lvl, true);
+          if (q) { $id("present-" + lvl + "-name").value = q; $id("present-" + lvl + "-name").dispatchEvent(new Event("input")); }
+        },
+      };
+      combos["present-" + lvl] = makeCombo("present-" + lvl, lvl === "tehsil" ? pickTehsil : pickVillage, { cantFind: cant });
+    });
+    $id("present-tehsil-cant").addEventListener("change", function (e) { setCantFind("tehsil", e.target.checked); });
+    $id("present-village-cant").addEventListener("change", function (e) { setCantFind("village", e.target.checked); });
+
+    var items = countryItems();
+    combos["birth-country"].setItems(items);
+    combos["present-country"].setItems(items);
+
+    combos.language = makeCombo("field-language-search", function (it) { pickLanguage(it.id); });
+    combos.language.setItems(languageList);
+    renderTongueChips();
+  }
 
   // ---- Phase C: optional, asynchronous, non-blocking GPS consent (three independent
   // checkboxes, ALL default unchecked). Never disables Submit, never waits before registration
@@ -1344,220 +1122,66 @@
 
     return { submitAfterRegistration: submitAfterRegistration };
   })();
-  ["birth", "present"].forEach(function (prefix) {
-    QMSearchableSelect.enhance(document.getElementById(prefix + "-zone-select"), { placeholder: "Select a zone…" });
-    QMSearchableSelect.enhance(document.getElementById(prefix + "-state-select"), { placeholder: "Select a state…" });
-    QMSearchableSelect.enhance(document.getElementById(prefix + "-district-select"), { placeholder: "Select a district…" });
-    QMSearchableSelect.enhance(document.getElementById(prefix + "-tehsil-select"), { placeholder: "Select a tehsil…" });
-    QMSearchableSelect.enhance(document.getElementById(prefix + "-village-select"), { placeholder: "Select a village…" });
-  });
 
-  function resetPublicTarget(target, countryId) {
-    var prefix = target;
-    var zoneSelect = document.getElementById(prefix + "-zone-select");
-    var stateSelect = document.getElementById(prefix + "-state-select");
-    var districtSelect = document.getElementById(prefix + "-district-select");
-    var tehsilSelect = document.getElementById(prefix + "-tehsil-select");
-    var villageSelect = document.getElementById(prefix + "-village-select");
-    var blank = { zone: null, state: null, district: null, tehsil: null, village: null };
-
-    Object.assign(target === "birth" ? state.birthPublic : state.presentPublic, blank);
-    applyTierLabels(target, countryId);
-    populateZoneDropdown(zoneSelect, countryId);
-    populateStateDropdown(stateSelect, null);
-    populateDistrictDropdown(districtSelect, null);
-    populateTehsilDropdown(tehsilSelect, null);
-    populateVillageDropdown(villageSelect, null);
-
-    // Every country except India has a single zone -- select it for them.
-    var zones = zonesForCountry(countryId);
-    if (zones.length === 1) {
-      zoneSelect.value = zones[0].id;
-      populateStateDropdown(stateSelect, zones[0]);
-      recordPublicSelection(target, { zone: zones[0] });
-      // ...and a country with a single state (Balochistan, Maldives) likewise.
-      if (zones[0].states.length === 1) {
-        var onlyState = zones[0].states[0];
-        stateSelect.value = onlyState.id;
-        populateDistrictDropdown(districtSelect, onlyState);
-        recordPublicSelection(target, { state: onlyState });
-      }
-    }
-    updatePublicSummary(target);
-    QMSearchableSelect.refreshAll();
+  // ==================== Step 4: Review ====================
+  // Four compact cards, each with an Edit link back to its step, and one "Create my account".
+  var MONTHS_SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  function setText(id, text) { $id(id).textContent = text; }
+  function niceDate(iso) {
+    var p = (iso || "").split("-");
+    return p.length === 3 ? parseInt(p[2], 10) + " " + MONTHS_SHORT[parseInt(p[1], 10) - 1] + " " + p[0] : "";
   }
-
-  function enterPublicStep() {
-    ["birth", "present"].forEach(function (target) {
-      var loc = locOfTarget(target);
-      var applicable = !!(loc && QMSubcontinent.isMember(loc.country.code));
-      if (!applicable) {
-        publicCountryIds[target] = null;
-        Object.assign(target === "birth" ? state.birthPublic : state.presentPublic,
-          { zone: null, state: null, district: null, tehsil: null, village: null });
-        return;
-      }
-      if (publicCountryIds[target] !== loc.country.id) {
-        publicCountryIds[target] = loc.country.id;
-        resetPublicTarget(target, loc.country.id);
-      }
-      document.getElementById("public-" + target + "-heading").textContent =
-        (target === "birth" ? "Birth" : "Present") + " Location (" + loc.country.name + ")";
-    });
-
-    publicBirthApplicable = !!publicCountryIds.birth;
-    publicPresentApplicable = !!publicCountryIds.present;
-    // Born in the Sub-continent but living elsewhere (a Global Account): this step only asks
-    // for the birth State, so the Present tab, the Q-Map GPS card and the Public Account intro go.
-    publicTabPresentBtn.hidden = !publicPresentApplicable;
-    document.getElementById("gps-consent-card").hidden = !publicPresentApplicable;
-    document.getElementById("public-step-title").textContent = publicPresentApplicable
-      ? "Public Account Registration — Indian Sub-continent" : "Birth State — Indian Sub-continent";
-    document.getElementById("public-step-intro").hidden = !publicPresentApplicable;
-    document.getElementById("public-birth-dropdowns").hidden = !publicBirthApplicable;
-    document.getElementById("public-birth-not-applicable").hidden = publicBirthApplicable;
-    document.getElementById("public-birth-summary-row").hidden = !publicBirthApplicable;
-    publicTabBirthBtn.hidden = !publicBirthApplicable;
-    confirmBirthBtn.hidden = !publicBirthApplicable;
-    birthConfirmedNote.hidden = true;
-    editBirthLocationLink.hidden = !publicBirthApplicable;
-    birthLocationConfirmed = false;
-    setPresentTabLocked(publicBirthApplicable);
-    updateConfirmBirthButtonState();
-    setActivePublicTab(publicBirthApplicable ? "birth" : "present");
-    updatePublicSummary("present");
-    if (publicBirthApplicable) updatePublicSummary("birth");
-    updatePublicNextButtonState();
+  function niceTime(hhmm) {
+    var p = (hhmm || "").split(":");
+    if (p.length < 2) return "";
+    var h = parseInt(p[0], 10);
+    return (h % 12 || 12) + ":" + p[1] + " " + (h >= 12 ? "PM" : "AM");
   }
-
-  document.getElementById("public-back-btn").addEventListener("click", function () { goToStep("global"); });
-  document.getElementById("public-next-btn").addEventListener("click", function () {
-    var errorEl = document.getElementById("public-form-error");
-    errorEl.hidden = true;
-    if (publicBirthApplicable && !birthLocationConfirmed) {
-      errorEl.textContent = "Please select and confirm the State you were born in.";
-      errorEl.hidden = false;
-      return;
-    }
-    if (publicPresentApplicable && !state.presentPublic.state) {
-      errorEl.textContent = "Please select at least a Zone and State for your present location.";
-      errorEl.hidden = false;
-      return;
-    }
-    goToStep("signin");
-  });
-
-  // ==================== Step 4: Review & Submit ====================
-  function renderList(id, rows) {
-    var el = document.getElementById(id);
-    el.innerHTML = "";
-    rows.forEach(function (r) {
-      var div = document.createElement("div");
-      var dt = document.createElement("dt"); dt.textContent = r[0];
-      var dd = document.createElement("dd"); dd.textContent = r[1] || "—";
-      div.appendChild(dt); div.appendChild(dd);
-      el.appendChild(div);
-    });
-  }
-  function publicLocationLabel(bucket) {
-    if (!bucket || !bucket.zone) return "Not applicable";
-    var parts = [bucket.zone.name];
-    if (bucket.state) parts.push(bucket.state.name);
-    if (bucket.district) parts.push(bucket.district.name);
-    if (bucket.tehsil) parts.push(bucket.tehsil.name);
-    if (bucket.village) parts.push(bucket.village.name);
-    return dedupe(parts).join(" → ");
-  }
-
-  function formatDobTimeDisplay(dobISO, tob24h) {
-    var dobParts = (dobISO || "").split("-"); // YYYY-MM-DD
-    var dobDisplay = dobParts.length === 3 ? (dobParts[2] + "/" + dobParts[1] + "/" + dobParts[0]) : "—";
-    var timeParts = (tob24h || "").split(":");
-    var timeDisplay = "—";
-    if (timeParts.length === 2) {
-      var hour = parseInt(timeParts[0], 10);
-      var suffix = hour >= 12 ? "PM" : "AM";
-      var hour12 = hour % 12 || 12;
-      timeDisplay = (hour12 < 10 ? "0" + hour12 : hour12) + ":" + timeParts[1] + " " + suffix;
-    }
-    return dobDisplay + "  —  Time: " + timeDisplay;
-  }
-
-  // Draws from both birth and present location (state-level first, else country-level, else
-  // nothing) to pin a short "Suggested for you" optgroup atop the Step 4 Mother Tongue select --
-  // see static/data/location_languages.json. English is always appended as the universal pick.
-  // The full catalog stays reachable below it either way, so this only changes the default order.
-  function computeSuggestedLanguages() {
-    var names = [];
-    function add(name) { if (name && names.indexOf(name) === -1) names.push(name); }
-    function fromLocation(loc, pub) {
-      if (!loc) return;
-      var stateId = pub && pub.state && pub.state.id;
-      var byState = stateId && locationLanguages.by_state[stateId];
-      if (byState && byState.length) { byState.forEach(add); return; }
-      var byCountry = locationLanguages.by_country[loc.country.code];
-      if (byCountry) byCountry.forEach(add);
-    }
-    fromLocation(state.birthLocation, state.birthPublic);
-    fromLocation(state.presentLocation, state.presentPublic);
-    add("English");
-    return names;
-  }
-
-  function renderLanguageSuggestions() {
-    var select = document.getElementById("field-language");
-    var previousValue = select.value;
-    var existingGroup = document.getElementById("language-suggested-group");
-    if (existingGroup) existingGroup.remove();
-    var suggested = computeSuggestedLanguages();
-    if (!suggested.length) return;
-    var group = document.createElement("optgroup");
-    group.id = "language-suggested-group";
-    group.label = "Suggested for you";
-    suggested.forEach(function (name) {
-      var existing = select.querySelector('option[value="' + name.replace(/"/g, '\\"') + '"]');
-      if (existing) group.appendChild(existing.cloneNode(true));
-    });
-    select.insertBefore(group, select.children[1] || null);
-    select.value = previousValue;
-  }
+  function notAdded(el, text) { el.textContent = text; el.classList.add("qm-rv-muted"); }
 
   function renderReview() {
     var f = state.form;
     if (!state.zodiacPreview) {
       fetch("/api/zodiac/preview?dob=" + encodeURIComponent(f.dob))
         .then(function (r) { return r.json(); })
-        .then(function (data) { state.zodiacPreview = data; renderReview(); })
-        .catch(function (err) { console.error("Failed to load zodiac preview", err); });
+        .then(function (data) { state.zodiacPreview = data; if (state.currentStep === "review") renderReview(); })
+        .catch(function () {});
     }
     var zp = state.zodiacPreview;
-    renderList("review-personal-list", [
-      ["👤 Name", f.name], ["👤 Middle Name", f.middle_name || "—"], ["⚧️ Gender", f.gender],
-      ["📅 Date & Time of Birth", formatDobTimeDisplay(f.dob, f.tob)],
-      ["🎂 Age Category", zp ? (zp.age_code + " (" + zp.age_name + " – " + zp.age_range + ")") : "—"],
-      ["✨ Zodiac", zp ? ("Sun in " + zp.sign + " (" + zp.element + ")") : "—"],
-      ["📧 Email", f.email || "—"], ["📱 Phone", f.phone || "—"],
-    ]);
-    renderList("review-global-list", [
-      ["🌍 Birth Location", state.birthLocation ? state.birthLocation.continent.name + " → " + state.birthLocation.country.name : "—"],
-      ["📍 Present Location", state.presentLocation ? state.presentLocation.continent.name + " → " + state.presentLocation.country.name : "—"],
-    ]);
-    var publicRows = [];
-    if (birthInSubcontinent()) publicRows.push(["🗺️ Birth Zone → State", publicLocationLabel(state.birthPublic)]);
-    if (updatePublicAccountEligibility()) {
-      publicRows.push(["🗺️ Present Zone → State → District → Tehsil → Village", publicLocationLabel(state.presentPublic)]);
-    } else {
-      publicRows.push(["🗺️ Public Account", "Not applicable"]);
-    }
-    renderList("review-public-list", publicRows);
-    renderLanguageSuggestions();
-    document.getElementById("review-result").hidden = true;
-    document.getElementById("review-submit-actions").hidden = false;
+    var genderBtn = document.querySelector('#gender-group [data-gender="' + f.gender + '"]');
+    var fullName = f.middle_name ? f.name.replace(" ", " " + f.middle_name + " ") : f.name;
+    setText("rv-name", fullName + (genderBtn ? " · " + genderBtn.textContent.trim() : ""));
+    setText("rv-birth", niceDate(f.dob) + " · " + (f.tobUnknown ? t("reg_time_unknown", "birth time not known") : niceTime(f.tob)));
+    setText("rv-sign", zp ? (zp.age_name + " (" + zp.age_range + ") · " + t("reg_sun_in", "Sun in {s}").replace("{s}", zp.sign)) : "");
+
+    setText("rv-born", placeSummary("birth"));
+    setText("rv-lives", placeSummary("present"));
+    setText("rv-account", presentInSubcontinent() ? t("reg_acc_public", "Global + Public Account") : t("reg_acc_global", "Global Account"));
+
+    setText("rv-pin", t("reg_pin_set", "PIN set ✓"));
+    var emailEl = $id("rv-email"), phoneEl = $id("rv-phone");
+    emailEl.classList.remove("qm-rv-muted"); phoneEl.classList.remove("qm-rv-muted");
+    if (f.email) emailEl.textContent = f.email; else notAdded(emailEl, t("reg_email_not_added", "Email not added"));
+    if (f.phone) phoneEl.textContent = f.phone; else notAdded(phoneEl, t("reg_phone_not_added", "Phone not added"));
+    var ref = $id("rv-referral");
+    ref.hidden = !(f.referredByPublicId && !hasHelper);
+    ref.textContent = t("reg_referred_by", "Referred by {id}").replace("{id}", f.referredByPublicId || "");
+
+    setText("rv-language", f.language || "");
+    var rel = $id("field-religion");
+    setText("rv-religion", rel.value ? t("reg_path_is", "Spiritual path: {p}").replace("{p}", rel.options[rel.selectedIndex].textContent.trim())
+      : t("reg_path_none", "Spiritual path not answered"));
+
+    $id("review-result").hidden = true;
+    $id("review-submit-actions").hidden = false;
+    Array.prototype.forEach.call(document.querySelectorAll("#review-cards [data-edit]"), function (btn) { btn.hidden = false; });
+    $id("review-error").hidden = true;
   }
 
-  document.getElementById("review-back-btn").addEventListener("click", function () {
-    goToStep("signin");
+  Array.prototype.forEach.call(document.querySelectorAll("#review-cards [data-edit]"), function (btn) {
+    btn.addEventListener("click", function () { goToStep(btn.getAttribute("data-edit")); });
   });
+  $id("review-back-btn").addEventListener("click", function () { goToStep("signin"); });
 
   // stopAtState: a birth place carries Zone + State only -- the server rejects anything deeper
   // (account_core.validate_birth_location, 2026-11-19).
@@ -1565,85 +1189,109 @@
     var loc = { continent: base.continent, country: base.country };
     // A bucket left over from an earlier Sub-continent pick (the user went Back and changed the
     // country) must never ride along on a country outside the Sub-continent.
-    if (publicBucket && publicBucket.zone && QMSubcontinent.isMember(base.country.code)) {
+    if (publicBucket && publicBucket.zone && isSub(base.country)) {
       loc.zone = publicBucket.zone;
       loc.state = publicBucket.state;
       if (stopAtState) return loc;
       if (publicBucket.district) loc.district = publicBucket.district;
       if (publicBucket.tehsil) loc.tehsil = publicBucket.tehsil;
       if (publicBucket.village) loc.village = publicBucket.village;
+      // Names typed under "Can't find it?": the server creates these provisional places once the
+      // account exists, then stores their PROV- ids (see app.py _prepare_new_places).
+      var fresh = {};
+      if (state.newPlaces.tehsil) { fresh.tehsil = state.newPlaces.tehsil; delete loc.tehsil; }
+      if (state.newPlaces.village) { fresh.village = state.newPlaces.village; delete loc.village; }
+      if (fresh.tehsil || fresh.village) loc.new_places = fresh;
     }
     return loc;
   }
 
-  var reviewSubmitBtn = document.getElementById("review-submit-btn");
-  reviewSubmitBtn.addEventListener("click", function () {
-    var errorEl = document.getElementById("review-error");
+  var reviewSubmitBtn = $id("review-submit-btn");
+  var dupDialog = $id("dup-dialog");
+  function submitRegistration(confirmDuplicate) {
+    var errorEl = $id("review-error");
     errorEl.hidden = true;
-
-    var language = document.getElementById("field-language").value.trim();
-    if (!language) {
-      errorEl.textContent = "Please select your mother tongue";
-      errorEl.hidden = false;
-      return;
-    }
-
+    var createLabel = reviewSubmitBtn.textContent;
     reviewSubmitBtn.disabled = true;
-    reviewSubmitBtn.textContent = "Creating your account…";
+    reviewSubmitBtn.classList.add("is-busy");
+    reviewSubmitBtn.textContent = t("reg_creating", "Creating your account…");
 
     var payload = {
       name: state.form.name, middle_name: state.form.middle_name, gender: state.form.gender, dob: state.form.dob, tob: state.form.tob,
       tob_unknown: state.form.tobUnknown,
-      language: language, religion_belief: state.form.religion, email: state.form.email, phone: state.form.phone, pin: state.form.pin,
+      language: state.form.language, religion_belief: state.form.religion, email: state.form.email, phone: state.form.phone, pin: state.form.pin,
       birth_location: buildLocationPayload(state.birthLocation, state.birthPublic, true),
       present_location: buildLocationPayload(state.presentLocation, state.presentPublic),
       assisted: hasHelper,
       referred_by_public_id: hasHelper ? "" : state.form.referredByPublicId,
     };
+    if (confirmDuplicate) payload.confirm_new_account_despite_duplicate = true;
 
-    fetch("/api/auth/register", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload),
-    })
-      .then(function (res) { return res.json().then(function (body) { return { ok: res.ok, body: body }; }); })
+    var done = false;
+    fetch("/api/auth/register", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) })
+      .then(function (res) { return res.json().then(function (body) { return { status: res.status, ok: res.ok, body: body }; }); })
       .then(function (result) {
+        if (result.status === 409 && result.body.error === "duplicate_identity") {
+          if (result.body.recover_url) $id("dup-recover").href = result.body.recover_url;
+          if (dupDialog.showModal) dupDialog.showModal(); else dupDialog.setAttribute("open", "");
+          return;
+        }
         if (!result.ok) throw new Error(result.body.error || "Registration failed");
         state.registeredResult = result.body;
-        try { sessionStorage.removeItem("qm_reg_draft"); } catch (e) {}
+        try { sessionStorage.removeItem(DRAFT_KEY); } catch (e) {}
+        draftPaused = true;
         // GPS submission happens AFTER registration has already succeeded and the session is
-        // authenticated -- never blocks the result screen below, never awaited. Skipped entirely
-        // for an ASSISTED registration: api_auth_register() never sets session["user_id"] to the
-        // NEW member in that path (the helper stays signed in as themself, see app.py's own
-        // helper_user_id branch) -- submitting here would silently attribute the new member's
+        // authenticated -- never awaited. Skipped entirely for an ASSISTED registration:
+        // api_auth_register() never sets session["user_id"] to the NEW member in that path (the
+        // helper stays signed in as themself) -- submitting here would attribute the new member's
         // GPS observation to the HELPER's session instead, which must never happen.
         if (window.QMGpsConsent && !result.body.assisted) {
           window.QMGpsConsent.submitAfterRegistration({ village: state.presentPublic.village && state.presentPublic.village.id });
         }
-        document.getElementById("review-private-id").textContent = result.body.private_code.replace(/(\d{3})(\d{3})(\d{3})/, "$1 $2 $3");
-        document.getElementById("review-account-id").textContent = result.body.account_id;
-        document.getElementById("review-submit-actions").hidden = true;
-        document.getElementById("review-result").hidden = false;
+        if (result.body.assisted) {
+          $id("review-private-id").textContent = result.body.private_code.replace(/(\d{3})(\d{3})(\d{3})/, "$1 $2 $3");
+          $id("review-account-id").textContent = result.body.account_id;
+          $id("review-submit-actions").hidden = true;
+          $id("review-result").hidden = false;
+          // The account exists now: its details can no longer be edited from here.
+          Array.prototype.forEach.call(document.querySelectorAll("#review-cards [data-edit]"), function (btn) { btn.hidden = true; });
+          return;
+        }
+        // A new member goes straight to their Dashboard: the welcome, their Private ID ("Keep
+        // your key") and the tour open there (static/js/welcome.js).
+        // The Private ID is handed to the welcome through this tab's sessionStorage, read once
+        // and deleted there; anywhere else the welcome asks for the PIN to show it.
+        try { sessionStorage.setItem("qm_welcome_code", result.body.private_code); } catch (e) {}
+        done = true;
+        reviewSubmitBtn.textContent = t("reg_opening", "Opening your Dashboard…");
+        setTimeout(function () { window.location.href = result.body.redirect || "/dashboard"; }, 150);
       })
       .catch(function (err) {
-        errorEl.textContent = "Could not complete registration: " + err.message;
+        errorEl.textContent = t("reg_create_failed", "Your account wasn't created: {e}").replace("{e}", err.message);
         errorEl.hidden = false;
       })
-      .finally(function () {
+      .then(function () {
+        if (done) return;
         reviewSubmitBtn.disabled = false;
-        reviewSubmitBtn.textContent = "Submit →";
+        reviewSubmitBtn.classList.remove("is-busy");
+        reviewSubmitBtn.textContent = createLabel;
       });
+  }
+  reviewSubmitBtn.addEventListener("click", function () { submitRegistration(false); });
+  $id("dup-new").addEventListener("click", function () {
+    dupDialog.close ? dupDialog.close() : dupDialog.removeAttribute("open");
+    submitRegistration(true);
   });
 
-  document.getElementById("review-copy-private-btn").addEventListener("click", function () {
+  $id("review-copy-private-btn").addEventListener("click", function () {
     if (state.registeredResult) copyToClipboard(state.registeredResult.private_code);
   });
-  document.getElementById("review-copy-account-btn").addEventListener("click", function () {
+  $id("review-copy-account-btn").addEventListener("click", function () {
     if (state.registeredResult) copyToClipboard(state.registeredResult.account_id);
   });
-  document.getElementById("review-go-dashboard-btn").addEventListener("click", function () {
-    if (state.registeredResult && state.registeredResult.assisted) { window.location.href = "/register"; return; }
-    window.location.href = (state.registeredResult && state.registeredResult.redirect) || "/dashboard";
+  $id("review-go-dashboard-btn").addEventListener("click", function () {
+    try { sessionStorage.removeItem(DRAFT_KEY); } catch (e) {}
+    window.location.href = "/register?assist=1";
   });
 
   // There is no referral code to type any more -- "is there a referrer" is simply "is this an
@@ -1667,18 +1315,17 @@
     banner.textContent = "You're registering this account for someone else. Your own Account ID will be their referral, and you'll stay signed in to your own account afterward.";
     var stepper = document.getElementById("qm-steps");
     if (stepper) stepper.parentNode.insertBefore(banner, stepper.nextSibling);
-    var goBtn = document.getElementById("review-go-dashboard-btn");
-    if (goBtn) goBtn.textContent = "Register another member →";
   }
 
   // ==================== Init ====================
   function loadData() {
+    function json(url) { return fetch(url).then(function (r) { if (!r.ok) throw new Error(url + " " + r.status); return r.json(); }); }
     return Promise.all([
-      fetch("/api/world-data").then(function (r) { return r.json(); }),
-      fetch("/api/subcontinent").then(function (r) { return r.json(); }),
-      fetch("/api/subcontinent/districts").then(function (r) { return r.json(); }),
-      QMSubcontinent.loadData(),
-      fetch("/static/data/location_languages.json").then(function (r) { return r.json(); }),
+      json("/api/world-data"),
+      json("/api/subcontinent"),
+      json("/api/subcontinent/districts"),
+      json("/static/data/location_languages.json"),
+      json("/static/data/languages.json"),
     ]).then(function (results) {
       worldData = results[0];
       indiaStates = { zones: [] };
@@ -1689,22 +1336,77 @@
         });
       });
       indiaDistricts = results[2];
-      locationLanguages = results[4];
-      populateContinentDropdown(birthContinentSelect);
-      birthContinentSelect.value = "AS";
-      populateCountryDropdown(birthCountrySelect, findContinentByCode("AS"), "birth");
-      populateContinentDropdown(presentContinentSelect);
-      presentContinentSelect.value = "AS";
-      populateCountryDropdown(presentCountrySelect, findContinentByCode("AS"), "present");
-      setPresentCountryLocked(!birthCountryConfirmed);
-      QMSearchableSelect.refreshAll();
-      buildCountryChips();
+      locationLanguages = results[3];
+      var langs = results[4];
+      ["common", "indian", "subcontinent"].forEach(function (group) {
+        (langs[group] || []).forEach(function (l) {
+          languageList.push({ id: l.name, label: l.name, sub: l.native !== l.name ? l.native : "" });
+        });
+      });
+      initPlaces();
     });
   }
 
+  // Put a saved draft back: Step 1 fields, both places (step by step, since each menu is filled
+  // from the level above it; villages arrive from the server), the language, then the step.
+  function restorePlaces(p) {
+    function pickById(target, ids) {
+      if (!ids) return Promise.resolve();
+      var co = countryItems().filter(function (it) { return it.id === ids.country; })[0];
+      if (!co) return Promise.resolve();
+      pickCountry(target, co, { quiet: true, restoring: true });
+      if (!ids.state) return Promise.resolve();
+      var st = stateItems(co.country).filter(function (it) { return it.id === ids.state; })[0];
+      if (!st) return Promise.resolve();
+      pickState(target, st, { quiet: true, restoring: true });
+      if (target === "birth" || !ids.district) return Promise.resolve();
+      var dd = (indiaDistricts.states[st.id] || { districts: [] }).districts.filter(function (d) { return d.id === ids.district; })[0];
+      if (!dd) return Promise.resolve();
+      pickDistrict({ id: dd.id, label: dd.name, district: dd });
+      var np = p.newPlaces || {};
+      var after = Promise.resolve();
+      if (np.tehsil) {
+        setCantFind("tehsil", true, true);
+        $id("present-tehsil-name").value = np.tehsil; state.newPlaces.tehsil = np.tehsil;
+      } else if (ids.tehsil) {
+        var te = (dd.tehsils || []).filter(function (x) { return x.id === ids.tehsil; })[0];
+        after = te ? pickTehsil({ id: te.id, label: te.name, tehsil: te }) : Promise.resolve();
+      }
+      return after.then(function () {
+        if (np.village) {
+          setCantFind("village", true, true);
+          $id("present-village-name").value = np.village; state.newPlaces.village = np.village;
+        } else if (ids.village) {
+          var v = combos["present-village"];
+          v.setValue(ids.village);
+          if (v.value()) state.presentPublic.village = { id: v.value().id, name: v.value().label };
+        }
+      });
+    }
+    return pickById("birth", p.birth).then(function () { return pickById("present", p.present); });
+  }
+
   loadData().then(function () {
-    goToStep("private");
+    var d = readDraft();
+    if (!d) { clearForms(); draftPaused = false; goToStep("private"); return; }
+    restoreAbout(d);
+    collectAbout();
+    return restorePlaces(d.places || {}).then(function () {
+      if (d.language) pickLanguage(d.language);
+      state.form.language = d.language || "";
+      state.maxStepIndex = Math.max(STEP_ORDER.indexOf("places"), Math.min(d.maxStep || 0, STEP_ORDER.indexOf("signin")));
+      var step = d.step === "review" ? "signin" : d.step;
+      draftPaused = false;
+      afterPlaceChange("present", { quiet: true, restoring: true });
+      goToStep(step);
+      if (step === "signin" && d.step !== "places") {
+        signinFormError.textContent = t("reg_pin_again", "For your safety, enter your PIN again.");
+        signinFormError.hidden = false;
+      }
+    });
   }).catch(function (err) {
     console.error("Failed to load registration data", err);
+    draftPaused = false;
+    goToStep("private");
   });
 })();

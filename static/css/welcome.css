@@ -1,0 +1,143 @@
+/* welcome.css -- the first-day welcome on the Dashboard (static/js/welcome.js), 2026-12-02
+   registration redesign, commit 3. A full-screen night sky with a saffron-gold horizon: the new
+   member steps onto the world stage. Three scenes: welcome, the 9-Qoin bonus, "Keep your key". */
+
+html.qm-wel-lock, html.qm-wel-lock body { overflow: hidden; }
+
+#qm-welcome {
+  --wel-ink: #f5f2e6;
+  --wel-muted: #b4b4c8;
+  --wel-gold: #d4af37;
+  --wel-saffron: #ff9933;
+  position: fixed; inset: 0; z-index: 10000;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: calc(24px + env(safe-area-inset-top, 0px)) max(5vw, 16px) calc(28px + env(safe-area-inset-bottom, 0px));
+  background: radial-gradient(140% 90% at 50% 110%, #2a1d3a 0%, #0d0f2a 45%, #05060f 100%);
+  color: var(--wel-ink);
+  font-family: Inter, "Segoe UI", system-ui, sans-serif;
+  overflow-y: auto;
+  animation: qm-wel-in 0.6s ease-out both;
+}
+#qm-welcome[hidden] { display: none; }
+#qm-welcome.is-leaving { animation: qm-wel-out 0.45s ease-in both; }
+@keyframes qm-wel-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes qm-wel-out { to { opacity: 0; transform: scale(1.02); } }
+
+/* Stars: three layers of tiny dots, drifting slowly. */
+.qm-wel-sky {
+  position: absolute; inset: -10% 0 0 0; pointer-events: none; opacity: 0.9;
+  background-image:
+    radial-gradient(1.4px 1.4px at 12% 18%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 28% 62%, #fff 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 44% 28%, #ffe9b8 50%, transparent 51%),
+    radial-gradient(1px 1px at 63% 12%, #fff 50%, transparent 51%),
+    radial-gradient(1.6px 1.6px at 78% 44%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 88% 22%, #ffe9b8 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 6% 48%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 54% 52%, #fff 50%, transparent 51%),
+    radial-gradient(1.3px 1.3px at 36% 8%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 94% 66%, #fff 50%, transparent 51%);
+  background-size: 420px 420px;
+  animation: qm-wel-drift 80s linear infinite;
+}
+@keyframes qm-wel-drift { to { background-position: 420px 160px; } }
+/* The world's edge: a glowing arc rising from below. */
+.qm-wel-horizon {
+  position: absolute; left: 50%; bottom: -78vmax; width: 150vmax; height: 100vmax; transform: translateX(-50%);
+  border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(13, 15, 42, 1) 96%, transparent 100%);
+  box-shadow: 0 -2px 0 rgba(255, 210, 140, 0.7), 0 -18px 60px rgba(255, 153, 51, 0.45), 0 -60px 140px rgba(212, 175, 55, 0.25);
+  transition: bottom 0.9s cubic-bezier(.2,.7,.2,1);
+}
+#qm-welcome.is-bonus .qm-wel-horizon { bottom: -82vmax; }
+#qm-welcome.is-key .qm-wel-horizon { bottom: -88vmax; }
+
+.qm-wel-stage { position: relative; width: 100%; max-width: 560px; text-align: center; }
+.qm-wel-scene[hidden] { display: none; }
+.qm-wel-scene.is-in > * { animation: qm-wel-rise 0.7s cubic-bezier(.2,.7,.2,1) both; }
+.qm-wel-scene.is-in > *:nth-child(2) { animation-delay: 0.12s; }
+.qm-wel-scene.is-in > *:nth-child(3) { animation-delay: 0.24s; }
+.qm-wel-scene.is-in > *:nth-child(4) { animation-delay: 0.36s; }
+.qm-wel-scene.is-in > *:nth-child(5) { animation-delay: 0.48s; }
+.qm-wel-scene.is-in > *:nth-child(n+6) { animation-delay: 0.56s; }
+@keyframes qm-wel-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+.qm-wel-title {
+  margin: 0 0 14px; font-family: "Fraunces", Georgia, serif; font-weight: 600;
+  font-size: clamp(2rem, 6vw, 3.2rem); line-height: 1.06; letter-spacing: -0.02em; color: var(--wel-ink);
+}
+.qm-wel-lead { margin: 0 auto 12px; max-width: 30em; font-size: clamp(1.05rem, 2.6vw, 1.25rem); color: var(--wel-ink); }
+.qm-wel-text { margin: 0 auto 8px; max-width: 32em; font-size: 0.98rem; color: var(--wel-muted); }
+.qm-wel-actions { margin-top: 28px; }
+.qm-wel-btn {
+  min-height: 52px; min-width: 220px; padding: 0 32px; border: 0; border-radius: 999px; cursor: pointer;
+  background: linear-gradient(90deg, #ff9933, #ffb24d); color: #1a0e00; font: 650 1.05rem Inter, system-ui, sans-serif;
+  box-shadow: 0 10px 30px rgba(255, 153, 51, 0.35);
+}
+.qm-wel-btn:hover { filter: brightness(1.06); }
+.qm-wel-btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.qm-wel-btn:disabled { opacity: 0.35; cursor: not-allowed; box-shadow: none; }
+
+/* The Qoin: a gold disc with a slow glow and a turning ring of light. */
+.qm-wel-coin {
+  position: relative; width: 148px; height: 148px; margin: 0 auto 26px; border-radius: 50%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: radial-gradient(circle at 35% 30%, #fff3c4 0%, #e8c45a 28%, #c79a22 62%, #8a6512 100%);
+  box-shadow: inset 0 -6px 14px rgba(0, 0, 0, 0.25), inset 0 4px 10px rgba(255, 255, 255, 0.5), 0 0 40px rgba(212, 175, 55, 0.55);
+  color: #3a2a04; animation: qm-wel-glow 2.4s ease-in-out infinite;
+}
+.qm-wel-coin::before {
+  content: ""; position: absolute; inset: -18px; border-radius: 50%; z-index: -1;
+  background: conic-gradient(from 0deg, transparent 0 20%, rgba(255, 214, 120, 0.55) 25%, transparent 30% 70%, rgba(255, 153, 51, 0.45) 75%, transparent 80%);
+  filter: blur(6px); animation: qm-wel-spin 6s linear infinite;
+}
+.qm-wel-coin-n { font: 700 3.4rem/1 "Fraunces", Georgia, serif; }
+.qm-wel-coin-u { font: 600 0.8rem Inter, sans-serif; text-transform: uppercase; letter-spacing: 0.14em; }
+@keyframes qm-wel-glow { 50% { box-shadow: inset 0 -6px 14px rgba(0,0,0,.25), inset 0 4px 10px rgba(255,255,255,.5), 0 0 80px rgba(255, 190, 80, 0.85); } }
+@keyframes qm-wel-spin { to { transform: rotate(360deg); } }
+
+/* Keep your key */
+.qm-wel-idcard {
+  margin: 18px auto 14px; max-width: 420px; padding: 18px 20px 14px; border-radius: 18px;
+  border: 1px solid rgba(212, 175, 55, 0.7); background: linear-gradient(160deg, #1d1a10, #121433);
+  box-shadow: 0 0 40px rgba(212, 175, 55, 0.18);
+}
+.qm-wel-idcard small { color: var(--wel-muted); font-size: 0.85rem; }
+.qm-wel-idnum { margin: 4px 0 8px; font: 700 clamp(2rem, 8vw, 2.7rem)/1.1 "Fraunces", Georgia, serif; letter-spacing: 0.06em; color: var(--wel-gold); white-space: nowrap; }
+.qm-wel-idtools { display: flex; justify-content: center; gap: 18px; }
+.qm-wel-link { border: 0; background: none; padding: 6px 4px; color: var(--wel-saffron); font: 600 0.92rem Inter, sans-serif; cursor: pointer; }
+.qm-wel-link:hover { text-decoration: underline; }
+.qm-wel-pin { display: flex; gap: 10px; justify-content: center; margin-top: 8px; }
+.qm-wel-pin[hidden] { display: none; }
+.qm-wel-pin input { width: 140px; height: 44px; border-radius: 10px; border: 1px solid rgba(245,245,220,.3); background: rgba(10,10,26,.6); color: var(--wel-ink); font-size: 16px; text-align: center; }
+.qm-wel-warn {
+  margin: 0 auto 18px; max-width: 420px; padding: 10px 14px; border-radius: 12px; text-align: left;
+  background: rgba(255, 153, 51, 0.1); border: 1px solid rgba(255, 153, 51, 0.35); color: #ffd9ad; font-size: 0.9rem;
+}
+.qm-wel-check label { display: block; margin-bottom: 10px; font-size: 0.95rem; color: var(--wel-ink); }
+.qm-wel-last3 {
+  width: 150px; height: 58px; border-radius: 14px; border: 1px solid rgba(245, 245, 220, 0.3);
+  background: rgba(10, 10, 26, 0.7); color: var(--wel-ink); text-align: center;
+  font: 700 1.9rem "Fraunces", Georgia, serif; letter-spacing: 0.5em; padding-left: 0.5em;
+}
+.qm-wel-last3:focus { outline: none; border-color: var(--wel-saffron); box-shadow: 0 0 0 3px rgba(255, 153, 51, 0.25); }
+.qm-wel-last3.is-ok { border-color: #3ecf8e; box-shadow: 0 0 0 3px rgba(62, 207, 142, 0.25); }
+.qm-wel-last3.is-bad { border-color: #ff7a7a; animation: qm-wel-shake 0.35s; }
+@keyframes qm-wel-shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+.qm-wel-err { margin: 8px 0 0; color: #ff9a9a; font-size: 0.88rem; }
+.qm-wel-err[hidden] { display: none; }
+
+.qm-wel-dots { position: relative; display: flex; gap: 8px; margin-top: 30px; }
+.qm-wel-dots i { width: 28px; height: 4px; border-radius: 4px; background: rgba(245, 245, 220, 0.18); transition: background 0.3s; }
+.qm-wel-dots i.is-on { background: linear-gradient(90deg, #ff9933, #d4af37); }
+
+@media (max-width: 480px) {
+  .qm-wel-coin { width: 120px; height: 120px; }
+  .qm-wel-coin-n { font-size: 2.8rem; }
+  .qm-wel-btn { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #qm-welcome, #qm-welcome.is-leaving, .qm-wel-sky, .qm-wel-coin, .qm-wel-coin::before,
+  .qm-wel-scene.is-in > *, .qm-wel-last3.is-bad { animation: none; }
+  .qm-wel-horizon { transition: none; }
+}

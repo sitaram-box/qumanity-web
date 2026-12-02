@@ -19,6 +19,8 @@
        body.qm-cosmic-dashboard only -- see cosmic.css's own header comment; this never touches
        Q-Map, QMail, or any other authenticated page that doesn't load this stylesheet. -->
   <link rel="stylesheet" href="{{ url_for('static', filename='css/cosmic.css') }}" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/welcome.css') }}" />
   <link rel="icon" type="image/svg+xml" href="{{ static_versioned('images/logo-qumanity-icon.svg') }}" />
 </head>
 <body class="qm-cosmic-dashboard" data-logo-nav="dashboard-private">
@@ -1710,6 +1712,9 @@
   <script src="{{ url_for('static', filename='js/location_select.js') }}"></script>
   <script src="{{ url_for('static', filename='js/dash_extras.js') }}"></script>
   <script src="{{ url_for('static', filename='js/tutorial.js') }}"></script>
+  <!-- First-day welcome (2026-12-02): opens once for a new member, before the tour. -->
+  <div id="qm-welcome" data-first-name="{{ (profile.name or '').split(' ')[0] }}" hidden></div>
+  <script src="{{ url_for('static', filename='js/welcome.js') }}"></script>
   <script src="https://unpkg.com/quill@2.0.3/dist/quill.js"></script>
   <script src="{{ url_for('static', filename='js/board_editor.js') }}"></script>
   <script src="{{ url_for('static', filename='js/board.js') }}"></script>

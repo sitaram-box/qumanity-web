@@ -242,9 +242,10 @@
   var replayBtn = document.getElementById("tutorial-replay-btn");
   if (replayBtn) replayBtn.addEventListener("click", start);
 
+  // A brand-new member sees the first-day welcome first (welcome.js), which starts the tour itself.
   if (document.getElementById("qm-dash-private")) {
     fetch("/api/onboarding").then(function (r) { return r.json(); }).then(function (d) {
-      if (!d.tour) start();
+      if (!d.tour && d.welcome !== "pending") start();
     }).catch(function () {});
   }
 })();

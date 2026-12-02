@@ -366,7 +366,8 @@ def register():
             # 2026-12-02: the permanent users.public_id_12 (the Q-Card number), no longer the
             # rotating account_ids.search_code -- see social_core.resolve_public_id().
             own_public_id = row["public_id_12"]
-    return render_template("register.html", languages=_load_json(LANGUAGES_FILE),
+    # The mother-tongue menu reads static/data/languages.json itself (register.js, 2026-12-02).
+    return render_template("register.html",
                            test_pin=os.environ.get("QM_TEST_PIN", ""), helper=helper, own_public_id=own_public_id,
                            allow_provisional_locations=provisional_location_core.allow_provisional_locations())
 
@@ -4763,6 +4764,19 @@ def api_onboarding_tour():
         conn.close()
 
 
+@app.route("/api/onboarding/welcome", methods=["POST"])
+@login_required
+def api_onboarding_welcome():
+    """The member confirmed they saved their Private ID: the first-day welcome is done."""
+    conn = get_db()
+    try:
+        review_core.ensure_tables(conn)
+        review_core.set_welcome(conn, session["user_id"], "done")
+        return jsonify(review_core.status(conn, session["user_id"]))
+    finally:
+        conn.close()
+
+
 @app.route("/api/reviews", methods=["POST"])
 @login_required
 def api_review_submit():
@@ -6144,6 +6158,83 @@ def _verify_helper(private_id, pin):
         conn.close()
 
 
+# ---- "Can't find it?" at registration (2026-12-02 registration redesign, commit 2) ----
+# A new member can't call POST /api/locations/provisional (it needs a signed-in member to record
+# as the place's creator), so the sign-up itself carries the typed names as
+# present_location.new_places = {"tehsil": "...", "village": "..."}. Everything that can fail is
+# checked by _prepare_new_places() BEFORE the account is created; _create_new_places() then makes
+# the provisional place(s) with the new member as creator -- or reuses one another member already
+# added under the same parent with the same name -- and writes their PROV- ids into the location.
+
+def _prepare_new_places(conn, state_id, present_location, new_places):
+    """Returns (plan, error). plan = {level: {"name": str, "id": existing PROV- id or None}}."""
+    if not new_places:
+        return {}, None
+    if not isinstance(new_places, dict) or set(new_places) - {"tehsil", "village"}:
+        return None, "new_places may only name a tehsil and/or a village"
+    if not provisional_location_core.allow_provisional_locations():
+        return None, "Adding a new tehsil or village is currently turned off"
+    plan = {}
+    for level in ("tehsil", "village"):
+        if new_places.get(level) is None:
+            continue
+        name = re.sub(r"\s+", " ", str(new_places[level])).strip()
+        if not 2 <= len(name) <= 80:
+            return None, f"The new {level} name must be 2 to 80 characters"
+        if (present_location.get(level) or {}).get("id"):
+            return None, f"Send either a {level} from the list or a new {level} name, not both"
+        plan[level] = {"name": name, "id": None}
+    district_id = (present_location.get("district") or {}).get("id")
+    if not district_id or not provisional_location_core.verified_district(state_id, district_id):
+        return None, "A new tehsil or village needs its District"
+    tehsil_id = (present_location.get("tehsil") or {}).get("id")
+    if "village" in plan and "tehsil" not in plan and not tehsil_id:
+        return None, "A new village needs its Tehsil"
+
+    def existing(level, parent_col, parent_value, name):
+        row = conn.execute(
+            f"SELECT id, status FROM provisional_locations WHERE location_type = ? AND normalized_name = ? AND {parent_col} = ?",
+            (level, provisional_location_core.normalize_name(name), parent_value),
+        ).fetchone()
+        if row and row["status"] in ("rejected", "merged"):
+            return None, f"“{name}” was already reviewed and isn't available -- please choose from the list"
+        return (provisional_location_core.to_present_location_id(row["id"]) if row else None), None
+
+    if "tehsil" in plan:
+        plan["tehsil"]["id"], err = existing("tehsil", "parent_verified_district_id", district_id, plan["tehsil"]["name"])
+        if err:
+            return None, err
+    if "village" in plan:
+        parent = plan["tehsil"]["id"] if "tehsil" in plan else tehsil_id
+        if parent:  # a brand-new tehsil has no villages yet, so nothing to reuse under it
+            prov_parent = provisional_location_core.from_present_location_id(parent)
+            col, value = (("parent_provisional_tehsil_id", prov_parent) if prov_parent is not None
+                          else ("parent_verified_tehsil_id", parent))
+            plan["village"]["id"], err = existing("village", col, value, plan["village"]["name"])
+            if err:
+                return None, err
+    return plan, None
+
+
+def _create_new_places(conn, user_id, state_id, present_location, plan):
+    """Second half of _prepare_new_places(): run once the account row exists."""
+    district_id = present_location["district"]["id"]
+    if "tehsil" in plan:
+        tehsil_id = plan["tehsil"]["id"] or provisional_location_core.to_present_location_id(
+            provisional_location_core.create_provisional_tehsil(conn, user_id, plan["tehsil"]["name"], state_id, district_id)["id"])
+        present_location["tehsil"] = {"id": tehsil_id, "name": plan["tehsil"]["name"]}
+    if "village" in plan:
+        village_id = plan["village"]["id"]
+        if not village_id:
+            parent = present_location["tehsil"]["id"]
+            prov_parent = provisional_location_core.from_present_location_id(parent)
+            village = provisional_location_core.create_provisional_village(
+                conn, user_id, plan["village"]["name"], state_id, district_id,
+                verified_tehsil_id=None if prov_parent is not None else parent, provisional_tehsil_id=prov_parent)
+            village_id = provisional_location_core.to_present_location_id(village["id"])
+        present_location["village"] = {"id": village_id, "name": plan["village"]["name"]}
+
+
 @app.route("/api/auth/register", methods=["POST"])
 def api_auth_register():
     """Register a user in one shot: personal details + contact info +
@@ -6229,6 +6320,8 @@ def api_auth_register():
 
     birth_location = data["birth_location"]
     present_location = data["present_location"]
+    new_places = present_location.pop("new_places", None) if isinstance(present_location, dict) else None
+    new_place_plan = {}
     birth_ok, birth_reason = account_core.validate_birth_location(birth_location)
     if not birth_ok:
         return jsonify({"error": birth_reason}), 400
@@ -6248,8 +6341,8 @@ def api_auth_register():
         # DB, not from any request) might otherwise be fooled by later.
         if not present_continent_id:
             return jsonify({"error": "Present location needs a continent"}), 400
-        if any((present_location.get(lvl) or {}).get("id") for lvl in
-               ("state", "zone", "district", "tehsil", "village")):
+        if new_places or any((present_location.get(lvl) or {}).get("id") for lvl in
+                             ("state", "zone", "district", "tehsil", "village")):
             return jsonify({"error": "A Global Account's present location can only be Continent and Country"}), 400
         if not _is_valid_global_country(present_continent_id, present_country_id):
             return jsonify({"error": "Unknown continent/country"}), 400
@@ -6289,6 +6382,11 @@ def api_auth_register():
     present_district_id = (present_location.get("district") or {}).get("id")
     provisional_conn = get_db()
     provisional_location_core.ensure_tables(provisional_conn)
+    if new_places:
+        new_place_plan, new_place_error = _prepare_new_places(provisional_conn, present_state_id, present_location, new_places)
+        if new_place_error:
+            provisional_conn.close()
+            return jsonify({"error": new_place_error}), 400
     for label, loc_id in (("tehsil", present_tehsil_id), ("village", present_village_id)):
         prov_id = provisional_location_core.from_present_location_id(loc_id) if loc_id else None
         if prov_id is None:
@@ -6360,6 +6458,17 @@ def api_auth_register():
     user_id = cur.lastrowid
     if helper_user_id:
         conn.execute("UPDATE users SET referred_by_user_id = ? WHERE id = ?", (helper_user_id, user_id))
+    if new_place_plan:
+        # The new places' PROV- ids exist only now, so the stored location and the Account ID
+        # (built from the deepest location id) are written again with them.
+        provisional_location_core.ensure_tables(conn)
+        _create_new_places(conn, user_id, present_state_id, present_location, new_place_plan)
+        account_id = id_generator.generate_account_id(
+            conn, data["name"], data["gender"], dob, tob, tropical["element"], present_location)
+        conn.execute("UPDATE users SET present_location_json = ?, account_id = ? WHERE id = ?",
+                     (json.dumps(present_location), account_id, user_id))
+        present_tehsil_id = (present_location.get("tehsil") or {}).get("id")
+        present_village_id = (present_location.get("village") or {}).get("id")
 
     zodiac_row = {
         "sun_sign": tropical["sign"], "sun_element": tropical["element"],
@@ -6513,6 +6622,17 @@ def api_auth_register():
             "user_id": user_id, "private_code": private_code, "token": None, "assisted": True,
             "account_id": account_id, "zodiac": zodiac_row, "redirect": url_for("register"),
         }), 201
+
+    # First-day welcome (2026-12-02 registration redesign, commit 3): the Dashboard opens with the
+    # welcome, the held 9-Qoin bonus and "Keep your key" until the member confirms their Private ID
+    # (static/js/welcome.js, POST /api/onboarding/welcome). Never fails a finished registration.
+    try:
+        wconn = get_db()
+        review_core.ensure_tables(wconn)
+        review_core.set_welcome(wconn, user_id, "pending")
+        wconn.close()
+    except Exception as e:
+        print(f"[onboarding] could not mark the welcome for user_id={user_id}: {e}")
 
     session["user_id"] = user_id
     app_token = None

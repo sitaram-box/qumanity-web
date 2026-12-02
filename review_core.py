@@ -14,13 +14,19 @@ import cycle_middleware
 
 MAX_REVIEW_CHARS = 100
 TOUR_STATES = ("done", "skipped")
+# First-day welcome (2026-12-02 registration redesign): "pending" is set at sign-up and the Dashboard
+# shows the welcome + "Keep your key" until it becomes "done". NULL = a member who joined before it
+# existed, who never sees it.
+WELCOME_STATES = ("pending", "done")
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS user_onboarding (
     user_id INTEGER PRIMARY KEY,
     tour_status TEXT,
     tour_at TEXT,
-    review_prompt_done INTEGER NOT NULL DEFAULT 0
+    review_prompt_done INTEGER NOT NULL DEFAULT 0,
+    welcome_status TEXT,
+    welcome_at TEXT
 );
 CREATE TABLE IF NOT EXISTS app_reviews (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -45,8 +51,9 @@ def ensure_tables(conn):
 
 
 def status(conn, user_id):
-    row = conn.execute("SELECT tour_status, review_prompt_done FROM user_onboarding WHERE user_id = ?", (user_id,)).fetchone()
-    return {"tour": row["tour_status"] if row else None, "review_done": bool(row and row["review_prompt_done"])}
+    row = conn.execute("SELECT tour_status, review_prompt_done, welcome_status FROM user_onboarding WHERE user_id = ?", (user_id,)).fetchone()
+    return {"tour": row["tour_status"] if row else None, "review_done": bool(row and row["review_prompt_done"]),
+            "welcome": row["welcome_status"] if row else None}
 
 
 def _upsert(conn, user_id):
@@ -58,6 +65,14 @@ def set_tour(conn, user_id, state):
         raise ValueError("Tour status must be 'done' or 'skipped'")
     _upsert(conn, user_id)
     conn.execute("UPDATE user_onboarding SET tour_status = ?, tour_at = ? WHERE user_id = ?", (state, _now(), user_id))
+    conn.commit()
+
+
+def set_welcome(conn, user_id, state):
+    if state not in WELCOME_STATES:
+        raise ValueError("Welcome status must be 'pending' or 'done'")
+    _upsert(conn, user_id)
+    conn.execute("UPDATE user_onboarding SET welcome_status = ?, welcome_at = ? WHERE user_id = ?", (state, _now(), user_id))
     conn.commit()
 
 

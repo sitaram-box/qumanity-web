@@ -10,7 +10,6 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
   <link rel="stylesheet" href="{{ url_for('static', filename='css/register.css') }}" />
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/india_map.css') }}" />
   <!-- Phase A completion, 2026-11-03: extends the homepage's Cosmic Design System to Registration.
        Loaded last so it can scope-override register.css's own tokens for body.qm-cosmic-register
        only -- see cosmic.css's own header comment. The form's own action/method/field names/
@@ -30,9 +29,7 @@
     <p class="qm-reg-top-signin"><span data-i18n="reg_already_member">Already a member?</span> <a href="{{ url_for('index') }}#hm-signin-slot" data-i18n="login">Sign in</a></p>
   </header>
 
-  <!-- Four fixed steps. "Your places" covers both location screens (screen-global and
-       screen-public) until commit 2 merges them into one; register.js maps each screen to its
-       stepper item (STEPPER_FOR). -->
+  <!-- Four fixed steps, one screen each (register.js STEP_ORDER). -->
   <nav class="qm-stepper" id="qm-steps" aria-label="Registration progress">
     <ol>
       <li class="qm-stepper-item is-active" data-step="about"><span class="qm-stepper-bar"></span><span class="qm-stepper-label"><b><span class="qm-stepper-num">1</span> <span data-i18n="reg_step_about">About you</span></b><small data-i18n="reg_step_about_hint">Name, birth</small></span></li>
@@ -140,188 +137,149 @@
       </form>
     </section>
 
-    <!-- Step 2: Global Account -->
-    <section class="qm-screen" id="screen-global">
-      <h2>Global Account</h2>
-      <p class="qm-timeline-sub">
-        Choose where you were <strong>born</strong> (anywhere on Earth) and where you <strong>live now</strong>
-        (anywhere on Earth too). If you live in one of the 10 countries of the Indian Sub-continent,
-        you'll also set up your local Public Account next; anywhere else, you join as a Global Account
-        with Global, Personal, and Private access.
-      </p>
-
-      <div class="qm-target-toggle">
-        <button type="button" class="qm-target-pill is-active" id="target-birth-btn">Setting: Birth Location</button>
-        <button type="button" class="qm-target-pill" id="target-present-btn" disabled>Setting: Present Location</button>
+    <!-- Step 2: Your places (2026-12-02 redesign, commit 2). One screen for where you were born
+         and where you live now, replacing the old Global Account and Public Account screens.
+         The map (register_map.js) and the type-to-search menus (register_combobox.js) stay in
+         step: pick on either and the other follows. Continent is worked out from the country and
+         Zone from the state, so neither is asked. A birth place stops at State
+         (account_core.validate_birth_location); where you live goes down to Village inside the
+         Indian Sub-continent, and stops at Country anywhere else (a Global Account). -->
+    <section class="qm-screen qm-flow-screen" id="screen-places">
+      <div class="qm-places-head">
+        <h2 class="qm-flow-title" data-i18n="reg_places_title">Your places</h2>
+        <p class="qm-flow-sub" data-i18n="reg_places_sub">Where you were born and where you live now. Tap the map or type in the boxes.</p>
       </div>
+      <p class="qm-flow-summary" id="places-form-error" role="alert" hidden></p>
 
-      <div class="qm-global-layout">
-        <div class="qm-global-map-col">
-          <div class="qm-india-map-wrap" id="global-map-wrap">
-            <div id="global-subcontinent-map"></div>
-          </div>
-
-          <div class="qm-subcontinent-chips" id="global-country-chips" aria-label="Indian Sub-continent countries"></div>
-
-          <dl class="qm-summary-list">
-            <div><dt>Birth Location</dt><dd id="selected-birth-location">—</dd></div>
-            <div><dt>Present Location</dt><dd id="selected-present-location">—</dd></div>
-          </dl>
+      <div class="qm-places">
+        <div class="qm-places-map">
+          <div id="places-map" class="qm-map" role="region" aria-label="Map of countries and Indian states"></div>
         </div>
 
-        <div class="qm-global-dropdown-col">
-          <div class="qm-dropdown-row" id="global-birth-row">
-            <h3 class="qm-panel-subhead">Birth Location</h3>
-            <label class="qm-dropdown-field"><span>Continent</span>
-              <select id="birth-continent-select"><option value="">Select a continent…</option></select>
-            </label>
-            <label class="qm-dropdown-field"><span>Country</span>
-              <select id="birth-country-select" disabled><option value="">Select a country…</option></select>
-            </label>
-            <button type="button" class="qm-btn qm-btn-primary" id="confirm-birth-country-btn" disabled>Confirm Birth Location →</button>
-            <p class="qm-timeline-note" id="birth-country-confirmed-note" hidden>✓ Birth location confirmed.</p>
-          </div>
-          <div class="qm-dropdown-row" id="global-present-row">
-            <h3 class="qm-panel-subhead">Present Location</h3>
-            <button type="button" class="qm-wizard-edit-link" id="edit-birth-country-link" hidden>← Edit Birth Location</button>
-            <p class="qm-timeline-note" id="present-country-hint" hidden>Birth location confirmed. Now select your Present Location country to continue.</p>
-            <p class="qm-timeline-note" id="present-global-account-note" hidden>🌍 <strong>Global Account</strong> — Your Present Location is outside Qumanity's Public Account countries. You can join as a Global Account with Global, Personal, and Private access.</p>
-            <label class="qm-dropdown-field"><span>Continent</span>
-              <select id="present-continent-select"><option value="">Select a continent…</option></select>
-            </label>
-            <label class="qm-dropdown-field"><span>Country</span>
-              <select id="present-country-select" disabled><option value="">Select a country…</option></select>
-            </label>
-          </div>
-        </div>
-      </div>
-
-      <p class="qm-summary-error" id="global-form-error" hidden></p>
-      <div class="qm-summary-actions">
-        <button type="button" class="qm-btn qm-btn-ghost qm-btn-lg" id="global-back-btn">← Back</button>
-        <button type="button" class="qm-btn qm-btn-primary qm-btn-lg" id="global-next-btn">Next →</button>
-      </div>
-    </section>
-
-    <!-- Step 3: Public Account (conditional — present location must be India) -->
-    <section class="qm-screen" id="screen-public">
-      <h2 id="public-step-title">Public Account Registration — Indian Sub-continent</h2>
-      <p class="qm-timeline-sub" id="public-step-intro">
-        Your Public Account lets you access the Public Timeline of the Indian Sub-continent (India, Nepal, Bhutan,
-        Bangladesh, Myanmar, Sri Lanka, Pakistan, Balochistan and Afghanistan) — village, tehsil, district,
-        state, and zone-level collective consciousness pages.
-      </p>
-
-      <div class="qm-global-layout">
-        <div class="qm-global-map-col">
-          <div class="qm-india-map-wrap" id="public-india-map-wrap">
-            <div id="public-india-map"></div>
-          </div>
-          <div class="qm-earth-stage qm-earth-stage--compact" id="public-subcontinent-stage" hidden>
-            <canvas id="public-subcontinent-canvas"></canvas>
-            <div id="public-subcontinent-breadcrumb" class="qm-breadcrumb">Indian Sub-continent</div>
-          </div>
-          <dl class="qm-summary-list">
-            <div id="public-birth-summary-row" hidden><dt>Birth Zone / State</dt><dd id="selected-birth-zone-state">—</dd></div>
-            <div><dt>Present Zone / State</dt><dd id="selected-present-zone-state">—</dd></div>
-          </dl>
-        </div>
-
-        <div class="qm-global-dropdown-col">
-          <div class="qm-panel-tabs">
-            <button type="button" class="qm-panel-tab is-active" id="public-tab-birth">Birth Location</button>
-            <button type="button" class="qm-panel-tab" id="public-tab-present">Present Location</button>
-          </div>
-
-          <div class="qm-panel-view" id="public-panel-birth">
-            <div class="qm-dropdown-row" id="public-birth-dropdowns" hidden>
-              <h3 class="qm-panel-subhead" id="public-birth-heading">Birth Location</h3>
-              <label class="qm-dropdown-field"><span>Zone</span>
-                <select id="birth-zone-select"><option value="">Select a zone…</option></select>
-              </label>
-              <label class="qm-dropdown-field"><span>State</span>
-                <select id="birth-state-select" disabled><option value="">Select a state…</option></select>
-              </label>
-              <label class="qm-dropdown-field"><span>District</span>
-                <select id="birth-district-select" disabled><option value="">Select a district…</option></select>
-              </label>
-              <label class="qm-dropdown-field"><span>Tehsil</span>
-                <select id="birth-tehsil-select" disabled><option value="">Select a tehsil…</option></select>
-              </label>
-              <label class="qm-dropdown-field"><span>Village</span>
-                <select id="birth-village-select" disabled><option value="">Select a village…</option></select>
-              </label>
-              <button type="button" class="qm-btn qm-btn-primary" id="confirm-birth-location-btn" disabled>Confirm Birth Location →</button>
-              <p class="qm-timeline-note" id="birth-location-confirmed-note" hidden>✓ Birth location confirmed.</p>
+        <div class="qm-places-panel">
+          <!-- Born in -->
+          <div class="qm-who is-open" id="who-birth" data-target="birth">
+            <button type="button" class="qm-who-head" id="who-birth-head" aria-expanded="true" aria-controls="who-birth-body">
+              <i class="qm-who-dot" aria-hidden="true"></i>
+              <span class="qm-who-text"><b data-i18n="reg_born_in">Born in</b><small id="who-birth-sum" data-i18n="reg_not_chosen">Not chosen yet</small></span>
+              <span class="qm-who-tick" id="who-birth-tick" aria-hidden="true" hidden>✓</span>
+            </button>
+            <div class="qm-who-body" id="who-birth-body">
+              <div class="qm-f" id="birth-country-f">
+                <label class="qm-f-label" for="birth-country" data-i18n="reg_country">Country</label>
+                <input class="qm-input" type="text" id="birth-country" placeholder="Type a country" data-i18n-ph="reg_type_country" />
+                <p class="qm-f-hint" id="birth-continent-hint" hidden></p>
+                <p class="qm-f-error" hidden></p>
+              </div>
+              <div class="qm-f" id="birth-state-f" hidden>
+                <label class="qm-f-label" for="birth-state" id="birth-state-label">State</label>
+                <input class="qm-input" type="text" id="birth-state" placeholder="Type to search" data-i18n-ph="reg_type_search" />
+                <p class="qm-f-hint" id="birth-zone-hint" hidden></p>
+                <p class="qm-f-error" hidden></p>
+              </div>
+              <p class="qm-f-note" id="birth-stop-note" hidden data-i18n="reg_birth_stops">For where you were born, the State is enough.</p>
             </div>
-            <p class="qm-panel-placeholder" id="public-birth-not-applicable" hidden>
-              Birth location is outside the Indian Sub-continent — no zone/state breakdown for it.
-            </p>
           </div>
 
-          <div class="qm-panel-view" id="public-panel-present" hidden>
-            <div class="qm-dropdown-row">
-              <h3 class="qm-panel-subhead" id="public-present-heading">Present Location</h3>
-              <button type="button" class="qm-wizard-edit-link" id="edit-birth-location-link" hidden>← Edit Birth Location</button>
-              <label class="qm-dropdown-field"><span>Zone</span>
-                <select id="present-zone-select"><option value="">Select a zone…</option></select>
-              </label>
-              <label class="qm-dropdown-field"><span>State</span>
-                <select id="present-state-select" disabled><option value="">Select a state…</option></select>
-              </label>
-              <label class="qm-dropdown-field"><span>District</span>
-                <select id="present-district-select" disabled><option value="">Select a district…</option></select>
-              </label>
-              <label class="qm-dropdown-field"><span>Tehsil</span>
-                <select id="present-tehsil-select" disabled><option value="">Select a tehsil…</option></select>
-              </label>
-              <!-- Crowdsourced Location System MVP (2026-11): "Can't find my Tehsil?" -- ONLY
-                   ever shown here, next to Tehsil, never at District/State/Zone/Country/
-                   Continent/Earth. Hidden entirely when data-allow-provisional-locations="false"
-                   (register.js), and the backend independently rejects a direct API bypass either
-                   way -- this button is a convenience, never the actual enforcement. -->
-              <button type="button" class="qm-btn qm-btn-ghost qm-provisional-fallback-btn" id="present-tehsil-fallback-btn" hidden>Can't find my Tehsil?</button>
-              <div class="qm-provisional-panel" id="present-tehsil-fallback-panel" hidden></div>
+          <!-- Live in -->
+          <div class="qm-who" id="who-present" data-target="present">
+            <button type="button" class="qm-who-head" id="who-present-head" aria-expanded="false" aria-controls="who-present-body">
+              <i class="qm-who-dot" aria-hidden="true"></i>
+              <span class="qm-who-text"><b data-i18n="reg_live_in">Live in</b><small id="who-present-sum" data-i18n="reg_not_chosen">Not chosen yet</small></span>
+              <span class="qm-who-tick" id="who-present-tick" aria-hidden="true" hidden>✓</span>
+            </button>
+            <div class="qm-who-body" id="who-present-body" hidden>
+              <label class="qm-check qm-same-as-birth" id="present-same-wrap" hidden><input type="checkbox" id="present-same" /> <span data-i18n="reg_same_country">Same country as where I was born</span></label>
+              <div class="qm-f" id="present-country-f">
+                <label class="qm-f-label" for="present-country" data-i18n="reg_country">Country</label>
+                <input class="qm-input" type="text" id="present-country" placeholder="Type a country" data-i18n-ph="reg_type_country" />
+                <p class="qm-f-hint" id="present-continent-hint" hidden></p>
+                <p class="qm-f-error" hidden></p>
+              </div>
+              <div class="qm-f" id="present-state-f" hidden>
+                <label class="qm-f-label" for="present-state" id="present-state-label">State</label>
+                <input class="qm-input" type="text" id="present-state" placeholder="Type to search" data-i18n-ph="reg_type_search" />
+                <p class="qm-f-hint" id="present-zone-hint" hidden></p>
+                <p class="qm-f-error" hidden></p>
+              </div>
+              <div class="qm-f" id="present-district-f" hidden>
+                <label class="qm-f-label" for="present-district" id="present-district-label">District</label>
+                <input class="qm-input" type="text" id="present-district" placeholder="Type to search" data-i18n-ph="reg_type_search" />
+                <p class="qm-f-error" hidden></p>
+              </div>
+              <!-- Tehsil and Village: the last row of each menu is a small "Can't find it?" tick
+                   box (present place only, and only while QM_ALLOW_PROVISIONAL_LOCATIONS is on --
+                   the server checks the same flag). Ticking it greys the menu out and shows a
+                   text box for the new name; unticking brings the menu back. -->
+              <div class="qm-f" id="present-tehsil-f" hidden>
+                <div class="qm-f-labelrow">
+                  <label class="qm-f-label" for="present-tehsil" id="present-tehsil-label">Tehsil</label>
+                  <label class="qm-cantfind" id="present-tehsil-cant-wrap" hidden><input type="checkbox" id="present-tehsil-cant" /> <span data-i18n="reg_cant_find">Can't find it?</span></label>
+                </div>
+                <input class="qm-input" type="text" id="present-tehsil" placeholder="Type to search" data-i18n-ph="reg_type_search" />
+                <div class="qm-newplace" id="present-tehsil-new" hidden>
+                  <input class="qm-input" type="text" id="present-tehsil-name" maxlength="80" autocomplete="off" />
+                  <ul class="qm-newplace-matches" id="present-tehsil-matches" hidden></ul>
+                  <p class="qm-f-hint" id="present-tehsil-new-hint"></p>
+                </div>
+                <p class="qm-f-error" hidden></p>
+              </div>
+              <div class="qm-f" id="present-village-f" hidden>
+                <div class="qm-f-labelrow">
+                  <label class="qm-f-label" for="present-village" id="present-village-label">Village</label>
+                  <label class="qm-cantfind" id="present-village-cant-wrap" hidden><input type="checkbox" id="present-village-cant" /> <span data-i18n="reg_cant_find">Can't find it?</span></label>
+                </div>
+                <input class="qm-input" type="text" id="present-village" placeholder="Type to search" data-i18n-ph="reg_type_search" />
+                <div class="qm-newplace" id="present-village-new" hidden>
+                  <input class="qm-input" type="text" id="present-village-name" maxlength="80" autocomplete="off" />
+                  <ul class="qm-newplace-matches" id="present-village-matches" hidden></ul>
+                  <p class="qm-f-hint" id="present-village-new-hint"></p>
+                </div>
+                <p class="qm-f-error" hidden></p>
+              </div>
+              <p class="qm-account-badge" id="places-account-badge" hidden></p>
+            </div>
+          </div>
 
-              <label class="qm-dropdown-field"><span>Village</span>
-                <select id="present-village-select" disabled><option value="">Select a village…</option></select>
-              </label>
-              <!-- "Can't find my Village?" -- ONLY ever shown here, next to Village. -->
-              <button type="button" class="qm-btn qm-btn-ghost qm-provisional-fallback-btn" id="present-village-fallback-btn" hidden>Can't find my Village?</button>
-              <div class="qm-provisional-panel" id="present-village-fallback-panel" hidden></div>
+          <!-- Mother tongue, right under Live in (owner's round-2 feedback, 2026-12-02). Chips
+               suggest languages from both places (static/data/location_languages.json); the menu
+               holds the full list (static/data/languages.json). -->
+          <div class="qm-tongue" id="tongue-card">
+            <div class="qm-f" id="tongue-f">
+              <label class="qm-f-label" for="field-language-search" data-i18n="reg_tongue">Language you speak most (Mother tongue)</label>
+              <div class="qm-chips" id="tongue-chips" aria-label="Suggested languages"></div>
+              <input class="qm-input" type="text" id="field-language-search" placeholder="Type a language" data-i18n-ph="reg_type_language" />
+              <input type="hidden" id="field-language" />
+              <p class="qm-f-error" hidden></p>
             </div>
           </div>
 
           <!-- Optional GPS / Q-Map consent -- three independent checkboxes, ALL default
-               unchecked. GPS capture is asynchronous and never blocks the Submit button below;
-               see register.js's captureGpsIfConsented(). No map, no OSM/Overpass call, no
-               GeoJSON anywhere in this card -- that phase is explicitly deferred. -->
-          <div class="qm-gps-consent-card" id="gps-consent-card">
-            <h3 class="qm-panel-subhead">Help build Q-Map (optional)</h3>
-            <p class="qm-gps-hint">Qumanity is preparing Q-Map, a future map of villages and
-              tehsils. You can help by sharing your approximate location -- entirely optional,
-              and registration works exactly the same either way.</p>
-            <label class="qm-tob-unknown-check">
+               unchecked, folded away and shown only when you live in the Sub-continent. Capture
+               is asynchronous and never blocks anything; see window.QMGpsConsent in register.js. -->
+          <details class="qm-gps-fold" id="gps-consent-card" hidden>
+            <summary data-i18n="reg_gps_title">Help build Q-Map (optional)</summary>
+            <p class="qm-f-note">Qumanity is preparing Q-Map, a future map of villages and tehsils. You can help by sharing your approximate location. Registration works the same either way.</p>
+            <label class="qm-check">
               <input type="checkbox" id="gps-consent-storage" />
               <span>Allow Qumanity to securely store my GPS coordinates for improving geographical accuracy.</span>
             </label>
-            <label class="qm-tob-unknown-check">
+            <label class="qm-check">
               <input type="checkbox" id="gps-consent-centroid" />
               <span>Allow my GPS coordinates to contribute to an aggregated Village/Tehsil location estimate for future Q-Map development.</span>
             </label>
-            <label class="qm-tob-unknown-check">
+            <label class="qm-check">
               <input type="checkbox" id="gps-consent-overpass" />
               <span>Allow Qumanity to send my GPS coordinates to the public OpenStreetMap Overpass service to find nearby roads, buildings and points of interest for Q-Map. This sends your coordinates to an external service outside Qumanity.</span>
             </label>
-            <p class="qm-gps-hint" id="gps-status-text"></p>
-          </div>
+            <p class="qm-f-note" id="gps-status-text"></p>
+          </details>
         </div>
       </div>
 
-      <p class="qm-summary-error" id="public-form-error" hidden></p>
-      <div class="qm-summary-actions">
-        <button type="button" class="qm-btn qm-btn-ghost" id="public-back-btn">← Back</button>
-        <button type="button" class="qm-btn qm-btn-primary" id="public-next-btn" disabled>Next →</button>
+      <div class="qm-flow-actions qm-places-actions">
+        <button type="button" class="qm-flow-back" id="places-back-btn" data-i18n="reg_back">Back</button>
+        <button type="button" class="qm-flow-btn" id="places-next-btn" data-i18n="reg_continue">Continue</button>
       </div>
     </section>
 
@@ -385,82 +343,85 @@
       </form>
     </section>
 
-    <!-- Step 4: Review & Submit -->
-    <section class="qm-screen" id="screen-review">
-      <h2>Review &amp; Submit</h2>
+    <!-- Step 4: Review (2026-12-02 redesign, commit 3). Four compact cards in a 2 x 2 grid, each
+         with an Edit link back to its step, then one large "Create my account" button. On success
+         a member goes straight to their Dashboard, where the welcome and "Keep your key" open
+         (static/js/welcome.js); an assisted sign-up stays here and shows the new member's IDs. -->
+    <section class="qm-screen qm-flow-screen" id="screen-review">
+      <div class="qm-flow-form qm-review">
+        <h2 class="qm-flow-title" data-i18n="reg_review_title">Check and create</h2>
+        <p class="qm-flow-sub" data-i18n="reg_review_sub">Your Private ID is made from these details, so please check them.</p>
 
-      <div class="qm-review-card" style="margin-bottom:16px;">
-        <h3 class="qm-panel-subhead">✏️ Personal Details</h3>
-        <dl class="qm-summary-list" id="review-personal-list"></dl>
-      </div>
-
-      <div class="qm-review-card" style="margin-bottom:16px;">
-        <h3 class="qm-panel-subhead">🌐 Global Account</h3>
-        <dl class="qm-summary-list" id="review-global-list"></dl>
-      </div>
-
-      <div class="qm-review-card" style="margin-bottom:16px;">
-        <h3 class="qm-panel-subhead">🗺️ Public Account (Indian Sub-continent)</h3>
-        <dl class="qm-summary-list" id="review-public-list"></dl>
-      </div>
-
-      <div class="qm-review-card" style="margin-bottom:16px;">
-        <h3 class="qm-panel-subhead">🌐 Mother Tongue</h3>
-        <!-- Asked here, not in Step 1 -- by the time the user reaches Review, their birth and
-             present locations above are known, so register.js (computeSuggestedLanguages(),
-             called from renderReview()) can pin a "Suggested for you" optgroup of 2-3 languages
-             drawn from those locations at the top of this list. The full catalog stays below it
-             either way, so picking something else is always one click away. -->
-        <label class="qm-field"><span>Mother Tongue<span class="req-star">*</span></span>
-          <select id="field-language" aria-label="Mother tongue">
-            <option value="">Select your mother tongue…</option>
-            {% for group in ["common", "indian", "subcontinent"] %}
-            <optgroup label="{{ languages.labels[group] }}">
-              {% for l in languages[group] %}<option value="{{ l.name }}">{{ l.name }}{% if l.native != l.name %} — {{ l.native }}{% endif %}</option>{% endfor %}
-            </optgroup>
-            {% endfor %}
-          </select>
-        </label>
-      </div>
-
-      <p class="qm-summary-error" id="review-error" hidden></p>
-
-      <div class="qm-summary-actions" id="review-submit-actions">
-        <button type="button" class="qm-btn qm-btn-ghost" id="review-back-btn">← Back</button>
-        <button type="button" class="qm-btn qm-btn-primary" id="review-submit-btn">Submit →</button>
-      </div>
-
-      <div class="chart-summary" id="review-result" hidden style="margin-top:20px;">
-        <h3 class="qm-panel-subhead">✅ Registration complete</h3>
-        <p><strong>Your 9-digit Private ID:</strong></p>
-        <p class="qm-idbox"><code id="review-private-id"></code></p>
-        <p><strong>Account ID:</strong> <code id="review-account-id"></code></p>
-        <p class="qm-kundali-note">⚠️ Save this ID now. If you lose it, you can request recovery from the platform Administrator.</p>
-        <div class="qm-summary-actions">
-          <button type="button" class="qm-btn qm-btn-ghost" id="review-copy-private-btn">📋 Copy Private ID</button>
-          <button type="button" class="qm-btn qm-btn-ghost" id="review-copy-account-btn">📋 Copy Account ID</button>
+        <div class="qm-rv-grid" id="review-cards">
+          <article class="qm-rv-card">
+            <header><h3 data-i18n="reg_rv_you">You</h3><button type="button" class="qm-rv-edit" data-edit="private" data-i18n="reg_edit">Edit</button></header>
+            <p class="qm-rv-main" id="rv-name"></p>
+            <p id="rv-birth"></p>
+            <p class="qm-rv-muted" id="rv-sign"></p>
+          </article>
+          <article class="qm-rv-card">
+            <header><h3 data-i18n="reg_rv_places">Places</h3><button type="button" class="qm-rv-edit" data-edit="places" data-i18n="reg_edit">Edit</button></header>
+            <p class="qm-rv-place"><i class="qm-rv-dot is-birth" aria-hidden="true"></i><span><small data-i18n="reg_born_in">Born in</small><b id="rv-born"></b></span></p>
+            <p class="qm-rv-place"><i class="qm-rv-dot is-present" aria-hidden="true"></i><span><small data-i18n="reg_live_in">Live in</small><b id="rv-lives"></b></span></p>
+            <p class="qm-rv-badge" id="rv-account"></p>
+          </article>
+          <article class="qm-rv-card">
+            <header><h3 data-i18n="reg_rv_signin">Sign-in</h3><button type="button" class="qm-rv-edit" data-edit="signin" data-i18n="reg_edit">Edit</button></header>
+            <p id="rv-pin"></p>
+            <p id="rv-email"></p>
+            <p id="rv-phone"></p>
+            <p class="qm-rv-muted" id="rv-referral" hidden></p>
+          </article>
+          <article class="qm-rv-card">
+            <header><h3 data-i18n="reg_rv_language">Language and path</h3><button type="button" class="qm-rv-edit" data-edit="places" data-i18n="reg_edit">Edit</button></header>
+            <p class="qm-rv-main" id="rv-language"></p>
+            <p class="qm-rv-muted" id="rv-religion"></p>
+          </article>
         </div>
-        <div class="qm-summary-actions" style="margin-top:14px;">
-          <button type="button" class="qm-btn qm-btn-primary" id="review-go-dashboard-btn">✅ I have saved my Private ID → Dashboard</button>
+
+        <p class="qm-flow-summary" id="review-error" role="alert" hidden></p>
+
+        <div class="qm-rv-create" id="review-submit-actions">
+          <button type="button" class="qm-rv-create-btn" id="review-submit-btn" data-i18n="reg_create">Create my account</button>
+          <p class="qm-rv-create-note" data-i18n="reg_create_note">Next, you'll get your 9-digit Private ID. You sign in with it and your PIN.</p>
+          <button type="button" class="qm-flow-back" id="review-back-btn" data-i18n="reg_back">Back</button>
+        </div>
+
+        <!-- Assisted sign-up only (a member registering someone else stays signed in as
+             themself, so the new member's IDs are shown here instead of on a Dashboard). -->
+        <div class="qm-rv-assisted" id="review-result" hidden>
+          <h3 data-i18n="reg_assisted_done">Account created</h3>
+          <p data-i18n="reg_assisted_tell">Give these to the new member. They sign in with the Private ID and the PIN they chose.</p>
+          <div class="qm-rv-ids">
+            <p><small data-i18n="private_id">Private ID</small><code id="review-private-id"></code><button type="button" class="qm-rv-edit" id="review-copy-private-btn" data-i18n="reg_copy">Copy</button></p>
+            <p><small data-i18n="account_id">Account ID</small><code id="review-account-id"></code><button type="button" class="qm-rv-edit" id="review-copy-account-btn" data-i18n="reg_copy">Copy</button></p>
+          </div>
+          <button type="button" class="qm-flow-btn" id="review-go-dashboard-btn" data-i18n="reg_register_another">Register another member</button>
         </div>
       </div>
     </section>
 
+    <!-- "Is this you?" -- POST /api/auth/register answers 409 duplicate_identity when an account
+         with the same name and birth date already exists. Recover it, or confirm this is a
+         different person and send again with confirm_new_account_despite_duplicate. -->
+    <dialog class="qm-dup" id="dup-dialog" aria-labelledby="dup-title">
+      <h3 id="dup-title" data-i18n="reg_dup_title">Is this you?</h3>
+      <p id="dup-text" data-i18n="reg_dup_text">Someone with the same name and date of birth already has a Qumanity account. If it's you, recover that account instead of making a second one.</p>
+      <div class="qm-dup-actions">
+        <a class="qm-flow-btn" id="dup-recover" href="/recover-id" data-i18n="reg_dup_recover">Yes, recover my account</a>
+        <button type="button" class="qm-flow-back qm-dup-new" id="dup-new" data-i18n="reg_dup_new">No, I'm a different person</button>
+      </div>
+    </dialog>
+
   </main>
 
-  <footer class="qm-footer">
-    <p>Registration is open worldwide. A present location in the Indian Sub-continent additionally unlocks a Public Account.</p>
-    <p><a href="https://github.com/sitaram-box/qumanity-web" style="color:inherit">Licensed under AGPL-3.0</a></p>
+  <footer class="qm-footer qm-reg-foot">
+    <p><a href="https://github.com/sitaram-box/qumanity-web">Licensed under AGPL-3.0</a></p>
   </footer>
 
-  <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
-  <script src="https://unpkg.com/earcut@2.2.4/dist/earcut.min.js"></script>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <script src="{{ url_for('static', filename='js/subcontinent.js') }}"></script>
-  <script src="{{ url_for('static', filename='js/earth-globe.js') }}"></script>
-  <script src="{{ url_for('static', filename='js/india_map.js') }}"></script>
-  <script src="{{ url_for('static', filename='js/subcontinent_map.js') }}"></script>
-  <script src="{{ url_for('static', filename='js/searchable_select.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/register_combobox.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/register_map.js') }}"></script>
   <script src="{{ url_for('static', filename='js/time_picker.js') }}"></script>
   <script src="{{ url_for('static', filename='js/register.js') }}"></script>
   <script src="{{ url_for('static', filename='js/logo_nav.js') }}"></script>
