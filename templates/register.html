@@ -3,7 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Qumanity — Register</title>
+  <title>Create your account · Qumanity</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&display=swap" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
   <link rel="stylesheet" href="{{ url_for('static', filename='css/register.css') }}" />
@@ -13,168 +16,127 @@
        only -- see cosmic.css's own header comment. The form's own action/method/field names/
        validation/consent logic below are completely untouched by this stylesheet. -->
   <link rel="stylesheet" href="{{ url_for('static', filename='css/cosmic.css') }}" />
+  <!-- Registration redesign (2026-12-02): the new top bar, stepper and form components. Loaded
+       after cosmic.css; every rule is scoped to body.qm-cosmic-register or the step screens. -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/register_flow.css') }}" />
   <link rel="icon" type="image/svg+xml" href="{{ static_versioned('images/logo-qumanity-icon.svg') }}" />
 </head>
 <body class="qm-cosmic-register" data-logo-nav="confirm-exit" data-allow-provisional-locations="{{ 'true' if allow_provisional_locations else 'false' }}">
-  <header class="qm-header">
-    <a href="{{ logo_href }}" style="display:contents">
-      <img class="qm-logo" src="{{ static_versioned('images/logo-qumanity-sm.svg') }}" alt="Qumanity" />
-    </a>
-    <div class="qm-header-text">
-      <h1>Register</h1>
-      <p>Membership is open to everyone on Earth. A present location in the Indian Sub-continent additionally unlocks a Public Account.</p>
-    </div>
+  <!-- Registration redesign, commit 1 (2026-12-02): dark top bar with the lockup logo and a
+       "Sign in" link -- the old light header, page title and slogan are gone. The logo keeps
+       logo_nav.js's "Leave registration?" confirmation via data-logo-nav on <body>. -->
+  <header class="qm-reg-top">
+    <a class="qm-reg-brand" href="{{ logo_href }}"><img class="qm-logo" src="{{ static_versioned('images/logo-qumanity-lockup-dark.svg') }}" alt="Qumanity" /></a>
+    <p class="qm-reg-top-signin"><span data-i18n="reg_already_member">Already a member?</span> <a href="{{ url_for('index') }}#hm-signin-slot" data-i18n="login">Sign in</a></p>
   </header>
 
-  <nav class="qm-steps" id="qm-steps">
-    <div class="qm-step is-active" data-step="private">
-      <span class="qm-step-index">1</span><span class="qm-step-label">Private Account</span>
-    </div>
-    <div class="qm-step" data-step="global">
-      <span class="qm-step-index">2</span><span class="qm-step-label">Global Account</span>
-    </div>
-    <div class="qm-step" data-step="public">
-      <span class="qm-step-index">3</span><span class="qm-step-label">Public Account</span>
-    </div>
-    <div class="qm-step" data-step="review">
-      <span class="qm-step-index">4</span><span class="qm-step-label">Review &amp; Submit</span>
-    </div>
+  <!-- Four fixed steps. "Your places" covers both location screens (screen-global and
+       screen-public) until commit 2 merges them into one; register.js maps each screen to its
+       stepper item (STEPPER_FOR). -->
+  <nav class="qm-stepper" id="qm-steps" aria-label="Registration progress">
+    <ol>
+      <li class="qm-stepper-item is-active" data-step="about"><span class="qm-stepper-bar"></span><span class="qm-stepper-label"><b><span class="qm-stepper-num">1</span> <span data-i18n="reg_step_about">About you</span></b><small data-i18n="reg_step_about_hint">Name, birth</small></span></li>
+      <li class="qm-stepper-item" data-step="places"><span class="qm-stepper-bar"></span><span class="qm-stepper-label"><b><span class="qm-stepper-num">2</span> <span data-i18n="reg_step_places">Your places</span></b><small data-i18n="reg_step_places_hint">Born in, live in</small></span></li>
+      <li class="qm-stepper-item" data-step="signin"><span class="qm-stepper-bar"></span><span class="qm-stepper-label"><b><span class="qm-stepper-num">3</span> <span data-i18n="reg_step_signin">Sign-in</span></b><small data-i18n="reg_step_signin_hint">PIN, contact</small></span></li>
+      <li class="qm-stepper-item" data-step="review"><span class="qm-stepper-bar"></span><span class="qm-stepper-label"><b><span class="qm-stepper-num">4</span> <span data-i18n="reg_step_review">Review</span></b><small data-i18n="reg_step_review_hint">Check and create</small></span></li>
+    </ol>
+    <p class="qm-stepper-compact" aria-hidden="true"><span id="qm-stepper-compact-text">Step 1 of 4 · About you</span></p>
   </nav>
 
   <main class="qm-register-main">
 
-    <!-- Step 1: Private Account -->
-    <section class="qm-screen is-active" id="screen-private">
-      <div class="qm-intro-card">
-        <h2 style="margin:0 0 6px;">Welcome to Qumanity! 🚀</h2>
-        <p>Create your private account to begin your journey. Your Private ID will be your permanent identity on Qumanity.</p>
-      </div>
+    <!-- Step 1: About you (was the left half of "Private Account"). Field ids are unchanged so
+         register.js's validation, draft-saving and payload code keep working. -->
+    <section class="qm-screen qm-flow-screen is-active" id="screen-private">
+      <form id="private-form" class="qm-flow-form" novalidate>
+        <h2 class="qm-flow-title" data-i18n="reg_about_title">Create your account</h2>
+        <p class="qm-flow-sub" data-i18n="reg_about_sub">Your birth details set your Private ID, so enter them exactly.</p>
 
-      <form id="private-form" class="qm-form" novalidate>
-        <div class="qm-private-columns">
-          <div class="qm-private-col">
-            <h3 class="qm-form-section-title">✏️ Personal Details</h3>
-            <div class="qm-row2">
-              <label class="qm-field"><span>👤 First Name<span class="req-star">*</span></span><input type="text" id="field-first-name" required minlength="2" autocomplete="given-name" placeholder="e.g. Asha" /></label>
-              <!-- Sits between First and Last in the DOM so revealing it (the checkbox below)
-                   needs no reordering -- just an unhide, same grid row as both (2026-11-01). -->
-              <label class="qm-field" id="field-middle-name-wrap" hidden><span>👤 Middle Name</span><input type="text" id="field-middle-name" autocomplete="additional-name" placeholder="e.g. Kumar" /></label>
-              <label class="qm-field"><span>👤 Last Name<span class="req-star">*</span></span><input type="text" id="field-last-name" required minlength="2" autocomplete="family-name" placeholder="e.g. Kumar" /></label>
+        <p class="qm-flow-summary" id="private-form-error" role="alert" hidden></p>
+
+        <div class="qm-flow-card">
+          <div class="qm-f-row">
+            <div class="qm-f">
+              <label class="qm-f-label" for="field-first-name" data-i18n="reg_first_name">First name</label>
+              <div class="qm-f-box"><svg class="qm-f-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6"/></svg><input class="qm-input" type="text" id="field-first-name" required minlength="2" autocomplete="given-name" /></div>
+              <p class="qm-f-error" hidden></p>
+            </div>
+            <!-- Sits between First and Last in the DOM so revealing it (the checkbox below)
+                 needs no reordering -- just an unhide (2026-11-01). -->
+            <div class="qm-f" id="field-middle-name-wrap" hidden>
+              <label class="qm-f-label" for="field-middle-name" data-i18n="reg_middle_name">Middle name</label>
+              <div class="qm-f-box"><input class="qm-input" type="text" id="field-middle-name" autocomplete="additional-name" /></div>
+            </div>
+            <div class="qm-f">
+              <label class="qm-f-label" for="field-last-name" data-i18n="reg_last_name">Last name</label>
+              <div class="qm-f-box"><input class="qm-input" type="text" id="field-last-name" required minlength="2" autocomplete="family-name" /></div>
+              <p class="qm-f-error" hidden></p>
+            </div>
+          </div>
+          <label class="qm-check"><input type="checkbox" id="field-has-middle-name" /><span data-i18n="reg_add_middle">Add a middle name</span></label>
+
+          <div class="qm-f" id="gender-field">
+            <span class="qm-f-label" id="gender-label" data-i18n="reg_gender">Gender</span>
+            <div class="qm-seg" id="gender-group" role="radiogroup" aria-labelledby="gender-label">
+              <button type="button" class="qm-seg-btn" role="radio" aria-checked="false" data-gender="male" data-i18n="reg_gender_male">Male</button>
+              <button type="button" class="qm-seg-btn" role="radio" aria-checked="false" data-gender="female" data-i18n="reg_gender_female">Female</button>
+              <button type="button" class="qm-seg-btn" role="radio" aria-checked="false" data-gender="both" data-i18n="reg_gender_third">Third gender</button>
+            </div>
+            <input type="hidden" id="field-gender" required />
+            <p class="qm-f-error" hidden></p>
+          </div>
+
+          <div class="qm-f-row qm-f-row-birth">
+            <div class="qm-f" id="dob-field">
+              <span class="qm-f-label" id="dob-label" data-i18n="reg_dob">Date of birth</span>
+              <div class="qm-dob" role="group" aria-labelledby="dob-label">
+                <select class="qm-input" id="field-dob-day" aria-label="Day"><option value="">Day</option></select>
+                <select class="qm-input" id="field-dob-month" aria-label="Month"><option value="">Month</option></select>
+                <select class="qm-input" id="field-dob-year" aria-label="Year"><option value="">Year</option></select>
+              </div>
+              <input type="hidden" id="field-dob" required />
+              <p class="qm-f-error" hidden></p>
             </div>
 
-            <label class="qm-tob-unknown-check">
-              <input type="checkbox" id="field-has-middle-name" />
-              <span>I have a middle name</span>
-            </label>
-
-            <div class="qm-field">
-              <span>⚧️ Gender<span class="req-star">*</span></span>
-              <div class="qm-gender-group" id="gender-group">
-                <button type="button" class="qm-gender-btn" data-gender="male">👨<span>Male</span></button>
-                <button type="button" class="qm-gender-btn" data-gender="female">👩<span>Female</span></button>
-                <button type="button" class="qm-gender-btn" data-gender="both">⚧️<span>Third gender</span></button>
+            <div class="qm-f" id="tob-field">
+              <label class="qm-f-label" for="field-tob-display"><span data-i18n="reg_tob">Time of birth</span> <em data-i18n="reg_if_known">if known</em></label>
+              <div class="qm-f-box qm-f-box-btn">
+                <input class="qm-input" type="text" id="field-tob-display" readonly placeholder="hh : mm" autocomplete="off" />
+                <button type="button" class="qm-f-iconbtn" id="field-tob-btn" title="Pick time on a clock" aria-label="Pick time on a clock"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></button>
               </div>
-              <input type="hidden" id="field-gender" required />
+              <input type="hidden" id="field-tob" />
+              <p class="qm-f-error" hidden></p>
             </div>
+          </div>
+          <label class="qm-check"><input type="checkbox" id="field-tob-unknown" /><span data-i18n="reg_tob_unknown">I don't know my exact birth time</span></label>
 
-            <div class="qm-row2 qm-row-dobtob">
-              <div class="qm-field qm-dob-field">
-                <span>📅 Date of Birth<span class="req-star">*</span></span>
-                <div class="qm-dob-row">
-                  <select id="field-dob-day" aria-label="Day"><option value="">Day</option></select>
-                  <select id="field-dob-month" aria-label="Month"><option value="">Month</option></select>
-                  <select id="field-dob-year" aria-label="Year"><option value="">Year</option></select>
-                  <button type="button" class="qm-dob-calendar-btn" id="field-dob-calendar-btn" title="Pick from calendar" aria-label="Pick date from calendar">📅</button>
-                  <input type="date" id="field-dob-native" class="qm-dob-native" tabindex="-1" aria-hidden="true" />
-                </div>
-                <input type="hidden" id="field-dob" required />
-              </div>
-
-              <div class="qm-field qm-tob-field" id="tob-field">
-                <span>🕒 Time of Birth</span>
-                <div class="qm-tob-row">
-                  <input type="text" id="field-tob-display" readonly placeholder="Select time — hour, minute, AM/PM" autocomplete="off" aria-label="Time of birth" />
-                  <button type="button" class="qm-dob-calendar-btn" id="field-tob-btn" title="Pick time on a clock" aria-label="Pick time on a clock">🕒</button>
-                </div>
-                <input type="hidden" id="field-tob" />
-                <label class="qm-tob-unknown-check">
-                  <input type="checkbox" id="field-tob-unknown" />
-                  <span>I don't remember my exact birth time</span>
-                </label>
-              </div>
-            </div>
-
-            <label class="qm-field"><span>🕉️ Spiritual Path <small class="pv-hint">optional</small></span>
-              <select id="field-religion" aria-label="Spiritual path">
-                <option value="">Prefer not to answer now…</option>
+          <div class="qm-f qm-f-optional">
+            <label class="qm-f-label" for="field-religion"><span data-i18n="reg_spiritual_path">Spiritual path</span> <em data-i18n="reg_optional">optional</em></label>
+            <div class="qm-f-box">
+              <select class="qm-input" id="field-religion">
+                <option value="" data-i18n="reg_religion_none">Prefer not to answer now</option>
                 <option value="hindu">Hindu</option>
                 <option value="christian">Christian</option>
                 <option value="muslim">Muslim</option>
                 <option value="sikh">Sikh</option>
                 <option value="buddhist">Buddhist</option>
                 <option value="jain">Jain</option>
-                <option value="other">Other</option>
-                <option value="prefer_not_to_say">Prefer not to say</option>
+                <option value="other" data-i18n="reg_religion_other">Other</option>
+                <option value="prefer_not_to_say" data-i18n="reg_religion_prefer_not">Prefer not to say</option>
               </select>
-              <small class="pv-hint pv-hintline">Kept private to your own account. This is a one-time choice — once saved, changing it later needs an Admin Panel request.</small>
-            </label>
-          </div>
-
-          <div class="qm-private-col">
-            <h3 class="qm-form-section-title">🔐 Security</h3>
-            <div class="qm-row2">
-              <label class="qm-field"><span>📧 Email</span><input type="email" id="field-email" autocomplete="email" placeholder="e.g. asha@example.com (Optional)" /></label>
-              <label class="qm-field"><span>📱 Phone</span><input type="text" id="field-phone" autocomplete="tel" placeholder="e.g. 9876543210 (Optional)" /></label>
             </div>
-            <div class="qm-row2">
-              <label class="qm-field"><span>🔑 Choose a 5-character PIN<span class="req-star">*</span></span>
-                <div class="qm-pin-input-wrap">
-                  <input type="password" id="field-password" required pattern="(?=.*[A-Za-z0-9])[A-Za-z0-9!@#$%^&amp;*()_+\-=\[\]{}|;:'&quot;,.&lt;&gt;/?]{5}" maxlength="5" autocomplete="new-password" placeholder="5 characters" />
-                  <button type="button" class="qm-pin-eye-btn" data-target="field-password" aria-label="Show PIN">👁️</button>
-                </div>
-              </label>
-              <label class="qm-field"><span>✅ Confirm PIN<span class="req-star">*</span></span>
-                <div class="qm-pin-input-wrap">
-                  <input type="password" id="field-password-confirm" required pattern="(?=.*[A-Za-z0-9])[A-Za-z0-9!@#$%^&amp;*()_+\-=\[\]{}|;:'&quot;,.&lt;&gt;/?]{5}" maxlength="5" autocomplete="new-password" placeholder="5 characters" />
-                  <button type="button" class="qm-pin-eye-btn" data-target="field-password-confirm" aria-label="Show PIN">👁️</button>
-                </div>
-              </label>
-            </div>
-            <p class="qm-pin-hint">5 characters — numbers, letters, or a mix. Not all special characters.</p>
-            <p class="qm-timeline-note">⚠️ You sign in with your 9-digit Private ID (shown after registration) and this PIN. We cannot recover a lost PIN.</p>
-            {% if test_pin %}
-            <button type="button" class="qm-btn qm-btn-ghost qm-test-pw" id="use-test-password" data-pw="{{ test_pin }}">🔑 Use test PIN</button>
-            {% endif %}
-
-            <label class="qm-field" id="field-referred-by-wrap"><span>🔗 Referred By (Public ID)</span>
-              <!-- 2026-10-28: list= wires this plain text input to the browser's own native
-                   autocomplete UI -- static/js/register.js fills #field-referred-by-suggestions
-                   with up to 8 matching codes (GET /api/public-ids/suggest) once 6+ digits are
-                   typed; no custom dropdown component needed. -->
-              <input type="text" id="field-referred-by" maxlength="20" value="{{ own_public_id or '' }}"
-                     placeholder="12-digit Public ID (Optional)" list="field-referred-by-suggestions" autocomplete="off" />
-              <datalist id="field-referred-by-suggestions"></datalist>
-            </label>
-            <p class="qm-pin-hint" id="field-referred-by-hint">Leave blank if registering without a referrer.</p>
+            <p class="qm-f-note"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span data-i18n="reg_religion_lock">Private to you. Once saved, it can only be changed through an Admin request.</span></p>
           </div>
-
-          <aside class="qm-why-note">
-            <p><strong>📋 Why this matters</strong></p>
-            <ul>
-              <li>Your Private ID is generated from your birth details and location</li>
-              <li>Your zodiac and element come from your birth date and time</li>
-              <li>The Private ID can't be changed — it's your permanent identity</li>
-            </ul>
-          </aside>
         </div>
 
         {% if helper %}
-        <p class="qm-timeline-note qm-registered-by">🧑‍🤝‍🧑 You are being registered by: <strong>{{ helper.name }}</strong> <small>(Account ID: {{ helper.account_id }})</small></p>
+        <p class="qm-assist-bar qm-registered-by"><span data-i18n="reg_registered_by">You are being registered by:</span> <strong>{{ helper.name }}</strong> <small>(Account ID: {{ helper.account_id }})</small></p>
         {% endif %}
 
-        <p class="qm-summary-error" id="private-form-error" hidden></p>
-        <p class="qm-consent-line">By continuing, you agree to Qumanity's <a href="{{ url_for('privacy_policy') }}" target="_blank" rel="noopener">Privacy Policy</a> and <a href="{{ url_for('terms_of_service') }}" target="_blank" rel="noopener">Terms of Service</a>.</p>
-        <button type="submit" class="qm-btn qm-btn-primary qm-btn-lg qm-form-submit">Next →</button>
+        <p class="qm-flow-consent"><span data-i18n="reg_consent">By continuing, you agree to Qumanity's</span> <a href="{{ url_for('privacy_policy') }}" target="_blank" rel="noopener" data-i18n="reg_privacy">Privacy Policy</a> <span data-i18n="reg_and">and</span> <a href="{{ url_for('terms_of_service') }}" target="_blank" rel="noopener" data-i18n="reg_terms">Terms of Service</a>.</p>
+        <div class="qm-flow-actions">
+          <button type="submit" class="qm-flow-btn" data-i18n="reg_continue">Continue</button>
+        </div>
       </form>
     </section>
 
@@ -361,6 +323,66 @@
         <button type="button" class="qm-btn qm-btn-ghost" id="public-back-btn">← Back</button>
         <button type="button" class="qm-btn qm-btn-primary" id="public-next-btn" disabled>Next →</button>
       </div>
+    </section>
+
+    <!-- Step 3: Sign-in (was the right half of "Private Account"). Comes after the location
+         screens so the "about me" questions come first and the secret comes last, right before
+         Review. Field ids are unchanged. -->
+    <section class="qm-screen qm-flow-screen" id="screen-signin">
+      <form id="signin-form" class="qm-flow-form" novalidate>
+        <h2 class="qm-flow-title" data-i18n="reg_signin_title">Choose your PIN</h2>
+        <p class="qm-flow-sub" data-i18n="reg_signin_sub">You'll sign in with your 9-digit Private ID (shown at the end) and this PIN.</p>
+
+        <p class="qm-flow-summary" id="signin-form-error" role="alert" hidden></p>
+
+        <div class="qm-flow-card">
+          <div class="qm-f-row">
+            <div class="qm-f">
+              <label class="qm-f-label" for="field-password" data-i18n="reg_pin">5-character PIN</label>
+              <div class="qm-f-box qm-f-box-btn"><svg class="qm-f-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><input class="qm-input" type="password" id="field-password" required pattern="(?=.*[A-Za-z0-9])[A-Za-z0-9!@#$%^&amp;*()_+\-=\[\]{}|;:'&quot;,.&lt;&gt;/?]{5}" maxlength="5" autocomplete="new-password" /><button type="button" class="qm-f-iconbtn qm-pin-eye-btn" data-target="field-password" aria-label="Show PIN" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+              <p class="qm-f-error" hidden></p>
+            </div>
+            <div class="qm-f">
+              <label class="qm-f-label" for="field-password-confirm" data-i18n="reg_pin_again">Type it again</label>
+              <div class="qm-f-box qm-f-box-btn"><input class="qm-input" type="password" id="field-password-confirm" required maxlength="5" autocomplete="new-password" /><button type="button" class="qm-f-iconbtn qm-pin-eye-btn" data-target="field-password-confirm" aria-label="Show PIN" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+              <p class="qm-f-ok" id="pin-match-note" hidden data-i18n="reg_pin_match">PINs match</p>
+              <p class="qm-f-error" hidden></p>
+            </div>
+          </div>
+          <p class="qm-f-hint" data-i18n="reg_pin_hint">Letters, numbers or a mix (not only symbols). We can't recover a lost PIN.</p>
+          {% if test_pin %}
+          <button type="button" class="qm-flow-link qm-test-pw" id="use-test-password" data-pw="{{ test_pin }}">Use test PIN</button>
+          {% endif %}
+
+          <div class="qm-f-row">
+            <div class="qm-f">
+              <label class="qm-f-label" for="field-email"><span data-i18n="reg_email">Email</span> <em data-i18n="reg_optional">optional</em></label>
+              <div class="qm-f-box"><svg class="qm-f-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><input class="qm-input" type="email" id="field-email" autocomplete="email" inputmode="email" /></div>
+              <p class="qm-f-error" hidden></p>
+            </div>
+            <div class="qm-f">
+              <label class="qm-f-label" for="field-phone"><span data-i18n="reg_phone">Phone</span> <em data-i18n="reg_optional">optional</em></label>
+              <div class="qm-f-box"><svg class="qm-f-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg><input class="qm-input" type="tel" id="field-phone" autocomplete="tel" inputmode="tel" /></div>
+            </div>
+          </div>
+
+          <div class="qm-f" id="field-referred-by-wrap">
+            <label class="qm-f-label" for="field-referred-by"><span data-i18n="reg_referred_by">Referred by</span> <em data-i18n="reg_referred_by_hint">optional, 12-digit Public ID</em></label>
+            <!-- 2026-10-28: list= wires this plain text input to the browser's own native
+                 autocomplete UI -- static/js/register.js fills #field-referred-by-suggestions
+                 with up to 8 matching codes (GET /api/public-ids/suggest) once 6+ digits are
+                 typed; no custom dropdown component needed. -->
+            <div class="qm-f-box"><svg class="qm-f-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><input class="qm-input" type="text" id="field-referred-by" maxlength="20" value="{{ own_public_id or '' }}" inputmode="numeric" list="field-referred-by-suggestions" autocomplete="off" /></div>
+            <datalist id="field-referred-by-suggestions"></datalist>
+            <p class="qm-f-hint" id="field-referred-by-hint" data-i18n="reg_referred_by_blank">Leave blank if nobody referred you.</p>
+          </div>
+        </div>
+
+        <div class="qm-flow-actions">
+          <button type="button" class="qm-flow-back" id="signin-back-btn" data-i18n="reg_back">Back</button>
+          <button type="submit" class="qm-flow-btn" data-i18n="reg_to_review">Review</button>
+        </div>
+      </form>
     </section>
 
     <!-- Step 4: Review & Submit -->

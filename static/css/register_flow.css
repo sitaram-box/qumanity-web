@@ -1,0 +1,228 @@
+/* register_flow.css -- Registration redesign (2026-12-02), commit 1: the dark top bar, the 4-step
+   stepper, and the field components used by the "About you" and "Sign-in" steps.
+
+   Loaded after register.css and cosmic.css, and only by templates/register.html. Colours come from
+   cosmic.css's tokens (--qm-bg-deep, --qm-accent-saffron, --qm-accent-gold, --qm-text-primary,
+   --qm-text-muted). Input rules are scoped through the step screens' ids so they win over
+   cosmic.css's catch-all `body.qm-cosmic-register input:not(...)` fallback without !important.
+
+   Plan: https://claude.ai/artifact/Pz8S528tErFJNRtwY7KqQK */
+
+/* The page background is painted on <body>; keep <html> dark too so nothing light shows past it. */
+html:has(> body.qm-cosmic-register) { background: var(--qm-bg-deep, #0a0a1a); }
+
+body.qm-cosmic-register {
+  --rf-panel: rgba(21, 21, 58, 0.72);
+  --rf-line: rgba(245, 245, 220, 0.14);
+  --rf-line-strong: rgba(245, 245, 220, 0.24);
+  --rf-field: rgba(10, 10, 26, 0.6);
+  --rf-ok: #3ecf8e;
+  --rf-bad: #ff7a7a;
+  --rf-display: "Fraunces", "Iowan Old Style", Georgia, serif;
+  --rf-body: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-family: var(--rf-body);
+}
+
+/* ---------- Top bar ---------- */
+.qm-reg-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px max(4vw, 16px);
+  background: rgba(10, 10, 26, 0.92);
+  border-bottom: 1px solid var(--qm-cosmic-border-soft);
+}
+.qm-reg-brand { display: inline-flex; align-items: center; line-height: 0; }
+.qm-reg-top .qm-logo { height: 40px; width: auto; filter: none; }
+.qm-reg-top-signin { margin: 0; font-size: 0.92rem; color: var(--qm-text-muted); text-align: right; }
+.qm-reg-top-signin a { color: var(--qm-accent-gold); font-weight: 600; text-decoration: none; margin-left: 4px; white-space: nowrap; }
+.qm-reg-top-signin a:hover { text-decoration: underline; }
+
+/* ---------- Stepper ---------- */
+.qm-stepper { max-width: 880px; margin: 0 auto; padding: 22px max(4vw, 16px) 6px; }
+.qm-stepper ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.qm-stepper-item { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.qm-stepper-item.is-reachable { cursor: pointer; }
+.qm-stepper-bar { display: block; height: 4px; border-radius: 4px; background: rgba(245, 245, 220, 0.12); transition: background 0.25s; }
+.qm-stepper-item.is-active .qm-stepper-bar { background: linear-gradient(90deg, var(--qm-accent-saffron), var(--qm-accent-gold)); }
+.qm-stepper-item.is-done .qm-stepper-bar { background: var(--rf-ok); }
+.qm-stepper-label { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.qm-stepper-label b { font-weight: 500; font-size: 0.88rem; color: var(--qm-text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.qm-stepper-label small { font-size: 0.75rem; color: rgba(160, 160, 176, 0.75); }
+.qm-stepper-item.is-active .qm-stepper-label b { color: var(--qm-text-primary); font-weight: 650; }
+.qm-stepper-item.is-done .qm-stepper-label b { color: var(--qm-text-primary); }
+.qm-stepper-item.is-done .qm-stepper-num { font-size: 0; }
+.qm-stepper-item.is-done .qm-stepper-num::before { content: "\2713"; font-size: 0.88rem; color: var(--rf-ok); }
+.qm-stepper-item.is-reachable:hover .qm-stepper-label b { color: var(--qm-accent-gold); }
+.qm-stepper-compact { display: none; margin: 8px 0 0; font-size: 0.85rem; color: var(--qm-text-muted); }
+
+/* Assisted sign-up ("registering for someone else") -- one slim bar under the stepper. */
+.qm-assist-bar {
+  max-width: 880px;
+  margin: 10px auto 0;
+  padding: 9px 14px;
+  border-radius: 10px;
+  background: rgba(212, 175, 55, 0.1);
+  border: 1px solid var(--qm-cosmic-border);
+  color: var(--qm-text-primary);
+  font-size: 0.88rem;
+}
+.qm-stepper + .qm-assist-bar { width: calc(100% - 2 * max(4vw, 16px)); }
+
+/* ---------- Step screens (About you, Sign-in) ---------- */
+.qm-flow-form { max-width: 600px; margin: 0 auto; padding-top: 18px; }
+#screen-private h2.qm-flow-title,
+#screen-signin h2.qm-flow-title {
+  font-family: var(--rf-display);
+  font-weight: 600;
+  font-size: clamp(1.6rem, 3.4vw, 2rem);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  color: var(--qm-text-primary);
+  margin: 6px 0 6px;
+}
+.qm-flow-sub { margin: 0 0 18px; color: var(--qm-text-muted); font-size: 0.98rem; }
+.qm-flow-summary {
+  margin: 0 0 14px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 122, 122, 0.45);
+  background: rgba(255, 122, 122, 0.08);
+  color: #ffc2c2;
+  font-size: 0.92rem;
+}
+.qm-flow-card {
+  background: var(--rf-panel);
+  border: 1px solid var(--rf-line);
+  border-radius: 16px;
+  padding: 22px 22px 8px;
+}
+
+/* A field: label above, box, then hint / error / ok line. */
+.qm-f { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; min-width: 0; }
+.qm-f[hidden] { display: none; }
+.qm-f-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 14px; }
+.qm-f-row:has(> #field-middle-name-wrap:not([hidden])) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.qm-f-row-birth { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
+.qm-f-label { font-size: 0.86rem; font-weight: 550; color: var(--qm-text-primary); }
+.qm-f-label em { font-style: normal; font-weight: 400; color: var(--qm-text-muted); }
+.qm-f-box { position: relative; display: flex; align-items: center; }
+.qm-f-icon {
+  position: absolute; left: 13px; width: 17px; height: 17px; pointer-events: none;
+  fill: none; stroke: var(--qm-text-muted); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+}
+:is(#screen-private, #screen-signin) .qm-input {
+  width: 100%;
+  height: 48px;
+  padding: 0 14px;
+  border: 1px solid var(--rf-line-strong);
+  border-radius: 10px;
+  background: var(--rf-field);
+  color: var(--qm-text-primary);
+  font: 400 16px/1.2 var(--rf-body);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+:is(#screen-private, #screen-signin) .qm-f-icon + .qm-input { padding-left: 40px; }
+:is(#screen-private, #screen-signin) .qm-f-box-btn .qm-input { padding-right: 46px; }
+:is(#screen-private, #screen-signin) select.qm-input {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 34px;
+  background-image: linear-gradient(45deg, transparent 50%, var(--qm-text-muted) 50%), linear-gradient(135deg, var(--qm-text-muted) 50%, transparent 50%);
+  background-position: calc(100% - 18px) 21px, calc(100% - 13px) 21px;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+  cursor: pointer;
+}
+:is(#screen-private, #screen-signin) .qm-input:hover { border-color: rgba(245, 245, 220, 0.38); }
+:is(#screen-private, #screen-signin) .qm-input:focus {
+  outline: none;
+  border-color: var(--qm-accent-saffron);
+  box-shadow: 0 0 0 3px rgba(255, 153, 51, 0.2);
+}
+:is(#screen-private, #screen-signin) .qm-input::placeholder { color: rgba(160, 160, 176, 0.7); }
+:is(#screen-private, #screen-signin) .qm-input:disabled { opacity: 0.45; cursor: not-allowed; }
+:is(#screen-private, #screen-signin) .qm-f.is-invalid .qm-input,
+:is(#screen-private, #screen-signin) .qm-f.is-invalid .qm-seg { border-color: var(--rf-bad); }
+.qm-f-error { margin: 0; font-size: 0.82rem; color: var(--rf-bad); }
+.qm-f-ok { margin: 0; font-size: 0.82rem; color: var(--rf-ok); }
+.qm-f-ok::before { content: "\2713  "; }
+.qm-f-hint { margin: -8px 0 16px; font-size: 0.82rem; color: var(--qm-text-muted); }
+.qm-f-note {
+  display: flex; gap: 8px; align-items: flex-start; margin: 2px 0 0; padding: 8px 10px;
+  border-radius: 8px; background: rgba(212, 175, 55, 0.08); font-size: 0.8rem; color: var(--qm-text-muted);
+}
+.qm-f-note svg { flex: none; width: 14px; height: 14px; margin-top: 2px; fill: none; stroke: var(--qm-accent-gold); stroke-width: 1.8; }
+.qm-f-optional { border-top: 1px solid var(--rf-line); padding-top: 16px; }
+
+/* Icon button inside a box (clock picker, PIN show/hide). */
+.qm-f-iconbtn {
+  position: absolute; right: 6px; width: 36px; height: 36px; border: 0; border-radius: 8px;
+  background: transparent; color: var(--qm-text-muted); display: grid; place-items: center; cursor: pointer;
+}
+.qm-f-iconbtn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.qm-f-iconbtn:hover, .qm-f-iconbtn.is-on { color: var(--qm-accent-gold); background: rgba(212, 175, 55, 0.1); }
+.qm-f-iconbtn:focus-visible { outline: 2px solid var(--qm-accent-saffron); outline-offset: 1px; }
+.qm-f-iconbtn:disabled { opacity: 0.4; cursor: not-allowed; }
+#tob-field.is-tob-unknown .qm-f-label { opacity: 0.55; }
+
+/* Choice row (gender). */
+.qm-seg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--rf-line-strong); border-radius: 10px; overflow: hidden; }
+.qm-seg-btn {
+  min-height: 46px; padding: 8px 6px; border: 0; border-right: 1px solid var(--rf-line);
+  background: var(--rf-field); color: var(--qm-text-muted); font: 500 0.95rem var(--rf-body); cursor: pointer;
+}
+.qm-seg-btn:last-child { border-right: 0; }
+.qm-seg-btn:hover { color: var(--qm-text-primary); background: rgba(255, 153, 51, 0.06); }
+.qm-seg-btn.is-active { background: rgba(255, 153, 51, 0.18); color: var(--qm-text-primary); font-weight: 650; box-shadow: inset 0 -2px 0 var(--qm-accent-saffron); }
+.qm-seg-btn:focus-visible { outline: 2px solid var(--qm-accent-saffron); outline-offset: -2px; }
+
+/* Date of birth: three menus. */
+.qm-dob { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr) minmax(0, 1fr); gap: 8px; }
+#screen-private .qm-dob select.qm-input { padding: 0 24px 0 10px; background-position: calc(100% - 15px) 21px, calc(100% - 10px) 21px; }
+
+/* Checkbox lines. */
+.qm-check { display: flex; align-items: center; gap: 9px; margin: -6px 0 16px; font-size: 0.88rem; color: var(--qm-text-muted); cursor: pointer; width: fit-content; }
+.qm-check input { width: 17px; height: 17px; margin: 0; accent-color: var(--qm-accent-saffron); }
+
+/* Buttons and actions. */
+.qm-flow-actions { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 20px; flex-wrap: wrap; }
+.qm-flow-consent { margin: 18px 0 0; font-size: 0.82rem; color: var(--qm-text-muted); }
+.qm-flow-consent a { color: var(--qm-accent-gold); }
+.qm-flow-btn {
+  margin-left: auto;
+  min-height: 48px; padding: 0 30px; border: 0; border-radius: 999px;
+  background: linear-gradient(90deg, #ff9933, #ffb24d); color: #1a0e00;
+  font: 650 1rem var(--rf-body); cursor: pointer; box-shadow: 0 8px 24px rgba(255, 153, 51, 0.22);
+}
+.qm-flow-btn:hover { filter: brightness(1.06); }
+.qm-flow-btn:focus-visible { outline: 2px solid #fff3; outline-offset: 3px; }
+.qm-flow-back, .qm-flow-link {
+  border: 0; background: none; padding: 10px 4px; color: var(--qm-text-muted);
+  font: 500 0.95rem var(--rf-body); cursor: pointer;
+}
+.qm-flow-back::before { content: "\2190  "; }
+.qm-flow-back:hover, .qm-flow-link:hover { color: var(--qm-text-primary); }
+.qm-flow-link { color: var(--qm-accent-gold); padding: 0; margin: -6px 0 16px; }
+
+/* ---------- Phone ---------- */
+@media (max-width: 640px) {
+  .qm-reg-top { padding: 10px 16px; }
+  .qm-reg-top .qm-logo { height: 32px; }
+  .qm-reg-top-signin > span { display: none; }
+  .qm-stepper { padding: 14px 16px 0; }
+  .qm-stepper ol { gap: 4px; }
+  .qm-stepper-label { display: none; }
+  .qm-stepper-compact { display: block; }
+  .qm-f-row,
+  .qm-f-row-birth,
+  .qm-f-row:has(> #field-middle-name-wrap:not([hidden])) { grid-template-columns: minmax(0, 1fr); }
+  .qm-flow-card { padding: 18px 16px 4px; border-radius: 14px; }
+  .qm-flow-actions { position: sticky; bottom: 0; z-index: 5; margin: 16px -16px 0; padding: 12px 84px calc(12px + env(safe-area-inset-bottom, 0px)) 16px; background: rgba(10, 10, 26, 0.96); border-top: 1px solid var(--rf-line); }
+  .qm-flow-btn { flex: 1 1 auto; }
+  /* the right 84px of the bar is left for the floating support button, which sits over it */
+}
+@media (prefers-reduced-motion: reduce) {
+  .qm-stepper-bar, :is(#screen-private, #screen-signin) .qm-input { transition: none; }
+}

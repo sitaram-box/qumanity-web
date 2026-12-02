@@ -1,8 +1,13 @@
 /**
  * register.js — registration wizard orchestration (4 steps).
  *
- * Step 1 (Private Account): personal details + contact info + password —
- * everything /api/auth/register needs is collected up front now.
+ * 2026-12-02 redesign, commit 1: the stepper now reads About you -> Your places -> Sign-in ->
+ * Review. "About you" is screen-private (name, gender, birth date/time, spiritual path);
+ * "Your places" is still the two location screens below (screen-global, then screen-public when
+ * needed) until commit 2 merges them; "Sign-in" is the new screen-signin (PIN, email, phone,
+ * referral), moved out of the old Step 1. Nothing sent to /api/auth/register changed.
+ *
+ * Older notes, still accurate for the location screens:
  * Step 2 (Global Account): Birth Location + Present Location, both on one
  * screen, Continent -> Country dropdowns (worldwide). The map is the Indian
  * Sub-continent as ONE highlighted region (no inner borders, no whole-Earth
@@ -22,7 +27,11 @@
 (function () {
   "use strict";
 
-  var STEP_ORDER = ["private", "global", "public", "review"];
+  var STEP_ORDER = ["private", "global", "public", "signin", "review"];
+  // Which of the 4 stepper items each screen belongs to.
+  var STEPPER_FOR = { private: "about", global: "places", public: "places", signin: "signin", review: "review" };
+  var STEPPER_ORDER = ["about", "places", "signin", "review"];
+  var STEPPER_FIRST_SCREEN = { about: "private", places: "global", signin: "signin", review: "review" };
   var state = {
     currentStep: "private",
     maxStepIndex: 0,
@@ -44,9 +53,32 @@
     private: document.getElementById("screen-private"),
     global: document.getElementById("screen-global"),
     public: document.getElementById("screen-public"),
+    signin: document.getElementById("screen-signin"),
     review: document.getElementById("screen-review"),
   };
-  var stepEls = Array.prototype.slice.call(document.querySelectorAll(".qm-step"));
+  var stepEls = Array.prototype.slice.call(document.querySelectorAll(".qm-stepper-item"));
+
+  // ---- Language (2026-12-02): every new label carries a data-i18n key. A visitor who already
+  // picked a language on the homepage (home_i18n.js, localStorage "qm_home_lang") sees it here
+  // too; any key missing from that language's static/locales/<code>.json keeps its English. ----
+  var T = {};
+  function t(key, fallback) { return (T && T[key]) || fallback; }
+  (function applySavedLanguage() {
+    var lang = "en";
+    try { lang = localStorage.getItem("qm_home_lang") || "en"; } catch (e) {}
+    if (lang === "en") return;
+    fetch("/static/locales/" + lang + ".json")
+      .then(function (r) { if (!r.ok) throw new Error("no locale file"); return r.json(); })
+      .then(function (data) {
+        T = data || {};
+        document.documentElement.setAttribute("lang", lang);
+        Array.prototype.forEach.call(document.querySelectorAll("[data-i18n]"), function (el) {
+          if (T[el.getAttribute("data-i18n")]) el.textContent = T[el.getAttribute("data-i18n")];
+        });
+        updateCompactStepper();
+      })
+      .catch(function () {});
+  })();
 
   // ---- Shared lookups ----
   function findWorldEntry(qmCountryId) {
@@ -108,43 +140,90 @@
     Object.keys(screens).forEach(function (name) {
       screens[name].classList.toggle("is-active", name === stepName);
     });
+    var current = STEPPER_FOR[stepName];
+    var curIdx = STEPPER_ORDER.indexOf(current);
     stepEls.forEach(function (el) {
       var s = el.getAttribute("data-step");
-      var sIdx = STEP_ORDER.indexOf(s);
-      el.classList.toggle("is-active", s === stepName);
-      el.classList.toggle("is-done", sIdx < idx);
+      var sIdx = STEPPER_ORDER.indexOf(s);
+      el.classList.toggle("is-active", s === current);
+      el.classList.toggle("is-done", sIdx < curIdx);
+      el.classList.toggle("is-reachable", STEP_ORDER.indexOf(STEPPER_FIRST_SCREEN[s]) <= state.maxStepIndex && s !== current);
+      if (s === current) el.setAttribute("aria-current", "step"); else el.removeAttribute("aria-current");
     });
+    updateCompactStepper();
 
     if (stepName === "global") enterGlobalStep();
     if (stepName === "public") enterPublicStep();
     if (stepName === "review") renderReview();
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
+  // Phone stepper: "Step 2 of 4 · Your places".
+  function updateCompactStepper() {
+    var el = document.getElementById("qm-stepper-compact-text");
+    var item = document.querySelector(".qm-stepper-item.is-active");
+    if (!el || !item) return;
+    var n = STEPPER_ORDER.indexOf(item.getAttribute("data-step")) + 1;
+    var name = item.querySelector("[data-i18n^='reg_step_']").textContent;
+    el.textContent = t("reg_step_of", "Step {n} of 4").replace("{n}", n) + " · " + name;
+  }
+  // A done step can be reopened by clicking it.
   stepEls.forEach(function (el) {
     el.addEventListener("click", function () {
-      var s = el.getAttribute("data-step");
-      var sIdx = STEP_ORDER.indexOf(s);
-      if (sIdx <= state.maxStepIndex) goToStep(s);
+      var first = STEPPER_FIRST_SCREEN[el.getAttribute("data-step")];
+      if (STEP_ORDER.indexOf(first) <= state.maxStepIndex && STEPPER_FOR[state.currentStep] !== el.getAttribute("data-step")) goToStep(first);
     });
   });
 
   // ==================== Step 1: Private Account ====================
   var privateForm = document.getElementById("private-form");
   var privateFormError = document.getElementById("private-form-error");
+  var signinForm = document.getElementById("signin-form");
+  var signinFormError = document.getElementById("signin-form-error");
 
-  // ---- Combined Date of Birth (Day/Month/Year selects, kept in sync with
-  // a hidden field-dob) + a native date input behind a calendar icon for
-  // people who'd rather pick from a calendar than scroll selects. ----
+  // ---- Field errors (2026-12-02): shown under the field itself, with a red edge on its box;
+  // the summary line at the top only appears when Continue is pressed with problems left. ----
+  function fieldWrap(el) { return el.closest(".qm-f"); }
+  function setFieldError(el, msg) {
+    var wrap = fieldWrap(el);
+    if (!wrap) return;
+    var p = wrap.querySelector(".qm-f-error");
+    wrap.classList.add("is-invalid");
+    if (p) { p.textContent = msg; p.hidden = false; if (!p.id) p.id = (el.id || "f") + "-error"; }
+    var target = wrap.querySelector("input:not([type=hidden]), select, button") || el;
+    target.setAttribute("aria-invalid", "true");
+    if (p) target.setAttribute("aria-describedby", p.id);
+  }
+  function clearFieldError(el) {
+    var wrap = fieldWrap(el);
+    if (!wrap) return;
+    wrap.classList.remove("is-invalid");
+    var p = wrap.querySelector(".qm-f-error");
+    if (p) { p.hidden = true; p.textContent = ""; }
+    Array.prototype.forEach.call(wrap.querySelectorAll("[aria-invalid]"), function (x) { x.removeAttribute("aria-invalid"); });
+  }
+  // Runs every check in `checks` ([element, message-or-null]); shows each problem under its field,
+  // the count at the top, and moves focus to the first problem. Returns true when all pass.
+  function runChecks(checks, summaryEl) {
+    var bad = checks.filter(function (c) { return c[1]; });
+    checks.forEach(function (c) { if (c[1]) setFieldError(c[0], c[1]); else clearFieldError(c[0]); });
+    summaryEl.hidden = !bad.length;
+    if (!bad.length) return true;
+    summaryEl.textContent = bad.length === 1 ? bad[0][1]
+      : t("reg_fix_n", "Please fix the {n} highlighted fields.").replace("{n}", bad.length);
+    var first = fieldWrap(bad[0][0]);
+    var focusable = first && first.querySelector("input:not([type=hidden]), select, button");
+    if (focusable) focusable.focus();
+    return false;
+  }
+
+  // ---- Combined Date of Birth (Day/Month/Year selects, kept in sync with a hidden field-dob). ----
   var dobDaySelect = document.getElementById("field-dob-day");
   var dobMonthSelect = document.getElementById("field-dob-month");
   var dobYearSelect = document.getElementById("field-dob-year");
   var dobHidden = document.getElementById("field-dob");
-  var dobNative = document.getElementById("field-dob-native");
-  var dobCalendarBtn = document.getElementById("field-dob-calendar-btn");
   var MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
   var todayISO = new Date().toISOString().slice(0, 10);
   var currentYear = new Date().getFullYear();
-  dobNative.max = todayISO;
 
   MONTH_NAMES.forEach(function (name, i) {
     var opt = document.createElement("option");
@@ -180,19 +259,8 @@
   dobYearSelect.addEventListener("change", function () { populateDobDays(); syncDobHidden(); });
   dobDaySelect.addEventListener("change", syncDobHidden);
 
-  dobCalendarBtn.addEventListener("click", function () {
-    if (typeof dobNative.showPicker === "function") dobNative.showPicker();
-    else dobNative.focus();
-  });
-  dobNative.addEventListener("change", function () {
-    if (!dobNative.value) return;
-    var parts = dobNative.value.split("-");
-    dobYearSelect.value = parts[0];
-    dobMonthSelect.value = String(parseInt(parts[1], 10));
-    populateDobDays();
-    dobDaySelect.value = String(parseInt(parts[2], 10));
-    syncDobHidden();
-  });
+  // (The calendar button beside the Day/Month/Year menus was dropped in the 2026-12-02 redesign:
+  // three menus are the quickest way to enter a date decades back.)
 
   QMTimePicker.create({
     displayInput: document.getElementById("field-tob-display"),
@@ -213,6 +281,7 @@
     tobDisplay.disabled = unknown;
     tobBtn.disabled = unknown;
     document.getElementById("tob-field").classList.toggle("is-tob-unknown", unknown);
+    if (unknown) clearFieldError(tobDisplay);
     if (unknown) {
       document.getElementById("field-tob").value = "";
       tobDisplay.value = "";
@@ -232,11 +301,15 @@
   });
 
   var genderInput = document.getElementById("field-gender");
-  var genderButtons = Array.prototype.slice.call(document.querySelectorAll(".qm-gender-btn"));
+  var genderButtons = Array.prototype.slice.call(document.querySelectorAll("#gender-group [data-gender]"));
   genderButtons.forEach(function (btn) {
     btn.addEventListener("click", function () {
       genderInput.value = btn.getAttribute("data-gender");
-      genderButtons.forEach(function (b) { b.classList.toggle("is-active", b === btn); });
+      genderButtons.forEach(function (b) {
+        b.classList.toggle("is-active", b === btn);
+        b.setAttribute("aria-checked", b === btn ? "true" : "false");
+      });
+      clearFieldError(genderInput);
     });
   });
 
@@ -269,6 +342,7 @@
   }
   restoreDraft();
   privateForm.addEventListener("input", saveDraft);
+  signinForm.addEventListener("input", saveDraft);
 
   // ---- Referral-ID autocomplete (2026-10-28): native <datalist>, no custom dropdown component --
   // GET /api/public-ids/suggest only ever matches 6+ digits (server-enforced; this debounce is
@@ -299,12 +373,14 @@
     });
   })();
   privateForm.addEventListener("change", saveDraft);
+  signinForm.addEventListener("change", saveDraft);
   genderButtons.forEach(function (b) { b.addEventListener("click", saveDraft); });
 
   var testPwBtn = document.getElementById("use-test-password");
   if (testPwBtn) testPwBtn.addEventListener("click", function () {
     document.getElementById("field-password").value = testPwBtn.getAttribute("data-pw");
     document.getElementById("field-password-confirm").value = testPwBtn.getAttribute("data-pw");
+    updatePinMatch();
   });
 
   // Item 13a: PIN show/hide toggle
@@ -313,7 +389,8 @@
     btn.addEventListener("click", function () {
       var showing = target.type === "text";
       target.type = showing ? "password" : "text";
-      btn.textContent = showing ? "👁️" : "🙈";
+      btn.classList.toggle("is-on", !showing);
+      btn.setAttribute("aria-pressed", showing ? "false" : "true");
       btn.setAttribute("aria-label", showing ? "Show PIN" : "Hide PIN");
     });
   });
@@ -324,80 +401,110 @@
     if (!PIN_RE.test(password)) {
       return {
         valid: false,
-        message: "PIN must be 5 characters. It can include numbers, letters, or special characters — but not all special characters.",
+        message: t("reg_err_pin", "Use exactly 5 characters: letters, numbers or a mix (not only symbols)"),
       };
     }
     return { valid: true, message: "PIN is valid" };
   }
 
+  // ---- About you: checks ----
+  var firstNameEl = document.getElementById("field-first-name");
+  var lastNameEl = document.getElementById("field-last-name");
+  var tobDisplayEl = document.getElementById("field-tob-display");
+  function nameProblem(el) {
+    return el.value.trim().length < 2 ? t("reg_err_name", "Enter at least 2 letters") : null;
+  }
+  function dobProblem() {
+    if (!dobDaySelect.value || !dobMonthSelect.value || !dobYearSelect.value) return t("reg_err_dob", "Choose your day, month and year of birth");
+    if (dobHidden.value > todayISO) return t("reg_err_dob_future", "Date of birth can't be in the future");
+    return null;
+  }
+  function tobProblem() {
+    return (!document.getElementById("field-tob-unknown").checked && !document.getElementById("field-tob").value)
+      ? t("reg_err_tob", "Pick your birth time, or tick “I don't know my exact birth time”") : null;
+  }
+  // Checked when a field is left, but only once it has something in it, so tabbing past an empty
+  // field doesn't flash an error before Continue is pressed.
+  [firstNameEl, lastNameEl].forEach(function (el) {
+    el.addEventListener("blur", function () { if (el.value.trim()) { var m = nameProblem(el); if (m) setFieldError(el, m); else clearFieldError(el); } });
+    el.addEventListener("input", function () { if (fieldWrap(el).classList.contains("is-invalid") && !nameProblem(el)) clearFieldError(el); });
+  });
+  [dobDaySelect, dobMonthSelect, dobYearSelect].forEach(function (el) {
+    el.addEventListener("change", function () { if (!dobProblem()) clearFieldError(dobHidden); });
+  });
+  document.getElementById("field-tob").addEventListener("change", function () { clearFieldError(tobDisplayEl); });
+  tobDisplayEl.addEventListener("change", function () { clearFieldError(tobDisplayEl); });
+
   privateForm.addEventListener("submit", function (e) {
     e.preventDefault();
-    privateFormError.hidden = true;
+    var ok = runChecks([
+      [firstNameEl, nameProblem(firstNameEl)],
+      [lastNameEl, nameProblem(lastNameEl)],
+      [genderInput, genderInput.value ? null : t("reg_err_gender", "Choose a gender")],
+      [dobHidden, dobProblem()],
+      [tobDisplayEl, tobProblem()],
+    ], privateFormError);
+    if (!ok) return;
 
-    var firstName = document.getElementById("field-first-name").value.trim();
-    var middleName = document.getElementById("field-middle-name").value.trim();
-    var lastName = document.getElementById("field-last-name").value.trim();
-    var email = document.getElementById("field-email").value.trim();
-    var password = document.getElementById("field-password").value;
-    var confirmPassword = document.getElementById("field-password-confirm").value;
-
-    if (!genderInput.value) {
-      privateFormError.textContent = "Please select a gender";
-      privateFormError.hidden = false;
-      return;
-    }
-    if (!dobDaySelect.value || !dobMonthSelect.value || !dobYearSelect.value) {
-      privateFormError.textContent = "Please select your full date of birth";
-      privateFormError.hidden = false;
-      return;
-    }
-    var tobUnknown = document.getElementById("field-tob-unknown").checked;
-    if (!tobUnknown && !document.getElementById("field-tob").value) {
-      privateFormError.textContent = "Please select your time of birth on the clock, or check “I don’t remember my exact birth time”";
-      privateFormError.hidden = false;
-      return;
-    }
-    if (dobHidden.value > todayISO) {
-      privateFormError.textContent = "Date of birth cannot be in the future";
-      privateFormError.hidden = false;
-      return;
-    }
-    if (password !== confirmPassword) {
-      privateFormError.textContent = "The two PINs do not match";
-      privateFormError.hidden = false;
-      return;
-    }
-    var check = validatePassword(password);
-    if (!check.valid) {
-      privateFormError.textContent = check.message;
-      privateFormError.hidden = false;
-      return;
-    }
-    if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
-      privateFormError.textContent = "Invalid email address";
-      privateFormError.hidden = false;
-      return;
-    }
-
-    state.form = {
-      name: firstName + " " + lastName,
-      middle_name: middleName,
-      gender: document.getElementById("field-gender").value,
-      dob: document.getElementById("field-dob").value,
+    state.form = Object.assign(state.form || {}, {
+      name: firstNameEl.value.trim() + " " + lastNameEl.value.trim(),
+      middle_name: document.getElementById("field-middle-name").value.trim(),
+      gender: genderInput.value,
+      dob: dobHidden.value,
       tob: document.getElementById("field-tob").value,
-      tobUnknown: tobUnknown,
+      tobUnknown: document.getElementById("field-tob-unknown").checked,
       religion: document.getElementById("field-religion").value,
-      email: email,
-      phone: document.getElementById("field-phone").value.trim(),
-      pin: password,
-      referredByPublicId: document.getElementById("field-referred-by").value.trim(),
-    };
+    });
     state.zodiacPreview = null;
     fetch("/api/zodiac/preview?dob=" + encodeURIComponent(state.form.dob))
       .then(function (r) { return r.json(); })
       .then(function (data) { state.zodiacPreview = data; })
       .catch(function (err) { console.error("Failed to load zodiac preview", err); });
     goToStep("global");
+  });
+
+  // ---- Sign-in: PIN, contact, referral (moved out of the old Step 1, 2026-12-02) ----
+  var pinEl = document.getElementById("field-password");
+  var pinConfirmEl = document.getElementById("field-password-confirm");
+  var emailEl = document.getElementById("field-email");
+  var pinMatchNote = document.getElementById("pin-match-note");
+  function updatePinMatch() {
+    var match = pinEl.value.length === 5 && pinEl.value === pinConfirmEl.value && validatePassword(pinEl.value).valid;
+    pinMatchNote.hidden = !match;
+    if (match) clearFieldError(pinConfirmEl);
+  }
+  pinEl.addEventListener("input", updatePinMatch);
+  pinConfirmEl.addEventListener("input", updatePinMatch);
+  pinEl.addEventListener("blur", function () {
+    if (!pinEl.value) return;
+    var c = validatePassword(pinEl.value);
+    if (c.valid) clearFieldError(pinEl); else setFieldError(pinEl, c.message);
+  });
+  function emailProblem() {
+    var v = emailEl.value.trim();
+    return (v && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) ? t("reg_err_email", "That doesn't look like an email address") : null;
+  }
+  emailEl.addEventListener("blur", function () { var m = emailProblem(); if (m) setFieldError(emailEl, m); else clearFieldError(emailEl); });
+
+  signinForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var pinCheck = validatePassword(pinEl.value);
+    var ok = runChecks([
+      [pinEl, pinCheck.valid ? null : pinCheck.message],
+      [pinConfirmEl, (pinCheck.valid && pinConfirmEl.value !== pinEl.value) ? t("reg_err_pin_match", "The two PINs don't match") : null],
+      [emailEl, emailProblem()],
+    ], signinFormError);
+    if (!ok) return;
+    state.form = Object.assign(state.form || {}, {
+      email: emailEl.value.trim(),
+      phone: document.getElementById("field-phone").value.trim(),
+      pin: pinEl.value,
+      referredByPublicId: document.getElementById("field-referred-by").value.trim(),
+    });
+    goToStep("review");
+  });
+  document.getElementById("signin-back-btn").addEventListener("click", function () {
+    goToStep(needsPublicStep() ? "public" : "global");
   });
 
   // ==================== Step 2: Global Account ====================
@@ -664,7 +771,7 @@
   document.getElementById("global-back-btn").addEventListener("click", function () { goToStep("private"); });
   document.getElementById("global-next-btn").addEventListener("click", function () {
     if (!requireBothLocations()) return;
-    goToStep(needsPublicStep() ? "public" : "review");
+    goToStep(needsPublicStep() ? "public" : "signin");
   });
 
   // ==================== Step 3: Public Account (conditional) ====================
@@ -1337,7 +1444,7 @@
       errorEl.hidden = false;
       return;
     }
-    goToStep("review");
+    goToStep("signin");
   });
 
   // ==================== Step 4: Review & Submit ====================
@@ -1449,7 +1556,7 @@
   }
 
   document.getElementById("review-back-btn").addEventListener("click", function () {
-    goToStep(needsPublicStep() ? "public" : "global");
+    goToStep("signin");
   });
 
   // stopAtState: a birth place carries Zone + State only -- the server rejects anything deeper
@@ -1553,12 +1660,13 @@
     var referredByHint = document.getElementById("field-referred-by-hint");
     if (referredByWrap) referredByWrap.hidden = true;
     if (referredByHint) referredByHint.hidden = true;
+    // A slim gold bar under the stepper (2026-12-02 redesign), on every step.
     var banner = document.createElement("p");
-    banner.className = "qm-timeline-note";
-    banner.style.cssText = "margin:0 0 16px;padding:10px 14px;border-radius:10px;background:rgba(255,153,51,0.12);border:1px solid rgba(255,210,74,0.4);";
-    banner.textContent = "🧑\u200d🤝\u200d🧑 You're registering this account for someone else. Your own Account ID will be their referral, and you'll stay signed in to your own account afterward.";
-    var intro = document.querySelector("#screen-private .qm-intro-card");
-    if (intro) intro.parentNode.insertBefore(banner, intro.nextSibling);
+    banner.className = "qm-assist-bar";
+    banner.setAttribute("data-i18n", "reg_assist_banner");
+    banner.textContent = "You're registering this account for someone else. Your own Account ID will be their referral, and you'll stay signed in to your own account afterward.";
+    var stepper = document.getElementById("qm-steps");
+    if (stepper) stepper.parentNode.insertBefore(banner, stepper.nextSibling);
     var goBtn = document.getElementById("review-go-dashboard-btn");
     if (goBtn) goBtn.textContent = "Register another member →";
   }
