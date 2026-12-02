@@ -320,13 +320,15 @@ viewer_mother_node = next(n for n in viewer_tree["nodes"] if n["name"] == "Viewe
 res = client.get(f"/api/family/person/{viewer_mother_node['id']}/cascade")
 check("Viewer Mother (the actual other founder of viewer's OWN birth unit) correctly IS labeled Mother",
       res.status_code == 200 and res.get_json()["node"]["relationship_to_viewer"] == "Mother")
-# Same root cause as Cascade Mom above: Cascade Grandpa/Grandma are dad's OWN parents in his
-# separate unit, and Cascade Sibling One is dad's child WITH Cascade Mom in that same separate
-# unit -- none of them are reachable from viewer's OWN (never-unified) birth unit, so all three are
-# correctly None here too. Section 7 below covers Grandfather/Sibling labels on a fully-connected
-# fixture instead, where they resolve correctly.
-check("grandpa is correctly NOT labeled Grandfather for viewer (dad's own separate unit, never unified)",
-      cascade["parents"]["father"]["relationship_to_viewer"] is None)
+# Cascade Sibling One is dad's child WITH Cascade Mom in dad's separate, never-unified unit -- the
+# kinship engine only turns back down through the SAME unit it came up through (full blood), so
+# she stays unlabeled, same as Cascade Mom above. Cascade Grandpa is different (2026-12-02, Family
+# Tree overhaul Step 2): he IS the father of the very node that founds viewer's birth unit (dad
+# merged his founder slot onto his own self-node), so the person-level kinship walk correctly
+# reaches him as viewer's paternal grandfather. The old 3-hop bucket walk only found grandparents
+# through the birth unit's husband_parent_group_id column, which was never set here.
+check("grandpa IS labeled Paternal Grandfather for viewer (he is the father of viewer's own father node)",
+      cascade["parents"]["father"]["relationship_to_viewer"] == "Paternal Grandfather")
 check("Cascade Sibling One is correctly NOT labeled Sister for viewer (dad's child WITH Cascade Mom, same separate unit)",
       next(c for c in cascade["children"] if c["name"] == "Cascade Sibling One")["relationship_to_viewer"] is None)
 check("dad (a real, claimed, registered member) has a non-null account_id, never a Private ID/PIN",
@@ -577,12 +579,13 @@ grandparent_side = next(g for g in parents_nbh["parent_groups"] if g["side"] == 
 rel_grandfather_node_id = grandparent_side["husband"]["id"]
 rel_grandmother_node_id = grandparent_side["wife"]["id"]
 status, label = viewer_cascade_label(rel_grandfather_node_id)
-check("Rel Grandfather's relationship_to_viewer is Grandfather", status == 200 and label == "Grandfather")
+check("Rel Grandfather's relationship_to_viewer is Paternal Grandfather (2026-12-02: labels carry the side)",
+      status == 200 and label == "Paternal Grandfather")
 status, label = viewer_cascade_label(rel_grandmother_node_id)
-check("Rel Grandmother's relationship_to_viewer is Grandmother", status == 200 and label == "Grandmother")
+check("Rel Grandmother's relationship_to_viewer is Paternal Grandmother", status == 200 and label == "Paternal Grandmother")
 status, label = viewer_cascade_label(rel_uncle_node_id)
-check("Rel Uncle's relationship_to_viewer is Uncle (shares the grandparent unit's membership with rel_self)",
-      status == 200 and label == "Uncle")
+check("Rel Uncle's relationship_to_viewer is Paternal Uncle (shares the grandparent unit's membership with rel_self)",
+      status == 200 and label == "Paternal Uncle")
 status, label = viewer_cascade_label(rel_brother_node_id)
 check("Rel Brother's relationship_to_viewer is Brother", status == 200 and label == "Brother")
 
@@ -591,7 +594,7 @@ check("Rel Brother's relationship_to_viewer is Brother", status == 200 and label
 # every freshly-founded unit has someone who can manage it even before either slot is a real,
 # claimed user; see create_group()'s own docstring), so these ARE visible via the real endpoint.
 status, label = viewer_cascade_label(rel_cousin_node_id)
-check("Rel Cousin's relationship_to_viewer is Cousin", status == 200 and label == "Cousin")
+check("Rel Cousin's relationship_to_viewer is Paternal Cousin", status == 200 and label == "Paternal Cousin")
 status, label = viewer_cascade_label(rel_nephew_node_id)
 check("Rel Nephew's relationship_to_viewer is Nephew", status == 200 and label == "Nephew")
 

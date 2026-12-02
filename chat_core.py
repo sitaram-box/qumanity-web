@@ -635,17 +635,27 @@ def list_my_conversations(conn, user_id: int) -> list[dict]:
             "member_count": member_count,
         })
 
-    for r in conn.execute(
+    family_rows = conn.execute(
         """SELECT fg.id, fg.name FROM family_group_members m JOIN family_groups fg ON fg.id = m.group_id
            WHERE m.user_id = ? AND m.status = 'approved'""", (user_id,)
-    ):
+    ).fetchall()
+    # 2026-12-02 (Family Tree overhaul Step 2): the viewer-relative unit name ("My Parents",
+    # "Spouse's Parents"...) -- the same one the Family Tree shows -- from ONE kinship walk for the
+    # whole list, never the stored surname-code name.
+    kin = None
+    if family_rows:
+        import family_core
+        import family_kinship
+        kin = family_kinship.kinship_for(conn, user_id)
+    for r in family_rows:
         # No +1 here -- a family unit's two founders ARE their own family_group_members rows (see
         # family_core.py's own schema comment), unlike a personal group's owner.
         member_count = conn.execute(
             "SELECT COUNT(*) FROM family_group_members WHERE group_id = ? AND status = 'approved'", (r["id"],)
         ).fetchone()[0]
+        title = family_core.group_relationship_label(conn, user_id, r["id"], kin) or r["name"]
         out.append({
-            "kind": "family", "id": r["id"], "title": r["name"], "pane": "private",
+            "kind": "family", "id": r["id"], "title": title, "pane": "private",
             "location_id": None, "location_level": None,
             "last_message_at": _last_message_at(conn, "family_group_messages", "group_id", r["id"]), "unread_count": 0,
             "member_count": member_count,
