@@ -3075,6 +3075,22 @@ def api_family_group_tree(group_id):
     return jsonify(tree)
 
 
+@app.route("/api/family/tree/full")
+@login_required
+def api_family_tree_full():
+    # The Full Tree (2026-12-02, Family Tree overhaul Step 3) -- every unit and person the viewer's
+    # kinship walk reaches, with generation/lane/edges for the layout. See
+    # family_core.full_tree_for_viewer(). 404 until the viewer has a family node at all.
+    conn = _family(get_db())
+    try:
+        tree = family_core.full_tree_for_viewer(conn, session["user_id"])
+    finally:
+        conn.close()
+    if tree is None:
+        return jsonify({"error": "Family Timeline not activated"}), 404
+    return jsonify(tree)
+
+
 @app.route("/api/family/node/<int:group_id>/neighborhood")
 @login_required
 def api_family_node_neighborhood(group_id):

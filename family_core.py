@@ -2529,30 +2529,49 @@ def _person_summary(conn, node_id, viewer_user_id, kin=None):
     list looked identical to the client, and a sibling reorder had nothing to persist against.
     dob_approx is the unclaimed-only estimate (see this module's schema comment); never a claimed
     node's real users.dob, which stays as private here as everywhere else _person_summary() already
-    reveals only a computed age_years, never the raw birth date, for a real account."""
+    reveals only a computed age_years, never the raw birth date, for a real account.
+
+    2026-12-02 (Family Tree overhaul Step 3): also returns public_id (claimed only --
+    users.public_id_12, the permanent Q-Card number, see social_core.resolve_public_id()) and
+    `masked`. Extended-tree units are now visible read-only to anyone the kinship walk reaches
+    (see _can_view_group()), so a hide_identity account can appear to a viewer who shares no unit
+    with them: the same masking display_identity() applies everywhere else -- name replaced by
+    their Account ID, picture and Public ID dropped -- unless the viewer shares a unit with that person
+    (_is_member_of_node_group()) or is in their own Family circle (social_core.is_family_member())."""
     if not node_id:
         return None
     row = conn.execute(
         """SELECT fn.id, fn.claimed_user_id, fn.gender AS node_gender, fn.status, fn.is_deceased,
                   fn.approximate_age, fn.birth_order, fn.dob_approx, COALESCE(u.name, fn.display_name) AS name,
-                  u.gender AS user_gender, u.account_id, u.profile_picture IS NOT NULL AS has_picture
+                  u.gender AS user_gender, u.account_id, u.public_id_12, u.hide_identity,
+                  u.profile_picture IS NOT NULL AS has_picture
            FROM family_nodes fn LEFT JOIN users u ON u.id = fn.claimed_user_id WHERE fn.id = ?""",
         (node_id,),
     ).fetchone()
     if not row:
         return None
+    claimed_uid = row["claimed_user_id"]
+    masked = bool(claimed_uid and row["hide_identity"] and claimed_uid != viewer_user_id
+                  and not _is_member_of_node_group(conn, viewer_user_id, node_id)
+                  and not _social().is_family_member(conn, claimed_uid, viewer_user_id))
     age_years, age_is_approx = _node_age(conn, node_id)
     return {
-        "id": row["id"], "name": row["name"],
-        "gender": row["user_gender"] if row["claimed_user_id"] else row["node_gender"],
-        "status": row["status"], "claimed": bool(row["claimed_user_id"]), "is_deceased": bool(row["is_deceased"]),
-        "is_viewer": row["claimed_user_id"] == viewer_user_id,
-        "profile_picture_url": _profile_picture_url(row["claimed_user_id"]) if row["claimed_user_id"] and row["has_picture"] else None,
-        "account_id": row["account_id"] if row["claimed_user_id"] else None,
+        "id": row["id"], "name": row["account_id"] if masked else row["name"], "masked": masked,
+        "gender": row["user_gender"] if claimed_uid else row["node_gender"],
+        "status": row["status"], "claimed": bool(claimed_uid), "is_deceased": bool(row["is_deceased"]),
+        "is_viewer": claimed_uid == viewer_user_id,
+        "profile_picture_url": _profile_picture_url(claimed_uid) if claimed_uid and row["has_picture"] and not masked else None,
+        "account_id": row["account_id"] if claimed_uid else None,
+        "public_id": row["public_id_12"] if claimed_uid and not masked else None,
         "age_years": age_years, "age_is_approx": age_is_approx, "approximate_age": row["approximate_age"],
         "birth_order": row["birth_order"], "dob_approx": row["dob_approx"] if not row["claimed_user_id"] else None,
         "relationship_to_viewer": _relationship_label(conn, viewer_user_id, node_id, kin),
     }
+
+
+def _social():
+    import social_core
+    return social_core
 
 
 def _member_count(conn, group_id: int) -> int:
@@ -2698,28 +2717,37 @@ def _group_brief(conn, group_id, viewer_user_id, kin=None):
         "husband": _person_summary(conn, g["husband_node_id"], viewer_user_id, kin),
         "wife": _person_summary(conn, g["wife_node_id"], viewer_user_id, kin),
         "is_dormant": _group_is_dormant(conn, group_id),
+        "is_member": _is_approved_member(conn, group_id, viewer_user_id),
         "members": _member_count(conn, group_id),
         "recursive_member_count": recursive_member_count(conn, group_id),
         "founder_is_deceased": _founder_is_deceased(conn, group_id),
     }
 
 
+def _can_view_group(conn, viewer_user_id: int, group_id: int, kin) -> tuple[bool, bool]:
+    """(can_view, is_member) for the read-only tree views. An approved member always sees the unit;
+    since 2026-12-02 (Family Tree overhaul Step 3, owner decision) so does anyone whose kinship walk
+    reaches one of its founders -- grandparents, uncles, in-laws -- read-only, with hide_identity
+    masking (see _person_summary()). Chat, the Members list and every mutation stay member/admin-
+    only exactly as before; this widens what the tree can DRAW, nothing else."""
+    is_member = _is_approved_member(conn, group_id, viewer_user_id)
+    return (is_member or kin.unit_label(group_id) is not None), is_member
+
+
 def neighborhood_for_group(conn, viewer_user_id: int, group_id: int):
     """One unit's own immediate neighborhood: the unit itself, its up-to-two parent units, its
     unmarried child-members, and its own child units (its children's marriages, if any). None if
-    the group doesn't exist or the viewer isn't an approved member -- same 404-not-403 convention
-    as tree_for_group()."""
+    the group doesn't exist or the viewer can't see it -- same 404-not-403 convention as
+    tree_for_group(). Since 2026-12-02 a viewer the kinship walk connects to this unit sees it too,
+    read-only (`is_member` False -- see _can_view_group()). This is the Family Tree's Focus mode."""
     group = conn.execute("SELECT * FROM family_groups WHERE id = ?", (group_id,)).fetchone()
     if not group:
         return None
-    member_row = conn.execute(
-        "SELECT is_admin FROM family_group_members WHERE group_id = ? AND user_id = ? AND status = 'approved'",
-        (group_id, viewer_user_id),
-    ).fetchone()
-    if not member_row:
+    kin = _kin(conn, viewer_user_id)  # one kinship walk for every card in this view (2026-12-02)
+    can_view, is_member = _can_view_group(conn, viewer_user_id, group_id, kin)
+    if not can_view:
         return None
 
-    kin = _kin(conn, viewer_user_id)  # one kinship walk for every card in this view (2026-12-02)
     founder_ids = {group["husband_node_id"], group["wife_node_id"]}
     child_group_rows = conn.execute(
         "SELECT id, husband_node_id, wife_node_id FROM family_groups WHERE husband_parent_group_id = ? OR wife_parent_group_id = ?",
@@ -2752,13 +2780,164 @@ def neighborhood_for_group(conn, viewer_user_id: int, group_id: int):
         "husband": _person_summary(conn, group["husband_node_id"], viewer_user_id, kin),
         "wife": _person_summary(conn, group["wife_node_id"], viewer_user_id, kin),
         "is_dormant": _group_is_dormant(conn, group_id),
-        "is_admin": _is_admin_of_group(conn, viewer_user_id, group_id),
+        "is_member": is_member,
+        "is_admin": is_member and _is_admin_of_group(conn, viewer_user_id, group_id),
         "members": _member_count(conn, group_id),
         "recursive_member_count": recursive_member_count(conn, group_id),
         "founder_is_deceased": _founder_is_deceased(conn, group_id),
         "unmarried_children": unmarried_children,
         "parent_groups": parent_groups,
         "child_groups": child_groups,
+    }
+
+
+# ---- The Full Tree (2026-12-02, Family Tree overhaul Step 3): every unit and person the viewer's
+# kinship walk reaches, in ONE response, each tagged with the generation and lane the frontend's
+# layout places it by -- so grandparents on both sides, uncles, cousins and in-laws all show at
+# once instead of one unit's three-row neighborhood at a time. Read-only, same masking as every
+# other tree read (_person_summary()). ----
+
+def _path_generation(path) -> int:
+    """Generations above the viewer (negative = below). Spouse steps don't change generation."""
+    return sum(1 for s in path if s[0] == "P") - sum(1 for s in path if s[0] == "C")
+
+
+def _path_lane(path) -> str:
+    """Which side of the viewer a unit or person hangs off, for the layout's left/right order:
+    'self' (the viewer's own line: parents, siblings, children), 'paternal'/'maternal' (from
+    grandparents up, and everyone down from them: uncles, aunts, cousins), 'spouse' (the spouse's
+    family). From the walk's own path, never from names."""
+    if not path:
+        return "self"
+    if path[0][0] == "S":
+        return "spouse"
+    blood = []
+    for step in path:
+        if step[0] == "S":
+            break
+        blood.append(step)
+    ups = sum(1 for s in blood if s[0] == "P")
+    if ups >= 2 and blood[0][0] == "P":
+        return "paternal" if blood[0][3] == "father" else "maternal"
+    return "self"
+
+
+def full_tree_for_viewer(conn, viewer_user_id: int):
+    """{viewer_node_id, center_group_id, units[], people[], edges[]} for the whole reachable tree,
+    or None if the viewer has no node yet (Family Timeline not activated).
+
+    units[]: every unit with a founder the kinship walk reaches (family_kinship's limits: 4
+      generations up, 3 down, 6 steps). generation = the closest founder's generations above the
+      viewer (the viewer's own unit is 0, parents +1, grandparents +2, children's units -1);
+      lane = see _path_lane(); distance = that founder's path length (the layout places nearer
+      units first). parent_group_ids = each founder's own birth unit when that unit is also in the
+      tree; has_parents says whether each founder has a birth unit at all (False = the "+ Add
+      Father's/Mother's Family" slot). is_member/is_admin say what the viewer may DO there (chat, Members, Leave, add) --
+      seeing it never requires membership.
+    people[]: every plain (non-founder) member of a unit in the tree who doesn't found a unit of
+      their own in the tree -- unmarried children, including the viewer themself when unmarried.
+      parent_group_id is their birth unit; generation is one below it.
+    edges[]: {"from": parent unit, "to": child unit, "kind": "unit", "side": "husband"|"wife"} and
+      {"from": parent unit, "to": person node, "kind": "person"}; "order" = that child's birth order
+      among ALL the parent unit's children, married or not (_sort_people_by_birth()).
+    center_group_id: the viewer's active founded unit, else their birth unit -- the layout's centre.
+    """
+    kin = _kin(conn, viewer_user_id)
+    if not kin.self_node:
+        return None
+    g = kin.g
+    labels = kin.unit_labels()
+    unit_ids = sorted(labels)
+    g.load_unit_members(unit_ids)
+    all_member_ids = {n for gid in unit_ids for n in g.unit_members.get(gid, [])}
+    g.load_nodes(all_member_ids)
+    unit_set = set(unit_ids)
+
+    founders_in_tree = {}
+    for gid in unit_ids:
+        for f in g.founders(gid):
+            if f:
+                founders_in_tree.setdefault(f, []).append(gid)
+
+    def closest_founder_path(gid):
+        best = None
+        h, w = g.founders(gid)
+        for f in (h, w):
+            if f in kin.paths:
+                p = kin.paths[f]
+                key = (len(p), sum(1 for s in p if s[0] == "S"), 0 if f == h else 1)
+                if best is None or key < best[0]:
+                    best = (key, p)
+        return best[1] if best else ()
+
+    viewer_member_of = {r["group_id"] for r in conn.execute(
+        "SELECT group_id FROM family_group_members WHERE user_id = ? AND status = 'approved'", (viewer_user_id,)
+    )}
+
+    units, edges, unit_gen, unit_lane = [], [], {}, {}
+    for gid in unit_ids:
+        u = g.units[gid]
+        path = closest_founder_path(gid)
+        gen = _path_generation(path)
+        unit_gen[gid] = gen
+        unit_lane[gid] = _path_lane(path)
+        parent_ids, has_parents = {}, {}
+        for side, col in (("husband", "husband_node_id"), ("wife", "wife_node_id")):
+            founder = u[col]
+            bu = g.birth_unit(founder) if founder else None
+            has_parents[side] = bool(bu)
+            if bu in unit_set and bu != gid:
+                parent_ids[side] = bu
+                edges.append({"from": bu, "to": gid, "kind": "unit", "side": side})
+        is_member = gid in viewer_member_of
+        rel = kin.relation(path[-1][1]) if path else None
+        units.append({
+            "group_id": gid, "name": labels[gid],
+            "relation": rel["label"] if rel else None,
+            "generation": gen, "lane": unit_lane[gid], "distance": len(path),
+            "marriage_status": u["marriage_status"],
+            "husband": _person_summary(conn, u["husband_node_id"], viewer_user_id, kin),
+            "wife": _person_summary(conn, u["wife_node_id"], viewer_user_id, kin),
+            "parent_group_ids": parent_ids, "has_parents": has_parents,
+            "is_member": is_member,
+            "is_admin": is_member and _is_admin_of_group(conn, viewer_user_id, gid),
+            "is_dormant": _group_is_dormant(conn, gid),
+            "members": _member_count(conn, gid),
+            "founder_is_deceased": _founder_is_deceased(conn, gid),
+        })
+
+    # Every child of a unit -- married (their own unit's edge) or not (a person card) -- gets one
+    # birth-order index, so the layout can keep a family's children in order across both kinds.
+    unit_edge = {(e["from"], e["to"]): e for e in edges}
+    people = []
+    for gid in unit_ids:
+        h, w = g.founders(gid)
+        child_ids = [n for n in g.unit_members.get(gid, []) if n not in (h, w) and g.birth_unit(n) == gid]
+        for order, nid in enumerate(_sort_people_by_birth(conn, child_ids)):
+            if nid in founders_in_tree:
+                for child_gid in founders_in_tree[nid]:
+                    if (gid, child_gid) in unit_edge:
+                        unit_edge[(gid, child_gid)]["order"] = order
+                continue
+            summary = _person_summary(conn, nid, viewer_user_id, kin)
+            if not summary:
+                continue
+            path = kin.paths.get(nid)
+            summary.update({
+                "parent_group_id": gid, "sibling_index": order,
+                "generation": _path_generation(path) if path is not None else unit_gen[gid] - 1,
+                "lane": _path_lane(path) if path is not None else unit_lane[gid],
+            })
+            people.append(summary)
+            edges.append({"from": gid, "to": nid, "kind": "person", "order": order})
+
+    active_own = [gid for gid in founders_in_tree.get(kin.self_node, []) if g.units[gid]["marriage_status"] == "active"]
+    birth = g.birth_unit(kin.self_node)
+    center = min(active_own) if active_own else (birth if birth in unit_set else None)
+
+    return {
+        "viewer_node_id": kin.self_node, "center_group_id": center,
+        "units": units, "people": people, "edges": edges,
     }
 
 

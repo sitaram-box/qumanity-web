@@ -965,8 +965,15 @@ res = client.post(f"/api/family-groups/{loner_group_id}/leave", json={})
 check("a user with no active parent/child co-members can leave (200)", res.status_code == 200)
 left_row = raw("SELECT status FROM family_group_members WHERE group_id = ? AND user_id = ?", (loner_group_id, loner["user_id"]))
 check("their membership status is 'left', not deleted", left_row["status"] == "left")
+# 2026-12-02 (Family Tree overhaul Step 3): leaving ends MEMBERSHIP (chat, Members list, admin
+# actions), not kinship -- Loner is still these parents' child in the tree, so the unit stays
+# visible READ-ONLY (is_member False), like every other unit the viewer's kinship walk reaches.
+# Was: 404 here, back when the tree view itself was member-only.
 res = client.get(f"/api/family/node/{loner_group_id}/neighborhood")
-check("a 'left' member no longer sees the unit's neighborhood (404)", res.status_code == 404)
+check("a 'left' member still sees their parents' unit, read-only (is_member False)",
+      res.status_code == 200 and res.get_json()["is_member"] is False and res.get_json()["is_admin"] is False)
+res = client.get(f"/api/family-groups/{loner_group_id}/members")
+check("...but no longer its Members list (404)", res.status_code == 404)
 
 print()
 print("=" * 70)

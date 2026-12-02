@@ -92,16 +92,13 @@
       summaryEl.hidden = !status.activated;
       if (status.activated) {
         renderGroupsList(status.groups);
-        // 2026-10-27: jump straight into the D3 tree for the obvious unit, instead of making
-        // every visit start on this flat "pick a group" screen -- the viewer's own founded unit
-        // if they have exactly one, or their one-and-only unit if there's nothing else to choose
-        // from. This screen stays reachable (its own "← Back to groups" button, inside the tree
-        // view) for genuine ambiguity -- e.g. remarried, with more than one active founded unit.
-        var founded = status.groups.filter(function (g) { return g.is_founder; });
-        var primary = founded.length === 1 ? founded[0] : (status.groups.length === 1 ? status.groups[0] : null);
-        if (primary && window.QMFamilyTree) {
-          summaryEl.hidden = true;
-          window.QMFamilyTree.showTree(primary.id);
+        // 2026-12-02 (Family Tree overhaul Step 3): open straight onto the FULL tree -- every
+        // relative the viewer's kinship walk reaches, both sides, all generations -- instead of
+        // one unit's neighborhood (2026-10-27's "jump to the obvious unit"). Clicking a unit there
+        // opens that unit in Focus mode. This group list stays reachable from "← Back to groups";
+        // if the full tree can't load, the list simply stays showing.
+        if (window.QMFamilyTree && window.QMFamilyTree.showFullTree) {
+          window.QMFamilyTree.showFullTree().catch(function () { summaryEl.hidden = false; });
         }
       }
     }).catch(function () {});

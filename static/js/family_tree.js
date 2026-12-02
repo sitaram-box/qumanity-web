@@ -1,5 +1,13 @@
 /**
- * family_tree.js — the Nuclear Family Node neighborhood view (2026-10-20). A unit IS a couple, so
+ * family_tree.js — the Family Tree tab. Two modes (2026-12-02, Family Tree overhaul Step 3):
+ *   - FULL TREE (the default, window.QMFamilyTree.showFullTree()): every unit and person the
+ *     viewer's kinship walk reaches, laid out by generation -- see renderFullTree() below.
+ *   - FOCUS (window.QMFamilyTree.showTree(groupId)): one unit's own neighborhood, opened by
+ *     clicking a unit in the full tree, with "🌳 Full tree" to come back. Everything from here down
+ *     to the ---- Full Tree ---- section describes this mode, unchanged except that a unit the
+ *     viewer isn't a member of now opens read-only (no chat, Members, Leave or add buttons).
+ *
+ * Focus mode, as written 2026-10-20: the Nuclear Family Node neighborhood view. A unit IS a couple, so
  * there is no DAG to flatten here the way the old per-person tree needed (Phase 2's composite-
  * couple merge is gone): GET /api/family/node/<group_id>/neighborhood already returns exactly
  * three fixed rows -- up to 2 parent units above, the current unit in the middle, its unmarried
@@ -38,13 +46,19 @@
     return fetch(url, opt).then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || "Something went wrong"); return j; }); });
   }
 
-  var state = { currentGroupId: null };
+  var state = { mode: "full", currentGroupId: null, isMember: false };
+  var fullBtn = document.getElementById("ft-full-btn");
+  var membersBtnEl = document.getElementById("ft-members-btn");
+  var leaveBtnEl = document.getElementById("ft-leave-btn");
 
   function personLabel(person) {
     return person.name + (person.is_deceased ? " 🕊️" : "");
   }
 
   function unitSubtitle(unit) {
+    // A unit the viewer can see but isn't a member of (2026-12-02): its chat roster count would
+    // read as "0 members" for a grandparents' unit nobody has joined -- say what it is instead.
+    if (unit.is_member === false) return "View only";
     var n = unit.members || 0;
     return n + " member" + (n === 1 ? "" : "s");
   }
@@ -141,13 +155,15 @@
   function buildTopRowItems(nbh) {
     var bySide = {};
     (nbh.parent_groups || []).forEach(function (g) { bySide[g.side] = g; });
+    // A read-only (non-member) unit gets no "+ Add" slots -- only its members can grow it.
+    var addSlot = function (side) { return nbh.is_member === false ? null : { kind: "add-parents", side: side, width: UNIT_W, height: UNIT_H }; };
     var husbandItem = bySide.husband
       ? Object.assign({ kind: "unit", data: bySide.husband, role: "husband" }, sizeUnitCard(bySide.husband))
-      : { kind: "add-parents", side: "husband", width: UNIT_W, height: UNIT_H };
+      : addSlot("husband");
     var wifeItem = bySide.wife
       ? Object.assign({ kind: "unit", data: bySide.wife, role: "wife" }, sizeUnitCard(bySide.wife))
-      : { kind: "add-parents", side: "wife", width: UNIT_W, height: UNIT_H };
-    return [husbandItem, wifeItem];
+      : addSlot("wife");
+    return [husbandItem, wifeItem].filter(Boolean);
   }
 
   function buildBottomRowItems(nbh) {
@@ -174,7 +190,9 @@
   // same pixel position as the original fixed-UNIT_H design -- a card only ever grows DOWNWARD to
   // fit extra wrapped lines, so title/avatar/first line of text sit exactly where they always did
   // and only the subtitle/divider/bottom edge/chat-icon-row move down to match the real height.
-  function renderUnitCard(group, unit, width, height, isSelf, role, husbandLines, wifeLines) {
+  // showChat/readOnly (2026-12-02): 💬 only on units the viewer is a member of (chat stays
+  // member-only); readOnly opens this unit's people's Profile Cards without edit/add actions.
+  function renderUnitCard(group, unit, width, height, isSelf, role, husbandLines, wifeLines, showChat, readOnly) {
     var topY = -UNIT_H / 2;
     var rectCls = "ft-unit-rect" + (unit.is_dormant ? " is-dormant" : "") + (" " + roleClass(role)).trimEnd();
     group.append("rect").attr("class", rectCls)
@@ -182,8 +200,8 @@
     group.append("text").attr("class", "ft-unit-title").attr("y", topY - 10).text(unit.name);
     group.append("text").attr("class", "ft-unit-subtitle").attr("y", topY + height + 16).text(unitSubtitle(unit));
 
-    renderPersonHalf(group, unit.husband, -width / 4, unit.group_id, husbandLines);
-    renderPersonHalf(group, unit.wife, width / 4, unit.group_id, wifeLines);
+    renderPersonHalf(group, unit.husband, -width / 4, unit.group_id, husbandLines, readOnly);
+    renderPersonHalf(group, unit.wife, width / 4, unit.group_id, wifeLines, readOnly);
     group.append("line").attr("class", "ft-unit-divider").attr("x1", 0).attr("x2", 0)
       .attr("y1", topY + 8).attr("y2", topY + height - 8);
 
@@ -193,7 +211,7 @@
     // "open this neighbor's chat without navigating away" escape hatch. 2026-11-25: it no longer
     // opens a chat panel INSIDE this tab -- see goToFamilyChat()'s own comment -- so the <title>
     // tooltip now says where it's actually taking you.
-    if (!isSelf) {
+    if (showChat) {
       var chatIcon = group.append("g").attr("class", "ft-chat-icon")
         .attr("transform", "translate(" + (width / 2 - 18) + "," + (topY + 18) + ")")
         .on("click", function (event) {
@@ -212,7 +230,7 @@
   // straight through as add_child_to_node()'s group_id, so it never has to guess which of a
   // person's own units (if they founded more than one) a new child belongs to. lines (from
   // sizeUnitCard()) is this person's own pre-measured, possibly-wrapped label.
-  function renderPersonHalf(group, person, offsetX, contextGroupId, lines) {
+  function renderPersonHalf(group, person, offsetX, contextGroupId, lines, readOnly) {
     var cls = "ft-person" + (!person || !person.claimed ? " is-empty" : "")
       + (person && person.is_deceased ? " is-deceased" : "") + (person && person.is_viewer ? " is-viewer" : "");
     var p = group.append("g").attr("class", cls).attr("transform", "translate(" + offsetX + ",0)");
@@ -224,14 +242,14 @@
     if (person) {
       p.style("cursor", "pointer").on("click", function (event) {
         event.stopPropagation();
-        openProfileCard(person, contextGroupId);
+        openProfileCard(person, contextGroupId, readOnly);
       });
     }
   }
 
   // Same growth rule as renderUnitCard(): the rect's top edge stays fixed at -UNIT_H*0.35, only
   // the bottom grows to fit wrapped lines.
-  function renderPersonCard(group, person, width, height, contextGroupId, lines) {
+  function renderPersonCard(group, person, width, height, contextGroupId, lines, readOnly) {
     var topY = -UNIT_H * 0.35;
     var cls = "ft-single-rect" + (person.is_deceased ? " is-deceased" : "") + (!person.claimed ? " is-empty" : "") + (person.is_viewer ? " is-viewer" : "");
     group.append("rect").attr("class", cls)
@@ -243,7 +261,7 @@
     });
     group.style("cursor", "pointer").on("click", function (event) {
       event.stopPropagation();
-      openProfileCard(person, contextGroupId);
+      openProfileCard(person, contextGroupId, readOnly);
     });
   }
 
@@ -314,13 +332,14 @@
       var group = d3.select(this);
       switch (d.kind) {
         case "person":
-          renderPersonCard(group, d.data, d.width, d.height, d.contextGroupId, d.lines);
+          renderPersonCard(group, d.data, d.width, d.height, d.contextGroupId, d.lines, nbh.is_member === false);
           break;
         case "add-parents":
           renderAddUnitCard(group, d.width, d.side === "husband" ? "+ Add Father's Family" : "+ Add Mother's Family");
           break;
         default:
-          renderUnitCard(group, d.data, d.width, d.height, d === selfCard, d.role, d.husbandLines, d.wifeLines);
+          renderUnitCard(group, d.data, d.width, d.height, d === selfCard, d.role, d.husbandLines, d.wifeLines,
+                         d !== selfCard && d.data.is_member !== false, d.data.is_member === false);
       }
     });
 
@@ -335,7 +354,7 @@
 
     // Click-to-chat: the SELF (center) card opens its own chat directly -- no separate "Chat"
     // button anywhere in the toolbar (2026-10-27).
-    cardGroups.filter(function (d) { return d === selfCard; })
+    cardGroups.filter(function (d) { return d === selfCard && nbh.is_member !== false; })
       .style("cursor", "pointer")
       .on("click", function () { goToFamilyChat(nbh.group_id); });
 
@@ -350,15 +369,310 @@
     svg.call(zoomBehavior.transform, d3.zoomIdentity.translate(wrapRect.width / 2, wrapRect.height / 2));
   }
 
-  // ---- Entry point ----
+  // ---- Full Tree (2026-12-02, Family Tree overhaul Step 3): the default view. One call to
+  // GET /api/family/tree/full returns every unit and unmarried person the viewer's kinship walk
+  // reaches (4 generations up, 3 down), each with a generation and the edges between them; this
+  // places them by generation row -- the centre unit at x=0, parents above, the husband's line to
+  // the left and the wife's line to the right, siblings beside, children below.
+  //
+  // Placement is two passes, so it never overlaps and stays readable however wide the family is:
+  //   1. ORDER within each row. A spanning tree is grown out from the centre unit along the edges;
+  //      every item gets a sort key from its route there. A unit's parent units sit left (husband's
+  //      side) or right (wife's side) of it; an ancestor's other children -- siblings, uncles --
+  //      sit just outside that ancestor's own column, between it and its own outer parent branch;
+  //      a unit's own children sit under it in birth order. Comparing two keys element by element orders a row.
+  //   2. POSITION within that order. A few sweeps pull each card toward the cards it connects to
+  //      (a parent unit over its child's husband/wife half, children under their parents), then
+  //      each row is packed with a fixed gap by isotonic regression (pool-adjacent-violators), the
+  //      closest no-overlap fit to those wished-for positions that keeps the order from pass 1.
+  // Clicking a unit opens Focus mode: that unit's own neighborhood (renderNeighborhood() above),
+  // with "🌳 Full tree" to come back. ----
+  var FULL_ROW_GAP = 96;
+
+  function laneClass(unit, isCenter) {
+    if (isCenter) return "self";
+    if (unit.lane === "paternal") return "husband";
+    if (unit.lane === "maternal") return "wife";
+    return undefined;
+  }
+
+  function buildFullItems(tree) {
+    var items = {}, byUnit = {};
+    tree.units.forEach(function (u) {
+      var it = Object.assign({ id: "u" + u.group_id, kind: "unit", data: u, gen: u.generation, links: [] }, sizeUnitCard(u));
+      items[it.id] = it; byUnit[u.group_id] = it;
+    });
+    tree.people.forEach(function (p) {
+      var it = Object.assign({ id: "p" + p.id, kind: "person", data: p, gen: p.generation, links: [], contextGroupId: p.parent_group_id }, sizeSingleCard(p));
+      items[it.id] = it;
+    });
+    // "+ Add Father's/Mother's Family" slots: above the centre unit and its own parent units, only
+    // where the viewer can actually add (admin there) and no birth unit exists for that founder.
+    var center = byUnit[tree.center_group_id];
+    var addTargets = center ? [center.data].concat(tree.units.filter(function (u) {
+      return Object.values(center.data.parent_group_ids || {}).indexOf(u.group_id) !== -1;
+    })) : [];
+    addTargets.forEach(function (u) {
+      if (!u.is_admin) return;
+      ["husband", "wife"].forEach(function (side) {
+        if ((u.has_parents || {})[side]) return;
+        var it = { id: "a" + u.group_id + side, kind: "add-parents", side: side, targetGroupId: u.group_id,
+                   gen: u.generation + 1, width: UNIT_W, height: UNIT_H, links: [] };
+        items[it.id] = it;
+        tree.edges.push({ from: "add", to: u.group_id, kind: "unit", side: side, _addId: it.id });
+      });
+    });
+    var edges = [];
+    tree.edges.forEach(function (e) {
+      var parent = e._addId ? items[e._addId] : byUnit[e.from];
+      var child = e.kind === "unit" ? byUnit[e.to] : items["p" + e.to];
+      if (!parent || !child) return;
+      var edge = { parent: parent, child: child, side: e.side || null, order: e.order == null ? 999 : e.order };
+      edges.push(edge);
+      parent.links.push(edge); child.links.push(edge);
+    });
+    return { items: items, edges: edges, center: center };
+  }
+
+  function compareKeys(a, b) {
+    for (var i = 0; i < Math.max(a.length, b.length); i++) {
+      var x = i < a.length ? a[i] : 0, y = i < b.length ? b[i] : 0;
+      if (x !== y) return x - y;
+    }
+    return 0;
+  }
+
+  // Pass 1: sort keys from a spanning tree grown out of the centre unit. Each item's key is its
+  // parent-in-the-spanning-tree's key plus one code; the item itself ends with 0 (it sits between
+  // its own left branches, negative codes, and right branches, positive). `side` is where an
+  // ancestor sits relative to the line child it was reached from (-1 husband's parents, +1
+  // wife's), so its other children go on its OUTER side: between a husband's parents (code 0) and
+  // their own husband-side branch (-1), or between a wife's parents and their wife-side branch
+  // (+1). That keeps the space between the centre's two parent units free for the centre itself.
+  function assignKeys(model) {
+    var center = model.center;
+    if (!center) return;
+    center.key = []; center.isLine = true;
+    var queue = [center];
+    while (queue.length) {
+      var x = queue.shift();
+      var reached = [];
+      x.links.forEach(function (e) {
+        if (e.child === x && !e.parent.key) {            // x's parent unit: left or right of x
+          var s = e.side === "wife" ? 1 : -1;
+          reached.push([e.parent, s, x.isLine]);
+        }
+      });
+      var kids = x.links.filter(function (e) { return e.parent === x && !e.child.key; })
+        .sort(function (a, b) { return a.order - b.order || (a.child.id < b.child.id ? -1 : 1); });
+      kids.forEach(function (e, i) {
+        if (x.isLine && x !== center) {
+          // An ancestor's other children (siblings, uncles): its outer side, in birth order.
+          var rank = (i + 1) / (kids.length + 1);
+          reached.push([e.child, x.side < 0 ? rank - 1 : rank, false]);
+        } else {
+          reached.push([e.child, -0.5 + (i + 0.5) / kids.length, false]);   // own children, under it
+        }
+      });
+      reached.forEach(function (r) {
+        var it = r[0];
+        if (it.key) return;
+        it.key = x.key.concat([r[1]]);
+        it.side = r[1];
+        it.isLine = r[2] && (it.gen > x.gen);              // still on the centre's ancestor line
+        queue.push(it);
+      });
+    }
+    var stray = 1000;
+    Object.values(model.items).forEach(function (it) { if (!it.key) it.key = [stray++]; });
+  }
+
+  // Pool-adjacent-violators: x_i as close as possible to want_i with x_i >= x_{i-1} + minGap_i.
+  function packRow(row) {
+    var offs = [0];
+    for (var i = 1; i < row.length; i++) offs.push(offs[i - 1] + (row[i - 1].width + row[i].width) / 2 + CARD_GAP);
+    var blocks = [];
+    row.forEach(function (it, i) {
+      blocks.push({ sum: it.want - offs[i], n: 1, start: i });
+      while (blocks.length > 1) {
+        var b = blocks[blocks.length - 1], a = blocks[blocks.length - 2];
+        if (a.sum / a.n <= b.sum / b.n) break;
+        a.sum += b.sum; a.n += b.n; blocks.pop();
+      }
+    });
+    blocks.forEach(function (b) {
+      for (var j = b.start; j < b.start + b.n; j++) row[j].x = b.sum / b.n + offs[j];
+    });
+  }
+
+  function halfOffset(item, side) {
+    if (!side || item.kind !== "unit") return 0;
+    return (side === "wife" ? 1 : -1) * item.width / 4;
+  }
+
+  function layoutFull(model) {
+    assignKeys(model);
+    var rows = {};
+    Object.values(model.items).forEach(function (it) { (rows[it.gen] = rows[it.gen] || []).push(it); });
+    var gens = Object.keys(rows).map(Number).sort(function (a, b) { return b - a; });
+    gens.forEach(function (g) { rows[g].sort(function (a, b) { return compareKeys(a.key, b.key); }); });
+
+    // Initial positions: each row packed and centred.
+    gens.forEach(function (g) { rows[g].forEach(function (it) { it.want = 0; }); packRow(rows[g]); });
+
+    function wishedX(it) {
+      var sum = 0, n = 0;
+      it.links.forEach(function (e) {
+        if (e.child === it) { sum += e.parent.x - halfOffset(it, e.side); n += 1; }
+        else { sum += e.child.x + halfOffset(e.child, e.side); n += 1; }
+      });
+      return n ? sum / n : it.x;
+    }
+    // Sweeps: outward from the centre's row, up then down, a few times.
+    var centerGen = model.center ? model.center.gen : 0;
+    var up = gens.filter(function (g) { return g > centerGen; }).sort(function (a, b) { return a - b; });
+    var down = gens.filter(function (g) { return g < centerGen; }).sort(function (a, b) { return b - a; });
+    for (var pass = 0; pass < 6; pass++) {
+      [[centerGen]].concat([up, down]).forEach(function (seq) {
+        seq.forEach(function (g) {
+          if (!rows[g]) return;
+          rows[g].forEach(function (it) { it.want = wishedX(it); });
+          packRow(rows[g]);
+        });
+      });
+    }
+    // Centre unit at x = 0.
+    var shift = model.center ? model.center.x : 0;
+    Object.values(model.items).forEach(function (it) { it.x -= shift; });
+
+    // Row y: top edges fixed per card kind, rows spaced by the tallest card above.
+    var y = 0, ys = {};
+    var top = gens.length ? gens[0] : 0;
+    gens.forEach(function (g, i) {
+      if (i > 0) {
+        var prev = rows[gens[i - 1]];
+        var prevBottom = Math.max.apply(null, prev.map(function (it) { return bottomOffset(it); }));
+        var thisTop = Math.max.apply(null, rows[g].map(function (it) { return topOffsetMag(it); }));
+        y += prevBottom + FULL_ROW_GAP + thisTop;
+      }
+      ys[g] = y;
+    });
+    var centerY = ys[centerGen] || 0;
+    Object.values(model.items).forEach(function (it) { it.y = ys[it.gen] - centerY; });
+    return rows;
+  }
+
+  function bottomOffset(card) { return card.kind === "person" ? -UNIT_H * 0.35 + card.height : -UNIT_H / 2 + card.height; }
+  function topOffsetMag(card) { return card.kind === "person" ? UNIT_H * 0.35 : UNIT_H / 2; }
+
+  function renderFullTree(tree) {
+    var model = buildFullItems(tree);
+    layoutFull(model);
+    var all = Object.values(model.items);
+
+    var svg = d3.select(svgEl);
+    svg.selectAll("*").remove();
+    var g = svg.append("g").attr("class", "ft-zoom-layer");
+    var zoomBehavior = d3.zoom().scaleExtent([0.25, 2]).on("zoom", function (event) { g.attr("transform", event.transform); });
+    svg.call(zoomBehavior);
+
+    var linkGen = d3.linkVertical().x(function (d) { return d.x; }).y(function (d) { return d.y; });
+    var linksLayer = g.append("g").attr("class", "ft-links-layer");
+    model.edges.forEach(function (e) {
+      linksLayer.append("path").attr("class", "ft-link" + (e.parent.kind === "add-parents" ? " is-add" : "")).attr("d", linkGen({
+        source: { x: e.parent.x, y: e.parent.y + bottomOffset(e.parent) },
+        target: { x: e.child.x + halfOffset(e.child, e.side), y: e.child.y - topOffsetMag(e.child) },
+      }));
+    });
+
+    var cardGroups = g.append("g").attr("class", "ft-cards").selectAll("g.ft-card").data(all).enter().append("g")
+      .attr("class", function (d) {
+        return "ft-card " + (d.kind === "unit" ? "ft-card-unit" : "ft-card-person")
+          + (d.kind === "unit" && !d.data.is_member ? " is-readonly" : "");
+      })
+      .attr("transform", function (d) { return "translate(" + d.x + "," + d.y + ")"; });
+
+    cardGroups.each(function (d) {
+      var group = d3.select(this);
+      if (d.kind === "person") {
+        renderPersonCard(group, d.data, d.width, d.height, d.contextGroupId, d.lines, !unitIsMember(tree, d.contextGroupId));
+      } else if (d.kind === "add-parents") {
+        renderAddUnitCard(group, d.width, d.side === "husband" ? "+ Add Father's Family" : "+ Add Mother's Family");
+      } else {
+        renderUnitCard(group, d.data, d.width, d.height, false, laneClass(d.data, d === model.center),
+                       d.husbandLines, d.wifeLines, d.data.is_member, !d.data.is_member);
+      }
+    });
+
+    // A unit card opens Focus mode on it; its people open their Profile Cards (renderPersonHalf()
+    // stops that click from bubbling here), and 💬 (members only) opens its chat.
+    cardGroups.filter(function (d) { return d.kind === "unit"; })
+      .style("cursor", "pointer")
+      .on("click", function (event, d) { showTree(d.data.group_id); });
+    cardGroups.filter(function (d) { return d.kind === "add-parents"; })
+      .style("cursor", "pointer")
+      .on("click", function (event, d) { openAddModal({ groupId: d.targetGroupId, side: d.side }); });
+
+    // Start centred on the centre unit, zoomed out just enough to show the whole tree if it fits
+    // at >= 60% scale -- otherwise 60% around the centre, and the viewer pans.
+    var wrapRect = svgEl.getBoundingClientRect();
+    var minX = Math.min.apply(null, all.map(function (d) { return d.x - d.width / 2; }));
+    var maxX = Math.max.apply(null, all.map(function (d) { return d.x + d.width / 2; }));
+    var minY = Math.min.apply(null, all.map(function (d) { return d.y - topOffsetMag(d) - 24; }));
+    var maxY = Math.max.apply(null, all.map(function (d) { return d.y + bottomOffset(d) + 24; }));
+    var fit = Math.min(1, (wrapRect.width - 40) / Math.max(1, maxX - minX), (wrapRect.height - 40) / Math.max(1, maxY - minY));
+    var scale = Math.max(0.6, fit);
+    var cx = fit >= 0.6 ? (minX + maxX) / 2 : 0, cy = fit >= 0.6 ? (minY + maxY) / 2 : 0;
+    svg.call(zoomBehavior.transform, d3.zoomIdentity.translate(wrapRect.width / 2 - cx * scale, wrapRect.height / 2 - cy * scale).scale(scale));
+  }
+
+  function unitIsMember(tree, groupId) {
+    var u = tree.units.filter(function (x) { return x.group_id === groupId; })[0];
+    return !!(u && u.is_member);
+  }
+
+  // ---- Entry points ----
+  // Toolbar per mode: Full tree shows only "← Back to groups"; Focus adds "🌳 Full tree", and
+  // Members/Leave only on a unit the viewer is a member of.
+  function syncToolbar() {
+    var focus = state.mode === "focus";
+    if (fullBtn) fullBtn.hidden = !focus;
+    if (membersBtnEl) membersBtnEl.hidden = !(focus && state.isMember);
+    if (leaveBtnEl) leaveBtnEl.hidden = !(focus && state.isMember);
+  }
+
   function showTree(groupId) {
+    state.mode = "focus";
     state.currentGroupId = groupId;
     api("/api/family/node/" + groupId + "/neighborhood").then(function (nbh) {
+      state.isMember = nbh.is_member !== false;
       summaryEl.hidden = true;
       container.hidden = false;
+      syncToolbar();
       renderNeighborhood(nbh);
     }).catch(function (e) { alert(e.message); });
   }
+
+  function showFullTree() {
+    state.mode = "full";
+    state.currentGroupId = null;
+    state.isMember = false;
+    return api("/api/family/tree/full").then(function (tree) {
+      summaryEl.hidden = true;
+      container.hidden = false;
+      syncToolbar();
+      renderFullTree(tree);
+    });
+  }
+
+  // Re-render whichever mode is showing (after an edit, an add, or a resize).
+  function refresh() {
+    if (container.hidden) return;
+    if (state.mode === "focus" && state.currentGroupId) showTree(state.currentGroupId);
+    else showFullTree().catch(function (e) { alert(e.message); });
+  }
+
+  if (fullBtn) fullBtn.addEventListener("click", function () { showFullTree().catch(function (e) { alert(e.message); }); });
 
   // Dynamic sizing (section 9.4): recalculates after a window resize or a mobile orientation
   // change (both fire the same "resize" event) by simply re-showing the current unit -- the
@@ -368,9 +682,7 @@
   var resizeTimer = null;
   window.addEventListener("resize", function () {
     clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(function () {
-      if (state.currentGroupId && !container.hidden) showTree(state.currentGroupId);
-    }, 200);
+    resizeTimer = setTimeout(refresh, 200);
   });
 
   backBtn.addEventListener("click", function () {
@@ -497,7 +809,7 @@
   function renderClaimedBody(person) {
     profileClaimedBodyEl.innerHTML = "";
     [["Full Name", person.name], ["Age", ageDisplay(person)], ["Gender", genderDisplay(person.gender)],
-     ["Account ID", person.account_id || "—"]].forEach(function (pair) {
+     ["Public ID", formatPublicId(person.public_id)], ["Account ID", person.account_id || "—"]].forEach(function (pair) {
       var row = document.createElement("div");
       row.appendChild(el("dt", "", pair[0]));
       row.appendChild(el("dd", "", pair[1]));
@@ -532,9 +844,18 @@
     profileSaveSuccessEl.hidden = true;
   }
 
-  function openProfileCard(person, contextGroupId) {
+  function formatPublicId(pid) {
+    return pid ? pid.slice(0, 4) + " " + pid.slice(4, 8) + " " + pid.slice(8) : "—";
+  }
+
+  // readOnly (2026-12-02): a person shown in a unit the viewer isn't a member of -- details only,
+  // no linking, editing or "+ Add" actions (the server refuses those anyway; this just doesn't
+  // offer them). An unclaimed placeholder shows the same read-only details a claimed person does.
+  var profileActionsEl = document.getElementById("ft-profile-actions");
+  function openProfileCard(person, contextGroupId, readOnly) {
     profile.nodeId = person.id;
     profile.contextGroupId = contextGroupId || null;
+    if (profileActionsEl) profileActionsEl.hidden = !!readOnly;
 
     profileAvatarEl.innerHTML = "";
     if (window.QMAvatar) profileAvatarEl.appendChild(QMAvatar.render(person, 64));
@@ -543,13 +864,14 @@
     profileBadgeEl.textContent = person.claimed ? "✅ Registered Member" : "Placeholder";
     profileBadgeEl.className = "ft-profile-badge" + (person.claimed ? " is-claimed" : " is-unclaimed");
 
-    profileClaimedBodyEl.hidden = !person.claimed;
-    profileUnclaimedBodyEl.hidden = !!person.claimed;
+    var showDetails = person.claimed || readOnly;
+    profileClaimedBodyEl.hidden = !showDetails;
+    profileUnclaimedBodyEl.hidden = !!showDetails;
     profileCascadeEl.hidden = true; profileCascadeEl.innerHTML = "";
     profileInlineFormEl.hidden = true; profileInlineFormEl.innerHTML = "";
     profileActionErrorEl.hidden = true;
 
-    if (person.claimed) renderClaimedBody(person); else renderUnclaimedBody(person);
+    if (showDetails) renderClaimedBody(person); else renderUnclaimedBody(person);
     profileModal.hidden = false;
   }
 
@@ -606,7 +928,7 @@
     var linkedNodeId = profile.nodeId;
     var ctxGroupId = profile.contextGroupId;
     api("/api/family/node/" + linkedNodeId + "/link", { user_id: code }).then(function () {
-      if (state.currentGroupId) showTree(state.currentGroupId);
+      refresh();
       return api("/api/family/person/" + linkedNodeId + "/cascade");
     }).then(function (cascade) {
       openProfileCard(cascade.node, ctxGroupId);
@@ -637,7 +959,7 @@
     api("/api/family/node/" + profile.nodeId + "/details", payload).then(function () {
       profileSaveBtn.disabled = false; profileSaveBtn.textContent = "Save";
       profileSaveSuccessEl.hidden = false;
-      if (state.currentGroupId) showTree(state.currentGroupId);
+      refresh();
     }).catch(function (e) {
       // Validation failure: the fields above keep exactly what the user typed, nothing is reset.
       profileSaveBtn.disabled = false; profileSaveBtn.textContent = "Save";
@@ -695,7 +1017,7 @@
       var actedNodeId = profile.nodeId;
       saveBtn.disabled = true; saveBtn.textContent = "Adding…";
       api("/api/family/person/" + actedNodeId + "/" + cfg.route, payload).then(function (result) {
-        if (state.currentGroupId) showTree(state.currentGroupId);
+        refresh();
         profileInlineFormEl.hidden = true; profileInlineFormEl.innerHTML = "";
         return api("/api/family/person/" + result.node_id + "/cascade").then(function (cascade) {
           if (cascade) openProfileCard(cascade.node, result.group_id || profile.contextGroupId);
@@ -742,7 +1064,7 @@
 
   function reloadAfterAdd() {
     addModal.hidden = true;
-    if (state.currentGroupId) showTree(state.currentGroupId);
+    refresh();
   }
 
   document.getElementById("ft-add-save-btn").addEventListener("click", function () {
@@ -826,5 +1148,5 @@
   // closeChat (2026-10-28) is gone along with the slide-in panel it used to close (2026-11-25) --
   // social.js's showTab() guards every call with `&& window.QMFamilyTree.closeChat`, so leaving
   // the property off entirely (rather than a no-op stub) is enough; that guard just goes false now.
-  window.QMFamilyTree = { showTree: showTree };
+  window.QMFamilyTree = { showTree: showTree, showFullTree: showFullTree };
 })();
