@@ -69,30 +69,56 @@
       </div>
 
       <div class="hm-wrap hm-hero-inner">
-        <div class="qm-cosmic-hero-grid">
-
-          <!-- LEFT: identity + headline + the existing calls to action, unchanged in substance --
-               only wrapped and reflowed for the new two-column cosmic layout. -->
-          <div class="qm-cosmic-hero-copy">
-            <div class="hm-hero-wordmark" aria-hidden="true">
-              <img class="qm-hero-logo-lockup" src="{{ static_versioned('images/logo-qumanity-lockup-dark.svg') }}" alt="" />
-            </div>
+        <!-- 2026-12-02 (homepage redesign Step 2): ONE compact headline band across the top, then
+             the live map (left) beside the sign-in card (right). Replaces the four-line headline,
+             the in-hero logo lockup (the nav already shows it) and the 60-word lead, which now
+             opens the Journey section below. New i18n keys (hero_title_short / hero_lead_short)
+             so the old, longer translations of hero_title/hero_lead can't overwrite the new
+             English; translations come later. -->
+        <div class="hm-hero-band">
+          <div class="hm-hero-head">
             <p class="hm-chip"><span class="hm-chip-dot"></span> <span data-i18n="hero_chip">Quantum&nbsp;+&nbsp;Humanity</span></p>
-            <h1><span data-i18n="hero_title">One Humanity. Infinite Possibilities. Connected Communities.</span></h1>
-            <p class="hm-lead" data-i18n="hero_lead">Every village and every member has a verified place on one open record — where you live now, not just where you were born. Build your family tree and connect with your lineage. Elections rotate by the zodiac calendar. Service is logged and, in time, rewarded. Nothing here needs to be re-verified, and nothing can quietly disappear.</p>
-            <div class="hm-cta-row hm-cta-center">
-              <a class="qm-btn qm-btn-primary qm-btn-lg" href="{{ url_for('register') }}"><span data-i18n="hero_cta">Create your account</span> <span aria-hidden="true">→</span></a>
-              <a class="qm-btn qm-btn-ghost qm-btn-lg" href="#live" data-i18n="hero_see_live">See who's here</a>
-              <!-- 2026-11-09: moved out of the top nav (owner request) -- still the same route,
-                   now reachable as a content link instead of a persistent menu item. -->
-              <a class="qm-btn qm-btn-ghost qm-btn-lg" href="{{ url_for('future_page') }}">Explore the Future →</a>
-            </div>
-            <ul class="hm-trust">
-              <li><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/></svg>Built and stewarded by one founder</li>
-              <li><svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Open &amp; auditable</li>
-              <li><svg viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>Voluntary by design</li>
-            </ul>
+            <h1><span data-i18n="hero_title_short">One Humanity. Infinite Possibilities.</span></h1>
+            <p class="hm-lead hm-hero-lead" data-i18n="hero_lead_short">Every village and every member has a verified place on one open record.</p>
           </div>
+          <div class="hm-cta-row hm-hero-ctas">
+            <a class="qm-btn qm-btn-primary qm-btn-lg" href="{{ url_for('register') }}"><span data-i18n="hero_cta">Create your account</span> <span aria-hidden="true">→</span></a>
+            <!-- 2026-11-09: moved out of the top nav (owner request) -- still the same route. -->
+            <a class="qm-btn qm-btn-ghost qm-btn-lg" href="{{ url_for('future_page') }}">Explore the Future →</a>
+          </div>
+        </div>
+
+        <div class="hm-hero-grid">
+
+          <!-- LEFT: the live map. home_hero_map.js draws it (Leaflet, no tiles) and fills the
+               tiles from GET /api/home/stats?scope=..., which counts by BIRTH location and
+               suppresses every count from 1 to 4 as "<5". -->
+          <section class="hm-map-card" aria-labelledby="hm-map-title">
+            <header class="hm-map-head">
+              <h2 class="hm-map-title" id="hm-map-title">Connected Communities <span class="hm-live-pill"><i class="hm-live-dot" aria-hidden="true"></i> Live</span></h2>
+              <label class="hm-scope">
+                <span>Show</span>
+                <select id="hm-scope" aria-label="Choose the area shown on the map">
+                  <option value="india" selected>India</option>
+                  <option value="subcontinent">Sub-continent</option>
+                  <option value="continent">Continent (Asia)</option>
+                  <option value="earth">Earth</option>
+                </select>
+              </label>
+            </header>
+            <div class="hm-map" id="hm-hero-map" role="img" aria-label="Map of India, coloured by zone"></div>
+            <ul class="hm-map-legend" id="hm-map-legend" aria-label="Map key"></ul>
+            <div class="hm-tiles" id="hm-hero-tiles" data-count="3">
+              <div class="hm-tile hm-tile-main"><b class="is-loading">…</b><span>Humans born in India</span></div>
+              <div class="hm-tile"><b class="is-loading">…</b><span>Zones</span></div>
+              <div class="hm-tile"><b class="is-loading">…</b><span>States &amp; UTs</span></div>
+            </div>
+            <p class="hm-map-foot">
+              <a href="#live">Full breakdown <span aria-hidden="true">↓</span></a>
+              <span>Members registered on Qumanity, by place of birth. Not census figures. Counts under 5 show as "&lt;5".</span>
+            </p>
+            <p class="hm-sr-only" id="hm-map-status" aria-live="polite"></p>
+          </section>
 
           <!-- RIGHT: the Mandala Portal. Same #hm-signin-slot id, same #hm-login-form markup,
                same field ids, same POST /login contract (home_signin.js, unchanged) -- only the
@@ -146,6 +172,11 @@
                     <a href="{{ url_for('recover_id_page') }}">Forgot your Private ID?</a>
                   </div>
                 </div>
+                <ul class="hm-trust hm-signin-trust">
+                  <li><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/></svg>Built and stewarded by one founder</li>
+                  <li><svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Open &amp; auditable</li>
+                  <li><svg viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>Voluntary by design</li>
+                </ul>
               </div>
             </div>
           </div>
@@ -169,6 +200,14 @@
          India section, matching the brief's "five principal sections" structure. Each section is
          semantic (<section>, one <h2>), reveals once via cosmic.js's IntersectionObserver (already
          fully visible without JS / under prefers-reduced-motion), and never traps scroll. -->
+
+    <!-- 2026-12-02 (Step 2): the hero's full lead paragraph, moved here when the hero headline was
+         shortened -- same words, same hero_lead i18n key, so every existing translation still applies. -->
+    <section class="hm-section hm-intro">
+      <div class="hm-wrap">
+        <p class="hm-intro-line" data-i18n="hero_lead">Every village and every member has a verified place on one open record — where you live now, not just where you were born. Build your family tree and connect with your lineage. Elections rotate by the zodiac calendar. Service is logged and, in time, rewarded. Nothing here needs to be re-verified, and nothing can quietly disappear.</p>
+      </div>
+    </section>
 
     <!-- EARTH -->
     <section class="qm-section-cosmic qm-reveal-el" id="journey-earth" aria-labelledby="journey-earth-h">
@@ -488,6 +527,8 @@
   <!-- three.js / earcut are no longer loaded here -- earth.js lazy-loads them itself only when
        Live Stats scrolls into view, and only on screens 640px or wider; see earth.js. -->
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <!-- 2026-12-02 (Step 2): the hero's map + live stat tiles. Needs only Leaflet (above). -->
+  <script src="{{ static_versioned('js/home_hero_map.js') }}"></script>
   <script src="{{ url_for('static', filename='js/subcontinent.js') }}"></script>
   <script src="{{ url_for('static', filename='js/earth-globe.js') }}"></script>
   <script src="{{ url_for('static', filename='js/india_map.js') }}"></script>

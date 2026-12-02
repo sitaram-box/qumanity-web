@@ -225,31 +225,105 @@ body.hm .dq-modal {
 /* ---------------------------------------------------------------------------------------------
    7. HERO: identity (left) + Mandala Portal (right)
    --------------------------------------------------------------------------------------------- */
-/* home.css's own .hm-hero-inner is 760px/centered -- too narrow for a two-column layout. Scoped
-   override only (0,2,0 beats home.css's 0,1,0 on specificity, so this always wins on this page). */
-body.hm .hm-hero-inner { max-width: 1140px; text-align: left; padding-bottom: var(--qm-space-16); }
+/* 2026-12-02 (homepage redesign Step 2): a compact headline band across the top, then the live
+   map card (left) beside the sign-in card (right). Replaces the old copy-left / portal-right grid
+   (.qm-cosmic-hero-grid, .qm-cosmic-hero-copy, .hm-hero-wordmark, .qm-hero-logo-lockup -- all
+   removed with their markup). home.css's own .hm-hero-inner is 760px/centered; this scoped
+   override (0,2,0 beats 0,1,0) widens it to the page's normal 1200px wrap. */
+body.hm .hm-hero { padding-top: var(--qm-space-8); }
+body.hm .hm-hero-inner { max-width: 1200px; text-align: left; padding-bottom: var(--qm-space-12); }
 
-.hm-hero-wordmark { display: flex; align-items: center; gap: var(--qm-space-4); padding-top: 0; text-align: left; margin-bottom: var(--qm-space-4); }
-/* Full lockup (2026-11-29) replaces the old icon + separate <span>Qumanity</span> pair here --
-   same gold glow the icon had, sized for hero prominence. */
-.qm-hero-logo-lockup { height: 84px; width: auto; flex: 0 0 auto; filter: drop-shadow(var(--qm-glow-gold)); }
-
-.qm-cosmic-hero-grid {
+.hm-hero-band {
   position: relative;
   z-index: 1;
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-  grid-template-areas: "copy portal";
-  align-items: center;
-  gap: var(--qm-space-16);
-  text-align: left;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: var(--qm-space-4) var(--qm-space-8);
+  margin-bottom: var(--qm-space-6);
 }
-.qm-cosmic-hero-copy { grid-area: copy; }
-.qm-cosmic-hero-copy .hm-chip,
-.qm-cosmic-hero-copy .hm-cta-row,
-.qm-cosmic-hero-copy .hm-trust { justify-content: flex-start; }
-.qm-cosmic-hero-copy .hm-lead { margin-left: 0; margin-right: 0; }
-.qm-mandala-portal-wrap { grid-area: portal; position: relative; display: grid; place-items: center; padding: var(--qm-space-8) 0; }
+.hm-hero-band .hm-chip { margin-bottom: var(--qm-space-3); }
+body.hm .hm-hero-band h1 { margin: 0 0 var(--qm-space-2); font-size: clamp(2rem, 3.7vw, 3.1rem); line-height: 1.08; }
+body.hm .hm-hero-lead { margin: 0; max-width: 60ch; font-size: 1.05rem; line-height: 1.55; color: var(--qm-text-muted); }
+.hm-hero-ctas { margin: 0; flex-wrap: wrap; justify-content: flex-end; }
+/* Centres the label inside the large pill buttons (qm-btn-lg alone leaves it sitting high). */
+.hm-hero-ctas .qm-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+
+.hm-hero-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 400px);
+  align-items: stretch;
+  gap: var(--qm-space-6);
+}
+
+/* ---- The live map card ---- */
+.hm-map-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qm-space-3);
+  min-width: 0;
+  padding: var(--qm-space-4) var(--qm-space-6);
+  border-radius: 20px;
+  border: 1px solid var(--qm-cosmic-border);
+  background: linear-gradient(165deg, rgba(31, 31, 66, 0.62), rgba(10, 10, 26, 0.72));
+  box-shadow: var(--qm-shadow-deep);
+}
+.hm-map-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--qm-space-2) var(--qm-space-4); }
+.hm-map-title { margin: 0; display: inline-flex; align-items: center; gap: var(--qm-space-3); font-family: var(--hm-display); font-weight: 600; font-size: 1.3rem; color: var(--qm-text-primary); }
+.hm-live-pill { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--qm-cosmic-border); font-family: Inter, system-ui, sans-serif; font-size: 0.75rem; font-weight: 600; color: var(--qm-text-muted); }
+.hm-scope { display: inline-flex; align-items: center; gap: var(--qm-space-2); font-size: 0.9rem; color: var(--qm-text-muted); }
+.hm-scope select {
+  min-height: 40px;
+  padding: 6px 34px 6px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--qm-accent-gold);
+  background: rgba(10, 10, 26, 0.8) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23d4af37' stroke-width='1.8'/%3E%3C/svg%3E") no-repeat right 12px center / 12px 8px;
+  color: var(--qm-text-primary);
+  font: 600 0.95rem Inter, system-ui, sans-serif;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+}
+.hm-scope select option { background: #14173a; color: var(--qm-text-primary); }
+.hm-scope select:focus-visible { outline: 3px solid rgba(255, 153, 51, 0.5); outline-offset: 2px; }
+
+.hm-map { position: relative; height: 300px; border-radius: 14px; overflow: hidden; }
+body.hm .hm-map.leaflet-container { background: radial-gradient(ellipse at 50% 40%, #151a40 0%, #0b0d22 75%); font-family: Inter, system-ui, sans-serif; }
+.hm-map[aria-busy="true"] { opacity: 0.75; transition: opacity 0.2s; }
+.hm-map-tip { background: #14173a; color: var(--qm-text-primary); border: 1px solid var(--qm-cosmic-border); border-radius: 8px; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4); font-size: 0.85rem; line-height: 1.4; }
+.hm-map-tip b { color: var(--qm-accent-gold); }
+.hm-map-tip::before { display: none; }
+
+.hm-map-legend { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 0.82rem; color: var(--qm-text-muted); }
+.hm-map-legend li { display: inline-flex; align-items: center; gap: 6px; }
+.hm-map-legend i { width: 11px; height: 11px; border-radius: 3px; border: 1px solid rgba(255, 255, 255, 0.35); }
+.hm-map-legend span { color: var(--qm-text-primary); font-weight: 600; }
+
+.hm-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: var(--qm-space-2); }
+.hm-tile { padding: 10px 14px; border-radius: 12px; background: rgba(10, 10, 26, 0.6); border: 1px solid var(--qm-cosmic-border-soft); min-width: 0; }
+.hm-tile b { display: block; font-family: var(--hm-display); font-weight: 700; font-size: 1.55rem; line-height: 1.15; color: var(--qm-accent-gold); white-space: nowrap; }
+.hm-tile span { display: block; font-size: 0.8rem; color: var(--qm-text-muted); }
+.hm-tile-main b { color: var(--qm-accent-saffron); }
+.hm-tile b.is-loading { opacity: 0.35; }
+.hm-tile-error { grid-column: 1 / -1; margin: 0; font-size: 0.9rem; color: var(--qm-text-muted); }
+
+.hm-map-foot { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px var(--qm-space-4); font-size: 0.8rem; color: var(--qm-text-muted); }
+.hm-map-foot a { color: var(--qm-accent-gold); font-weight: 600; text-decoration: none; white-space: nowrap; }
+.hm-map-foot a:hover { text-decoration: underline; }
+.hm-sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* ---- The sign-in card beside it (same mandala panel, now stretched to the map card's height) ---- */
+.qm-mandala-portal-wrap { position: relative; display: flex; min-width: 0; }
+.hm-hero-grid .qm-mandala-panel { width: 100%; display: flex; }
+.hm-hero-grid .hm-signin-panel { display: flex; flex-direction: column; width: 100%; }
+.hm-signin-trust { margin: auto 0 0; padding-top: var(--qm-space-4); border-top: 1px solid var(--qm-cosmic-border-soft); flex-direction: column; align-items: flex-start; gap: 6px; }
+body.hm .hm-signin-panel .hm-signin-actions { margin-bottom: var(--qm-space-4); }
+
+/* ---- The hero's former lead paragraph, now opening the Journey ---- */
+.hm-intro { padding: var(--qm-space-12) 0 0; }
+.hm-intro-line { max-width: 760px; margin: 0 auto; text-align: center; font-size: 1.15rem; line-height: 1.7; color: var(--qm-text-primary); }
 
 /* ---------------------------------------------------------------------------------------------
    8. MANDALA GEOMETRY + GLASS LOGIN PANEL
@@ -326,11 +400,13 @@ body.hm .hm-marquee span {
    10. RESPONSIVE
    --------------------------------------------------------------------------------------------- */
 @media (max-width: 980px) {
-  .qm-cosmic-hero-grid { grid-template-columns: 1fr; grid-template-areas: "copy" "portal"; text-align: center; gap: var(--qm-space-8); }
-  .hm-hero-wordmark { flex-direction: column; justify-content: center; text-align: center; }
-  .qm-cosmic-hero-copy .hm-chip,
-  .qm-cosmic-hero-copy .hm-cta-row,
-  .qm-cosmic-hero-copy .hm-trust { justify-content: center; }
+  /* Stacks in the phone order: headline, map, then sign-in. */
+  .hm-hero-band { grid-template-columns: minmax(0, 1fr); align-items: start; }
+  .hm-hero-ctas { justify-content: flex-start; }
+  .hm-hero-grid { grid-template-columns: minmax(0, 1fr); }
+  .qm-mandala-portal-wrap { justify-content: center; }
+  .hm-hero-grid .qm-mandala-panel { max-width: 460px; }
+  .hm-map { height: 280px; }
   .qm-section-grid { grid-template-columns: 1fr; gap: var(--qm-space-8); text-align: center; }
   .qm-section-grid.qm-reverse { direction: ltr; }
   .qm-section-visual { order: -1; }
@@ -339,6 +415,13 @@ body.hm .hm-marquee span {
 }
 @media (max-width: 620px) {
   .qm-section-cosmic { padding: var(--qm-space-16) 0; }
+  body.hm .hm-hero { padding-top: var(--qm-space-6); }
+  .hm-hero-band { margin-bottom: var(--qm-space-6); }
+  .hm-map-card { padding: var(--qm-space-3) var(--qm-space-4); border-radius: 16px; }
+  .hm-map { height: 240px; }
+  .hm-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hm-tile b { font-size: 1.3rem; }
+  .hm-tile-main { grid-column: 1 / -1; }
   .qm-mandala-rings svg { width: 100%; max-width: 340px; }
   .qm-mandala-panel { padding: var(--qm-space-6); }
   .qm-section-visual svg { max-width: 260px; }

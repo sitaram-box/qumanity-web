@@ -5966,6 +5966,136 @@ def api_earth_stats():
     return jsonify(_suppress_registered_user_stats(stats))
 
 
+# ---- Homepage hero: India map + live stats (2026-12-02, homepage redesign Step 2) ----
+
+HOME_STATS_SCOPES = ("india", "subcontinent", "continent", "earth")
+HOME_STATS_CONTINENT_ID = "O_AS"  # owner decision 2026-12-02: "Continent" is always Asia
+_HOME_VILLAGE_COUNT_CACHE = {"value": None, "at": 0.0}
+
+
+def _home_village_count(conn):
+    """Rows in india_villages, cached for an hour -- the hero shows it on every homepage load and
+    the table holds ~635k rows. None when the table is missing or empty (e.g. a fresh dev DB), so
+    the hero simply leaves that tile out instead of showing 0."""
+    now = time.time()
+    cache = _HOME_VILLAGE_COUNT_CACHE
+    if cache["value"] is None or now - cache["at"] > 3600:
+        try:
+            n = conn.execute("SELECT COUNT(*) FROM india_villages").fetchone()[0]
+        except Exception:  # noqa: BLE001 -- missing table on a fresh DB
+            n = 0
+        cache["value"], cache["at"] = (n or None), now
+    return cache["value"]
+
+
+@app.route("/api/home/stats")
+def api_home_stats():
+    """One call per hero dropdown choice: ?scope=india (default) | subcontinent | continent |
+    earth. Counts registered humans by BIRTH location (owner decision 2026-12-02 -- the same basis
+    as every existing homepage figure), live from users + user_zodiac, excluding demo/removed.
+
+    Returns the headline total, the scope's fact tiles, per-region counts for the map's hover
+    labels (India: per state and per zone; Sub-continent / Asia / Earth: per country), and the
+    full gender/age/element/zodiac breakdown for the lower Live Stats section. EVERY person-count
+    goes through _suppress_small_count (1-4 -> "<5") -- unlike the older /api/country/stats and
+    /api/continent/stats, which are left unsuppressed on purpose for now because the phone app
+    may call them (owner decision 2026-12-02)."""
+    scope = request.args.get("scope", "india")
+    if scope not in HOME_STATS_SCOPES:
+        return jsonify({"error": "scope must be one of: " + ", ".join(HOME_STATS_SCOPES)}), 400
+
+    where, params = "", []
+    if scope == "india":
+        where, params = "AND json_extract(u.birth_location_json, '$.country.id') = ?", ["O_AS_IND"]
+    elif scope == "subcontinent":
+        where = f"AND json_extract(u.birth_location_json, '$.country.id') IN ({','.join('?' for _ in SUBCONTINENT_COUNTRY_IDS)})"
+        params = list(SUBCONTINENT_COUNTRY_IDS)
+    elif scope == "continent":
+        where, params = "AND json_extract(u.birth_location_json, '$.continent.id') = ?", [HOME_STATS_CONTINENT_ID]
+
+    conn = get_db()
+    try:
+        rows = conn.execute(
+            f"""SELECT u.gender, u.dob, z.sun_sign, z.sun_element,
+                       json_extract(u.birth_location_json, '$.country.id') AS country_id,
+                       json_extract(u.birth_location_json, '$.zone.id') AS zone_id,
+                       json_extract(u.birth_location_json, '$.state.id') AS state_id
+                FROM users u JOIN user_zodiac z ON z.user_id = u.id
+                WHERE u.is_demo = 0 AND u.is_removed = 0 {where}""",
+            params,
+        ).fetchall()
+        villages = _home_village_count(conn) if scope in ("india", "subcontinent") else None
+        subcontinent_born = None
+        if scope in ("continent", "earth"):
+            marks = ",".join("?" for _ in SUBCONTINENT_COUNTRY_IDS)
+            subcontinent_born = conn.execute(
+                f"""SELECT COUNT(*) FROM users u JOIN user_zodiac z ON z.user_id = u.id
+                    WHERE u.is_demo = 0 AND u.is_removed = 0
+                      AND json_extract(u.birth_location_json, '$.country.id') IN ({marks})""",
+                SUBCONTINENT_COUNTRY_IDS,
+            ).fetchone()[0]
+    finally:
+        conn.close()
+
+    stats = elemental_core.registered_user_stats_from_rows(rows)
+    total = stats["total_humans"]
+
+    def counts_by(key):
+        out = {}
+        for r in rows:
+            if r[key]:
+                out[r[key]] = out.get(r[key], 0) + 1
+        return {k: _suppress_small_count(v) for k, v in out.items()}
+
+    def share_of(part, whole):
+        # A percentage of a small group re-identifies like the count would -- only shown when
+        # both counts are 5 or more (same reasoning as location_elements_row_to_dict).
+        return int(100 * part / whole + 0.5) if whole >= 5 and part >= 5 else None
+
+    world = _load_json(WORLD_DATA_FILE)
+    asia = next((c for c in world.get("continents", []) if c.get("id") == HOME_STATS_CONTINENT_ID), {})
+    facts = []
+    if scope == "india":
+        zones = _load_json(INDIA_STATES_FILE)["zones"]
+        label = "India"
+        facts = [{"key": "zones", "label": "Zones", "value": len(zones)},
+                 {"key": "states", "label": "States & UTs", "value": sum(len(z["states"]) for z in zones)}]
+        regions = {"level": "state", "counts": counts_by("state_id")}
+        zone_counts = counts_by("zone_id")
+    elif scope == "subcontinent":
+        label = "Indian Sub-continent"
+        india_born = sum(1 for r in rows if r["country_id"] == "O_AS_IND")
+        facts = [{"key": "countries", "label": "Countries", "value": len(SUBCONTINENT_COUNTRY_IDS)},
+                 {"key": "india_share", "label": "Born in India", "value": share_of(india_born, total), "suffix": "%"}]
+        regions = {"level": "country", "counts": counts_by("country_id")}
+        zone_counts = None
+    elif scope == "continent":
+        label = asia.get("name", "Asia")
+        facts = [{"key": "countries", "label": "Countries", "value": asia.get("declared_country_count") or len(asia.get("countries", []))},
+                 {"key": "subcontinent_share", "label": "From the Sub-continent", "value": share_of(subcontinent_born, total), "suffix": "%"}]
+        regions = {"level": "country", "counts": counts_by("country_id")}
+        zone_counts = None
+    else:
+        label = "Earth"
+        facts = [{"key": "continents", "label": "Continents", "value": world.get("continent_count") or len(world.get("continents", []))},
+                 {"key": "countries", "label": "Countries", "value": world.get("country_count")}]
+        regions = {"level": "country", "counts": counts_by("country_id")}
+        zone_counts = None
+    if villages:
+        facts.append({"key": "villages", "label": "Villages mapped", "value": villages})
+
+    return jsonify({
+        "scope": scope,
+        "label": label,
+        "basis": "birth",
+        "total_humans": _suppress_small_count(total),
+        "facts": [f for f in facts if f["value"] is not None],
+        "regions": regions,
+        "zones": zone_counts,
+        "breakdown": _suppress_registered_user_stats(stats),
+    })
+
+
 # ---- Zodiac / kundali / elemental API (Part 5 of the zodiac architecture brief) ----
 
 def _location_lat_lng(location: dict) -> tuple[float, float, str]:
