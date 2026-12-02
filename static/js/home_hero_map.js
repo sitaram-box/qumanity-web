@@ -243,6 +243,8 @@
   }
 
   select.addEventListener("change", function () { show(select.value, true); });
+  // Lets the #live breakdown's own "Area" dropdown move the map too (home_live_breakdown.js).
+  window.QMHeroMap = { show: function (scope) { show(scope, true); } };
   var resizeTimer = null;
   window.addEventListener("resize", function () {
     clearTimeout(resizeTimer);

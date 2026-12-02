@@ -1,6 +1,7 @@
 /**
- * home.js — homepage behaviour: mobile menu, tabs, count-up numbers, scroll reveals.
- * The globe and live statistics are handled by earth.js.
+ * home.js — homepage behaviour: mobile menu, the nav's "About" dropdown, tabs, count-up numbers,
+ * scroll reveals. The hero map and live statistics are handled by home_hero_map.js and
+ * home_live_breakdown.js.
  */
 (function () {
   "use strict";
@@ -17,6 +18,26 @@
   menu.addEventListener("click", function (e) {
     if (e.target.tagName === "A") { menu.classList.remove("is-open"); burger.setAttribute("aria-expanded", "false"); }
   });
+
+  // ---- "About" dropdown in the nav (Step 3, 2026-12-02) ----
+  // Opens on click (not hover, so it works the same by touch and keyboard); closes on Escape,
+  // a click elsewhere, or picking a link. Inside the burger menu it simply expands in place.
+  var aboutBtn = document.getElementById("hm-about-btn");
+  var aboutMenu = document.getElementById("hm-about-menu");
+  if (aboutBtn && aboutMenu) {
+    var setAbout = function (open) {
+      aboutMenu.hidden = !open;
+      aboutBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    };
+    aboutBtn.addEventListener("click", function () { setAbout(aboutMenu.hidden); });
+    document.addEventListener("click", function (e) {
+      if (!aboutMenu.hidden && !document.getElementById("hm-about-drop").contains(e.target)) setAbout(false);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !aboutMenu.hidden) { setAbout(false); aboutBtn.focus(); }
+    });
+    aboutMenu.addEventListener("click", function (e) { if (e.target.tagName === "A") setAbout(false); });
+  }
 
   // ---- Tabs (every [data-tabs] group) ----
   Array.prototype.forEach.call(document.querySelectorAll("[data-tabs]"), function (group) {
@@ -73,7 +94,7 @@
     }, { rootMargin: "0px 0px -10% 0px", threshold: 0.08 });
 
     Array.prototype.forEach.call(document.querySelectorAll(
-      ".hm-problem-line, .hm-globe-wrap, .hm-stats-panel, .hm-sb-wrap, .hm-founder-panel, .hm-final .hm-wrap"
+      ".hm-problem-line, .hm-stats-panel, .hm-sb-wrap, .hm-founder-panel, .hm-final .hm-wrap"
     ), function (el) {
       if (el.getBoundingClientRect().top < window.innerHeight) { Array.prototype.forEach.call(el.querySelectorAll("[data-count]"), countUp); return; }
       el.classList.add("hm-reveal");

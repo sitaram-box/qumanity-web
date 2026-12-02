@@ -12,7 +12,6 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
   <link rel="stylesheet" href="{{ url_for('static', filename='css/register.css') }}" />
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/india_map.css') }}" />
   <link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}" />
   <!-- Phase A, 2026-11-03: the Cosmic Homepage & Mandala Portal design system. Loaded last so it
        can scope-override home.css's own tokens for body.hm only -- see cosmic.css's own header
@@ -32,20 +31,35 @@
       <a class="hm-brand" href="{{ logo_href }}" aria-label="Qumanity home">
         <img src="{{ static_versioned('images/logo-qumanity-lockup-dark.svg') }}" alt="Qumanity" />
       </a>
+      <!-- 2026-12-02 (homepage redesign Step 3, owner decision): the seven About-page links fold
+           into one "About" menu; "Live stats", "Future" and "Sign in" join the bar. On screens
+           under 900px the burger menu lists the same items, About's links shown indented. -->
       <nav class="hm-links" id="hm-links" aria-label="Primary">
-        <a href="{{ url_for('about') }}#why" data-i18n="nav_vision">Vision</a>
-        <a href="{{ url_for('about') }}#triune" data-i18n="nav_how">How it works</a>
-        <a href="{{ url_for('about') }}#account" data-i18n="nav_identity">Identity</a>
-        <a href="{{ url_for('about') }}#punch" data-i18n="nav_governance">Governance</a>
-        <a href="{{ url_for('about') }}#qoins" data-i18n="nav_qoins">Qoins</a>
-        <a href="{{ url_for('about') }}#roadmap" data-i18n="nav_roadmap">Roadmap</a>
-        <a href="{{ url_for('about') }}" data-i18n="nav_about">About</a>
+        <div class="hm-navdrop" id="hm-about-drop">
+          <button type="button" class="hm-navdrop-btn" id="hm-about-btn" aria-expanded="false" aria-controls="hm-about-menu">
+            <span data-i18n="nav_about">About</span>
+            <svg viewBox="0 0 12 8" aria-hidden="true" focusable="false"><path d="M1 1l5 5 5-5"/></svg>
+          </button>
+          <div class="hm-navdrop-menu" id="hm-about-menu" hidden>
+            <a href="{{ url_for('about') }}#why" data-i18n="nav_vision">Vision</a>
+            <a href="{{ url_for('about') }}#triune" data-i18n="nav_how">How it works</a>
+            <a href="{{ url_for('about') }}#account" data-i18n="nav_identity">Identity</a>
+            <a href="{{ url_for('about') }}#punch" data-i18n="nav_governance">Governance</a>
+            <a href="{{ url_for('about') }}#qoins" data-i18n="nav_qoins">Qoins</a>
+            <a href="{{ url_for('about') }}#roadmap" data-i18n="nav_roadmap">Roadmap</a>
+            <a href="{{ url_for('about') }}" class="hm-navdrop-all" data-i18n="nav_about_qumanity">About Qumanity</a>
+          </div>
+        </div>
+        <a href="#live" data-i18n="nav_live_stats">Live stats</a>
+        <a href="{{ url_for('future_page') }}" data-i18n="nav_future">Future</a>
+        <a href="#hm-signin-slot" class="hm-links-signin" data-i18n="login">Sign in</a>
       </nav>
       <div class="hm-nav-cta">
         <div class="dq-pop" id="home-lang-wrap">
           <button type="button" class="hm-lang-btn" id="home-lang-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Language" title="Language">🌐</button>
           <ul class="dq-menu" id="home-lang-menu" role="listbox" hidden></ul>
         </div>
+        <a class="qm-btn qm-btn-ghost hm-nav-signin" href="#hm-signin-slot" data-i18n="login">Sign in</a>
         <a class="qm-btn qm-btn-primary" href="{{ url_for('register') }}" data-i18n="register">Register</a>
         <button class="hm-burger" id="hm-burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="hm-links"><span></span><span></span><span></span></button>
       </div>
@@ -322,41 +336,6 @@
       </div>
     </section>
 
-    <!-- ============ STATISTICS CAROUSEL (2026-10-28) ============
-         Live registered-human counts, Earth down to each Sub-continent country -- the SAME public
-         endpoints the #live section below already uses (/api/earth/stats, /api/subcontinent/stats,
-         /api/country/stats/<id>), just surfaced here first as a scannable row instead of requiring
-         a scroll + manual country pick. Clicking a card scrolls to #live and drives its EXISTING
-         tab/dropdown (earth.js's own showCountryStats()/switchTab()) rather than opening a second,
-         competing stats view -- see home_stats_carousel.js. -->
-    <section class="hm-section hm-carousel-section" id="hm-stats">
-      <div class="hm-wrap">
-        <p class="hm-kicker">Live from Qumanity</p>
-        <h2>The world, right now.</h2>
-      </div>
-      <div class="hm-carousel" id="hm-stats-carousel" aria-label="Registered humans by location — click a card for details">
-        <p class="hm-fine hm-carousel-loading">Loading…</p>
-      </div>
-    </section>
-
-    <!-- ============ ACTION ICONS (2026-10-28) ============ -->
-    <section class="hm-section hm-actions-section">
-      <div class="hm-wrap hm-actions-row">
-        <a class="hm-action-icon" href="{{ url_for('about') }}">
-          <span class="hm-action-glyph" aria-hidden="true">ℹ️</span>
-          <span class="hm-action-label">About</span>
-        </a>
-        <button type="button" class="hm-action-icon" id="hm-action-support" data-open-support>
-          <span class="hm-action-glyph" aria-hidden="true">💬</span>
-          <span class="hm-action-label">Contact Support</span>
-        </button>
-        <a class="hm-action-icon" href="#hm-stats">
-          <span class="hm-action-glyph" aria-hidden="true">📊</span>
-          <span class="hm-action-label">Statistics</span>
-        </a>
-      </div>
-    </section>
-
     <!-- ============ THE PROBLEM, IN ONE LINE ============ -->
     <section class="hm-section hm-problem">
       <div class="hm-wrap">
@@ -364,83 +343,45 @@
       </div>
     </section>
 
-    <!-- ============ THE LIVE DATA (globe, stats panel, India Scoreboard) ============ -->
+    <!-- ============ THE LIVE DATA (detailed breakdown + India Scoreboard) ============
+         The detailed breakdown of whatever area the hero map shows. home_live_breakdown.js listens
+         for home_hero_map.js's "qm:hero-scope" event, so the hero dropdown and the "Area" dropdown
+         here always show the same area (changing this one moves the map too). Same suppressed
+         /api/home/stats payload as the hero: any count of 1-4 arrives as "<5". -->
     <section class="hm-section hm-live" id="live">
       <div class="hm-wrap">
         <p class="hm-kicker">Live from Qumanity</p>
         <h2>Who is here, right now.</h2>
         <p class="hm-sub">
-          The Public Timeline is open across the Indian Sub-continent. Pick a country to see its registered humans by
-          gender, age, element and zodiac sign.
+          A closer look at the people counted on the map above, by gender, age, element and zodiac sign.
+          Change the area here or on the map; both stay in step.
         </p>
         <p class="hm-fine">Live from Qumanity’s own data — not population or census figures.</p>
-        <div class="hm-countrylist" aria-hidden="true">
-          <span>India</span><span>Nepal</span><span>Bhutan</span><span>Bangladesh</span><span>Myanmar</span>
-          <span>Sri Lanka</span><span>Pakistan</span><span>Balochistan</span><span>Afghanistan</span><span>Maldives</span>
-        </div>
 
-        <!-- The interactive globe -- a full-width moment on its own, above the stats panel rather than
-             squeezed beside it. Lazy-loaded on scroll-into-view (desktop); on screens under 640px it
-             never loads three.js at all and shows the static image below instead -- see earth.js. -->
-        <div class="hm-globe-wrap" id="hm-globe-wrap">
-          <div class="hm-globe-glow" aria-hidden="true"></div>
-          <div class="hm-globe-card">
-            <div class="qm-earth-stage hm-stage" id="qm-zoom-stage">
-              <div class="qm-zoom-slot" id="qm-earth-slot">
-                <canvas id="earth-canvas" aria-label="Interactive globe of the Indian Sub-continent"></canvas>
-                <div class="qm-earth-controls"><button id="reset-view-btn" class="qm-btn qm-btn-ghost">Reset view</button></div>
-                <div id="qm-breadcrumb" class="qm-breadcrumb">Indian Sub-continent</div>
-                <div id="qm-tooltip" class="qm-tooltip" hidden></div>
-              </div>
-              <div class="qm-zoom-slot" id="qm-country-slot" hidden>
-                <div id="qm-country-india-map"></div>
-              </div>
-              <div class="qm-zoom-nav">
-                <button class="qm-zoom-thumb" id="qm-earth-thumb" type="button" title="Return to the Sub-continent map" hidden>🌏<span>Sub-continent</span></button>
-              </div>
-            </div>
-            <img class="hm-globe-static" id="qm-globe-placeholder" src="{{ url_for('static', filename='images/earth_texture.png') }}" alt="Map of the Earth" hidden />
-            <div class="hm-float hm-float-a"><b data-count="10">10</b><span>countries</span></div>
-            <div class="hm-float hm-float-b"><b data-count="635000" data-suffix="+">635,000+</b><span>villages mapped</span></div>
-            <div class="hm-float hm-float-c" id="qm-globe-live-chip"><b><i class="hm-live-dot"></i> Live</b><span>drag to rotate</span></div>
+        <div class="hm-panel hm-glass hm-stats-panel" id="hm-breakdown">
+          <div class="hm-bd-head">
+            <h3 class="hm-viewtitle" id="hm-bd-title">India</h3>
+            <label class="hm-select hm-bd-scope">
+              <span>Area</span>
+              <select id="hm-bd-scope" aria-label="Choose the area for the detailed breakdown">
+                <option value="india" selected>India</option>
+                <option value="subcontinent">Sub-continent</option>
+                <option value="continent">Continent (Asia)</option>
+                <option value="earth">Earth</option>
+              </select>
+            </label>
           </div>
-        </div>
-
-        <div class="hm-panel hm-glass hm-stats-panel" id="global-timeline-panel">
-          <div class="hm-tabs" role="tablist">
-            <button class="hm-tab is-active" id="qm-tab-sub" type="button" role="tab">🌏 Sub-continent</button>
-            <button class="hm-tab" id="qm-tab-country" type="button" role="tab">🏳️ Country</button>
-          </div>
-          <label class="hm-select">
-            <span>Country</span>
-            <select id="qm-dd-country"><option value="">Select a country…</option></select>
-          </label>
-
-          <div id="qm-sub-view" class="hm-view">
-            <div class="hm-bignum"><b id="qm-sub-total">0</b><span>registered humans — born in the Sub-continent</span></div>
+          <div aria-live="polite">
+            <div class="hm-bignum"><b id="hm-bd-total">…</b><span id="hm-bd-total-label">registered humans born in India</span></div>
             <div class="hm-statgrid">
-              <section><h4>Gender</h4><div id="qm-sub-gender-list" class="hm-bars"></div></section>
-              <section><h4>Age</h4><div id="qm-sub-age-list" class="hm-bars"></div></section>
-              <section><h4>Elements</h4><div id="qm-sub-element-list" class="hm-bars"></div></section>
-              <section><h4>Zodiac signs</h4><div id="qm-sub-sign-list" class="hm-bars hm-bars-2col"></div></section>
+              <section><h4>Gender</h4><div id="hm-bd-gender" class="hm-bars"></div></section>
+              <section><h4>Age</h4><div id="hm-bd-age" class="hm-bars"></div></section>
+              <section><h4>Elements</h4><div id="hm-bd-element" class="hm-bars"></div></section>
+              <section><h4>Zodiac signs</h4><div id="hm-bd-sign" class="hm-bars hm-bars-2col"></div></section>
             </div>
-            <p class="hm-fine" id="qm-sub-empty-note" hidden>No one has registered from here yet.</p>
+            <p class="hm-fine" id="hm-bd-empty" hidden>No one born here has registered yet.</p>
           </div>
-
-          <div id="qm-country-stats-view" class="hm-view" hidden>
-            <p class="hm-fine" id="qm-country-placeholder">Please pick a country from the list above.</p>
-            <div id="qm-country-content" hidden>
-              <h3 class="hm-viewtitle" id="qm-country-stats-name">Country</h3>
-              <div class="hm-bignum"><b id="qm-cs-total">0</b><span>registered humans — born in this country</span></div>
-              <div class="hm-statgrid">
-                <section><h4>Gender</h4><div id="qm-country-gender-list" class="hm-bars"></div></section>
-                <section><h4>Age</h4><div id="qm-country-age-list" class="hm-bars"></div></section>
-                <section><h4>Elements</h4><div id="qm-country-element-list" class="hm-bars"></div></section>
-                <section><h4>Zodiac signs</h4><div id="qm-country-sign-list" class="hm-bars hm-bars-2col"></div></section>
-              </div>
-              <p class="hm-fine" id="qm-country-empty-note" hidden>No one has registered from here yet.</p>
-            </div>
-          </div>
+          <p class="hm-fine hm-bd-note">“&lt;5” means fewer than five people. Small groups are hidden so that no one can be picked out.</p>
         </div>
 
         <!-- India Scoreboard -- a different view of the same data this section already shows, so it
@@ -524,15 +465,11 @@
     </div>
   </footer>
 
-  <!-- three.js / earcut are no longer loaded here -- earth.js lazy-loads them itself only when
-       Live Stats scrolls into view, and only on screens 640px or wider; see earth.js. -->
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <!-- 2026-12-02 (Step 2): the hero's map + live stat tiles. Needs only Leaflet (above). -->
+  <!-- 2026-12-02 (Step 2): the hero's map + live stat tiles. Needs only Leaflet (above).
+       Step 3: home_live_breakdown.js fills #live from the same data, in step with the hero dropdown. -->
   <script src="{{ static_versioned('js/home_hero_map.js') }}"></script>
-  <script src="{{ url_for('static', filename='js/subcontinent.js') }}"></script>
-  <script src="{{ url_for('static', filename='js/earth-globe.js') }}"></script>
-  <script src="{{ url_for('static', filename='js/india_map.js') }}"></script>
-  <script src="{{ url_for('static', filename='js/earth.js') }}"></script>
+  <script src="{{ static_versioned('js/home_live_breakdown.js') }}"></script>
   <script src="{{ url_for('static', filename='js/home.js') }}"></script>
   <!-- Phase A: particle field + journey-section reveal. Self-contained, only queries
        #qm-cosmic-canvas and .qm-reveal-el, so it cannot collide with any other script's state. -->
@@ -541,7 +478,6 @@
   <script src="{{ url_for('static', filename='js/scoreboard.js') }}"></script>
   <script src="{{ url_for('static', filename='js/home_i18n.js') }}"></script>
   <script src="{{ url_for('static', filename='js/logo_nav.js') }}"></script>
-  <script src="{{ url_for('static', filename='js/home_stats_carousel.js') }}"></script>
   <!-- Floating Qumanity Support chat (2026-12-02) -- replaces the old bottom-of-page modal. -->
   {% include "partials/_support_widget.html" %}
 </body>

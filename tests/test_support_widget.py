@@ -166,7 +166,7 @@ r = client.get("/", follow_redirects=False)
 html = r.get_data(as_text=True)
 check("/ has the chat button once", 'id="qs-fab"' in html and html.count('id="qs-fab"') == 1)
 check("/ no longer has the old modal", 'id="hm-support-modal"' not in html)
-check("/ old Contact Support icon opens the new panel", "data-open-support" in html)
+check("/ old icon row (About / Contact Support / Statistics) is gone", "hm-actions-section" not in html and "hm-action-support" not in html)
 for tpl in ("dashboard", "admin_database", "admin_q_cards", "agent", "qmail", "kundali_view"):
     with open(os.path.join(ROOT, "templates", f"{tpl}.html"), encoding="utf-8") as fh:
         check(f"{tpl}.html does not include the widget", "_support_widget" not in fh.read())

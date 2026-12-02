@@ -160,6 +160,27 @@ check("hero map script loaded after Leaflet", html.index("leaflet@1.9.4/dist/lea
 check("old hero lockup and grid gone", "qm-hero-logo-lockup" not in html and "qm-cosmic-hero-grid" not in html)
 check("full lead paragraph kept, below the hero", 'class="hm-intro-line" data-i18n="hero_lead"' in html)
 
+print("Step 3: below-the-fold cleanup and new nav")
+check("carousel, globe and icon row gone", all(s not in html for s in (
+    'id="hm-stats"', "hm-carousel", "hm-actions-section", 'id="earth-canvas"', "hm-globe", 'id="global-timeline-panel"')))
+check("old globe/carousel scripts not loaded", all(s not in html for s in (
+    "js/earth.js", "js/earth-globe.js", "js/subcontinent.js", "js/india_map.js", "js/home_stats_carousel.js", "css/india_map.css")))
+check("#live breakdown present", all(s in html for s in (
+    'id="live"', 'id="hm-breakdown"', 'id="hm-bd-scope"', 'id="hm-bd-total"', 'id="hm-bd-gender"',
+    'id="hm-bd-age"', 'id="hm-bd-element"', 'id="hm-bd-sign"')))
+check("#live dropdown has the same four choices", html.count('value="subcontinent"') == 2 and html.count('value="earth"') == 2)
+check("breakdown script after the hero map script", html.index("js/home_hero_map.js") < html.index("js/home_live_breakdown.js"))
+check("scoreboard kept", 'id="sb-total-count"' in html)
+nav = html[html.index('<nav class="hm-links"'):html.index("</nav>")]
+check("nav: About dropdown, Live stats, Future, Sign in", all(s in nav for s in (
+    'id="hm-about-btn"', 'data-i18n="nav_about"', 'href="#live" data-i18n="nav_live_stats"', 'data-i18n="nav_future"', 'data-i18n="login"')))
+check("nav: About links moved into the dropdown", nav.index('id="hm-about-menu"') < nav.index('data-i18n="nav_vision"') < nav.index('data-i18n="nav_roadmap"'))
+check("Register and Sign in buttons in the bar", 'hm-nav-signin' in html and 'data-i18n="register"' in html)
+for code in ("hi", "bn", "ur", "mr", "te", "ta", "gu", "kn", "or", "ml", "pa", "as"):
+    with open(os.path.join(ROOT, "static", "locales", f"{code}.json"), encoding="utf-8") as fh:
+        loc = json.load(fh)
+    check(f"{code}.json has the new nav labels", all(loc.get(k) for k in ("nav_live_stats", "nav_future", "nav_about_qumanity", "nav_about", "login")))
+
 print("india_zones.geojson")
 with open(os.path.join(ROOT, "static", "data", "india_zones.geojson"), encoding="utf-8") as fh:
     zones = json.load(fh)

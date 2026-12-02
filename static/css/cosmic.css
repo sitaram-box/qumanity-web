@@ -88,20 +88,16 @@ body.hm {
   background-attachment: fixed;
 }
 
-/* Panels/cards throughout the existing page (stats panel, globe card, founder panel, carousel
-   cards, sidebar lists, etc.) read var(--qm-panel-bg)/var(--qm-border) already -- they pick up
+/* Panels/cards throughout the existing page (stats panel, founder panel, scoreboard,
+   sidebar lists, etc.) read var(--qm-panel-bg)/var(--qm-border) already -- they pick up
    the dark-glass treatment automatically. These two rules add the restrained luminous edge the
    brief asks for without touching home.css's own selectors. */
 body.hm .hm-panel,
-body.hm .hm-carousel-card,
-body.hm .hm-action-glyph,
 body.hm .hm-sb-details summary,
-body.hm .hm-float,
 body.hm .dq-modal-box {
   box-shadow: var(--qm-shadow-deep);
   background-color: var(--qm-surface-1);
 }
-body.hm .hm-globe-card { background-color: var(--qm-surface-1); }
 
 /* The old light-mode "dark freckle" star field (dark dots meant for a pale hero) is superseded by
    the Canvas particle field (cosmic.js) + the mandala/orbit geometry below -- hide it rather than
@@ -124,12 +120,19 @@ body.hm .hm-hero-stars { display: none; }
    own backgrounds (the gradient above, or solid panel colors), so the canvas only truly shows
    through intentional gaps -- the hero's own transparent zones and the thin space between
    sections. */
-body.hm > .hm-nav,
 body.hm > main,
 body.hm > .hm-footer,
 body.hm .dq-modal {
   position: relative;
   z-index: 1;
+}
+/* The nav must stay above <main> (Step 3, 2026-12-02): it used to share the rule above, which
+   both cancelled home.css's sticky nav and painted <main> over the nav's drop-down menus (the
+   phone burger menu and the About menu opened underneath the hero). */
+body.hm > .hm-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
 }
 
 /* ---------------------------------------------------------------------------------------------
