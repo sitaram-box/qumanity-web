@@ -307,7 +307,7 @@
           <span class="hm-action-glyph" aria-hidden="true">ℹ️</span>
           <span class="hm-action-label">About</span>
         </a>
-        <button type="button" class="hm-action-icon" id="hm-action-support">
+        <button type="button" class="hm-action-icon" id="hm-action-support" data-open-support>
           <span class="hm-action-glyph" aria-hidden="true">💬</span>
           <span class="hm-action-label">Contact Support</span>
         </button>
@@ -485,23 +485,6 @@
     </div>
   </footer>
 
-  <!-- ============ AI SUPPORT ticket widget (2026-10-28) ============
-       A scripted 3-step flow (category -> who you are -> message), not a real LLM call -- see
-       the ticketing research/proposal for why. POSTs to the new, public
-       POST /api/support/ticket; a logged-in visitor's session auto-links the ticket (no name/
-       contact step shown at all -- see ai_support.js). -->
-  <div class="dq-modal hm-support-modal" id="hm-support-modal" hidden role="dialog" aria-modal="true" aria-labelledby="hm-support-title">
-    <div class="dq-modal-box">
-      <button type="button" class="dq-modal-close" data-close aria-label="Close">×</button>
-      <h3 id="hm-support-title">💬 Qumanity Support</h3>
-      <div class="hm-support-chat" id="hm-support-chat"></div>
-      <form class="hm-support-form" id="hm-support-form">
-        <input type="text" id="hm-support-input" placeholder="Type your message…" autocomplete="off" />
-        <button type="submit" class="qm-btn qm-btn-primary">Send</button>
-      </form>
-    </div>
-  </div>
-
   <!-- three.js / earcut are no longer loaded here -- earth.js lazy-loads them itself only when
        Live Stats scrolls into view, and only on screens 640px or wider; see earth.js. -->
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -518,12 +501,7 @@
   <script src="{{ url_for('static', filename='js/home_i18n.js') }}"></script>
   <script src="{{ url_for('static', filename='js/logo_nav.js') }}"></script>
   <script src="{{ url_for('static', filename='js/home_stats_carousel.js') }}"></script>
-  <script>
-    // Flask injects `session` into every template automatically -- no new route context needed.
-    // ai_support.js skips asking a logged-in visitor's name/contact (the ticket route auto-links
-    // via their session instead); this is the one bit of server state it needs to know that.
-    window.QM_LOGGED_IN = {{ 'true' if session.user_id else 'false' }};
-  </script>
-  <script src="{{ url_for('static', filename='js/ai_support.js') }}"></script>
+  <!-- Floating Qumanity Support chat (2026-12-02) -- replaces the old bottom-of-page modal. -->
+  {% include "partials/_support_widget.html" %}
 </body>
 </html>

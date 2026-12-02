@@ -279,22 +279,6 @@ body.hm {
 .hm-action-icon:hover .hm-action-glyph { transform: translateY(-4px) scale(1.04); border-color: var(--qm-saffron); }
 .hm-action-label { font-size: 0.86rem; font-weight: 600; color: var(--qm-text); }
 
-/* ---------- AI Support ticket widget (2026-10-28) ---------- */
-/* .dq-modal/.dq-modal-box/.dq-modal-close duplicated here (not imported from dashboard.css,
-   which this public page never loads -- that file carries far more than this one modal needs)
-   using the SAME shared tokens dashboard.css's own copy uses, so both render identically. */
-.dq-modal { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: 16px; background: rgba(10, 17, 28, 0.55); backdrop-filter: blur(4px); }
-.dq-modal[hidden] { display: none; }
-.dq-modal-box { position: relative; width: min(420px, 100%); max-height: calc(100vh - 32px); overflow: auto; padding: 20px 22px; border-radius: 18px; background: var(--qm-panel-bg); color: var(--qm-text); border: 1px solid rgba(201, 150, 12, 0.4); box-shadow: 0 24px 70px rgba(10, 25, 41, 0.35); }
-.dq-modal-box h3 { margin: 0 34px 12px 0; font-family: var(--hm-display); color: var(--qm-gold-text); font-size: 1.1rem; }
-.dq-modal-close { position: absolute; top: 10px; right: 12px; width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--qm-input-border); background: var(--qm-input-bg); color: var(--qm-text); font-size: 1.3rem; line-height: 1; cursor: pointer; }
-.hm-support-chat { max-height: 50vh; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
-.hm-support-msg { max-width: 85%; padding: 9px 13px; border-radius: 14px; font-size: 0.9rem; line-height: 1.45; }
-.hm-support-msg.is-bot { align-self: flex-start; background: var(--qm-input-bg); border-radius: 4px 14px 14px 14px; }
-.hm-support-msg.is-user { align-self: flex-end; background: rgba(255, 153, 51, 0.14); border-radius: 14px 4px 14px 14px; }
-.hm-support-form { display: flex; gap: 8px; }
-.hm-support-form input { flex: 1; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--qm-input-border); background: var(--qm-input-bg); color: var(--qm-text); font: inherit; }
-
 /* ---------- Founder's Message ---------- */
 .hm-founder-panel { padding: 40px; text-align: center; max-width: 720px; margin: 0 auto; }
 .hm-founder-panel h2 { margin: 0 0 18px; font-family: var(--hm-display); font-size: 1.7rem; color: var(--qm-text); }

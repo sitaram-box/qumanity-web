@@ -4192,30 +4192,73 @@ def _client_ip() -> str:
 
 @app.route("/api/support/ticket", methods=["POST"])
 def api_support_ticket():
-    """The AI Support widget's submit call (templates/home.html) -- public, no login required.
-    A logged-in visitor's session auto-links the ticket to their account (user_id set, guest_name/
-    guest_contact left NULL, exactly like every other authenticated action in this file); anyone
-    else must give a name, and may optionally give an email or their own Private ID as
-    guest_contact (stored as typed, never validated as real -- see admin_queries_core.create()).
-    10 tickets per IP per hour: generous for a real visitor filing one query, enough friction to
-    make flooding the Admin Panel feed pointless."""
+    """The floating Qumanity Support chat's submit call (templates/partials/_support_widget.html,
+    on every public page) -- public, no login required. A logged-in visitor's session auto-links
+    the ticket to their account (user_id set, guest_name/guest_contact left NULL, exactly like
+    every other authenticated action in this file).
+
+    2026-12-02 (homepage redesign Step 1, owner decisions): a signed-out visitor must give a name
+    AND a contact -- an email address or a phone number -- because without one the founder can't
+    reply. The ticket is saved first, then the founder is emailed (email_core.
+    send_support_ticket_notification) with its reference, "QS-" + the zero-padded id
+    (admin_queries_core.ticket_ref). A mail failure is logged and never fails the request: the
+    ticket is already in the Admin Panel feed. `website` is a honeypot field real visitors never
+    see -- a filled one gets a normal-looking reply and nothing is saved. 10 tickets per IP per hour."""
     if _rate_limited("support_ticket", _client_ip(), max_calls=10, window_seconds=3600):
         return jsonify({"error": "Too many tickets from this connection — please try again later"}), 429
     data = request.get_json(silent=True) or {}
+    if (data.get("website") or "").strip():
+        print("[support] SUPPORT_TICKET_HONEYPOT")
+        return jsonify({"ticket_ref": None, "message": "Thanks, we've received your message."}), 201
+
+    category = data.get("category") if data.get("category") in ("query", "complaint", "proposal") else "query"
+    body = _strip_control_chars(str(data.get("body") or "")).strip()[:5000]
+    if not body:
+        return jsonify({"error": "Please type your message"}), 400
+    first_line = " ".join(body.split())
+    subject = "Support: " + (first_line[:60] + ("…" if len(first_line) > 60 else ""))
+    page = str(data.get("page") or "").strip()
+    page = page[:200] if page.startswith("/") else None
+
+    user_id = session.get("user_id")
+    guest_name = guest_contact = None
+    if not user_id:
+        guest_name = _strip_control_chars(str(data.get("name") or "")).strip()[:200]
+        guest_contact = _strip_control_chars(str(data.get("contact") or "")).strip()[:200]
+        if not guest_name:
+            return jsonify({"error": "Your name is required"}), 400
+        if not guest_contact:
+            return jsonify({"error": "An email address or phone number is required so we can reply"}), 400
+        if not (_EMAIL_RE.match(guest_contact) or _PHONE_RE.match(guest_contact)):
+            return jsonify({"error": "Enter a valid email address or phone number"}), 400
+
     conn = get_db()
     try:
-        user_id = session.get("user_id")
-        guest_name = None if user_id else data.get("name")
-        guest_contact = None if user_id else data.get("contact")
         ticket_id = admin_queries_core.create(
-            conn, user_id, data.get("category"), data.get("subject") or "AI Support", data.get("body"),
+            conn, user_id, category, subject, body,
             guest_name=guest_name, guest_contact=guest_contact,
         )
+        member = None
+        if user_id:
+            member = conn.execute("SELECT name, public_id_12 FROM users WHERE id = ?", (user_id,)).fetchone()
     except ValueError as e:
         return jsonify({"error": str(e)}), 400
     finally:
         conn.close()
-    return jsonify({"ticket_id": ticket_id, "message": f"Your ticket #{ticket_id} has been received."}), 201
+
+    ref = admin_queries_core.ticket_ref(ticket_id)
+    try:
+        email_core.send_support_ticket_notification(
+            ticket_id, category, body,
+            sender_name=(member["name"] if member else guest_name),
+            contact=guest_contact,
+            member_public_id=(member["public_id_12"] if member else None),
+            page=page,
+        )
+    except Exception as e:  # noqa: BLE001 -- the ticket is saved; a mail outage must not fail it
+        print(f"[support] SUPPORT_TICKET_EMAIL_FAILED ticket={ref} error_class={type(e).__name__}")
+    return jsonify({"ticket_id": ticket_id, "ticket_ref": ref,
+                    "message": f"Your ticket {ref} has been received."}), 201
 
 
 # ---- Account recovery fallback for members with no usable Family Tree (2026-11-14) -- additive

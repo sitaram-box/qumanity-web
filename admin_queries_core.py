@@ -66,6 +66,14 @@ VERIFICATION_STATUSES = ("pending", "verified", "rejected")
 CONTACT_METHODS = ("phone", "email", "member_private_id")
 
 
+def ticket_ref(query_id: int) -> str:
+    """The reference a visitor and the founder see for a support ticket (2026-12-02, owner
+    decision): "QS-" plus the admin_queries id zero-padded to 6 digits, e.g. 123 -> "QS-000123".
+    Derived from the existing id, never stored -- no schema change, and every existing ticket
+    already has one. Easy to search for in an inbox."""
+    return f"QS-{int(query_id):06d}"
+
+
 def ensure_tables(conn) -> None:
     conn.executescript(SCHEMA)
     cols = {r["name"] for r in conn.execute("PRAGMA table_info(admin_queries)")}

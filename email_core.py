@@ -158,11 +158,65 @@ def send_ticket_reply(to_addr: str, ticket_id: int, subject: str, reply_message:
     safe_subject = html.escape(subject or "Your Qumanity Support ticket")
     safe_message = html.escape(reply_message or "")
     html_body = (
-        f"<p>There's a reply to your Qumanity Support ticket <b>#{ticket_id}</b>:</p>"
+        f"<p>There's a reply to your Qumanity Support ticket <b>{_ticket_ref(ticket_id)}</b>:</p>"
         f"<blockquote>{safe_message}</blockquote>"
         "<p>This is a one-way notification — replying to this email won't reach us.</p>"
     )
-    _send(to_addr, f"Qumanity Support — reply to ticket #{ticket_id}", html_body, operation="ticket_reply")
+    _send(to_addr, f"Qumanity Support — reply to ticket {_ticket_ref(ticket_id)}", html_body, operation="ticket_reply")
+    return True
+
+
+SUPPORT_NOTIFY_DEFAULT = "founder@qumanity.in"
+ADMIN_PANEL_URL = "https://qumanity.in/dashboard"
+_SUPPORT_CATEGORY_LABELS = {"query": "question", "complaint": "complaint", "proposal": "proposal"}
+
+
+def _ticket_ref(ticket_id) -> str:
+    """Same "QS-000123" format as admin_queries_core.ticket_ref() -- duplicated (one line) rather
+    than imported so this module keeps depending on nothing else in the app."""
+    return f"QS-{int(ticket_id):06d}"
+
+
+def send_support_ticket_notification(ticket_id: int, category: str, message: str,
+                                     sender_name: str | None = None, contact: str | None = None,
+                                     member_public_id: str | None = None, page: str | None = None) -> bool:
+    """Emails the founder about a NEW support ticket from the floating Qumanity Support chat
+    (2026-12-02, homepage redesign Step 1). Sent to SUPPORT_NOTIFY_EMAIL, defaulting to
+    founder@qumanity.in -- deliberately its own setting, not QM_ADMIN_EMAIL (registration
+    notices), so support mail can be routed separately later without touching registrations.
+
+    The subject and body both carry the ticket reference (QS-000123) so a reply can be matched to
+    the Admin Panel ticket. A signed-in member is identified by their PUBLIC Q-Card ID only --
+    never a Private ID (this module's standing rule; see the module docstring). Every
+    visitor-supplied value is HTML-escaped.
+
+    Returns False (does nothing) if SendGrid isn't configured. Raises on a genuine send failure,
+    same contract as every other sender here -- api_support_ticket() catches and logs it, because
+    the ticket is already saved and must never be lost to a mail outage."""
+    if not os.environ.get("SENDGRID_API_KEY", "").strip():
+        print("[email_core] EMAIL_SEND_SKIPPED operation=support_ticket reason=SENDGRID_API_KEY_missing")
+        return False
+    to_addr = os.environ.get("SUPPORT_NOTIFY_EMAIL", "").strip() or SUPPORT_NOTIFY_DEFAULT
+    ref = _ticket_ref(ticket_id)
+    kind = _SUPPORT_CATEGORY_LABELS.get(category, "message")
+    who = (sender_name or "").strip() or "a member"
+    rows = [("Ticket", ref), ("Type", kind.capitalize()), ("From", who)]
+    if member_public_id:
+        rows.append(("Member", f"Signed-in member, Public ID {member_public_id}"))
+    if contact:
+        rows.append(("Reply to", contact))
+    if page:
+        rows.append(("Sent from page", page))
+    details = "<br>".join(f"<b>{html.escape(k)}:</b> {html.escape(str(v))}" for k, v in rows)
+    html_body = (
+        f"<p>A new Qumanity Support {html.escape(kind)} has arrived.</p>"
+        f"<p>{details}</p>"
+        f"<blockquote style=\"white-space:pre-wrap\">{html.escape(message or '')}</blockquote>"
+        "<p>Reply and close it in the Admin Panel (sign in as Administrator):<br>"
+        f'<a href="{ADMIN_PANEL_URL}">{ADMIN_PANEL_URL}</a></p>'
+    )
+    subject = f"[{ref}] New support {kind} from {who}"
+    _send(to_addr, subject[:200], html_body, operation="support_ticket")
     return True
 
 

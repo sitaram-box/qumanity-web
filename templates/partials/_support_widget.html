@@ -1,0 +1,29 @@
+{#- Floating Qumanity Support chat (2026-12-02, homepage redesign Step 1). Included with one line
+    at the end of <body> on every public page -- deliberately NOT on Dashboard, the Admin pages,
+    Agent, Q-Mail or Kundali. Self-contained: its own stylesheet (support_widget.css never relies
+    on a page's own tokens, since public pages load different CSS sets) and its own script
+    (ai_support.js). It never uses the shared .dq-modal class -- cosmic.css's
+    `body.hm .dq-modal { position: relative }` is what buried the old homepage pop-up below the
+    footer. data-logged-in lets ai_support.js skip the name/contact steps for a signed-in member
+    (POST /api/support/ticket links the ticket to their session instead). -#}
+<link rel="stylesheet" href="{{ static_versioned('css/support_widget.css') }}" />
+<div class="qs-spacer" aria-hidden="true"></div>
+<div class="qs-root" id="qs-root" data-logged-in="{{ 'true' if session.user_id else 'false' }}">
+  <section class="qs-panel" id="qs-panel" role="dialog" aria-modal="false" aria-labelledby="qs-title" hidden>
+    <header class="qs-head">
+      <h2 class="qs-title" id="qs-title">Qumanity Support</h2>
+      <button type="button" class="qs-close" id="qs-close" aria-label="Close support chat">×</button>
+    </header>
+    <div class="qs-chat" id="qs-chat" aria-live="polite"></div>
+    <form class="qs-form" id="qs-form" novalidate>
+      <label class="qs-hp" aria-hidden="true">Leave this empty <input type="text" id="qs-hp" name="website" tabindex="-1" autocomplete="off" /></label>
+      <input type="text" class="qs-input" id="qs-input" maxlength="5000" autocomplete="off" placeholder="Type your message…" aria-label="Your message" />
+      <button type="submit" class="qs-send" id="qs-send">Send</button>
+    </form>
+  </section>
+  <button type="button" class="qs-fab" id="qs-fab" aria-controls="qs-panel" aria-expanded="false" aria-label="Open Qumanity Support chat" title="Need help?">
+    <svg class="qs-fab-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>
+    <svg class="qs-fab-x" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+</div>
+<script src="{{ static_versioned('js/ai_support.js') }}"></script>
