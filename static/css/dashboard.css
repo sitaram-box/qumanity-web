@@ -860,13 +860,9 @@ span.qm-help-trigger { display: inline-flex; flex: 0 0 auto; align-items: center
 
 /* Economic Engine, Member UI Task 1 (2026-11-25): the Contact Agent modal's own form. */
 .ca-label { display: block; font: 600 0.82rem "Inter", system-ui, sans-serif; color: var(--qm-text); margin-bottom: 6px; }
-.ca-textarea { width: 100%; resize: vertical; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--qm-input-border); background: var(--qm-panel-bg); color: var(--qm-text); font: inherit; box-sizing: border-box; }
-.ca-type-choice { display: flex; flex-direction: column; gap: 8px; margin: 14px 0; }
-.ca-type-option { display: flex; align-items: baseline; gap: 8px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--qm-input-border); cursor: pointer; }
-.ca-type-option:has(input:checked) { border-color: var(--qm-saffron, #ff9933); background: rgba(255, 153, 51, 0.08); }
-.ca-type-option input { flex: 0 0 auto; margin: 0; }
-.ca-type-option-title { font: 700 0.85rem "Inter", system-ui, sans-serif; color: var(--qm-text); }
-.ca-type-option small { color: var(--qm-text-dim); font-size: 0.76rem; }
+/* 2026-12-02: was margin-bottom: 0 -- the now-removed .ca-type-choice block used to be what gave
+   the textarea its breathing room before the error line/submit button below it. */
+.ca-textarea { width: 100%; resize: vertical; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--qm-input-border); background: var(--qm-panel-bg); color: var(--qm-text); font: inherit; box-sizing: border-box; margin-bottom: 14px; }
 .ca-error { color: #c0392b; font-size: 0.82rem; margin: 0 0 10px; }
 .kd-body { display: grid; grid-template-columns: minmax(280px, 400px) 1fr; gap: 18px; align-items: start; }
 .kd-chart svg { width: 100%; height: auto; display: block; }
@@ -1184,10 +1180,18 @@ span.qm-help-trigger { display: inline-flex; flex: 0 0 auto; align-items: center
 .qm-stats-col {
   position: fixed; right: 34px; top: 50%; z-index: 130; width: min(360px, 92vw);
   max-height: min(80vh, 640px); overflow-y: auto; padding: 16px;
-  border-radius: 18px 0 0 18px; transform: translateY(-50%) translateX(104%);
-  transition: transform 0.25s ease; box-shadow: -18px 0 50px rgba(10, 25, 41, 0.25);
+  border-radius: 18px 0 0 18px;
+  /* 2026-12-02: translateX(104%) was only 4% (14.4px) of clearance past the box's own width --
+     since the box is anchored right:34px (to leave room for the ribbon), not right:0, that left a
+     constant ~20px sliver of the box's own left edge/border still inside the viewport no matter
+     how wide the viewport was (the two don't cancel out). +34px of extra clearance is the exact
+     amount needed to fully clear that anchor offset; the box-shadow itself is moved to the
+     .is-open rule below instead of chasing its blur radius with even more clearance here -- no
+     shadow to paint at all is simpler than guaranteeing one never bleeds past the edge. */
+  transform: translateY(-50%) translateX(calc(100% + 40px));
+  transition: transform 0.25s ease;
 }
-.qm-stats-col.is-open { transform: translateY(-50%) translateX(0); }
+.qm-stats-col.is-open { transform: translateY(-50%) translateX(0); box-shadow: -18px 0 50px rgba(10, 25, 41, 0.25); }
 /* The ribbon is a SIBLING of .qm-stats-col, not a child -- it has to stay visible and clickable
    while the column itself is translated off past the right edge, which a descendant can't do. */
 .qm-stats-ribbon {

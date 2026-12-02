@@ -173,7 +173,6 @@
     contactAgentForm.addEventListener("submit", function (e) {
       e.preventDefault();
       var subject = contactAgentForm.querySelector("textarea").value.trim();
-      var typeInput = contactAgentForm.querySelector('input[name="contact-agent-type"]:checked');
       contactAgentError.hidden = true;
       if (!subject) {
         contactAgentError.hidden = false;
@@ -182,7 +181,13 @@
       }
       var submitBtn = contactAgentForm.querySelector("button[type=submit]");
       submitBtn.disabled = true;
-      api("/api/cases/create", { case_type: typeInput ? typeInput.value : "commerce", subject: subject })
+      // 2026-12-02: members no longer pick Commerce vs. Service Request themselves -- they just
+      // describe their need (see the removed .ca-type-choice radios in dashboard.html) and the
+      // Agent is meant to classify it on their end. case_core.py has no reclassify-after-creation
+      // path or combined type yet, so every member-submitted Case is created as "service_request"
+      // for now (the lower-consequence of the two -- no escrow/payment branch) until that Agent-
+      // side classification is actually built.
+      api("/api/cases/create", { case_type: "service_request", subject: subject })
         .then(function (c) {
           submitBtn.disabled = false;
           contactAgentModal.hidden = true;
@@ -1215,6 +1220,15 @@
   Array.prototype.forEach.call(document.querySelectorAll("[data-stats-ribbon]"), function (btn) {
     var col = btn.closest(".qm-dash-3col").querySelector(".qm-stats-col");
     btn.addEventListener("click", function () { col.classList.toggle("is-open"); });
+    // 2026-12-02: clicking anywhere outside the open drawer (a post, empty space, the board
+    // header, ...) closes it -- a plain document click listener rather than a dimmed
+    // .dr-backdrop-style overlay, since the click still needs to reach and act on whatever was
+    // actually clicked (e.g. opening a post), not just be swallowed by the drawer closing.
+    document.addEventListener("click", function (e) {
+      if (col.classList.contains("is-open") && !col.contains(e.target) && !btn.contains(e.target)) {
+        col.classList.remove("is-open");
+      }
+    });
   });
 
   // ---- removed posts, kept in the author's Private timeline ----

@@ -574,7 +574,7 @@
              the viewer's OWN present Village, regardless of which village's board is on screen --
              see board.js's openContactAgentModal()) -- hidden here by default, shown by board.js's
              render() only when this board is actually showing a village. -->
-        <button type="button" class="bd-contact-agent" title="Contact an Agent for help with commerce or a service request" hidden>📋 <span>Contact Agent</span></button>
+        <button type="button" class="bd-contact-agent" title="Ask your village's Agent for help" hidden>📋 <span>Service Request</span></button>
       </header>
       <div class="bd-announce-banner" hidden>
         <span class="bd-announce-banner-icon">📢</span>
@@ -1671,23 +1671,14 @@
   <div class="dq-modal" id="contact-agent-modal" hidden role="dialog" aria-modal="true" aria-labelledby="contact-agent-title">
     <div class="dq-modal-box">
       <button type="button" class="dq-modal-close" data-close aria-label="Close">×</button>
-      <h3 id="contact-agent-title">📋 Contact Agent</h3>
+      <h3 id="contact-agent-title">📋 Service Request</h3>
       <form id="contact-agent-form">
         <label class="ca-label" for="contact-agent-subject">Describe your demand or issue</label>
         <textarea id="contact-agent-subject" class="ca-textarea" rows="4" maxlength="500" required
           placeholder="e.g. I need a plumber to fix a leak, or my ration hasn't arrived this month"></textarea>
-        <div class="ca-type-choice" role="radiogroup" aria-label="Case type">
-          <label class="ca-type-option">
-            <input type="radio" name="contact-agent-type" value="commerce" checked>
-            <span class="ca-type-option-title">Commerce</span>
-            <small>Buying goods, hiring a service</small>
-          </label>
-          <label class="ca-type-option">
-            <input type="radio" name="contact-agent-type" value="service_request">
-            <span class="ca-type-option-title">Service Request</span>
-            <small>Grievance, free service</small>
-          </label>
-        </div>
+        <!-- 2026-12-02: the Commerce/Service Request choice is gone -- a member shouldn't have to
+             classify their own request; board.js's submit handler now sends case_type
+             "service_request" for every one of these until Agent-side classification exists. -->
         <p class="ca-error" id="contact-agent-error" hidden></p>
         <button type="submit" class="qm-btn qm-btn-primary">Open Case</button>
       </form>
