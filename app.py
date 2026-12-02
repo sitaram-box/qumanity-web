@@ -7212,10 +7212,28 @@ def api_admin_notify_id_change():
 # still goes through `?` placeholders. No INSERT/UPDATE/DELETE anywhere on this path.
 ADMIN_DB_VIEWER_ROWS_PER_PAGE = 50
 ADMIN_DB_VIEWER_COLUMNS = {
-    "users": ["id", "name", "dob", "private_id_9digit", "dob_id_country_digit",
+    "users": ["id", "name", "public_id_12", "dob", "private_id_9digit", "dob_id_country_digit",
               "birth_location_json", "present_location_json", "is_demo"],
     "id_migrations": ["user_id", "old_private_id_9digit", "new_private_id_9digit", "migrated_at"],
 }
+# Friendlier header labels for picked columns (2026-12-02). Anything not listed shows its raw name.
+ADMIN_DB_VIEWER_LABELS = {
+    "public_id_12": "Public ID",
+    "private_id_9digit": "Private ID",
+}
+# Hides test accounts from the users table unless the admin ticks "Show Demo/Test Users"
+# (2026-12-02): anyone flagged is_demo = 1, plus anyone whose name contains the WHOLE word
+# Demo, Test or QA Verify (case-insensitive). Whole-word on purpose, so a real "Demont" or
+# "Tester" is never hidden. The name check runs as a SQLite function registered on the
+# connection, so pagination and counts still happen in SQL.
+_ADMIN_DB_VIEWER_TEST_NAME_RE = re.compile(r"\b(?:demo|test|qa\s+verify)\b", re.IGNORECASE)
+
+
+def _admin_db_viewer_is_test_name(name):
+    return 1 if name and _ADMIN_DB_VIEWER_TEST_NAME_RE.search(name) else 0
+
+
+ADMIN_DB_VIEWER_REAL_USERS_SQL = "COALESCE(is_demo, 0) = 0 AND qm_is_test_name(name) = 0"
 
 
 @app.route("/card/<public_id>")
@@ -7286,15 +7304,24 @@ def admin_database():
 
         rows = columns = []
         total_rows = 0
+        hidden_demo_rows = 0
         page = 1
         total_pages = 1
+        show_demo = request.args.get("show_demo") == "1"
+        where = ""
+        if table == "users" and not show_demo:
+            conn.create_function("qm_is_test_name", 1, _admin_db_viewer_is_test_name, deterministic=True)
+            where = f" WHERE {ADMIN_DB_VIEWER_REAL_USERS_SQL}"
         if table:
             try:
                 page = max(1, int(request.args.get("page", "1")))
             except ValueError:
                 page = 1
 
-            total_rows = conn.execute(f'SELECT COUNT(*) AS n FROM "{table}"').fetchone()["n"]
+            total_rows = conn.execute(f'SELECT COUNT(*) AS n FROM "{table}"{where}').fetchone()["n"]
+            if where:
+                all_rows = conn.execute(f'SELECT COUNT(*) AS n FROM "{table}"').fetchone()["n"]
+                hidden_demo_rows = all_rows - total_rows
             total_pages = max(1, -(-total_rows // ADMIN_DB_VIEWER_ROWS_PER_PAGE))
             page = min(page, total_pages)
             offset = (page - 1) * ADMIN_DB_VIEWER_ROWS_PER_PAGE
@@ -7302,7 +7329,7 @@ def admin_database():
             picked_columns = ADMIN_DB_VIEWER_COLUMNS.get(table)
             select_cols = ", ".join(f'"{c}"' for c in picked_columns) if picked_columns else "*"
             result = conn.execute(
-                f'SELECT {select_cols} FROM "{table}" ORDER BY rowid LIMIT ? OFFSET ?',
+                f'SELECT {select_cols} FROM "{table}"{where} ORDER BY rowid LIMIT ? OFFSET ?',
                 (ADMIN_DB_VIEWER_ROWS_PER_PAGE, offset),
             ).fetchall()
             columns = picked_columns or (list(result[0].keys()) if result else [])
@@ -7314,6 +7341,8 @@ def admin_database():
         "admin_database.html", tables=tables, table=table, columns=columns, rows=rows,
         page=page, total_pages=total_pages, total_rows=total_rows,
         rows_per_page=ADMIN_DB_VIEWER_ROWS_PER_PAGE,
+        column_labels=[ADMIN_DB_VIEWER_LABELS.get(c, c) for c in columns],
+        show_demo=show_demo, hidden_demo_rows=hidden_demo_rows,
     )
 
 

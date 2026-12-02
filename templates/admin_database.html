@@ -12,6 +12,10 @@
     .dbv-tables a { display: block; padding: 8px 10px; border-radius: 6px; text-decoration: none; color: var(--qm-text); font-size: 14px; word-break: break-all; }
     .dbv-tables a.is-active { background: var(--qm-gold); color: #3a2d00; font-weight: 600; }
     .dbv-tables a:hover:not(.is-active) { background: var(--qm-input-bg); }
+    .dbv-tables a[hidden] { display: none; }
+    .dbv-table-search { width: 100%; box-sizing: border-box; padding: 8px 10px; margin-bottom: 6px; border: 1px solid var(--qm-border); border-radius: 6px; background: var(--qm-input-bg); color: var(--qm-text); font-size: 14px; }
+    .dbv-table-hint { color: var(--qm-text-dim); font-size: 12px; padding: 4px 10px 6px; margin: 0; }
+    .dbv-demo-toggle { display: inline-flex; gap: 8px; align-items: center; font-size: 14px; color: var(--qm-text); margin-bottom: 12px; cursor: pointer; }
     .dbv-view { flex: 1; min-width: 0; }
     .dbv-view h2 { margin-top: 0; color: var(--qm-text); }
     .dbv-meta { color: var(--qm-text-dim); font-size: 13px; margin-bottom: 12px; }
@@ -41,8 +45,14 @@
 
   <main class="dbv-main">
     <nav class="dbv-tables">
+      <input type="search" id="dbv-table-search" class="dbv-table-search" placeholder="Search tables…"
+             aria-label="Search tables" autocomplete="off" />
+      <p class="dbv-table-hint" id="dbv-table-hint">{{ tables|length }} tables. Type to find one.</p>
+      {#- Only users (and whichever table is open) show by default; the search box reveals the rest. -#}
       {% for t in tables %}
-        <a href="{{ url_for('admin_database', table=t) }}" class="{{ 'is-active' if t == table else '' }}">{{ t }}</a>
+        <a href="{{ url_for('admin_database', table=t) }}" data-table="{{ t }}"
+           class="{{ 'is-active' if t == table else '' }}"
+           {{ '' if t == 'users' or t == table else 'hidden' }}>{{ t }}</a>
       {% else %}
         <p class="dbv-empty">No tables found.</p>
       {% endfor %}
@@ -51,13 +61,24 @@
     <section class="dbv-view">
       {% if table %}
         <h2>{{ table }}</h2>
-        <p class="dbv-meta">{{ total_rows }} row{{ '' if total_rows == 1 else 's' }} total — page {{ page }} of {{ total_pages }}</p>
+        <p class="dbv-meta">{{ total_rows }} row{{ '' if total_rows == 1 else 's' }} total — page {{ page }} of {{ total_pages }}
+          {%- if table == 'users' and not show_demo and hidden_demo_rows %} ({{ hidden_demo_rows }} demo/test user{{ '' if hidden_demo_rows == 1 else 's' }} hidden){% endif %}</p>
+        {% if table == 'users' %}
+          <form method="get" action="{{ url_for('admin_database') }}">
+            <input type="hidden" name="table" value="users" />
+            <label class="dbv-demo-toggle">
+              <input type="checkbox" name="show_demo" value="1" {{ 'checked' if show_demo else '' }}
+                     onchange="this.form.submit()" />
+              Show Demo/Test Users
+            </label>
+          </form>
+        {% endif %}
 
         {% if rows %}
           <div class="dbv-table-wrap">
             <table class="dbv-table">
               <thead>
-                <tr>{% for c in columns %}<th>{{ c }}</th>{% endfor %}</tr>
+                <tr>{% for c in column_labels %}<th>{{ c }}</th>{% endfor %}</tr>
               </thead>
               <tbody>
                 {% for row in rows %}
@@ -69,13 +90,13 @@
 
           <div class="dbv-pagination">
             {% if page > 1 %}
-              <a href="{{ url_for('admin_database', table=table, page=page - 1) }}">← Previous</a>
+              <a href="{{ url_for('admin_database', table=table, page=page - 1, show_demo=1 if show_demo else None) }}">← Previous</a>
             {% else %}
               <span class="is-disabled">← Previous</span>
             {% endif %}
             <span>Page {{ page }} of {{ total_pages }}</span>
             {% if page < total_pages %}
-              <a href="{{ url_for('admin_database', table=table, page=page + 1) }}">Next →</a>
+              <a href="{{ url_for('admin_database', table=table, page=page + 1, show_demo=1 if show_demo else None) }}">Next →</a>
             {% else %}
               <span class="is-disabled">Next →</span>
             {% endif %}
@@ -89,5 +110,6 @@
     </section>
   </main>
   <script src="{{ url_for('static', filename='js/logo_nav.js') }}"></script>
+  <script src="{{ static_versioned('js/admin_database.js') }}"></script>
 </body>
 </html>
