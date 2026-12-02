@@ -585,6 +585,15 @@
   function updatePublicAccountEligibility() {
     return !!(state.presentLocation && QMSubcontinent.isMember(state.presentLocation.country.code));
   }
+  // 2026-12-02 hotfix: a birth in the Sub-continent needs its State (account_core.
+  // validate_birth_location), even when the present location is outside it (a Global Account),
+  // so Step 3 runs whenever EITHER place is in the Sub-continent.
+  function birthInSubcontinent() {
+    return !!(state.birthLocation && QMSubcontinent.isMember(state.birthLocation.country.code));
+  }
+  function needsPublicStep() {
+    return updatePublicAccountEligibility() || birthInSubcontinent();
+  }
 
   // Birth Location (Item 14d) must be confirmed before Present Location
   // unlocks -- same lock-confirm flow as Public Account (Item 15a), adapted
@@ -655,12 +664,13 @@
   document.getElementById("global-back-btn").addEventListener("click", function () { goToStep("private"); });
   document.getElementById("global-next-btn").addEventListener("click", function () {
     if (!requireBothLocations()) return;
-    goToStep(updatePublicAccountEligibility() ? "public" : "review");
+    goToStep(needsPublicStep() ? "public" : "review");
   });
 
   // ==================== Step 3: Public Account (conditional) ====================
   var activePublicTab = "birth";
   var publicBirthApplicable = false;
+  var publicPresentApplicable = false;
   var indiaMap = null;
   var publicTabBirthBtn = document.getElementById("public-tab-birth");
   var publicTabPresentBtn = document.getElementById("public-tab-present");
@@ -727,9 +737,10 @@
     setActivePublicTab("present");
   });
 
-  // Birth Location must be fully filled (all 5 dropdowns) and explicitly
-  // confirmed before Present Location unlocks -- no more auto-advancing on
-  // just Zone+State. If birth isn't applicable at all (location outside the
+  // Birth Location must be filled down to State and explicitly confirmed before
+  // Present Location unlocks. 2026-12-02 hotfix: State is as deep as a birth place goes now
+  // (account_core.validate_birth_location rejects District/Tehsil/Village since 2026-11-19);
+  // those three birth rows stay hidden (applyTierLabels). If birth isn't applicable at all (location outside the
   // Sub-continent), Present is unlocked from the start (see
   // publicBirthApplicable below).
   var birthLocationConfirmed = false;
@@ -740,20 +751,21 @@
     .map(function (id) { return document.getElementById(id); });
 
   function updateConfirmBirthButtonState() {
-    confirmBirthBtn.disabled = !state.birthPublic.village;
+    confirmBirthBtn.disabled = !state.birthPublic.state;
   }
   function setPresentTabLocked(locked) {
     publicTabPresentBtn.disabled = locked;
     publicTabPresentBtn.classList.toggle("is-locked", locked);
   }
   confirmBirthBtn.addEventListener("click", function () {
-    if (!state.birthPublic.village) return;
+    if (!state.birthPublic.state) return;
     birthLocationConfirmed = true;
     birthDropdownEls.forEach(function (el) { el.disabled = true; });
     confirmBirthBtn.hidden = true;
     birthConfirmedNote.hidden = false;
     setPresentTabLocked(false);
-    setActivePublicTab("present");
+    if (publicPresentApplicable) setActivePublicTab("present");
+    updatePublicNextButtonState();
   });
   editBirthLocationLink.addEventListener("click", function () {
     birthLocationConfirmed = false;
@@ -770,6 +782,7 @@
     birthConfirmedNote.hidden = true;
     setPresentTabLocked(true);
     setActivePublicTab("birth");
+    updatePublicNextButtonState();
   });
 
   function ensureIndiaMapPublic() {
@@ -805,7 +818,7 @@
       var select = document.getElementById(target + "-" + level + "-select");
       var row = select.closest("label");
       var text = labels[level];
-      row.hidden = !text;
+      row.hidden = !text || (target === "birth" && ["district", "tehsil", "village"].indexOf(level) !== -1);
       var span = row.querySelector(":scope > span");
       if (span && text) span.textContent = text;
     });
@@ -879,7 +892,8 @@
   }
 
   function updatePublicNextButtonState() {
-    document.getElementById("public-next-btn").disabled = !state.presentPublic.state;
+    document.getElementById("public-next-btn").disabled =
+      (publicPresentApplicable && !state.presentPublic.state) || (publicBirthApplicable && !birthLocationConfirmed);
   }
   function recordPublicSelection(target, partial) {
     var bucket = target === "birth" ? state.birthPublic : state.presentPublic;
@@ -1285,6 +1299,14 @@
     });
 
     publicBirthApplicable = !!publicCountryIds.birth;
+    publicPresentApplicable = !!publicCountryIds.present;
+    // Born in the Sub-continent but living elsewhere (a Global Account): this step only asks
+    // for the birth State, so the Present tab, the Q-Map GPS card and the Public Account intro go.
+    publicTabPresentBtn.hidden = !publicPresentApplicable;
+    document.getElementById("gps-consent-card").hidden = !publicPresentApplicable;
+    document.getElementById("public-step-title").textContent = publicPresentApplicable
+      ? "Public Account Registration — Indian Sub-continent" : "Birth State — Indian Sub-continent";
+    document.getElementById("public-step-intro").hidden = !publicPresentApplicable;
     document.getElementById("public-birth-dropdowns").hidden = !publicBirthApplicable;
     document.getElementById("public-birth-not-applicable").hidden = publicBirthApplicable;
     document.getElementById("public-birth-summary-row").hidden = !publicBirthApplicable;
@@ -1298,13 +1320,19 @@
     setActivePublicTab(publicBirthApplicable ? "birth" : "present");
     updatePublicSummary("present");
     if (publicBirthApplicable) updatePublicSummary("birth");
+    updatePublicNextButtonState();
   }
 
   document.getElementById("public-back-btn").addEventListener("click", function () { goToStep("global"); });
   document.getElementById("public-next-btn").addEventListener("click", function () {
     var errorEl = document.getElementById("public-form-error");
     errorEl.hidden = true;
-    if (!state.presentPublic.state) {
+    if (publicBirthApplicable && !birthLocationConfirmed) {
+      errorEl.textContent = "Please select and confirm the State you were born in.";
+      errorEl.hidden = false;
+      return;
+    }
+    if (publicPresentApplicable && !state.presentPublic.state) {
       errorEl.textContent = "Please select at least a Zone and State for your present location.";
       errorEl.hidden = false;
       return;
@@ -1407,28 +1435,33 @@
       ["🌍 Birth Location", state.birthLocation ? state.birthLocation.continent.name + " → " + state.birthLocation.country.name : "—"],
       ["📍 Present Location", state.presentLocation ? state.presentLocation.continent.name + " → " + state.presentLocation.country.name : "—"],
     ]);
+    var publicRows = [];
+    if (birthInSubcontinent()) publicRows.push(["🗺️ Birth Zone → State", publicLocationLabel(state.birthPublic)]);
     if (updatePublicAccountEligibility()) {
-      renderList("review-public-list", [
-        ["🗺️ Birth Zone → State → District → Tehsil → Village", publicLocationLabel(state.birthPublic)],
-        ["🗺️ Present Zone → State → District → Tehsil → Village", publicLocationLabel(state.presentPublic)],
-      ]);
+      publicRows.push(["🗺️ Present Zone → State → District → Tehsil → Village", publicLocationLabel(state.presentPublic)]);
     } else {
-      renderList("review-public-list", [["🗺️ Public Account", "Not applicable"]]);
+      publicRows.push(["🗺️ Public Account", "Not applicable"]);
     }
+    renderList("review-public-list", publicRows);
     renderLanguageSuggestions();
     document.getElementById("review-result").hidden = true;
     document.getElementById("review-submit-actions").hidden = false;
   }
 
   document.getElementById("review-back-btn").addEventListener("click", function () {
-    goToStep(updatePublicAccountEligibility() ? "public" : "global");
+    goToStep(needsPublicStep() ? "public" : "global");
   });
 
-  function buildLocationPayload(base, publicBucket) {
+  // stopAtState: a birth place carries Zone + State only -- the server rejects anything deeper
+  // (account_core.validate_birth_location, 2026-11-19).
+  function buildLocationPayload(base, publicBucket, stopAtState) {
     var loc = { continent: base.continent, country: base.country };
-    if (publicBucket && publicBucket.zone) {
+    // A bucket left over from an earlier Sub-continent pick (the user went Back and changed the
+    // country) must never ride along on a country outside the Sub-continent.
+    if (publicBucket && publicBucket.zone && QMSubcontinent.isMember(base.country.code)) {
       loc.zone = publicBucket.zone;
       loc.state = publicBucket.state;
+      if (stopAtState) return loc;
       if (publicBucket.district) loc.district = publicBucket.district;
       if (publicBucket.tehsil) loc.tehsil = publicBucket.tehsil;
       if (publicBucket.village) loc.village = publicBucket.village;
@@ -1455,7 +1488,7 @@
       name: state.form.name, middle_name: state.form.middle_name, gender: state.form.gender, dob: state.form.dob, tob: state.form.tob,
       tob_unknown: state.form.tobUnknown,
       language: language, religion_belief: state.form.religion, email: state.form.email, phone: state.form.phone, pin: state.form.pin,
-      birth_location: buildLocationPayload(state.birthLocation, state.birthPublic),
+      birth_location: buildLocationPayload(state.birthLocation, state.birthPublic, true),
       present_location: buildLocationPayload(state.presentLocation, state.presentPublic),
       assisted: hasHelper,
       referred_by_public_id: hasHelper ? "" : state.form.referredByPublicId,
