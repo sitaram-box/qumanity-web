@@ -1,158 +1,194 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="qmf-no-js">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>The Future Vision — Qumanity</title>
-  <meta name="description" content="An immersive journey from today's fragmented world to Qumanity's envisioned, connected future -- and an invitation to help build it." />
+  <meta name="description" content="A twelve-slide journey from today's fragmented records to one open record for every village on Earth, and an invitation to help build it." />
+  <!-- Swapped before first paint so the no-JavaScript layout (plain scrolling sections) never
+       flashes for visitors who do have JavaScript. If future.js still hasn't started the deck
+       after 6 seconds (blocked or failed to load), fall back to that scrolling layout rather
+       than leave a blank screen. -->
+  <script>
+    (function (h) {
+      h.className = h.className.replace("qmf-no-js", "qmf-js");
+      setTimeout(function () {
+        if (!/\bqmf-deck-on\b/.test(h.className)) h.className = h.className.replace("qmf-js", "qmf-no-js");
+      }, 6000);
+    })(document.documentElement);
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" />
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
-  <!-- cosmic.css linked only for its mandatory, unscoped :root design tokens (--qm-bg-deep,
-       --qm-accent-gold, --qm-accent-saffron, --qm-text-primary, --qm-font-display, etc.) -- see
-       that file's own header comment. This page's own layout lives entirely in future.css below,
-       using those tokens via var(), never a new/competing color system. -->
+  <!-- cosmic.css only for its shared :root design tokens (--qm-bg-deep, --qm-accent-gold, ...);
+       this page's own layout lives entirely in future.css. -->
   <link rel="stylesheet" href="{{ url_for('static', filename='css/cosmic.css') }}" />
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/future.css') }}" />
+  <link rel="stylesheet" href="{{ static_versioned('css/future.css') }}" />
   <link rel="icon" type="image/svg+xml" href="{{ static_versioned('images/logo-qumanity-icon.svg') }}" />
 </head>
 <body class="qmf-body">
 
-  <!-- Fixed, full-viewport 3D stage. Pinned behind the scrolling scene text below -- this page
-       never hijacks scroll/wheel events; it only reads scroll position (IntersectionObserver) to
-       decide which scene's camera/animation state to play. -->
-  <div class="qmf-canvas-stage" id="qmf-canvas-stage" aria-hidden="true">
-    <canvas id="qmf-canvas"></canvas>
-    <!-- Shown instead of the canvas if WebGL is unavailable or Three.js fails to initialize.
-         Pure CSS/SVG, no binary asset -- same "no texture needed for a decorative scene" approach
-         already used by home.html's own hero. -->
-    <div class="qmf-fallback" id="qmf-fallback" hidden>
-      <div class="qmf-fallback-orb"></div>
-    </div>
+  <!-- Globe stage (2026-12-02 rebuild): a d3-geo orthographic globe drawn on one canvas, fixed
+       behind the slides. Decorative only -- every fact on this page is in the slide text. -->
+  <div class="qmf-stage" id="qmf-stage" aria-hidden="true">
+    <canvas class="qmf-globe" id="qmf-globe"
+            data-world-url="{{ static_versioned('data/world_borders.geojson') }}"
+            data-india-url="{{ static_versioned('data/india_outline.geojson') }}"></canvas>
+    <div class="qmf-fallback" id="qmf-fallback"><div class="qmf-fallback-orb"></div></div>
   </div>
 
-  <a class="qmf-skip" id="qmf-skip" href="{{ url_for('login') }}">Skip — Go to Login</a>
+  <header class="qmf-chrome">
+    <a class="qmf-back" id="qmf-back" href="{{ url_for('index') }}" data-i18n="future.back">← Back to homepage</a>
+    <button type="button" class="qmf-counter" id="qmf-counter" aria-controls="qmf-rail" aria-expanded="false"
+            aria-label="Choose a slide">
+      <span class="qmf-counter-cur" id="qmf-counter-cur">01</span><span class="qmf-counter-total"> / 12</span>
+    </button>
+  </header>
+  <div class="qmf-progress" aria-hidden="true"><span class="qmf-progress-fill" id="qmf-progress-fill"></span></div>
 
-  <a class="qmf-home-link" href="{{ url_for('index') }}" aria-label="Qumanity home">
-    <img src="{{ static_versioned('images/logo-qumanity-sm.svg') }}" alt="" width="28" height="28" />
-  </a>
-
-  <!-- 2026-11-09 (content expansion, 4 -> 8 scenes): progress dots now one per scene, built from
-       the same markup pattern as before -- future.js reads data-scene-target, nothing new to wire. -->
-  <nav class="qmf-progress" id="qmf-progress" aria-label="Journey progress">
-    <button type="button" class="qmf-progress-dot is-active" data-scene-target="0" aria-label="Scene 1: 2026 -- The Present" aria-current="true"></button>
-    <button type="button" class="qmf-progress-dot" data-scene-target="1" aria-label="Scene 2: The Gap"></button>
-    <button type="button" class="qmf-progress-dot" data-scene-target="2" aria-label="Scene 3: The Thread"></button>
-    <button type="button" class="qmf-progress-dot" data-scene-target="3" aria-label="Scene 4: Connected Communities"></button>
-    <button type="button" class="qmf-progress-dot" data-scene-target="4" aria-label="Scene 5: A New Way to Participate"></button>
-    <button type="button" class="qmf-progress-dot" data-scene-target="5" aria-label="Scene 6: Shared Responsibility"></button>
-    <button type="button" class="qmf-progress-dot" data-scene-target="6" aria-label="Scene 7: 2126"></button>
-    <button type="button" class="qmf-progress-dot" data-scene-target="7" aria-label="Scene 8: Your Part In It"></button>
+  <nav class="qmf-rail" id="qmf-rail" aria-label="Slides">
+    <p class="qmf-rail-act" data-i18n="future.act1">Act 1: The problem</p>
+    <a class="qmf-rail-item" href="#1" data-slide="0"><span>01</span> Now</a>
+    <a class="qmf-rail-item" href="#2" data-slide="1"><span>02</span> Fragmentation</a>
+    <a class="qmf-rail-item" href="#3" data-slide="2"><span>03</span> Opacity</a>
+    <p class="qmf-rail-act" data-i18n="future.act2">Act 2: The vision</p>
+    <a class="qmf-rail-item" href="#4" data-slide="3"><span>04</span> Where it begins</a>
+    <a class="qmf-rail-item" href="#5" data-slide="4"><span>05</span> Village to Earth</a>
+    <a class="qmf-rail-item" href="#6" data-slide="5"><span>06</span> One open record</a>
+    <p class="qmf-rail-act" data-i18n="future.act3">Act 3: The solution</p>
+    <a class="qmf-rail-item" href="#7" data-slide="6"><span>07</span> Identity</a>
+    <a class="qmf-rail-item" href="#8" data-slide="7"><span>08</span> Councils</a>
+    <a class="qmf-rail-item" href="#9" data-slide="8"><span>09</span> Karma</a>
+    <p class="qmf-rail-act" data-i18n="future.act4">Act 4: Join</p>
+    <a class="qmf-rail-item" href="#10" data-slide="9"><span>10</span> 2126</a>
+    <a class="qmf-rail-item" href="#11" data-slide="10"><span>11</span> Today</a>
+    <a class="qmf-rail-item" href="#12" data-slide="11"><span>12</span> Your part</a>
   </nav>
 
-  <main class="qmf-journey" id="qmf-journey">
+  <!-- The twelve slides. With JavaScript, future.js shows one at a time (html.qmf-js); without
+       it they are ordinary sections that scroll top to bottom. Camera targets and globe layers
+       for each slide live in future.js's SLIDES array, in the same order. -->
+  <main class="qmf-deck" id="qmf-deck">
 
-    <section class="qmf-scene" id="qmf-scene-0" data-scene="0" aria-label="Scene 1: 2026 -- The Present">
-      <div class="qmf-scene-copy">
-        <p class="qmf-eyebrow">2026 — The Present</p>
-        <h2 class="qmf-scene-text">The world is fragmented.</h2>
-        <p class="qmf-scene-sub">Villages, towns, cities and nations each keep their own records, with no common thread between them.</p>
-        <button type="button" class="qmf-continue" data-scene-target="1" aria-label="Continue to the next scene">Continue <span aria-hidden="true">↓</span></button>
+    <section class="qmf-slide" id="slide-1" aria-roledescription="slide" aria-labelledby="qmf-t1">
+      <div class="qmf-copy">
+        <p class="qmf-act" data-i18n="future.act1">Act 1: The problem</p>
+        <h1 class="qmf-title" id="qmf-t1" data-i18n="future.s1.title">Eight billion people. No shared record of any of us.</h1>
+        <p class="qmf-text" data-i18n="future.s1.text">Every village, city and nation keeps its own books, in its own format, behind its own door.</p>
       </div>
     </section>
 
-    <section class="qmf-scene" id="qmf-scene-1" data-scene="1" aria-label="Scene 2: The Gap">
-      <div class="qmf-scene-copy">
-        <p class="qmf-eyebrow">The Gap</p>
-        <h2 class="qmf-scene-text">Where you're born still decides what you can reach.</h2>
-        <p class="qmf-scene-sub">Opportunity, public services, even a say in local decisions — unevenly spread, dense in some places, dark in others.</p>
-        <button type="button" class="qmf-continue" data-scene-target="2" aria-label="Continue to the next scene">Continue <span aria-hidden="true">↓</span></button>
+    <section class="qmf-slide" id="slide-2" aria-roledescription="slide" aria-labelledby="qmf-t2">
+      <div class="qmf-copy">
+        <p class="qmf-act" data-i18n="future.act1">Act 1: The problem</p>
+        <h2 class="qmf-title" id="qmf-t2" data-i18n="future.s2.title">Our records stop at every border.</h2>
+        <p class="qmf-text" data-i18n="future.s2.text">A birth in one village, a move to a city, a job in another state: three offices, three files, and no thread between them.</p>
       </div>
     </section>
 
-    <section class="qmf-scene" id="qmf-scene-2" data-scene="2" aria-label="Scene 3: The Thread">
-      <div class="qmf-scene-copy">
-        <p class="qmf-eyebrow">The Qumanity Tree</p>
-        <h2 class="qmf-scene-text">But there is a thread that connects us all.</h2>
-        <p class="qmf-scene-sub">One shared, transparent record — Earth down to Village — lets every place finally speak to every other.</p>
-        <button type="button" class="qmf-continue" data-scene-target="3" aria-label="Continue to the next scene">Continue <span aria-hidden="true">↓</span></button>
+    <section class="qmf-slide" id="slide-3" aria-roledescription="slide" aria-labelledby="qmf-t3">
+      <div class="qmf-copy">
+        <p class="qmf-act" data-i18n="future.act1">Act 1: The problem</p>
+        <h2 class="qmf-title" id="qmf-t3" data-i18n="future.s3.title">Decisions about you are made where you can't see them.</h2>
+        <p class="qmf-text" data-i18n="future.s3.text">Budgets, votes and service records sit in closed systems. The people who give the most often appear in no record at all.</p>
       </div>
     </section>
 
-    <section class="qmf-scene" id="qmf-scene-3" data-scene="3" aria-label="Scene 4: Connected Communities">
-      <div class="qmf-scene-copy">
-        <p class="qmf-eyebrow">Connected Communities</p>
-        <h2 class="qmf-scene-text">Your family, your neighbours, your nation — one living map.</h2>
-        <p class="qmf-scene-sub">Private, Personal, Public and Global: every circle of your life, nested in the same geography, each with its own privacy.</p>
-        <button type="button" class="qmf-continue" data-scene-target="4" aria-label="Continue to the next scene">Continue <span aria-hidden="true">↓</span></button>
+    <section class="qmf-slide" id="slide-4" aria-roledescription="slide" aria-labelledby="qmf-t4">
+      <div class="qmf-copy">
+        <p class="qmf-act" data-i18n="future.act2">Act 2: The vision</p>
+        <h2 class="qmf-title" id="qmf-t4" data-i18n="future.s4.title">Start with the village.</h2>
+        <p class="qmf-text" data-i18n="future.s4.text">India's Panchayati Raj put democracy at the village. Qumanity starts there too, in India, and builds upward.</p>
       </div>
     </section>
 
-    <section class="qmf-scene" id="qmf-scene-4" data-scene="4" aria-label="Scene 5: A New Way to Participate">
-      <div class="qmf-scene-copy">
-        <p class="qmf-eyebrow">A New Way to Participate</p>
-        <h2 class="qmf-scene-text">Councils that answer to the people who elected them.</h2>
-        <p class="qmf-scene-sub">Elections by the calendar. Votes that are counted, not promised. Service that is logged, not forgotten.</p>
-        <button type="button" class="qmf-continue" data-scene-target="5" aria-label="Continue to the next scene">Continue <span aria-hidden="true">↓</span></button>
+    <section class="qmf-slide" id="slide-5" aria-roledescription="slide" aria-labelledby="qmf-t5">
+      <div class="qmf-copy">
+        <p class="qmf-act" data-i18n="future.act2">Act 2: The vision</p>
+        <h2 class="qmf-title" id="qmf-t5" data-i18n="future.s5.title">Every place sits inside the next, eight levels deep.</h2>
+        <p class="qmf-text" data-i18n="future.s5.text">Village, Tehsil, District, State, Zone, Country, Continent, Earth. Each level keeps its own record and has its own voice.</p>
       </div>
     </section>
 
-    <section class="qmf-scene" id="qmf-scene-5" data-scene="5" aria-label="Scene 6: Shared Responsibility">
-      <div class="qmf-scene-copy">
-        <p class="qmf-eyebrow">Shared Responsibility</p>
-        <h2 class="qmf-scene-text">Every living thing, accounted for.</h2>
-        <p class="qmf-scene-sub">A world that grows closer together is a world that looks after its rivers, its forests, and every creature that depends on them too.</p>
-        <button type="button" class="qmf-continue" data-scene-target="6" aria-label="Continue to the next scene">Continue <span aria-hidden="true">↓</span></button>
+    <section class="qmf-slide" id="slide-6" aria-roledescription="slide" aria-labelledby="qmf-t6">
+      <div class="qmf-copy">
+        <p class="qmf-act" data-i18n="future.act2">Act 2: The vision</p>
+        <h2 class="qmf-title" id="qmf-t6" data-i18n="future.s6.title">One record, open to everyone, owned by no one.</h2>
+        <p class="qmf-text" data-i18n="future.s6.text">Every village links to the level above it, all the way to Earth. Anyone can read how it is built and check how it is run.</p>
       </div>
     </section>
 
-    <section class="qmf-scene" id="qmf-scene-6" data-scene="6" aria-label="Scene 7: 2126">
-      <div class="qmf-scene-copy">
-        <p class="qmf-eyebrow">2126</p>
-        <h2 class="qmf-scene-text">Imagine 2126. No borders. Every voice is heard.</h2>
-        <p class="qmf-scene-sub">A vision Qumanity is built toward — not a claim of what exists today.</p>
-        <button type="button" class="qmf-continue" data-scene-target="7" aria-label="Continue to the final scene">Continue <span aria-hidden="true">↓</span></button>
+    <section class="qmf-slide" id="slide-7" aria-roledescription="slide" aria-labelledby="qmf-t7">
+      <div class="qmf-copy">
+        <p class="qmf-act" data-i18n="future.act3">Act 3: The solution</p>
+        <h2 class="qmf-title" id="qmf-t7" data-i18n="future.s7.title">One identity that remembers where you come from and where you live.</h2>
+        <p class="qmf-text" data-i18n="future.s7.text">Your User-ID comes from your place of birth and never changes. Your Account-ID follows where you live now. Your Q-Card carries a 12-digit Public ID others can find you by.</p>
       </div>
     </section>
 
-    <section class="qmf-scene qmf-scene-action" id="qmf-scene-7" data-scene="7" aria-label="Scene 8: Your Part In It">
-      <div class="qmf-scene-copy qmf-cta-panel">
-        <p class="qmf-eyebrow">Your part in it</p>
-        <h2 class="qmf-scene-text">You are the architect. Register to begin.</h2>
-        <div class="qmf-cta-dash" aria-hidden="true">
-          <div class="qmf-cta-dash-row"><span></span><span></span><span></span></div>
-          <div class="qmf-cta-dash-row qmf-cta-dash-row-wide"><span></span></div>
-          <div class="qmf-cta-dash-row"><span></span><span></span></div>
-        </div>
+    <section class="qmf-slide" id="slide-8" aria-roledescription="slide" aria-labelledby="qmf-t8">
+      <div class="qmf-copy">
+        <p class="qmf-act" data-i18n="future.act3">Act 3: The solution</p>
+        <h2 class="qmf-title" id="qmf-t8" data-i18n="future.s8.title">A council at every level, elected on schedule.</h2>
+        <p class="qmf-text" data-i18n="future.s8.text">Village to Nation, from QPV up to QPN. Elections follow the calendar, votes are counted in the open, and every member's attendance is on record.</p>
+      </div>
+    </section>
+
+    <section class="qmf-slide" id="slide-9" aria-roledescription="slide" aria-labelledby="qmf-t9">
+      <div class="qmf-copy">
+        <p class="qmf-act" data-i18n="future.act3">Act 3: The solution</p>
+        <h2 class="qmf-title" id="qmf-t9" data-i18n="future.s9.title">Service is logged, not forgotten.</h2>
+        <p class="qmf-text" data-i18n="future.s9.text">Every act of service adds to your own Karma Ledger and to your village's shared one, at the same moment.</p>
+      </div>
+    </section>
+
+    <section class="qmf-slide" id="slide-10" aria-roledescription="slide" aria-labelledby="qmf-t10">
+      <div class="qmf-copy">
+        <p class="qmf-act" data-i18n="future.act4">Act 4: Join</p>
+        <h2 class="qmf-title" id="qmf-t10" data-i18n="future.s10.title">Imagine 2126: every village connected, every voice counted.</h2>
+        <p class="qmf-text" data-i18n="future.s10.text">This is the world Qumanity is built toward. It is a vision, not a claim about today.</p>
+      </div>
+    </section>
+
+    <section class="qmf-slide" id="slide-11" aria-roledescription="slide" aria-labelledby="qmf-t11">
+      <div class="qmf-copy">
+        <p class="qmf-act" data-i18n="future.act4">Act 4: Join</p>
+        <h2 class="qmf-title" id="qmf-t11" data-i18n="future.s11.title">It has already started.</h2>
+        <p class="qmf-text" data-i18n="future.s11.text">People are registering by their place of birth, and villages across India are being mapped onto one open record.</p>
+      </div>
+    </section>
+
+    <section class="qmf-slide qmf-slide-final" id="slide-12" aria-roledescription="slide" aria-labelledby="qmf-t12">
+      <div class="qmf-copy">
+        <p class="qmf-act" data-i18n="future.act4">Act 4: Join</p>
+        <h2 class="qmf-title" id="qmf-t12" data-i18n="future.s12.title">Put your village on the map.</h2>
+        <p class="qmf-text" data-i18n="future.s12.text">Register with your place of birth and where you live now, and become part of the record.</p>
         <div class="qmf-cta-row">
           {% if is_authenticated %}
-          <a class="qm-btn qm-btn-primary qm-btn-lg" href="{{ url_for('dashboard') }}">Enter Your Dashboard <span aria-hidden="true">→</span></a>
+          <a class="qm-btn qm-btn-primary qm-btn-lg" href="{{ url_for('dashboard') }}" data-i18n="future.cta.dashboard">Enter your dashboard →</a>
           {% else %}
-          <a class="qm-btn qm-btn-primary qm-btn-lg" href="{{ url_for('register') }}">Register to Begin <span aria-hidden="true">→</span></a>
-          <a class="qm-btn qm-btn-ghost qm-btn-lg" href="{{ url_for('login') }}">Sign in</a>
+          <a class="qm-btn qm-btn-primary qm-btn-lg" href="{{ url_for('register') }}" data-i18n="future.cta.register">Register to begin →</a>
+          <a class="qmf-btn-ghost" href="{{ url_for('index') }}#hm-signin-slot" data-i18n="future.cta.signin">Sign in</a>
           {% endif %}
+          <a class="qmf-btn-ghost" href="{{ url_for('index') }}" data-i18n="future.back">← Back to homepage</a>
         </div>
       </div>
     </section>
 
   </main>
 
-  <script>
-    // Server-rendered, session-sourced only -- same convention as qmap.html's QM_USER_ID. Used
-    // only to decide which final-scene CTA future.js's own DOM already rendered server-side is
-    // already correct for (no client-side auth logic needed), plus the three destination URLs
-    // for the Skip control and any script-driven navigation, read via Flask's own url_for --
-    // never a hand-built path.
-    var QMF_IS_AUTHENTICATED = {{ is_authenticated | tojson }};
-    var QMF_LOGIN_URL = {{ url_for('login') | tojson }};
-    var QMF_EARTH_TEXTURE_URL = {{ url_for('static', filename='images/earth_texture.png') | tojson }};
-  </script>
-  <!-- GSAP 3.12.5, loaded only on this page (no other template loads it), from the same CDN
-       convention (unpkg) the project already uses for Three.js/earcut/Leaflet. Three.js itself
-       is NOT loaded here -- future.js lazy-loads it (same version/CDN as earth.js: three@0.160.0)
-       only after confirming WebGL is available, so a visitor without WebGL never fetches it. -->
-  <script src="https://unpkg.com/gsap@3.12.5/dist/gsap.min.js"></script>
-  <script src="{{ url_for('static', filename='js/future.js') }}"></script>
+  <div class="qmf-controls" id="qmf-controls">
+    <button type="button" class="qmf-prev" id="qmf-prev" aria-label="Previous slide"><span aria-hidden="true">↑</span><span class="qmf-prev-label" data-i18n="future.prev">Back</span></button>
+    <button type="button" class="qmf-next" id="qmf-next"><span data-i18n="future.next">Continue</span> <span aria-hidden="true">↓</span></button>
+    <p class="qmf-hint"><kbd>↑</kbd> <kbd>↓</kbd> <span data-i18n="future.hint">keys, scroll or swipe</span> · <kbd>Esc</kbd> <span data-i18n="future.hint.exit">exits</span></p>
+  </div>
+
+  <p class="qmf-sr" id="qmf-announce" aria-live="polite"></p>
+
+  <!-- d3 7.9.0, same version and CDN dashboard.html already loads. Deferred, so the slides and
+       their navigation work before (and without) the globe. -->
+  <script src="https://unpkg.com/d3@7.9.0/dist/d3.min.js" defer></script>
+  <script src="{{ static_versioned('js/future.js') }}" defer></script>
   {% include "partials/_support_widget.html" %}
 </body>
 </html>

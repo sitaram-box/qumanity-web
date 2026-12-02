@@ -1,513 +1,387 @@
 /**
- * future.js — Qumanity 3D Future Vision Experience (templates/future.html, 2026-11-08; content
- * expanded from 4 to 8 scenes, 2026-11-09, same engine -- see the note below the scene list).
+ * future.js — the Future page as a twelve-slide presentation (templates/future.html, rebuilt
+ * 2026-12-02; replaces the 2026-11-08 Three.js/GSAP scroll scene).
  *
- * Eight scenes, driven by normal document scroll (never hijacked -- this script only reads scroll
- * position via IntersectionObserver, it never calls preventDefault on wheel/touch events):
- *   0. 2026 -- The Present       -- a fragmented Earth, fine luminous crack lines across the globe.
- *   1. The Gap                   -- a sparse, clustered handful of lit points appear -- access and
- *                                    opportunity reach only a few places, unevenly.
- *   2. The Thread                -- the Qumanity Tree: golden lines grow across the fractures,
- *                                    branching; the cracks begin to dim.
- *   3. Connected Communities     -- the rest of the globe's points light up too (the earlier sparse
- *                                    cluster was never the whole picture); cracks fade further.
- *   4. A New Way to Participate  -- small glows at the Tree's own hub points begin a slow pulse --
- *                                    local councils, alive and active, not just data.
- *   5. Shared Responsibility     -- the ambient light itself warms and greens; the atmosphere glow
- *                                    deepens -- a world connected is a world that also tends itself.
- *   6. 2126                      -- cracks are gone, the network is at full brightness, hubs still
- *                                    pulsing -- an illustrated vision, not live data.
- *   7. Your Part In It           -- the globe recedes behind a CTA panel (plain HTML/CSS, not 3D --
- *                                    no fabricated statistics) inviting the visitor to register or
- *                                    sign in.
+ * Two independent parts:
  *
- * Still ONE shared Three.js scene/camera/renderer persisting across all eight scenes (the
- * 2026-11-08 architecture is unchanged); each scene only changes material opacities/colors, camera
- * position, and which line/point/glow groups are visible, growing, or pulsing. No scene is ever
- * rebuilt from scratch, and no new rendering technique or dependency was introduced for this
- * expansion -- every new visual (the sparse/fill node split, the hub glows, the ambient color
- * shift) reuses the exact same primitives (THREE.Points, THREE.Line, GSAP tweens on existing
- * materials/lights) the original four scenes already used.
+ *  1. Deck controller. One slide on screen at a time; the page itself never scrolls. Moves on
+ *     ArrowDown/Right, PageDown, Space, Enter (next), ArrowUp/Left, PageUp, Shift+Space (back),
+ *     Home/End, one wheel or trackpad gesture, a vertical swipe, the Continue/Back buttons and the
+ *     slide rail. Esc goes back to the homepage. Keys and the wheel are left alone while the
+ *     visitor is in the floating support chat (#qs-root) or any form field. The current slide is
+ *     kept in the URL hash (/future#7) so refresh and shared links land on the same slide.
  *
- * Reuses the project's existing Three.js version/loading convention (three@0.160.0 via unpkg,
- * lazy-loaded only after a synchronous WebGL capability check -- see earth.js's own
- * ensureThree()/loadScriptOnce()) and the existing procedurally-generated, border-free
- * static/images/earth_texture.png (continent-colored equirectangular texture, see
- * scripts/build_world_texture.py -- it deliberately carries no country border pixels, which is
- * also why this page never draws political borders: the asset doesn't support that precision).
- * The lat/lng -> sphere-surface formula below is the same one earth-globe.js already uses, kept
- * identical so points align with this texture's UV mapping.
+ *     Wheel gesture lock: wheel deltas add up until they pass WHEEL_THRESHOLD, which moves one
+ *     slide; then input stays locked until the move has finished AND the wheel has been quiet for
+ *     WHEEL_QUIET_MS. A Mac trackpad keeps firing momentum events for a second or more after the
+ *     fingers lift, and this quiet-gap rule is what stops one flick from skipping several slides.
+ *
+ *  2. Globe. A d3-geo orthographic projection drawn on one <canvas>, using the same
+ *     static/data/world_borders.geojson the site already ships, so India and Delhi have real
+ *     borders (the old Earth texture had none). Each slide in SLIDES below is a target state:
+ *     camera (lon, lat, zoom) plus layer strengths (borders, India highlight, dimming of other
+ *     land, idle spin). Changing slide tweens from wherever the globe is now to that state, so
+ *     jumping 2 -> 9 from the rail or a link is the same code path as pressing Continue.
+ *     The canvas only redraws while something is moving, and stops when the tab is hidden.
+ *
+ * Without JavaScript the slides are plain scrolling sections (html.qmf-no-js in future.css).
+ * If d3 or the map file fails to load, the deck still works over a static CSS orb.
+ * prefers-reduced-motion: the camera jumps instead of flying, text crossfades, no idle spin.
  */
 (function () {
   "use strict";
 
-  var stage = document.getElementById("qmf-canvas-stage");
-  var canvas = document.getElementById("qmf-canvas");
-  var fallbackEl = document.getElementById("qmf-fallback");
-  var skipBtn = document.getElementById("qmf-skip");
-  var sceneEls = Array.prototype.slice.call(document.querySelectorAll(".qmf-scene"));
-  var progressDots = Array.prototype.slice.call(document.querySelectorAll(".qmf-progress-dot"));
-  var continueBtns = Array.prototype.slice.call(document.querySelectorAll(".qmf-continue"));
-  var SCENE_COUNT = sceneEls.length; // 8
+  // ==================== Slide states (same order as the <section>s in future.html) ====================
+  // cam: [longitude, latitude, zoom] -- zoom 1 shows the whole Earth.
+  // borders: 0 faint .. 1 hard country lines.  india: 0..1 gold highlight.  dim: 0..1 how far the
+  // rest of the land fades back.  warm: 0..1 gold rim on the globe.  spin: slow idle rotation.
+  var DELHI_NW = [77.1, 28.75]; // North West Delhi Q-Map pilot -- same centre qmap.js uses
+  var SLIDES = [
+    { name: "Now",              cam: [40, 12, 1],                          borders: 0,   india: 0,   dim: 0,   warm: 0,   spin: true },
+    { name: "Fragmentation",    cam: [30, 24, 1.3],                        borders: 1,   india: 0,   dim: 0,   warm: 0 },
+    { name: "Opacity",          cam: [-10, 32, 1.3],                       borders: 0.6, india: 0,   dim: 0.4, warm: 0 },
+    { name: "Where it begins",  cam: [80, 22, 2.8],                        borders: 0.3, india: 1,   dim: 0.7, warm: 0.4 },
+    { name: "Village to Earth", cam: [DELHI_NW[0], DELHI_NW[1], 4.5],       borders: 0.3, india: 1,   dim: 0.7, warm: 0.4 },
+    { name: "One open record",  cam: [60, 20, 1.3],                        borders: 0.2, india: 1,   dim: 0.3, warm: 0.6 },
+    { name: "Identity",         cam: [79, 27.5, 4],                        borders: 0.3, india: 1,   dim: 0.7, warm: 0.6 },
+    { name: "Councils",         cam: [80, 22, 2.8],                        borders: 0.3, india: 1,   dim: 0.7, warm: 0.6 },
+    { name: "Karma",            cam: [DELHI_NW[0], DELHI_NW[1], 4],        borders: 0.3, india: 1,   dim: 0.7, warm: 0.6 },
+    { name: "2126",             cam: [20, 15, 1],                          borders: 0,   india: 0.5, dim: 0,   warm: 1,   spin: true },
+    { name: "Today",            cam: [80, 22, 2.4],                        borders: 0.3, india: 1,   dim: 0.6, warm: 0.8 },
+    { name: "Your part",        cam: [80, 22, 1.6],                        borders: 0.2, india: 1,   dim: 0.4, warm: 1 }
+  ];
 
-  var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var isMobile = window.innerWidth < 640;
+  var MOVE_MS = 1400;          // camera flight
+  var LOCK_MS = 900;           // minimum time between slide changes
+  var WHEEL_THRESHOLD = 40;    // px of accumulated wheel delta that counts as one gesture
+  var WHEEL_QUIET_MS = 150;    // wheel must be silent this long before the next gesture counts
+  var SWIPE_MIN = 50;          // px
 
-  // ==================== Skip control (works even if Three.js/WebGL never loads) ====================
-  // Fixed destination per the product brief: always the sign-in page, regardless of how far the
-  // visitor has scrolled or whether they're already signed in (the authenticated-specific action
-  // lives only in the final scene's own CTA, rendered server-side in future.html).
-  skipBtn.setAttribute("href", QMF_LOGIN_URL);
+  var root = document.documentElement;
+  var slides = Array.prototype.slice.call(document.querySelectorAll(".qmf-slide"));
+  var N = slides.length;
+  var railItems = Array.prototype.slice.call(document.querySelectorAll(".qmf-rail-item"));
+  var rail = document.getElementById("qmf-rail");
+  var counterBtn = document.getElementById("qmf-counter");
+  var counterCur = document.getElementById("qmf-counter-cur");
+  var fill = document.getElementById("qmf-progress-fill");
+  var prevBtn = document.getElementById("qmf-prev");
+  var nextBtn = document.getElementById("qmf-next");
+  var announce = document.getElementById("qmf-announce");
+  var homeUrl = document.getElementById("qmf-back").getAttribute("href");
+  var motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+  function reducedMotion() { return motionQuery.matches; }
 
-  // ==================== Scene navigation (scroll-based, plus Continue/progress-dot buttons) ====================
-  function goToScene(index) {
-    var el = sceneEls[index];
-    if (!el) return;
-    el.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
+  root.classList.add("qmf-deck-on");
+
+  // ==================== Deck controller ====================
+  var current = -1;
+  var lockedUntil = 0;
+
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+
+  function slideFromHash() {
+    var n = parseInt((location.hash || "").replace("#", ""), 10);
+    return n >= 1 && n <= N ? n - 1 : null;
   }
-  continueBtns.forEach(function (btn) {
-    btn.addEventListener("click", function () { goToScene(parseInt(btn.getAttribute("data-scene-target"), 10)); });
+
+  function show(index, opts) {
+    opts = opts || {};
+    index = Math.max(0, Math.min(N - 1, index));
+    if (index === current) return false;
+    current = index;
+
+    slides.forEach(function (el, i) {
+      var on = i === index;
+      el.classList.toggle("is-active", on);
+      el.setAttribute("aria-hidden", on ? "false" : "true");
+      if ("inert" in el) el.inert = !on;
+    });
+    railItems.forEach(function (a, i) {
+      if (i === index) a.setAttribute("aria-current", "step"); else a.removeAttribute("aria-current");
+    });
+    counterCur.textContent = pad(index + 1);
+    fill.style.width = ((index + 1) / N) * 100 + "%";
+    root.classList.toggle("qmf-at-start", index === 0);
+    root.classList.toggle("qmf-at-end", index === N - 1);
+
+    var title = slides[index].querySelector(".qmf-title");
+    announce.textContent = "Slide " + (index + 1) + " of " + N + ": " + (title ? title.textContent : "");
+    if (opts.updateHash !== false && history.replaceState) {
+      history.replaceState(null, "", "#" + (index + 1));
+    }
+    closeRail();
+    globe.goTo(SLIDES[index], !!opts.instant || reducedMotion());
+    lockedUntil = performance.now() + (opts.instant ? 0 : reducedMotion() ? 250 : LOCK_MS);
+    return true;
+  }
+
+  function step(delta) {
+    if (performance.now() < lockedUntil) return false;
+    return show(current + delta);
+  }
+
+  prevBtn.addEventListener("click", function () { show(current - 1); });
+  nextBtn.addEventListener("click", function () { show(current + 1); });
+
+  // Slide rail: a list of links (#1..#12) so it also works as plain anchors without JS.
+  railItems.forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      e.preventDefault();
+      show(parseInt(a.getAttribute("data-slide"), 10));
+    });
   });
-  progressDots.forEach(function (dot) {
-    dot.addEventListener("click", function () { goToScene(parseInt(dot.getAttribute("data-scene-target"), 10)); });
+  function closeRail() {
+    rail.classList.remove("is-open");
+    counterBtn.setAttribute("aria-expanded", "false");
+  }
+  counterBtn.addEventListener("click", function () {
+    var open = !rail.classList.contains("is-open");
+    rail.classList.toggle("is-open", open);
+    counterBtn.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  document.addEventListener("click", function (e) {
+    if (rail.classList.contains("is-open") && !rail.contains(e.target) && !counterBtn.contains(e.target)) closeRail();
   });
 
-  var playedScene = new Array(SCENE_COUNT).fill(false);
+  window.addEventListener("hashchange", function () {
+    var i = slideFromHash();
+    if (i !== null) show(i, { updateHash: false });
+  });
 
-  function setActiveScene(index) {
-    sceneEls.forEach(function (el, i) { el.classList.toggle("is-active", i === index); });
-    progressDots.forEach(function (dot, i) {
-      dot.classList.toggle("is-active", i === index);
-      if (i === index) dot.setAttribute("aria-current", "true"); else dot.removeAttribute("aria-current");
-    });
-    if (!playedScene[index]) {
-      playedScene[index] = true;
-      if (sceneApi) sceneApi.play(index);
-    } else if (sceneApi) {
-      sceneApi.focus(index);
+  // Events from the support chat or a form field are never presentation input.
+  function isForeign(target) {
+    if (!target || !target.closest) return false;
+    return !!target.closest("#qs-root, input, textarea, select, [contenteditable]");
+  }
+  function supportChatOpen() {
+    var panel = document.getElementById("qs-panel");
+    return !!(panel && !panel.hidden);
+  }
+
+  document.addEventListener("keydown", function (e) {
+    if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || isForeign(e.target)) return;
+    var k = e.key;
+    var onControl = e.target && e.target.closest && e.target.closest("a, button");
+    if (k === "Escape") {
+      if (rail.classList.contains("is-open")) { closeRail(); return; }
+      if (supportChatOpen()) return;
+      window.location.href = homeUrl;
+      return;
     }
-  }
+    // Space and Enter keep their native meaning on a focused link or button.
+    if ((k === " " || k === "Enter") && onControl) return;
+    var delta = 0;
+    if (k === "ArrowDown" || k === "ArrowRight" || k === "PageDown" || k === "Enter" || (k === " " && !e.shiftKey)) delta = 1;
+    else if (k === "ArrowUp" || k === "ArrowLeft" || k === "PageUp" || (k === " " && e.shiftKey)) delta = -1;
+    else if (k === "Home") { e.preventDefault(); show(0); return; }
+    else if (k === "End") { e.preventDefault(); show(N - 1); return; }
+    if (!delta) return;
+    e.preventDefault();
+    if (!e.repeat || performance.now() >= lockedUntil) step(delta);
+  });
 
-  if ("IntersectionObserver" in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting && entry.intersectionRatio >= 0.5) {
-          setActiveScene(parseInt(entry.target.getAttribute("data-scene"), 10));
-        }
-      });
-    }, { threshold: [0.5] });
-    sceneEls.forEach(function (el) { io.observe(el); });
-  } else {
-    // No IntersectionObserver: show every scene's text immediately rather than none of it.
-    sceneEls.forEach(function (el) { el.classList.add("is-active"); });
-  }
-
-  // ==================== WebGL capability check -- before ever fetching Three.js ====================
-  function hasWebGL() {
-    try {
-      var c = document.createElement("canvas");
-      return !!(window.WebGLRenderingContext && (c.getContext("webgl") || c.getContext("experimental-webgl")));
-    } catch (e) {
-      return false;
+  var wheelSum = 0, lastWheel = 0, wheelLocked = false;
+  window.addEventListener("wheel", function (e) {
+    if (e.ctrlKey || isForeign(e.target)) return; // ctrl+wheel is pinch-zoom
+    e.preventDefault();
+    var now = performance.now();
+    var quiet = now - lastWheel > WHEEL_QUIET_MS;
+    lastWheel = now;
+    if (wheelLocked) {
+      if (quiet && now >= lockedUntil) wheelLocked = false; else return;
     }
-  }
+    if (quiet) wheelSum = 0;
+    var dy = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY; // Firefox line mode
+    wheelSum += dy;
+    if (Math.abs(wheelSum) >= WHEEL_THRESHOLD) {
+      var dir = wheelSum > 0 ? 1 : -1;
+      wheelSum = 0;
+      wheelLocked = true;
+      if (!step(dir)) wheelLocked = now < lockedUntil;
+    }
+  }, { passive: false });
 
-  function showFallback() {
-    if (fallbackEl) fallbackEl.hidden = false;
-    canvas.style.display = "none";
-  }
+  var touchY = null, touchX = null;
+  document.addEventListener("touchstart", function (e) {
+    if (isForeign(e.target) || e.touches.length !== 1) { touchY = null; return; }
+    touchY = e.touches[0].clientY; touchX = e.touches[0].clientX;
+  }, { passive: true });
+  document.addEventListener("touchend", function (e) {
+    if (touchY === null) return;
+    var dy = touchY - e.changedTouches[0].clientY, dx = touchX - e.changedTouches[0].clientX;
+    touchY = null;
+    if (Math.abs(dy) >= SWIPE_MIN && Math.abs(dy) > Math.abs(dx)) step(dy > 0 ? 1 : -1);
+  }, { passive: true });
 
-  function loadScriptOnce(src) {
-    return new Promise(function (resolve, reject) {
-      var existing = document.querySelector('script[src="' + src + '"]');
-      if (existing) { resolve(); return; }
-      var s = document.createElement("script");
-      s.src = src;
-      s.onload = function () { resolve(); };
-      s.onerror = function () { reject(new Error("Failed to load " + src)); };
-      document.head.appendChild(s);
-    });
-  }
+  // ==================== Globe ====================
+  var globe = (function () {
+    var canvas = document.getElementById("qmf-globe");
+    var fallback = document.getElementById("qmf-fallback");
+    var ctx = canvas.getContext && canvas.getContext("2d");
+    var ready = false, world = null, india = null, others = null, projection, path, graticule;
+    var W = 0, H = 0, dpr = 1;
+    // Live, drawn state. Starts on slide 1 so the first frame never flies in from nowhere.
+    var state = { lon: SLIDES[0].cam[0], lat: SLIDES[0].cam[1], k: SLIDES[0].cam[2], borders: 0, india: 0, dim: 0, warm: 0 };
+    var from = null, to = null, t0 = 0, spin = false, raf = 0, lastFrame = 0;
 
-  function ensureThree() {
-    if (window.THREE) return Promise.resolve();
-    // Same exact version/CDN earth.js already uses -- never a second Three.js version on the site.
-    return loadScriptOnce("https://unpkg.com/three@0.160.0/build/three.min.js");
-  }
+    function lerp(a, b, t) { return a + (b - a) * t; }
+    function ease(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
 
-  var sceneApi = null; // set once Three.js init succeeds; setActiveScene() checks this before use
-
-  if (!hasWebGL()) {
-    showFallback();
-  } else {
-    ensureThree()
-      .then(function () {
-        sceneApi = initThree();
-        // Scene 0 is already the one in view on page load; the IntersectionObserver's own first
-        // callback (which marks playedScene[0] = true) typically fires before this network-
-        // dependent load finishes, so apply its resting camera/opacity state now rather than
-        // waiting for a scroll event that may never come.
-        if (sceneApi && playedScene[0]) sceneApi.play(0);
-      })
-      .catch(function (err) {
-        console.error("Future Vision: Three.js failed to load/initialize", err);
-        showFallback();
-      });
-  }
-
-  // ==================== Three.js scene ====================
-  function initThree() {
-    var renderer, scene, camera, earthGroup, earthMesh, atmosphereMesh;
-    var crackLines = [], threadLines = [], sparseNodes, fillNodes, hubGlow;
-    var ambientLight, sun;
-    var rafId = null;
-    var disposed = false;
-    var pointerX = 0, pointerY = 0;
-    var EARTH_R = 2.6;
-    var hubPulseStarted = false;
-
-    function degToRad(d) { return (d * Math.PI) / 180; }
-
-    // Identical to earth-globe.js's latLngToVector3 -- keeps point placement consistent with the
-    // same equirectangular texture's UV orientation used elsewhere on the site.
-    function latLngToVector3(lat, lng, radius) {
-      var phi = degToRad(90 - lat);
-      var theta = degToRad(lng + 180);
-      return new THREE.Vector3(
-        -radius * Math.sin(phi) * Math.cos(theta),
-        radius * Math.cos(phi),
-        radius * Math.sin(phi) * Math.sin(theta)
-      );
+    function resize() {
+      dpr = Math.min(2, window.devicePixelRatio || 1);
+      W = window.innerWidth; H = window.innerHeight;
+      canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+      kick();
     }
 
-    // Deterministic pseudo-random generator (seeded) so the fracture/thread/node layout is
-    // identical on every page load and every visitor -- not re-randomized per session, and not
-    // meant to represent any real geographic or member data.
-    function makeRng(seed) {
-      var s = seed % 2147483647; if (s <= 0) s += 2147483646;
-      return function () { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; };
+    // Where the globe sits: right of the text on wide screens, upper half on phones.
+    function frameGeometry() {
+      if (W >= 900) return { cx: W * 0.62, cy: H * 0.5, r: Math.min(W * 0.3, H * 0.42) };
+      return { cx: W * 0.5, cy: H * 0.3, r: Math.min(W * 0.44, H * 0.24) };
     }
-    var rng = makeRng(20260211);
 
-    try {
-      renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true, powerPreference: "low-power" });
-    } catch (e) {
-      showFallback();
-      return null;
+    // GeoJSON written counter-clockwise (RFC 7946) reads to d3-geo as "everything except this
+    // country", which would flood the globe -- flip any polygon whose area exceeds a hemisphere.
+    function rewind(feature) {
+      if (d3.geoArea(feature) <= 2 * Math.PI) return feature;
+      var g = feature.geometry;
+      if (g.type === "Polygon") g.coordinates = g.coordinates.map(function (r) { return r.slice().reverse(); });
+      else if (g.type === "MultiPolygon") g.coordinates = g.coordinates.map(function (p) { return p.map(function (r) { return r.slice().reverse(); }); });
+      return feature;
     }
-    var pixelRatio = Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2);
-    renderer.setPixelRatio(pixelRatio);
-    renderer.setSize(window.innerWidth, window.innerHeight);
 
-    scene = new THREE.Scene();
-    camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 100);
-    camera.position.set(0, 0, 7.4);
-
-    earthGroup = new THREE.Group();
-    scene.add(earthGroup);
-
-    var segs = isMobile ? 40 : 64;
-    var earthGeo = new THREE.SphereGeometry(EARTH_R, segs, segs);
-    var earthMat = new THREE.MeshPhongMaterial({ color: 0xffffff, shininess: 4, emissive: 0x05050f, emissiveIntensity: 0.6, transparent: true, opacity: 1 });
-    earthMesh = new THREE.Mesh(earthGeo, earthMat);
-    earthGroup.add(earthMesh);
-    new THREE.TextureLoader().load(QMF_EARTH_TEXTURE_URL, function (tex) {
-      if (disposed) return;
-      if ("colorSpace" in tex) tex.colorSpace = THREE.SRGBColorSpace;
-      earthMat.map = tex;
-      earthMat.needsUpdate = true;
-    });
-
-    var glowGeo = new THREE.SphereGeometry(EARTH_R * 1.09, isMobile ? 32 : 48, isMobile ? 32 : 48);
-    var glowMat = new THREE.MeshBasicMaterial({ color: 0xd4af37, transparent: true, opacity: 0.05, side: THREE.BackSide });
-    atmosphereMesh = new THREE.Mesh(glowGeo, glowMat);
-    earthGroup.add(atmosphereMesh);
-
-    ambientLight = new THREE.AmbientLight(0x4a4a72, 1.15);
-    scene.add(ambientLight);
-    sun = new THREE.DirectionalLight(0xfff2cc, 1.0);
-    sun.position.set(5, 3, 5);
-    scene.add(sun);
-
-    // ---- Fractures (Scene 0): fine jagged crack lines, present from the start, dim reddish-gold. ----
-    var CRACK_COUNT = isMobile ? 7 : 12;
-    for (var ci = 0; ci < CRACK_COUNT; ci++) {
-      var lat0 = rng() * 150 - 75, lng0 = rng() * 360 - 180;
-      var pts = [];
-      var lat = lat0, lng = lng0;
-      var steps = 7 + Math.floor(rng() * 5);
-      for (var s = 0; s <= steps; s++) {
-        pts.push(latLngToVector3(lat, lng, EARTH_R * 1.004));
-        lat += (rng() - 0.5) * 18;
-        lng += (rng() - 0.5) * 22;
+    function init() {
+      if (!ctx || !window.d3) return;
+      function getJson(url) {
+        return fetch(url).then(function (r) { if (!r.ok) throw new Error("map " + r.status); return r.json(); });
       }
-      var crackGeo = new THREE.BufferGeometry().setFromPoints(pts);
-      var crackMat = new THREE.LineBasicMaterial({ color: 0x8a5a3a, transparent: true, opacity: 0.55 });
-      var crackLine = new THREE.Line(crackGeo, crackMat);
-      earthGroup.add(crackLine);
-      crackLines.push(crackLine);
-    }
-
-    // ---- Golden Thread (Scene 2): a connected tree of geodesic arcs between "hub" points,
-    // each grown progressively via BufferGeometry.setDrawRange(), animated with GSAP. ----
-    var HUB_COUNT = isMobile ? 8 : 14;
-    var hubs = [];
-    for (var hi = 0; hi < HUB_COUNT; hi++) {
-      var hlat = rng() * 150 - 75, hlng = rng() * 360 - 180;
-      hubs.push({ lat: hlat, lng: hlng, vec: latLngToVector3(hlat, hlng, EARTH_R) });
-    }
-    var ARC_POINTS = 24;
-    function buildArcLine(a, b) {
-      var va = a.vec.clone().normalize(), vb = b.vec.clone().normalize();
-      var angle = va.angleTo(vb);
-      var positions = new Float32Array(ARC_POINTS * 3);
-      for (var p = 0; p < ARC_POINTS; p++) {
-        var t = p / (ARC_POINTS - 1);
-        var v;
-        if (angle < 1e-4) {
-          v = va.clone();
-        } else {
-          var s0 = Math.sin((1 - t) * angle) / Math.sin(angle);
-          var s1 = Math.sin(t * angle) / Math.sin(angle);
-          v = va.clone().multiplyScalar(s0).add(vb.clone().multiplyScalar(s1));
-        }
-        v.normalize().multiplyScalar(EARTH_R * (1.012 + 0.01 * Math.sin(t * Math.PI)));
-        positions[p * 3] = v.x; positions[p * 3 + 1] = v.y; positions[p * 3 + 2] = v.z;
-      }
-      var geo = new THREE.BufferGeometry();
-      geo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
-      geo.setDrawRange(0, 0);
-      var mat = new THREE.LineBasicMaterial({ color: 0xd4af37, transparent: true, opacity: 0.85 });
-      var line = new THREE.Line(geo, mat);
-      earthGroup.add(line);
-      return line;
-    }
-    // Connect each hub to its nearest already-connected hub -- a single connected tree (the
-    // "Qumanity Tree" metaphor), not an arbitrary mesh of lines.
-    var connected = [hubs[0]];
-    for (var hj = 1; hj < hubs.length; hj++) {
-      var candidate = hubs[hj], nearest = connected[0], nearestD = candidate.vec.distanceTo(connected[0].vec);
-      for (var hk = 1; hk < connected.length; hk++) {
-        var d = candidate.vec.distanceTo(connected[hk].vec);
-        if (d < nearestD) { nearestD = d; nearest = connected[hk]; }
-      }
-      threadLines.push(buildArcLine(nearest, candidate));
-      connected.push(candidate);
-    }
-
-    // ---- Nodes, split into two layers (2026-11-09 content expansion):
-    //   sparseNodes -- a small subset clustered around only 3 of the hub regions, revealed first
-    //                  (Scene 1, "The Gap") to depict uneven reach.
-    //   fillNodes   -- the remaining points, spread globally, revealed later (Scene 3, "Connected
-    //                  Communities") once the Thread already exists -- the rest of the world
-    //                  catching up, not a second unrelated dataset.
-    // Both are illustrative placement only, not live member data (same disclosure as before). ----
-    function makeNodeSprite() {
-      var c = document.createElement("canvas"); c.width = c.height = 32;
-      var g = c.getContext("2d");
-      var grad = g.createRadialGradient(16, 16, 0, 16, 16, 16);
-      grad.addColorStop(0, "rgba(255,245,210,1)");
-      grad.addColorStop(0.5, "rgba(245,222,130,0.55)");
-      grad.addColorStop(1, "rgba(245,222,130,0)");
-      g.fillStyle = grad; g.fillRect(0, 0, 32, 32);
-      return new THREE.CanvasTexture(c);
-    }
-    var nodeSpriteTex = makeNodeSprite();
-
-    function buildNodeLayer(positions, size) {
-      var geo = new THREE.BufferGeometry();
-      geo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
-      var mat = new THREE.PointsMaterial({
-        size: size, map: nodeSpriteTex, transparent: true, opacity: 0,
-        depthWrite: false, blending: THREE.AdditiveBlending,
-      });
-      var pts = new THREE.Points(geo, mat);
-      earthGroup.add(pts);
-      return pts;
-    }
-
-    var TOTAL_NODES = isMobile ? 90 : 180;
-    var SPARSE_COUNT = Math.round(TOTAL_NODES * 0.22); // ~ a handful of places, not the whole globe
-    var SPARSE_REGION_CENTERS = [hubs[0].vec, hubs[Math.floor(hubs.length / 3)].vec, hubs[Math.floor((hubs.length * 2) / 3)].vec];
-    var sparsePositions = new Float32Array(SPARSE_COUNT * 3);
-    for (var si = 0; si < SPARSE_COUNT; si++) {
-      var center = SPARSE_REGION_CENTERS[si % SPARSE_REGION_CENTERS.length];
-      var jitterLat = (rng() - 0.5) * 22, jitterLng = (rng() - 0.5) * 26;
-      // Walk a small random offset from the chosen hub's own lat/lng rather than resampling the
-      // whole globe, so these points genuinely cluster near just 3 regions.
-      var baseHub = hubs[(si % SPARSE_REGION_CENTERS.length) === 0 ? 0 : Math.floor(hubs.length / 3)];
-      var v = latLngToVector3(baseHub.lat + jitterLat, baseHub.lng + jitterLng, EARTH_R * 1.015);
-      sparsePositions[si * 3] = v.x; sparsePositions[si * 3 + 1] = v.y; sparsePositions[si * 3 + 2] = v.z;
-    }
-    sparseNodes = buildNodeLayer(sparsePositions, isMobile ? 0.1 : 0.08);
-
-    var FILL_COUNT = TOTAL_NODES - SPARSE_COUNT;
-    var fillPositions = new Float32Array(FILL_COUNT * 3);
-    for (var fi = 0; fi < FILL_COUNT; fi++) {
-      var flat = rng() * 160 - 80, flng = rng() * 360 - 180;
-      var fv = latLngToVector3(flat, flng, EARTH_R * 1.015);
-      fillPositions[fi * 3] = fv.x; fillPositions[fi * 3 + 1] = fv.y; fillPositions[fi * 3 + 2] = fv.z;
-    }
-    fillNodes = buildNodeLayer(fillPositions, isMobile ? 0.09 : 0.07);
-
-    // ---- Hub glow (Scene 4, "A New Way to Participate"): a small pulsing point at each Tree hub
-    // -- local councils, alive and active. Reuses the same sprite texture/blending as the nodes
-    // above, just a distinct, larger, slow-pulsing layer so it reads as "active," not "static." ----
-    var hubPositions = new Float32Array(hubs.length * 3);
-    hubs.forEach(function (h, i) {
-      var v = h.vec.clone().normalize().multiplyScalar(EARTH_R * 1.02);
-      hubPositions[i * 3] = v.x; hubPositions[i * 3 + 1] = v.y; hubPositions[i * 3 + 2] = v.z;
-    });
-    hubGlow = buildNodeLayer(hubPositions, isMobile ? 0.16 : 0.13);
-
-    // ==================== GSAP scene choreography ====================
-    // Per-scene target state, shared by play() (first visit -- also triggers one-shot growth/pulse
-    // starts) and focus() (re-visiting -- snaps/tweens straight to the same resting values, never
-    // re-running a one-shot animation). Keeping these as parallel arrays (one entry per scene)
-    // means both functions read the same numbers; a wrong value can't drift between them.
-    var CAMERA_POS = [
-      { x: 0, y: 0.1, z: 7.4 }, { x: 0.3, y: 0.15, z: 7.0 }, { x: 0.6, y: 0.2, z: 6.4 }, { x: 0.2, y: 0.1, z: 6.0 },
-      { x: -0.2, y: 0.05, z: 5.8 }, { x: -0.5, y: 0.0, z: 5.7 }, { x: -0.4, y: 0.05, z: 5.6 }, { x: 0, y: 0, z: 10.5 },
-    ];
-    var CRACK_OPACITY = [0.55, 0.55, 0.35, 0.15, 0.1, 0.08, 0, 0];
-    var SPARSE_OPACITY = [0, 0.8, 0.8, 0.8, 0.8, 0.8, 0.9, 0];
-    var FILL_OPACITY = [0, 0, 0, 0.75, 0.8, 0.8, 0.9, 0];
-    var HUB_OPACITY = [0, 0, 0, 0, 0.9, 0.9, 0.9, 0];
-    var THREAD_OPACITY = [0.85, 0.85, 1, 1, 1, 1, 1, 0];
-    var GLOW_OPACITY = [0.05, 0.05, 0.05, 0.07, 0.1, 0.22, 0.18, 0];
-    var EMISSIVE_INTENSITY = [0.6, 0.6, 0.6, 0.7, 0.8, 0.9, 1.1, 1.1];
-    var AMBIENT_COLOR = [ // THREE.Color-style 0-1 floats; scenes 0-4 keep the original cool tone,
-      // 5 onward (Shared Responsibility) warms and greens it -- never reverts, carrying into 2126.
-      { r: 0x4a / 255, g: 0x4a / 255, b: 0x72 / 255 },
-      { r: 0x4a / 255, g: 0x4a / 255, b: 0x72 / 255 },
-      { r: 0x4a / 255, g: 0x4a / 255, b: 0x72 / 255 },
-      { r: 0x4a / 255, g: 0x4a / 255, b: 0x72 / 255 },
-      { r: 0x4a / 255, g: 0x4a / 255, b: 0x72 / 255 },
-      { r: 0x5c / 255, g: 0x74 / 255, b: 0x56 / 255 },
-      { r: 0x5c / 255, g: 0x74 / 255, b: 0x56 / 255 },
-      { r: 0x5c / 255, g: 0x74 / 255, b: 0x56 / 255 },
-    ];
-    var EARTH_SCALE = [1, 1, 1, 1, 1, 1, 1, 0.4];
-    var EARTH_OPACITY = [1, 1, 1, 1, 1, 1, 1, 0];
-
-    function tweenOrSet(target, props, duration) {
-      if (reducedMotion || typeof gsap === "undefined") {
-        Object.keys(props).forEach(function (k) { if (k !== "ease" && k !== "onUpdate" && k !== "stagger" && k !== "delay" && k !== "repeat" && k !== "yoyo") target[k] = props[k]; });
-        if (props.onUpdate) props.onUpdate();
-        return;
-      }
-      gsap.to(target, Object.assign({ duration: duration }, props));
-    }
-
-    function startHubPulse() {
-      if (hubPulseStarted || reducedMotion || typeof gsap === "undefined") return;
-      hubPulseStarted = true;
-      // A slow, gentle breathing loop -- "alive," never distracting; respects reduced-motion by
-      // simply never starting (the hub glow still shows at its base opacity via tweenOrSet above).
-      gsap.to(hubGlow.material, { opacity: HUB_OPACITY[4] * 0.55, duration: 2.2, repeat: -1, yoyo: true, ease: "sine.inOut" });
-    }
-
-    function play(index) {
-      tweenOrSet(camera.position, CAMERA_POS[index], 1.6);
-      tweenOrSet(ambientLight.color, AMBIENT_COLOR[index], 1.6);
-      tweenOrSet(glowMat, { opacity: GLOW_OPACITY[index] }, 1.6);
-      tweenOrSet(earthMat, { emissiveIntensity: EMISSIVE_INTENSITY[index], opacity: EARTH_OPACITY[index] }, 1.6);
-      tweenOrSet(earthGroup.scale, EARTH_SCALE[index], 1.8);
-      crackLines.forEach(function (l) { tweenOrSet(l.material, { opacity: CRACK_OPACITY[index] }, 1.2); });
-      tweenOrSet(sparseNodes.material, { opacity: SPARSE_OPACITY[index] }, 1.4);
-      tweenOrSet(fillNodes.material, { opacity: FILL_OPACITY[index] }, 1.4);
-      tweenOrSet(hubGlow.material, { opacity: HUB_OPACITY[index] }, 1.4);
-
-      if (index === 2) {
-        // One-shot: grow the Thread's arcs, staggered, the first time this scene is reached.
-        threadLines.forEach(function (line, i) {
-          var proxy = { n: 0 };
-          var max = line.geometry.attributes.position.count;
-          if (reducedMotion || typeof gsap === "undefined") {
-            line.geometry.setDrawRange(0, max);
-          } else {
-            gsap.to(proxy, {
-              n: max, duration: 1.1, delay: i * 0.18, ease: "power1.out",
-              onUpdate: function () { line.geometry.setDrawRange(0, Math.floor(proxy.n)); },
-            });
-          }
+      // India is drawn from india_outline.geojson -- the same official outline the homepage's
+      // India map uses -- not from the world file's generic boundary. It is painted last, on top
+      // of the neighbouring countries, so it is always shown whole.
+      Promise.all([getJson(canvas.getAttribute("data-world-url")), getJson(canvas.getAttribute("data-india-url"))])
+        .then(function (res) {
+          world = res[0].features.map(rewind);
+          india = { type: "FeatureCollection", features: res[1].features.map(rewind) };
+          others = { type: "FeatureCollection", features: world.filter(function (f) { return !(f.properties && f.properties.iso3 === "IND"); }) };
+          projection = d3.geoOrthographic().clipAngle(90).precision(0.5);
+          path = d3.geoPath(projection, ctx);
+          graticule = d3.geoGraticule10();
+          ready = true;
+          root.classList.add("qmf-globe-on");
+          fallback.hidden = true;
+          resize();
+        })
+        .catch(function (err) {
+          if (window.console) console.warn("[future] globe unavailable, using static fallback:", err);
         });
-      } else {
-        threadLines.forEach(function (l) { tweenOrSet(l.material, { opacity: THREAD_OPACITY[index] }, 1.2); });
+    }
+
+    function goTo(s, instant) {
+      spin = !!s.spin;
+      var target = { lon: s.cam[0], lat: s.cam[1], k: s.cam[2], borders: s.borders, india: s.india, dim: s.dim, warm: s.warm };
+      // Fly the short way round.
+      while (target.lon - state.lon > 180) target.lon -= 360;
+      while (target.lon - state.lon < -180) target.lon += 360;
+      if (instant) { state = target; from = to = null; kick(); return; }
+      from = Object.assign({}, state);
+      to = target;
+      t0 = performance.now();
+      kick();
+    }
+
+    function tick(now) {
+      raf = 0;
+      if (from && to) {
+        var t = Math.min(1, (now - t0) / MOVE_MS), e = ease(t);
+        // Distant hops pull the camera back mid-flight (a gentle "fly-to" arc), so the viewer
+        // sees where they are going instead of a blur of zoomed-in land.
+        var dist = d3.geoDistance([from.lon, from.lat], [to.lon, to.lat]);
+        var dip = Math.min(0.55, dist / 2.2) * Math.sin(Math.PI * t);
+        state = {
+          lon: lerp(from.lon, to.lon, e),
+          lat: lerp(from.lat, to.lat, e),
+          k: Math.exp(lerp(Math.log(from.k), Math.log(to.k), e)) * (1 - dip),
+          borders: lerp(from.borders, to.borders, e),
+          india: lerp(from.india, to.india, e),
+          dim: lerp(from.dim, to.dim, e),
+          warm: lerp(from.warm, to.warm, e)
+        };
+        if (t >= 1) { state = to; from = to = null; }
+      } else if (spin && !reducedMotion()) {
+        var dt = lastFrame ? Math.min(64, now - lastFrame) : 16;
+        state.lon += dt * 0.006; // about 6 degrees a second
       }
-      if (index === 4) startHubPulse();
-      if (index === 7) threadLines.forEach(function (l) { tweenOrSet(l.material, { opacity: 0 }, 1.8); });
+      lastFrame = now;
+      draw();
+      if ((from && to) || (spin && !reducedMotion())) kick();
+      else lastFrame = 0;
     }
 
-    function focus(index) {
-      // Re-entering an already-played scene (scrolled back up and down again, in either
-      // direction): snap/tween to that scene's resting values without replaying the Thread's own
-      // one-shot growth (its drawRange stays fully grown from Scene 2 onward either way) or
-      // restarting the hub pulse loop (it just keeps running once begun).
-      tweenOrSet(camera.position, CAMERA_POS[index], 1.0);
-      tweenOrSet(ambientLight.color, AMBIENT_COLOR[index], 1.0);
-      tweenOrSet(glowMat, { opacity: GLOW_OPACITY[index] }, 0.8);
-      tweenOrSet(earthMat, { emissiveIntensity: EMISSIVE_INTENSITY[index], opacity: EARTH_OPACITY[index] }, 0.8);
-      tweenOrSet(earthGroup.scale, EARTH_SCALE[index], 0.8);
-      crackLines.forEach(function (l) { tweenOrSet(l.material, { opacity: CRACK_OPACITY[index] }, 0.8); });
-      tweenOrSet(sparseNodes.material, { opacity: SPARSE_OPACITY[index] }, 0.8);
-      tweenOrSet(fillNodes.material, { opacity: FILL_OPACITY[index] }, 0.8);
-      if (!hubPulseStarted) tweenOrSet(hubGlow.material, { opacity: HUB_OPACITY[index] }, 0.8);
-      threadLines.forEach(function (l) { tweenOrSet(l.material, { opacity: THREAD_OPACITY[index] }, 0.8); });
-      if (index >= 4) startHubPulse();
+    function kick() {
+      if (!ready || raf || document.hidden) return;
+      raf = requestAnimationFrame(tick);
     }
 
-    // ==================== Render loop, resize, visibility, pointer parallax, disposal ====================
-    function onResize() {
-      camera.aspect = window.innerWidth / window.innerHeight;
-      camera.updateProjectionMatrix();
-      renderer.setSize(window.innerWidth, window.innerHeight);
-    }
-    window.addEventListener("resize", onResize);
+    function draw() {
+      var g = frameGeometry(), r = g.r * state.k;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, W, H);
+      projection.rotate([-state.lon, -state.lat]).scale(r).translate([g.cx, g.cy]);
 
-    var paused = false;
-    document.addEventListener("visibilitychange", function () { paused = document.hidden; });
+      // Halo, then ocean, lit from the upper left.
+      var halo = ctx.createRadialGradient(g.cx, g.cy, r * 0.9, g.cx, g.cy, r * 1.25);
+      halo.addColorStop(0, "rgba(212,175,55," + (0.1 + 0.18 * state.warm) + ")");
+      halo.addColorStop(1, "rgba(212,175,55,0)");
+      ctx.fillStyle = halo;
+      ctx.beginPath(); ctx.arc(g.cx, g.cy, r * 1.25, 0, 2 * Math.PI); ctx.fill();
 
-    if (!reducedMotion) {
-      window.addEventListener("pointermove", function (e) {
-        pointerX = (e.clientX / window.innerWidth - 0.5) * 2;
-        pointerY = (e.clientY / window.innerHeight - 0.5) * 2;
-      }, { passive: true });
-    }
+      var sea = ctx.createRadialGradient(g.cx - r * 0.35, g.cy - r * 0.35, 0, g.cx, g.cy, r);
+      sea.addColorStop(0, "#17214a"); sea.addColorStop(1, "#0a0f22");
+      ctx.beginPath(); path({ type: "Sphere" }); ctx.fillStyle = sea; ctx.fill();
 
-    function animate() {
-      if (disposed) return;
-      rafId = requestAnimationFrame(animate);
-      if (paused) return;
-      if (!reducedMotion) {
-        earthGroup.rotation.y += 0.0012;
-        // Gentle pointer parallax: nudges where the camera looks, never where it sits, so the
-        // scene-choreography tweens above (which animate camera.position directly) are never
-        // fought over by this per-frame effect.
-        camera.lookAt(pointerX * 0.6, pointerY * -0.4, 0);
-      } else {
-        camera.lookAt(0, 0, 0);
-      }
-      renderer.render(scene, camera);
-    }
-    animate();
+      ctx.beginPath(); path(graticule);
+      ctx.strokeStyle = "rgba(140,150,200,0.07)"; ctx.lineWidth = 1; ctx.stroke();
 
-    function dispose() {
-      if (disposed) return;
-      disposed = true;
-      if (rafId) cancelAnimationFrame(rafId);
-      window.removeEventListener("resize", onResize);
-      scene.traverse(function (obj) {
-        if (obj.geometry) obj.geometry.dispose();
-        if (obj.material) {
-          if (obj.material.map) obj.material.map.dispose();
-          obj.material.dispose();
+      // Other land: fades back as India comes forward.
+      ctx.beginPath(); path(others);
+      ctx.fillStyle = "rgba(38,48,86," + (1 - 0.55 * state.dim) + ")";
+      ctx.fill();
+      ctx.strokeStyle = "rgba(200,208,232," + (0.12 + 0.5 * state.borders) + ")";
+      ctx.lineWidth = 0.6 + 0.6 * state.borders;
+      ctx.stroke();
+
+      if (india) {
+        ctx.beginPath(); path(india);
+        ctx.fillStyle = "rgba(38,48,86," + (1 - 0.55 * state.dim) * (1 - state.india) + ")";
+        ctx.fill();
+        if (state.india > 0.01) {
+          ctx.fillStyle = "rgba(245,184,61," + 0.5 * state.india + ")";
+          ctx.fill();
+          ctx.strokeStyle = "rgba(240,196,90," + state.india + ")";
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+        } else {
+          ctx.strokeStyle = "rgba(200,208,232," + (0.12 + 0.5 * state.borders) + ")";
+          ctx.lineWidth = 0.6 + 0.6 * state.borders;
+          ctx.stroke();
         }
-      });
-      renderer.dispose();
-    }
-    window.addEventListener("pagehide", dispose);
+      }
 
-    return { play: play, focus: focus, dispose: dispose };
-  }
+      // Rim light.
+      ctx.beginPath(); path({ type: "Sphere" });
+      ctx.strokeStyle = "rgba(212,175,55," + (0.25 + 0.45 * state.warm) + ")";
+      ctx.lineWidth = 1.2; ctx.stroke();
+    }
+
+    window.addEventListener("resize", resize);
+    document.addEventListener("visibilitychange", function () { if (!document.hidden) kick(); });
+
+    return { init: init, goTo: goTo };
+  })();
+
+  // ==================== Start ====================
+  var start = slideFromHash();
+  show(start === null ? 0 : start, { instant: true, updateHash: start !== null });
+  globe.init();
 })();

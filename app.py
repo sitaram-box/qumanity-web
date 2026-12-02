@@ -5649,14 +5649,13 @@ def api_location_observation_withdraw_overpass():
 
 @app.route("/future")
 def future_page():
-    """Public Qumanity 3D Future Vision Experience (2026-11-08) -- a cinematic, four-scene
-    narrative page (present fragmentation -> the Qumanity Tree -> a unified 2126 -> "you are the
-    architect") built with Three.js + GSAP. Public, no login required -- same convention as
-    qmap_page() above: anonymous visitors see the full journey, a signed-in member additionally
-    gets an "Enter Your Dashboard" final action instead of "Register to Begin". This route does
-    nothing but render a template; it reads the session only to pick which final-scene CTA to
-    show, makes no database query and no database write, and cannot be reached by POST -- simply
-    opening this page never creates or changes any record."""
+    """Public Future page (rebuilt 2026-12-02 as a twelve-slide presentation in four acts: the
+    problem, the vision, the solution, join). Slides are moved with arrow keys, one wheel or
+    trackpad gesture, a swipe or the Continue button, over a d3-geo globe that flies to each
+    slide's place (static/js/future.js). Public, no login required: anonymous visitors see the
+    whole story, and a signed-in member gets "Enter your dashboard" on the last slide instead of
+    "Register to begin". This route only renders a template; it reads the session only to pick
+    that last-slide button, makes no database query or write, and cannot be reached by POST."""
     return render_template("future.html", is_authenticated=bool(session.get("user_id")))
 
 
