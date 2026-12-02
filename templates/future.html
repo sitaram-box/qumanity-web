@@ -108,6 +108,16 @@
         <h2 class="qmf-title" id="qmf-t5" data-i18n="future.s5.title">Every place sits inside the next, eight levels deep.</h2>
         <p class="qmf-text" data-i18n="future.s5.text">Village, Tehsil, District, State, Zone, Country, Continent, Earth. Each level keeps its own record and has its own voice.</p>
       </div>
+      <ol class="qmf-levels" id="qmf-levels" aria-label="The eight levels, smallest first">
+        <li data-i18n="future.level.village">Village</li>
+        <li data-i18n="future.level.tehsil">Tehsil</li>
+        <li data-i18n="future.level.district">District</li>
+        <li data-i18n="future.level.state">State</li>
+        <li data-i18n="future.level.zone">Zone</li>
+        <li data-i18n="future.level.country">Country</li>
+        <li data-i18n="future.level.continent">Continent</li>
+        <li data-i18n="future.level.earth">Earth</li>
+      </ol>
     </section>
 
     <section class="qmf-slide" id="slide-6" aria-roledescription="slide" aria-labelledby="qmf-t6">
@@ -124,6 +134,16 @@
         <h2 class="qmf-title" id="qmf-t7" data-i18n="future.s7.title">One identity that remembers where you come from and where you live.</h2>
         <p class="qmf-text" data-i18n="future.s7.text">Your User-ID comes from your place of birth and never changes. Your Account-ID follows where you live now. Your Q-Card carries a 12-digit Public ID others can find you by.</p>
       </div>
+      <!-- Illustration: an example Q-Card. The number is made up and labelled as an example. -->
+      <figure class="qmf-visual qmf-idcard" aria-label="Example Q-Card">
+        <div class="qmf-idcard-head"><span class="qmf-idcard-brand">Q-Card</span><span class="qmf-idcard-tag" data-i18n="future.id.example">Example</span></div>
+        <p class="qmf-idcard-label" data-i18n="future.id.public">Public ID</p>
+        <p class="qmf-idcard-number" aria-label="4 0 7 1 2 2 0 5 3 9 1 8"><span>4</span><span>0</span><span>7</span><span>1</span> <span>2</span><span>2</span><span>0</span><span>5</span> <span>3</span><span>9</span><span>1</span><span>8</span></p>
+        <ul class="qmf-idcard-pins">
+          <li><span class="qmf-pin qmf-pin-birth" aria-hidden="true"></span><b id="qmf-pin-birth" data-i18n="future.id.born">Born here</b> <span data-i18n="future.id.born.note">User-ID, never changes</span></li>
+          <li><span class="qmf-pin qmf-pin-home" aria-hidden="true"></span><b id="qmf-pin-home" data-i18n="future.id.home">Lives here</b> <span data-i18n="future.id.home.note">Account-ID, moves with you</span></li>
+        </ul>
+      </figure>
     </section>
 
     <section class="qmf-slide" id="slide-8" aria-roledescription="slide" aria-labelledby="qmf-t8">
@@ -132,6 +152,14 @@
         <h2 class="qmf-title" id="qmf-t8" data-i18n="future.s8.title">A council at every level, elected on schedule.</h2>
         <p class="qmf-text" data-i18n="future.s8.text">Village to Nation, from QPV up to QPN. Elections follow the calendar, votes are counted in the open, and every member's attendance is on record.</p>
       </div>
+      <ol class="qmf-visual qmf-ladder" aria-label="Councils, from village to nation">
+        <li><b>QPV</b> <span data-i18n="future.level.village">Village</span></li>
+        <li><b>QPT</b> <span data-i18n="future.level.tehsil">Tehsil</span></li>
+        <li><b>QPD</b> <span data-i18n="future.level.district">District</span></li>
+        <li><b>QPS</b> <span data-i18n="future.level.state">State</span></li>
+        <li><b>QPZ</b> <span data-i18n="future.level.zone">Zone</span></li>
+        <li><b>QPN</b> <span data-i18n="future.level.nation">Nation</span></li>
+      </ol>
     </section>
 
     <section class="qmf-slide" id="slide-9" aria-roledescription="slide" aria-labelledby="qmf-t9">
@@ -140,6 +168,29 @@
         <h2 class="qmf-title" id="qmf-t9" data-i18n="future.s9.title">Service is logged, not forgotten.</h2>
         <p class="qmf-text" data-i18n="future.s9.text">Every act of service adds to your own Karma Ledger and to your village's shared one, at the same moment.</p>
       </div>
+      <!-- Illustration: the three activities are real ways to earn karma (About page, "Earning
+           through service"); the bar lengths are not anyone's data. -->
+      <figure class="qmf-visual qmf-ledgers" aria-label="Illustration: one act of service recorded in two ledgers">
+        <div class="qmf-ledger">
+          <p class="qmf-ledger-title" data-i18n="future.karma.mine">Your Karma Ledger</p>
+          <ul>
+            <li data-i18n="future.karma.e1">Tree planting</li>
+            <li data-i18n="future.karma.e2">Teaching children</li>
+            <li data-i18n="future.karma.e3">Council attendance</li>
+          </ul>
+          <span class="qmf-ledger-bar" aria-hidden="true"><i></i></span>
+        </div>
+        <div class="qmf-ledger qmf-ledger-village">
+          <p class="qmf-ledger-title" data-i18n="future.karma.village">Your village's ledger</p>
+          <ul>
+            <li data-i18n="future.karma.e1">Tree planting</li>
+            <li data-i18n="future.karma.e2">Teaching children</li>
+            <li data-i18n="future.karma.e3">Council attendance</li>
+          </ul>
+          <span class="qmf-ledger-bar" aria-hidden="true"><i></i></span>
+        </div>
+        <figcaption data-i18n="future.karma.caption">Illustration</figcaption>
+      </figure>
     </section>
 
     <section class="qmf-slide" id="slide-10" aria-roledescription="slide" aria-labelledby="qmf-t10">
@@ -156,6 +207,16 @@
         <h2 class="qmf-title" id="qmf-t11" data-i18n="future.s11.title">It has already started.</h2>
         <p class="qmf-text" data-i18n="future.s11.text">People are registering by their place of birth, and villages across India are being mapped onto one open record.</p>
       </div>
+      <!-- Filled by future.js from /api/home/stats?scope=india (person counts under 5 arrive
+           from the server as "<5"). Stays hidden if the numbers can't be loaded. -->
+      <figure class="qmf-visual qmf-live" id="qmf-live" data-src="{{ url_for('api_home_stats', scope='india') }}" hidden>
+        <dl>
+          <div class="qmf-live-item"><dt data-i18n="future.live.humans">Humans born in India</dt><dd data-live="total">0</dd></div>
+          <div class="qmf-live-item"><dt data-i18n="future.live.states">States &amp; UTs</dt><dd data-live="states">0</dd></div>
+          <div class="qmf-live-item"><dt data-i18n="future.live.villages">Villages mapped</dt><dd data-live="villages">0</dd></div>
+        </dl>
+        <figcaption data-i18n="future.live.caption">Live from Qumanity's open record, by place of birth. Counts under 5 show as “&lt;5”.</figcaption>
+      </figure>
     </section>
 
     <section class="qmf-slide qmf-slide-final" id="slide-12" aria-roledescription="slide" aria-labelledby="qmf-t12">
@@ -170,7 +231,7 @@
           <a class="qm-btn qm-btn-primary qm-btn-lg" href="{{ url_for('register') }}" data-i18n="future.cta.register">Register to begin →</a>
           <a class="qmf-btn-ghost" href="{{ url_for('index') }}#hm-signin-slot" data-i18n="future.cta.signin">Sign in</a>
           {% endif %}
-          <a class="qmf-btn-ghost" href="{{ url_for('index') }}" data-i18n="future.back">← Back to homepage</a>
+          <a class="qmf-btn-ghost qmf-cta-back" href="{{ url_for('index') }}" data-i18n="future.back">← Back to homepage</a>
         </div>
       </div>
     </section>

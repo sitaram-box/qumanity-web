@@ -99,8 +99,8 @@ body.qmf-body {
 .qmf-rail-item[aria-current]::after { width: 28px; background: var(--qm-accent-gold); }
 .qmf-rail:hover .qmf-rail-act, .qmf-rail:focus-within .qmf-rail-act { opacity: 1; }
 .qmf-rail:hover .qmf-rail-item, .qmf-rail:focus-within .qmf-rail-item { color: var(--qm-text-muted); }
-.qmf-rail .qmf-rail-item:hover, .qmf-rail .qmf-rail-item:focus-visible,
-.qmf-rail .qmf-rail-item[aria-current] { color: var(--qm-text-primary); }
+.qmf-rail .qmf-rail-item:hover, .qmf-rail .qmf-rail-item:focus-visible { color: var(--qm-text-primary); }
+.qmf-rail:hover .qmf-rail-item[aria-current], .qmf-rail:focus-within .qmf-rail-item[aria-current] { color: var(--qm-accent-gold); }
 
 /* ---- Slides ---- */
 .qmf-deck { position: relative; z-index: 10; }
@@ -167,6 +167,125 @@ html.qmf-js .qmf-slide.is-active {
 html.qmf-js:not(.qmf-deck-on) #slide-1 { opacity: 1; visibility: visible; transform: none; }
 html.qmf-at-end .qmf-hint { display: none; }
 
+/* ==================== Slide visuals (Step 2) ====================
+   HTML panels that sit beside the globe: Q-Card (slide 7), council ladder (8), karma ledgers
+   (9), live numbers (11). The geo-anchored drawings (rings, threads, pins, sparks) are on the
+   canvas in future.js. Panels build after the camera lands: BUILD = delay after the slide text. */
+.qmf-slide { --build: 1.15s; }
+.qmf-visual {
+  margin: 28px 0 0; padding: 16px 18px; max-width: 320px;
+  background: rgba(12, 14, 34, 0.78);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  border: 1px solid var(--qm-cosmic-border); border-radius: var(--qm-radius-lg);
+  box-shadow: var(--qm-shadow-deep);
+  color: var(--qm-text-primary); font-size: 0.9rem;
+}
+html.qmf-js .qmf-visual {
+  position: absolute; margin: 0; width: 300px;
+  top: calc(96px + env(safe-area-inset-top, 0px));
+  right: calc(max(20px, env(safe-area-inset-right, 0px)) + 64px);
+  opacity: 0; transform: translateY(10px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+html.qmf-js .is-active .qmf-visual {
+  opacity: 1; transform: none;
+  transition: opacity 0.6s ease var(--build), transform 0.7s ease var(--build);
+}
+
+/* Slide 5: the level names are drawn as ring labels on the canvas; the list stays for screen
+   readers, translations and the no-JS page. */
+html.qmf-js .qmf-levels { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.qmf-levels { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 18px 0 0; padding: 0; list-style: none; color: var(--qm-accent-gold); font-weight: 600; }
+
+/* Slide 7: Q-Card */
+.qmf-idcard-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+.qmf-idcard-brand { font-family: var(--qm-font-display); font-weight: 600; font-size: 1.15rem; color: var(--qm-accent-gold); }
+.qmf-idcard-tag { font-size: 0.75rem; color: var(--qm-text-muted); border: 1px solid rgba(245, 245, 220, 0.2); border-radius: var(--qm-radius-pill); padding: 2px 8px; }
+.qmf-idcard-label { margin: 0 0 4px; color: var(--qm-text-muted); font-size: 0.8rem; }
+.qmf-idcard-number { margin: 0 0 14px; font: 600 1.45rem/1.2 Inter, var(--qm-font-body); letter-spacing: 0.04em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.qmf-idcard-number span { display: inline-block; }
+html.qmf-js .qmf-idcard-number span { opacity: 0; transform: translateY(-6px); transition: opacity 0.2s, transform 0.2s; }
+html.qmf-js .is-active .qmf-idcard-number span { opacity: 1; transform: none; transition: opacity 0.25s ease, transform 0.3s ease; }
+.qmf-idcard-pins { list-style: none; margin: 0; padding: 12px 0 0; border-top: 1px solid rgba(245, 245, 220, 0.1); display: grid; gap: 8px; }
+.qmf-idcard-pins li { display: grid; grid-template-columns: 14px auto; column-gap: 10px; align-items: baseline; color: var(--qm-text-muted); font-size: 0.85rem; }
+.qmf-idcard-pins b { color: var(--qm-text-primary); font-weight: 600; }
+.qmf-idcard-pins li > span:last-child { grid-column: 2; }
+.qmf-pin { width: 10px; height: 10px; border-radius: 50%; background: var(--qm-accent-saffron); box-shadow: 0 0 0 3px rgba(255, 153, 51, 0.25); align-self: center; grid-row: span 2; }
+
+/* Slide 8: council ladder, built from the village up */
+.qmf-ladder { list-style: none; display: flex; flex-direction: column-reverse; gap: 14px; }
+html.qmf-js .qmf-ladder { width: 220px; top: 50%; margin-top: -150px; }
+.qmf-ladder li {
+  position: relative; display: flex; align-items: baseline; gap: 10px;
+  padding: 8px 14px; border-radius: var(--qm-radius-pill);
+  border: 1px solid var(--qm-cosmic-border); background: rgba(212, 175, 55, 0.06);
+}
+.qmf-ladder b { color: var(--qm-accent-gold); font-variant-numeric: tabular-nums; }
+.qmf-ladder span { color: var(--qm-text-muted); }
+/* the connector to the council above, with one ballot travelling up it */
+.qmf-ladder li:not(:last-child)::before {
+  content: ""; position: absolute; left: 28px; bottom: 100%; width: 2px; height: 14px;
+  background: rgba(212, 175, 55, 0.35);
+}
+.qmf-ladder li:not(:last-child)::after {
+  content: ""; position: absolute; left: 26px; bottom: 100%; width: 6px; height: 6px; border-radius: 50%;
+  background: #ffd678; opacity: 0;
+}
+html.qmf-js .qmf-ladder li { opacity: 0; transform: translateY(8px); transition: opacity 0.2s, transform 0.2s; }
+html.qmf-js .is-active .qmf-ladder li { opacity: 1; transform: none; transition: opacity 0.4s ease, transform 0.5s ease; }
+html.qmf-js .is-active .qmf-ladder li:not(:last-child)::after { animation: qmf-ballot 1.6s ease-in infinite; animation-delay: calc(var(--build) + 1.2s); }
+@keyframes qmf-ballot {
+  0% { opacity: 0; transform: translateY(14px); }
+  20% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-4px); }
+}
+
+/* Slide 9: two ledgers filling at the same moment */
+.qmf-ledgers { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+html.qmf-js .qmf-ledgers { width: 340px; top: auto; bottom: calc(clamp(24px, 6vh, 64px) + 120px + env(safe-area-inset-bottom, 0px)); }
+.qmf-ledger-title { margin: 0 0 8px; font-weight: 600; font-size: 0.85rem; }
+.qmf-ledger-village .qmf-ledger-title { color: var(--qm-accent-gold); }
+.qmf-ledger ul { list-style: none; margin: 0 0 10px; padding: 0; display: grid; gap: 4px; }
+.qmf-ledger li { font-size: 0.8rem; color: var(--qm-text-muted); padding-left: 14px; position: relative; }
+.qmf-ledger li::before { content: "+"; position: absolute; left: 0; color: var(--qm-accent-saffron); font-weight: 700; }
+.qmf-ledger-bar { display: block; height: 6px; border-radius: 3px; background: rgba(245, 245, 220, 0.08); overflow: hidden; }
+.qmf-ledger-bar i { display: block; height: 100%; width: 64%; border-radius: 3px; background: var(--qm-accent-saffron); }
+.qmf-ledger-village .qmf-ledger-bar i { width: 88%; background: var(--qm-accent-gold); }
+.qmf-ledgers figcaption { grid-column: 1 / -1; font-size: 0.75rem; color: var(--qm-text-muted); }
+html.qmf-js .qmf-ledger li { opacity: 0; transform: translateX(-6px); transition: opacity 0.2s, transform 0.2s; }
+html.qmf-js .is-active .qmf-ledger li { opacity: 1; transform: none; transition: opacity 0.35s ease, transform 0.4s ease; }
+html.qmf-js .qmf-ledger-bar i { transform: scaleX(0); transform-origin: left; transition: transform 0.2s; }
+html.qmf-js .is-active .qmf-ledger-bar i { transform: scaleX(1); transition: transform 1.4s cubic-bezier(.2,.7,.2,1) calc(var(--build) + 0.3s); }
+
+/* staggered builds: each item waits for the panel, then its turn */
+html.qmf-js .is-active .qmf-idcard-number span:nth-child(1) { transition-delay: calc(var(--build) + 0.30s); }
+html.qmf-js .is-active .qmf-idcard-number span:nth-child(2) { transition-delay: calc(var(--build) + 0.36s); }
+html.qmf-js .is-active .qmf-idcard-number span:nth-child(3) { transition-delay: calc(var(--build) + 0.42s); }
+html.qmf-js .is-active .qmf-idcard-number span:nth-child(4) { transition-delay: calc(var(--build) + 0.48s); }
+html.qmf-js .is-active .qmf-idcard-number span:nth-child(5) { transition-delay: calc(var(--build) + 0.54s); }
+html.qmf-js .is-active .qmf-idcard-number span:nth-child(6) { transition-delay: calc(var(--build) + 0.60s); }
+html.qmf-js .is-active .qmf-idcard-number span:nth-child(7) { transition-delay: calc(var(--build) + 0.66s); }
+html.qmf-js .is-active .qmf-idcard-number span:nth-child(8) { transition-delay: calc(var(--build) + 0.72s); }
+html.qmf-js .is-active .qmf-idcard-number span:nth-child(9) { transition-delay: calc(var(--build) + 0.78s); }
+html.qmf-js .is-active .qmf-idcard-number span:nth-child(10) { transition-delay: calc(var(--build) + 0.84s); }
+html.qmf-js .is-active .qmf-idcard-number span:nth-child(11) { transition-delay: calc(var(--build) + 0.90s); }
+html.qmf-js .is-active .qmf-idcard-number span:nth-child(12) { transition-delay: calc(var(--build) + 0.96s); }
+html.qmf-js .is-active .qmf-ladder li:nth-child(1), html.qmf-js .is-active .qmf-ledger li:nth-child(1) { transition-delay: calc(var(--build) + 0.2s); }
+html.qmf-js .is-active .qmf-ladder li:nth-child(2), html.qmf-js .is-active .qmf-ledger li:nth-child(2) { transition-delay: calc(var(--build) + 0.4s); }
+html.qmf-js .is-active .qmf-ladder li:nth-child(3), html.qmf-js .is-active .qmf-ledger li:nth-child(3) { transition-delay: calc(var(--build) + 0.6s); }
+html.qmf-js .is-active .qmf-ladder li:nth-child(4) { transition-delay: calc(var(--build) + 0.8s); }
+html.qmf-js .is-active .qmf-ladder li:nth-child(5) { transition-delay: calc(var(--build) + 1.0s); }
+html.qmf-js .is-active .qmf-ladder li:nth-child(6) { transition-delay: calc(var(--build) + 1.2s); }
+
+/* Slide 11: live numbers (teal marks figures that are true today) */
+.qmf-live dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0 0 10px; }
+html.qmf-js .qmf-live { width: 380px; }
+.qmf-live-item[hidden] { display: none; }
+.qmf-live dt { order: 2; font-size: 0.75rem; color: var(--qm-text-muted); line-height: 1.3; }
+.qmf-live-item { display: flex; flex-direction: column; gap: 2px; }
+.qmf-live dd { order: 1; margin: 0; font: 600 1.6rem/1.1 var(--qm-font-display); color: #3fc1b0; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.qmf-live figcaption { font-size: 0.75rem; color: var(--qm-text-muted); }
+
 /* ==================== No JavaScript: stacked, scrolling sections ==================== */
 html.qmf-no-js .qmf-slide {
   min-height: 100vh; display: flex; align-items: center;
@@ -212,6 +331,25 @@ html.qmf-no-js .qmf-progress { display: none; }
   .qmf-prev { padding: 0 16px; }
   .qmf-prev-label, .qmf-hint { display: none; }
   .qmf-back { padding: 0 14px; font-size: 0.9rem; }
+  /* Panels sit over the top of the globe, compact. */
+  html.qmf-js .qmf-visual {
+    top: calc(72px + env(safe-area-inset-top, 0px)); bottom: auto; left: 16px; right: 16px;
+    width: auto; max-width: 360px; margin: 0 auto; padding: 12px 14px; font-size: 0.8rem;
+  }
+  .qmf-idcard-head { margin-bottom: 6px; }
+  .qmf-idcard-number { font-size: 1.15rem; margin-bottom: 0; }
+  .qmf-idcard-pins { display: none; }
+  html.qmf-js .qmf-ladder { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 0 auto; }
+  .qmf-ladder li { padding: 4px 10px; font-size: 0.75rem; }
+  .qmf-ladder span, .qmf-ladder li::before, .qmf-ladder li::after { display: none; }
+  .qmf-ledger ul { display: none; }
+  .qmf-ledger-title { font-size: 0.8rem; }
+  .qmf-live dd { font-size: 1.25rem; }
+  /* The top pill already goes home; on a phone the last slide's buttons need the room. */
+  html.qmf-js .qmf-cta-back { display: none; }
+  /* Live numbers sit just above the slide text, so they don't cover India. */
+  html.qmf-js .qmf-slide { flex-direction: column; justify-content: flex-end; align-items: stretch; }
+  html.qmf-js .qmf-live { position: relative; top: auto; left: auto; right: auto; order: -1; margin: 0 0 16px; max-width: none; }
 }
 
 @media (max-height: 620px) and (min-width: 900px) {
@@ -221,5 +359,7 @@ html.qmf-no-js .qmf-progress { display: none; }
 
 @media (prefers-reduced-motion: reduce) {
   html.qmf-js .qmf-slide, html.qmf-js .qmf-slide.is-active { transform: none; transition: opacity 0.2s ease, visibility 0s; }
+  .qmf-slide { --build: 0s; }
+  html.qmf-js .qmf-visual, html.qmf-js .qmf-visual *, html.qmf-js .qmf-visual *::after { transition: none !important; animation: none !important; transform: none !important; }
   .qmf-progress-fill { transition: none; }
 }
