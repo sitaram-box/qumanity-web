@@ -5,6 +5,10 @@
 (function () {
   "use strict";
 
+  // 2026-12-02 (Collective Board layout fixes): hides the "Election sentiment" banner on
+  // Global/Public country+state boards -- flip back to true to restore it unchanged.
+  var ELECTION_SENTIMENT_ENABLED = false;
+
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
   function api(url, body) {
     var opt = body ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : {};
@@ -574,7 +578,7 @@
       subEl.innerHTML = "";
       subEl.appendChild(el("span", "bd-count", "\uD83D\uDC65 " + v.members.toLocaleString() + " member" + (v.members === 1 ? "" : "s")));
       subEl.appendChild(el("span", "bd-count", "\uD83D\uDD37 " + v.qoins.toLocaleString() + " Qoins"));
-      if (level === "country" || level === "state") loadSentiment(level, v.group_id); else if (sentimentBox) sentimentBox.hidden = true;
+      if (ELECTION_SENTIMENT_ENABLED && (level === "country" || level === "state")) loadSentiment(level, v.group_id); else if (sentimentBox) sentimentBox.hidden = true;
       if (contactAgentBtn && !pinnedLocation) contactAgentBtn.hidden = v.level !== "village";
       composeBar.hidden = !(v.can_post || v.can_pay_post);
       reportBtn.hidden = !v.can_post;
@@ -1203,14 +1207,14 @@
     });
   });
 
-  // ---- Stats sidebar collapse toggle (2026-12-01, Collective Board overhaul) -- collapsed by
-  // default (see the "stats-collapsed" class in templates/dashboard.html); independent of any
-  // Board instance, so wired once here rather than inside Board() above.
-  Array.prototype.forEach.call(document.querySelectorAll("[data-stats-toggle]"), function (btn) {
-    var col = btn.closest(".qm-dash-3col");
-    function sync() { btn.textContent = col.classList.contains("stats-collapsed") ? "📊 Show Stats" : "📊 Hide Stats"; }
-    btn.addEventListener("click", function () { col.classList.toggle("stats-collapsed"); sync(); });
-    sync();
+  // ---- Stats drawer ribbon (2026-12-02, Collective Board layout fixes): replaces the old
+  // in-flow "Show/Hide Stats" button + grid-collapsing .stats-collapsed class with a slim fixed
+  // tab at the right edge (.qm-stats-ribbon, see dashboard.css) that slides .qm-stats-col in/out
+  // as an overlay -- collapsed by default for every location, independent of any Board instance,
+  // so wired once here rather than inside Board() above.
+  Array.prototype.forEach.call(document.querySelectorAll("[data-stats-ribbon]"), function (btn) {
+    var col = btn.closest(".qm-dash-3col").querySelector(".qm-stats-col");
+    btn.addEventListener("click", function () { col.classList.toggle("is-open"); });
   });
 
   // ---- removed posts, kept in the author's Private timeline ----

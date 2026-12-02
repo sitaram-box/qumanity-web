@@ -203,7 +203,43 @@ span.qm-help-trigger { display: inline-flex; flex: 0 0 auto; align-items: center
 }
 .qm-wallet-tx-list li:last-child { border-bottom: none; }
 
-#qm-elections-card { margin-top: 16px; }
+/* Now the first card inside .qm-stats-col (2026-12-02) rather than sitting below the board, so it
+   needs space below itself, before Statistics, not above itself. */
+#qm-elections-card { margin: 0 0 16px; }
+
+/* ---- Q-Punch 5-profile widget (2026-12-02) -- see templates/dashboard.html for why these are
+   always exactly 5 rows. Mentor/Manager/Agent are static placeholders (no backend data); Nayak/
+   Nayika are filled in live by dashboard.js's renderQp5Seats(). ---- */
+.qp5-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.qp5-row { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--qm-border); }
+.qp5-row:last-child { border-bottom: none; }
+.qp5-avatar {
+  position: relative; flex: 0 0 auto; width: 40px; height: 40px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; overflow: hidden;
+  font-size: 1.15rem; color: #fff;
+}
+.qp5-avatar--mentor { background: linear-gradient(135deg, #2a3441, #0a1929); }
+.qp5-avatar--nayak { background: linear-gradient(135deg, #5b8def, #3a6fd8); }
+.qp5-avatar--nayika { background: linear-gradient(135deg, #e85d9e, #c23e7e); }
+.qp5-avatar--manager, .qp5-avatar--agent { background: linear-gradient(135deg, #6b7280, #475063); opacity: 0.65; }
+/* The "word Founder in the background" behind the Mentor's icon -- a low-opacity watermark sized
+   and clipped to sit behind (not beside) the icon on top, same circle, no actual photo needed. */
+.qp5-avatar-watermark {
+  position: absolute; font: 800 0.46rem "Inter", system-ui, sans-serif; letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.28); white-space: nowrap;
+}
+.qp5-avatar-icon { position: relative; font-size: 1.25rem; }
+.qp5-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.qp5-role { font-size: 0.8rem; color: var(--qm-gold-text); }
+.qp5-name { font-size: 0.85rem; color: var(--qm-text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.qp5-name--empty { color: var(--qm-text-dim); font-style: italic; }
+.qp5-badge { display: block; font-size: 0.68rem; color: #1a8a67; font-weight: 600; }
+.qp5-details-toggle {
+  width: 100%; margin-top: 10px; padding: 7px; border-radius: 8px; border: 1px solid var(--qm-border);
+  background: transparent; color: var(--qm-text-dim); font: 600 0.74rem "Inter", system-ui, sans-serif; cursor: pointer;
+}
+.qp5-details-toggle:hover { color: var(--qm-gold-text); border-color: #B8860B; }
+.qp5-details { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--qm-border); }
 .qm-candidate-row {
   display: flex;
   align-items: flex-start;
@@ -239,16 +275,18 @@ span.qm-help-trigger { display: inline-flex; flex: 0 0 auto; align-items: center
 }
 .qm-council-roster li:last-child { border-bottom: none; }
 
-/* ---- 3-column location explorer (Global / Public tabs) ---- */
+/* ---- Location explorer (Global / Public tabs) ---- */
+/* 2026-12-02 (Collective Board layout fixes): was a 2-column grid reserving a track for
+   .qm-stats-col; now that both .qm-explorer-col (the left Groups drawer) and .qm-stats-col (the
+   right Statistics drawer) are fixed overlays outside normal flow, the only real grid children
+   left are the full-width tabs row and .qm-center-col -- a single column gives the board its
+   full width, which is the point of the drawer redesign. */
 .qm-dash-3col {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(270px, 22vw);
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto 1fr;
   gap: 16px;
   align-items: start;
-}
-@media (max-width: 900px) {
-  .qm-dash-3col { grid-template-columns: 1fr; }
 }
 
 /* Location tabs (Earth/Continent/Country, Zone/State/.../Village) -- a
@@ -1081,7 +1119,7 @@ span.qm-help-trigger { display: inline-flex; flex: 0 0 auto; align-items: center
 .qp-text p { margin: 2px 0 0; color: var(--qm-text-dim); font-size: 0.78rem; line-height: 1.4; }
 .qp-vol { display: flex; gap: 6px; margin-top: 8px; } .qp-vol input { flex: 1; min-width: 0; padding: 6px 10px; border-radius: 10px; border: 1px solid var(--qm-input-border); background: var(--qm-panel-bg); color: var(--qm-text); font: inherit; font-size: 0.8rem; }
 .qp-counts { margin-top: 4px; font-size: 0.72rem; color: #1a8a67; }
-@media (max-width: 900px) { .qm-dash-3col { grid-template-columns: minmax(0, 1fr); } .bd { height: calc(100vh - 300px); min-height: 360px; } }
+@media (max-width: 900px) { .bd { height: calc(100vh - 300px); min-height: 360px; } }
 .qp-text { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .qp-vol { flex-wrap: wrap; } .qp-vol input { flex: 1 1 140px; }
 .dq-modal-box { overflow-x: hidden; }
@@ -1137,18 +1175,29 @@ span.qm-help-trigger { display: inline-flex; flex: 0 0 auto; align-items: center
 .bd-read-edit[hidden] { display: none; }
 .bd-read-edit-actions { display: flex; gap: 8px; margin-top: 8px; }
 
-/* ---- Stats sidebar collapse (2026-12-01, Collective Board overhaul) -- collapsed by default,
-   giving the center reading column the full width; the toggle itself stays in a slim always-
-   visible rail so it's never hidden along with the rest of the stats panel. ---- */
-.qm-dash-3col.stats-collapsed { grid-template-columns: minmax(0, 1fr) 46px; }
-.qm-dash-3col.stats-collapsed .qm-stats-panel { display: none; }
-.qm-stats-toggle { width: 100%; margin-bottom: 10px; padding: 8px 4px; border-radius: 8px; border: 1px solid var(--qm-border); background: var(--qm-panel-bg); color: var(--qm-text-dim); font: 600 0.68rem "Inter", system-ui, sans-serif; cursor: pointer; writing-mode: horizontal-tb; white-space: normal; text-align: center; }
-.qm-stats-toggle:hover { color: var(--qm-gold-text); border-color: #B8860B; }
-@media (max-width: 900px) {
-  /* Specificity, not source order, decides against the existing .qm-dash-3col mobile rule above --
-     .stats-collapsed's two classes outrank it, so this needs its own explicit mobile override. */
-  .qm-dash-3col.stats-collapsed { grid-template-columns: 1fr; }
+/* ---- Stats drawer + ribbon (2026-12-02, Collective Board layout fixes) -- replaces the old
+   in-grid "Show/Hide Stats" button + .stats-collapsed grid-column swap (2026-12-01) entirely.
+   .qm-stats-col is no longer a grid track at all: it's a fixed overlay mirroring
+   .qm-explorer-col.dr's left-side drawer (further up this file), flipped to the right edge, so
+   .qm-dash-3col collapsing to one column (below) gives the board its full width by default.
+   collapsed/closed is the only default state now -- there's no per-village override to track. ---- */
+.qm-stats-col {
+  position: fixed; right: 34px; top: 50%; z-index: 130; width: min(360px, 92vw);
+  max-height: min(80vh, 640px); overflow-y: auto; padding: 16px;
+  border-radius: 18px 0 0 18px; transform: translateY(-50%) translateX(104%);
+  transition: transform 0.25s ease; box-shadow: -18px 0 50px rgba(10, 25, 41, 0.25);
 }
+.qm-stats-col.is-open { transform: translateY(-50%) translateX(0); }
+/* The ribbon is a SIBLING of .qm-stats-col, not a child -- it has to stay visible and clickable
+   while the column itself is translated off past the right edge, which a descendant can't do. */
+.qm-stats-ribbon {
+  position: fixed; right: 0; top: 50%; z-index: 131; transform: translateY(-50%);
+  width: 34px; height: 76px; border: none; border-radius: 12px 0 0 12px;
+  background: linear-gradient(135deg, var(--qm-gold), var(--qm-saffron)); color: #1a1205;
+  font-size: 1.15rem; cursor: pointer; box-shadow: -4px 0 14px rgba(10, 25, 41, 0.2);
+  display: flex; align-items: center; justify-content: center;
+}
+.qm-stats-ribbon:hover { filter: brightness(1.06); }
 /* The exact voting-window line (2026-10-27) for a frozen/elevated post with no reward of its own
    (score 0, or not yet settled itself) -- rewardBlock()/testRecordBlock() above already carry
    their own copy of this same line when there IS something to report alongside it. */

@@ -11,6 +11,12 @@
 (function () {
   "use strict";
 
+  // 2026-12-02 (Collective Board layout fixes): the Perception Calculator is useless with this
+  // few members to vote -- hidden everywhere (Public zone + Global country cards) until there's
+  // enough turnout to activate it. Flip this back to true to restore it unchanged; nothing below
+  // it was deleted.
+  var PERCEPTION_CALC_ENABLED = false;
+
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
 
   var tabs = Array.prototype.slice.call(document.querySelectorAll(".qm-dash-tab"));
@@ -1465,7 +1471,7 @@
 
       var zoneCard = document.getElementById("qm-perception-zone-card");
       if (zoneCard) {
-        var zone = level === "zone" ? findZoneById(id) : null;
+        var zone = PERCEPTION_CALC_ENABLED && level === "zone" ? findZoneById(id) : null;
         if (zone && zone.country_id === INDIA_COUNTRY_ID) {
           zoneCard.hidden = false;
           currentZonePerceptionId = id;
@@ -1478,7 +1484,7 @@
     if (tab === "global") {
       var countryCard = document.getElementById("qm-perception-country-card");
       if (countryCard) {
-        if (level === "country" && PERCEPTION_COUNTRY_IDS.indexOf(id) !== -1) {
+        if (PERCEPTION_CALC_ENABLED && level === "country" && PERCEPTION_COUNTRY_IDS.indexOf(id) !== -1) {
           countryCard.hidden = false;
           currentCountryPerceptionId = id;
           loadCountryPerception(id, name);
@@ -1780,6 +1786,48 @@
   var electionsCard = document.getElementById("qm-elections-card");
   var lastElectionEligibility = null;
 
+  // 2026-12-02 (Q-Punch 5-profile widget): Mentor/Manager/Agent are static placeholder seats
+  // (no backend data, see templates/dashboard.html); Nayak/Nayika are the two real seats, filled
+  // in from whichever village_council row is both this cycle's own zodiac sign AND currently
+  // "leadership" status (council_term_status() in election_core.py) -- i.e. the sign's actually-
+  // serving winner, not necessarily THIS year's row, since a sign's own cycle is still in
+  // nomination/voting (and therefore has no winner yet) for most of its own month. Needs both
+  // /api/election/status (for the cycle's sign) and /api/election/council (for the roster), which
+  // load independently, so each loader below just calls this again once its own data lands.
+  var lastElectionCycle = null;
+  var lastElectionCouncilRows = null;
+  function renderQp5Seats() {
+    if (!lastElectionCycle) return;
+    var sign = lastElectionCycle.zodiac_sign;
+    var seat = (lastElectionCouncilRows || [])
+      .filter(function (s) { return s.zodiac_sign === sign && s.term_status === "leadership"; })
+      .sort(function (a, b) { return b.year - a.year; })[0] || null;
+    function fill(prefix, role, name) {
+      var nameEl = document.getElementById(prefix + "-name");
+      var badgeEl = document.getElementById(prefix + "-badge");
+      if (!nameEl || !badgeEl) return;
+      nameEl.textContent = name || "Seat empty";
+      nameEl.classList.toggle("qp5-name--empty", !name);
+      badgeEl.textContent = name ? ("Active " + role)
+        : lastElectionCycle.status === "nomination" ? "Nomination open"
+        : lastElectionCycle.status === "voting" ? "Voting now"
+        : "Awaiting results";
+    }
+    fill("qp5-nayak", "Nayak", seat && seat.male_head_name);
+    fill("qp5-nayika", "Nayika", seat && seat.female_head_name);
+  }
+
+  var qp5DetailsToggle = document.getElementById("qp5-details-toggle");
+  var qp5Details = document.getElementById("qp5-details");
+  if (qp5DetailsToggle && qp5Details) {
+    qp5DetailsToggle.addEventListener("click", function () {
+      var opening = qp5Details.hidden;
+      qp5Details.hidden = !opening;
+      qp5DetailsToggle.setAttribute("aria-expanded", String(opening));
+      qp5DetailsToggle.textContent = opening ? "Hide election details ▴" : "View election details ▾";
+    });
+  }
+
   function loadElectionCandidates() {
     fetch("/api/election/candidates")
       .then(function (r) { return r.json(); })
@@ -1867,6 +1915,8 @@
         var empty = document.getElementById("qm-election-council-empty");
         list.innerHTML = "";
         empty.hidden = data.council.length !== 0;
+        lastElectionCouncilRows = data.council;
+        renderQp5Seats();
         data.council.forEach(function (seat) {
           var li = document.createElement("li");
           li.textContent = seat.zodiac_sign + " " + seat.year + " — Nayak: " +
@@ -1883,6 +1933,8 @@
       .then(function (r) { return r.json(); })
       .then(function (data) {
         lastElectionEligibility = data.eligibility;
+        lastElectionCycle = data.cycle;
+        renderQp5Seats();
         document.getElementById("qm-election-sign").textContent = data.cycle.zodiac_sign + " (" + data.cycle.element + ")";
         document.getElementById("qm-election-phase").textContent = data.cycle.status;
         document.getElementById("qm-election-window").textContent =

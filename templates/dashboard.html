@@ -640,7 +640,14 @@
           <p class="qm-dash-empty" id="qm-perception-country-note"></p>
         </div>
       </div>
-      <div class="qm-stats-col"><button type="button" class="qm-stats-toggle" data-stats-toggle>📊 Show Stats</button>{{ stat_block("qm-dg-stats") }}</div>
+      <!-- Stats drawer (2026-12-02, Collective Board layout fixes): .qm-stats-col is now a
+           fixed, collapsed-by-default overlay (see dashboard.css) instead of a grid column, so
+           .qm-dash-3col no longer reserves width for it -- the board gets the full panel width.
+           The ribbon is a sibling, not a child, so it stays put (and clickable) while the column
+           itself translates off-screen; board.js's own ribbon wiring finds it via
+           .closest(".qm-dash-3col") + .querySelector(".qm-stats-col"), not DOM adjacency. -->
+      <button type="button" class="qm-stats-ribbon" data-stats-ribbon title="Statistics" aria-label="Show statistics">📊</button>
+      <div class="qm-stats-col">{{ stat_block("qm-dg-stats") }}</div>
     </section>
 
     {% if not profile.is_global_account %}
@@ -695,53 +702,105 @@
           <p class="qm-dash-empty" id="qm-perception-zone-note"></p>
         </div>
 
-        <div class="qm-dash-card" id="qm-elections-card" hidden>
-          <h2 data-i18n="village_council_elections">Village Council Elections</h2>
-          <p><strong id="qm-election-sign">—</strong> cycle · <span id="qm-election-phase">—</span></p>
-          <p class="qm-dash-empty" id="qm-election-window"></p>
-
-          <!-- 2026-10-28 (Q-Punch transparency): GET /api/election/summary already computed this
-               (turnout, the 4-week timeline, winners) but nothing on the website ever called it.
-               Only turnout/timeline/winners are read from it here -- never summary.candidates
-               while the cycle is open, which would leak sign-restricted candidate identity (see
-               /api/election/candidates' own gate) even though election_summary() itself doesn't
-               apply that gate. Per-candidate vote counts stay untouched until status is "closed",
-               same rule election_summary() itself already enforces server-side (show_votes). -->
-          <div id="qm-election-weeks"></div>
-          <div id="qm-election-turnout" hidden>
-            <p class="qp-turnout-label"><span id="qm-election-turnout-text"></span></p>
-            <div class="qp-turnout-bar"><div class="qp-turnout-fill" id="qm-election-turnout-fill"></div></div>
-            <p class="qm-dash-empty" id="qm-election-turnout-note">Votes are counted live — results stay sealed until voting closes.</p>
-          </div>
-
-          <div id="qm-election-results" hidden>
-            <h3 class="qm-panel-subhead">🏆 <span data-i18n="results">Results</span></h3>
-            <div id="qm-election-results-body"></div>
-          </div>
-
-          <div id="qm-election-nominate-block" hidden>
-            <h3 class="qm-panel-subhead" data-i18n="stand_for_election">Stand for election</h3>
-            <form id="qm-election-nominate-form" class="qm-form">
-              <label class="qm-field"><span>Why do you want to stand?</span><textarea id="qm-election-reason" rows="2" required></textarea></label>
-              <label class="qm-field"><span>Why should members vote for you?</span><textarea id="qm-election-why-vote" rows="2" required></textarea></label>
-              <label class="qm-field"><span>What changes will you bring?</span><textarea id="qm-election-changes" rows="2" required></textarea></label>
-              <label class="qm-field"><span>Past work (optional)</span><textarea id="qm-election-past-work" rows="2"></textarea></label>
-              <button type="submit" class="qm-btn qm-btn-primary">Submit nomination →</button>
-            </form>
-          </div>
-          <p class="qm-dash-empty" id="qm-election-nominate-note" hidden></p>
-
-          <h3 class="qm-panel-subhead" data-i18n="candidates">Candidates</h3>
-          <div id="qm-election-candidates"></div>
-          <p class="qm-dash-empty" id="qm-election-candidates-empty" hidden>No approved candidates yet.</p>
-
-          <h3 class="qm-panel-subhead" data-i18n="village_council">Village Council</h3>
-          <ul class="qm-council-roster" id="qm-election-council"></ul>
-          <p class="qm-dash-empty" id="qm-election-council-empty" hidden>No council seats elected yet.</p>
-        </div>
       </div>
 
-      <div class="qm-stats-col"><button type="button" class="qm-stats-toggle" data-stats-toggle>📊 Show Stats</button>{{ stat_block("qm-dp-stats") }}</div>
+      <!-- Stats drawer (2026-12-02, Collective Board layout fixes) -- see the matching comment on
+           the Global panel's ribbon above; same mechanics, mirrored here for Public. -->
+      <button type="button" class="qm-stats-ribbon" data-stats-ribbon title="Statistics" aria-label="Show statistics">📊</button>
+      <div class="qm-stats-col">
+
+        <!-- Q-Punch 5-profile widget (2026-12-02, replacing the old full-width "Village Council
+             Elections" card that used to sit below the board): always exactly 5 rows --
+             Mentor/Manager/Agent are permanent placeholder seats with no backend data at all
+             (Manager and Agent are simply not hired yet); Nayak/Nayika are the two real seats,
+             filled in by dashboard.js's renderQp5Seats() from /api/election/status +
+             /api/election/council. Still gated to the pilot village only, same as before (see
+             dashboard.js's selectLocation(), which toggles this whole card's [hidden]). Everything
+             the old card could do (nominate, vote, see turnout/results/full roster) still exists,
+             completely unchanged, just moved behind the "View election details" disclosure below
+             instead of being on by default -- same ids, same dashboard.js functions. -->
+        <div class="qm-dash-card qp5-widget" id="qm-elections-card" hidden>
+          <h2>⚖️ Q-Punch Council</h2>
+          <ul class="qp5-list">
+            <li class="qp5-row">
+              <div class="qp5-avatar qp5-avatar--mentor" aria-hidden="true"><span class="qp5-avatar-watermark">FOUNDER</span><span class="qp5-avatar-icon">👤</span></div>
+              <div class="qp5-body"><b class="qp5-role">Mentor</b><span class="qp5-name">Founder</span></div>
+            </li>
+            <li class="qp5-row">
+              <div class="qp5-avatar qp5-avatar--nayak" aria-hidden="true">👨‍⚖️</div>
+              <div class="qp5-body">
+                <b class="qp5-role">Nayak</b>
+                <span class="qp5-name" id="qp5-nayak-name">—</span>
+                <small class="qp5-badge" id="qp5-nayak-badge"></small>
+              </div>
+            </li>
+            <li class="qp5-row">
+              <div class="qp5-avatar qp5-avatar--nayika" aria-hidden="true">👩‍⚖️</div>
+              <div class="qp5-body">
+                <b class="qp5-role">Nayika</b>
+                <span class="qp5-name" id="qp5-nayika-name">—</span>
+                <small class="qp5-badge" id="qp5-nayika-badge"></small>
+              </div>
+            </li>
+            <li class="qp5-row">
+              <div class="qp5-avatar qp5-avatar--manager" aria-hidden="true">👥</div>
+              <div class="qp5-body"><b class="qp5-role">Manager</b><span class="qp5-name qp5-name--empty">Not hired yet</span></div>
+            </li>
+            <li class="qp5-row">
+              <div class="qp5-avatar qp5-avatar--agent" aria-hidden="true">🧑‍💻</div>
+              <div class="qp5-body"><b class="qp5-role">Agent</b><span class="qp5-name qp5-name--empty">Not hired yet</span></div>
+            </li>
+          </ul>
+
+          <button type="button" class="qp5-details-toggle" id="qp5-details-toggle" aria-expanded="false">View election details ▾</button>
+
+          <div class="qp5-details" id="qp5-details" hidden>
+            <p><strong id="qm-election-sign">—</strong> cycle · <span id="qm-election-phase">—</span></p>
+            <p class="qm-dash-empty" id="qm-election-window"></p>
+
+            <!-- 2026-10-28 (Q-Punch transparency): GET /api/election/summary already computed this
+                 (turnout, the 4-week timeline, winners) but nothing on the website ever called it.
+                 Only turnout/timeline/winners are read from it here -- never summary.candidates
+                 while the cycle is open, which would leak sign-restricted candidate identity (see
+                 /api/election/candidates' own gate) even though election_summary() itself doesn't
+                 apply that gate. Per-candidate vote counts stay untouched until status is "closed",
+                 same rule election_summary() itself already enforces server-side (show_votes). -->
+            <div id="qm-election-weeks"></div>
+            <div id="qm-election-turnout" hidden>
+              <p class="qp-turnout-label"><span id="qm-election-turnout-text"></span></p>
+              <div class="qp-turnout-bar"><div class="qp-turnout-fill" id="qm-election-turnout-fill"></div></div>
+              <p class="qm-dash-empty" id="qm-election-turnout-note">Votes are counted live — results stay sealed until voting closes.</p>
+            </div>
+
+            <div id="qm-election-results" hidden>
+              <h3 class="qm-panel-subhead">🏆 <span data-i18n="results">Results</span></h3>
+              <div id="qm-election-results-body"></div>
+            </div>
+
+            <div id="qm-election-nominate-block" hidden>
+              <h3 class="qm-panel-subhead" data-i18n="stand_for_election">Stand for election</h3>
+              <form id="qm-election-nominate-form" class="qm-form">
+                <label class="qm-field"><span>Why do you want to stand?</span><textarea id="qm-election-reason" rows="2" required></textarea></label>
+                <label class="qm-field"><span>Why should members vote for you?</span><textarea id="qm-election-why-vote" rows="2" required></textarea></label>
+                <label class="qm-field"><span>What changes will you bring?</span><textarea id="qm-election-changes" rows="2" required></textarea></label>
+                <label class="qm-field"><span>Past work (optional)</span><textarea id="qm-election-past-work" rows="2"></textarea></label>
+                <button type="submit" class="qm-btn qm-btn-primary">Submit nomination →</button>
+              </form>
+            </div>
+            <p class="qm-dash-empty" id="qm-election-nominate-note" hidden></p>
+
+            <h3 class="qm-panel-subhead" data-i18n="candidates">Candidates</h3>
+            <div id="qm-election-candidates"></div>
+            <p class="qm-dash-empty" id="qm-election-candidates-empty" hidden>No approved candidates yet.</p>
+
+            <h3 class="qm-panel-subhead" data-i18n="village_council">Village Council</h3>
+            <ul class="qm-council-roster" id="qm-election-council"></ul>
+            <p class="qm-dash-empty" id="qm-election-council-empty" hidden>No council seats elected yet.</p>
+          </div>
+        </div>
+
+        {{ stat_block("qm-dp-stats") }}
+      </div>
       {% else %}
       <p class="qm-dash-empty">No Public Timeline yet — location data for your present country is still being compiled.</p>
       {% endif %}
