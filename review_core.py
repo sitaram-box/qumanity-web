@@ -26,7 +26,10 @@ CREATE TABLE IF NOT EXISTS user_onboarding (
     tour_at TEXT,
     review_prompt_done INTEGER NOT NULL DEFAULT 0,
     welcome_status TEXT,
-    welcome_at TEXT
+    welcome_at TEXT,
+    checklist_json TEXT,
+    checklist_done_at TEXT,
+    bonus_credited_at TEXT
 );
 CREATE TABLE IF NOT EXISTS app_reviews (
     id INTEGER PRIMARY KEY AUTOINCREMENT,

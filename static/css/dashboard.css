@@ -884,7 +884,6 @@ span.qm-help-trigger { display: inline-flex; flex: 0 0 auto; align-items: center
   border-radius: 14px; padding: 16px 18px; box-shadow: 0 20px 60px rgba(10, 25, 41, 0.35);
   transition: top 0.3s ease, left 0.3s ease;
 }
-.qm-tour-popup--done { text-align: center; }
 .qm-tour-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
 .qm-tour-stepnum { font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--qm-text-dim); }
 .qm-tour-exit { background: none; border: none; color: var(--qm-text-dim); font-size: 1.2rem; line-height: 1; cursor: pointer; padding: 2px 6px; }
@@ -895,8 +894,12 @@ span.qm-help-trigger { display: inline-flex; flex: 0 0 auto; align-items: center
    real number (or the Founder's empty_prompt CTA) from data the page already loaded, set apart
    from the step's own fixed body copy above it. */
 .qm-tour-stat { margin: -4px 0 12px; padding: 7px 10px; border-radius: 8px; background: rgba(255, 210, 74, 0.15); border: 1px solid rgba(201, 150, 12, 0.3); color: var(--qm-gold-text); font-size: 0.8rem; font-weight: 600; }
-.qm-tour-dontshow { display: flex; align-items: center; gap: 8px; font-size: 0.8rem; color: var(--qm-text-dim); margin-bottom: 12px; cursor: pointer; }
-.qm-tour-actions { display: flex; justify-content: flex-end; gap: 8px; }
+.qm-tour-actions { display: flex; justify-content: flex-end; align-items: center; gap: 8px; }
+/* 4-stop tour (2026-12-02): progress dots on the left of the buttons. */
+.qm-tour-dots { display: flex; gap: 5px; margin-right: auto; }
+.qm-tour-dots i { width: 16px; height: 4px; border-radius: 4px; background: rgba(201, 150, 12, 0.25); }
+.qm-tour-dots i.is-on { background: var(--qm-gold-text); }
+@media (prefers-reduced-motion: reduce) { .qm-tour-spotlight, .qm-tour-popup { transition: none; } }
 .qm-tour-actions .qm-btn { padding: 7px 14px; font-size: 0.84rem; }
 
 .kd-analysis { margin-top: 18px; border-top: 1px solid rgba(201, 150, 12, 0.3); padding-top: 12px; }

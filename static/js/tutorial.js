@@ -1,68 +1,83 @@
 /**
- * tutorial.js — a real spotlight walkthrough over the live dashboard (not a separate slideshow):
- * each step dims the page, cuts a highlighted hole around one real element, switches tabs for
- * it if needed, and shows a title/description popup with Step X of Y + Next/Skip/Exit.
+ * tutorial.js — the 4-stop Dashboard tour (2026-12-02 registration redesign, commit 4). A
+ * spotlight walkthrough over the live dashboard, not a separate slideshow: each stop dims the
+ * page, cuts a highlighted hole around one real element, switches tabs for it if needed, and
+ * shows a short popup with "Step X of 4" + Back / Next / Skip.
  *
- * Shown once after first sign-in (review_core.py's tour status, shared with the phone app's own
- * tour — GET/POST /api/onboarding[/tour]); replayable any time from the Private tab's "🎓 Tutorial"
- * button. A step whose target isn't on screen right now (e.g. the election card, or the Post
- * button when posting isn't open at this level) is skipped automatically, never blocking the tour.
+ *   1. The bottom bar      -- your timelines (a Global Account has three, everyone else four)
+ *   2. Your place          -- the row of place tabs (village up to zone, or country up to Earth)
+ *   3. Your timeline       -- the board feed, with a live line from the board already on screen
+ *   4. Your Private ID     -- the Identity card on the Private tab, and how to replay the tour
+ *
+ * Kept short on purpose: tours of 3-4 steps are finished far more often than long ones; the rest
+ * is taught by the Getting started checklist when the member actually uses each part.
+ *
+ * Shown once (review_core.py's tour status, shared with the phone app's own tour -- GET/POST
+ * /api/onboarding[/tour]); replayable any time from the Private tab's "Tutorial" button. A brand-new
+ * member sees the first-day welcome first (welcome.js), which starts this tour itself when it ends.
+ * Members who finished the old 5-step tour keep their "done" status, so they don't see it again
+ * unless they press Tutorial. A stop whose target isn't on screen is skipped, never blocking.
  */
 (function () {
   "use strict";
 
   function $(sel, root) { return (root || document).querySelector(sel); }
+  function T(key, fallback) { return window.qmTr ? window.qmTr(key, fallback) : fallback; }
+  function hasPublic() { return !!document.getElementById("qm-dash-public"); }
 
-  // 2026-10-28 ("purpose tour" upgrade): bodies now name what CHANGES because of the action, not
-  // just the rule that governs it -- "a post that climbs reaches Earth" instead of "posts are
-  // voted on for seven days." `stat`, where present, is a function (not a static string) called
-  // fresh at render() time, reading data another part of the page already loaded (board.js's own
-  // window.QMBoardLastView, set every time its board panel renders) -- no fetch of its own, and it
-  // genuinely varies: an empty village gets the Founder's own empty_prompt CTA instead of a count.
   var STEPS = [
     {
-      key: "tabs", tab: null, selector: ".qm-dash-tabs",
-      title: "This is where it starts.",
-      // Global Account (2026-11-08): the Public tab doesn't exist for a member whose Present
-      // Location is outside the 10 Public Account countries -- the body text names only the
-      // tabs this viewer actually has, read live rather than hardcoded, same spirit as `stat`.
+      key: "nav", tab: null, selector: ".qm-bottom-nav",
+      title: function () { return T("tour_nav_title", "Your timelines"); },
       body: function () {
-        var hasPublic = !!document.getElementById("qm-dash-public");
-        var names = hasPublic ? "Global, Public, Personal, Private" : "Global, Personal, Private";
-        return (hasPublic ? "Four" : "Three") + " timelines of your life, side by side: " + names +
-          ". Everything else in Qumanity happens inside one of these.";
+        return hasPublic()
+          ? T("tour_nav_body4", "Four timelines of your life: Global, Public, Personal and Private. Everything in Qumanity happens inside one of them.")
+          : T("tour_nav_body3", "Three timelines of your life: Global, Personal and Private. Everything in Qumanity happens inside one of them.");
       },
     },
     {
-      key: "board", tab: "public", selector: "#bd-public-board .bd-feed",
-      title: "Your village has a voice. This is it.",
-      body: "A post that holds up for seven days doesn't stay a village matter — it climbs to the Tehsil, then higher, carrying your name with it the whole way.",
+      key: "place",
+      tab: function () { return hasPublic() ? "public" : "global"; },
+      selector: function () { return hasPublic() ? "#public-root-tabs" : "#global-root-tabs"; },
+      title: function () { return T("tour_place_title", "This is where you live on Qumanity"); },
+      body: function () {
+        return hasPublic()
+          ? T("tour_place_body_pub", "Your village first, then each bigger place around it. Tap one to see what is happening there.")
+          : T("tour_place_body_glob", "Your country first, then your continent and Earth. Tap one to see what is happening there.");
+      },
+    },
+    {
+      key: "timeline",
+      tab: function () { return hasPublic() ? "public" : "global"; },
+      selector: function () { return hasPublic() ? "#bd-public-board .bd-feed" : "#bd-global-board .bd-feed"; },
+      title: function () { return T("tour_feed_title", "Your timeline"); },
+      body: function () {
+        return T("tour_feed_body", "Everything that happens here shows up newest first. A post that holds up for seven days climbs to the next place up, carrying your name with it.");
+      },
+      // A live line from the board already on screen (board.js keeps window.QMBoardLastView); left
+      // out when there is nothing loaded yet, so it never shows a stale or placeholder number.
       stat: function () {
-        var v = window.QMBoardLastView && window.QMBoardLastView["bd-public-board"];
+        var v = window.QMBoardLastView && window.QMBoardLastView[hasPublic() ? "bd-public-board" : "bd-global-board"];
         if (!v) return null;
-        if (v.empty_prompt) return "🌱 " + v.empty_prompt.cta + " — right now, it would be the very first.";
+        if (v.empty_prompt) return "🌱 " + v.empty_prompt.cta;
         var live = (v.posts || []).filter(function (p) { return p.status === "active"; }).length;
         if (!live) return null;
-        return "📊 Right now: " + live + " post" + (live === 1 ? " is" : "s are") + " being voted on in " + v.group + ".";
+        return "📊 " + T("tour_feed_live", "Right now: {n} being voted on in {g}.")
+          .replace("{n}", live + " " + (live === 1 ? T("tour_post", "post") : T("tour_posts", "posts")))
+          .replace("{g}", v.group);
       },
     },
     {
-      key: "reports", tab: "private", selector: "#qm-myreports-card",
-      title: "When something needs fixing, say so.",
-      body: "A Citizen Report isn't a suggestion box nobody reads — the council has ten days to answer, and you watch that answer land right here, not somewhere you have to go looking for it.",
-    },
-    {
-      key: "wallet", tab: "private", selector: "#qm-wallet-card",
-      title: "What you give, kept.",
-      body: "Every Qoin you earn and every point of Karma your village gives you lands in this same ledger — permanent, visible to you alone, and never quietly rewritten by anyone, including the people who run this place.",
-    },
-    {
-      key: "next", tab: "public", selector: "#bd-public-board",
-      title: "Now make it real.",
-      body: "A post, a vote, a report — any one of them is a real mark your village will carry forward. Nothing here happens without you making it happen first.",
-      nextLabel: "Let's go →",
+      key: "private", tab: "private", selector: "#pv-identity-card",
+      title: function () { return T("tour_pid_title", "Your Private ID lives here"); },
+      body: function () {
+        return T("tour_pid_body", "Press Show to see it whenever you need it. Keep it to yourself. You can replay this tour any time with the Tutorial button above.");
+      },
+      nextLabel: function () { return T("tour_finish", "Got it"); },
     },
   ];
+
+  function val(x) { return typeof x === "function" ? x() : x; }
 
   var overlay, spotlight, popup, state = null;
 
@@ -75,11 +90,20 @@
     popup.className = "qm-tour-popup";
     popup.setAttribute("role", "dialog");
     popup.setAttribute("aria-modal", "true");
+    popup.setAttribute("aria-labelledby", "qm-tour-title");
     document.body.appendChild(overlay);
     document.body.appendChild(spotlight);
     document.body.appendChild(popup);
     window.addEventListener("resize", reposition);
     window.addEventListener("scroll", reposition, true);
+    document.addEventListener("keydown", onKey);
+  }
+
+  function onKey(e) {
+    if (!state) return;
+    if (e.key === "Escape") endTour("skipped");
+    else if (e.key === "ArrowRight") go(1);
+    else if (e.key === "ArrowLeft") go(-1);
   }
 
   function activateTab(tabName) {
@@ -91,60 +115,70 @@
   function isVisible(el) {
     if (!el) return false;
     var r = el.getBoundingClientRect();
-    return r.width > 0 && r.height > 0 && el.offsetParent !== null;
+    if (!(r.width > 0 && r.height > 0)) return false;
+    // A fixed element (the bottom bar) has no offsetParent but is still on screen.
+    return el.offsetParent !== null || getComputedStyle(el).position === "fixed";
   }
 
+  function targetOf(step) { return $(val(step.selector)); }
+
   function reposition() {
-    if (!state || state.index >= STEPS.length) return;
-    var step = STEPS[state.index];
-    var el = $(step.selector);
-    if (!isVisible(el)) { advance(); return; }
+    if (!state) return;
+    var el = targetOf(state.steps[state.index]);
+    if (!isVisible(el)) return;
     var r = el.getBoundingClientRect();
     var pad = 8;
-    spotlight.style.top = (r.top - pad) + "px";
+    // Clamp the hole to the viewport so a tall feed doesn't push the outline off screen.
+    var top = Math.max(4, r.top - pad), bottom = Math.min(window.innerHeight - 4, r.bottom + pad);
+    spotlight.style.top = top + "px";
     spotlight.style.left = (r.left - pad) + "px";
     spotlight.style.width = (r.width + pad * 2) + "px";
-    spotlight.style.height = (r.height + pad * 2) + "px";
+    spotlight.style.height = Math.max(0, bottom - top) + "px";
 
     var popupW = Math.min(360, window.innerWidth - 32);
+    popup.style.width = popupW + "px";
     var popupH = popup.getBoundingClientRect().height || 180;
     var margin = 12;
-    var popupTop = r.bottom + 16;
-    if (popupTop + popupH > window.innerHeight - margin) popupTop = r.top - 16 - popupH;
+    // Below the target if it fits, else above it, else over its lower part (a tall feed on a phone).
+    var popupTop = bottom + 12;
+    if (popupTop + popupH > window.innerHeight - margin) popupTop = top - 12 - popupH;
+    if (popupTop < margin) popupTop = window.innerHeight - popupH - margin - 72;
     popupTop = Math.max(margin, Math.min(popupTop, window.innerHeight - popupH - margin));
     var popupLeft = Math.min(Math.max(margin, r.left), window.innerWidth - popupW - margin);
     popup.style.top = popupTop + "px";
     popup.style.left = popupLeft + "px";
-    popup.style.width = popupW + "px";
+  }
+
+  function button(cls, text, onClick) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = cls; b.textContent = text;
+    b.addEventListener("click", onClick);
+    return b;
   }
 
   function render() {
-    var step = STEPS[state.index];
+    var step = state.steps[state.index];
     popup.innerHTML = "";
 
     var head = document.createElement("div");
     head.className = "qm-tour-head";
     var stepNum = document.createElement("span");
     stepNum.className = "qm-tour-stepnum";
-    stepNum.textContent = "Step " + (state.index + 1) + " of " + STEPS.length;
+    stepNum.textContent = T("tour_step_of", "Step {i} of {n}").replace("{i}", state.index + 1).replace("{n}", state.steps.length);
     head.appendChild(stepNum);
-    var exitBtn = document.createElement("button");
-    exitBtn.type = "button"; exitBtn.className = "qm-tour-exit"; exitBtn.setAttribute("aria-label", "Exit tutorial");
-    exitBtn.textContent = "×";
-    exitBtn.addEventListener("click", function () { endTour("skipped"); });
+    var exitBtn = button("qm-tour-exit", "×", function () { endTour("skipped"); });
+    exitBtn.setAttribute("aria-label", T("tour_close", "Close the tour"));
     head.appendChild(exitBtn);
     popup.appendChild(head);
 
     var title = document.createElement("h4");
-    title.textContent = step.title;
+    title.id = "qm-tour-title";
+    title.textContent = val(step.title);
     popup.appendChild(title);
     var body = document.createElement("p");
-    body.textContent = typeof step.body === "function" ? step.body() : step.body;
+    body.textContent = val(step.body);
     popup.appendChild(body);
 
-    // 2026-10-28: the live stat line, when step.stat() has something to say right now -- omitted
-    // entirely (not shown empty) when there's no board data loaded yet or nothing to report, so
-    // this never shows a stale or placeholder number.
     if (typeof step.stat === "function") {
       var statText = step.stat();
       if (statText) {
@@ -155,65 +189,45 @@
       }
     }
 
+    var dots = document.createElement("div");
+    dots.className = "qm-tour-dots";
+    dots.setAttribute("aria-hidden", "true");
+    for (var i = 0; i < state.steps.length; i++) {
+      var d = document.createElement("i");
+      if (i <= state.index) d.className = "is-on";
+      dots.appendChild(d);
+    }
+
     var actions = document.createElement("div");
     actions.className = "qm-tour-actions";
-    var skip = document.createElement("button");
-    skip.type = "button"; skip.className = "qm-btn qm-btn-ghost"; skip.textContent = "Skip";
-    skip.addEventListener("click", function () { endTour("skipped"); });
-    actions.appendChild(skip);
-    var next = document.createElement("button");
-    next.type = "button"; next.className = "qm-btn qm-btn-primary"; next.textContent = step.nextLabel || "Next →";
-    next.addEventListener("click", function () { advance(); });
+    actions.appendChild(dots);
+    if (state.index === 0) {
+      actions.appendChild(button("qm-btn qm-btn-ghost", T("tour_skip", "Skip"), function () { endTour("skipped"); }));
+    } else {
+      actions.appendChild(button("qm-btn qm-btn-ghost", T("tour_back", "Back"), function () { go(-1); }));
+    }
+    var last = state.index === state.steps.length - 1;
+    var next = button("qm-btn qm-btn-primary", val(step.nextLabel) || T("tour_next", "Next"), function () {
+      if (last) endTour("done"); else go(1);
+    });
     actions.appendChild(next);
     popup.appendChild(actions);
 
-    activateTab(step.tab);
-    requestAnimationFrame(function () {
-      var el = $(step.selector);
-      if (el) el.scrollIntoView({ block: "center", behavior: "auto" });
-      requestAnimationFrame(reposition);
-    });
+    var el = targetOf(step);
+    if (el) el.scrollIntoView({ block: "center", behavior: "auto" });
+    requestAnimationFrame(function () { requestAnimationFrame(reposition); next.focus({ preventScroll: true }); });
   }
 
-  function showCompletion() {
-    spotlight.style.width = spotlight.style.height = "0px";
-    popup.className = "qm-tour-popup qm-tour-popup--done";
-    popup.innerHTML = "";
-    var title = document.createElement("h4");
-    title.textContent = "🎉 You're ready to use Qumanity!";
-    popup.appendChild(title);
-    var body = document.createElement("p");
-    body.textContent = "You can replay this tutorial any time from the Private tab.";
-    popup.appendChild(body);
-    var label = document.createElement("label");
-    label.className = "qm-tour-dontshow";
-    var cb = document.createElement("input");
-    cb.type = "checkbox"; cb.checked = true; cb.id = "qm-tour-dontshow-cb";
-    label.appendChild(cb);
-    label.appendChild(document.createTextNode(" Don't show this tutorial again"));
-    popup.appendChild(label);
-    var actions = document.createElement("div");
-    actions.className = "qm-tour-actions";
-    var done = document.createElement("button");
-    done.type = "button"; done.className = "qm-btn qm-btn-primary"; done.textContent = "Start using Qumanity →";
-    done.addEventListener("click", function () { endTour(cb.checked ? "done" : "skipped"); });
-    actions.appendChild(done);
-    popup.appendChild(actions);
-    popup.style.position = "fixed";
-    popup.style.top = "50%"; popup.style.left = "50%";
-    popup.style.transform = "translate(-50%, -50%)";
-    popup.style.width = Math.min(360, window.innerWidth - 32) + "px";
-  }
-
-  function advance() {
-    var next = state.index + 1;
-    while (next < STEPS.length) {
-      activateTab(STEPS[next].tab);
-      if (isVisible($(STEPS[next].selector))) { state.index = next; popup.style.position = ""; popup.className = "qm-tour-popup"; render(); return; }
-      next += 1;
+  // Moves to the next (dir 1) or previous (dir -1) stop whose target is on screen.
+  function go(dir) {
+    var i = state.index + dir;
+    while (i >= 0 && i < state.steps.length) {
+      activateTab(val(state.steps[i].tab));
+      if (isVisible(targetOf(state.steps[i]))) { state.index = i; render(); return; }
+      i += dir;
     }
-    state.index = STEPS.length;
-    showCompletion();
+    if (dir > 0) endTour("done");
+    else if (state.index >= 0) activateTab(val(state.steps[state.index].tab));
   }
 
   function endTour(status) {
@@ -221,23 +235,44 @@
     if (spotlight) spotlight.remove();
     if (popup) popup.remove();
     overlay = spotlight = popup = null;
-    var wasTour = !!state;
+    window.removeEventListener("resize", reposition);
+    window.removeEventListener("scroll", reposition, true);
+    document.removeEventListener("keydown", onKey);
+    var ended = state;
     state = null;
-    if (wasTour) {
-      fetch("/api/onboarding/tour", {
-        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ status: status }),
-      }).catch(function () {});
+    if (!ended) return;
+    if (ended.onEnd) {  // a Getting started guide (getting_started.js), not the tour
+      ended.onEnd(status);
+      return;
     }
+    // The tour ends on the Private tab, where the Getting started checklist lives.
+    activateTab("private");
+    fetch("/api/onboarding/tour", {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ status: status }),
+    }).catch(function () {}).then(function () {
+      document.dispatchEvent(new CustomEvent("qm:tour-ended", { detail: { status: status } }));
+    });
   }
 
   function start() {
     if (state) return;
     build();
-    state = { index: -1 };
-    advance();
+    state = { index: -1, steps: STEPS };
+    go(1);
   }
 
-  window.QumanityTutorial = { start: start };
+  // A short guide with the same spotlight, used by each Getting started task (getting_started.js).
+  // steps: [{tab, selector, title, body, nextLabel}] (strings or functions); onEnd(status) gets
+  // "done" when the last step's button is pressed, "skipped" when it is closed. Never touches the
+  // tour's own saved status.
+  function guide(steps, onEnd) {
+    if (state) return;
+    build();
+    state = { index: -1, steps: steps, onEnd: onEnd || function () {} };
+    go(1);
+  }
+
+  window.QumanityTutorial = { start: start, guide: guide };
 
   var replayBtn = document.getElementById("tutorial-replay-btn");
   if (replayBtn) replayBtn.addEventListener("click", start);

@@ -72,6 +72,7 @@ import reactions_core
 import recovery_core
 import religious_text_core
 import review_core
+import getting_started_core
 import social_core
 import timebox_core
 import visibility_core
@@ -567,6 +568,7 @@ def verify_user_pin_and_login(conn, user, pin: str):
     except Exception as e:
         print(f"[qmail] auto-activation on login failed for user_id={user['id']}: {e}")
     session["user_id"] = user["id"]
+    session.pop("qm_checklist_skipped", None)  # a skipped Getting started checklist comes back at each sign-in
     return True, None
 
 
@@ -774,6 +776,7 @@ def logout():
     """Redirects to the Homepage, not the retired /login page (2026-12-01, Layout & Flow fixes) --
     sign-in lives in the homepage's hero section now (see login()'s own docstring, above)."""
     session.pop("user_id", None)
+    session.pop("qm_checklist_skipped", None)
     return redirect(url_for("index"))
 
 
@@ -4777,6 +4780,37 @@ def api_onboarding_welcome():
         conn.close()
 
 
+def _checklist_response(conn):
+    data = getting_started_core.state(conn, session["user_id"])
+    user = conn.execute("SELECT present_location_json FROM users WHERE id = ?", (session["user_id"],)).fetchone()
+    data["global_account"] = account_core.account_access_type(json.loads(user["present_location_json"] or "{}")) == "global"
+    # "Skip for now" lasts until the member signs in again (it lives in this sign-in's session).
+    data["skipped"] = bool(session.get("qm_checklist_skipped"))
+    return jsonify(data)
+
+
+@app.route("/api/onboarding/checklist", methods=["GET", "POST"])
+@login_required
+def api_onboarding_checklist():
+    """Getting started checklist (getting_started_core.py). GET returns it (and credits the held
+    welcome bonus the first time every task is done). POST {seen: "public"|"global"} records a
+    finished guide; {skip: true} hides it until the next sign-in; {skip: false} brings it back."""
+    conn = get_db()
+    try:
+        review_core.ensure_tables(conn)
+        if request.method == "POST":
+            data = request.get_json(silent=True) or {}
+            if "skip" in data:
+                session["qm_checklist_skipped"] = bool(data.get("skip"))
+            if data.get("seen"):
+                getting_started_core.mark_seen(conn, session["user_id"], data.get("seen"))
+        return _checklist_response(conn)
+    except ValueError as e:
+        return jsonify({"error": str(e)}), 400
+    finally:
+        conn.close()
+
+
 @app.route("/api/reviews", methods=["POST"])
 @login_required
 def api_review_submit():
@@ -6616,16 +6650,10 @@ def api_auth_register():
     except Exception as e:
         print(f"[email_core] registration notification failed for user_id={user_id}: {e}")
 
-    if helper_user_id:
-        # The helper stays signed in as themself; the new member signs in later with their own ID + PIN.
-        return jsonify({
-            "user_id": user_id, "private_code": private_code, "token": None, "assisted": True,
-            "account_id": account_id, "zodiac": zodiac_row, "redirect": url_for("register"),
-        }), 201
-
     # First-day welcome (2026-12-02 registration redesign, commit 3): the Dashboard opens with the
     # welcome, the held 9-Qoin bonus and "Keep your key" until the member confirms their Private ID
-    # (static/js/welcome.js, POST /api/onboarding/welcome). Never fails a finished registration.
+    # (static/js/welcome.js, POST /api/onboarding/welcome). Set for assisted sign-ups too, so the new
+    # member gets it at their own first sign-in. Never fails a finished registration.
     try:
         wconn = get_db()
         review_core.ensure_tables(wconn)
@@ -6633,6 +6661,13 @@ def api_auth_register():
         wconn.close()
     except Exception as e:
         print(f"[onboarding] could not mark the welcome for user_id={user_id}: {e}")
+
+    if helper_user_id:
+        # The helper stays signed in as themself; the new member signs in later with their own ID + PIN.
+        return jsonify({
+            "user_id": user_id, "private_code": private_code, "token": None, "assisted": True,
+            "account_id": account_id, "zodiac": zodiac_row, "redirect": url_for("register"),
+        }), 201
 
     session["user_id"] = user_id
     app_token = None
