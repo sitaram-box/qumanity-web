@@ -1484,6 +1484,25 @@ span.qm-help-trigger { display: inline-flex; flex: 0 0 auto; align-items: center
 .ft-empty-label { fill: var(--qm-text-dim); font-style: italic; }
 .ft-avatar { overflow: visible; }
 
+/* Close family view (2026-12-03, Step 3): the view switch, the +/- handles that open one
+   generation at a time, and the line under every name -- Public ID for a linked member, a
+   "Link member" button or "Not on Qumanity" for a placeholder. */
+.ft-view-switch { display: inline-flex; margin-left: auto; padding: 3px; border-radius: 999px; border: 1px solid var(--qm-border); background: var(--qm-panel-bg); }
+.ft-view-btn { padding: 5px 14px; border: 0; border-radius: 999px; background: transparent; color: var(--qm-text-dim); font: 600 0.8rem "Inter", system-ui, sans-serif; cursor: pointer; }
+.ft-view-btn.is-active { background: linear-gradient(120deg, #ff8a1f, #ffd24a); color: #1a1205; }
+.ft-handle rect { fill: var(--qm-panel-bg); stroke: var(--qm-saffron); stroke-width: 1.2; stroke-dasharray: 4 3; }
+.ft-handle.is-open rect { stroke-dasharray: none; stroke: var(--qm-text-dim); }
+.ft-handle:hover rect { fill: rgba(255, 138, 31, 0.14); }
+.ft-card .ft-handle text, .ft-handle text { fill: var(--qm-saffron); font-size: 11px; font-weight: 600; text-anchor: middle; dominant-baseline: middle; font-style: normal; }
+.ft-handle.is-open text { fill: var(--qm-text-dim); }
+.ft-card text.ft-id-line { font-size: 10px; font-style: normal; font-weight: 500; }
+.ft-card text.ft-id-line.is-linked { fill: #2e9a5a; }
+.ft-card text.ft-id-line.is-placeholder { fill: var(--qm-text-dim); font-style: italic; }
+.ft-link-btn { cursor: pointer; }
+.ft-link-btn rect { fill: rgba(255, 138, 31, 0.12); stroke: var(--qm-saffron); stroke-width: 1; }
+.ft-link-btn:hover rect { fill: rgba(255, 138, 31, 0.28); }
+.ft-card .ft-link-btn text { fill: var(--qm-saffron); font-size: 10px; font-weight: 600; font-style: normal; }
+
 /* ---- Profile Card (Phase 2, 2026-11-01): replaces the old small Public-ID-only popup. Reuses
    the app's existing .dq-modal/.dq-modal-box shell (desktop: a centered modal, same as every
    other modal here -- "a comfortable modal... the family tree remains recognizable in the

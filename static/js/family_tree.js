@@ -40,13 +40,31 @@
   // renderPersonCard()'s own notes), and CARD_GAP is the fixed horizontal gap within a row.
   var UNIT_W = 230, UNIT_H = 60, SINGLE_W = 130, CARD_GAP = 50, ROW_GAP = 70, AVATAR_R = 11;
   var MAX_UNIT_HALF_W = 160, MAX_SINGLE_W = 190, PERSON_PAD = 16, LINE_H = 14;
+  // 2026-12-03 (Step 3): every person card has one more line under the name -- the Public ID of a
+  // linked member, or a "Link member" button / "Not on Qumanity" for a placeholder.
+  var ID_H = 16;
 
   function api(url, body) {
     var opt = body !== undefined ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : {};
     return fetch(url, opt).then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || "Something went wrong"); return j; }); });
   }
 
-  var state = { mode: "full", currentGroupId: null, isMember: false };
+  // view (2026-12-03, Step 3): "close" = the compact Close family view (owner decision 5), the
+  // default; "everyone" = the whole reachable tree as before. expanded = which +/- handles are
+  // open ("up:<group>:<side>" shows that founder's parents, "down:<group>" that unit's children).
+  // Both are this viewer's own conveniences, kept in localStorage when it's available.
+  function loadPref(key, fallback) {
+    try { var v = window.localStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch (e) { return fallback; }
+  }
+  function savePref(key, value) {
+    try { window.localStorage.setItem(key, JSON.stringify(value)); } catch (e) { /* private mode: keep it in memory */ }
+  }
+  var PREF_VIEW = "qm.familyTree.view", PREF_EXPANDED = "qm.familyTree.expanded";
+  var state = {
+    mode: "full", currentGroupId: null, isMember: false, lastTree: null,
+    view: loadPref(PREF_VIEW, "close") === "everyone" ? "everyone" : "close",
+    expanded: loadPref(PREF_EXPANDED, {}) || {},
+  };
   var fullBtn = document.getElementById("ft-full-btn");
   var membersBtnEl = document.getElementById("ft-members-btn");
   var leaveBtnEl = document.getElementById("ft-leave-btn");
@@ -101,14 +119,14 @@
     var wife = personLines(unit.wife, MAX_UNIT_HALF_W - PERSON_PAD, font);
     var halfW = Math.max(UNIT_W / 2, husband.width + PERSON_PAD, wife.width + PERSON_PAD);
     var extraLines = Math.max(husband.lines.length, wife.lines.length, 1) - 1;
-    return { width: halfW * 2, height: UNIT_H + extraLines * LINE_H, husbandLines: husband.lines, wifeLines: wife.lines };
+    return { width: halfW * 2, height: UNIT_H + extraLines * LINE_H + ID_H, husbandLines: husband.lines, wifeLines: wife.lines };
   }
 
   function sizeSingleCard(person) {
     var font = fontSpec(12, 400);
     var res = personLines(person, MAX_SINGLE_W - PERSON_PAD, font);
     var width = Math.max(SINGLE_W, res.width + PERSON_PAD);
-    return { width: width, height: UNIT_H * 0.7 + (res.lines.length - 1) * LINE_H, lines: res.lines };
+    return { width: width, height: UNIT_H * 0.7 + (res.lines.length - 1) * LINE_H + ID_H, lines: res.lines };
   }
 
   // ---- Avatars: window.QMAvatar.render() (static/js/avatar.js), the SAME function every other
@@ -236,9 +254,11 @@
     var p = group.append("g").attr("class", cls).attr("transform", "translate(" + offsetX + ",0)");
     renderAvatar(p, person, 0, -12, AVATAR_R);
     var textEl = p.append("text");
-    (lines && lines.length ? lines : [person ? personLabel(person) : "+ Add"]).forEach(function (line, i) {
+    var nameLines = lines && lines.length ? lines : [person ? personLabel(person) : "+ Add"];
+    nameLines.forEach(function (line, i) {
       textEl.append("tspan").attr("x", 0).attr("y", 18 + i * LINE_H).text(line);
     });
+    renderIdLine(p, person, 18 + nameLines.length * LINE_H + 2, contextGroupId, readOnly);
     if (person) {
       p.style("cursor", "pointer").on("click", function (event) {
         event.stopPropagation();
@@ -256,13 +276,46 @@
       .attr("x", -width / 2).attr("y", topY).attr("width", width).attr("height", height).attr("rx", 10);
     renderAvatar(group, person, 0, topY + 12, AVATAR_R * 0.8);
     var textEl = group.append("text").attr("class", person.claimed ? null : "ft-empty-label");
-    (lines && lines.length ? lines : [person ? personLabel(person) : "+ Add"]).forEach(function (line, i) {
+    var nameLines = lines && lines.length ? lines : [person ? personLabel(person) : "+ Add"];
+    nameLines.forEach(function (line, i) {
       textEl.append("tspan").attr("x", 0).attr("y", topY + 34 + i * LINE_H).text(line);
     });
+    renderIdLine(group, person, topY + 34 + nameLines.length * LINE_H + 2, contextGroupId, readOnly);
     group.style("cursor", "pointer").on("click", function (event) {
       event.stopPropagation();
       openProfileCard(person, contextGroupId, readOnly);
     });
+  }
+
+  // Linked vs placeholder (2026-12-03, Step 3, owner decision 8): a linked member shows their
+  // Public ID ("On Qumanity ✓" when hide_identity masks it for this viewer, since _person_summary()
+  // then sends no public_id). A placeholder shows a "Link member" button when the viewer can act on
+  // that unit, else "Not on Qumanity". The button opens the person's Profile Card at its Public ID
+  // box; the server still decides who may link.
+  function renderIdLine(parent, person, y, contextGroupId, readOnly) {
+    if (!person) return;
+    if (person.claimed) {
+      parent.append("text").attr("class", "ft-id-line is-linked").attr("y", y)
+        .text(person.public_id ? "ID " + formatPublicId(person.public_id) : "On Qumanity ✓");
+      return;
+    }
+    if (readOnly || person.is_deceased) {
+      parent.append("text").attr("class", "ft-id-line is-placeholder").attr("y", y)
+        .text(person.is_deceased ? "Placeholder" : "Not on Qumanity");
+      return;
+    }
+    var btn = parent.append("g").attr("class", "ft-link-btn").attr("transform", "translate(0," + y + ")")
+      .on("click", function (event) {
+        event.stopPropagation();
+        openProfileCard(person, contextGroupId, false);
+        if (profileLinkInput) {
+          profileLinkInput.scrollIntoView({ block: "center" });
+          profileLinkInput.focus();
+        }
+      });
+    btn.append("title").text("Link this placeholder to their Qumanity account by Public ID");
+    btn.append("rect").attr("x", -38).attr("y", -8).attr("width", 76).attr("height", 16).attr("rx", 8);
+    btn.append("text").attr("y", 0).text("Link member");
   }
 
   function renderAddUnitCard(group, width, label) {
@@ -387,7 +440,7 @@
   //      closest no-overlap fit to those wished-for positions that keeps the order from pass 1.
   // Clicking a unit opens Focus mode: that unit's own neighborhood (renderNeighborhood() above),
   // with "🌳 Full tree" to come back. ----
-  var FULL_ROW_GAP = 96;
+  var FULL_ROW_GAP = 96;   // 116 in the Close family view, leaving room for the +/- handles
 
   function laneClass(unit, isCenter) {
     if (isCenter) return "self";
@@ -565,12 +618,127 @@
   function bottomOffset(card) { return card.kind === "person" ? -UNIT_H * 0.35 + card.height : -UNIT_H / 2 + card.height; }
   function topOffsetMag(card) { return card.kind === "person" ? UNIT_H * 0.35 : UNIT_H / 2; }
 
-  function renderFullTree(tree) {
+  // ---- Close family view (2026-12-03, Step 3, owner decisions 5-6) ----
+  // Filters the SAME /api/family/tree/full payload down to: the centre unit (My Family), its
+  // children (My Children), and -- when the viewer founded the centre unit -- both founders' parent
+  // units (My Parents, Spouse's Parents). Each "+" handle then opens exactly one hop: "up" a
+  // founder's parent unit, or "down" a unit's hidden children (siblings, uncles' families,
+  // cousins come from repeating that). "−" closes the hop; anything reached only through it
+  // disappears with it, because visibility is recomputed from the centre every time. No new API.
+  function firstName(name) { return String(name || "").split(/\s+/)[0] || "Parent"; }
+
+  function compactTree(tree) {
+    var units = {}, kidsOf = {};
+    tree.units.forEach(function (u) { units[u.group_id] = u; });
+    tree.edges.forEach(function (e) { (kidsOf[e.from] = kidsOf[e.from] || []).push(e); });
+    var center = units[tree.center_group_id];
+    if (!center) return { tree: tree, handles: [] };
+    var viewerSide = center.husband && center.husband.id === tree.viewer_node_id ? "husband"
+      : (center.wife && center.wife.id === tree.viewer_node_id ? "wife" : null);
+    var birthUnit = viewerSide ? (center.parent_group_ids || {})[viewerSide] : center.group_id;
+
+    var showU = {}, showP = {};
+    function shown(e) { return e.kind === "unit" ? !!showU[e.to] : !!showP[e.to]; }
+    function show(e) { if (e.kind === "unit") showU[e.to] = true; else showP[e.to] = true; }
+    showU[center.group_id] = true;
+    (kidsOf[center.group_id] || []).forEach(show);
+    if (viewerSide) {
+      ["husband", "wife"].forEach(function (side) {
+        var pg = (center.parent_group_ids || {})[side];
+        if (pg && units[pg]) showU[pg] = true;
+      });
+    }
+    // Open handles, to a fixed point (an opened unit can itself have open handles).
+    var changed = true;
+    while (changed) {
+      changed = false;
+      Object.keys(showU).forEach(function (key) {
+        var u = units[key];
+        ["husband", "wife"].forEach(function (side) {
+          var pg = (u.parent_group_ids || {})[side];
+          if (pg && units[pg] && !showU[pg] && state.expanded["up:" + u.group_id + ":" + side]) { showU[pg] = true; changed = true; }
+        });
+        if (state.expanded["down:" + u.group_id]) {
+          (kidsOf[u.group_id] || []).forEach(function (e) { if (!shown(e)) { show(e); changed = true; } });
+        }
+      });
+    }
+
+    var handles = [];
+    Object.keys(showU).forEach(function (key) {
+      var u = units[key], gid = u.group_id;
+      var fixedParents = viewerSide && gid === center.group_id;
+      ["husband", "wife"].forEach(function (side) {
+        var pg = (u.parent_group_ids || {})[side];
+        if (!pg || !units[pg] || fixedParents) return;
+        var hkey = "up:" + gid + ":" + side, open = !!state.expanded[hkey];
+        if (!open && showU[pg]) return;   // already on screen through another branch
+        // A hide_identity founder's name is their Account ID here -- never put that in a label.
+        var who = u[side] && !u[side].masked ? firstName(u[side].name) + "'s parents"
+          : (side === "husband" ? "His parents" : "Her parents");
+        handles.push({ gid: gid, dir: "up", side: side, key: hkey, open: open, label: (open ? "− " : "+ ") + who });
+      });
+      if (gid === center.group_id) return;   // My Children always show
+      var kids = kidsOf[gid] || [], dkey = "down:" + gid, isOpen = !!state.expanded[dkey];
+      var hidden = kids.filter(function (e) { return !shown(e); }).length;
+      var noun = gid === birthUnit ? (hidden === 1 ? "sibling" : "siblings") : (hidden === 1 ? "child" : "children");
+      if (isOpen) handles.push({ gid: gid, dir: "down", key: dkey, open: true, label: "− Hide " + (gid === birthUnit ? "siblings" : "children") });
+      else if (hidden) handles.push({ gid: gid, dir: "down", key: dkey, open: false, label: "+ " + hidden + " " + noun });
+    });
+
+    return {
+      tree: {
+        viewer_node_id: tree.viewer_node_id, center_group_id: tree.center_group_id,
+        units: tree.units.filter(function (u) { return showU[u.group_id]; }),
+        people: tree.people.filter(function (p) { return showP[p.id]; }),
+        edges: tree.edges.filter(function (e) { return showU[e.from] && shown(e); }),
+      },
+      handles: handles,
+    };
+  }
+
+  function toggleHandle(key) {
+    if (state.expanded[key]) delete state.expanded[key]; else state.expanded[key] = true;
+    savePref(PREF_EXPANDED, state.expanded);
+    if (state.lastTree) renderFullTree(state.lastTree, { keepView: true });
+  }
+
+  function renderHandles(layer, model, handles) {
+    handles.forEach(function (h) {
+      var it = model.items["u" + h.gid];
+      if (!it) return;
+      var w = Math.max(70, textWidth(h.label, fontSpec(11, 600)) + 22);
+      var x = it.x;
+      if (h.dir === "up") {
+        // Each founder's handle hugs its own edge of the card, and never crosses the middle, so
+        // two long labels ("+ Pardeep's parents", "+ Neelam's parents") can't overlap.
+        x = h.side === "wife" ? Math.max(it.x + it.width / 2 - w / 2, it.x + 4 + w / 2)
+                              : Math.min(it.x - it.width / 2 + w / 2, it.x - 4 - w / 2);
+      }
+      var y = h.dir === "up" ? it.y - topOffsetMag(it) - 40 : it.y + bottomOffset(it) + 38;
+      var g = layer.append("g").attr("class", "ft-handle" + (h.open ? " is-open" : ""))
+        .attr("transform", "translate(" + x + "," + y + ")")
+        .style("cursor", "pointer")
+        .on("click", function (event) { event.stopPropagation(); toggleHandle(h.key); });
+      g.append("title").text(h.open ? "Fold this back" : "Show one more generation");
+      g.append("rect").attr("x", -w / 2).attr("y", -11).attr("width", w).attr("height", 22).attr("rx", 11);
+      g.append("text").attr("y", 0).text(h.label);
+    });
+  }
+
+  function renderFullTree(fullTree, opts) {
+    state.lastTree = fullTree;
+    var compact = state.view === "close" ? compactTree(fullTree) : null;
+    // buildFullItems() appends "+ Add parents" edges to tree.edges -- always hand it a fresh copy.
+    var tree = compact ? compact.tree : Object.assign({}, fullTree, { edges: fullTree.edges.slice() });
+    if (compact) tree.edges = tree.edges.slice();
+    FULL_ROW_GAP = compact ? 116 : 96;
     var model = buildFullItems(tree);
     layoutFull(model);
     var all = Object.values(model.items);
 
     var svg = d3.select(svgEl);
+    var keptTransform = opts && opts.keepView ? d3.zoomTransform(svgEl) : null;
     svg.selectAll("*").remove();
     var g = svg.append("g").attr("class", "ft-zoom-layer");
     var zoomBehavior = d3.zoom().scaleExtent([0.25, 2]).on("zoom", function (event) { g.attr("transform", event.transform); });
@@ -613,17 +781,37 @@
       .style("cursor", "pointer")
       .on("click", function (event, d) { openAddModal({ groupId: d.targetGroupId, side: d.side }); });
 
+    if (compact) renderHandles(g.append("g").attr("class", "ft-handles"), model, compact.handles);
+
+    // Opening or folding a handle keeps the viewer's current pan and zoom.
+    if (keptTransform) { svg.call(zoomBehavior.transform, keptTransform); return; }
+
     // Start centred on the centre unit, zoomed out just enough to show the whole tree if it fits
     // at >= 60% scale -- otherwise 60% around the centre, and the viewer pans.
     var wrapRect = svgEl.getBoundingClientRect();
+    if (!wrapRect.width) { fitWhenShown(); return; }
     var minX = Math.min.apply(null, all.map(function (d) { return d.x - d.width / 2; }));
     var maxX = Math.max.apply(null, all.map(function (d) { return d.x + d.width / 2; }));
-    var minY = Math.min.apply(null, all.map(function (d) { return d.y - topOffsetMag(d) - 24; }));
-    var maxY = Math.max.apply(null, all.map(function (d) { return d.y + bottomOffset(d) + 24; }));
+    var pad = compact ? 54 : 24;   // room for the +/- handles above and below the outer rows
+    var minY = Math.min.apply(null, all.map(function (d) { return d.y - topOffsetMag(d) - pad; }));
+    var maxY = Math.max.apply(null, all.map(function (d) { return d.y + bottomOffset(d) + pad; }));
     var fit = Math.min(1, (wrapRect.width - 40) / Math.max(1, maxX - minX), (wrapRect.height - 40) / Math.max(1, maxY - minY));
     var scale = Math.max(0.6, fit);
     var cx = fit >= 0.6 ? (minX + maxX) / 2 : 0, cy = fit >= 0.6 ? (minY + maxY) / 2 : 0;
     svg.call(zoomBehavior.transform, d3.zoomIdentity.translate(wrapRect.width / 2 - cx * scale, wrapRect.height / 2 - cy * scale).scale(scale));
+  }
+
+  // The tree can load while its tab is still hidden (the dashboard opens on another tab), when
+  // the SVG has no size to fit into -- draw it again, fitted, the first time it gets one.
+  var fitObserver = null;
+  function fitWhenShown() {
+    if (fitObserver || typeof ResizeObserver === "undefined") return;
+    fitObserver = new ResizeObserver(function () {
+      if (!svgEl.getBoundingClientRect().width) return;
+      fitObserver.disconnect(); fitObserver = null;
+      if (state.mode === "full" && state.lastTree) renderFullTree(state.lastTree);
+    });
+    fitObserver.observe(svgEl);
   }
 
   function unitIsMember(tree, groupId) {
@@ -634,8 +822,25 @@
   // ---- Entry points ----
   // Toolbar per mode: Full tree shows only "← Back to groups"; Focus adds "🌳 Full tree", and
   // Members/Leave only on a unit the viewer is a member of.
+  var viewSwitch = document.getElementById("ft-view-switch");
+  var viewBtns = viewSwitch ? Array.prototype.slice.call(viewSwitch.querySelectorAll("[data-view]")) : [];
+  viewBtns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      state.view = b.getAttribute("data-view") === "everyone" ? "everyone" : "close";
+      savePref(PREF_VIEW, state.view);
+      syncToolbar();
+      if (state.lastTree) renderFullTree(state.lastTree);
+    });
+  });
+
   function syncToolbar() {
     var focus = state.mode === "focus";
+    if (viewSwitch) viewSwitch.hidden = focus;
+    viewBtns.forEach(function (b) {
+      var on = b.getAttribute("data-view") === state.view;
+      b.classList.toggle("is-active", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
     if (fullBtn) fullBtn.hidden = !focus;
     if (membersBtnEl) membersBtnEl.hidden = !(focus && state.isMember);
     if (leaveBtnEl) leaveBtnEl.hidden = !(focus && state.isMember);

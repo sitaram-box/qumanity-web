@@ -860,6 +860,12 @@
               <div class="ft-toolbar">
                 <button type="button" class="qm-btn qm-btn-ghost" id="ft-back-btn">← Back to groups</button>
                 <button type="button" class="qm-btn qm-btn-ghost" id="ft-full-btn" hidden>🌳 Full tree</button>
+                <!-- Close family / Everyone (2026-12-03, Step 3): the compact view is the default;
+                     "Everyone" is the whole reachable tree. Hidden in Focus mode. -->
+                <div class="ft-view-switch" id="ft-view-switch" role="group" aria-label="Tree view">
+                  <button type="button" class="ft-view-btn is-active" data-view="close" aria-pressed="true">Close family</button>
+                  <button type="button" class="ft-view-btn" data-view="everyone" aria-pressed="false">Everyone</button>
+                </div>
                 <button type="button" class="qm-btn qm-btn-ghost" id="ft-members-btn">👥 Members</button>
                 <button type="button" class="qm-btn qm-btn-ghost" id="ft-leave-btn">🚪 Leave this unit</button>
               </div>
