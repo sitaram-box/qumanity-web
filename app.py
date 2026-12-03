@@ -51,6 +51,7 @@ import scripts.rename_migrated_folders as rename_migrated_folders  # reused by a
 import identity_core
 import profile_edit_core
 import staff_core
+import office_core
 import kundali_analyser
 import local_area_core
 import location_i18n_core
@@ -4036,32 +4037,17 @@ def api_admin_panel_feed():
     return _admin_panel_feed_location(scope["level"], scope["location_id"])
 
 
-_IDENTITY_TICKET_LABELS = {
-    "id_change_a": "Birth location correction",
-    "id_change_b": "Private ID change request",
-    "birth_time_correction": "Birth time correction",
-}
+_IDENTITY_TICKET_LABELS = office_core.IDENTITY_TICKET_LABELS
 
 
 def _identity_ticket_rows(conn, level=None, location_id=None):
     """profile_change_requests rows for the new ticket types only (request_type != 'edit') --
     a plain self-service edit never appears in this feed, matching the authority boundary
     api_admin_profile_decide enforces. Global (level=None) gets every pending ticket across all
-    villages; a location scope gets only its own."""
+    villages; a location scope gets only its own. The query itself lives in office_core
+    (2026-12-03) so the Back Office and this feed read the same rows."""
     _ensure_profile_change_table(conn)
-    if level is None:
-        return conn.execute(
-            """SELECT r.id, r.request_type, r.location_level, r.location_id, r.status, r.created_at, u.name
-               FROM profile_change_requests r JOIN users u ON u.id = r.user_id
-               WHERE r.status = 'pending' AND r.request_type != 'edit' ORDER BY r.created_at DESC"""
-        ).fetchall()
-    return conn.execute(
-        """SELECT r.id, r.request_type, r.location_level, r.location_id, r.status, r.created_at, u.name
-           FROM profile_change_requests r JOIN users u ON u.id = r.user_id
-           WHERE r.status = 'pending' AND r.request_type != 'edit'
-             AND r.location_level = ? AND r.location_id = ? ORDER BY r.created_at DESC""",
-        (level, location_id),
-    ).fetchall()
+    return office_core.identity_ticket_rows(conn, level, location_id)
 
 
 def _admin_panel_feed_global():
@@ -4160,11 +4146,7 @@ def _profile_edit_ticket_rows(conn):
     carry dob/tob/locations). Global feed only -- owner decision 4 (2026-12-03): Mentors approve
     these, never a village council, matching api_admin_profile_decide's existing boundary."""
     _ensure_profile_change_table(conn)
-    return conn.execute(
-        """SELECT r.id, r.ref, r.fields_json, r.status, r.created_at, u.name
-           FROM profile_change_requests r JOIN users u ON u.id = r.user_id
-           WHERE r.status = 'pending' AND r.request_type = 'edit' ORDER BY r.created_at DESC"""
-    ).fetchall()
+    return office_core.profile_edit_ticket_rows(conn)
 
 
 def _admin_panel_feed_location(level, location_id):
@@ -4723,6 +4705,7 @@ def dashboard_for_account(account_id):
     return render_template(
         "dashboard.html", profile=profile, all_languages=all_langs,
         is_admin=_is_admin(), is_admin_panel_user=_is_admin_panel_user(),
+        is_staff=_has_staff_role(),
         qplay_level="village", qplay_location_id=qplay_location_id,
     )
 
@@ -5306,12 +5289,7 @@ def api_dashboard_identity_request():
     return jsonify({"status": "queued", "request_id": request_id})
 
 
-_PROFILE_CHANGE_LABELS = {
-    "name": "Name", "middle_name": "Middle name", "email": "Email", "phone": "Phone",
-    "dob": "Date of birth", "tob": "Time of birth", "birth_location": "Birth location",
-    "present_location": "Present location", "religion_belief": "Spiritual path",
-    "private_id_9digit": "Private ID",
-}
+_PROFILE_CHANGE_LABELS = office_core.PROFILE_CHANGE_LABELS
 
 
 def _profile_change_value_display(field, value):
@@ -5755,6 +5733,118 @@ def api_admin_audit():
     finally:
         conn.close()
     return jsonify({"actions": rows})
+
+
+# ---- Back Office (2026-12-03, plan step 5): one /office page for every staff role. ----
+# The queues come from office_core's adapters; every action button on the page calls the same
+# existing routes the old Admin Queue used (decide, reply, close, escalate...), so authority is
+# still checked in one place per queue. Access to the page itself = any role from roles_for().
+
+def _has_staff_role() -> bool:
+    conn = get_db()
+    try:
+        return bool(staff_core.roles_for(conn, _current_user_row(conn)))
+    finally:
+        conn.close()
+
+
+def _office_viewer(conn):
+    user = _current_user_row(conn)
+    viewer = office_core.viewer_for(conn, user)
+    return user, viewer
+
+
+@app.route("/office")
+@login_required
+def office_page():
+    conn = get_db()
+    try:
+        user, viewer = _office_viewer(conn)
+    finally:
+        conn.close()
+    if not viewer["roles"]:
+        return redirect(url_for("dashboard"))
+    return render_template("office.html", user_name=user["name"])
+
+
+@app.route("/api/office/me")
+@login_required
+def api_office_me():
+    conn = get_db()
+    try:
+        _ensure_profile_change_table(conn)
+        user, viewer = _office_viewer(conn)
+        if not viewer["roles"]:
+            return jsonify({"error": "The Back Office is for staff"}), 403
+        roles = []
+        for r in viewer["roles"]:
+            label = r.get("title") if r["role"] == "council" else staff_core.ROLE_LABELS.get(r["role"], r["role"])
+            roles.append({"role": r["role"], "label": label, "level": r["level"],
+                          "location_id": r["location_id"], "location_name": r.get("location_name")})
+        nav = office_core.sidebar(conn, viewer)
+    finally:
+        conn.close()
+    return jsonify({"name": user["name"], "public_id": user["public_id_12"], "roles": roles,
+                    "sections": nav["sections"], "tools": nav["tools"]})
+
+
+@app.route("/api/office/queue/<key>")
+@login_required
+def api_office_queue(key):
+    conn = get_db()
+    try:
+        _ensure_profile_change_table(conn)
+        _, viewer = _office_viewer(conn)
+        rows = office_core.rows_for(conn, viewer, key)
+    except PermissionError as e:
+        return jsonify({"error": str(e)}), 403
+    finally:
+        conn.close()
+    return jsonify({"items": rows})
+
+
+@app.route("/api/office/cases/<int:case_id>")
+@login_required
+def api_office_case(case_id):
+    """Read-only Case view for the Back Office. Assigning and replying stay on their existing
+    routes (Manager desk = step 7, Agent desk = step 8)."""
+    conn = get_db()
+    try:
+        case_core.ensure_tables(conn)
+        _, viewer = _office_viewer(conn)
+        case = case_core.get_case(conn, case_id)
+        if not case or not office_core.can_view_case(conn, viewer, case):
+            return jsonify({"error": "Case not found"}), 404
+        oversight = viewer["mentor"] or bool(viewer["managers"]) or bool(viewer["village_heads"])
+        try:
+            logs = case_core.logs_for(conn, case_id, viewer["user_id"], oversight)
+        except PermissionError:
+            logs = []
+        member = conn.execute("SELECT name FROM users WHERE id = ?", (case["member_user_id"],)).fetchone()
+        agent = conn.execute("SELECT name FROM users WHERE id = ?", (case["agent_user_id"],)).fetchone() if case["agent_user_id"] else None
+    finally:
+        conn.close()
+    case = dict(case)
+    case["ref"] = office_core.ref("CS", case_id)
+    case["member_name"] = member["name"] if member else None
+    case["agent_name"] = agent["name"] if agent else None
+    case["is_my_case"] = case["agent_user_id"] == viewer["user_id"]
+    case["viewer_is_agent"] = viewer["agent"]
+    return jsonify({"case": case, "logs": logs})
+
+
+@app.route("/api/office/agents")
+@login_required
+def api_office_agents():
+    conn = get_db()
+    try:
+        _, viewer = _office_viewer(conn)
+        if not (viewer["mentor"] or viewer["managers"]):
+            return jsonify({"error": "Mentors and Managers only"}), 403
+        agents = office_core.agents_roster(conn, viewer)
+    finally:
+        conn.close()
+    return jsonify({"agents": agents})
 
 def _move_location_element_counts(conn, old_location, old_element, new_location, new_element):
     """Shifts one user's element tally from every level of their old birth-location chain to their new one."""

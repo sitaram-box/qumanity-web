@@ -1,0 +1,812 @@
+/* Back Office (/office) -- 2026-12-03, plan step 5.
+ *
+ * Three panes: a sidebar built from the signed-in person's roles (GET /api/office/me), the list
+ * of one queue (GET /api/office/queue/<key>), and the detail of one item. The detail renderers
+ * (apOpen*) moved here unchanged from the old Admin Queue in dashboard.js; every button they draw
+ * still calls the same existing routes, which still decide who may act. On a phone the panes
+ * stack: sidebar as a scrolling strip, then the list, and opening an item swaps the list for the
+ * detail with a Back button.
+ */
+(function () {
+  "use strict";
+
+  var shell = document.getElementById("of-shell");
+  if (!shell) return;
+  var navEl = document.getElementById("of-nav");
+  var rolesEl = document.getElementById("of-roles");
+  var apList = document.getElementById("of-list");
+  var listTitle = document.getElementById("of-list-title");
+  var listCount = document.getElementById("of-list-count");
+  var searchInput = document.getElementById("of-search");
+  var sortBtn = document.getElementById("of-sort");
+  var refreshBtn = document.getElementById("of-refresh");
+  var apDetail = document.getElementById("of-detail-body");
+  var backBtn = document.getElementById("of-back");
+
+  var current = null;          // queue key or tool key
+  var items = [];
+  var oldestFirst = false;
+  var selectedKey = null;      // "source:id"
+  var STALE_MS = 48 * 3600 * 1000;
+
+  // ---- shared helpers (same contract as the old dashboard.js ones) ----
+  function apEl(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text !== undefined) e.textContent = text;
+    return e;
+  }
+  function apApi(url, body) {
+    return fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body || {}) })
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || "Something went wrong"); return j; }); });
+  }
+  function apUtcMs(iso) {
+    if (!iso) return NaN;
+    var s = String(iso);
+    if (s.indexOf("T") < 0) s = s.replace(" ", "T");
+    if (!/[zZ]|[+-]\d\d:?\d\d$/.test(s)) s += "Z";
+    return new Date(s).getTime();
+  }
+  function apAgo(iso) {
+    if (!iso) return "";
+    var s = Math.max(0, (Date.now() - apUtcMs(iso)) / 1000);
+    if (isNaN(s)) return "";
+    if (s < 60) return "just now";
+    if (s < 3600) return Math.floor(s / 60) + " min ago";
+    if (s < 86400) return Math.floor(s / 3600) + " h ago";
+    return Math.floor(s / 86400) + " d ago";
+  }
+
+  // ---- layout state (phone: list or detail) ----
+  function officeShowDetail() { shell.classList.add("is-detail"); }
+  function officeShowList() { shell.classList.remove("is-detail"); }
+  backBtn.addEventListener("click", function () {
+    officeShowList();
+    selectedKey = null;
+    apList.querySelectorAll(".is-selected").forEach(function (n) { n.classList.remove("is-selected"); });
+  });
+
+  // ---- sidebar ----
+  var SOURCE_LABELS = { report: "Citizen report", id_recovery: "ID recovery", query: "Support", council: "Council inbox",
+    identity: "Identity", account_recovery: "Account recovery", profile_change: "Profile change",
+    local_area: "Local Area move", "case": "Service request" };
+
+  function loadNav() {
+    return fetch("/api/office/me").then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || "Could not load"); return j; }); })
+      .then(function (me) {
+        rolesEl.textContent = me.roles.map(function (r) {
+          var where = r.location_name || (r.level === "earth" ? "Earth" : r.location_id);
+          return r.label + " · " + where;
+        }).join("  ·  ");
+        navEl.innerHTML = "";
+        me.sections.forEach(function (sec) {
+          if (sec.title) navEl.appendChild(apEl("div", "of-nav-title", sec.title));
+          sec.items.forEach(function (it) { navEl.appendChild(navButton(it.key, it.label, it.count)); });
+        });
+        if (me.tools.length) {
+          navEl.appendChild(apEl("div", "of-nav-title", "Tools"));
+          me.tools.forEach(function (t) {
+            if (t.href) {
+              var a = apEl("a", "of-nav-item", t.label);
+              a.href = t.href;
+              if (t.href.indexOf("/admin/") === 0) { a.target = "_blank"; a.rel = "noopener"; }
+              navEl.appendChild(a);
+            } else {
+              navEl.appendChild(navButton(t.key, t.label, null));
+            }
+          });
+        }
+        var first = me.sections.length ? me.sections[0].items[0].key : (me.tools[0] && !me.tools[0].href ? me.tools[0].key : null);
+        if (!current && first) open(first);
+        else markActive();
+      })
+      .catch(function (e) { navEl.innerHTML = ""; navEl.appendChild(apEl("p", "qm-dash-empty", e.message)); });
+  }
+  function navButton(key, label, count) {
+    var b = apEl("button", "of-nav-item");
+    b.type = "button";
+    b.setAttribute("data-key", key);
+    b.appendChild(apEl("span", "of-nav-label", label));
+    if (count !== null && count !== undefined) b.appendChild(apEl("span", "of-nav-count" + (count ? "" : " is-zero"), String(count)));
+    b.addEventListener("click", function () { open(key); });
+    return b;
+  }
+  function markActive() {
+    navEl.querySelectorAll(".of-nav-item").forEach(function (n) {
+      n.classList.toggle("is-active", n.getAttribute("data-key") === current);
+      if (n.getAttribute("data-key") === current) n.setAttribute("aria-current", "page"); else n.removeAttribute("aria-current");
+    });
+  }
+
+  function open(key) {
+    current = key;
+    selectedKey = null;
+    markActive();
+    officeShowList();
+    apDetail.innerHTML = "";
+    apDetail.appendChild(apEl("p", "qm-dash-empty", "Select an item from the list."));
+    if (key === "staff" || key === "audit" || key === "agents") {
+      shell.classList.add("is-tool");
+      listTitle.textContent = { staff: "Staff and roles", audit: "Audit log", agents: "Agents" }[key];
+      listCount.textContent = "";
+      apList.innerHTML = "";
+      if (key === "staff") apOpenStaff();
+      else if (key === "audit") apOpenAudit();
+      else openAgents();
+      officeShowDetail();
+      return;
+    }
+    shell.classList.remove("is-tool");
+    loadQueue();
+  }
+
+  // ---- list ----
+  function loadQueue() {
+    var key = current;
+    apList.innerHTML = "";
+    apList.appendChild(apEl("p", "qm-dash-empty", "Loading…"));
+    fetch("/api/office/queue/" + encodeURIComponent(key))
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || "Could not load"); return j; }); })
+      .then(function (d) {
+        if (key !== current) return;
+        items = d.items || [];
+        var btn = navEl.querySelector('.of-nav-item[data-key="' + key + '"] .of-nav-label');
+        listTitle.textContent = btn ? btn.textContent : "Queue";
+        renderList();
+      })
+      .catch(function (e) { apList.innerHTML = ""; apList.appendChild(apEl("p", "qm-dash-empty", e.message)); });
+  }
+  function renderList() {
+    var q = (searchInput.value || "").trim().toLowerCase();
+    var rows = items.filter(function (it) {
+      if (!q) return true;
+      return [it.ref, it.title, it.requester, it.location, it.assignee].some(function (v) { return v && String(v).toLowerCase().indexOf(q) >= 0; });
+    });
+    rows.sort(function (a, b) {
+      var x = apUtcMs(a.created_at) || 0, y = apUtcMs(b.created_at) || 0;
+      return oldestFirst ? x - y : y - x;
+    });
+    listCount.textContent = rows.length + (rows.length === 1 ? " item" : " items");
+    apList.innerHTML = "";
+    if (!rows.length) { apList.appendChild(apEl("p", "qm-dash-empty", q ? "Nothing matches." : "Nothing open right now.")); return; }
+    rows.forEach(function (it) {
+      var key = it.source + ":" + it.id;
+      var row = apEl("button", "of-row" + (key === selectedKey ? " is-selected" : ""));
+      row.type = "button";
+      var top = apEl("div", "of-row-top");
+      top.appendChild(apEl("span", "of-row-title", it.title || "(no subject)"));
+      var age = apEl("span", "of-row-age", apAgo(it.created_at));
+      if (Date.now() - apUtcMs(it.created_at) > STALE_MS) age.classList.add("is-old");
+      top.appendChild(age);
+      row.appendChild(top);
+      var meta = [it.ref, current === "all" ? SOURCE_LABELS[it.source] : null, it.requester || null, it.location].filter(Boolean).join(" · ");
+      row.appendChild(apEl("div", "of-row-meta", meta));
+      var foot = apEl("div", "of-row-foot");
+      foot.appendChild(apEl("span", "ap-badge ap-badge-" + it.status, String(it.status).replace(/_/g, " ")));
+      if (it.source === "case") foot.appendChild(apEl("span", "of-row-assignee", it.assignee ? "Agent: " + it.assignee : "Unassigned"));
+      if (it.source === "account_recovery") {
+        var x = it.extra || {};
+        var contact = { phone: "Phone", email: "Email", member_private_id: "Member Private ID" }[x.contact_method] || x.contact_method || "—";
+        foot.appendChild(apEl("span", "of-row-assignee", "DOB " + (x.date_of_birth || "—") + " · " + contact + " · " + (x.verification_status || "pending")));
+      }
+      row.appendChild(foot);
+      row.addEventListener("click", function () {
+        selectedKey = key;
+        apList.querySelectorAll(".is-selected").forEach(function (n) { n.classList.remove("is-selected"); });
+        row.classList.add("is-selected");
+        apOpenDetail(it);
+      });
+      apList.appendChild(row);
+    });
+  }
+  searchInput.addEventListener("input", renderList);
+  sortBtn.addEventListener("click", function () {
+    oldestFirst = !oldestFirst;
+    sortBtn.textContent = oldestFirst ? "Oldest first" : "Newest first";
+    sortBtn.setAttribute("aria-pressed", oldestFirst ? "true" : "false");
+    renderList();
+  });
+  refreshBtn.addEventListener("click", function () { apLoadFeed(); });
+
+  // After any action: refresh the counts and the current list, keep the detail open.
+  function apLoadFeed() {
+    loadNav();
+    if (current && !shell.classList.contains("is-tool")) loadQueue();
+  }
+
+  function apOpenDetail(item) {
+    officeShowDetail();
+    apDetail.innerHTML = "";
+    apDetail.appendChild(apEl("p", "qm-dash-empty", "Loading…"));
+    if (item.source === "report") apOpenReport(item.id);
+    else if (item.source === "id_recovery") apOpenIdRecovery(item.id);
+    else if (item.source === "query") apOpenQuery(item.id);
+    else if (item.source === "council") apOpenCouncil(item.id);
+    else if (item.source === "account_recovery") apOpenAccountRecovery(item.id);
+    else if (item.source === "profile_change" || item.source === "identity") apOpenProfileChange(item.id);
+    else if (item.source === "local_area") apOpenLocalArea(item);
+    else if (item.source === "case") apOpenCase(item.id);
+  }
+
+  // ---- new in the Back Office: Local Area moves, Cases (read-only), Agents roster ----
+  function apOpenLocalArea(item) {
+    var x = item.extra || {};
+    apDetail.innerHTML = "";
+    apDetail.appendChild(apEl("h3", "ap-detail-title", item.ref + " · Local Area move"));
+    apDetail.appendChild(apEl("p", "ap-detail-meta", (item.requester || "Member") + " · " + (item.location || "") + " · asked " + apAgo(item.created_at)));
+    apDetail.appendChild(apEl("p", "ap-detail-body", "From: " + (x.from_name || "(no Local Area yet)") + "\nTo: " + x.to_name));
+    var actions = apEl("div", "ap-actions");
+    var deny = apEl("button", "qm-btn qm-btn-ghost", "Deny");
+    var approve = apEl("button", "qm-btn qm-btn-primary", "Approve");
+    deny.type = approve.type = "button";
+    function decide(decision) {
+      deny.disabled = approve.disabled = true;
+      apApi("/api/local-areas/requests/" + item.id + "/decide", { decision: decision })
+        .then(function () { apDetail.innerHTML = ""; apDetail.appendChild(apEl("p", "qm-dash-empty", decision === "approve" ? "Approved." : "Denied.")); apLoadFeed(); })
+        .catch(function (e) { deny.disabled = approve.disabled = false; actions.appendChild(apEl("p", "ap-diff-stale", e.message)); });
+    }
+    deny.addEventListener("click", function () { decide("deny"); });
+    approve.addEventListener("click", function () { decide("approve"); });
+    actions.appendChild(deny); actions.appendChild(approve);
+    apDetail.appendChild(actions);
+  }
+
+  function apOpenCase(id) {
+    fetch("/api/office/cases/" + id)
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || "Could not load"); return j; }); })
+      .then(function (d) {
+        var c = d.case;
+        apDetail.innerHTML = "";
+        apDetail.appendChild(apEl("h3", "ap-detail-title", c.ref + " · " + c.subject));
+        apDetail.appendChild(apEl("p", "ap-detail-meta", "Opened by " + (c.member_name || "a member") + " in " + c.location_level + " " + c.location_id + " · " + apAgo(c.created_at)));
+        apDetail.appendChild(apEl("p", "ap-detail-meta", "Status: " + String(c.status).replace(/_/g, " ") + " · " + (c.agent_name ? "Agent: " + c.agent_name : "No Agent yet") + " · " + (c.case_type === "commerce" ? "Commerce" : "Service request")));
+        var box = apEl("div", "ap-updates");
+        (d.logs || []).forEach(function (l) {
+          var row = apEl("div", "ap-update-row");
+          row.appendChild(apEl("b", "", (l.author_role || "system") + " "));
+          row.appendChild(apEl("span", "", (l.message || l.log_type || "") + " · " + apAgo(l.created_at)));
+          box.appendChild(row);
+        });
+        if (!(d.logs || []).length) box.appendChild(apEl("span", "ap-detail-meta", "No activity yet."));
+        apDetail.appendChild(box);
+        var agentCan = c.viewer_is_agent && (c.is_my_case || c.status === "created");
+        var note = apEl("p", "ap-detail-meta of-note");
+        note.textContent = agentCan
+          ? "Replying, claiming and resolving still happen on the Agent page for now."
+          : "Read-only here for now. Assigning an Agent arrives with the Manager desk.";
+        apDetail.appendChild(note);
+        if (agentCan) {
+          var link = apEl("a", "qm-btn qm-btn-primary", "Open in Agent page");
+          link.href = "/agent";
+          apDetail.appendChild(link);
+        }
+      })
+      .catch(function (e) { apDetail.innerHTML = ""; apDetail.appendChild(apEl("p", "qm-dash-empty", e.message)); });
+  }
+
+  function openAgents() {
+    apDetail.innerHTML = "";
+    apDetail.appendChild(apEl("h3", "ap-detail-title", "Agents"));
+    apDetail.appendChild(apEl("p", "ap-detail-meta", "Active Agents you look after. Hiring and assigning arrive with the Manager desk."));
+    fetch("/api/office/agents")
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || "Could not load"); return j; }); })
+      .then(function (d) {
+        if (!d.agents.length) { apDetail.appendChild(apEl("p", "qm-dash-empty", "No Agents yet.")); return; }
+        var table = apEl("table", "ap-diff");
+        var head = apEl("tr");
+        ["Agent", "Location", "Open cases"].forEach(function (h) { head.appendChild(apEl("th", null, h)); });
+        table.appendChild(head);
+        d.agents.forEach(function (a) {
+          var tr = apEl("tr");
+          tr.appendChild(apEl("td", null, a.name));
+          tr.appendChild(apEl("td", null, a.location));
+          tr.appendChild(apEl("td", null, String(a.open_cases)));
+          table.appendChild(tr);
+        });
+        var wrap = apEl("div", "ap-diff-wrap"); wrap.appendChild(table); apDetail.appendChild(wrap);
+      })
+      .catch(function (e) { apDetail.appendChild(apEl("p", "qm-dash-empty", e.message)); });
+  }
+
+  // ---- detail renderers moved from dashboard.js's Admin Queue (unchanged behaviour) ----
+  // Profile Changes (2026-12-03) -- and the Identity filter's tickets, which share the same
+  // table and decide route but had no detail pane until now. Old vs new per field, reason,
+  // proof attachments, a stale warning, then Approve / Reject with an optional note.
+  function apOpenProfileChange(id) {
+    fetch("/api/admin/profile-changes/" + id)
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || "Could not load"); return j; }); })
+      .then(function (t) {
+        apDetail.innerHTML = "";
+        apDetail.appendChild(apEl("h3", "ap-detail-title", (t.ref ? t.ref + " · " : "") + t.title));
+        var who = [t.member.name || "Unknown"];
+        if (t.member.public_id) who.push("Public ID " + String(t.member.public_id).replace(/(\d{4})(?=\d)/g, "$1 "));
+        if (t.member.location) who.push(t.member.location);
+        apDetail.appendChild(apEl("p", "ap-detail-meta", who.join(" · ")));
+        apDetail.appendChild(apEl("p", "ap-detail-meta", "Submitted " + apAgo(t.created_at) + " · status: " + t.status));
+
+        var table = apEl("table", "ap-diff");
+        var head = apEl("tr");
+        var hasWas = t.rows.some(function (r) { return r.was !== null; });
+        ["Field", hasWas ? "When asked" : "Current", "Requested"].forEach(function (h) { head.appendChild(apEl("th", null, h)); });
+        table.appendChild(head);
+        t.rows.forEach(function (r) {
+          var tr = apEl("tr");
+          tr.appendChild(apEl("td", null, r.label));
+          tr.appendChild(apEl("td", "ap-diff-old", (hasWas ? r.was : r.current) || "(empty)"));
+          tr.appendChild(apEl("td", "ap-diff-new", r.requested || "(remove)"));
+          table.appendChild(tr);
+        });
+        var wrap = apEl("div", "ap-diff-wrap");
+        wrap.appendChild(table);
+        apDetail.appendChild(wrap);
+
+        if (t.stale.length) {
+          apDetail.appendChild(apEl("p", "ap-diff-stale", "The member's " + t.stale.join(", ").toLowerCase() + " changed after this request. Approving is blocked; reject and ask them to send it again."));
+        }
+        apDetail.appendChild(apEl("p", "ap-detail-body", "Reason: " + (t.reason || "(none given)")));
+        (t.attachments || []).forEach(function (a) {
+          var link = apEl("a", "ap-attachment-link", "📎 " + (a.filename || "attachment"));
+          link.href = "/api/admin/profile-changes/" + t.id + "/attachments/" + a.id;
+          apDetail.appendChild(link);
+        });
+        if (t.status !== "pending") {
+          if (t.decision_note) apDetail.appendChild(apEl("p", "ap-detail-meta", "Note: " + t.decision_note));
+          return;
+        }
+        var actions = apEl("div", "ap-actions");
+        var note = document.createElement("input");
+        note.type = "text"; note.placeholder = "Note (optional)"; note.className = "ap-reply-input"; note.maxLength = 500;
+        var rejectBtn = apEl("button", "qm-btn qm-btn-ghost", "Reject");
+        var approveBtn = apEl("button", "qm-btn qm-btn-primary", "Approve");
+        rejectBtn.type = approveBtn.type = "button";
+        approveBtn.disabled = t.stale.length > 0;
+        function decide(approve) {
+          rejectBtn.disabled = approveBtn.disabled = true;
+          apApi("/api/admin/profile-changes/" + id + "/decide", { approve: approve, note: note.value.trim() })
+            .then(function () { apLoadFeed(); apOpenProfileChange(id); })
+            .catch(function (e) {
+              rejectBtn.disabled = false; approveBtn.disabled = t.stale.length > 0;
+              var err = apDetail.querySelector(".ap-diff-stale.is-error") || apEl("p", "ap-diff-stale is-error");
+              err.textContent = e.message;
+              apDetail.appendChild(err);
+            });
+        }
+        rejectBtn.addEventListener("click", function () { decide(false); });
+        approveBtn.addEventListener("click", function () { decide(true); });
+        actions.appendChild(note); actions.appendChild(rejectBtn); actions.appendChild(approveBtn);
+        apDetail.appendChild(actions);
+      })
+      .catch(function (e) { apDetail.innerHTML = ""; apDetail.appendChild(apEl("p", "qm-dash-empty", e.message)); });
+  }
+
+  // ---- Staff and roles + Audit log (2026-12-03, Back Office step 4). Mentor-only buttons
+  // (dashboard.html gates them on is_admin); both draw into the right-hand detail pane until
+  // the /office shell (step 5) gives them their own place. ----
+  function apUtc(ts) { return ts && ts.indexOf("T") < 0 ? ts.replace(" ", "T") + "Z" : ts; }
+  function apSpacedId(id) { return id ? String(id).replace(/(\d{4})(?=\d)/g, "$1 ") : ""; }
+  function apGet(url) {
+    return fetch(url).then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || "Could not load"); return j; }); });
+  }
+  function apClearSelection() {
+    apList.querySelectorAll(".is-selected").forEach(function (n) { n.classList.remove("is-selected"); });
+    officeShowDetail();
+  }
+
+  function apOpenStaff() {
+    apClearSelection();
+    apGet("/api/admin/staff").then(function (d) {
+      apDetail.innerHTML = "";
+      apDetail.appendChild(apEl("h3", "ap-detail-title", "Staff and roles"));
+      apDetail.appendChild(apEl("p", "ap-detail-meta", "Nayak/Nayika come from elections and Agents from the Agents list, so they aren't granted here."));
+
+      var table = apEl("table", "ap-diff ap-staff-table");
+      var head = apEl("tr");
+      ["Person", "Role", "Location", ""].forEach(function (h) { head.appendChild(apEl("th", null, h)); });
+      table.appendChild(head);
+      function personCell(name, publicId) {
+        var td = apEl("td");
+        td.appendChild(apEl("div", null, name || "Unknown"));
+        if (publicId) td.appendChild(apEl("small", "ap-staff-id", "ID " + apSpacedId(publicId)));
+        return td;
+      }
+      d.founders.forEach(function (f) {
+        var tr = apEl("tr");
+        tr.appendChild(personCell(f.name, f.public_id));
+        tr.appendChild(apEl("td", null, f.label));
+        tr.appendChild(apEl("td", null, "Earth"));
+        tr.appendChild(apEl("td", "ap-staff-fixed", "Founder · can't be removed"));
+        table.appendChild(tr);
+      });
+      d.roles.forEach(function (r) {
+        var tr = apEl("tr");
+        tr.appendChild(personCell(r.name, r.public_id));
+        tr.appendChild(apEl("td", null, r.label));
+        tr.appendChild(apEl("td", null, (r.location_name || r.location_id) + " (" + r.level + ")"));
+        var act = apEl("td");
+        var revoke = apEl("button", "qm-btn qm-btn-ghost ap-staff-revoke", "Remove");
+        revoke.type = "button";
+        revoke.addEventListener("click", function () {
+          if (revoke.dataset.confirm !== "1") { revoke.dataset.confirm = "1"; revoke.textContent = "Confirm remove"; return; }
+          revoke.disabled = true;
+          apApi("/api/admin/staff/" + r.id + "/revoke", {}).then(apOpenStaff)
+            .catch(function (e) { revoke.disabled = false; revoke.textContent = e.message; });
+        });
+        act.appendChild(revoke);
+        tr.appendChild(act);
+        table.appendChild(tr);
+      });
+      var wrap = apEl("div", "ap-diff-wrap");
+      wrap.appendChild(table);
+      apDetail.appendChild(wrap);
+      if (!d.roles.length) apDetail.appendChild(apEl("p", "ap-detail-meta", "No Managers yet."));
+
+      // Grant: check first (names the person and place), then confirm.
+      var form = apEl("div", "ap-staff-grant");
+      form.appendChild(apEl("h4", "ap-staff-sub", "Add a Manager"));
+      function field(label, placeholder, max) {
+        var l = apEl("label", "ap-staff-field");
+        l.appendChild(apEl("span", null, label));
+        var i = document.createElement("input");
+        i.type = "text"; i.placeholder = placeholder; i.maxLength = max; i.className = "ap-reply-input";
+        l.appendChild(i); form.appendChild(l);
+        return i;
+      }
+      var pid = field("Public ID", "e.g. 0297 4666 7096", 20);
+      var loc = field("Location ID", "e.g. CS.DL.3 (a District)", 40);
+      var note = field("Note (optional)", "Why this person", 500);
+      var status = apEl("p", "ap-detail-meta ap-staff-status");
+      var actions = apEl("div", "ap-actions");
+      var check = apEl("button", "qm-btn qm-btn-ghost", "Check");
+      var confirm = apEl("button", "qm-btn qm-btn-primary", "Make Manager");
+      check.type = confirm.type = "button";
+      confirm.hidden = true;
+      function reset() { confirm.hidden = true; status.textContent = ""; status.classList.remove("is-error"); }
+      [pid, loc].forEach(function (i) { i.addEventListener("input", reset); });
+      function body(preview) { return { public_id: pid.value.trim(), location_id: loc.value.trim(), note: note.value.trim(), preview: preview }; }
+      check.addEventListener("click", function () {
+        reset(); check.disabled = true;
+        apApi("/api/admin/staff/grant", body(true)).then(function (p) {
+          status.textContent = "Make " + p.name + " (ID " + apSpacedId(p.public_id) + ") Manager for " + (p.location_name || p.location_id) + " (" + p.level + ")?";
+          confirm.hidden = false;
+        }).catch(function (e) { status.textContent = e.message; status.classList.add("is-error"); })
+          .then(function () { check.disabled = false; });
+      });
+      confirm.addEventListener("click", function () {
+        confirm.disabled = true;
+        apApi("/api/admin/staff/grant", body(false)).then(apOpenStaff)
+          .catch(function (e) { confirm.disabled = false; status.textContent = e.message; status.classList.add("is-error"); });
+      });
+      actions.appendChild(check); actions.appendChild(confirm);
+      form.appendChild(actions); form.appendChild(status);
+      apDetail.appendChild(form);
+    }).catch(function (e) { apDetail.innerHTML = ""; apDetail.appendChild(apEl("p", "qm-dash-empty", e.message)); });
+  }
+
+  var AP_AUDIT_TARGETS = {
+    profile_change: "Profile change", staff_role: "Staff role", case: "Case", query: "Support query",
+    council_message: "Council message", report: "Citizen report", id_recovery: "ID recovery",
+    account_recovery: "Account recovery", account_id_request: "Account ID", local_area_move: "Local Area move",
+    nomination: "Nomination", logout_review: "Review", q_card: "Q-Card",
+  };
+  var AP_AUDIT_ACTIONS = { grant_role: "granted role", revoke_role: "removed role", reset_pin: "reset PIN", mark_paid: "marked paid",
+    mark_free: "marked free", mark_delivered: "marked delivered" };
+  var AP_ROLE_NAMES = { mentor: "Mentor", manager: "Manager", council: "Council", agent: "Agent" };
+  function apAuditSummary(a) {
+    var what = AP_AUDIT_ACTIONS[a.action] || a.action;
+    var item = (AP_AUDIT_TARGETS[a.target_type] || a.target_type) + " " + (a.target_ref || ("#" + (a.target_id || "")));
+    if (a.target_type === "staff_role") {
+      var v = a.after && a.after.role ? a.after : (a.before || {});
+      item = "Manager · " + (v.name || "") + " · " + (v.location_name || v.location_id || "");
+    }
+    return what + " · " + item;
+  }
+  function apOpenAudit() {
+    apClearSelection();
+    apDetail.innerHTML = "";
+    apDetail.appendChild(apEl("h3", "ap-detail-title", "Audit log"));
+    apDetail.appendChild(apEl("p", "ap-detail-meta", "Every approve, reject, assign, reply and role change by staff, newest first."));
+    var list = apEl("div", "ap-audit-list");
+    apDetail.appendChild(list);
+    var more = apEl("button", "qm-btn qm-btn-ghost", "Load more");
+    more.type = "button"; more.hidden = true;
+    apDetail.appendChild(more);
+    var lastId = null;
+    function load() {
+      more.disabled = true;
+      apGet("/api/admin/audit?limit=50" + (lastId ? "&before=" + lastId : "")).then(function (d) {
+        if (!d.actions.length && !lastId) list.appendChild(apEl("p", "qm-dash-empty", "Nothing recorded yet."));
+        d.actions.forEach(function (a) {
+          lastId = a.id;
+          var row = apEl("div", "ap-audit-row");
+          row.appendChild(apEl("div", "ap-audit-what", apAuditSummary(a)));
+          var by = (a.actor_name || "Unknown") + (a.actor_role ? " (" + (AP_ROLE_NAMES[a.actor_role] || a.actor_role) + ")" : "") + " · " + apAgo(apUtc(a.created_at));
+          row.appendChild(apEl("div", "ap-detail-meta", by));
+          if (a.before && a.after && a.target_type === "profile_change") {
+            Object.keys(a.after).forEach(function (k) {
+              row.appendChild(apEl("div", "ap-audit-change", k + ": " + (a.before[k] || "(empty)") + " → " + (a.after[k] || "(removed)")));
+            });
+          }
+          if (a.note) row.appendChild(apEl("div", "ap-detail-meta", "Note: " + a.note));
+          list.appendChild(row);
+        });
+        more.hidden = d.actions.length < 50;
+        more.disabled = false;
+      }).catch(function (e) { list.appendChild(apEl("p", "qm-dash-empty", e.message)); });
+    }
+    more.addEventListener("click", load);
+    load();
+  }
+
+  function apOpenReport(id) {
+    fetch("/api/reports/" + id).then(function (r) { return r.json(); }).then(function (r) {
+      apDetail.innerHTML = "";
+      apDetail.appendChild(apEl("h3", "ap-detail-title", "Citizen Report #" + r.id));
+      apDetail.appendChild(apEl("p", "ap-detail-meta", (r.author_name || "Anonymous Citizen") + " · " + r.location_level + " " + r.location_id));
+      apDetail.appendChild(apEl("p", "ap-detail-body", r.body));
+      var updatesBox = apEl("div", "ap-updates");
+      (r.updates || []).forEach(function (u) {
+        var row = apEl("div", "ap-update-row");
+        row.appendChild(apEl("b", "", (u.author_name || u.author_role || "System") + " "));
+        row.appendChild(apEl("span", "", u.update_type + (u.message ? ": " + u.message : "") + " · " + apAgo(u.created_at)));
+        updatesBox.appendChild(row);
+      });
+      apDetail.appendChild(updatesBox);
+
+      var actions = apEl("div", "ap-actions");
+      var replyInput = document.createElement("input");
+      replyInput.type = "text"; replyInput.placeholder = "Add a comment…"; replyInput.className = "ap-reply-input";
+      actions.appendChild(replyInput);
+
+      function doUpdate(type) {
+        apApi("/api/reports/" + id + "/update", { update_type: type, message: replyInput.value })
+          .then(function () { apLoadFeed(); apOpenReport(id); })
+          .catch(function (e) { alert(e.message); });
+      }
+      [["comment", "Comment"], ["acknowledged", "Acknowledge"], ["resolved", "Resolve"], ["denied", "Deny"]].forEach(function (x) {
+        var btn = apEl("button", "qm-btn qm-btn-ghost", x[1]); btn.type = "button";
+        btn.addEventListener("click", function () { doUpdate(x[0]); });
+        actions.appendChild(btn);
+      });
+      var escBtn = apEl("button", "qm-btn qm-btn-primary", "Escalate"); escBtn.type = "button";
+      escBtn.addEventListener("click", function () {
+        apApi("/api/reports/" + id + "/escalate", {}).then(function () { apLoadFeed(); apOpenReport(id); }).catch(function (e) { alert(e.message); });
+      });
+      actions.appendChild(escBtn);
+      apDetail.appendChild(actions);
+    }).catch(function (e) { apDetail.innerHTML = ""; apDetail.appendChild(apEl("p", "qm-dash-empty", e.message)); });
+  }
+
+  function apOpenIdRecovery(id) {
+    fetch("/api/admin/recover-id").then(function (r) { return r.json(); }).then(function (data) {
+      var rq = (data.requests || []).filter(function (x) { return x.id === id; })[0];
+      apDetail.innerHTML = "";
+      if (!rq) { apDetail.appendChild(apEl("p", "qm-dash-empty", "Not found.")); return; }
+      apDetail.appendChild(apEl("h3", "ap-detail-title", "ID Recovery — " + rq.name));
+      apDetail.appendChild(apEl("p", "ap-detail-meta", "DOB " + rq.dob + " · status: " + rq.status));
+      apDetail.appendChild(apEl("p", "ap-detail-body", rq.note || "(no note)"));
+      apDetail.appendChild(apEl("p", "ap-detail-meta", "Contact: " + (rq.phone || rq.email || "—")));
+      apDetail.appendChild(apEl("p", "ap-detail-meta", "Mailing address: " + rq.mailing_address));
+
+      var actions = apEl("div", "ap-actions");
+      if (rq.candidate_user_id && rq.status !== "sent" && rq.status !== "rejected") {
+        var revealBtn = apEl("button", "qm-btn qm-btn-primary", "Approve & reveal ID"); revealBtn.type = "button";
+        revealBtn.addEventListener("click", function () {
+          if (!window.confirm("Reveal this member's real Private ID for the physical letter? This is logged.")) return;
+          apApi("/api/admin/recover-id/" + id + "/reveal", {}).then(function (res) {
+            return apApi("/api/admin/recover-id/" + id + "/decide", { status: "sent" }).then(function () {
+              alert("Private ID: " + res.private_code + "\n\nWrite this into the physical letter now. It will not be shown again here.");
+              apLoadFeed(); apOpenIdRecovery(id);
+            });
+          }).catch(function (e) { alert(e.message); });
+        });
+        actions.appendChild(revealBtn);
+      }
+      if (rq.status !== "sent" && rq.status !== "rejected") {
+        var rejectBtn = apEl("button", "qm-btn qm-btn-ghost", "Reject"); rejectBtn.type = "button";
+        rejectBtn.addEventListener("click", function () {
+          apApi("/api/admin/recover-id/" + id + "/decide", { status: "rejected" })
+            .then(function () { apLoadFeed(); apOpenIdRecovery(id); }).catch(function (e) { alert(e.message); });
+        });
+        actions.appendChild(rejectBtn);
+      }
+      apDetail.appendChild(actions);
+    }).catch(function (e) { apDetail.innerHTML = ""; apDetail.appendChild(apEl("p", "qm-dash-empty", e.message)); });
+  }
+
+  function apOpenQuery(id) {
+    fetch("/api/admin/queries/" + id).then(function (r) { return r.json(); }).then(function (q) {
+      apDetail.innerHTML = "";
+      apDetail.appendChild(apEl("h3", "ap-detail-title", q.subject));
+      apDetail.appendChild(apEl("p", "ap-detail-meta", "Category: " + q.category + " · status: " + q.status));
+      apDetail.appendChild(apEl("p", "ap-detail-body", q.body));
+      var repliesBox = apEl("div", "ap-updates");
+      (q.replies || []).forEach(function (r) {
+        var row = apEl("div", "ap-update-row");
+        if (window.QMAvatar) row.appendChild(window.QMAvatar.render({ name: r.author_name, gender: r.author_gender, profile_picture_url: r.author_profile_picture_url }, 22));
+        row.appendChild(apEl("b", "", r.author_name + " "));
+        row.appendChild(apEl("span", "", r.message + " · " + apAgo(r.created_at)));
+        repliesBox.appendChild(row);
+      });
+      apDetail.appendChild(repliesBox);
+
+      var actions = apEl("div", "ap-actions");
+      var replyInput = document.createElement("input");
+      replyInput.type = "text"; replyInput.placeholder = "Write a reply…"; replyInput.className = "ap-reply-input";
+      actions.appendChild(replyInput);
+      var replyBtn = apEl("button", "qm-btn qm-btn-primary", "Reply"); replyBtn.type = "button";
+      replyBtn.addEventListener("click", function () {
+        if (!replyInput.value.trim()) return;
+        apApi("/api/admin/queries/" + id + "/reply", { message: replyInput.value })
+          .then(function () { apLoadFeed(); apOpenQuery(id); }).catch(function (e) { alert(e.message); });
+      });
+      actions.appendChild(replyBtn);
+      var closeBtn = apEl("button", "qm-btn qm-btn-ghost", "Close ticket"); closeBtn.type = "button";
+      closeBtn.addEventListener("click", function () {
+        apApi("/api/admin/queries/" + id + "/close", {}).then(function () { apLoadFeed(); apDetail.innerHTML = ""; }).catch(function (e) { alert(e.message); });
+      });
+      actions.appendChild(closeBtn);
+      apDetail.appendChild(actions);
+    }).catch(function (e) { apDetail.innerHTML = ""; apDetail.appendChild(apEl("p", "qm-dash-empty", e.message)); });
+  }
+
+  function apOpenAccountRecovery(id) {
+    // Detail fetch, reply and close all reuse the EXISTING /api/admin/queries/* routes
+    // unchanged -- they already operate generically on any admin_queries row (its own
+    // admin_queries_core.get() is a plain SELECT *, so the account_recovery-only columns come
+    // back for free) and are already gated the equivalent way. Only the three account-recovery-
+    // specific actions below (verify/reveal/generate-pin) call new routes.
+    fetch("/api/admin/queries/" + id).then(function (r) { return r.json(); }).then(function (q) {
+      apDetail.innerHTML = "";
+      var loc = {};
+      try { loc = q.present_location_json ? JSON.parse(q.present_location_json) : {}; } catch (e) { loc = {}; }
+      var locLabel = ["village", "tehsil", "district", "state", "country", "continent"]
+        .map(function (lvl) { return loc[lvl] && loc[lvl].name; }).filter(Boolean).join(", ") || "—";
+      var contactLabel = { phone: "Phone", email: "Email", member_private_id: "Member Private ID" }[q.contact_method] || (q.contact_method || "—");
+
+      apDetail.appendChild(apEl("h3", "ap-detail-title", "Account Recovery — " + (q.guest_name || "Unknown")));
+      apDetail.appendChild(apEl("p", "ap-detail-meta", "DOB " + (q.date_of_birth || "—") + " · status: " + q.status + " · verification: " + (q.verification_status || "pending")));
+      apDetail.appendChild(apEl("p", "ap-detail-meta", "Present location: " + locLabel));
+      apDetail.appendChild(apEl("p", "ap-detail-meta", "Contact method: " + contactLabel + " · value: " + (q.guest_contact || "—")));
+      if (q.verification_notes) {
+        var notesBox = apEl("div", "ap-detail-body");
+        notesBox.appendChild(apEl("b", "", "Internal verification notes (never shown to the requester):"));
+        q.verification_notes.split("\n").forEach(function (line) { notesBox.appendChild(apEl("div", "", line)); });
+        apDetail.appendChild(notesBox);
+      }
+
+      var repliesBox = apEl("div", "ap-updates");
+      (q.replies || []).forEach(function (r) {
+        var row = apEl("div", "ap-update-row");
+        row.appendChild(apEl("b", "", r.author_name + " "));
+        row.appendChild(apEl("span", "", r.message + " · " + apAgo(r.created_at)));
+        repliesBox.appendChild(row);
+      });
+      apDetail.appendChild(repliesBox);
+
+      var actions = apEl("div", "ap-actions");
+
+      // Step 1: verification (Part 5.1) -- required before either recovery action is allowed.
+      var notesInput = document.createElement("input");
+      notesInput.type = "text"; notesInput.placeholder = "Internal verification notes (not shown to requester)…"; notesInput.className = "ap-reply-input";
+      actions.appendChild(notesInput);
+      var verifyBtn = apEl("button", "qm-btn qm-btn-primary", "Mark Verified"); verifyBtn.type = "button";
+      verifyBtn.addEventListener("click", function () {
+        apApi("/api/admin/account-recovery/" + id + "/verify", { status: "verified", notes: notesInput.value })
+          .then(function () { apLoadFeed(); apOpenAccountRecovery(id); }).catch(function (e) { alert(e.message); });
+      });
+      actions.appendChild(verifyBtn);
+      var rejectVerifyBtn = apEl("button", "qm-btn qm-btn-ghost", "Mark Rejected"); rejectVerifyBtn.type = "button";
+      rejectVerifyBtn.addEventListener("click", function () {
+        apApi("/api/admin/account-recovery/" + id + "/verify", { status: "rejected", notes: notesInput.value })
+          .then(function () { apLoadFeed(); apOpenAccountRecovery(id); }).catch(function (e) { alert(e.message); });
+      });
+      actions.appendChild(rejectVerifyBtn);
+      apDetail.appendChild(actions);
+
+      // Step 2: the two recovery actions -- only ever shown once verification_status is
+      // 'verified'; the backend enforces this too (Part 6: never rely on hiding a button alone).
+      if (q.verification_status === "verified" && q.status !== "closed") {
+        var resolveBox = apEl("div", "ap-actions");
+        var candidateInput = document.createElement("input");
+        candidateInput.type = "text"; candidateInput.placeholder = "Verified account's 9-digit Private ID…"; candidateInput.className = "ap-reply-input";
+        resolveBox.appendChild(candidateInput);
+
+        var revealBtn = apEl("button", "qm-btn qm-btn-primary", "Reveal Private ID"); revealBtn.type = "button";
+        revealBtn.addEventListener("click", function () {
+          if (!window.confirm("Reveal this member's real Private ID? This is logged.")) return;
+          apApi("/api/admin/account-recovery/" + id + "/reveal-private-id", { candidate_private_id: candidateInput.value })
+            .then(function (res) {
+              alert("Private ID: " + res.private_code + "\n\nTell the verified person now. It will not be shown again here.");
+              apLoadFeed(); apOpenAccountRecovery(id);
+            }).catch(function (e) { alert(e.message); });
+        });
+        resolveBox.appendChild(revealBtn);
+
+        var pinBtn = apEl("button", "qm-btn qm-btn-primary", "Generate Temporary PIN"); pinBtn.type = "button";
+        pinBtn.addEventListener("click", function () {
+          if (!window.confirm("Generate a new temporary PIN for this account? This replaces their current PIN immediately and is logged.")) return;
+          apApi("/api/admin/account-recovery/" + id + "/generate-pin", { candidate_private_id: candidateInput.value })
+            .then(function (res) {
+              alert("Temporary PIN: " + res.temporary_pin + "\n\nTell the verified person now. It will not be shown again here.");
+              apLoadFeed(); apOpenAccountRecovery(id);
+            }).catch(function (e) { alert(e.message); });
+        });
+        resolveBox.appendChild(pinBtn);
+        apDetail.appendChild(resolveBox);
+      }
+
+      // Reply/close reuse the EXISTING query reply/close routes unchanged.
+      var replyActions = apEl("div", "ap-actions");
+      var replyInput = document.createElement("input");
+      replyInput.type = "text"; replyInput.placeholder = "Write a reply…"; replyInput.className = "ap-reply-input";
+      replyActions.appendChild(replyInput);
+      var replyBtn = apEl("button", "qm-btn qm-btn-ghost", "Reply"); replyBtn.type = "button";
+      replyBtn.addEventListener("click", function () {
+        if (!replyInput.value.trim()) return;
+        apApi("/api/admin/queries/" + id + "/reply", { message: replyInput.value })
+          .then(function () { apLoadFeed(); apOpenAccountRecovery(id); }).catch(function (e) { alert(e.message); });
+      });
+      replyActions.appendChild(replyBtn);
+      var closeBtn = apEl("button", "qm-btn qm-btn-ghost", "Close ticket"); closeBtn.type = "button";
+      closeBtn.addEventListener("click", function () {
+        apApi("/api/admin/queries/" + id + "/close", {}).then(function () { apLoadFeed(); apDetail.innerHTML = ""; }).catch(function (e) { alert(e.message); });
+      });
+      replyActions.appendChild(closeBtn);
+      apDetail.appendChild(replyActions);
+    }).catch(function (e) { apDetail.innerHTML = ""; apDetail.appendChild(apEl("p", "qm-dash-empty", e.message)); });
+  }
+
+  function apOpenCouncil(id) {
+    fetch("/api/admin/panel/council/" + id).then(function (r) { return r.json(); }).then(function (m) {
+      apDetail.innerHTML = "";
+      apDetail.appendChild(apEl("h3", "ap-detail-title", m.subject || "(no subject)"));
+      apDetail.appendChild(apEl("p", "ap-detail-meta", m.level.charAt(0).toUpperCase() + m.level.slice(1) +
+        " " + m.location_id + " · status: " + m.status));
+      var bodyP = document.createElement("p"); bodyP.className = "ap-detail-body";
+      bodyP.appendChild(window.qmRenderFormattedText(m.body));
+      apDetail.appendChild(bodyP);
+
+      (m.attachments || []).forEach(function (att) {
+        var link = document.createElement("a");
+        link.href = "/api/qmail/attachments/" + att.id; link.target = "_blank"; link.rel = "noopener noreferrer";
+        link.className = "ap-attachment-link";
+        link.textContent = "📎 " + att.filename + " (" + Math.round(att.byte_size / 1024) + " KB)";
+        apDetail.appendChild(link);
+      });
+
+      var repliesBox = apEl("div", "ap-updates");
+      (m.actions || []).filter(function (a) { return a.action === "replied"; }).forEach(function (a) {
+        var row = apEl("div", "ap-update-row");
+        row.appendChild(apEl("b", "", a.actor_name + " "));
+        var span = document.createElement("span");
+        span.appendChild(window.qmRenderFormattedText(a.detail));
+        span.appendChild(document.createTextNode(" · " + apAgo(a.created_at)));
+        row.appendChild(span);
+        repliesBox.appendChild(row);
+      });
+      apDetail.appendChild(repliesBox);
+
+      if (m.status !== "closed") {
+        var actions2 = apEl("div", "ap-actions");
+        var replyInput = document.createElement("input");
+        replyInput.type = "text"; replyInput.placeholder = "Write a reply…"; replyInput.className = "ap-reply-input";
+        actions2.appendChild(replyInput);
+        var replyBtn = apEl("button", "qm-btn qm-btn-primary", "Reply"); replyBtn.type = "button";
+        replyBtn.addEventListener("click", function () {
+          if (!replyInput.value.trim()) return;
+          apApi("/api/admin/panel/council/" + id + "/reply", { message: replyInput.value })
+            .then(function () { apLoadFeed(); apOpenCouncil(id); }).catch(function (e) { alert(e.message); });
+        });
+        actions2.appendChild(replyBtn);
+        var closeBtn2 = apEl("button", "qm-btn qm-btn-ghost", "Close"); closeBtn2.type = "button";
+        closeBtn2.addEventListener("click", function () {
+          apApi("/api/admin/panel/council/" + id + "/close", {}).then(function () { apLoadFeed(); apOpenCouncil(id); }).catch(function (e) { alert(e.message); });
+        });
+        actions2.appendChild(closeBtn2);
+        apDetail.appendChild(actions2);
+      }
+    }).catch(function (e) { apDetail.innerHTML = ""; apDetail.appendChild(apEl("p", "qm-dash-empty", e.message)); });
+  }
+
+  loadNav();
+})();

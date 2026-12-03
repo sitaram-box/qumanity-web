@@ -68,8 +68,11 @@
          the column wrapper now. -->
     <nav class="qm-header-actions">
       <div class="qm-header-actions-top">
-        {% if is_admin_panel_user %}
-        <button type="button" class="qm-btn qm-btn-ghost qm-admin-header-btn" id="qm-explorer-fab" title="Explore locations">Admin</button>
+        {% if is_staff %}
+        <!-- 2026-12-03 (Back Office, plan step 5): opens /office for every staff role (Mentor,
+             Nayak/Nayika, Manager, Agent), no longer the Explorer modal. The Location Explorer is
+             reached from the Back Office's Tools list (/dashboard#lbe opens it here). -->
+        <a class="qm-btn qm-btn-ghost qm-admin-header-btn" id="qm-office-link" href="{{ url_for('office_page') }}" title="Back Office">Admin</a>
         {% endif %}
         <div class="dq-pop" id="ui-lang-wrap">
           <button type="button" class="dq-dot dq-dot-lang" id="ui-lang-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Language" title="Change language"></button>
@@ -1222,7 +1225,7 @@
       <button type="button" class="dq-modal-back" data-close aria-label="Close" title="Close">← Close</button>
       <div class="qm-explorer-subtabs">
         <button type="button" class="qm-explorer-subtab is-active" data-sub="locations" title="Location Board Explorer" aria-label="LBE — Location Board Explorer">📍 LBE</button>
-        <button type="button" class="qm-explorer-subtab" data-sub="queue">🛡️ Admin Queue</button>
+        <a class="qm-explorer-subtab" href="{{ url_for('office_page') }}">🛡️ Back Office</a>
       </div>
 
       <!-- 2026-11-12 (Multi-View fixes): replaces the old continent-by-continent drill-down with a
@@ -1241,53 +1244,7 @@
         <p class="qm-dash-empty" id="lbe-search-status" hidden></p>
       </div>
 
-      <!-- The exact Admin Queue markup that used to be its own top-level tab (#qm-dash-admin) --
-           moved here verbatim; static/js/dashboard.js's own admin-panel code reads these same
-           ids (#ap-list/#ap-detail/.ap-filter/.ap-refresh-btn) unchanged, it's just triggered by
-           this sub-tab opening now instead of a top-tab click (window.QMLoadAdminPanel, called
-           from multiview.js). -->
-      <div class="qm-explorer-pane" id="qm-explorer-pane-queue" hidden>
-        <div class="ap-shell">
-          <div class="ap-filters">
-            <button type="button" class="ap-filter is-active" data-filter="all">All</button>
-            <button type="button" class="ap-filter" data-filter="report">Citizen Reports</button>
-            <button type="button" class="ap-filter" data-filter="id_recovery">ID Recovery</button>
-            <button type="button" class="ap-filter" data-filter="query">Queries</button>
-            <button type="button" class="ap-filter" data-filter="council">Council Queue</button>
-            <button type="button" class="ap-filter" data-filter="identity">Identity</button>
-            <button type="button" class="ap-filter" data-filter="account_recovery">Account Recovery</button>
-            <button type="button" class="ap-filter" data-filter="profile_change">Profile Changes</button>
-            <button type="button" class="qm-btn qm-btn-ghost ap-refresh-btn" title="Refresh">🔄</button>
-          </div>
-          {% if is_admin %}
-            <!-- Database Viewer (2026-11-26): a plain link, not a sub-tab -- it's a whole separate
-                 page (templates/admin_database.html), not another panel inside this modal. Gated
-                 on is_admin specifically (the Founder), stricter than this pane's own
-                 is_admin_panel_user gate, since raw table contents are far more sensitive than the
-                 Admin Queue items the pane otherwise shows.
-                 The "Notify Migrated Users of New ID" and "Run DOB-ID Migration" buttons that used
-                 to sit here (2026-11-25/26) were removed once the one-shot migration actually ran
-                 -- their routes (api_admin_notify_id_change/api_admin_run_dob_migration) are still
-                 live in app.py for direct/manual use, only the UI entry points are gone. The
-                 "Rename Migrated Folders" button that used to sit here (2026-11-26) was removed
-                 the same way (2026-11-28) once the one-shot rename actually ran --
-                 api_admin_rename_migrated_folders() is still live in app.py, only the UI entry
-                 point is gone. -->
-            <div class="ap-notify-row">
-              <a class="qm-btn qm-btn-ghost" href="{{ url_for('admin_database') }}" target="_blank" rel="noopener">🗄️ Database Viewer</a>
-              <a class="qm-btn qm-btn-ghost" href="{{ url_for('admin_q_cards') }}" target="_blank" rel="noopener">🪪 Q-Cards</a>
-              <button type="button" class="qm-btn qm-btn-ghost" id="ap-staff-btn">👥 Staff and roles</button>
-              <button type="button" class="qm-btn qm-btn-ghost" id="ap-audit-btn">📜 Audit log</button>
-            </div>
-          {% endif %}
-          <div class="ap-body">
-            <div class="ap-list" id="ap-list"></div>
-            <div class="ap-detail" id="ap-detail">
-              <p class="qm-dash-empty" id="ap-detail-empty">Select an item from the list.</p>
-            </div>
-          </div>
-        </div>
-      </div>
+      <!-- The Admin Queue pane that lived here moved to the Back Office (/office, 2026-12-03). -->
     </div>
   </div>
 

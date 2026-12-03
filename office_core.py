@@ -1,0 +1,372 @@
+"""Back Office (/office) queue adapters (2026-12-03, plan step 5).
+
+One page, one row shape, every queue. Each adapter below answers two questions for a viewer:
+can they see this queue (from staff_core.roles_for), and which rows are in it for them. Rows come
+from the same core functions and tables the existing Admin Panel routes already use, and every
+action button in the page calls those existing routes -- so who may approve, reply or close is
+still decided in exactly one place per queue, never re-decided here.
+
+Row shape (every queue):
+  {queue, source, id, ref, title, requester, location, status, created_at, assignee, extra{}}
+`source` is the detail renderer to use (several queues can share one, e.g. both recovery kinds).
+
+The viewer dict passed around is built by viewer_for():
+  {user_id, mentor: bool, roles: [...], village_heads: [village ids],
+   managers: [location ids], agent: bool}
+"""
+from __future__ import annotations
+
+import json
+
+import admin_queries_core
+import case_core
+import local_area_core
+import recovery_core
+import reports_core
+import staff_core
+
+IDENTITY_TICKET_LABELS = {
+    "id_change_a": "Birth location correction",
+    "id_change_b": "Private ID change request",
+    "birth_time_correction": "Birth time correction",
+}
+PROFILE_CHANGE_LABELS = {
+    "name": "Name", "middle_name": "Middle name", "email": "Email", "phone": "Phone",
+    "dob": "Date of birth", "tob": "Time of birth", "birth_location": "Birth location",
+    "present_location": "Present location", "religion_belief": "Spiritual path",
+    "private_id_9digit": "Private ID",
+}
+CASE_OPEN_STATUSES_EXCLUDED = ("resolved", "cancelled")
+
+
+def ref(prefix, n) -> str:
+    return f"{prefix}-{int(n):06d}"
+
+
+def _table_exists(conn, name) -> bool:
+    return conn.execute("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = ?", (name,)).fetchone() is not None
+
+
+def _loc(level, location_id):
+    if not location_id:
+        return None
+    return f"{(level or '').capitalize()} {location_id}".strip()
+
+
+def viewer_for(conn, user) -> dict:
+    roles = staff_core.roles_for(conn, user)
+    return {
+        "user_id": user["id"],
+        "mentor": staff_core.is_founder(user),
+        "roles": roles,
+        "village_heads": sorted({r["location_id"] for r in roles
+                                 if r["role"] == "council" and r["level"] == "village" and r.get("head")}),
+        "managers": sorted({r["location_id"] for r in roles if r["role"] == "manager"}),
+        "agent": any(r["role"] == "agent" for r in roles),
+    }
+
+
+# ---- shared row sources (also used by app.py's original Admin Panel feed) ----
+
+def identity_ticket_rows(conn, level=None, location_id=None):
+    """Pending identity tickets (request_type != 'edit'). level=None means every village."""
+    sql = """SELECT r.id, r.request_type, r.location_level, r.location_id, r.status, r.created_at, u.name
+             FROM profile_change_requests r JOIN users u ON u.id = r.user_id
+             WHERE r.status = 'pending' AND r.request_type != 'edit'"""
+    args = ()
+    if level is not None:
+        sql += " AND r.location_level = ? AND r.location_id = ?"
+        args = (level, location_id)
+    return conn.execute(sql + " ORDER BY r.created_at DESC", args).fetchall()
+
+
+def profile_edit_ticket_rows(conn):
+    """Pending self-service 'edit' tickets -- Mentors only (owner decision 4, 2026-12-03)."""
+    return conn.execute(
+        """SELECT r.id, r.ref, r.fields_json, r.status, r.created_at, u.name
+           FROM profile_change_requests r JOIN users u ON u.id = r.user_id
+           WHERE r.status = 'pending' AND r.request_type = 'edit' ORDER BY r.created_at DESC"""
+    ).fetchall()
+
+
+# ---- adapters ----
+
+def _profile_changes(conn, v):
+    out = []
+    for pc in profile_edit_ticket_rows(conn):
+        try:
+            changed = list(json.loads(pc["fields_json"] or "{}"))
+        except ValueError:
+            changed = []
+        out.append({
+            "source": "profile_change", "id": pc["id"], "ref": pc["ref"] or ref("PC", pc["id"]),
+            "title": "Profile change: " + (", ".join(PROFILE_CHANGE_LABELS.get(f, f) for f in changed) or "—"),
+            "requester": pc["name"], "location": None, "status": pc["status"], "created_at": pc["created_at"],
+        })
+    return out
+
+
+def _identity(conn, v):
+    rows = list(identity_ticket_rows(conn)) if v["mentor"] else [
+        r for vid in v["village_heads"] for r in identity_ticket_rows(conn, "village", vid)
+    ]
+    return [{
+        "source": "identity", "id": r["id"], "ref": ref("ID", r["id"]),
+        "title": IDENTITY_TICKET_LABELS.get(r["request_type"], r["request_type"]),
+        "requester": r["name"], "location": _loc(r["location_level"], r["location_id"]),
+        "status": r["status"], "created_at": r["created_at"],
+    } for r in rows]
+
+
+def _reports(conn, v):
+    if v["mentor"]:
+        rows = reports_core.list_all_open(conn)
+    else:
+        rows = [r for vid in v["village_heads"] for r in reports_core.list_inbox(conn, "village", vid)]
+    return [{
+        "source": "report", "id": r["id"], "ref": ref("RP", r["id"]),
+        "title": r["body_preview"], "requester": r.get("author_name") or "Anonymous Citizen",
+        # The council currently holding it (reports.location_id is always the literal 'village'
+        # today -- reports_core.create() writes it that way -- so the holder is the real place).
+        "location": _loc(r["current_holder_level"], r["current_holder_id"]), "status": r["status"],
+        "created_at": r["created_at"], "extra": {"sla_deadline": r.get("sla_deadline")},
+    } for r in rows]
+
+
+def _support(conn, v):
+    return [{
+        "source": "query", "id": q["id"], "ref": admin_queries_core.ticket_ref(q["id"]),
+        "title": q["subject"], "requester": q["author_name"], "location": None,
+        "status": q["status"], "created_at": q["created_at"], "extra": {"category": q["category"]},
+    } for q in admin_queries_core.list_open(conn) if q["category"] != "account_recovery"]
+
+
+def _recovery(conn, v):
+    out = [{
+        "source": "id_recovery", "id": r["id"], "ref": ref("RC", r["id"]),
+        "title": "ID recovery request", "requester": r["name"], "location": None,
+        "status": r["status"], "created_at": r["created_at"],
+    } for r in recovery_core.list_requests(conn) if r["status"] not in ("sent", "rejected")]
+    for q in admin_queries_core.list_open(conn):
+        if q["category"] != "account_recovery":
+            continue
+        loc = None
+        try:
+            present = json.loads(q["present_location_json"] or "{}")
+            loc = " › ".join(present[k]["name"] for k in ("state", "district", "tehsil", "village")
+                             if (present.get(k) or {}).get("name")) or None
+        except (ValueError, TypeError, KeyError):
+            loc = None
+        out.append({
+            "source": "account_recovery", "id": q["id"], "ref": admin_queries_core.ticket_ref(q["id"]),
+            "title": "Account recovery request", "requester": q["author_name"], "location": loc,
+            "status": q["status"], "created_at": q["created_at"],
+            "extra": {"date_of_birth": q["date_of_birth"], "contact_method": q["contact_method"],
+                      "verification_status": q["verification_status"]},
+        })
+    return out
+
+
+def _council_inbox(conn, v):
+    if not _table_exists(conn, "qpunch_queue_messages"):
+        return []
+    sql = "SELECT id, level, location_id, subject, status, created_at FROM qpunch_queue_messages WHERE status != 'closed'"
+    if v["mentor"]:
+        rows = conn.execute(sql + " ORDER BY created_at DESC").fetchall()
+    else:
+        rows = [r for vid in v["village_heads"] for r in conn.execute(
+            sql + " AND level = 'village' AND location_id = ? ORDER BY created_at DESC", (vid,))]
+    return [{
+        "source": "council", "id": r["id"], "ref": ref("CQ", r["id"]), "title": r["subject"] or "(no subject)",
+        "requester": None, "location": _loc(r["level"], r["location_id"]), "status": r["status"],
+        "created_at": r["created_at"],
+    } for r in rows]
+
+
+def _local_area_moves(conn, v):
+    local_area_core.ensure_tables(conn)
+    sql = """SELECT r.id, r.village_id, r.requested_at, r.status, u.name AS user_name,
+                    fla.name AS from_name, tla.name AS to_name
+             FROM local_area_move_requests r JOIN users u ON u.id = r.user_id
+             LEFT JOIN local_areas fla ON fla.id = r.from_local_area_id
+             JOIN local_areas tla ON tla.id = r.to_local_area_id
+             WHERE r.status = 'pending'"""
+    if v["mentor"]:
+        rows = conn.execute(sql + " ORDER BY r.requested_at").fetchall()
+    else:
+        rows = [r for vid in v["village_heads"] for r in conn.execute(sql + " AND r.village_id = ? ORDER BY r.requested_at", (vid,))]
+    return [{
+        "source": "local_area", "id": r["id"], "ref": ref("LA", r["id"]),
+        "title": f"Move to {r['to_name']}", "requester": r["user_name"], "location": _loc("village", r["village_id"]),
+        "status": r["status"], "created_at": r["requested_at"],
+        "extra": {"from_name": r["from_name"], "to_name": r["to_name"]},
+    } for r in rows]
+
+
+def _case_rows(conn, where, args):
+    case_core.ensure_tables(conn)
+    rows = conn.execute(
+        f"""SELECT c.*, m.name AS member_name, a.name AS agent_name FROM qumanity_cases c
+            JOIN users m ON m.id = c.member_user_id LEFT JOIN users a ON a.id = c.agent_user_id
+            WHERE c.status NOT IN ('resolved', 'cancelled') AND ({where}) ORDER BY c.created_at DESC""",
+        args,
+    ).fetchall()
+    return [{
+        "source": "case", "id": r["id"], "ref": ref("CS", r["id"]), "title": r["subject"],
+        "requester": r["member_name"], "location": _loc(r["location_level"], r["location_id"]),
+        "status": r["status"], "created_at": r["created_at"], "assignee": r["agent_name"],
+        "extra": {"case_type": r["case_type"]},
+    } for r in rows]
+
+
+def _scope_where(v):
+    """SQL for the cases a council head (own village) or Manager (Location ID prefix) can see."""
+    parts, args = [], []
+    for vid in v["village_heads"]:
+        parts.append("(c.location_level = 'village' AND c.location_id = ?)")
+        args.append(vid)
+    for loc in v["managers"]:
+        parts.append("(c.location_id = ? OR c.location_id LIKE ? ESCAPE '\\')")
+        args += [loc, loc.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_") + ".%"]
+    return " OR ".join(parts) or "0", args
+
+
+def _cases(conn, v):
+    if v["mentor"]:
+        return _case_rows(conn, "1", ())
+    where, args = _scope_where(v)
+    return _case_rows(conn, where, args)
+
+
+def _cases_unassigned(conn, v):
+    return [r for r in _cases(conn, v) if r["status"] in ("created", "escalated")]
+
+
+def _cases_mine(conn, v):
+    return _case_rows(conn, "c.agent_user_id = ?", (v["user_id"],))
+
+
+def _cases_unclaimed(conn, v):
+    agent = case_core.get_agent(conn, v["user_id"])
+    if not agent:
+        return []
+    return _case_rows(conn, "c.status = 'created' AND c.location_id = ? AND c.location_level = ?",
+                      (agent["location_id"], agent["location_level"]))
+
+
+def _is_mentor(v):
+    return v["mentor"]
+
+
+def _is_mentor_or_head(v):
+    return v["mentor"] or bool(v["village_heads"])
+
+
+# key -> (label, group, visible(viewer), rows(conn, viewer))
+QUEUES = {
+    "profile_change": ("Profile changes", "Queues", _is_mentor, _profile_changes),
+    "identity": ("Identity", "Queues", _is_mentor_or_head, _identity),
+    "report": ("Citizen reports", "Queues", _is_mentor_or_head, _reports),
+    "support": ("Support (QS)", "Queues", _is_mentor, _support),
+    "recovery": ("Recovery", "Queues", _is_mentor, _recovery),
+    "council": ("Council inbox", "Queues", _is_mentor_or_head, _council_inbox),
+    "local_area": ("Local Area moves", "Queues", _is_mentor_or_head, _local_area_moves),
+    "case": ("Service requests", "Cases", lambda v: v["mentor"] or bool(v["village_heads"]) or bool(v["managers"]), _cases),
+    "case_unassigned": ("Unassigned", "Cases", lambda v: v["mentor"] or bool(v["managers"]), _cases_unassigned),
+    "case_mine": ("My cases", "Agent", lambda v: v["agent"], _cases_mine),
+    "case_unclaimed": ("Unclaimed here", "Agent", lambda v: v["agent"], _cases_unclaimed),
+}
+# "All open" merges these (never the Agent views, which repeat Cases).
+ALL_OPEN_KEYS = ("profile_change", "identity", "report", "support", "recovery", "council", "local_area", "case")
+
+
+def visible_queues(v) -> list:
+    return [k for k, q in QUEUES.items() if q[2](v)]
+
+
+def rows_for(conn, v, key) -> list:
+    """Rows of one queue (or "all"), newest first. Raises PermissionError for a queue the viewer
+    can't see -- same answer whether or not it has rows."""
+    if key == "all" and any(QUEUES[k][2](v) for k in ALL_OPEN_KEYS):
+        keys = [k for k in ALL_OPEN_KEYS if QUEUES[k][2](v)]
+    elif key in QUEUES and QUEUES[key][2](v):
+        keys = [key]
+    else:
+        raise PermissionError("You don't have access to that queue")
+    out, seen = [], set()
+    for k in keys:
+        for row in QUEUES[k][3](conn, v):
+            ident = (row["source"], row["id"])
+            if ident in seen:
+                continue
+            seen.add(ident)
+            row.setdefault("assignee", None)
+            row.setdefault("extra", {})
+            row["queue"] = k
+            out.append(row)
+    out.sort(key=lambda r: r["created_at"] or "", reverse=True)
+    return out
+
+
+def sidebar(conn, v) -> dict:
+    """Sections (with counts) and tools for this viewer's roles."""
+    keys = visible_queues(v)
+    counts = {k: len(QUEUES[k][3](conn, v)) for k in keys}
+    groups = {}
+    for k in keys:
+        groups.setdefault(QUEUES[k][1], []).append({"key": k, "label": QUEUES[k][0], "count": counts[k]})
+    sections = []
+    if any(k in ALL_OPEN_KEYS for k in keys):
+        total = len(rows_for(conn, v, "all"))
+        sections.append({"title": None, "items": [{"key": "all", "label": "All open", "count": total}]})
+    for title in ("Queues", "Cases", "Agent"):
+        if title in groups:
+            sections.append({"title": title, "items": groups[title]})
+
+    tools = []
+    if v["mentor"] or v["village_heads"]:
+        tools.append({"key": "explorer", "label": "Location Explorer", "href": "/dashboard#lbe"})
+    if v["mentor"] or v["managers"]:
+        tools.append({"key": "agents", "label": "Agents"})
+    if v["mentor"]:
+        tools += [
+            {"key": "staff", "label": "Staff and roles"},
+            {"key": "audit", "label": "Audit log"},
+            {"key": "q_cards", "label": "Q-Cards", "href": "/admin/q-cards"},
+            {"key": "database", "label": "Database", "href": "/admin/database"},
+        ]
+    if v["agent"]:
+        tools.append({"key": "agent_desk", "label": "Compass and suppliers", "href": "/agent"})
+    return {"sections": sections, "tools": tools}
+
+
+def agents_roster(conn, v) -> list:
+    """Active Agents the viewer looks after: every one for a Mentor, those under a Manager's
+    Location ID prefix otherwise. Read-only here; hiring and assigning are plan step 7."""
+    case_core.ensure_tables(conn)
+    rows = conn.execute(
+        """SELECT a.user_id, a.location_id, a.location_level, a.created_at, u.name, u.public_id_12,
+                  (SELECT COUNT(*) FROM qumanity_cases c WHERE c.agent_user_id = a.user_id
+                     AND c.status NOT IN ('resolved', 'cancelled')) AS open_cases
+           FROM agents a JOIN users u ON u.id = a.user_id WHERE a.is_active = 1 ORDER BY u.name"""
+    ).fetchall()
+    out = []
+    for r in rows:
+        if v["mentor"] or any(staff_core.location_covers(loc, r["location_id"]) for loc in v["managers"]):
+            out.append({"user_id": r["user_id"], "name": r["name"], "public_id": r["public_id_12"],
+                        "location": _loc(r["location_level"], r["location_id"]), "open_cases": r["open_cases"],
+                        "since": r["created_at"]})
+    return out
+
+
+def can_view_case(conn, v, case) -> bool:
+    """Mentor, the case's Agent, its village council head, or a Manager whose scope covers it."""
+    if v["mentor"] or case["agent_user_id"] == v["user_id"]:
+        return True
+    if case["location_level"] == "village" and case["location_id"] in v["village_heads"]:
+        return True
+    if any(staff_core.location_covers(loc, case["location_id"]) for loc in v["managers"]):
+        return True
+    agent = case_core.get_agent(conn, v["user_id"]) if v["agent"] else None
+    return bool(agent and case["status"] == "created" and agent["location_id"] == case["location_id"]
+                and agent["location_level"] == case["location_level"])

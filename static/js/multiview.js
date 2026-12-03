@@ -31,13 +31,13 @@
     return fetch(url, opt).then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || "Something went wrong"); return j; }); });
   }
 
-  var fab = document.getElementById("qm-explorer-fab");
-  if (!fab) return; // not is_admin_panel_user -- none of this markup exists on this page at all
+  // 2026-12-03 (Back Office): the header's Admin button now opens /office; the Explorer opens
+  // when the page is loaded or navigated to with #lbe (the Back Office's "Location Explorer" tool).
+  if (!document.getElementById("qm-explorer-modal")) return; // not is_admin_panel_user -- none of this markup exists on this page at all
 
   var modal = document.getElementById("qm-explorer-modal");
   var subtabBtns = Array.prototype.slice.call(document.querySelectorAll(".qm-explorer-subtab"));
   var paneLocations = document.getElementById("qm-explorer-pane-locations");
-  var paneQueue = document.getElementById("qm-explorer-pane-queue");
   var lbeInstructions = document.getElementById("lbe-instructions");
   var lbeInput = document.getElementById("lbe-search-input");
   var lbeBtn = document.getElementById("lbe-search-btn");
@@ -54,7 +54,7 @@
   // other id resolved -- a stale cached copy of this file running against a newer/older
   // dashboard.html is exactly the "missing DOM element" failure mode to guard against. Fail loud
   // to the console rather than throwing out of this IIFE and silently wiring nothing below.
-  var required = { modal: modal, paneLocations: paneLocations, paneQueue: paneQueue,
+  var required = { modal: modal, paneLocations: paneLocations,
     lbeInstructions: lbeInstructions, lbeInput: lbeInput, lbeBtn: lbeBtn, lbeStatus: lbeStatus,
     dock: dock, dockBar: dockBar, dockTabsEl: dockTabsEl, dockPanel: dockPanel, boardTemplate: boardTemplate, mainEl: mainEl };
   var missing = Object.keys(required).filter(function (k) { return !required[k]; });
@@ -68,27 +68,21 @@
   }
 
   // ==================== FAB + modal + sub-tabs ====================
-  fab.addEventListener("click", function () {
+  function openExplorer() {
     modal.hidden = false;
     subtabBtns.forEach(function (b) { b.classList.toggle("is-active", b.getAttribute("data-sub") === "locations"); });
     paneLocations.hidden = false;
-    paneQueue.hidden = true;
     loadScope();
-  });
+  }
+  if (window.location.hash === "#lbe") openExplorer();
+  window.addEventListener("hashchange", function () { if (window.location.hash === "#lbe") openExplorer(); });
   modal.addEventListener("click", function (e) {
-    if (e.target === modal || e.target.hasAttribute("data-close")) modal.hidden = true;
+    if (e.target === modal || e.target.hasAttribute("data-close")) {
+      modal.hidden = true;
+      if (window.location.hash === "#lbe") history.replaceState(null, "", window.location.pathname + window.location.search);
+    }
   });
 
-  var queueLoaded = false;
-  subtabBtns.forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      subtabBtns.forEach(function (b) { b.classList.toggle("is-active", b === btn); });
-      var sub = btn.getAttribute("data-sub");
-      paneLocations.hidden = sub !== "locations";
-      paneQueue.hidden = sub !== "queue";
-      if (sub === "queue" && !queueLoaded) { queueLoaded = true; if (window.QMLoadAdminPanel) window.QMLoadAdminPanel(); }
-    });
-  });
 
   // ==================== Scope (still the same access gate the old drill-down used) ====================
   var scope = null;

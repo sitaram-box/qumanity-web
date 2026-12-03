@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Qumanity — Back Office</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/cosmic.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/office.css') }}" />
+  <link rel="icon" type="image/svg+xml" href="{{ static_versioned('images/logo-qumanity-icon.svg') }}" />
+</head>
+<!-- Back Office (2026-12-03, plan step 5): one desk for every staff role. The sidebar is built
+     from GET /api/office/me (staff_core.roles_for), so a Mentor, a Nayak/Nayika, a Manager and an
+     Agent each see only their own queues; a person with two roles sees both groups. -->
+<body class="qm-cosmic-dashboard of-body">
+  <header class="of-header">
+    <a href="{{ url_for('dashboard') }}" class="of-brand" title="Back to Dashboard">
+      <img src="{{ static_versioned('images/logo-qumanity-icon.svg') }}" alt="" width="32" height="32" />
+      <span>Back Office</span>
+    </a>
+    <div class="of-who">
+      <span class="of-who-name">{{ user_name }}</span>
+      <span class="of-who-roles" id="of-roles"></span>
+    </div>
+    <nav class="of-header-actions">
+      <a href="{{ url_for('dashboard') }}" class="qm-btn qm-btn-ghost">Dashboard</a>
+      <a href="{{ url_for('logout') }}" class="qm-btn qm-btn-ghost">Logout</a>
+    </nav>
+  </header>
+
+  <main class="of-shell" id="of-shell">
+    <nav class="of-nav" id="of-nav" aria-label="Back Office">
+      <p class="qm-dash-empty">Loading…</p>
+    </nav>
+
+    <section class="of-list-pane" aria-label="List">
+      <div class="of-list-head">
+        <h1 class="of-list-title" id="of-list-title">Back Office</h1>
+        <span class="of-list-count" id="of-list-count"></span>
+      </div>
+      <div class="of-list-tools">
+        <input type="search" class="ap-reply-input of-search" id="of-search" placeholder="Search ref, name, place" aria-label="Search this list" />
+        <button type="button" class="qm-btn qm-btn-ghost of-small-btn" id="of-sort" aria-pressed="false">Newest first</button>
+        <button type="button" class="qm-btn qm-btn-ghost of-small-btn" id="of-refresh" title="Refresh" aria-label="Refresh">↻</button>
+      </div>
+      <div class="of-list" id="of-list"></div>
+    </section>
+
+    <section class="of-detail" aria-label="Detail">
+      <button type="button" class="qm-btn qm-btn-ghost of-back" id="of-back">← Back to list</button>
+      <div class="ap-detail of-detail-body" id="of-detail-body">
+        <p class="qm-dash-empty">Select an item from the list.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='js/avatar.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/qmail_format.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/office.js') }}"></script>
+</body>
+</html>
