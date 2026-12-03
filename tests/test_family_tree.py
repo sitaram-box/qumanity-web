@@ -1286,19 +1286,24 @@ login(no_mn_user["private_code"])
 res = client.get("/api/me")
 check("a user who never set a middle name reports an empty string, not null/error", res.get_json()["middle_name"] == "")
 
-# Editing it goes through the SAME council-approval queue as name/email/phone -- never applied
-# immediately, consistent with every other PROFILE_CHANGE_FIELDS entry.
-res = client.post("/api/dashboard/edit-request", json={"middle_name": "Prasad", "reason": "Adding my middle name"})
-check("middle_name edit is queued, not applied immediately (201)", res.status_code == 200 and res.get_json()["status"] == "queued")
+# Add-vs-change rule (2026-12-03): filling in an EMPTY middle name is an add and saves at once;
+# changing it afterwards is a change and waits for a Mentor.
+res = client.post("/api/dashboard/edit-request", json={"middle_name": "Prasad"})
+check("adding a middle name to an empty field saves immediately (200)", res.status_code == 200 and res.get_json()["status"] == "saved")
 res = client.get("/api/me")
-check("the queued middle_name has NOT applied yet", res.get_json()["middle_name"] == "")
+check("the added middle_name is live straight away", res.get_json()["middle_name"] == "Prasad")
+
+res = client.post("/api/dashboard/edit-request", json={"middle_name": "Prasaad", "reason": "Spelling"})
+check("changing an existing middle_name is queued, not applied (200)", res.status_code == 200 and res.get_json()["status"] == "queued")
+res = client.get("/api/me")
+check("the queued middle_name change has NOT applied yet", res.get_json()["middle_name"] == "Prasad")
 
 req_row = raw("SELECT id FROM profile_change_requests WHERE user_id = ? AND status = 'pending' ORDER BY id DESC LIMIT 1", (no_mn_user["user_id"],))
 os.environ["QM_ADMIN_PRIVATE_IDS"] = no_mn_user["private_code"]  # self-approval is fine here -- only exercising the generic apply path, not scope rules (already covered by test_admin_panel_council_scope.py)
 res = client.post(f"/api/admin/profile-changes/{req_row['id']}/decide", json={"approve": True})
 check("admin approval applies the queued middle_name change (200)", res.status_code == 200)
 res = client.get("/api/me")
-check("middle_name now reflects the approved change", res.get_json()["middle_name"] == "Prasad")
+check("middle_name now reflects the approved change", res.get_json()["middle_name"] == "Prasaad")
 del os.environ["QM_ADMIN_PRIVATE_IDS"]
 
 # The claimed founder's naming code must use their OWN users.middle_name (just approved above),
