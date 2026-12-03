@@ -183,6 +183,18 @@ span.qm-help-trigger { display: inline-flex; flex: 0 0 auto; align-items: center
   margin: 0 0 14px;
   color: var(--qm-gold-text);
 }
+/* Edit Profile add-vs-change hints (2026-12-03) */
+.qm-edit-modal .qm-field > span { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.pe-tag { font: 600 0.68rem "Inter", system-ui, sans-serif; font-style: normal; padding: 1px 8px; border-radius: 999px; white-space: nowrap; }
+.pe-tag-add { background: rgba(46, 160, 90, 0.16); color: #2e9a5a; }
+.pe-tag-change { background: rgba(255, 138, 31, 0.18); color: #c26a10; }
+.pe-tag-unverified { background: rgba(201, 150, 12, 0.16); color: #a07a08; }
+.pe-current { display: block; margin-top: 4px; font-size: 0.75rem; color: var(--qm-text-dim); }
+.qm-edit-modal input.pe-input-add { border-color: #2e9a5a; }
+.qm-edit-modal input.pe-input-change { border-color: #ff8a1f; }
+.pe-pending { margin: 4px 0 10px; padding: 8px 10px; border-radius: 10px; background: rgba(139, 123, 255, 0.12); }
+.pe-pending .qm-timeline-note { margin: 0 0 6px; }
+.pe-cancel-pending { padding: 4px 12px; font-size: 0.78rem; }
 
 .qm-wallet-balance {
   font-size: 1.6rem;

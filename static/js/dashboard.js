@@ -1644,47 +1644,145 @@
     }).catch(function (err) { console.error("Failed to load dashboard explorer data", err); });
   }
 
-  // ---- Edit Profile -> queued change request (no auto-apply; see app.py) ----
+  // ---- Edit Profile (2026-12-03): add now, change with approval. The tags, the "Currently:"
+  // line and the reason box are hints only -- POST /api/profile/save (profile_edit_core.py)
+  // decides add vs change from the saved values itself. ----
   var editBtn = document.getElementById("edit-profile-btn");
   var editModal = document.getElementById("edit-profile-modal");
   var editForm = document.getElementById("edit-profile-form");
   var editCancel = document.getElementById("edit-profile-cancel");
   var editError = document.getElementById("edit-profile-error");
   var editSuccess = document.getElementById("edit-profile-success");
+  var editSubmit = document.getElementById("edit-profile-submit");
+  var editReasonWrap = document.getElementById("edit-reason-wrap");
+  var editReasonLabel = document.getElementById("edit-reason-label");
+  var editReason = document.getElementById("edit-reason");
+  var editPending = document.getElementById("edit-pending");
+  var editPendingText = document.getElementById("edit-pending-text");
+  var editPendingCancel = document.getElementById("edit-pending-cancel");
+  var EDIT_LABELS = { name: "name", middle_name: "middle name", email: "email", phone: "phone" };
+  var editInputs = Array.prototype.slice.call(editForm.querySelectorAll("input[data-field]"));
+  var editState = null;
+
+  function peClean(v) { return String(v || "").replace(/\s+/g, " ").trim(); }
+  function peSame(field, a, b) {
+    a = peClean(a); b = peClean(b);
+    if (field === "email") return a.toLowerCase() === b.toLowerCase();
+    if (field === "phone") return a.replace(/\D/g, "") === b.replace(/\D/g, "");
+    return a === b;
+  }
+  function peKind(field, value) {
+    var saved = editState ? editState.values[field] : "";
+    if (peSame(field, saved, value)) return null;
+    return peClean(saved) ? "change" : "add";
+  }
+  function peSetTag(field, text, cls) {
+    var tag = editForm.querySelector('[data-tag-for="' + field + '"]');
+    if (!tag) return;
+    tag.hidden = !text;
+    tag.textContent = text || "";
+    tag.className = "pe-tag" + (cls ? " " + cls : "");
+  }
+
+  function peRefresh() {
+    var changes = [], adds = 0;
+    editInputs.forEach(function (inp) {
+      var field = inp.getAttribute("data-field");
+      var kind = peKind(field, inp.value);
+      var current = editForm.querySelector('[data-current-for="' + field + '"]');
+      if (kind === "add") { adds++; peSetTag(field, "Adding · saves now", "pe-tag-add"); }
+      else if (kind === "change") { changes.push(EDIT_LABELS[field]); peSetTag(field, peClean(inp.value) ? "Changing · needs approval" : "Removing · needs approval", "pe-tag-change"); }
+      else if (editState && (field === "email" || field === "phone") && editState.values[field] && !editState.verified[field]) peSetTag(field, "Unverified", "pe-tag-unverified");
+      else peSetTag(field, "", "");
+      if (current) {
+        current.hidden = kind !== "change";
+        current.textContent = kind === "change" ? "Currently: " + editState.values[field] : "";
+      }
+      inp.classList.toggle("pe-input-add", kind === "add");
+      inp.classList.toggle("pe-input-change", kind === "change");
+    });
+    editReasonWrap.hidden = !changes.length;
+    editReasonLabel.textContent = "Reason for the " + changes.join(" and ") + " change";
+    editSubmit.textContent = changes.length ? (adds ? "Save and send change" : "Send change for approval") : "Save";
+    editSubmit.disabled = !changes.length && !adds;
+  }
+
+  function peRenderPending() {
+    var p = editState && editState.pending;
+    editPending.hidden = !p;
+    if (!p) return;
+    var parts = Object.keys(p.fields).map(function (f) {
+      return (EDIT_LABELS[f] || f) + " → " + (p.fields[f] || "(remove)");
+    });
+    editPendingText.textContent = "Waiting for a Mentor (" + p.ref + "): " + parts.join(", ") + ".";
+  }
+
+  function peApplyState(state) {
+    editState = state;
+    editInputs.forEach(function (inp) { inp.value = state.values[inp.getAttribute("data-field")] || ""; });
+    editReason.value = "";
+    peRenderPending();
+    peRefresh();
+  }
+
+  function peLoad() {
+    return fetch("/api/profile/save")
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || "Could not load your details"); return j; }); })
+      .then(peApplyState)
+      .catch(function (err) { editError.textContent = err.message; editError.hidden = false; });
+  }
+
+  editInputs.forEach(function (inp) { inp.addEventListener("input", peRefresh); });
 
   editBtn.addEventListener("click", function () {
     editError.hidden = true;
     editSuccess.hidden = true;
     editModal.hidden = false;
+    peLoad();
   });
   editCancel.addEventListener("click", function () { editModal.hidden = true; });
+
+  editPendingCancel.addEventListener("click", function () {
+    editError.hidden = true;
+    fetch("/api/profile/save/cancel", { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" })
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || "Could not cancel"); return j; }); })
+      .then(function (j) { peApplyState(j.state); editSuccess.textContent = "Request cancelled."; editSuccess.hidden = false; })
+      .catch(function (err) { editError.textContent = err.message; editError.hidden = false; });
+  });
 
   editForm.addEventListener("submit", function (e) {
     e.preventDefault();
     editError.hidden = true;
     editSuccess.hidden = true;
-
-    fetch("/api/dashboard/edit-request", {
+    var body = { reason: editReason.value.trim() };
+    // Only fields that differ from what's saved are sent -- an untouched field is never a request.
+    editInputs.forEach(function (inp) {
+      var field = inp.getAttribute("data-field");
+      if (peKind(field, inp.value)) body[field] = inp.value.trim();
+    });
+    editSubmit.disabled = true;
+    fetch("/api/profile/save", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        name: document.getElementById("edit-name").value.trim(),
-        middle_name: document.getElementById("edit-middle-name").value.trim(),
-        email: document.getElementById("edit-email").value.trim(),
-        phone: document.getElementById("edit-phone").value.trim(),
-        reason: document.getElementById("edit-reason").value.trim(),
-      }),
+      body: JSON.stringify(body),
     })
       .then(function (res) {
-        return res.json().then(function (body) { return { ok: res.ok, body: body }; });
+        return res.json().then(function (j) { return { ok: res.ok, body: j }; });
       })
       .then(function (result) {
-        if (!result.ok) throw new Error(result.body.error || "Could not queue request");
+        if (!result.ok) throw new Error(result.body.error || "Could not save");
+        var r = result.body, msg = [];
+        if (r.saved.length) msg.push("Saved: " + r.saved.map(function (f) { return EDIT_LABELS[f]; }).join(", ") + ".");
+        if (r.queued.length) msg.push("Sent for approval (" + r.ref + "): " + r.queued.map(function (f) { return EDIT_LABELS[f]; }).join(", ") + ". Your current details keep working until then.");
+        peApplyState(r.state);
+        editSuccess.textContent = msg.join(" ");
         editSuccess.hidden = false;
+        if (window.QumanityChecklist && window.QumanityChecklist.refresh) window.QumanityChecklist.refresh();
       })
       .catch(function (err) {
         editError.textContent = err.message;
         editError.hidden = false;
+        peRefresh();
       });
   });
 

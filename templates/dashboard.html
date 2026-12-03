@@ -1382,21 +1382,28 @@
     </div>
   </div>
 
+  <!-- Edit Profile (2026-12-03, owner decisions 1-4): adding a missing value saves now; changing or
+       clearing a saved one goes to a Mentor. Tags and the reason box are only hints -- the server
+       (POST /api/profile/save, profile_edit_core.py) re-derives add vs change from saved values. -->
   <div class="qm-gate-message qm-edit-modal" id="edit-profile-modal" hidden>
     <h3>Edit Profile</h3>
-    <form id="edit-profile-form" class="qm-form">
-      <label class="qm-field"><span>Name</span><input type="text" id="edit-name" value="{{ profile.name }}" /></label>
-      <label class="qm-field"><span>Middle Name <small class="pv-hint">optional</small></span><input type="text" id="edit-middle-name" value="{{ profile.middle_name }}" /></label>
-      <label class="qm-field"><span>Email</span><input type="email" id="edit-email" value="{{ profile.email or '' }}" /></label>
-      <label class="qm-field"><span>Phone</span><input type="text" id="edit-phone" placeholder="+91-XXXXXXXXXX" /></label>
-      <label class="qm-field"><span>Reason for change</span><input type="text" id="edit-reason" required /></label>
-      <p class="qm-timeline-note">Changes will be sent for approval. Approval requires committee review.</p>
+    <form id="edit-profile-form" class="qm-form" novalidate>
+      <label class="qm-field"><span>Name <em class="pe-tag" data-tag-for="name" hidden></em></span><input type="text" id="edit-name" value="{{ profile.name }}" data-field="name" maxlength="120" /><small class="pe-current" data-current-for="name" hidden></small></label>
+      <label class="qm-field"><span>Middle Name <small class="pv-hint">optional</small> <em class="pe-tag" data-tag-for="middle_name" hidden></em></span><input type="text" id="edit-middle-name" value="{{ profile.middle_name or '' }}" data-field="middle_name" maxlength="60" /><small class="pe-current" data-current-for="middle_name" hidden></small></label>
+      <label class="qm-field"><span>Email <em class="pe-tag" data-tag-for="email" hidden></em></span><input type="email" id="edit-email" value="{{ profile.email or '' }}" data-field="email" maxlength="200" autocomplete="email" /><small class="pe-current" data-current-for="email" hidden></small></label>
+      <label class="qm-field"><span>Phone <em class="pe-tag" data-tag-for="phone" hidden></em></span><input type="tel" id="edit-phone" value="{{ profile.phone or '' }}" placeholder="+91 98765 43210" data-field="phone" maxlength="30" autocomplete="tel" /><small class="pe-current" data-current-for="phone" hidden></small></label>
+      <div class="pe-pending" id="edit-pending" hidden>
+        <p class="qm-timeline-note" id="edit-pending-text"></p>
+        <button type="button" class="qm-btn qm-btn-ghost pe-cancel-pending" id="edit-pending-cancel">Cancel request</button>
+      </div>
+      <label class="qm-field" id="edit-reason-wrap" hidden><span id="edit-reason-label">Reason for the change</span><input type="text" id="edit-reason" maxlength="500" /></label>
+      <p class="qm-timeline-note" id="edit-profile-hint">Adding a missing detail saves straight away. Changing one you already saved is checked by a Mentor first.</p>
       <div class="qm-summary-actions">
         <button type="button" class="qm-btn qm-btn-ghost" id="edit-profile-cancel">Cancel</button>
-        <button type="submit" class="qm-btn qm-btn-primary">Submit for Approval →</button>
+        <button type="submit" class="qm-btn qm-btn-primary" id="edit-profile-submit">Save</button>
       </div>
       <p class="qm-summary-error" id="edit-profile-error" hidden></p>
-      <p class="qm-timeline-note" id="edit-profile-success" hidden>Request queued for review.</p>
+      <p class="qm-timeline-note pe-success" id="edit-profile-success" hidden></p>
     </form>
   </div>
 

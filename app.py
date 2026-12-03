@@ -49,6 +49,7 @@ import id_generator
 import scripts.migrate_to_dob_ids as migrate_to_dob_ids  # reused by api_admin_run_dob_migration() below
 import scripts.rename_migrated_folders as rename_migrated_folders  # reused by api_admin_rename_migrated_folders() below
 import identity_core
+import profile_edit_core
 import kundali_analyser
 import local_area_core
 import location_i18n_core
@@ -158,6 +159,9 @@ def _ensure_user_columns():
         # see id_generator.country_digit_for(). Listed here too, as every other users-table column
         # is, so a database that skipped migration 047 still boots with this column present.
         ("dob_id_country_digit", "TEXT"),
+        # Verified contact (2026-12-03, migrations/058_profile_add_vs_change.py): NULL = unverified.
+        # A newly added email/phone saves at once but stays unverified -- see profile_edit_core.py.
+        ("email_verified_at", "TEXT"), ("phone_verified_at", "TEXT"),
     ):
         if col not in cols:
             conn.execute(f"ALTER TABLE users ADD COLUMN {col} {ddl}")
@@ -5026,15 +5030,27 @@ def _ensure_profile_change_table(conn):
         created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)""")
     conn.commit()
     identity_core.ensure_tables(conn)
+    # 2026-12-03 (migrations/058): old vs new values, the PC-000123 reference and the Mentor's
+    # decision note -- see profile_edit_core.py.
+    cols = {r["name"] for r in conn.execute("PRAGMA table_info(profile_change_requests)")}
+    for col in ("old_values_json", "ref", "decision_note"):
+        if col not in cols:
+            conn.execute(f"ALTER TABLE profile_change_requests ADD COLUMN {col} TEXT")
+    conn.commit()
 
 
 @app.route("/api/dashboard/edit-request", methods=["POST"])
 @login_required
 def api_dashboard_edit_request():
-    """Queues a profile-change request for a council to review. Name/email/phone were already
-    self-service in the older Edit Profile modal; dob/tob/birth & present location are "foundational"
-    per the founder's rule and need a council decision (api_admin_decide_change) before they apply.
-    Also still written into the user's real folder as a durable record, as before."""
+    """LEGACY route, kept for older clients (the phone app). Name/middle name/email/phone now go
+    through profile_edit_core's add-vs-change rule (2026-12-03) exactly like /api/profile/save:
+    adding a missing value saves at once, changing one queues a PC- ticket for a Mentor. Unlike
+    /api/profile/save, a BLANK contact field here means "leave it alone" (older clients send every
+    field, blank when untouched) -- clearing a value is only possible through /api/profile/save.
+
+    dob/tob/birth & present location are "foundational" per the founder's rule and still queue as
+    their own ticket for a decision (api_admin_profile_decide) before they apply, written into the
+    user's real folder as a durable record, as before."""
     data = request.get_json(force=True) or {}
     conn = get_db()
     user = conn.execute("SELECT * FROM users WHERE id = ?", (session["user_id"],)).fetchone()
@@ -5045,8 +5061,9 @@ def api_dashboard_edit_request():
         conn.close()
         return jsonify({"error": "Not found"}), 404
 
-    fields = {k: data.get(k) for k in PROFILE_CHANGE_FIELDS if data.get(k) not in (None, "")}
-    if not fields:
+    contact = {k: data.get(k) for k in profile_edit_core.CONTACT_FIELDS if str(data.get(k) or "").strip()}
+    fields = {k: data.get(k) for k in FOUNDATIONAL_FIELDS if data.get(k) not in (None, "")}
+    if not contact and not fields:
         conn.close()
         return jsonify({"error": "Nothing to change"}), 400
 
@@ -5060,20 +5077,78 @@ def api_dashboard_edit_request():
             return jsonify({"error": reason}), 400
 
     _ensure_profile_change_table(conn)
-    conn.execute("INSERT INTO profile_change_requests (user_id, fields_json, reason, cycle_id) VALUES (?, ?, ?, ?)",
-                 (session["user_id"], json.dumps(fields), data.get("reason", ""), cycle_middleware.get_active_cycle_id(conn)))
-    conn.commit()
+    cycle_id = cycle_middleware.get_active_cycle_id(conn)
+    result = {"saved": [], "queued": [], "ref": None}
+    if contact:
+        try:
+            result = profile_edit_core.save(conn, session["user_id"], {**contact, "reason": data.get("reason", "")}, cycle_id)
+        except profile_edit_core.ProfileEditError as e:
+            # Unchanged contact fields alongside a real foundational change are fine.
+            if not (fields and str(e) == "Nothing to change"):
+                conn.close()
+                return jsonify({"error": str(e)}), 400
 
-    birth_location = json.loads(user["birth_location_json"])
-    location_dir = folder_connector.resolve_location_dir(birth_location)
-    if location_dir is not None:
-        user_dir = folder_connector.create_user_folder(location_dir, "BORN_HERE", zodiac["sun_element"], user["private_id"])
-        folder_connector.save_change_request(user_dir, {
-            "requested_by": user["private_id"], "fields": fields, "reason": data.get("reason", ""),
-            "requested_at": dt.datetime.utcnow().isoformat() + "Z",
-        })
+    if fields:
+        conn.execute("INSERT INTO profile_change_requests (user_id, fields_json, reason, cycle_id) VALUES (?, ?, ?, ?)",
+                     (session["user_id"], json.dumps(fields), data.get("reason", ""), cycle_id))
+        conn.commit()
+
+    recorded = dict(fields)
+    if result["queued"]:
+        recorded.update({k: contact.get(k) for k in result["queued"]})
+    if recorded:
+        birth_location = json.loads(user["birth_location_json"])
+        location_dir = folder_connector.resolve_location_dir(birth_location)
+        if location_dir is not None:
+            user_dir = folder_connector.create_user_folder(location_dir, "BORN_HERE", zodiac["sun_element"], user["private_id"])
+            folder_connector.save_change_request(user_dir, {
+                "requested_by": user["private_id"], "fields": recorded, "reason": data.get("reason", ""),
+                "requested_at": dt.datetime.utcnow().isoformat() + "Z",
+            })
     conn.close()
-    return jsonify({"status": "queued"})
+    return jsonify({
+        "status": "queued" if (fields or result["queued"]) else "saved",
+        "saved": result["saved"], "queued": result["queued"], "ref": result["ref"],
+    })
+
+
+@app.route("/api/profile/save", methods=["GET", "POST"])
+@login_required
+def api_profile_save():
+    """Edit Profile (2026-12-03, owner decisions 1-4): GET = saved values, verified flags and the
+    pending change; POST {name, middle_name, email, phone, reason} applies the add-vs-change rule
+    (profile_edit_core.py). A field left out of the body is untouched; a field sent as "" is a
+    request to clear it, which counts as a change. Response: {saved: [...], queued: [...],
+    ref: "PC-000123" | null, state: {...}}."""
+    conn = get_db()
+    try:
+        _ensure_profile_change_table(conn)
+        if request.method == "GET":
+            return jsonify(profile_edit_core.state(conn, session["user_id"]))
+        data = request.get_json(silent=True) or {}
+        submitted = {k: data[k] for k in profile_edit_core.CONTACT_FIELDS if k in data}
+        submitted["reason"] = data.get("reason", "")
+        try:
+            result = profile_edit_core.save(conn, session["user_id"], submitted, cycle_middleware.get_active_cycle_id(conn))
+        except profile_edit_core.ProfileEditError as e:
+            return jsonify({"error": str(e)}), 400
+        return jsonify(result)
+    finally:
+        conn.close()
+
+
+@app.route("/api/profile/save/cancel", methods=["POST"])
+@login_required
+def api_profile_save_cancel():
+    """Withdraws the member's own pending name/email/phone change (status 'cancelled')."""
+    conn = get_db()
+    try:
+        _ensure_profile_change_table(conn)
+        if not profile_edit_core.cancel_pending(conn, session["user_id"]):
+            return jsonify({"error": "No change is waiting for approval"}), 404
+        return jsonify({"status": "cancelled", "state": profile_edit_core.state(conn, session["user_id"])})
+    finally:
+        conn.close()
 
 
 @app.route("/api/dashboard/identity-request", methods=["POST"])
@@ -5254,7 +5329,9 @@ def api_admin_profile_decide(request_id):
     scope = _is_admin_panel_user()
     if not scope:
         return jsonify({"error": "Admin only"}), 403
-    approve = bool((request.get_json(silent=True) or {}).get("approve"))
+    body = request.get_json(silent=True) or {}
+    approve = bool(body.get("approve"))
+    decision_note = str(body.get("note") or "").strip()[:500] or None
     conn = get_db()
     _ensure_profile_change_table(conn)
     row = conn.execute("SELECT * FROM profile_change_requests WHERE id = ? AND status = 'pending'", (request_id,)).fetchone()
@@ -5281,9 +5358,17 @@ def api_admin_profile_decide(request_id):
             if not ok:
                 conn.close()
                 return jsonify({"error": reason}), 400
+        # 2026-12-03: a name/email/phone change is refused (left pending) if the member's saved
+        # value moved since they asked, or a requested email/phone now belongs to someone else.
+        if row["request_type"] == "edit":
+            try:
+                profile_edit_core.check_approvable(conn, row)
+            except profile_edit_core.ProfileEditError as e:
+                conn.close()
+                return jsonify({"error": str(e)}), 409
 
-    conn.execute("UPDATE profile_change_requests SET status = ?, decided_by = ?, decided_at = CURRENT_TIMESTAMP WHERE id = ?",
-                 ("approved" if approve else "rejected", session["user_id"], request_id))
+    conn.execute("UPDATE profile_change_requests SET status = ?, decided_by = ?, decided_at = CURRENT_TIMESTAMP, decision_note = ? WHERE id = ?",
+                 ("approved" if approve else "rejected", session["user_id"], decision_note, request_id))
     if approve:
         fields = json.loads(row["fields_json"])
         old_user = conn.execute("SELECT birth_location_json FROM users WHERE id = ?", (row["user_id"],)).fetchone()
@@ -5311,6 +5396,10 @@ def api_admin_profile_decide(request_id):
             # member originally registered -- see migrations/031_religion_belief.py.
             sets.append("religion_locked_at = ?")
             args.append(dt.datetime.utcnow().isoformat() + "Z")
+        for contact in ("email", "phone"):
+            if contact in fields:
+                # A changed email/phone is a new, unconfirmed address (profile_edit_core.py).
+                sets.append(f"{contact}_verified_at = NULL")
         if sets:
             args.append(row["user_id"])
             conn.execute(f"UPDATE users SET {', '.join(sets)} WHERE id = ?", args)
