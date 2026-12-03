@@ -2343,7 +2343,7 @@
     var apItemsCache = [];
 
     function apSourceLabel(source) {
-      return { report: "Citizen Report", id_recovery: "ID Recovery", query: "Query", council: "Council Queue", identity: "Identity Request", account_recovery: "Account Recovery" }[source] || source;
+      return { report: "Citizen Report", id_recovery: "ID Recovery", query: "Query", council: "Council Queue", identity: "Identity Request", account_recovery: "Account Recovery", profile_change: "Profile Change" }[source] || source;
     }
 
     function apRenderList() {
@@ -2361,7 +2361,7 @@
         row.type = "button";
         row.appendChild(apEl("span", "ap-badge ap-badge-" + it.status, it.status));
         row.appendChild(apEl("div", "ap-row-title", it.title || "(no subject)"));
-        var metaText = apSourceLabel(it.source) + " · " + (it.author || "Unknown") + (it.location ? " · " + it.location : "") + " · " + apAgo(it.created_at);
+        var metaText = (it.ref ? it.ref + " · " : "") + apSourceLabel(it.source) + " · " + (it.author || "Unknown") + (it.location ? " · " + it.location : "") + " · " + apAgo(it.created_at);
         if (it.source === "account_recovery") {
           // Part 4.1 asks the ticket LIST, not only the detail view, to show DOB and contact
           // method -- appended here rather than widening every other source's own meta line.
@@ -2398,6 +2398,77 @@
       else if (item.source === "query") apOpenQuery(item.id);
       else if (item.source === "council") apOpenCouncil(item.id);
       else if (item.source === "account_recovery") apOpenAccountRecovery(item.id);
+      else if (item.source === "profile_change" || item.source === "identity") apOpenProfileChange(item.id);
+    }
+
+    // Profile Changes (2026-12-03) -- and the Identity filter's tickets, which share the same
+    // table and decide route but had no detail pane until now. Old vs new per field, reason,
+    // proof attachments, a stale warning, then Approve / Reject with an optional note.
+    function apOpenProfileChange(id) {
+      fetch("/api/admin/profile-changes/" + id)
+        .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || "Could not load"); return j; }); })
+        .then(function (t) {
+          apDetail.innerHTML = "";
+          apDetail.appendChild(apEl("h3", "ap-detail-title", (t.ref ? t.ref + " · " : "") + t.title));
+          var who = [t.member.name || "Unknown"];
+          if (t.member.public_id) who.push("Public ID " + String(t.member.public_id).replace(/(\d{4})(?=\d)/g, "$1 "));
+          if (t.member.location) who.push(t.member.location);
+          apDetail.appendChild(apEl("p", "ap-detail-meta", who.join(" · ")));
+          apDetail.appendChild(apEl("p", "ap-detail-meta", "Submitted " + apAgo(t.created_at) + " · status: " + t.status));
+
+          var table = apEl("table", "ap-diff");
+          var head = apEl("tr");
+          var hasWas = t.rows.some(function (r) { return r.was !== null; });
+          ["Field", hasWas ? "When asked" : "Current", "Requested"].forEach(function (h) { head.appendChild(apEl("th", null, h)); });
+          table.appendChild(head);
+          t.rows.forEach(function (r) {
+            var tr = apEl("tr");
+            tr.appendChild(apEl("td", null, r.label));
+            tr.appendChild(apEl("td", "ap-diff-old", (hasWas ? r.was : r.current) || "(empty)"));
+            tr.appendChild(apEl("td", "ap-diff-new", r.requested || "(remove)"));
+            table.appendChild(tr);
+          });
+          var wrap = apEl("div", "ap-diff-wrap");
+          wrap.appendChild(table);
+          apDetail.appendChild(wrap);
+
+          if (t.stale.length) {
+            apDetail.appendChild(apEl("p", "ap-diff-stale", "The member's " + t.stale.join(", ").toLowerCase() + " changed after this request. Approving is blocked; reject and ask them to send it again."));
+          }
+          apDetail.appendChild(apEl("p", "ap-detail-body", "Reason: " + (t.reason || "(none given)")));
+          (t.attachments || []).forEach(function (a) {
+            var link = apEl("a", "ap-attachment-link", "📎 " + (a.filename || "attachment"));
+            link.href = "/api/admin/profile-changes/" + t.id + "/attachments/" + a.id;
+            apDetail.appendChild(link);
+          });
+          if (t.status !== "pending") {
+            if (t.decision_note) apDetail.appendChild(apEl("p", "ap-detail-meta", "Note: " + t.decision_note));
+            return;
+          }
+          var actions = apEl("div", "ap-actions");
+          var note = document.createElement("input");
+          note.type = "text"; note.placeholder = "Note (optional)"; note.className = "ap-reply-input"; note.maxLength = 500;
+          var rejectBtn = apEl("button", "qm-btn qm-btn-ghost", "Reject");
+          var approveBtn = apEl("button", "qm-btn qm-btn-primary", "Approve");
+          rejectBtn.type = approveBtn.type = "button";
+          approveBtn.disabled = t.stale.length > 0;
+          function decide(approve) {
+            rejectBtn.disabled = approveBtn.disabled = true;
+            apApi("/api/admin/profile-changes/" + id + "/decide", { approve: approve, note: note.value.trim() })
+              .then(function () { apLoadFeed(); apOpenProfileChange(id); })
+              .catch(function (e) {
+                rejectBtn.disabled = false; approveBtn.disabled = t.stale.length > 0;
+                var err = apDetail.querySelector(".ap-diff-stale.is-error") || apEl("p", "ap-diff-stale is-error");
+                err.textContent = e.message;
+                apDetail.appendChild(err);
+              });
+          }
+          rejectBtn.addEventListener("click", function () { decide(false); });
+          approveBtn.addEventListener("click", function () { decide(true); });
+          actions.appendChild(note); actions.appendChild(rejectBtn); actions.appendChild(approveBtn);
+          apDetail.appendChild(actions);
+        })
+        .catch(function (e) { apDetail.innerHTML = ""; apDetail.appendChild(apEl("p", "qm-dash-empty", e.message)); });
     }
 
     function apOpenReport(id) {

@@ -4010,6 +4010,7 @@ def _admin_panel_feed_global():
             "WHERE status != 'closed' ORDER BY created_at DESC"
         ).fetchall()
         identity_rows = _identity_ticket_rows(conn)
+        profile_rows = _profile_edit_ticket_rows(conn)
     finally:
         conn.close()
 
@@ -4064,8 +4065,31 @@ def _admin_panel_feed_global():
             "location": f"{idn['location_level'].capitalize()} {idn['location_id']}" if idn["location_level"] else None,
             "created_at": idn["created_at"],
         })
+    for pc in profile_rows:
+        try:
+            changed = list(json.loads(pc["fields_json"] or "{}"))
+        except ValueError:
+            changed = []
+        items.append({
+            "source": "profile_change", "id": pc["id"], "status": pc["status"],
+            "ref": pc["ref"] or profile_edit_core.ref_for(pc["id"]),
+            "title": "Profile change: " + (", ".join(_PROFILE_CHANGE_LABELS.get(f, f) for f in changed) or "—"),
+            "author": pc["name"], "location": None, "created_at": pc["created_at"],
+        })
     items.sort(key=lambda it: it["created_at"] or "", reverse=True)
     return jsonify({"items": items})
+
+
+def _profile_edit_ticket_rows(conn):
+    """Pending self-service 'edit' tickets (name/email/phone changes, and legacy edits that also
+    carry dob/tob/locations). Global feed only -- owner decision 4 (2026-12-03): Mentors approve
+    these, never a village council, matching api_admin_profile_decide's existing boundary."""
+    _ensure_profile_change_table(conn)
+    return conn.execute(
+        """SELECT r.id, r.ref, r.fields_json, r.status, r.created_at, u.name
+           FROM profile_change_requests r JOIN users u ON u.id = r.user_id
+           WHERE r.status = 'pending' AND r.request_type = 'edit' ORDER BY r.created_at DESC"""
+    ).fetchall()
 
 
 def _admin_panel_feed_location(level, location_id):
@@ -5205,6 +5229,93 @@ def api_dashboard_identity_request():
 
     conn.close()
     return jsonify({"status": "queued", "request_id": request_id})
+
+
+_PROFILE_CHANGE_LABELS = {
+    "name": "Name", "middle_name": "Middle name", "email": "Email", "phone": "Phone",
+    "dob": "Date of birth", "tob": "Time of birth", "birth_location": "Birth location",
+    "present_location": "Present location", "religion_belief": "Spiritual path",
+    "private_id_9digit": "Private ID",
+}
+
+
+def _profile_change_value_display(field, value):
+    if value in (None, ""):
+        return ""
+    if field in ("birth_location", "present_location"):
+        if isinstance(value, str):
+            try:
+                value = json.loads(value)
+            except ValueError:
+                return value
+        return _location_display(value) if isinstance(value, dict) else str(value)
+    if field == "private_id_9digit":
+        return "A new Private ID will be issued" if value == PRIVATE_CODE_REGENERATE_SENTINEL else "••••••••"
+    return str(value)
+
+
+def _profile_change_scope_ok(scope, row) -> bool:
+    """Same boundary as the list and the decide route: global Admin sees all; a village council
+    head only their own village's non-'edit' tickets."""
+    return bool(scope) and (
+        scope["scope"] == "global"
+        or (row["request_type"] != "edit" and row["location_level"] == scope["level"]
+            and row["location_id"] == scope["location_id"])
+    )
+
+
+@app.route("/api/admin/profile-changes/<int:request_id>")
+@login_required
+def api_admin_profile_change_detail(request_id):
+    """One ticket for the Admin Queue's Profile Changes / Identity detail pane (2026-12-03): each
+    requested field with its value when asked (old_values_json; else today's value for legacy
+    tickets), today's saved value and the requested one, plus the member, reason, attachments and
+    any stale fields. 404 (never 403) outside the caller's scope, like every council-scoped route."""
+    scope = _is_admin_panel_user()
+    if not scope:
+        return jsonify({"error": "Admin only"}), 403
+    conn = get_db()
+    try:
+        _ensure_profile_change_table(conn)
+        row = conn.execute("SELECT * FROM profile_change_requests WHERE id = ?", (request_id,)).fetchone()
+        if not row or not _profile_change_scope_ok(scope, row):
+            return jsonify({"error": "Request not found"}), 404
+        user = conn.execute("SELECT * FROM users WHERE id = ?", (row["user_id"],)).fetchone()
+        fields = json.loads(row["fields_json"] or "{}")
+        olds = json.loads(row["old_values_json"] or "{}") if row["old_values_json"] else None
+        column = {"birth_location": "birth_location_json", "present_location": "present_location_json"}
+        rows = []
+        for field, requested in fields.items():
+            col = column.get(field, field)
+            current = user[col] if user and col in user.keys() else None
+            if field == "private_id_9digit":
+                current = "••••••••"
+            rows.append({
+                "field": field, "label": _PROFILE_CHANGE_LABELS.get(field, field),
+                "was": _profile_change_value_display(field, olds.get(field)) if olds is not None else None,
+                "current": _profile_change_value_display(field, current),
+                "requested": _profile_change_value_display(field, requested),
+            })
+        present = json.loads(user["present_location_json"] or "{}") if user else {}
+        stale = profile_edit_core.stale_fields(conn, row) if row["request_type"] == "edit" else []
+        return jsonify({
+            "id": row["id"],
+            "ref": row["ref"] or (profile_edit_core.ref_for(row["id"]) if row["request_type"] == "edit" else None),
+            "request_type": row["request_type"],
+            "title": "Profile change" if row["request_type"] == "edit" else _IDENTITY_TICKET_LABELS.get(row["request_type"], row["request_type"]),
+            "status": row["status"], "reason": row["reason"], "created_at": row["created_at"],
+            "decision_note": row["decision_note"],
+            "member": {
+                "name": user["name"] if user else None,
+                "public_id": user["public_id_12"] if user and "public_id_12" in user.keys() else None,
+                "location": _location_display(present) if present else None,
+            },
+            "rows": rows,
+            "stale": [_PROFILE_CHANGE_LABELS.get(f, f) for f in stale],
+            "attachments": identity_core.attachments_for(conn, row["id"]),
+        })
+    finally:
+        conn.close()
 
 
 @app.route("/api/admin/profile-changes/<int:request_id>/attachments/<int:attachment_id>")

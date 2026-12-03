@@ -1257,6 +1257,13 @@ span.qm-help-trigger { display: inline-flex; flex: 0 0 auto; align-items: center
 .ap-badge-open, .ap-badge-pending { background: rgba(255, 138, 31, 0.16); color: #B8860B; }
 .ap-badge-answered, .ap-badge-matched, .ap-badge-in_progress { background: rgba(139, 123, 255, 0.16); color: #5a4bcf; }
 .ap-badge-escalated { background: rgba(220, 70, 70, 0.14); color: #c0392b; }
+.ap-diff-wrap { overflow-x: auto; margin: 10px 0; }
+.ap-diff { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+.ap-diff th, .ap-diff td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--qm-border); color: var(--qm-text); vertical-align: top; overflow-wrap: anywhere; }
+.ap-diff th { font-weight: 600; color: var(--qm-text-dim); font-size: 0.75rem; }
+.ap-diff-old { color: #c0392b !important; }
+.ap-diff-new { color: #2e9a5a !important; font-weight: 600; }
+.ap-diff-stale { margin: 8px 0; padding: 8px 10px; border-radius: 8px; background: rgba(220, 70, 70, 0.12); color: #c0392b; font-size: 0.84rem; }
 .ap-attachment-link { display: block; margin: 6px 0; font-size: 0.82rem; color: var(--qm-gold-text); text-decoration: none; }
 .ap-attachment-link:hover { text-decoration: underline; }
 @media (max-width: 760px) {
