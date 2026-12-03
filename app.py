@@ -50,6 +50,7 @@ import scripts.migrate_to_dob_ids as migrate_to_dob_ids  # reused by api_admin_r
 import scripts.rename_migrated_folders as rename_migrated_folders  # reused by api_admin_rename_migrated_folders() below
 import identity_core
 import profile_edit_core
+import staff_core
 import kundali_analyser
 import local_area_core
 import location_i18n_core
@@ -325,6 +326,80 @@ def _touch_presence(response):
             conn.close()
         except Exception as e:
             print(f"[chat_core] presence touch failed for user_id={uid}: {e}")
+    return response
+
+
+# ---- Staff audit log (2026-12-03, Back Office step 4) ----
+# Every successful staff write below is recorded in staff_actions (staff_core.py) after it
+# answers 2xx: who, in which role, what, on which item, and the request body minus anything
+# secret-looking. One table here instead of a call in each route, so a staff route added to this
+# map later is covered without touching its body. Routes that know the before/after values log
+# richer rows themselves and are NOT listed (api_admin_profile_decide, the staff-role routes).
+# Value: (target_type, action) -- action is a string, or a function of the JSON body.
+
+def _audit_decision(body):
+    d = str(body.get("decision") or body.get("status") or "").lower()
+    if d.startswith("approv") or d == "accept":
+        return "approve"
+    if d.startswith("reject") or d.startswith("deny") or d == "decline":
+        return "reject"
+    return d or "decide"
+
+
+_AUDITED_ENDPOINTS = {
+    "api_admin_account_decide": ("account_id_request", lambda b: "approve" if b.get("approve") else "reject"),
+    "api_recover_id_decide": ("id_recovery", _audit_decision),
+    "api_recover_id_reveal": ("id_recovery", "reveal"),
+    "api_account_recovery_verify": ("account_recovery", "verify"),
+    "api_account_recovery_reveal": ("account_recovery", "reveal"),
+    "api_account_recovery_generate_pin": ("account_recovery", "reset_pin"),
+    "api_admin_query_reply": ("query", "reply"),
+    "api_admin_query_close": ("query", "close"),
+    "api_admin_panel_council_reply": ("council_message", "reply"),
+    "api_admin_panel_council_close": ("council_message", "close"),
+    "api_admin_review_approve": ("logout_review", lambda b: "approve" if b.get("approved", True) else "reject"),
+    "api_admin_election_approve": ("nomination", "approve"),
+    "api_admin_election_reject": ("nomination", "reject"),
+    "api_local_areas_decide_request": ("local_area_move", _audit_decision),
+    "api_report_update": ("report", "reply"),
+    "api_report_escalate": ("report", "escalate"),
+    "api_agent_case_assign": ("case", "assign"),
+    "api_agent_case_status": ("case", "status"),
+    "api_agent_case_message": ("case", "reply"),
+    "api_agent_case_resolve": ("case", "resolve"),
+    "api_admin_q_card_mark_paid": ("q_card", "mark_paid"),
+    "api_admin_q_card_mark_free": ("q_card", "mark_free"),
+    "api_admin_q_card_mark_delivered": ("q_card", "mark_delivered"),
+    "api_admin_q_card_revoke": ("q_card", "revoke"),
+    "api_admin_q_card_replace": ("q_card", "replace"),
+}
+
+
+def _actor_role(conn, user_id):
+    user = conn.execute("SELECT * FROM users WHERE id = ?", (user_id,)).fetchone()
+    return staff_core.primary_role(staff_core.roles_for(conn, user))
+
+
+@app.after_request
+def _staff_audit(response):
+    spec = _AUDITED_ENDPOINTS.get(request.endpoint or "")
+    uid = session.get("user_id")
+    if not spec or uid is None or request.method != "POST" or not (200 <= response.status_code < 300):
+        return response
+    try:
+        target_type, action = spec
+        body = request.get_json(silent=True) or {}
+        if callable(action):
+            action = action(body)
+        target_id = next(iter((request.view_args or {}).values()), None)
+        conn = get_db()
+        try:
+            staff_core.log_action(conn, uid, _actor_role(conn, uid), action, target_type, target_id,
+                                  after=body or None)
+        finally:
+            conn.close()
+    except Exception as e:
+        print(f"[staff_core] audit hook failed for {request.endpoint}: {e}")
     return response
 
 
@@ -5535,10 +5610,151 @@ def api_admin_profile_decide(request_id):
                 _move_location_element_counts(conn, old_birth_location, old_zodiac["sun_element"], new_birth_location, new_element)
             if "birth_location" in fields:
                 _move_born_here_folder(conn, row["user_id"], old_birth_location, new_birth_location, new_element)
+    # Audit (2026-12-03): the saved values when the member asked vs what they asked for.
+    requested = json.loads(row["fields_json"] or "{}")
+    was = json.loads(row["old_values_json"]) if row["old_values_json"] else None
+    staff_core.log_action(
+        conn, session["user_id"], _actor_role(conn, session["user_id"]), "approve" if approve else "reject",
+        "profile_change", request_id, target_ref=row["ref"], location_id=row["location_id"],
+        before=was, after=requested, note=decision_note, commit=False,
+    )
     conn.commit()
     conn.close()
     return jsonify({"status": "ok"})
 
+
+
+# ---- Staff roles (2026-12-03, Back Office step 4) ----
+# roles_for() is the one answer to "what is this person in the Back Office" -- see staff_core.py.
+# Only a Mentor (a founder in QM_ADMIN_PRIVATE_IDS) can see the staff list and audit log, or grant
+# and revoke the Manager role. Nothing here changes any existing permission check yet.
+
+_STAFF_LEVELS = ("continent", "country", "zone", "state", "district", "tehsil", "village")
+
+
+def _current_staff_user(conn):
+    user = _current_user_row(conn)
+    return user, staff_core.roles_for(conn, user)
+
+
+@app.route("/api/staff/me")
+@login_required
+def api_staff_me():
+    conn = get_db()
+    try:
+        user, roles = _current_staff_user(conn)
+    finally:
+        conn.close()
+    for r in roles:
+        r["label"] = r.get("title") if r["role"] == "council" else staff_core.ROLE_LABELS.get(r["role"], r["role"])
+    return jsonify({"roles": roles, "primary": staff_core.primary_role(roles)})
+
+
+def _staff_location(raw):
+    """A typed Location ID -> (level, id, name), or raises StaffError. Same resolver the Location
+    Board Explorer uses, so only real ids pass."""
+    raw = str(raw or "").strip()
+    if not raw:
+        raise staff_core.StaffError("Enter the Location ID this Manager looks after")
+    resolved = _resolve_location_id(raw)
+    if not resolved or resolved["level"] not in _STAFF_LEVELS:
+        raise staff_core.StaffError(f"No location found for \"{raw}\"")
+    level = resolved["level"]
+    node = resolved["chain"].get(level) or {}
+    return level, node.get("id") or raw, node.get("name")
+
+
+def _staff_person(conn, public_id):
+    target_id = social_core.resolve_public_id(conn, public_id)
+    if not target_id:
+        raise staff_core.StaffError("No member found with that Public ID")
+    row = conn.execute("SELECT id, name, public_id_12, is_removed FROM users WHERE id = ?", (target_id,)).fetchone()
+    if not row or row["is_removed"]:
+        raise staff_core.StaffError("No member found with that Public ID")
+    return row
+
+
+@app.route("/api/admin/staff")
+@login_required
+def api_admin_staff():
+    if not _is_admin():
+        return jsonify({"error": "Mentors only"}), 403
+    conn = get_db()
+    try:
+        founders = []
+        ids = staff_core.founder_private_ids()
+        if ids:
+            q = ",".join("?" * len(ids))
+            for u in conn.execute(f"SELECT id, name, public_id_12 FROM users WHERE private_id_9digit IN ({q})", tuple(ids)):
+                founders.append({"user_id": u["id"], "name": u["name"], "public_id": u["public_id_12"],
+                                 "role": "mentor", "label": staff_core.ROLE_LABELS["mentor"], "level": "earth",
+                                 "location_name": "Earth", "revocable": False})
+        roles = staff_core.list_roles(conn, include_revoked=request.args.get("all") == "1")
+    finally:
+        conn.close()
+    return jsonify({"founders": founders, "roles": roles, "grantable": list(staff_core.GRANTABLE_ROLES)})
+
+
+@app.route("/api/admin/staff/grant", methods=["POST"])
+@login_required
+def api_admin_staff_grant():
+    """{public_id, location_id, note?, preview?}. With preview true nothing is written; the
+    answer names the person and the place so the Mentor can check before confirming."""
+    if not _is_admin():
+        return jsonify({"error": "Mentors only"}), 403
+    body = request.get_json(silent=True) or {}
+    role = body.get("role") or "manager"
+    conn = get_db()
+    try:
+        person = _staff_person(conn, body.get("public_id"))
+        level, location_id, location_name = _staff_location(body.get("location_id"))
+        if body.get("preview"):
+            return jsonify({"preview": True, "name": person["name"], "public_id": person["public_id_12"],
+                            "role": role, "label": staff_core.ROLE_LABELS.get(role, role),
+                            "level": level, "location_id": location_id, "location_name": location_name})
+        granted = staff_core.grant_role(conn, _current_user_row(conn), person["id"], role, level, location_id,
+                                        location_name, body.get("note"))
+    except staff_core.StaffError as e:
+        return jsonify({"error": str(e)}), 400
+    except PermissionError as e:
+        return jsonify({"error": str(e)}), 403
+    finally:
+        conn.close()
+    return jsonify(granted), 201
+
+
+@app.route("/api/admin/staff/<int:role_id>/revoke", methods=["POST"])
+@login_required
+def api_admin_staff_revoke(role_id):
+    if not _is_admin():
+        return jsonify({"error": "Mentors only"}), 403
+    body = request.get_json(silent=True) or {}
+    conn = get_db()
+    try:
+        revoked = staff_core.revoke_role(conn, _current_user_row(conn), role_id, body.get("note"))
+    except LookupError as e:
+        return jsonify({"error": str(e)}), 404
+    except PermissionError as e:
+        return jsonify({"error": str(e)}), 403
+    finally:
+        conn.close()
+    return jsonify(revoked)
+
+
+@app.route("/api/admin/audit")
+@login_required
+def api_admin_audit():
+    if not _is_admin():
+        return jsonify({"error": "Mentors only"}), 403
+    a = request.args
+    conn = get_db()
+    try:
+        rows = staff_core.list_actions(conn, limit=a.get("limit", 50), before_id=a.get("before"),
+                                       actor_user_id=a.get("actor"), action=a.get("action"),
+                                       target_type=a.get("target_type"))
+    finally:
+        conn.close()
+    return jsonify({"actions": rows})
 
 def _move_location_element_counts(conn, old_location, old_element, new_location, new_element):
     """Shifts one user's element tally from every level of their old birth-location chain to their new one."""

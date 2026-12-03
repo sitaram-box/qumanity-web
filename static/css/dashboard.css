@@ -1264,6 +1264,21 @@ span.qm-help-trigger { display: inline-flex; flex: 0 0 auto; align-items: center
 .ap-diff-old { color: #c0392b !important; }
 .ap-diff-new { color: #2e9a5a !important; font-weight: 600; }
 .ap-diff-stale { margin: 8px 0; padding: 8px 10px; border-radius: 8px; background: rgba(220, 70, 70, 0.12); color: #c0392b; font-size: 0.84rem; }
+/* Staff and roles + Audit log (2026-12-03, Back Office step 4) */
+.ap-staff-id { display: block; color: var(--qm-text-dim); font-size: 0.72rem; }
+.ap-staff-fixed { color: var(--qm-text-dim); font-size: 0.75rem; }
+.ap-staff-revoke { padding: 3px 10px; font-size: 0.75rem; }
+.ap-staff-grant { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--qm-border); }
+.ap-staff-sub { margin: 0 0 8px; font-size: 0.92rem; color: var(--qm-text); }
+.ap-staff-field { display: block; margin: 0 0 8px; }
+.ap-staff-field > span { display: block; margin-bottom: 3px; font-size: 0.75rem; color: var(--qm-text-dim); }
+.ap-staff-field input { width: 100%; box-sizing: border-box; }
+.ap-staff-status { margin-top: 8px; color: var(--qm-text); }
+.ap-staff-status.is-error { color: #c0392b; }
+.ap-audit-row { padding: 8px 0; border-bottom: 1px solid var(--qm-border); }
+.ap-audit-what { font-size: 0.88rem; color: var(--qm-text); text-transform: none; }
+.ap-audit-what::first-letter { text-transform: uppercase; }
+.ap-audit-change { font-size: 0.8rem; color: var(--qm-text); margin-top: 2px; overflow-wrap: anywhere; }
 .ap-attachment-link { display: block; margin: 6px 0; font-size: 0.82rem; color: var(--qm-gold-text); text-decoration: none; }
 .ap-attachment-link:hover { text-decoration: underline; }
 @media (max-width: 760px) {
