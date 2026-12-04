@@ -279,7 +279,8 @@ logout()
 
 login(agent["private_code"])
 code, m = me()
-check("Agent: My cases + Unclaimed here, Agent page tool", set(keys(m)) == {"case_mine", "case_unclaimed"} and tools(m) == ["agent_desk"])
+check("Agent: My cases, Unclaimed here, Compass, History and the Supplier directory",
+      set(keys(m)) == {"case_mine", "case_unclaimed", "compass", "case_history"} and tools(m) == ["suppliers"])
 code, rows = queue("case_unclaimed")
 check("Agent sees village A's unclaimed case only", [r["id"] for r in rows] == [case_a])
 check("Agent has no 'All open' (403)", queue("all")[0] == 403)

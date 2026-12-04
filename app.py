@@ -371,6 +371,10 @@ _AUDITED_ENDPOINTS = {
     "api_agent_case_resolve": ("case", "resolve"),
     "api_office_case_assign": ("case", "assign"),
     "api_office_case_escalate": ("case", "escalate"),
+    "api_office_case_claim": ("case", "claim"),
+    "api_agent_case_compass": ("case", "compass_task"),
+    "api_agent_case_add_supplier": ("case", "add_supplier"),
+    "api_agent_compass_done": ("compass_task", "done"),
     "api_admin_q_card_mark_paid": ("q_card", "mark_paid"),
     "api_admin_q_card_mark_free": ("q_card", "mark_free"),
     "api_admin_q_card_mark_delivered": ("q_card", "mark_delivered"),
@@ -1474,6 +1478,14 @@ def api_agent_case_status(case_id):
     data = request.get_json(silent=True) or {}
     conn = get_db()
     case_core.ensure_tables(conn)
+    if data.get("status") == "escalated" and not _is_admin():
+        # Owner rule (2026-12-04): Agents don't escalate; their Manager or the village council
+        # head does, from the Back Office (POST /api/office/cases/<id>/escalate).
+        _, viewer = _office_viewer(conn)
+        current = case_core.get_case(conn, case_id)
+        if current and not office_core.can_escalate_case(viewer, current):
+            conn.close()
+            return jsonify({"error": "Ask your Manager to escalate this case"}), 403
     case = case_core.update_status(
         conn, case_id, data.get("status"), session["user_id"], "agent", _is_admin(),
         message=data.get("message"), escrow_amount=data.get("escrow_amount"),
@@ -1592,7 +1604,9 @@ def agent_page():
     conn.close()
     if not agent:
         return redirect(url_for("dashboard"))
-    return render_template("agent.html")
+    # Agent desk (2026-12-04, plan step 8): the Agent's work now lives in the Back Office. Old
+    # bookmarks land there; agent.html/agent.js stay in the repo, unused, until removed.
+    return redirect(url_for("office_page"))
 
 
 @app.route("/api/agent/me")
@@ -5852,15 +5866,20 @@ def api_office_case(case_id):
                       and case["status"] in office_core.OPEN_FOR_ASSIGN + office_core.REASSIGNABLE)
         agents = office_core.agents_for_case(conn, viewer, case) if can_assign else []
         can_escalate = office_core.can_escalate_case(viewer, case)
+        agent_actions = office_core.agent_actions(conn, viewer, case)
+        member_history = office_core.member_history(conn, viewer, case)
+        supplier = conn.execute("SELECT name FROM users WHERE id = ?", (case["supplier_user_id"],)).fetchone() if case["supplier_user_id"] else None
     finally:
         conn.close()
     case = dict(case)
     case["ref"] = office_core.ref("CS", case_id)
     case["member_name"] = member["name"] if member else None
     case["agent_name"] = agent["name"] if agent else None
+    case["supplier_name"] = supplier["name"] if supplier else None
     case["is_my_case"] = case["agent_user_id"] == viewer["user_id"]
     case["viewer_is_agent"] = viewer["agent"]
     return jsonify({"case": case, "logs": logs, "can_assign": can_assign, "can_escalate": can_escalate,
+                    "agent_actions": agent_actions, "member_history": member_history,
                     "agents": [{"user_id": a["user_id"], "name": a["name"], "location": a["location"],
                                 "open_cases": a["open_cases"]} for a in agents]})
 
@@ -5886,6 +5905,39 @@ def api_office_case_assign(case_id):
     return jsonify({"status": "assigned", "case_status": result["case"]["status"],
                     "agent": {"user_id": result["agent"]["user_id"], "name": result["agent"]["name"]},
                     "previous_agent_user_id": result["previous_agent_user_id"]})
+
+
+@app.route("/api/office/cases/<int:case_id>/claim", methods=["POST"])
+@login_required
+def api_office_case_claim(case_id):
+    """Agent desk (2026-12-04, plan step 8): an Agent takes a new case in a place they work."""
+    conn = get_db()
+    try:
+        _, viewer = _office_viewer(conn)
+        case = office_core.claim_case(conn, viewer, case_id)
+    except LookupError as e:
+        return jsonify({"error": str(e)}), 404
+    except PermissionError as e:
+        return jsonify({"error": str(e)}), 403
+    except ValueError as e:
+        return jsonify({"error": str(e)}), 400
+    finally:
+        conn.close()
+    return jsonify({"status": "claimed", "case_status": case["status"]})
+
+
+@app.route("/api/office/suppliers")
+@login_required
+def api_office_suppliers():
+    conn = get_db()
+    try:
+        _, viewer = _office_viewer(conn)
+        suppliers = office_core.suppliers_for_agent(conn, viewer, request.args.get("category") or None)
+    except PermissionError as e:
+        return jsonify({"error": str(e)}), 403
+    finally:
+        conn.close()
+    return jsonify({"suppliers": suppliers})
 
 
 @app.route("/api/office/cases/<int:case_id>/escalate", methods=["POST"])

@@ -312,7 +312,7 @@ check("an Agent can't assign through the Back Office (403)", res.status_code == 
 res = escalate(c_own, "x")
 check("an Agent can't escalate here (403)", res.status_code == 403)
 res = assign(case_b, agent_t["user_id"])
-check("an Agent can't touch a case that isn't theirs (404)", res.status_code == 404)
+check("an Agent can't assign a case they could claim either (403)", res.status_code == 403)
 logout()
 login(plain["private_code"])
 check("plain member gets 404 on a case", detail(case_a)[0] == 404)

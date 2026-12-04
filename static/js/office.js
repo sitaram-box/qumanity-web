@@ -69,7 +69,7 @@
   // ---- sidebar ----
   var SOURCE_LABELS = { report: "Citizen report", id_recovery: "ID recovery", query: "Support", council: "Council inbox",
     identity: "Identity", account_recovery: "Account recovery", profile_change: "Profile change",
-    local_area: "Local Area move", "case": "Service request" };
+    local_area: "Local Area move", "case": "Service request", compass: "Compass task" };
 
   function loadNav() {
     return fetch("/api/office/me").then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || "Could not load"); return j; }); })
@@ -125,13 +125,14 @@
     officeShowList();
     apDetail.innerHTML = "";
     apDetail.appendChild(apEl("p", "qm-dash-empty", "Select an item from the list."));
-    if (key === "staff" || key === "audit" || key === "agents") {
+    if (key === "staff" || key === "audit" || key === "agents" || key === "suppliers") {
       shell.classList.add("is-tool");
-      listTitle.textContent = { staff: "Staff and roles", audit: "Audit log", agents: "Agents" }[key];
+      listTitle.textContent = { staff: "Staff and roles", audit: "Audit log", agents: "Agents", suppliers: "Supplier directory" }[key];
       listCount.textContent = "";
       apList.innerHTML = "";
       if (key === "staff") apOpenStaff();
       else if (key === "audit") apOpenAudit();
+      else if (key === "suppliers") openSuppliers();
       else openAgents();
       officeShowDetail();
       return;
@@ -184,6 +185,7 @@
       var foot = apEl("div", "of-row-foot");
       foot.appendChild(apEl("span", "ap-badge ap-badge-" + it.status, String(it.status).replace(/_/g, " ")));
       if (it.source === "case") foot.appendChild(apEl("span", "of-row-assignee", it.assignee ? "Agent: " + it.assignee : "Unassigned"));
+      if (it.source === "compass") foot.appendChild(apEl("span", "of-row-assignee", (it.extra && it.extra.due_at) ? "Due " + it.extra.due_at : "No due date"));
       if (it.source === "account_recovery") {
         var x = it.extra || {};
         var contact = { phone: "Phone", email: "Email", member_private_id: "Member Private ID" }[x.contact_method] || x.contact_method || "—";
@@ -226,6 +228,7 @@
     else if (item.source === "profile_change" || item.source === "identity") apOpenProfileChange(item.id);
     else if (item.source === "local_area") apOpenLocalArea(item);
     else if (item.source === "case") apOpenCase(item.id);
+    else if (item.source === "compass") apOpenCompass(item);
   }
 
   // ---- new in the Back Office: Local Area moves, Cases (read-only), Agents roster ----
@@ -263,6 +266,13 @@
         apDetail.appendChild(apEl("p", "ap-detail-meta", "Opened by " + (c.member_name || "a member") + " in " + c.location_level + " " + c.location_id + " · " + apAgo(c.created_at)));
         apDetail.appendChild(apEl("p", "ap-detail-meta", "Status: " + String(c.status).replace(/_/g, " ") + " · " + (c.agent_name ? "Agent: " + c.agent_name : "No Agent yet") + " · " + (c.case_type === "commerce" ? "Commerce" : "Service request")));
 
+        if (c.supplier_name) apDetail.appendChild(apEl("p", "ap-detail-meta", "Supplier: " + c.supplier_name));
+
+        // Agent desk (2026-12-04, plan step 8): claim, then work the case from here.
+        var aa = d.agent_actions;
+        if (aa && aa.can_claim) apDetail.appendChild(caseClaimBox(c));
+        if (aa && aa.mine && aa.can_reply) apDetail.appendChild(caseAgentBox(c, aa));
+
         // Manager desk (2026-12-03, plan step 7): assign or move to an Agent, and escalate.
         if (d.can_assign) apDetail.appendChild(caseAssignBox(c, d.agents || []));
         if (d.can_escalate) apDetail.appendChild(caseEscalateBox(c));
@@ -276,19 +286,212 @@
           box.appendChild(row);
         });
         if (!(d.logs || []).length) box.appendChild(apEl("span", "ap-detail-meta", "No activity yet."));
-        apDetail.appendChild(apEl("h4", "of-section-title", "Activity"));
+        apDetail.appendChild(apEl("h4", "of-section-title", "Case history"));
         apDetail.appendChild(box);
-        var agentCan = c.viewer_is_agent && (c.is_my_case || c.status === "created");
-        if (agentCan) {
-          apDetail.appendChild(apEl("p", "ap-detail-meta of-note", "Replying, claiming and resolving still happen on the Agent page for now."));
-          var link = apEl("a", "qm-btn qm-btn-primary", "Open in Agent page");
-          link.href = "/agent";
-          apDetail.appendChild(link);
-        } else if (!d.can_assign && !d.can_escalate) {
+        if (aa && aa.mine && aa.can_reply) apDetail.appendChild(caseReplyBox(c));
+        if ((d.member_history || []).length) apDetail.appendChild(memberHistoryBox(d.member_history));
+        if (!(aa && (aa.mine || aa.can_claim)) && !d.can_assign && !d.can_escalate) {
           apDetail.appendChild(apEl("p", "ap-detail-meta of-note", "View only. The Agent on this case replies and resolves it."));
         }
       })
       .catch(function (e) { apDetail.innerHTML = ""; apDetail.appendChild(apEl("p", "qm-dash-empty", e.message)); });
+  }
+
+  var CASE_STATUS = { created: "New", agent_assigned: "Agent assigned", supplier_contacted: "Supplier contacted",
+    pending_supplier: "Waiting on supplier", pending_payment: "Waiting for payment", in_progress: "In progress",
+    resolved: "Resolved", disputed: "Disputed", escalated: "Escalated", cancelled: "Cancelled" };
+
+  function afterCaseAction(id) { apLoadFeed(); apOpenCase(id); }
+  function errorLine(msg, e) { msg.textContent = e.message; msg.className = "qm-summary-error"; }
+
+  function caseClaimBox(c) {
+    var box = apEl("div", "of-action-box");
+    box.appendChild(apEl("h4", "of-section-title", "Unclaimed in your area"));
+    var btn = apEl("button", "qm-btn qm-btn-primary", "Claim this case");
+    btn.type = "button";
+    var msg = apEl("p", "ap-detail-meta");
+    btn.addEventListener("click", function () {
+      btn.disabled = true;
+      apApi("/api/office/cases/" + c.id + "/claim", {}).then(function () { afterCaseAction(c.id); })
+        .catch(function (e) { btn.disabled = false; errorLine(msg, e); });
+    });
+    var row = apEl("div", "of-action-row"); row.appendChild(btn); box.appendChild(row);
+    box.appendChild(apEl("p", "ap-detail-meta", "It moves to My cases and the member sees that an Agent picked it up."));
+    box.appendChild(msg);
+    return box;
+  }
+
+  function caseAgentBox(c, aa) {
+    var box = apEl("div", "of-action-box");
+    box.appendChild(apEl("h4", "of-section-title", "Your case"));
+    var msg = apEl("p", "ap-detail-meta");
+    var row = apEl("div", "of-action-row of-wrap");
+    (aa.next_statuses || []).forEach(function (st, i) {
+      var b = apEl("button", "qm-btn " + (i === 0 ? "qm-btn-primary" : "qm-btn-ghost"), "Mark " + (CASE_STATUS[st] || st).toLowerCase());
+      b.type = "button";
+      b.addEventListener("click", function () {
+        b.disabled = true;
+        apApi("/api/agent/cases/" + c.id + "/status", { status: st, message: "Marked " + (CASE_STATUS[st] || st).toLowerCase() })
+          .then(function () { afterCaseAction(c.id); })
+          .catch(function (e) { b.disabled = false; errorLine(msg, e); });
+      });
+      row.appendChild(b);
+    });
+    if (row.children.length) box.appendChild(row);
+
+    if (aa.can_resolve) {
+      var outcome = apEl("input", "ap-reply-input");
+      outcome.type = "text"; outcome.maxLength = 1000; outcome.placeholder = "What was done (the member sees this)";
+      var rb = apEl("button", "qm-btn qm-btn-primary", "Mark resolved");
+      rb.type = "button";
+      rb.addEventListener("click", function () {
+        if (!outcome.value.trim()) { msg.textContent = "Say what was done before resolving."; msg.className = "qm-summary-error"; return; }
+        if (!window.confirm("Resolve " + c.ref + "? " + (c.case_type === "commerce" ? "This releases the escrow to the Supplier." : "This awards Karma.") + " It can't be undone.")) return;
+        rb.disabled = true;
+        apApi("/api/agent/cases/" + c.id + "/resolve", { outcome_note: outcome.value.trim() }).then(function () { afterCaseAction(c.id); })
+          .catch(function (e) { rb.disabled = false; errorLine(msg, e); });
+      });
+      box.appendChild(outcome);
+      var rr = apEl("div", "of-action-row"); rr.appendChild(rb); box.appendChild(rr);
+    } else if (c.status === "agent_assigned") {
+      box.appendChild(apEl("p", "ap-detail-meta", "Mark it in progress once you've started; it can be resolved from there."));
+    }
+
+    if (aa.can_compass) {
+      var cf = apEl("div", "of-inline-form");
+      var note = apEl("input", "ap-reply-input");
+      note.type = "text"; note.maxLength = 500; note.placeholder = "Compass reminder for yourself (staff only)";
+      var due = apEl("input", "ap-reply-input of-date");
+      due.type = "date"; due.setAttribute("aria-label", "Due date");
+      var cb = apEl("button", "qm-btn qm-btn-ghost", "Add to Compass");
+      cb.type = "button";
+      cb.addEventListener("click", function () {
+        if (!note.value.trim()) return;
+        cb.disabled = true;
+        apApi("/api/agent/cases/" + c.id + "/compass", { note: note.value.trim(), due_at: due.value || null })
+          .then(function () { afterCaseAction(c.id); })
+          .catch(function (e) { cb.disabled = false; errorLine(msg, e); });
+      });
+      cf.appendChild(note); cf.appendChild(due); cf.appendChild(cb);
+      box.appendChild(cf);
+    }
+
+    if (aa.can_supplier) {
+      var sb = apEl("button", "qm-btn qm-btn-ghost", c.supplier_user_id ? "Change Supplier" : "Add a Supplier");
+      sb.type = "button";
+      var slot = apEl("div", "of-supplier-pick");
+      sb.addEventListener("click", function () {
+        slot.innerHTML = "";
+        slot.appendChild(apEl("p", "ap-detail-meta", "Loading…"));
+        apGet("/api/office/suppliers").then(function (r) {
+          slot.innerHTML = "";
+          if (!r.suppliers.length) { slot.appendChild(apEl("p", "ap-detail-meta", "No Suppliers registered in your area yet.")); return; }
+          r.suppliers.forEach(function (s) {
+            var line = apEl("div", "of-supplier-line");
+            line.appendChild(apEl("span", null, (s.name || "Supplier") + " · " + s.service_category + " · ★ " + s.karma.total));
+            var pick = apEl("button", "qm-btn qm-btn-ghost of-small-btn", "Add");
+            pick.type = "button";
+            pick.addEventListener("click", function () {
+              apApi("/api/agent/cases/" + c.id + "/add-supplier", { supplier_user_id: s.user_id })
+                .then(function () { afterCaseAction(c.id); }).catch(function (e) { errorLine(msg, e); });
+            });
+            line.appendChild(pick);
+            slot.appendChild(line);
+          });
+        }).catch(function (e) { slot.innerHTML = ""; errorLine(msg, e); });
+      });
+      var sr = apEl("div", "of-action-row"); sr.appendChild(sb); box.appendChild(sr);
+      box.appendChild(slot);
+    }
+    box.appendChild(msg);
+    return box;
+  }
+
+  function caseReplyBox(c) {
+    var box = apEl("div", "of-action-box");
+    box.appendChild(apEl("h4", "of-section-title", "Reply in Case Chat"));
+    var input = apEl("textarea", "ap-reply-input of-reply");
+    input.rows = 3; input.maxLength = 2000; input.placeholder = "Message to " + (c.member_name || "the member") + (c.supplier_name ? " and " + c.supplier_name : "");
+    var btn = apEl("button", "qm-btn qm-btn-primary", "Send");
+    btn.type = "button";
+    var msg = apEl("p", "ap-detail-meta");
+    btn.addEventListener("click", function () {
+      var text = input.value.trim();
+      if (!text) return;
+      btn.disabled = true;
+      apApi("/api/agent/cases/" + c.id + "/message", { message: text }).then(function () { afterCaseAction(c.id); })
+        .catch(function (e) { btn.disabled = false; errorLine(msg, e); });
+    });
+    box.appendChild(input);
+    var row = apEl("div", "of-action-row"); row.appendChild(btn); box.appendChild(row);
+    box.appendChild(msg);
+    return box;
+  }
+
+  function memberHistoryBox(list) {
+    var box = apEl("div");
+    box.appendChild(apEl("h4", "of-section-title", "This member's other cases here"));
+    list.forEach(function (h) {
+      var b = apEl("button", "of-history-line");
+      b.type = "button";
+      b.appendChild(apEl("span", null, h.ref + " · " + h.subject));
+      b.appendChild(apEl("span", "of-row-assignee", (CASE_STATUS[h.status] || h.status) + " · " + apAgo(h.created_at)));
+      b.addEventListener("click", function () { apOpenCase(h.id); });
+      box.appendChild(b);
+    });
+    return box;
+  }
+
+  function apOpenCompass(item) {
+    var x = item.extra || {};
+    apDetail.innerHTML = "";
+    apDetail.appendChild(apEl("h3", "ap-detail-title", item.title));
+    apDetail.appendChild(apEl("p", "ap-detail-meta", item.ref + " · " + (x.case_subject || "") + " · " + (item.location || "")));
+    apDetail.appendChild(apEl("p", "ap-detail-meta", x.due_at ? "Due " + x.due_at : "No due date"));
+    var msg = apEl("p", "ap-detail-meta");
+    var row = apEl("div", "of-action-row");
+    var done = apEl("button", "qm-btn qm-btn-primary", "Mark done");
+    done.type = "button";
+    done.addEventListener("click", function () {
+      done.disabled = true;
+      apApi("/api/agent/compass/" + item.id + "/done", {}).then(function () {
+        apLoadFeed();
+        apDetail.innerHTML = "";
+        apDetail.appendChild(apEl("p", "qm-dash-empty", "Done. Pick the next task from the list."));
+      }).catch(function (e) { done.disabled = false; errorLine(msg, e); });
+    });
+    var go = apEl("button", "qm-btn qm-btn-ghost", "Open the case");
+    go.type = "button";
+    go.addEventListener("click", function () { apOpenCase(x.case_id); });
+    row.appendChild(done); row.appendChild(go);
+    apDetail.appendChild(row);
+    apDetail.appendChild(msg);
+  }
+
+  function openSuppliers() {
+    apDetail.innerHTML = "";
+    apDetail.appendChild(apEl("h3", "ap-detail-title", "Supplier directory"));
+    apDetail.appendChild(apEl("p", "ap-detail-meta", "Members registered as Suppliers where you work. To bring one into a case, open the case and use Add a Supplier."));
+    apGet("/api/office/suppliers").then(function (d) {
+      if (!d.suppliers.length) { apDetail.appendChild(apEl("p", "qm-dash-empty", "No Suppliers registered in your area yet.")); return; }
+      var table = apEl("table", "ap-diff ap-staff-table");
+      var head = apEl("tr");
+      ["Supplier", "Service", "Where", "Karma", "Price list"].forEach(function (h) { head.appendChild(apEl("th", null, h)); });
+      table.appendChild(head);
+      d.suppliers.forEach(function (s) {
+        var tr = apEl("tr");
+        var who = apEl("td");
+        who.appendChild(apEl("div", null, s.name || "Supplier"));
+        if (s.description) who.appendChild(apEl("small", "ap-staff-id", s.description));
+        tr.appendChild(who);
+        tr.appendChild(apEl("td", null, s.service_category));
+        tr.appendChild(apEl("td", null, s.location));
+        tr.appendChild(apEl("td", null, "★ " + s.karma.total));
+        tr.appendChild(apEl("td", null, s.price_list || "—"));
+        table.appendChild(tr);
+      });
+      var wrap = apEl("div", "ap-diff-wrap"); wrap.appendChild(table); apDetail.appendChild(wrap);
+    }).catch(function (e) { apDetail.appendChild(apEl("p", "qm-dash-empty", e.message)); });
   }
 
   function caseAssignBox(c, agents) {

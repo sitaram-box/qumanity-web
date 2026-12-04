@@ -73,6 +73,16 @@ html:has(> body.of-body) { background: #0d0b1e; }
 .of-select { width: 100%; }
 .of-action-row { display: flex; gap: 8px; }
 .ap-update-row.is-internal { border-left: 2px dashed var(--qm-text-dim); padding-left: 8px; }
+/* Agent desk (2026-12-04, plan step 8) */
+.of-action-row.of-wrap { flex-wrap: wrap; }
+.of-inline-form { display: flex; gap: 8px; flex-wrap: wrap; }
+.of-inline-form .ap-reply-input { flex: 1 1 220px; min-width: 0; }
+.of-inline-form .of-date { flex: 0 0 160px; }
+.of-reply { width: 100%; resize: vertical; font: inherit; }
+.of-supplier-pick { display: flex; flex-direction: column; gap: 6px; }
+.of-supplier-line { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 0.86rem; }
+.of-history-line { display: flex; justify-content: space-between; gap: 10px; width: 100%; max-width: 560px; padding: 8px 10px; margin-bottom: 4px; border: 1px solid var(--qm-border); border-radius: 8px; background: transparent; color: var(--qm-text); font: inherit; font-size: 0.86rem; text-align: left; cursor: pointer; }
+.of-history-line:hover { background: rgba(201, 150, 12, 0.08); }
 .of-internal-tag { margin-left: 6px; font-size: 0.7rem; color: var(--qm-text-dim); text-transform: uppercase; letter-spacing: 0.04em; }
 
 @media (max-width: 860px) {

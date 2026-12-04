@@ -209,19 +209,20 @@ def _local_area_moves(conn, v):
     } for r in rows]
 
 
-def _case_rows(conn, where, args):
+def _case_rows(conn, where, args, closed=False):
     case_core.ensure_tables(conn)
+    status_sql = "c.status IN ('resolved', 'cancelled')" if closed else "c.status NOT IN ('resolved', 'cancelled')"
     rows = conn.execute(
         f"""SELECT c.*, m.name AS member_name, a.name AS agent_name FROM qumanity_cases c
             JOIN users m ON m.id = c.member_user_id LEFT JOIN users a ON a.id = c.agent_user_id
-            WHERE c.status NOT IN ('resolved', 'cancelled') AND ({where}) ORDER BY c.created_at DESC""",
+            WHERE {status_sql} AND ({where}) ORDER BY c.created_at DESC""",
         args,
     ).fetchall()
     return [{
         "source": "case", "id": r["id"], "ref": ref("CS", r["id"]), "title": r["subject"],
         "requester": r["member_name"], "location": _loc(r["location_level"], r["location_id"]),
         "status": r["status"], "created_at": r["created_at"], "assignee": r["agent_name"],
-        "extra": {"case_type": r["case_type"]},
+        "extra": {"case_type": r["case_type"], "location_id": r["location_id"]},
     } for r in rows]
 
 
@@ -257,12 +258,39 @@ def _cases_mine(conn, v):
     return _case_rows(conn, "c.agent_user_id = ?", (v["user_id"],))
 
 
+def _agent_covers(agent, location_id) -> bool:
+    """An Agent works at their own place and every place inside it (a Tehsil Agent covers its
+    villages) -- the same rule the Manager desk uses to offer Agents for a case."""
+    return bool(agent) and staff_core.location_covers(agent["location_id"], location_id)
+
+
 def _cases_unclaimed(conn, v):
+    """New cases (or escalated ones nobody holds) in the places this Agent works."""
     agent = case_core.get_agent(conn, v["user_id"])
     if not agent:
         return []
-    return _case_rows(conn, "c.status = 'created' AND c.location_id = ? AND c.location_level = ?",
-                      (agent["location_id"], agent["location_level"]))
+    rows = _case_rows(conn, "c.status = 'created' OR (c.status = 'escalated' AND c.agent_user_id IS NULL)", ())
+    return [r for r in rows if _agent_covers(agent, r["extra"]["location_id"])]
+
+
+def _cases_history(conn, v):
+    return _case_rows(conn, "c.agent_user_id = ?", (v["user_id"],), closed=True)
+
+
+def _compass(conn, v):
+    case_core.ensure_tables(conn)
+    rows = conn.execute(
+        """SELECT t.*, c.subject, c.location_id, c.location_level FROM compass_tasks t
+           JOIN qumanity_cases c ON c.id = t.case_id
+           WHERE t.agent_user_id = ? AND t.status = 'open' ORDER BY t.due_at IS NULL, t.due_at, t.created_at""",
+        (v["user_id"],),
+    ).fetchall()
+    return [{
+        "source": "compass", "id": r["id"], "ref": ref("CS", r["case_id"]), "title": r["note"],
+        "requester": None, "location": _loc(r["location_level"], r["location_id"]),
+        "status": "open", "created_at": r["created_at"], "assignee": None,
+        "extra": {"case_id": r["case_id"], "case_subject": r["subject"], "due_at": r["due_at"]},
+    } for r in rows]
 
 
 def _is_mentor(v):
@@ -287,6 +315,8 @@ QUEUES = {
     "case_escalated": ("Escalated", "Cases", lambda v: v["mentor"] or bool(v["managers"]), _cases_escalated),
     "case_mine": ("My cases", "Agent", lambda v: v["agent"], _cases_mine),
     "case_unclaimed": ("Unclaimed here", "Agent", lambda v: v["agent"], _cases_unclaimed),
+    "compass": ("Compass", "Agent", lambda v: v["agent"], _compass),
+    "case_history": ("History", "Agent", lambda v: v["agent"], _cases_history),
 }
 # "All open" merges these (never the Agent views, which repeat Cases).
 ALL_OPEN_KEYS = ("profile_change", "identity", "report", "support", "recovery", "council", "local_area", "case")
@@ -348,7 +378,7 @@ def sidebar(conn, v) -> dict:
             {"key": "database", "label": "Database", "href": "/admin/database"},
         ]
     if v["agent"]:
-        tools.append({"key": "agent_desk", "label": "Compass and suppliers", "href": "/agent"})
+        tools.append({"key": "suppliers", "label": "Supplier directory"})
     return {"sections": sections, "tools": tools}
 
 
@@ -490,5 +520,101 @@ def can_view_case(conn, v, case) -> bool:
     if any(staff_core.location_covers(loc, case["location_id"]) for loc in v["managers"]):
         return True
     agent = case_core.get_agent(conn, v["user_id"]) if v["agent"] else None
-    return bool(agent and case["status"] == "created" and agent["location_id"] == case["location_id"]
-                and agent["location_level"] == case["location_level"])
+    return bool(agent and _claimable(case) and _agent_covers(agent, case["location_id"]))
+
+
+def _claimable(case) -> bool:
+    return case["status"] == "created" or (case["status"] == "escalated" and not case["agent_user_id"])
+
+
+# ---- Agent desk (2026-12-04, plan step 8) ----
+
+AGENT_HIDDEN_NEXT = {"resolved", "cancelled", "escalated"}   # resolve has its own button; Managers escalate
+
+
+def claim_case(conn, v, case_id: int) -> dict:
+    """An Agent takes a new case in a place they work. Same end state as a Manager assigning it."""
+    case_core.ensure_tables(conn)
+    agent = case_core.get_agent(conn, v["user_id"]) if v["agent"] else None
+    case = case_core.get_case(conn, case_id)
+    if not case or not can_view_case(conn, v, case):
+        raise LookupError("Case not found")
+    if not agent:
+        raise PermissionError("Only an Agent can claim a case")
+    if not _claimable(case):
+        raise ValueError("Someone already has this case")
+    if not _agent_covers(agent, case["location_id"]):
+        raise PermissionError("This case is outside the places you work")
+    cur = conn.execute(
+        """UPDATE qumanity_cases SET agent_user_id = ?, status = 'agent_assigned', updated_at = ?
+           WHERE id = ? AND agent_user_id IS NULL AND status IN ('created', 'escalated')""",
+        (v["user_id"], case_core._now(), case_id),
+    )
+    if cur.rowcount != 1:
+        conn.rollback()
+        raise ValueError("Someone already has this case")
+    case_core._log(conn, case_id, v["user_id"], "agent", "status_change", "An Agent picked up this case")
+    conn.commit()
+    return case_core.get_case(conn, case_id)
+
+
+def agent_actions(conn, v, case) -> dict | None:
+    """What the viewer can do on this case as its Agent (None when they aren't one)."""
+    agent = case_core.get_agent(conn, v["user_id"]) if v["agent"] else None
+    if not agent:
+        return None
+    mine = case["agent_user_id"] == v["user_id"]
+    if not mine:
+        return {"can_claim": _claimable(case) and _agent_covers(agent, case["location_id"]), "mine": False}
+    status = case["status"]
+    nxt = [s for s in sorted(case_core.TRANSITIONS[case["case_type"]].get(status, set()))
+           if s not in AGENT_HIDDEN_NEXT and not (status == "pending_payment" and s == "in_progress")]
+    # "Mark in progress" first, then the rest in the state machine's own order.
+    order = list(case_core.CASE_STATUSES)
+    nxt.sort(key=lambda s: (s != "in_progress", order.index(s)))
+    open_case = status not in case_core.TERMINAL_STATUSES
+    return {
+        "mine": True, "can_claim": False,
+        "can_reply": open_case,
+        "next_statuses": nxt if open_case else [],
+        "can_resolve": status in ("in_progress", "disputed")
+                       and (case["case_type"] != "commerce" or bool(case["supplier_user_id"])),
+        "can_compass": open_case,
+        "can_supplier": open_case and case["case_type"] == "commerce",
+    }
+
+
+def member_history(conn, v, case) -> list:
+    """The member's other cases at this same place, open and closed -- for the case's own Agent
+    and oversight staff only. Never their cases elsewhere."""
+    oversight = v["mentor"] or bool(v["managers"]) or bool(v["village_heads"])
+    if not (oversight or case["agent_user_id"] == v["user_id"]):
+        return []
+    rows = conn.execute(
+        """SELECT id, subject, status, case_type, created_at, resolved_at FROM qumanity_cases
+           WHERE member_user_id = ? AND location_id = ? AND id != ? ORDER BY created_at DESC LIMIT 20""",
+        (case["member_user_id"], case["location_id"], case["id"]),
+    ).fetchall()
+    return [dict(r, ref=ref("CS", r["id"])) for r in rows]
+
+
+def suppliers_for_agent(conn, v, category=None) -> list:
+    """Active Suppliers in the places this Agent works, with their Karma, for the directory."""
+    case_core.ensure_tables(conn)
+    agent = case_core.get_agent(conn, v["user_id"]) if v["agent"] else None
+    if not agent:
+        raise PermissionError("Agents only")
+    q = """SELECT s.*, u.name AS name FROM suppliers s JOIN users u ON u.id = s.user_id
+           WHERE s.is_active = 1"""
+    args = []
+    if category:
+        q += " AND s.service_category = ?"
+        args.append(category)
+    rows = [dict(r) for r in conn.execute(q + " ORDER BY s.service_category, u.name", args)]
+    out = []
+    for r in rows:
+        if _agent_covers(agent, r["location_id"]) or staff_core.location_covers(r["location_id"], agent["location_id"]):
+            r["karma"] = case_core.karma_core.individual_karma_score(conn, r["user_id"])
+            r["location"] = _loc(r["location_level"], r["location_id"])
+            out.append(r)
+    return out
