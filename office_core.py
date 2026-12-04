@@ -118,6 +118,13 @@ def _identity(conn, v):
     } for r in rows]
 
 
+def _report_place(r):
+    filed = _loc(r["location_level"], r["location_id"])
+    if r.get("current_holder_level") and r["current_holder_level"] != r["location_level"]:
+        return f"{filed} (now with {_loc(r['current_holder_level'], r['current_holder_id'])})"
+    return filed
+
+
 def _reports(conn, v):
     if v["mentor"]:
         rows = reports_core.list_all_open(conn)
@@ -126,9 +133,8 @@ def _reports(conn, v):
     return [{
         "source": "report", "id": r["id"], "ref": ref("RP", r["id"]),
         "title": r["body_preview"], "requester": r.get("author_name") or "Anonymous Citizen",
-        # The council currently holding it (reports.location_id is always the literal 'village'
-        # today -- reports_core.create() writes it that way -- so the holder is the real place).
-        "location": _loc(r["current_holder_level"], r["current_holder_id"]), "status": r["status"],
+        # Where it was filed, plus who holds it now once it has been escalated.
+        "location": _report_place(r), "status": r["status"],
         "created_at": r["created_at"], "extra": {"sla_deadline": r.get("sla_deadline")},
     } for r in rows]
 

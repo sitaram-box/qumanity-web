@@ -95,8 +95,10 @@ def create(conn, user_id, village_id, body, anonymous: bool) -> dict:
     cur = conn.execute(
         """INSERT INTO reports (user_id, location_id, location_level, body, anonymous,
                                  current_holder_level, current_holder_id, sla_deadline)
-           VALUES (?, 'village', 'village', ?, ?, 'village', ?, ?)""",
-        (str(user_id), body, 1 if anonymous else 0, village_id, sla),
+           VALUES (?, ?, 'village', ?, ?, 'village', ?, ?)""",
+        # location_id is the village the report was filed in (2026-12-03 fix: it used to be the
+        # literal 'village'; migrations/060_reports_location_id.py repairs the old rows).
+        (str(user_id), village_id, body, 1 if anonymous else 0, village_id, sla),
     )
     conn.commit()
     return {"id": cur.lastrowid, "sla_deadline": sla}
