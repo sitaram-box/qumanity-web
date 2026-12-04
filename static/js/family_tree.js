@@ -301,21 +301,25 @@
     }
     if (readOnly || person.is_deceased) {
       parent.append("text").attr("class", "ft-id-line is-placeholder").attr("y", y)
-        .text(person.is_deceased ? "Placeholder" : "Not on Qumanity");
+        .text(person.is_deceased ? "Placeholder" : (person.invite_pending ? "Request sent" : "Not on Qumanity"));
       return;
     }
-    var btn = parent.append("g").attr("class", "ft-link-btn").attr("transform", "translate(0," + y + ")")
+    // 2026-12-03 (Link Member = invite and confirm): a waiting request shows "Request sent"
+    // instead of the button; either one opens the card, where the request can be sent or cancelled.
+    var pending = !!person.invite_pending;
+    var btn = parent.append("g").attr("class", "ft-link-btn" + (pending ? " is-pending" : "")).attr("transform", "translate(0," + y + ")")
       .on("click", function (event) {
         event.stopPropagation();
         openProfileCard(person, contextGroupId, false);
-        if (profileLinkInput) {
+        if (!pending && profileLinkInput) {
           profileLinkInput.scrollIntoView({ block: "center" });
           profileLinkInput.focus();
         }
       });
-    btn.append("title").text("Link this placeholder to their Qumanity account by Public ID");
-    btn.append("rect").attr("x", -38).attr("y", -8).attr("width", 76).attr("height", 16).attr("rx", 8);
-    btn.append("text").attr("y", 0).text("Link member");
+    btn.append("title").text(pending ? "Waiting for them to confirm it's them" : "Ask a Qumanity member to confirm they are this person");
+    var w = pending ? 84 : 76;
+    btn.append("rect").attr("x", -w / 2).attr("y", -8).attr("width", w).attr("height", 16).attr("rx", 8);
+    btn.append("text").attr("y", 0).text(pending ? "Request sent" : "Link member");
   }
 
   function renderAddUnitCard(group, width, label) {
@@ -1035,9 +1039,26 @@
     return { first: parts[0], middle: parts.slice(1, -1).join(" "), last: parts[parts.length - 1] };
   }
 
+  var profileLinkPendingEl = document.getElementById("ft-profile-link-pending");
+  var profileLinkFormEl = document.getElementById("ft-profile-link-form");
+  var profileLinkCancelBtn = document.getElementById("ft-profile-link-cancel");
+  var profileLinkCancelErrorEl = document.getElementById("ft-profile-link-cancel-error");
+  function setLinkInputHidden(hide) {
+    profileLinkInput.closest(".qm-field").hidden = hide;
+    profileLinkFormEl.querySelector(".ft-link-hint").hidden = hide;
+  }
+  function showLinkPending(isPending) {
+    profileLinkPendingEl.hidden = !isPending;
+    profileLinkFormEl.hidden = isPending;
+    profileLinkCancelErrorEl.hidden = true;
+    profileLinkCancelBtn.disabled = false;
+  }
+
   function renderUnclaimedBody(person) {
     profileLinkInput.value = "";
+    setLinkInputHidden(false);
     profileLinkResultEl.innerHTML = "";
+    showLinkPending(!!person.invite_pending);
     var parts = splitName(person.name);
     profileFirstNameInput.value = parts.first;
     profileMiddleNameInput.value = parts.middle;
@@ -1128,20 +1149,36 @@
     profileCascadeEl.hidden = false;
   }
 
-  wireAutoSearch(profileLinkInput, profileLinkResultEl, null, "Link", function (p, btn, code) {
-    btn.disabled = true; btn.textContent = "Linking…";
-    var linkedNodeId = profile.nodeId;
-    var ctxGroupId = profile.contextGroupId;
-    api("/api/family/node/" + linkedNodeId + "/link", { user_id: code }).then(function () {
-      refresh();
-      return api("/api/family/person/" + linkedNodeId + "/cascade");
-    }).then(function (cascade) {
-      openProfileCard(cascade.node, ctxGroupId);
-      renderCascadeDiscovery(cascade);
-    }).catch(function (e) {
-      btn.disabled = false; btn.textContent = "Link";
+  // Link Member (2026-12-03): invite and confirm, replacing the instant /link here. The match
+  // preview above is the "check"; "Send request" asks that member to confirm in their own
+  // requests. The tree changes only when they accept (family_core.accept_relation_invite()).
+  wireAutoSearch(profileLinkInput, profileLinkResultEl, null, "Send request", function (p, btn, code) {
+    btn.disabled = true; btn.textContent = "Sending…";
+    var nodeId = profile.nodeId;
+    api("/api/family/node/" + nodeId + "/link-invite", { public_id: code }).then(function () {
       profileLinkResultEl.innerHTML = "";
+      profileLinkResultEl.appendChild(el("p", "qm-timeline-note ft-link-sent",
+        "Request sent to " + p.name + ". They'll see it in their requests and confirm it's them."));
+      showLinkPending(true);
+      profileLinkFormEl.hidden = false;      // keep the confirmation line visible under the notice
+      setLinkInputHidden(true);
+      refresh();
+    }).catch(function (e) {
+      btn.disabled = false; btn.textContent = "Send request";
       profileLinkResultEl.appendChild(el("p", "qm-summary-error", e.message));
+    });
+  });
+  profileLinkCancelBtn.addEventListener("click", function () {
+    profileLinkCancelBtn.disabled = true;
+    api("/api/family/node/" + profile.nodeId + "/link-invite/cancel", {}).then(function () {
+      setLinkInputHidden(false);
+      profileLinkResultEl.innerHTML = "";
+      showLinkPending(false);
+      refresh();
+    }).catch(function (e) {
+      profileLinkCancelBtn.disabled = false;
+      profileLinkCancelErrorEl.textContent = e.message;
+      profileLinkCancelErrorEl.hidden = false;
     });
   });
 

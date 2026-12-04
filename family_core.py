@@ -681,6 +681,102 @@ def link_node_to_user(conn, user_id: int, node_id: int, target) -> dict:
     return cascade_result
 
 
+# ---- Link Member: invite and confirm (2026-12-03, Back Office/Tree plan step 6, owner decision
+# "Link Member = invite + confirm"). An admin of the placeholder's unit names the person by Public
+# ID; nothing in the tree changes until THAT person says "Yes, that's me" from their own requests
+# inbox -- the existing kind='family_relation_invite' request, accepted by
+# social_core.decide_request() -> accept_relation_invite(). link_node_to_user() above (instant,
+# admin-only) stays for the phone app and older callers; the website no longer offers it. ----
+
+def _invite_group_for_node(conn, node_id: int):
+    """The unit an invite for node_id belongs to: the unit it founds if any, else the first unit
+    it is a member of. None for a node in no unit."""
+    row = conn.execute(
+        "SELECT id FROM family_groups WHERE husband_node_id = ? OR wife_node_id = ? ORDER BY id LIMIT 1",
+        (node_id, node_id),
+    ).fetchone()
+    if row:
+        return row["id"]
+    row = conn.execute("SELECT group_id FROM family_group_nodes WHERE node_id = ? ORDER BY group_id LIMIT 1", (node_id,)).fetchone()
+    return row["group_id"] if row else None
+
+
+def pending_link_invite(conn, node_id: int):
+    """The waiting family_relation_invite for this placeholder, or None."""
+    return conn.execute(
+        """SELECT * FROM people_requests WHERE target_node_id = ? AND kind = 'family_relation_invite'
+           AND status IN ('pending', 'waiting') ORDER BY id DESC LIMIT 1""",
+        (node_id,),
+    ).fetchone()
+
+
+def send_link_invite(conn, user_id: int, node_id: int, target) -> dict:
+    """Asks the member with Public ID `target` to confirm they are placeholder node_id. Any approved
+    member (or admin) of a unit this node is in may ask. One waiting request per
+    placeholder: asking the same person again is a no-op, asking someone else needs the first
+    request cancelled. Never touches the tree itself."""
+    row = conn.execute("SELECT claimed_user_id FROM family_nodes WHERE id = ?", (node_id,)).fetchone()
+    if not row:
+        raise LookupError("Node not found")
+    if row["claimed_user_id"]:
+        raise ValueError("This person is already linked to a member")
+    # Any approved member of a unit this person is in may ASK (not only an admin): nothing changes
+    # until the member confirms, and a child who added placeholder parents is a member, not an
+    # admin, of that unit, so admin-only would leave most placeholders unlinkable.
+    if not (_is_admin_of_node_group(conn, user_id, node_id) or _is_member_of_node_group(conn, user_id, node_id)):
+        raise PermissionError("Only a member of this person's family unit can send this request")
+    target_user_id = _resolve_target_user_id(conn, target)
+    if target_user_id == user_id:
+        raise ValueError("That is your own Public ID")
+    group_id = _invite_group_for_node(conn, node_id)
+    if group_id is None:
+        raise ValueError("This person isn't part of a family unit yet")
+    already_in = conn.execute(
+        """SELECT 1 FROM family_group_nodes fgn JOIN family_nodes fn ON fn.id = fgn.node_id
+           WHERE fgn.group_id = ? AND fn.claimed_user_id = ?""",
+        (group_id, target_user_id),
+    ).fetchone() or conn.execute(
+        """SELECT 1 FROM family_groups g JOIN family_nodes fn ON fn.id IN (g.husband_node_id, g.wife_node_id)
+           WHERE g.id = ? AND fn.claimed_user_id = ?""",
+        (group_id, target_user_id),
+    ).fetchone()
+    if already_in:
+        raise ValueError("They are already in this family unit")
+    waiting = pending_link_invite(conn, node_id)
+    if waiting:
+        if waiting["to_user_id"] == target_user_id:
+            return {"status": "invited", "already": True}
+        raise ValueError("A request for this person is already waiting. Cancel it first to ask someone else.")
+    label = _relationship_label(conn, user_id, node_id) or "Family member"
+    notify_to_activate(conn, user_id, target_user_id, node_id, group_id, label)
+    if pending_link_invite(conn, node_id) is None:
+        # notify_to_activate() skips silently when this sender already has a request waiting with
+        # this member for another person in the same unit.
+        conn.rollback()
+        raise ValueError("You already sent this member a request for someone else in this family unit.")
+    conn.commit()
+    return {"status": "invited", "already": False}
+
+
+def cancel_link_invite(conn, user_id: int, node_id: int) -> int:
+    """Withdraws the waiting request for this placeholder: its sender or a unit admin. Returns
+    how many were withdrawn (0 when none was waiting)."""
+    if not conn.execute("SELECT 1 FROM family_nodes WHERE id = ?", (node_id,)).fetchone():
+        raise LookupError("Node not found")
+    waiting = pending_link_invite(conn, node_id)
+    if not (_is_admin_of_node_group(conn, user_id, node_id)
+            or (waiting and waiting["from_user_id"] == user_id)
+            or (not waiting and _is_member_of_node_group(conn, user_id, node_id))):
+        raise PermissionError("Only the person who sent this request or a unit admin can cancel it")
+    cur = conn.execute(
+        """UPDATE people_requests SET status = 'cancelled', decided_at = ?
+           WHERE target_node_id = ? AND kind = 'family_relation_invite' AND status IN ('pending', 'waiting')""",
+        (_now(), node_id),
+    )
+    conn.commit()
+    return cur.rowcount
+
+
 def link_parent(conn, parent_node_id: int, child_node_id: int, created_by_user_id: int) -> None:
     conn.execute(
         """INSERT OR IGNORE INTO family_parent_links (parent_node_id, child_node_id, created_by_user_id, created_at)
@@ -2566,6 +2662,9 @@ def _person_summary(conn, node_id, viewer_user_id, kin=None):
         "age_years": age_years, "age_is_approx": age_is_approx, "approximate_age": row["approximate_age"],
         "birth_order": row["birth_order"], "dob_approx": row["dob_approx"] if not row["claimed_user_id"] else None,
         "relationship_to_viewer": _relationship_label(conn, viewer_user_id, node_id, kin),
+        # 2026-12-03 (Link Member): a confirmation request is waiting for this placeholder. Only
+        # the fact, never who was asked.
+        "invite_pending": (not claimed_uid) and pending_link_invite(conn, node_id) is not None,
     }
 
 

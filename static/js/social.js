@@ -17,7 +17,9 @@
     return fetch(url, opt).then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || "Something went wrong"); return j; }); });
   }
   function ago(iso) {
-    var s = Math.max(0, (Date.now() - new Date(iso.replace(" ", "T") + (iso.endsWith("Z") ? "" : "Z")).getTime()) / 1000);
+    // 2026-12-03: family_core/social_core write "+00:00" offsets; only bare times get a "Z" (else "NaN d ago").
+    var t = iso.replace(" ", "T"); if (!/(Z|[+-]\d\d:?\d\d)$/.test(t)) t += "Z";
+    var s = Math.max(0, (Date.now() - new Date(t).getTime()) / 1000);
     if (s < 60) return "just now"; if (s < 3600) return Math.floor(s / 60) + " min ago";
     if (s < 86400) return Math.floor(s / 3600) + " h ago"; return Math.floor(s / 86400) + " d ago";
   }
@@ -252,10 +254,16 @@
         else if (r.kind === "rejoin") text = r.from_name + " wants back into " + r.chat_name;
         else if (r.kind === "family_group_join") text = r.from_name + " wants to join " + r.family_group_name;
         else if (r.kind === "family_group_invite") text = r.from_name + " invites you to join " + r.family_group_name;
+        // Link Member (2026-12-03): "is this you?" -- accepting links you to their placeholder.
+        else if (r.kind === "family_relation_invite") text = r.from_name + " added you to their family tree as their " +
+          (r.relationship || "relative") + (r.family_group_name ? " (" + r.family_group_name + ")" : "") + ". Is that you?";
         else text = r.from_name + " invites you to " + r.group_name;  // kind === "group"
         li.appendChild(el("div", "", text)); li.appendChild(el("small", "", ago(r.created_at)));
         var row = el("div", "pt-person-actions");
-        [["accept", "✓ Accept"], ["decline", "✕ Decline"], ["waiting", "… Later"]].forEach(function (a) {
+        var choices = r.kind === "family_relation_invite"
+          ? [["accept", "✓ Yes, that's me"], ["decline", "✕ Not me"], ["waiting", "… Later"]]
+          : [["accept", "✓ Accept"], ["decline", "✕ Decline"], ["waiting", "… Later"]];
+        choices.forEach(function (a) {
           var b = el("button", "sg-btn", a[1]); b.type = "button";
           b.addEventListener("click", function () { api("/api/people/inbox/" + r.id + "/decide", { decision: a[0] }).then(function () { loadInbox(); loadChats(); loadGroups(); }).catch(function (e) { alert(e.message); }); });
           row.appendChild(b);

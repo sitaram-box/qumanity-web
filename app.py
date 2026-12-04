@@ -3118,6 +3118,33 @@ def api_family_node_link(node_id):
     return jsonify({"status": "ok", "cascade": cascade})
 
 
+@app.route("/api/family/node/<int:node_id>/link-invite", methods=["POST"])
+@login_required
+@_board_error
+def api_family_node_link_invite(node_id):
+    """Link Member (2026-12-03): asks the member with this Public ID to confirm they are this
+    placeholder. Nothing in the tree changes until they accept from their own requests."""
+    data = request.get_json(silent=True) or {}
+    conn = _family(get_db())
+    try:
+        result = family_core.send_link_invite(conn, session["user_id"], node_id, data.get("public_id"))
+    finally:
+        conn.close()
+    return jsonify(result), 200 if result.get("already") else 201
+
+
+@app.route("/api/family/node/<int:node_id>/link-invite/cancel", methods=["POST"])
+@login_required
+@_board_error
+def api_family_node_link_invite_cancel(node_id):
+    conn = _family(get_db())
+    try:
+        withdrawn = family_core.cancel_link_invite(conn, session["user_id"], node_id)
+    finally:
+        conn.close()
+    return jsonify({"status": "cancelled", "withdrawn": withdrawn})
+
+
 @app.route("/api/family/node/<int:group_id>/add-parents", methods=["POST"])
 @login_required
 @_board_error

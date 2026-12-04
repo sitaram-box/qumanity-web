@@ -1517,6 +1517,14 @@ span.qm-help-trigger { display: inline-flex; flex: 0 0 auto; align-items: center
 .ft-link-btn rect { fill: rgba(255, 138, 31, 0.12); stroke: var(--qm-saffron); stroke-width: 1; }
 .ft-link-btn:hover rect { fill: rgba(255, 138, 31, 0.28); }
 .ft-card .ft-link-btn text { fill: var(--qm-saffron); font-size: 10px; font-weight: 600; font-style: normal; }
+/* Link Member (2026-12-03, plan step 6): a request waits for the member to confirm. */
+.ft-link-btn.is-pending { cursor: default; }
+.ft-link-btn.is-pending rect, .ft-link-btn.is-pending:hover rect { fill: transparent; stroke: var(--qm-text-dim); stroke-dasharray: 3 2; }
+.ft-card .ft-link-btn.is-pending text { fill: var(--qm-text-dim); font-weight: 500; }
+.ft-link-pending { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 6px 0 10px; padding: 10px 12px; border-radius: 10px; border: 1px dashed rgba(255, 138, 31, 0.5); background: rgba(255, 138, 31, 0.08); }
+.ft-link-pending p { margin: 0; flex: 1 1 220px; font-size: 0.86rem; color: var(--qm-text); }
+.ft-link-hint { margin: 6px 0 0; }
+.ft-link-sent { margin: 8px 0 0; font-size: 0.86rem; color: #2e9a5a; }
 
 /* ---- Profile Card (Phase 2, 2026-11-01): replaces the old small Public-ID-only popup. Reuses
    the app's existing .dq-modal/.dq-modal-box shell (desktop: a centered modal, same as every

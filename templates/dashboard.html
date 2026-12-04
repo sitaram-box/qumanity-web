@@ -1110,11 +1110,22 @@
           <dl class="qm-summary-list ft-profile-claimed-body" id="ft-profile-claimed-body" hidden></dl>
 
           <div class="ft-profile-unclaimed-body" id="ft-profile-unclaimed-body" hidden>
-            <h4 class="qm-form-section-title">🔗 Connect Existing Qumanity Member</h4>
-            <label class="qm-field"><span>Enter 12-digit Public ID</span>
-              <input type="text" id="ft-profile-link-input" inputmode="numeric" placeholder="e.g. 4060 2408 5969" />
-            </label>
-            <div id="ft-profile-link-result"></div>
+            <!-- Link Member (2026-12-03): invite and confirm. The person named by Public ID is
+                 asked "Is this you?" in their own requests; nothing in the tree changes until they
+                 say yes. #ft-profile-link-pending replaces the search while a request waits. -->
+            <h4 class="qm-form-section-title">🔗 Link a Qumanity member</h4>
+            <div class="ft-link-pending" id="ft-profile-link-pending" hidden>
+              <p>A request is waiting for this person to confirm it's them. The card stays a placeholder until they do.</p>
+              <button type="button" class="qm-btn qm-btn-ghost" id="ft-profile-link-cancel">Cancel request</button>
+              <p class="qm-summary-error" id="ft-profile-link-cancel-error" hidden></p>
+            </div>
+            <div id="ft-profile-link-form">
+              <label class="qm-field"><span>Enter their 12-digit Public ID</span>
+                <input type="text" id="ft-profile-link-input" inputmode="numeric" placeholder="e.g. 4060 2408 5969" />
+              </label>
+              <p class="qm-timeline-note ft-link-hint">They'll be asked to confirm it's them before anything changes.</p>
+              <div id="ft-profile-link-result"></div>
+            </div>
 
             <div class="ft-profile-or" role="separator" aria-label="or"><span>OR</span></div>
 
