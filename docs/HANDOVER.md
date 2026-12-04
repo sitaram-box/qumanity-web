@@ -126,6 +126,12 @@ only. The retired-account token-invalidation gap that commit flagged is now full
 and production-verified (`## Retired-Account Authentication Security — November 2026` below) — no
 further action needed on it from the Phone App side. No website blocker is currently known.
 
+**K. December 2026 changes (added 2026-12-04).** §23 covers the Back Office (`/office`,
+`staff_core.py`, `office_core.py`), Search & Explore (`search_core.py`, `/explore/<id>`), the
+profile add-vs-change rule (`PC-` tickets), the compact Family Tree and Link Member, onboarding
+(tour, checklist, 9-Qoin bonus) and the new dashboard shell. Before any phone-app work, read §23.7
+and `docs/PHONE_APP_MIGRATION_PLAN.md`: several items in §15 below predate those changes.
+
 ---
 
 ## 1. Project overview and current phase
@@ -1299,6 +1305,11 @@ consumption — see below), the Dashboard's Public-tab filtering, Q-Punch electi
 (`mobile/src/app/account-ids.tsx`, which already calls the Path A account-ID-request flow
 described below). The living plan for this work is `Qumanity_App/docs/WEB_TO_APP_MIGRATION_PLAN.md`.
 
+*Update, 2026-12-04: the website moved on after this section was written (Public ID unification,
+onboarding checklist, profile add-vs-change, search, explore, the Back Office). The API changes the
+app needs are listed in `docs/PHONE_APP_MIGRATION_PLAN.md`, summarised in §23.7. The Back Office
+and Explore are web-first.*
+
 ### What is implemented on the website and verified, as of this release
 - Global Account registration and classification (§9.3): a Public Account (present location in
   one of the 10 Sub-continent countries) vs. a Global Account (any other country) is decided
@@ -1710,6 +1721,11 @@ viewed. `app.py` (+213), `static/js/multiview.js` (rewritten, 298 lines touched)
 (the audit log table). The pre-existing Admin Panel itself (`e4750e4`, council-scoped queue — see
 the module table in §5) predates this handover's own `a157d7a` baseline and was already documented
 there; LBE is additive to it, not a replacement.
+*Correction, 2026-12-04: LBE has been removed (`207a752`). `multiview.js`, the dashboard modal and
+dock, and the `/api/admin/lbe/*`, `/api/admin/board/<level>` and `/api/admin/viewable-locations`
+routes are gone. Its replacement is the Back Office Location Explorer plus `/explore/<id>` (§23.2).
+`admin_location_views` is kept as history and is no longer written; board opens are now logged
+in `staff_actions`.*
 
 ### Phase C Account Recovery (`4fef612` — *add account recovery intake and admin panel recovery
 workflow*)
@@ -2465,6 +2481,251 @@ including the planned `chausar_sessions`/`chausar_players`/`chausar_tokens`/`cha
 and Flask-SocketIO backend, are recorded in `docs/chausar_game_logic.md` so the design survives
 this pause. None of that is built; `qplay_core`'s existing `game_sessions` placeholder table is
 unrelated to it (see that doc's closing note on the two tables' relationship).
+
+## 23. December 2026: Back Office, Search & Explore, Profile Edits, Family Tree, Onboarding and the New Dashboard Shell
+
+**Added 4 December 2026.** Sections 0 to 22 describe the system up to the end of November. This
+section covers the work committed between 1 and 4 December 2026 (`1462377` through `207a752`).
+Some earlier text is now out of date, and short correction notes have been added where it matters:
+the Admin Panel LBE in §17 has been removed, and §15's phone-app contract now points here. Every
+route named below was checked against `app.py` when this section was written.
+
+### 23.1 The Back Office (`/office`): role-based staff desk
+
+One page, `/office` (`templates/office.html`, `static/js/office.js`, `static/css/office.css`),
+replaces the separate admin screens as the place staff work. The left sidebar shows only what the
+viewer's roles allow. The right pane shows a queue, a case, or a tool.
+
+**Roles engine: `staff_core.py`** (`4d0f004`). `roles_for(conn, user)` merges four sources and
+re-reads them on every call. Nothing is cached.
+
+| Role | Source | Granted how |
+|---|---|---|
+| Mentor (Admin) | `QM_ADMIN_PRIVATE_IDS` (Founders), Earth scope | env var only. A `staff_roles` Mentor row is read, but no screen writes one yet |
+| Manager | `staff_roles` table, with a Location ID scope | `POST /api/admin/staff/grant`, revoke via `/api/admin/staff/<id>/revoke` (Mentor only) |
+| Council | current `village_council` term (Nayak/Nayika) and `qpunch_councils` / `qpunch_council_members` | elections only, never by hand |
+| Agent | active rows of `case_core`'s `agents` table | existing Cases flow |
+
+- `location_covers(scope_id, target_id)` is the one "is this place inside my area" rule. Since
+  `ed32632` it delegates to `search_core.covers_id`.
+- `staff_actions` is the audit log. `log_action()` records the actor, the role they acted in, the
+  action, the target, and the before/after JSON (secret-looking keys are scrubbed). It never
+  raises, so an audit failure cannot undo the action. Read it with `GET /api/admin/audit`
+  (filters: `action`, `actor_user_id`, `target_type`).
+- `_is_admin()` still reads only the env var. Roles add Back Office powers, not Admin Panel
+  powers.
+
+**Queue adapters: `office_core.py`** (`12d19c4`). Every queue returns the same row shape
+`{queue, source, id, ref, title, requester, location, status, created_at, assignee, extra}`. The
+action buttons call the existing routes for that queue, so who may approve, reply or close is still
+decided in one place. Queues and who sees them (`office_core.QUEUES`):
+
+- Mentor: Profile changes (`PC-`), Support (QS), Recovery (`RC-`).
+- Mentor and village heads: Identity (`ID-`), Citizen reports (`RP-`), Council inbox (`CQ-`),
+  Local Area moves (`LA-`).
+- Mentor, Managers and village heads: Service requests (cases, `CS-`).
+- Mentor and Managers: Unassigned and Escalated cases.
+- Agents: My cases, Unclaimed here, Compass, History.
+
+"All open" merges the non-Agent queues. Tools: Location Explorer (Mentor, Managers, any council
+role, see 23.2), Agents roster (Mentor and Managers), Staff and roles and Audit log (Mentor),
+Supplier directory (Agents).
+
+**Desks.**
+
+- **Manager desk** (`cf1c0a2`): assign a case to an Agent in scope, escalate it, and see the Agent
+  roster.
+  - Routes: `/api/office/cases/<id>/assign`, `/api/office/cases/<id>/escalate`,
+    `/api/office/agents`.
+- **Agent desk** (`2767d70`): claim an unclaimed case in their area, Case Chat, Compass,
+  suppliers, and member history.
+  - Routes: `/api/office/cases/<id>/claim`, `/api/office/suppliers`.
+- **Shell:** `GET /api/office/me` returns the viewer's roles, sections with counts, and tools.
+  `GET /api/office/queue/<key>` returns one queue (`all` for All open). Both return 403 for a
+  non-staff member.
+
+Tests: `test_staff_roles`, `test_office`, `test_manager_desk`, `test_agent_desk`,
+`test_office_explorer`.
+
+### 23.2 Search & Explore
+
+**`search_core.py`** (`ed32632`, people added in `a5e6ff7`) is a derived index of every place,
+stored in a separate SQLite file (`<db>.search.db`, attached as `qs`).
+
+- **Building the index:** it is rebuilt in the background when stale, and routes return 503
+  `{warming_up: true}` until it is ready.
+- **Alternate names:** former names, new official names and short forms are kept in a table seeded
+  from `static/data/place_alt_names_seed.json`. The search code holds no place names.
+- **Matching tiers:**
+  - 0: exact ID typed (Location ID, Public ID, Account ID).
+  - 1: exact name. 2: name starts with it. 3: a later word starts with it.
+  - 5: sounds the same (`poori` finds Puri). Used only when tiers 1 to 3 found fewer than 5.
+  - 6: closest spelling (trigram candidates, then edit distance). Used only when everything above
+    found fewer than 3.
+- **Qualifiers:** "Puri, Orissa" narrows by ancestor.
+- **Ranking within a level:** the searcher's own District and State come first, then the larger
+  member count. Three or more same-name places fold into one group row.
+- **People:** found by name only inside the searcher's Family, Friends and Second-degree circles
+  (`circles()`, `search_people()`). Anyone can be found by an exact Public ID or Account ID. A
+  `hide_identity` member is found by name only by their own Family.
+- **Privacy:** a bare 9-digit number (the shape of a Private ID) is never looked up. An Account
+  ID's location chain goes only to staff whose role covers it (owner decision #7).
+- **Route:** `GET /api/search?q=&kind=all|places|people&tab=all|global|public[&level=&exact=1&limit=&offset=]`.
+- **Dashboard UI:** a search icon next to the language selector (`static/js/search.js`), opened
+  with `/` or Ctrl/Cmd+K. Results are grouped Places then People, recent searches are kept in
+  localStorage, and phones get a full-screen sheet. A profile sheet offers Message and Add to
+  Family.
+
+**`/explore/<Location ID>`** (`dabbce6`, `explore_core.py`, `templates/explore.html`,
+`static/js/explore.js`). Any signed-in member can open any place's Collective Board, read-only,
+with a breadcrumb, Public/Global level strip and statistics.
+
+- **Routes:** `/explore` opens the viewer's own deepest place. `GET /api/explore/<id>` returns
+  `{place, breadcrumb, tab, resident, board, stats}`.
+- **Read-only:** every `can_post`/`can_vote`/`can_comment` flag is forced off. Posting and voting
+  stay on the resident's own dashboard.
+- **Visitors** (non-residents) see `hide_identity` authors and commenters as "Private member"
+  unless the viewer is their Family, and counts of 1 to 4 as "<5".
+- **Back Office embedding:** the Location Explorer shows the same page embedded (`?embed=1`)
+  after `POST /api/office/explorer/open` writes an `open_board` row to `staff_actions`
+  (`207a752`).
+- **Old LBE removed:** that commit also removed the old Admin Panel LBE (`multiview.js`, the
+  dashboard modal and dock, `/api/admin/lbe/*`, `/api/admin/board/<level>`,
+  `/api/admin/viewable-locations`). The `admin_location_views` table is kept as history and is
+  no longer written.
+
+**Staff actions on visited boards (Search plan Step 5): built, NOT committed as of this writing,
+awaiting owner approval.**
+
+- **Who:** a Mentor anywhere, a Manager inside their area, or a council member inside their area
+  during their own sign's month. Earth is Mentor-only.
+- **What:** return a post to its author, hide a comment, publish an official notice (an
+  `announcements` row), and message the council (`qpunch_queue_messages`). Each action writes a
+  `staff_actions` row.
+- **Routes:** `POST /api/explore/<id>/moderate/post`, `/moderate/comment`, `/notice`,
+  `/message-council`.
+- **Never** posts or votes as a member (owner decision #8).
+
+If this paragraph is still here after Step 5 is committed, replace it with the commit hash.
+
+Tests: `test_search`, `test_search_people`, `test_explore`, `test_office_explorer` (and
+`test_explore_staff` once Step 5 lands).
+
+### 23.3 Profile editing: the "add vs. change" rule
+
+`profile_edit_core.py` (`62cf9d3`, Admin side `e5916b2`) covers the four contact fields: name,
+middle name, email and phone. The server compares what was submitted with what is saved and never
+trusts the browser's idea of "new":
+
+- **Empty to a value (an add):** saved immediately. A new email or phone stays unverified.
+- **A value to a different value, or to empty (a change):** queued as one `PC-000123` ticket in
+  `profile_change_requests` (`request_type = 'edit'`). The old value stays live until a Mentor
+  approves it.
+- **Both in one save:** adds apply and changes queue. A second save merges into the member's one
+  pending ticket and keeps its `PC-` reference.
+- **Routes:**
+  - `GET/POST /api/profile/save` (response `{saved, queued, ref, state}`).
+  - `POST /api/profile/save/cancel`.
+  - Admin: `GET /api/admin/profile-changes`, `GET /api/admin/profile-changes/<id>` (old-vs-new
+    diff), `POST /api/admin/profile-changes/<id>/decide`.
+  - The Back Office Profile changes queue shows the same tickets.
+- **Not covered here:** date/time of birth and locations keep their own flows.
+
+Test: `test_profile_add_vs_change`.
+
+### 23.4 Family Tree: compact view and Link Member
+
+- **Close family view** (`ecb792b`, `static/js/family_tree.js`, no new API). This is the default.
+  It filters the same `/api/family/tree/full` payload down to My Family, My Children, and, when
+  the viewer founded the centre unit, both founders' parent units.
+  - "+" and "−" handles open or close one hop: up to a founder's parents, or down to a unit's
+    children.
+  - "Everyone" shows the whole reachable tree.
+  - The view and the open handles are per-viewer conveniences in localStorage
+    (`qm.familyTree.view`, `qm.familyTree.expanded`).
+  - Linked members and unlinked placeholders are drawn differently.
+- **Link Member: invite and confirm** (`adec954`, `family_core.send_link_invite` /
+  `cancel_link_invite`).
+  - Any approved member of a unit a placeholder belongs to may ask the member with a given
+    Public ID to confirm "this is me": `POST /api/family/node/<node_id>/link-invite {public_id}`.
+  - Nothing in the tree changes until the invited member answers the `family_relation_invite`
+    request in their People inbox ("Yes, that's me" / "Not me" / "Later", via
+    `POST /api/people/inbox/<id>/decide`).
+  - One waiting request per placeholder. The sender or a unit admin can withdraw it with
+    `.../link-invite/cancel`.
+  - Test: `test_link_member`.
+- **Earlier Family Tree overhaul steps** (2 December): the kinship engine for viewer-relative group
+  names (`cbdc4ac`), the full generation tree (`196d2b6`), and grandparent inference (`7db8a93`).
+
+### 23.5 Onboarding: welcome, 4-stop tour, 5-task checklist, 9-Qoin bonus
+
+- **Welcome:** registration sets `user_onboarding.welcome_status = 'pending'`, for assisted
+  sign-ups too. The dashboard then opens with the first-day welcome (`welcome.js`) until the member
+  confirms they saved their Private ID (`POST /api/onboarding/welcome`).
+- **Tour:** `static/js/tutorial.js` has 4 stops: the bottom bar, your place tabs, your timeline,
+  and your Private ID. It is shown once (`GET /api/onboarding`, `POST /api/onboarding/tour`
+  `{status: done|skipped}`, shared with the phone app) and can be replayed from the Private tab.
+- **Checklist:** `getting_started_core.py` (`728e850`) has five tasks:
+  - `key`: Save your Private ID.
+  - `family`: Add one family member.
+  - `public`: Read or vote on a village post (country board for a Global Account).
+  - `global`: See your country on Earth.
+  - `contact`: Add an email or phone.
+
+  `key`, `family` and `contact` are read live from the member's data. `public` and `global` are
+  recorded when the guide reports them. Routes: `GET /api/onboarding/checklist`, and
+  `POST {seen: "public"|"global"}` or `{skip: true|false}`.
+- **Skip:** "Skip for now" lives in the browser session (`qm_checklist_skipped`), so it lasts until
+  the next sign-in.
+- **Bonus:** 9 Qoins, only for members with a `welcome_status` (joined from 2026-12-03, or
+  assisted). They are held until all five tasks are done, then credited once by the `GET` that
+  first sees them complete. A guarded `UPDATE ... WHERE bonus_credited_at IS NULL` means a second
+  credit can't happen. The response carries `bonus.status` (`held`/`credited`) and
+  `credited_now`.
+- **Not done yet:** translations for the new `reg_*` and checklist keys have not been added to the
+  12 language files.
+
+Test: `test_getting_started`.
+
+### 23.6 The new dashboard shell and UI rules
+
+- **Fixed bottom bar** (`1462377`, `.qm-bottom-nav` in `dashboard.css`): the dashboard's tabs
+  (Global, Public, Personal, Private; three for a Global Account) live in a bar pinned to the
+  bottom of the screen.
+- **Header** (`312c387`, `5b2562b`): a fixed header with the identity block and a copyable
+  12-digit Public ID. The signed-in dashboard URL is `/dashboard/<account_id>` (the bare
+  `/dashboard` redirects there). Family Tree is the default Personal view.
+- **Slide-out stats ribbon** (`55da158`, fixed in `dc877c0`): statistics are no longer a grid
+  column. `.qm-stats-col` is a fixed panel on the right edge, closed by default. The
+  `.qm-stats-ribbon` tab (📊) is a sibling, not a child, so it stays clickable while the panel is
+  off-screen. Clicking outside closes it. The board gets the full width.
+- **Dark theme headers:** the newer full pages (`/register` since `153d451`, `/office`,
+  `/explore`) use the same dark header pattern on the dashboard tokens (`--qm-panel-bg`,
+  `--qm-border`, `--qm-gold-text`). New pages should reuse those tokens rather than add their own
+  colours.
+- **Overlays:** the tour uses z-index 400 to 402. The search dropdown and sheet use 9000 and
+  above. A new overlay that must sit above the search should go higher still.
+
+### 23.7 Phone App: what changes for the API contract
+
+The app remains a client of the website's `/api` only, with `Authorization: Bearer <token>`. The
+December work splits three ways:
+
+- **Changes the app must follow:**
+  - The one Public ID is `users.public_id_12` (`b162c90`). `GET /api/people/me` returns it as
+    `public_id`, and `search_code` is kept as an alias carrying the same number. Every "enter a
+    Public ID" lookup accepts it, and the old `account_ids.search_code` is accepted only until
+    `social_core.LEGACY_SEARCH_CODE_FALLBACK_UNTIL` (2027-01-31).
+  - The onboarding checklist and the 9-Qoin bonus (23.5).
+  - The add-vs-change profile rule (23.3).
+- **Web-first, no app screens planned yet:** the Back Office (23.1) and Explore, including staff
+  actions (23.2). Their APIs are JSON and would work over a Bearer token, but they were designed
+  for the website. The Location Explorer's embedded page is a web page, not an API.
+- **Ready for the app when it wants it:** `GET /api/search` and `GET /api/explore/<id>` are plain
+  JSON.
+
+The full per-endpoint list, with request and response shapes and UI notes, is in
+`docs/PHONE_APP_MIGRATION_PLAN.md` (added 2026-12-04). Read that before changing the app.
 
 ---
 
