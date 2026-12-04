@@ -2560,6 +2560,9 @@ stored in a separate SQLite file (`<db>.search.db`, attached as `qs`).
   - 0: exact ID typed (Location ID, Public ID, Account ID).
   - 1: exact name. 2: name starts with it. 3: a later word starts with it.
   - 5: sounds the same (`poori` finds Puri). Used only when tiers 1 to 3 found fewer than 5.
+  - 5.5: inside a word (`puri` finds Janakpuri), 4 letters or more, always looked for (Step 6,
+    owner option B). It reuses the tier 6 trigram index, so the index is no bigger. It is never
+    used to read a "Puri, Orissa" qualifier.
   - 6: closest spelling (trigram candidates, then edit distance). Used only when everything above
     found fewer than 3.
 - **Qualifiers:** "Puri, Orissa" narrows by ancestor.
@@ -2571,6 +2574,12 @@ stored in a separate SQLite file (`<db>.search.db`, attached as `qs`).
 - **Privacy:** a bare 9-digit number (the shape of a Private ID) is never looked up. An Account
   ID's location chain goes only to staff whose role covers it (owner decision #7).
 - **Route:** `GET /api/search?q=&kind=all|places|people&tab=all|global|public[&level=&exact=1&limit=&offset=]`.
+  It is limited to 10 searches per member per second (Step 6), then returns 429 with
+  `Retry-After: 1`. This is an in-memory limiter, correct only with one gunicorn worker.
+- **Language:** search.js text is keyed `search.*` and the Future page `future.*` in the 12
+  `static/locales/*.json` files, English for now. `scripts/sync_ui_locale_keys.py` adds missing
+  keys and never overwrites a translation. Note that `scripts/build_ui_locales.py` is out of date
+  and would drop keys if run.
 - **Dashboard UI:** a search icon next to the language selector (`static/js/search.js`), opened
   with `/` or Ctrl/Cmd+K. Results are grouped Places then People, recent searches are kept in
   localStorage, and phones get a full-screen sheet. A profile sheet offers Message and Add to
@@ -2594,8 +2603,7 @@ with a breadcrumb, Public/Global level strip and statistics.
   `/api/admin/viewable-locations`). The `admin_location_views` table is kept as history and is
   no longer written.
 
-**Staff actions on visited boards (Search plan Step 5): built, NOT committed as of this writing,
-awaiting owner approval.**
+**Staff actions on visited boards (Search plan Step 5, `492caeb`).**
 
 - **Who:** a Mentor anywhere, a Manager inside their area, or a council member inside their area
   during their own sign's month. Earth is Mentor-only.
@@ -2606,10 +2614,8 @@ awaiting owner approval.**
   `/message-council`.
 - **Never** posts or votes as a member (owner decision #8).
 
-If this paragraph is still here after Step 5 is committed, replace it with the commit hash.
-
-Tests: `test_search`, `test_search_people`, `test_explore`, `test_office_explorer` (and
-`test_explore_staff` once Step 5 lands).
+Tests: `test_search`, `test_search_people`, `test_search_polish`, `test_explore`,
+`test_explore_staff`, `test_office_explorer`.
 
 ### 23.3 Profile editing: the "add vs. change" rule
 

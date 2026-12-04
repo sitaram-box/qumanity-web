@@ -7677,6 +7677,9 @@ def _flatten_location_chain(location: dict) -> str:
 # route only reads the query string and the signed-in member.
 
 
+SEARCH_RATE_PER_SECOND = 10
+
+
 @app.route("/api/search")
 @login_required
 def api_search():
@@ -7692,7 +7695,17 @@ def api_search():
     current Account ID returns that person through social_core.find_person() (hide_identity
     masking as everywhere else), and a bare 9-digit number is never looked up (Private ID) and is
     answered like a search that found nothing. Staff whose role covers the person's location also
-    get the Account ID's chain (owner decision #7)."""
+    get the Account ID's chain (owner decision #7).
+
+    Rate limit (2026-12-04, Search plan step 6): SEARCH_RATE_PER_SECOND searches per member per
+    second, then 429 with Retry-After: 1. Typing in the dashboard box sends about 4 a second at
+    most (220 ms debounce), so only a script hits this; it stops anyone walking the name or ID
+    space quickly. Same in-memory limiter as the support routes (single gunicorn worker)."""
+    if _rate_limited("search", str(session["user_id"]), max_calls=SEARCH_RATE_PER_SECOND, window_seconds=1.0):
+        resp = jsonify({"error": "You are searching very fast. Wait a moment and try again.", "rate_limited": True})
+        resp.status_code = 429
+        resp.headers["Retry-After"] = "1"
+        return resp
     try:
         limit = int(request.args["limit"]) if request.args.get("limit") else None
         offset = int(request.args.get("offset") or 0)

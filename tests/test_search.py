@@ -109,6 +109,7 @@ def raw_exec(sql, params=()):
 
 
 def search(**params):
+    appmod._RATE_LIMIT_HITS.clear()  # these checks run far faster than a person types (10/s limit, step 6)
     res = client.get("/api/search", query_string=params)
     return res.status_code, res.get_json()
 

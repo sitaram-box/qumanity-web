@@ -30,12 +30,37 @@
  *
  *  3. Live numbers. Slide 11 reads /api/home/stats?scope=india once and counts up the totals.
  *
+ *  4. Language (2026-12-04, Search plan step 6). Every text on the page carries a future.* key.
+ *     A visitor who picked a language on the homepage (home_i18n.js, "qm_home_lang") or on the
+ *     dashboard (i18n.js, "qm_ui_lang") sees it here too, from the same
+ *     static/locales/<code>.json files; a key missing from one keeps its English.
+ *
  * Without JavaScript the slides are plain scrolling sections (html.qmf-no-js in future.css).
  * If d3 or the map file fails to load, the deck still works over a static CSS orb.
  * prefers-reduced-motion: the camera jumps instead of flying, text crossfades, no idle spin.
  */
 (function () {
   "use strict";
+
+  // ==================== Language (part 4 above) ====================
+  var futureT = {};
+  function futureText(key, fallback) { return futureT[key] || fallback; }
+  (function applySavedLanguage() {
+    var lang = "en";
+    try { lang = localStorage.getItem("qm_home_lang") || localStorage.getItem("qm_ui_lang") || "en"; } catch (e) {}
+    if (!/^[a-z]{2,3}$/.test(lang) || lang === "en") return;
+    fetch("/static/locales/" + lang + ".json")
+      .then(function (r) { if (!r.ok) throw new Error("no locale file"); return r.json(); })
+      .then(function (data) {
+        futureT = data || {};
+        document.documentElement.setAttribute("lang", lang);
+        Array.prototype.forEach.call(document.querySelectorAll("[data-i18n]"), function (el) {
+          var text = futureT[el.getAttribute("data-i18n")];
+          if (text) el.textContent = text;
+        });
+      })
+      .catch(function () { /* no file for this language yet: the page stays in English */ });
+  })();
 
   // ==================== Slide states (same order as the <section>s in future.html) ====================
   // cam: [longitude, latitude, zoom] -- zoom 1 shows the whole Earth.
@@ -117,7 +142,8 @@
     root.classList.toggle("qmf-at-end", index === N - 1);
 
     var title = slides[index].querySelector(".qmf-title");
-    announce.textContent = "Slide " + (index + 1) + " of " + N + ": " + (title ? title.textContent : "");
+    announce.textContent = futureText("future.slide_of", "Slide {n} of {total}").replace("{n}", index + 1).replace("{total}", N) +
+      ": " + (title ? title.textContent : "");
     if (opts.updateHash !== false && history.replaceState) {
       history.replaceState(null, "", "#" + (index + 1));
     }

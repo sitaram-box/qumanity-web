@@ -12,7 +12,8 @@
  * /groups, /invite). Recent searches live in this browser only (localStorage), never sent.
  *
  * Keyboard: "/" or Ctrl/Cmd+K opens; Up/Down move; Enter opens; Esc closes.
- * All user text goes in through textContent, never innerHTML.
+ * All user text goes in through textContent, never innerHTML. Interface text is keyed search.* for
+ * the 12 language files (Search plan step 6); see T() below.
  */
 (function () {
   "use strict";
@@ -30,7 +31,18 @@
     earth: "Earth", continent: "continent", country: "country", zone: "zone", state: "state",
     district: "district", tehsil: "tehsil", village: "village"
   };
-  var MATCH_NOTE = { variant: "sounds like", typo: "closest spelling" };
+  var MATCH_NOTE = { inside: "part of the name", variant: "sounds like", typo: "closest spelling" };
+
+  // Text goes through window.qmTr (static/js/i18n.js) with the English as the fallback, keyed
+  // search.* in static/locales/<code>.json (2026-12-04, Search plan step 6). {name}-style
+  // placeholders are filled after translation, so a translator can move them.
+  function T(key, fallback, vars) {
+    var text = window.qmTr ? window.qmTr(key, fallback) : fallback;
+    if (vars) Object.keys(vars).forEach(function (k) { text = text.split("{" + k + "}").join(vars[k]); });
+    return text;
+  }
+  function levelPlural(level) { return T("search.levels." + level, LEVEL_PLURAL[level] || level); }
+  function levelOne(level) { return T("search.level." + level, LEVEL_ONE[level] ? cap(LEVEL_ONE[level]) : level); }
 
   function el(tag, cls, text) {
     var e = document.createElement(tag);
@@ -41,7 +53,7 @@
   function getJSON(url) {
     return fetch(url, { credentials: "same-origin" }).then(function (r) {
       return r.json().catch(function () { return {}; }).then(function (j) {
-        if (!r.ok) { var err = new Error(j.error || "Something went wrong"); err.status = r.status; err.body = j; throw err; }
+        if (!r.ok) { var err = new Error(j.error || T("search.error", "Something went wrong")); err.status = r.status; err.body = j; throw err; }
         return j;
       });
     });
@@ -52,14 +64,14 @@
       headers: { "Content-Type": "application/json" }, body: JSON.stringify(body || {})
     }).then(function (r) {
       return r.json().catch(function () { return {}; }).then(function (j) {
-        if (!r.ok) throw new Error(j.error || "Something went wrong");
+        if (!r.ok) throw new Error(j.error || T("search.error", "Something went wrong"));
         return j;
       });
     });
   }
   function spacedId(id) { return String(id || "").replace(/(\d{4})(?=\d)/g, "$1 "); }
   function exploreUrl(id) { return "/explore/" + String(id).split("/").map(encodeURIComponent).join("/"); }
-  function personName(p) { return p.hidden ? "Private member" : p.name; }
+  function personName(p) { return p.hidden ? T("search.private_member", "Private member") : p.name; }
 
   // ---- recent searches (this browser only) ----
   function readRecent() {
@@ -79,20 +91,20 @@
   panel.id = "qs-panel";
   panel.hidden = true;
   panel.setAttribute("role", "dialog");
-  panel.setAttribute("aria-label", "Search places and people");
+  panel.setAttribute("aria-label", T("search.panel_label", "Search places and people"));
   var bar = el("div", "qs-bar");
   var icon = el("span", "qs-bar-icon");
   icon.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>';
   var input = el("input", "qs-input");
   input.type = "search";
   input.id = "qs-input";
-  input.placeholder = "Search a place, or a person by name or Public ID";
-  input.setAttribute("aria-label", "Search");
+  input.placeholder = T("search.placeholder", "Search a place, or a person by name or Public ID");
+  input.setAttribute("aria-label", T("search.label", "Search"));
   input.setAttribute("autocomplete", "off");
   input.setAttribute("role", "combobox");
   input.setAttribute("aria-expanded", "true");
   input.setAttribute("aria-controls", "qs-results");
-  var closeBtn = el("button", "qs-close", "Cancel");
+  var closeBtn = el("button", "qs-close", T("search.cancel", "Cancel"));
   closeBtn.type = "button";
   bar.appendChild(icon); bar.appendChild(input); bar.appendChild(closeBtn);
   var results = el("div", "qs-results");
@@ -104,6 +116,15 @@
   backdrop.hidden = true;
   document.body.appendChild(backdrop);
   document.body.appendChild(panel);
+  // The language table arrives after this file runs; relabel the fixed parts when it does.
+  document.addEventListener("qm-lang", function () {
+    panel.setAttribute("aria-label", T("search.panel_label", "Search places and people"));
+    input.placeholder = T("search.placeholder", "Search a place, or a person by name or Public ID");
+    input.setAttribute("aria-label", T("search.label", "Search"));
+    closeBtn.textContent = T("search.cancel", "Cancel");
+    btn.setAttribute("aria-label", T("search.label", "Search"));
+    if (!panel.hidden && !input.value.trim()) renderRecent();
+  });
 
   // ---- open / close ----
   var lastFocus = null;
@@ -192,13 +213,13 @@
     active = -1;
     var list = readRecent();
     if (!list.length) {
-      note("Type a village, tehsil, district, state or country. Find people in your Family, Friends and Second degree circles by name, or anyone by their 12-digit Public ID.");
+      note(T("search.empty_help", "Type a village, tehsil, district, state or country. Find people in your Family, Friends and Second degree circles by name, or anyone by their 12-digit Public ID."));
       return;
     }
-    var clear = el("button", "qs-link", "Clear");
+    var clear = el("button", "qs-link", T("search.clear", "Clear"));
     clear.type = "button";
     clear.addEventListener("click", function () { writeRecent([]); renderRecent(); input.focus(); });
-    section("Recent", clear);
+    section(T("search.recent", "Recent"), clear);
     list.forEach(function (r) {
       if (r.kind === "place") {
         results.appendChild(placeRow({ id: r.id, name: r.name, level: r.level, context: r.context }, true));
@@ -207,7 +228,7 @@
         row.appendChild(el("span", "qs-recent-icon", "🕘"));
         var t = el("div", "qs-text");
         t.appendChild(el("b", "", r.name));
-        t.appendChild(el("small", "", "Person · ID " + spacedId(r.public_id)));
+        t.appendChild(el("small", "", T("search.person_id", "Person · ID {id}", { id: spacedId(r.public_id) })));
         row.appendChild(t);
         results.appendChild(row);
       }
@@ -223,14 +244,15 @@
     var t = el("div", "qs-text");
     var name = el("b", "", p.name);
     t.appendChild(name);
-    var bits = [LEVEL_ONE[p.level] ? cap(LEVEL_ONE[p.level]) : p.level];
+    var bits = [levelOne(p.level)];
     if (p.context) bits.push(p.context);
     t.appendChild(el("small", "", bits.join(" · ")));
     row.appendChild(t);
     var tags = el("div", "qs-tags");
-    if (p.near) tags.appendChild(el("span", "qs-tag is-near", "near you"));
-    if (p.via && p.via.name) tags.appendChild(el("span", "qs-tag", (p.via.kind === "former" ? "formerly " : "also ") + p.via.name));
-    if (MATCH_NOTE[p.match]) tags.appendChild(el("span", "qs-tag", MATCH_NOTE[p.match]));
+    if (p.near) tags.appendChild(el("span", "qs-tag is-near", T("search.near_you", "near you")));
+    if (p.via && p.via.name) tags.appendChild(el("span", "qs-tag", p.via.kind === "former"
+      ? T("search.formerly", "formerly {name}", { name: p.via.name }) : T("search.also", "also {name}", { name: p.via.name })));
+    if (MATCH_NOTE[p.match]) tags.appendChild(el("span", "qs-tag", T("search.match." + p.match, MATCH_NOTE[p.match])));
     if (tags.childNodes.length) row.appendChild(tags);
     return row;
   }
@@ -242,7 +264,8 @@
     row.appendChild(el("span", "qs-recent-icon", "🗂️"));
     var t = el("div", "qs-text");
     t.appendChild(el("b", "", g.name));
-    t.appendChild(el("small", "", g.count + " " + (LEVEL_PLURAL[g.level] || g.level).toLowerCase() + " with this name · show all"));
+    t.appendChild(el("small", "", T("search.group_count", "{count} {levels} with this name · show all",
+      { count: g.count, levels: levelPlural(g.level).toLowerCase() })));
     row.appendChild(t);
     return row;
   }
@@ -256,7 +279,8 @@
       (grp ? grp.items : []).forEach(function (p) { frag.appendChild(placeRow(p)); });
       if (grp && grp.more) {
         var more = item("qs-more", function () { expandGroup(g, more, offset + 20); });
-        more.appendChild(el("span", "qs-more-text", "Show more " + (LEVEL_PLURAL[g.level] || "").toLowerCase() + " named " + g.name));
+        more.appendChild(el("span", "qs-more-text", T("search.show_more_named", "Show more {levels} named {name}",
+          { levels: levelPlural(g.level).toLowerCase(), name: g.name })));
         frag.appendChild(more);
       }
       var idx = options().indexOf(anchor);
@@ -267,7 +291,7 @@
 
   function moreRow(level, query) {
     var row = item("qs-more", function () { loadLevel(level, query, row, 0); });
-    row.appendChild(el("span", "qs-more-text", "More " + (LEVEL_PLURAL[level] || level).toLowerCase()));
+    row.appendChild(el("span", "qs-more-text", T("search.more", "More {levels}", { levels: levelPlural(level).toLowerCase() })));
     return row;
   }
   function loadLevel(level, query, anchor, offset) {
@@ -286,7 +310,7 @@
       });
       if (grp && grp.more) {
         var next = item("qs-more", function () { loadLevel(level, query, next, offset + 20); });
-        next.appendChild(el("span", "qs-more-text", "More " + (LEVEL_PLURAL[level] || level).toLowerCase()));
+        next.appendChild(el("span", "qs-more-text", T("search.more", "More {levels}", { levels: levelPlural(level).toLowerCase() })));
         frag.appendChild(next);
       }
       var idx = options().indexOf(anchor);
@@ -302,10 +326,10 @@
     });
     if (window.QMAvatar) row.appendChild(window.QMAvatar.render({ name: personName(p), gender: p.gender, profile_picture_url: p.profile_picture_url }, 32));
     var t = el("div", "qs-text");
-    t.appendChild(el("b", p.hidden ? "qs-private" : "", personName(p) + (p.you ? " (you)" : "")));
+    t.appendChild(el("b", p.hidden ? "qs-private" : "", p.you ? T("search.you_suffix", "{name} (you)", { name: personName(p) }) : personName(p)));
     var bits = [];
     if (p.circle_label) bits.push(p.circle_label);
-    else if (p.match === "id") bits.push("Found by ID");
+    else if (p.match === "id") bits.push(T("search.found_by_id", "Found by ID"));
     if (p.location) bits.push(p.location);
     t.appendChild(el("small", "", bits.join(" · ")));
     row.appendChild(t);
@@ -317,16 +341,17 @@
     active = -1;
     if (d.read_as && d.read_as.length) {
       // "Puri, Orissa" -> "Inside Odisha (you typed Orissa)"
-      note("Inside " + d.read_as.map(function (r) {
-        var names = (r.places || []).map(function (x) { return x.name; }).join(" or ");
-        return names + (names.toLowerCase() !== String(r.typed).toLowerCase() ? " (you typed " + r.typed + ")" : "");
-      }).join(", "), "is-readas");
+      note(T("search.inside", "Inside {places}", { places: d.read_as.map(function (r) {
+        var names = (r.places || []).map(function (x) { return x.name; }).join(T("search.or", " or "));
+        return names.toLowerCase() !== String(r.typed).toLowerCase()
+          ? T("search.you_typed", "{names} (you typed {typed})", { names: names, typed: r.typed }) : names;
+      }).join(", ") }), "is-readas");
     }
     var anyPlace = false;
     (d.groups || []).forEach(function (g) {
       if (!g.items.length) return;
       anyPlace = true;
-      section(LEVEL_PLURAL[g.level] || g.level);
+      section(levelPlural(g.level));
       g.items.forEach(function (p) {
         var r = p.type === "group" ? groupRow(p, query) : placeRow(p);
         r.setAttribute("data-level", g.level); r.setAttribute("data-key", p.type === "group" ? "g:" + p.name : p.id);
@@ -335,14 +360,15 @@
       if (g.more) { var m = moreRow(g.level, query); results.appendChild(m); }
     });
     if ((d.people || []).length) {
-      section("People");
+      section(T("search.people", "People"));
       d.people.forEach(function (p) { results.appendChild(personRow(p)); });
     }
     if (!anyPlace && !(d.people || []).length) {
-      note(d.detected === "public_id" ? "No one has that Public ID." : "Nothing matches “" + query + "”.");
+      note(d.detected === "public_id" ? T("search.no_public_id", "No one has that Public ID.")
+        : T("search.no_match", "Nothing matches “{query}”.", { query: query }));
     }
     if (d.detected === "text" || d.detected === "empty") {
-      note("People are found by name only in your Family, Friends and Second degree circles. Anyone can be found by their 12-digit Public ID.", "is-hint");
+      note(T("search.people_hint", "People are found by name only in your Family, Friends and Second degree circles. Anyone can be found by their 12-digit Public ID."), "is-hint");
     }
     if (options().length) setActive(0);
   }
@@ -351,7 +377,7 @@
   function run() {
     var q = input.value.trim();
     if (!q) { renderRecent(); return; }
-    if (q.replace(/\s/g, "").length < 2) { results.innerHTML = ""; note("Keep typing…"); return; }
+    if (q.replace(/\s/g, "").length < 2) { results.innerHTML = ""; note(T("search.keep_typing", "Keep typing…")); return; }
     var mine = ++inflight;
     getJSON("/api/search?q=" + encodeURIComponent(q)).then(function (d) {
       if (mine !== inflight) return;
@@ -359,7 +385,9 @@
     }).catch(function (e) {
       if (mine !== inflight) return;
       results.innerHTML = "";
-      note(e.body && e.body.warming_up ? "Search is getting ready. Try again in a minute." : (e.message || "Search failed. Try again."));
+      note(e.body && e.body.warming_up ? T("search.warming_up", "Search is getting ready. Try again in a minute.")
+        : e.status === 429 ? T("search.too_fast", "You are searching very fast. Wait a moment and try again.")
+        : (e.message || T("search.failed", "Search failed. Try again.")));
     });
   }
   input.addEventListener("input", function () { clearTimeout(timer); timer = setTimeout(run, 220); });
@@ -367,7 +395,7 @@
   function openPersonById(publicId) {
     getJSON("/api/search?kind=people&q=" + encodeURIComponent(publicId)).then(function (d) {
       if (d.people && d.people[0]) openSheet(d.people[0]);
-      else { input.value = ""; results.innerHTML = ""; note("That person can no longer be found."); }
+      else { input.value = ""; results.innerHTML = ""; note(T("search.person_gone", "That person can no longer be found.")); }
     }).catch(function () {});
   }
 
@@ -389,7 +417,7 @@
   function openSheet(p) {
     card.innerHTML = "";
     var x = el("button", "qs-sheet-close", "×");
-    x.type = "button"; x.setAttribute("aria-label", "Close");
+    x.type = "button"; x.setAttribute("aria-label", T("search.close", "Close"));
     x.addEventListener("click", closeSheet);
     card.appendChild(x);
     var head = el("div", "qs-sheet-head");
@@ -398,30 +426,30 @@
     var nm = el("h3", p.hidden ? "qs-private" : "", personName(p));
     nm.id = "qs-sheet-name";
     who.appendChild(nm);
-    if (p.public_id) who.appendChild(el("p", "qs-sheet-id", "Public ID " + spacedId(p.public_id)));
+    if (p.public_id) who.appendChild(el("p", "qs-sheet-id", T("search.public_id", "Public ID {id}", { id: spacedId(p.public_id) })));
     head.appendChild(who);
     card.appendChild(head);
     var facts = [];
-    if (p.gender) facts.push(cap(p.gender === "both" ? "other" : p.gender));
+    if (p.gender) facts.push(T("search.gender." + p.gender, cap(p.gender === "both" ? "other" : p.gender)));
     if (p.age_group) facts.push(p.age_group);
     if (p.location) facts.push(p.location);
     if (facts.length) card.appendChild(el("p", "qs-sheet-facts", facts.join(" · ")));
-    if (p.circle_label) card.appendChild(el("p", "qs-sheet-circle", "In your " + p.circle_label + " circle"));
-    if (p.hidden) card.appendChild(el("p", "qs-sheet-note", "This member keeps their name private. Their Family can see it."));
+    if (p.circle_label) card.appendChild(el("p", "qs-sheet-circle", T("search.in_circle", "In your {circle} circle", { circle: p.circle_label })));
+    if (p.hidden) card.appendChild(el("p", "qs-sheet-note", T("search.hidden_note", "This member keeps their name private. Their Family can see it.")));
     if (p.chain) {
       var chain = ["zone", "state", "district", "tehsil", "village"].map(function (l) { return p.chain[l] && p.chain[l].name; }).filter(Boolean);
-      if (chain.length) card.appendChild(el("p", "qs-sheet-note", "Lives in (staff view): " + chain.join(" › ")));
+      if (chain.length) card.appendChild(el("p", "qs-sheet-note", T("search.staff_chain", "Lives in (staff view): {chain}", { chain: chain.join(" › ") })));
     }
     var status = el("p", "qs-sheet-status");
     status.setAttribute("role", "status");
     var actions = el("div", "qs-sheet-actions");
     if (p.you) {
-      card.appendChild(el("p", "qs-sheet-note", "This is you."));
+      card.appendChild(el("p", "qs-sheet-note", T("search.this_is_you", "This is you.")));
     } else {
-      var msg = el("button", "qm-btn qm-btn-primary", p.can_open_chat ? "💬 Message" : "✉️ Message");
+      var msg = el("button", "qm-btn qm-btn-primary", (p.can_open_chat ? "💬 " : "✉️ ") + T("search.message", "Message"));
       msg.type = "button";
       msg.addEventListener("click", function () { messageFlow(p, card, status, msg); });
-      var fam = el("button", "qm-btn qm-btn-ghost", "👪 Add to Family");
+      var fam = el("button", "qm-btn qm-btn-ghost", "👪 " + T("search.add_family", "Add to Family"));
       fam.type = "button";
       fam.addEventListener("click", function () { familyFlow(p, card, status, fam); });
       actions.appendChild(msg);
@@ -446,10 +474,10 @@
     // Not connected yet: one message request, which they accept or decline.
     if (cardEl.querySelector(".qs-compose")) return;
     var box = el("div", "qs-compose");
-    box.appendChild(el("label", "qs-compose-label", "One message to " + personName(p) + ". They can accept or decline it."));
+    box.appendChild(el("label", "qs-compose-label", T("search.one_message", "One message to {name}. They can accept or decline it.", { name: personName(p) })));
     var ta = el("textarea", "qs-compose-text");
     ta.rows = 3; ta.maxLength = 500;
-    var send = el("button", "qm-btn qm-btn-primary", "Send request");
+    var send = el("button", "qm-btn qm-btn-primary", T("search.send_request", "Send request"));
     send.type = "button";
     send.addEventListener("click", function () {
       var text = ta.value.trim();
@@ -457,7 +485,7 @@
       send.disabled = true;
       postJSON("/api/people/message", { user_id: p.user_id, text: text }).then(function () {
         box.remove();
-        status.textContent = "Sent. You can chat once they accept.";
+        status.textContent = T("search.sent", "Sent. You can chat once they accept.");
       }).catch(function (e) { send.disabled = false; status.textContent = e.message; });
     });
     box.appendChild(ta); box.appendChild(send);
@@ -477,12 +505,12 @@
         btnEl.disabled = true;
         postJSON("/api/people/invite", { group_id: groupId, user_id: p.user_id }).then(function () {
           box.remove();
-          status.textContent = "Invitation sent to join " + groupName + ".";
+          status.textContent = T("search.invite_sent", "Invitation sent to join {group}.", { group: groupName });
         }).catch(function (e) { btnEl.disabled = false; status.textContent = e.message; });
       }
       if (!owned.length) {
-        box.appendChild(el("p", "qs-compose-label", "You have no Family group yet. Make one called “My Family” and invite " + personName(p) + "?"));
-        var make = el("button", "qm-btn qm-btn-primary", "Create and invite");
+        box.appendChild(el("p", "qs-compose-label", T("search.no_family_group", "You have no Family group yet. Make one called “My Family” and invite {name}?", { name: personName(p) })));
+        var make = el("button", "qm-btn qm-btn-primary", T("search.create_invite", "Create and invite"));
         make.type = "button";
         make.addEventListener("click", function () {
           make.disabled = true;
@@ -492,9 +520,10 @@
         });
         box.appendChild(make);
       } else {
-        box.appendChild(el("p", "qs-compose-label", "Invite " + personName(p) + " to:"));
+        box.appendChild(el("p", "qs-compose-label", T("search.invite_to", "Invite {name} to:", { name: personName(p) })));
         owned.forEach(function (g) {
-          var b = el("button", "qm-btn qm-btn-ghost qs-family-group", g.name + " · " + g.members + " member" + (g.members === 1 ? "" : "s"));
+          var b = el("button", "qm-btn qm-btn-ghost qs-family-group", g.name + " · " + (g.members === 1
+            ? T("search.one_member", "1 member") : T("search.members", "{count} members", { count: g.members })));
           b.type = "button";
           b.addEventListener("click", function () { invite(g.id, g.name, b); });
           box.appendChild(b);

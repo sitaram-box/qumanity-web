@@ -1,7 +1,7 @@
 # Phone App Migration Plan: catching up with the December 2026 website
 
-**Written 4 December 2026**, against website `main` at `207a752`, plus the uncommitted Step 5 staff
-actions, marked below where they appear.
+**Written 4 December 2026**, against website `main` at `207a752`. Updated the same day for Step 5
+(staff actions, `492caeb`) and Step 6 (inside-a-word search and the search rate limit).
 
 This is the list of website API changes the phone app (`Qumanity_App`) needs to catch up with. Every
 route and response field below was checked against `app.py`, and the example responses were taken
@@ -171,6 +171,8 @@ counts as a change.
 - exact ID;
 - exact name, name starts with, or a later word starts with;
 - sounds alike (`poori` finds Puri);
+- inside a word, for 4 letters or more (`puri` finds Janakpuri, with `match: "inside"`, ranked
+  after closer matches);
 - closest spelling (`bhubneswar` finds Bhubaneswar);
 - alternate names (`orissa` finds Odisha);
 - "Puri, Orissa" qualifiers.
@@ -210,8 +212,12 @@ The searcher's own District and State rank first.
   (`hidden: true`).
 - A bare 9-digit number (a Private ID) is never looked up and returns nothing.
 
-**Errors.** 503 `{warming_up: true}` for about a minute after a website deploy, while the place
-index builds. Show "Search is getting ready" and retry.
+**Errors.**
+- 503 `{warming_up: true}` for about a minute after a website deploy, while the place index
+  builds. Show "Search is getting ready" and retry.
+- 429 `{rate_limited: true}` with `Retry-After: 1` after more than 10 searches in one second by the
+  same member. Normal typing with a debounce never reaches it. If it happens, wait a second and
+  send only the latest query.
 
 **App changes.**
 - A search screen grouped as Places then People. Tapping a place opens Explore (§5). Tapping a
@@ -255,11 +261,10 @@ its level chain and statistics. Use `EARTH` for Earth. Location IDs may contain 
   The app must accept number-or-string in those fields.
 - Errors: 404 for an unknown Location ID, and 503 `{warming_up: true}` as in §4.
 
-**`notices` and `staff`** come from Step 5 (staff actions), which is **not committed yet**.
+**`notices` and `staff`** come from Step 5 (staff actions, `492caeb`).
 - `notices` is a list of `{id, title, body, at}`: official notices for the place, shown to
   everyone.
 - `staff` is `null` for everyone except staff. The app can ignore it (see §6).
-- Both fields only appear once Step 5 is committed, so read them defensively.
 
 **App changes.**
 - A read-only board screen: breadcrumb (each crumb opens that level), a Public/Global level strip,
@@ -291,13 +296,13 @@ Nothing about roles appears in `/api/me` except the existing `is_admin`.
 | `GET /api/office/agents`, `GET /api/office/suppliers` | Agent roster (Mentor/Manager), supplier directory (Agent) | |
 | `POST /api/office/explorer/open` | `{location_id, source, via}` → `{place, url}` and an audit row | Returns a **web page** URL (`/explore/<id>?embed=1`). In the app, call `/api/explore/<id>` instead |
 | `GET /api/admin/staff`, `POST /api/admin/staff/grant`, `POST /api/admin/staff/<id>/revoke`, `GET /api/admin/audit` | Mentor-only staff management and audit log | Keep on the web |
-| **Step 5, not committed:** `POST /api/explore/<id>/moderate/post {post_id, reason}`, `/moderate/comment {comment_id, reason}`, `/notice {title, body}`, `/message-council {subject, body}` | Staff return a post, hide a comment, publish a notice, message the council | 403 with a reason when the role doesn't cover the place, or when a council member is outside their sign's month. Each action writes `staff_actions`. They never post or vote |
+| **Step 5 (`492caeb`):** `POST /api/explore/<id>/moderate/post {post_id, reason}`, `/moderate/comment {comment_id, reason}`, `/notice {title, body}`, `/message-council {subject, body}` | Staff return a post, hide a comment, publish a notice, message the council | 403 with a reason when the role doesn't cover the place, or when a council member is outside their sign's month. Each action writes `staff_actions`. They never post or vote |
 
 **App implications.**
 - **Returned posts.** A member's post can now be returned to them by staff as well as by the vote.
   `GET /api/board/removed` items gain `by_staff: bool` and `reason`, and `at` is the moderation
   time when staff returned it. The app's "returned posts" list should show the reason when
-  `by_staff` is true. This applies once Step 5 is committed.
+  `by_staff` is true.
 - **Hidden comments** simply stop appearing in board responses. No app change is needed.
 - **Official notices** are ordinary `announcements` rows for that place, so the app's existing
   announcements display picks them up.
@@ -308,7 +313,7 @@ Nothing about roles appears in `/api/me` except the existing `is_admin`.
 
 - `/api/explore` and `/api/search` both need the place index, which is built after each deploy.
   Handle 503 `warming_up` the same way in both.
-- Once Step 5 is committed, board comments in `/api/board/<level>` carry an `id`, and comments hidden by staff are left out.
+- Board comments in `/api/board/<level>` now carry an `id`, and comments hidden by staff are left out.
 - The website's Admin Panel "LBE" routes (`/api/admin/lbe/*`, `/api/admin/board/<level>`,
   `/api/admin/viewable-locations`) were **removed** in `207a752`. If the app ever called them,
   switch to `/api/explore/<id>`.
@@ -324,7 +329,7 @@ Nothing about roles appears in `/api/me` except the existing `is_admin`.
    the bonus celebration.
 3. **Profile edits** (§3).
 4. **Search** (§4), then **Explore** (§5). Explore makes search results useful.
-5. **Returned-post reasons** (§6), once Step 5 is committed.
+5. **Returned-post reasons** (§6).
 6. A mobile Back Office only if the owner asks for one.
 
 Before starting, re-check each endpoint here against the website's `main`. The website may have

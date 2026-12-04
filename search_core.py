@@ -36,6 +36,12 @@ Matching, the same at every level and for alternate names as for real names:
   tier 3  a later word starts        puri -> Mangol Puri
   tier 5  sounds the same            poori -> Puri, shivpuree -> Shivpuri, odisa -> Odisha
           (only when tiers 1-3 found fewer than 5)
+  tier 5.5 inside a word            puri -> Janakpuri, Shivpuri (2026-12-04, plan step 6, option B)
+          4 letters or more, always looked for. Found through the same trigram index as tier 6
+          (place_search_fuzzy, one row per distinct name), so the index is no bigger. Ranked after
+          sound-alike names ("orisa" shows Odisha before Korisapadu) and before closest spelling,
+          and it never changes whether tiers 5 and 6 run. Up to INSIDE_KEYS_CAP distinct names,
+          shortest first, so a longer query reaches more of them.
   tier 6  closest spelling           gopalpure -> Gopalpur, bhubneswar -> Bhubaneswar
           (only when everything above found fewer than 3, none of them exact or starts-with). Two passes: the trigram index finds
           names sharing 3-letter chunks with the query, then each is scored by edit distance
@@ -127,8 +133,16 @@ VARIANT_FALLBACK_BELOW = 5
 FUZZY_FALLBACK_BELOW = 3
 FUZZY_CANDIDATES = 300
 FUZZY_KEYS_KEPT = 25
+INSIDE_MIN_LEN = 4          # "pur" inside a word would match half the villages of India
+INSIDE_KEYS_CAP = 1000      # distinct names containing the query, shortest first (adds ~5-15 ms)
 
 _MATCH = {0: "id", 1: "exact", 2: "prefix", 3: "word", 5: "variant", 6: "typo"}
+INSIDE_TIER = 5.5
+
+
+def _match_name(tier) -> str:
+    """The "match" label for a tier (5.1-5.3 are sound-alike, 5.5 is inside a word)."""
+    return "inside" if tier == INSIDE_TIER else _MATCH[int(tier)]
 _RANGE_END = "\U0010ffff"
 
 SCHEMA = """
@@ -813,9 +827,59 @@ def _closest_names(conn, key: str) -> list:
     return [(k, d) for d, _r, k in scored[:FUZZY_KEYS_KEPT]]
 
 
-def match(conn, text: str, levels=LEVELS, within=None, near_district=None, exact_only=False) -> dict:
+def _inside_word_names(conn, key: str) -> list:
+    """Names (and alternate names) that contain `key` somewhere other than at the start of a word:
+    "puri" -> "janakpuri", "shivpuri", "kalyanpuri west". The trigram index answers "contains" for
+    3 letters or more; the start-of-word ones are dropped here because tiers 1-3 already have them."""
+    if len(key.replace(" ", "")) < INSIDE_MIN_LEN:
+        return []
+    if not conn.execute("SELECT 1 FROM qs.sqlite_master WHERE name = 'place_search_fuzzy'").fetchone():
+        return []
+    try:
+        rows = conn.execute(
+            "SELECT k.key FROM place_search_fuzzy f JOIN place_search_keys k ON k.kid = f.rowid "
+            "WHERE place_search_fuzzy MATCH ? ORDER BY length(k.key), k.key LIMIT ?",
+            ('"' + key.replace('"', '""') + '"', INSIDE_KEYS_CAP),
+        ).fetchall()
+    except sqlite3.Error:
+        return []
+    inside = re.compile(r"[^ ]" + re.escape(key))
+    return [k for (k,) in rows if inside.search(k)]
+
+
+def _inside_word(conn, key: str, levels, within, near_district=None) -> list:
+    """Tier 5.5: places at `levels` whose whole name (or alternate name) is one of
+    _inside_word_names(). One read per level, not one per name; like tiers 1-3, the searcher's
+    own District is read on its own too, so a nearby place is never lost to the cap."""
+    names = _inside_word_names(conn, key)
+    if not names:
+        return []
+    base_extra, base_params = _within_sql(conn, within)
+    marks = ",".join("?" * len(names))
+    reads = [("", (), PER_TIER_CAP)]
+    if near_district:
+        drids = _rids_for(conn, [near_district]) or (-1,)
+        reads.append((" AND p.district_rid IN (" + ",".join("?" * len(drids)) + ")", tuple(drids), NEAR_CAP))
+    out = []
+    for lvl in levels:
+        for district_sql, district_params, cap in reads:
+            if district_sql and lvl not in ("tehsil", "village"):
+                continue
+            rows = conn.execute(
+                f"""SELECT p.*, t.alt_id, t.term FROM place_search_terms t JOIN place_search p ON p.rid = t.rid
+                    WHERE t.level_rank = ? AND t.is_first = 1 AND t.term IN ({marks}){base_extra}{district_sql}
+                    LIMIT ?""",
+                (LEVEL_RANK[lvl], *names, *base_params, *district_params, cap),
+            ).fetchall()
+            out.extend(_place_row(conn, r) for r in rows)
+    return out
+
+
+def match(conn, text: str, levels=LEVELS, within=None, near_district=None, exact_only=False,
+          inside=True) -> dict:
     """{rid: place row with "tier" and "alt_id"} for every place whose name or alternate name
-    matches `text` at the given levels, inside `within` (Location IDs) when given."""
+    matches `text` at the given levels, inside `within` (Location IDs) when given. `inside=False`
+    leaves out tier 5.5 (a qualifier like "Puri, Orissa" should name a place, not part of one)."""
     key = norm(text)
     if len(key) < MIN_TEXT_LEN:
         return {}
@@ -837,6 +901,14 @@ def match(conn, text: str, levels=LEVELS, within=None, near_district=None, exact
                     if r["rid"] not in found:
                         r["tier"] = 6 + dist / 10
                         found[r["rid"]] = r
+    if inside:
+        # Added last and only where nothing better found the place, so tiers 5 and 6 above run
+        # exactly as they did before this tier existed.
+        for r in _inside_word(conn, key, levels, within, near_district):
+            prev = found.get(r["rid"])
+            if prev is None or prev["tier"] > INSIDE_TIER:
+                r["tier"] = INSIDE_TIER
+                found[r["rid"]] = r
     return found
 
 
@@ -850,12 +922,12 @@ def _alt_name(conn, alt_id):
 def _qualifier(conn, text: str):
     """What a qualifier ("Orissa", "UP", "Bareilly") can mean: (ids, read_as) at its best tier,
     or None when it matches no Continent/Country/Zone/State/District/Tehsil."""
-    found = match(conn, text, QUALIFIER_LEVELS)
+    found = match(conn, text, QUALIFIER_LEVELS, inside=False)
     if not found:
         return None
     best = min(r["tier"] for r in found.values())
     picked = sorted((r for r in found.values() if r["tier"] == best), key=lambda r: (r["level_rank"], r["name"]))
-    read_as = {"typed": text.strip(), "match": _MATCH[int(best)],
+    read_as = {"typed": text.strip(), "match": _match_name(best),
                "places": [{"id": r["id"], "level": r["level"], "name": r["name"],
                            "via": (_alt_name(conn, r.get("alt_id")) or {}).get("name")} for r in picked[:5]]}
     return {r["id"] for r in picked}, best, read_as
@@ -916,7 +988,7 @@ def _levels_for(tab: str):
 
 def _place_out(conn, r: dict, near: bool) -> dict:
     out = {"type": "place", "id": r["id"], "level": r["level"], "name": r["name"],
-           "context": context_of(conn, r), "match": _MATCH[int(r.get("tier", 0))], "near": near}
+           "context": context_of(conn, r), "match": _match_name(r.get("tier", 0)), "near": near}
     alt = _alt_name(conn, r.get("alt_id"))
     if alt:
         out["via"] = alt  # "Odisha" found through its former name "Orissa"
@@ -981,7 +1053,7 @@ def search_places(conn, query: str, viewer_location: dict | None = None, tab: st
                             "AND term = ? AND alt_id IS NULL", (LEVEL_RANK[lvl], r["name_key"]),
                         ).fetchone()[0] - shown  # the nearby ones already have their own rows
                     items.append({"type": "group", "level": lvl, "name": r["name"], "count": total,
-                                  "match": _MATCH[int(r["tier"])]})
+                                  "match": _match_name(r["tier"])})
                 else:
                     items.append(_place_out(conn, r, near(r)))
         page = items[offset:offset + limit] if level else items[:limit]

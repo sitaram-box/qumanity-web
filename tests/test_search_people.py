@@ -122,6 +122,7 @@ def group(owner, category, members, name=None):
 
 
 def people(q, **extra):
+    appmod._RATE_LIMIT_HITS.clear()  # these checks run far faster than a person types (10/s limit, step 6)
     res = client.get("/api/search", query_string=dict(q=q, **extra))
     body = res.get_json()
     return res.status_code, body, [p["name"] for p in (body or {}).get("people", [])]
