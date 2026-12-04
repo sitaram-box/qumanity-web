@@ -162,13 +162,13 @@ def has_role(roles, role) -> bool:
 
 
 def location_covers(scope_id, target_id) -> bool:
-    """Location ID prefix rule (same as app._within_scope_root): 'EARTH' covers everything,
-    otherwise the target is the scope itself or starts with it plus a dot."""
-    if not scope_id or not target_id:
-        return False
-    if scope_id == "EARTH":
-        return True
-    return target_id == scope_id or target_id.startswith(scope_id + ".")
+    """Does a role scoped at `scope_id` cover `target_id`? 'EARTH' covers everything; otherwise
+    the target is the scope itself, starts with it plus a dot, or (2026-12-03) has the scope
+    anywhere in its chain. The chain check is what makes Zone and Country scopes work: zone
+    'IND/CS' is the parent of state 'CS.DL' and country 'O_AS_IND' the parent of 'IND/CS', but
+    neither is a string prefix of its child. See search_core.covers_id()."""
+    import search_core
+    return search_core.covers_id(scope_id, target_id)
 
 
 # ---- audit log ----

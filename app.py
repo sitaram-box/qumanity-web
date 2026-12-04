@@ -61,6 +61,7 @@ import announcements_core
 import admin_queries_core
 import q_card_core
 import reports_core
+import search_core
 import qplay_core
 import board_core
 import case_core
@@ -7871,6 +7872,52 @@ def api_admin_lbe_log_event():
     return jsonify({"ok": True})
 
 
+# ---- Universal search (2026-12-03, Location Explorer plan step 1) ----
+# One endpoint for the dashboard search icon, the /explore page and the Back Office Location
+# Explorer (plan steps 2-4). search_core.py holds the derived place index and the ranking; this
+# route only reads the query string and the signed-in member.
+
+
+@app.route("/api/search")
+@login_required
+def api_search():
+    """GET /api/search?q=puri&kind=all|places|people&tab=all|global|public
+    Optional: limit (rows per level, default 3; default 20 with level=), level=<one level>,
+    offset=N (pages one level), exact=1 (only exact names, no folding: expands a
+    "Puri, 11 villages" group row).
+
+    Answer: {query, detected, read_as, groups: [{level, items, more}], people}. See search_core.py
+    for the matching tiers, alternate names, "Puri, Orissa" qualifiers and the ordering.
+
+    Detects what was typed first: a Location ID opens that one place, a 12-digit Public ID or a
+    current Account ID returns that person through social_core.find_person() (hide_identity
+    masking as everywhere else), and a bare 9-digit number is never looked up (Private ID) and is
+    answered like a search that found nothing. Staff whose role covers the person's location also
+    get the Account ID's chain (owner decision #7)."""
+    try:
+        limit = int(request.args["limit"]) if request.args.get("limit") else None
+        offset = int(request.args.get("offset") or 0)
+    except ValueError:
+        return jsonify({"error": "limit and offset must be numbers"}), 400
+    conn = get_db()
+    try:
+        search_core.ensure_index(conn)  # attaches the index; rebuilds in the background when stale
+        if not search_core.index_ready(conn):
+            return jsonify({"error": "Search is getting ready. Please try again in a minute.",
+                            "warming_up": True}), 503
+        social_core.ensure_tables(conn)
+        viewer = _current_user_row(conn)
+        result = search_core.search(
+            conn, request.args.get("q", ""), viewer,
+            kind=request.args.get("kind", "all"), tab=request.args.get("tab", "all"),
+            limit=limit, level=request.args.get("level") or None,
+            exact=request.args.get("exact") == "1", offset=offset,
+        )
+    finally:
+        conn.close()
+    return jsonify(result)
+
+
 # ---- Admin member export (2026-10-18) ----
 # Every successful call -- JSON preview or CSV download -- is logged to admin_export_log (who,
 # when, filters, row count): a bulk export of every real member's Private ID is at least as
@@ -9846,6 +9893,22 @@ _ensure_user_columns()
 _validate_india_location_data()
 _validate_india_villages_loaded()
 _validate_subcontinent_country_list()
+
+
+def _ensure_search_index():
+    """Starts a background build of the universal-search index (search_core.py, its own
+    <db>.search.db file) when it is missing or its sources changed; otherwise a no-op. Never slows
+    boot or locks the main database. A failure is logged, never raised: /api/search tries again."""
+    conn = get_db()
+    try:
+        search_core.ensure_index(conn)
+    except Exception as e:
+        print(f"[boot] WARNING: search index build failed: {e}")
+    finally:
+        conn.close()
+
+
+_ensure_search_index()
 
 # Runs on import, not just under `python app.py` -- a production deploy runs this module under
 # gunicorn (see Procfile), which never executes the `__main__` block below, so the daily DB->folder
