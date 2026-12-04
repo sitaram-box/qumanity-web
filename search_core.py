@@ -59,8 +59,8 @@ Privacy rules this module keeps:
     hide_identity masking is the same as everywhere else
   * an Account ID's location chain (Zone to Village) is returned only to staff whose role covers
     that location (owner decision #7); a member gets the masked profile only
-  * name search for people is not part of step 1 (it arrives with the dashboard search, step 3,
-    limited to the searcher's circles per owner decision #3)
+  * people are found by name only inside the searcher's Family, Friends and Second degree
+    circles (owner decision #3, see search_people()); a hidden member only by their Family
 """
 from __future__ import annotations
 
@@ -994,6 +994,119 @@ def search_places(conn, query: str, viewer_location: dict | None = None, tab: st
     return {"groups": groups, "read_as": read_as}
 
 
+# ---- people by name, inside the searcher's circles (plan step 3, owner decision #3) ----
+# Family: the searcher's own Family groups (either direction) and their Family Tree units.
+# Friends: the searcher's Friends groups (either direction).
+# Second degree: anyone in the Family or Friends circle of someone in the searcher's own circles.
+# Nobody outside these is ever found by name; anyone at all is still found by exact Public ID or
+# Account ID (handled above in search()). A hidden member is found by name only by their Family.
+
+CIRCLE_ORDER = {"family": 0, "friends": 1, "second": 2}
+CIRCLE_LABEL = {"family": "Family", "friends": "Friends", "second": "Second degree"}
+PEOPLE_LIMIT = 5
+_MAX_TIES = 5000
+
+
+def _ties(conn, user_ids, category):
+    """Everyone sharing an approved Personal Group of this category with any of user_ids, plus
+    (for family) everyone sharing an approved Family Tree unit with them."""
+    ids = list(user_ids)[:_MAX_TIES]
+    if not ids:
+        return set()
+    marks = ",".join("?" * len(ids))
+    out = set()
+    sql = [
+        # groups they own -> the members
+        f"""SELECT m.user_id FROM personal_groups g JOIN personal_group_members m ON m.group_id = g.id
+            WHERE g.category = ? AND m.status = 'approved' AND g.owner_user_id IN ({marks})""",
+        # groups they belong to -> the owner
+        f"""SELECT g.owner_user_id FROM personal_groups g JOIN personal_group_members m ON m.group_id = g.id
+            WHERE g.category = ? AND m.status = 'approved' AND m.user_id IN ({marks})""",
+        # groups they belong to -> the other members
+        f"""SELECT m2.user_id FROM personal_group_members m1
+            JOIN personal_groups g ON g.id = m1.group_id
+            JOIN personal_group_members m2 ON m2.group_id = m1.group_id
+            WHERE g.category = ? AND m1.status = 'approved' AND m2.status = 'approved' AND m1.user_id IN ({marks})""",
+    ]
+    for q in sql:
+        try:
+            out.update(r[0] for r in conn.execute(q, [category, *ids]))
+        except Exception:  # noqa: BLE001 -- social tables missing on a fresh DB
+            pass
+    if category == "family":
+        try:
+            out.update(r[0] for r in conn.execute(
+                f"""SELECT m2.user_id FROM family_group_members m1
+                    JOIN family_group_members m2 ON m2.group_id = m1.group_id
+                    WHERE m1.status = 'approved' AND m2.status = 'approved' AND m1.user_id IN ({marks})""", ids))
+        except Exception:  # noqa: BLE001 -- family tables missing on a fresh DB
+            pass
+    return out
+
+
+def circles(conn, viewer_id) -> dict:
+    """{user_id: 'family' | 'friends' | 'second'} for everyone the viewer may find by name."""
+    if not viewer_id:
+        return {}
+    family = _ties(conn, [viewer_id], "family")
+    friends = _ties(conn, [viewer_id], "friends")
+    out = {u: "second" for u in _ties(conn, family | friends, "family") | _ties(conn, family | friends, "friends")}
+    out.update({u: "friends" for u in friends})
+    out.update({u: "family" for u in family})
+    out.pop(viewer_id, None)
+    return out
+
+
+def _name_tier(name: str, q: str, qv: str):
+    """1 exact, 2 starts-with, 3 a later word starts with it, 5 sounds the same; None = no match."""
+    n = norm(name)
+    if not n:
+        return None
+    if n == q:
+        return 1
+    if n.startswith(q):
+        return 2
+    if (" " + n).find(" " + q) >= 0:
+        return 3
+    nv = variant(name)
+    if qv and (nv.startswith(qv) or (" " + nv).find(" " + qv) >= 0):
+        return 5
+    return None
+
+
+def search_people(conn, query: str, viewer_id, limit: int = PEOPLE_LIMIT) -> list:
+    """People in the viewer's circles whose name matches. Each entry is social_core.find_person()'s
+    masked profile plus {type, match, circle, circle_label}."""
+    import social_core
+    q = norm(query)
+    if len(q) < 2 or not viewer_id:
+        return []
+    found = circles(conn, viewer_id)
+    if not found:
+        return []
+    qv = variant(query)
+    ids = list(found)[:_MAX_TIES]
+    marks = ",".join("?" * len(ids))
+    hits = []
+    for r in conn.execute(f"SELECT id, name, hide_identity FROM users WHERE id IN ({marks}) "
+                          "AND is_removed = 0 AND is_demo = 0", ids):
+        tier = _name_tier(r["name"], q, qv)
+        if tier is None:
+            continue
+        if r["hide_identity"] and not social_core.is_family_member(conn, r["id"], viewer_id):
+            continue  # a hidden member's real name is never searchable outside their Family
+        hits.append((tier, CIRCLE_ORDER[found[r["id"]]], len(r["name"]), r["name"], r["id"]))
+    hits.sort()
+    out = []
+    for tier, _c, _l, _n, uid in hits[:max(1, min(int(limit or PEOPLE_LIMIT), 20))]:
+        acc = conn.execute("SELECT account_id FROM account_ids WHERE user_id = ? AND is_current = 1", (uid,)).fetchone()
+        person = social_core.find_person(conn, acc["account_id"], viewer_id) if acc else None
+        if person:
+            out.append({"type": "person", "match": _MATCH[tier], "you": False,
+                        "circle": found[uid], "circle_label": CIRCLE_LABEL[found[uid]], **person})
+    return out
+
+
 # ---- the /api/search answer ----
 
 def detect(query: str) -> str:
@@ -1074,5 +1187,7 @@ def search(conn, query: str, viewer_user=None, kind: str = "all", tab: str = "al
         viewer_loc = json.loads(viewer_user["present_location_json"] or "{}") if viewer_user else {}
         found = search_places(conn, q, viewer_loc, tab=tab, limit=limit, level=level, exact=exact, offset=offset)
         out["groups"], out["read_as"] = found["groups"], found["read_as"]
-    # People by name: plan step 3 (Family, Friends and Second degree circles only, decision #3).
+    if kind != "places" and not level and not offset:
+        # People by name: Family, Friends and Second degree circles only (owner decision #3).
+        out["people"] = search_people(conn, q, viewer_id, limit=(limit if kind == "people" else None) or PEOPLE_LIMIT)
     return out

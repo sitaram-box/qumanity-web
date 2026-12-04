@@ -19,6 +19,7 @@
        body.qm-cosmic-dashboard only -- see cosmic.css's own header comment; this never touches
        Q-Map, QMail, or any other authenticated page that doesn't load this stylesheet. -->
   <link rel="stylesheet" href="{{ url_for('static', filename='css/cosmic.css') }}" />
+  <link rel="stylesheet" href="{{ static_versioned('css/search.css') }}" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" />
   <link rel="stylesheet" href="{{ url_for('static', filename='css/welcome.css') }}" />
   <link rel="stylesheet" href="{{ url_for('static', filename='css/getting_started.css') }}" />
@@ -74,6 +75,11 @@
              reached from the Back Office's Tools list (/dashboard#lbe opens it here). -->
         <a class="qm-btn qm-btn-ghost qm-admin-header-btn" id="qm-office-link" href="{{ url_for('office_page') }}" title="Back Office">Admin</a>
         {% endif %}
+        <!-- Universal search (2026-12-04, Search plan step 3): places and people. static/js/search.js
+             builds the dropdown (a full-screen sheet on a phone) and the person profile sheet. -->
+        <button type="button" class="dq-dot dq-dot-icon" id="qs-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="qs-panel" aria-label="Search places and people" title="Search places and people (/)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        </button>
         <div class="dq-pop" id="ui-lang-wrap">
           <button type="button" class="dq-dot dq-dot-lang" id="ui-lang-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Language" title="Change language"></button>
           <ul class="dq-menu" id="ui-lang-menu" role="listbox" hidden></ul>
@@ -1717,5 +1723,6 @@
   <script src="{{ url_for('static', filename='js/family_tree.js') }}"></script>
   <script src="{{ url_for('static', filename='js/mobile_keyboard.js') }}"></script>
   <script src="{{ url_for('static', filename='js/logo_nav.js') }}"></script>
+  <script src="{{ static_versioned('js/search.js') }}"></script>
 </body>
 </html>

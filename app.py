@@ -8357,11 +8357,19 @@ def public_card_resolve(public_id):
     conn = get_db()
     try:
         row = conn.execute(
-            """SELECT u.name, u.gender, z.sun_sign FROM users u
+            """SELECT u.id, u.name, u.gender, u.hide_identity, z.sun_sign FROM users u
                LEFT JOIN user_zodiac z ON z.user_id = u.id
                WHERE u.public_id_12 = ? AND u.is_removed = 0""",
             (public_id,),
         ).fetchone()
+        # 2026-12-04 (Search plan step 3, owner decision #4): a hide_identity member's real name
+        # is never shown here, signed in or not, unless the viewer is their own Family -- the same
+        # rule as every other place a stranger can see them (social_core.display_identity).
+        name = row["name"] if row else None
+        if row and row["hide_identity"]:
+            social_core.ensure_tables(conn)
+            if not social_core.is_family_member(conn, row["id"], session.get("user_id")):
+                name = "Private member"
     finally:
         conn.close()
     # Shows ONLY Name, Public ID (echoed back -- it's already the URL the person scanned, not a
@@ -8372,7 +8380,7 @@ def public_card_resolve(public_id):
     # template were changed carelessly later.
     return render_template(
         "card_resolve.html", valid=bool(row), public_id=public_id,
-        name=row["name"] if row else None,
+        name=name,
         gender=row["gender"] if row else None,
         sun_sign=row["sun_sign"] if row else None,
     )
