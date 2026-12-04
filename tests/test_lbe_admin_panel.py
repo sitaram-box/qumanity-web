@@ -1,7 +1,8 @@
-"""Verifies the 2026-11-12 Multi-View fixes: the Admin Queue's five-source feed (including the
-newly-recognized Identity source), LBE's Location ID / Account ID resolution (POST
-/api/admin/lbe/resolve), its scope enforcement for a council head vs. the Founder, and the
-Part 6 audit log (POST /api/admin/lbe/log-event, admin_location_views).
+"""Verifies the Admin Queue's five-source feed (including the Identity source) for the Founder and
+a serving council head. The Location Board Explorer half of this file (POST /api/admin/lbe/resolve,
+/api/admin/lbe/log-event, /api/admin/viewable-locations) was removed with those routes on
+2026-12-04 (Search plan step 4); the Back Office Location Explorer that replaced them is covered by
+tests/test_office_explorer.py.
 
 Standalone script, no test framework (none installed in this project): throwaway DB built through
 the real Flask app and its real migrations (same convention as tests/test_election_winner_tally.py
@@ -35,9 +36,8 @@ FAILS = []
 
 def _dob_for_current_sign() -> str:
     """A 1990 DOB landing inside whichever zodiac sign's window is active on the real day this
-    test happens to run -- _viewable_locations_scope() gates a council head's Explorer access on
-    THEIR OWN current zodiac month, so a hardcoded DOB would start silently failing the day the
-    real calendar moved past it."""
+    test happens to run, so the council head below is always inside their own zodiac month (the
+    sign-month rule still gates council actions)."""
     today = dt.date.today()
     md = (today.month, today.day)
     for z in zodiac_core.ZODIAC_RANGES:
@@ -152,8 +152,6 @@ print("2. Admin (global scope) sees all five sources in one feed")
 print("=" * 70)
 
 login_as(admin_uid)
-scope_resp = client.get("/api/admin/viewable-locations").get_json()
-check("Founder resolves to global scope (719341677 matches QM_ADMIN_PRIVATE_IDS)", scope_resp.get("scope") == "global")
 
 feed = client.get("/api/admin/panel/feed").get_json()
 sources_seen = {it["source"] for it in feed["items"]}
@@ -188,8 +186,6 @@ conn.commit()
 conn.close()
 
 login_as(council_uid)
-council_scope = client.get("/api/admin/viewable-locations").get_json()
-check("Currently-serving council head resolves to a 'limited' Explorer scope", council_scope.get("scope") == "limited")
 
 council_feed = client.get("/api/admin/panel/feed").get_json()
 council_sources = {it["source"] for it in council_feed["items"]}
@@ -197,106 +193,6 @@ check("Council head's feed has no 'report' source (global-only, by design)", "re
 check("Council head's feed has no 'id_recovery' source (global-only, by design)", "id_recovery" not in council_sources)
 check("Council head's feed has no 'query' source (global-only, by design)", "query" not in council_sources)
 check("Council head's feed DOES include their own village's council queue", "council" in council_sources)
-
-print()
-print("=" * 70)
-print("4. LBE resolve: Location ID (village, tehsil) and Account ID")
-print("=" * 70)
-
-login_as(admin_uid)
-r = client.post("/api/admin/lbe/resolve", json={"query": "CS.DL.3.4.1A"})
-body = r.get_json()
-check("Village Location ID resolves: HTTP 200", r.status_code == 200)
-check("Village Location ID resolves to level='village'", body.get("level") == "village")
-check("Resolved chain's village id matches exactly, unchanged", body.get("chain", {}).get("village", {}).get("id") == "CS.DL.3.4.1A")
-check("Resolved chain carries the real ancestor names (not invented)", body.get("chain", {}).get("state", {}).get("name") == "Delhi")
-
-r2 = client.post("/api/admin/lbe/resolve", json={"query": "CS.DL.3.4"})
-body2 = r2.get_json()
-check("Tehsil Location ID resolves: HTTP 200, level='tehsil'", r2.status_code == 200 and body2.get("level") == "tehsil")
-
-acct_id = dbmod.get_db().execute("SELECT account_id FROM account_ids WHERE user_id = ? AND is_current = 1", (reporter_uid,)).fetchone()["account_id"]
-r3 = client.post("/api/admin/lbe/resolve", json={"query": acct_id})
-body3 = r3.get_json()
-check("A real Account ID resolves: HTTP 200", r3.status_code == 200)
-check("Account ID resolves to that member's actual present village", body3.get("chain", {}).get("village", {}).get("id") == "CS.DL.3.4.1A")
-
-r4 = client.post("/api/admin/lbe/resolve", json={"query": "NOT-A-REAL-ID-XYZ"})
-check("An unknown id returns HTTP 404 with a clear error, not a silently-opened board", r4.status_code == 404 and "error" in r4.get_json())
-
-r5 = client.post("/api/admin/lbe/resolve", json={"query": ""})
-check("An empty query returns HTTP 400", r5.status_code == 400)
-
-print()
-print("=" * 70)
-print("5. LBE resolve enforces the council head's own Tehsil scope")
-print("=" * 70)
-
-login_as(council_uid)
-r6 = client.post("/api/admin/lbe/resolve", json={"query": "CS.DL.3.4.1A"})
-check("Council head CAN resolve a village inside their own Tehsil", r6.status_code == 200)
-
-outside_uid = register("Narela Resident", location=OTHER_TEHSIL_VILLAGE)
-r7 = client.post("/api/admin/lbe/resolve", json={"query": "CS.DL.3.5.1A"})
-check("Council head CANNOT resolve a village outside their own Tehsil: HTTP 403", r7.status_code == 403)
-
-login_as(reporter_uid)
-r8 = client.post("/api/admin/lbe/resolve", json={"query": "CS.DL.3.4.1A"})
-check("An ordinary member (no Explorer scope at all) is rejected: HTTP 403", r8.status_code == 403)
-
-client.get("/logout")
-r9 = client.post("/api/admin/lbe/resolve", json={"query": "CS.DL.3.4.1A"})
-check("A logged-out visitor is rejected (login_required): not HTTP 200", r9.status_code != 200)
-
-print()
-print("=" * 70)
-print("6. Audit log (Part 6): BOARD_OPENED / BOARD_CLOSED")
-print("=" * 70)
-
-login_as(admin_uid)
-log_open = client.post("/api/admin/lbe/log-event", json={
-    "event": "BOARD_OPENED", "location_level": "village", "location_id": "CS.DL.3.4.1A",
-    "location_name": "Rohini Sector 24", "source": "lbe_location_id",
-})
-check("BOARD_OPENED logs successfully: HTTP 200", log_open.status_code == 200)
-
-log_close = client.post("/api/admin/lbe/log-event", json={
-    "event": "BOARD_CLOSED", "location_level": "village", "location_id": "CS.DL.3.4.1A",
-    "location_name": "Rohini Sector 24", "source": "lbe_location_id",
-})
-check("BOARD_CLOSED logs successfully: HTTP 200", log_close.status_code == 200)
-
-conn = dbmod.get_db()
-rows = conn.execute(
-    "SELECT user_id, event, location_level, location_id, location_name, source, viewed_at FROM admin_location_views ORDER BY id"
-).fetchall()
-conn.close()
-check("Exactly 2 rows were written (one open, one close)", len(rows) == 2)
-check("Row 1 is BOARD_OPENED for the Founder's own user_id (never client-supplied)", rows[0]["event"] == "BOARD_OPENED" and rows[0]["user_id"] == admin_uid)
-check("Row 2 is BOARD_CLOSED", rows[1]["event"] == "BOARD_CLOSED")
-check("location_id recorded exactly as the canonical village id", rows[0]["location_id"] == "CS.DL.3.4.1A")
-check("source recorded as 'lbe_location_id'", rows[0]["source"] == "lbe_location_id")
-check("viewed_at is a server-generated, parseable UTC timestamp", dt.datetime.fromisoformat(rows[0]["viewed_at"]).tzinfo is not None)
-
-bad_event = client.post("/api/admin/lbe/log-event", json={"event": "NOT_A_REAL_EVENT", "location_level": "village", "location_id": "CS.DL.3.4.1A"})
-check("An invalid event name is rejected: HTTP 400", bad_event.status_code == 400)
-
-login_as(council_uid)
-log_open_outside = client.post("/api/admin/lbe/log-event", json={
-    "event": "BOARD_OPENED", "location_level": "village", "location_id": "CS.DL.3.5.1A", "source": "lbe_location_id",
-})
-check("BOARD_OPENED for a village outside the council head's Tehsil is rejected: HTTP 403 (no fabricated log entry either)", log_open_outside.status_code == 403)
-
-conn = dbmod.get_db()
-count_after = conn.execute("SELECT COUNT(*) AS n FROM admin_location_views").fetchone()["n"]
-conn.close()
-check("The rejected out-of-scope open did not write a log row", count_after == 2)
-
-client.get("/logout")
-log_open_anon = client.post("/api/admin/lbe/log-event", json={
-    "event": "BOARD_OPENED", "location_level": "village", "location_id": "CS.DL.3.4.1A", "source": "lbe_location_id",
-})
-check("A logged-out visitor cannot write an audit log row either", log_open_anon.status_code != 200)
 
 print()
 print("=" * 70)

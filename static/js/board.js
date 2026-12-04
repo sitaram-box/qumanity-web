@@ -509,15 +509,8 @@
 
   // ---- one board ----
   function Board(root, opts) {
-    // 2026-10-28 (Founder/Council multi-view): opts.pinnedLocation, when set, is a full
-    // present_location-shaped chain for a location OTHER than the viewer's own -- load() then
-    // fetches POST /api/admin/board/<level> with that chain instead of GET /api/board/<level>.
-    // Always read-only (app.py's /api/admin/board forces can_post/can_pay_post/every post's
-    // can_vote false server-side; the compose form and vote buttons just stay hidden here as a
-    // normal consequence of that, no extra client-side gate needed). Groups/Q-Punch buttons are
-    // hidden outright -- both operate on the VIEWER's own location via separate fixed endpoints,
-    // never the pinned one, so left wired they'd show the wrong place's data.
-    var pinnedLocation = (opts && opts.pinnedLocation) || null;
+    // Always the viewer's OWN board. Other places are read on /explore/<Location ID> (2026-12-04,
+    // Search plan step 4 removed the old pinned-location dock and /api/admin/board).
     var level = root.getAttribute("data-level");
     var titleEl = root.querySelector(".bd-title"), subEl = root.querySelector(".bd-sub"), feed = root.querySelector(".bd-feed");
     var note = root.querySelector(".bd-note");
@@ -543,20 +536,14 @@
       if (!expanded) announceBannerFull.textContent = announceItems[announceIndex].body;
     });
     var qpBtn = root.querySelector(".bd-qp");
-    if (pinnedLocation) qpBtn.hidden = true; else qpBtn.addEventListener("click", function () { openQp(level); });
+    qpBtn.addEventListener("click", function () { openQp(level); });
     // Economic Engine, Member UI Task 1 (2026-11-25): shown/hidden by render() below, by the
     // CURRENT level (v.level, not this closure's own `level` var -- the Public board's level can
     // change under the user via self.setLevel() as they drill the map down/up; see this file's
-    // own module comment on that). Never shown at all on a pinned/remote multi-view board --
-    // same reasoning as qpBtn/groupsBtn just above (it would act on the viewer's OWN village, not
-    // whichever one is pinned here).
+    // own module comment on that).
     var contactAgentBtn = root.querySelector(".bd-contact-agent");
-    if (contactAgentBtn) {
-      if (pinnedLocation) contactAgentBtn.hidden = true;
-      else contactAgentBtn.addEventListener("click", function () { openContactAgentModal(); });
-    }
+    if (contactAgentBtn) contactAgentBtn.addEventListener("click", function () { openContactAgentModal(); });
     var groupsBtn = root.querySelector(".bd-groups");
-    if (pinnedLocation && groupsBtn) groupsBtn.hidden = true;
     var reportBtn = root.querySelector(".bd-report-btn");
     reportBtn.addEventListener("click", function (e) { e.preventDefault(); openPostOrReportChoice(); });
     // 2026-10-27: opens the detailed Stats modal (dashboard.js) for THIS board's current
@@ -584,7 +571,7 @@
       subEl.appendChild(el("span", "bd-count", "\uD83D\uDC65 " + v.members.toLocaleString() + " member" + (v.members === 1 ? "" : "s")));
       subEl.appendChild(el("span", "bd-count", "\uD83D\uDD37 " + v.qoins.toLocaleString() + " Qoins"));
       if (ELECTION_SENTIMENT_ENABLED && (level === "country" || level === "state")) loadSentiment(level, v.group_id); else if (sentimentBox) sentimentBox.hidden = true;
-      if (contactAgentBtn && !pinnedLocation) contactAgentBtn.hidden = v.level !== "village";
+      if (contactAgentBtn) contactAgentBtn.hidden = v.level !== "village";
       composeBar.hidden = !(v.can_post || v.can_pay_post);
       reportBtn.hidden = !v.can_post;
       composeOpenText.textContent = v.can_post ? "Share something with your village…" : v.can_pay_post ? "Write your post · " + priceLine(v) : "";
@@ -621,12 +608,8 @@
         if (!done.length) feed.appendChild(el("p", "bd-empty", "No closed posts yet."));
         done.forEach(function (p, i) { feed.appendChild(p.post_kind === "council_update" ? bubble(p, v, i) : previewCard(p, v, i)); });
       }
-      // Skipped for a pinned/remote board: both target the FIXED qm-dg-stats/qm-dp-stats sidebar
-      // ids by level (document.getElementById, not scoped to `root`) -- a multi-view tab shares
-      // the page with the real Global/Public boards, so calling these here would overwrite THEIR
-      // sidebar with this pinned location's (missing, since /api/admin/board never sets
-      // v.announcements/v.can_view_report_inbox) data instead of just doing nothing useful.
-      if (!pinnedLocation) { renderAnnouncements(v); renderReportInbox(v); }
+      renderAnnouncements(v);
+      renderReportInbox(v);
     }
 
     // Recognition stars (2026-10-17 - removed from this board's own UI 2026-10-27, per the
@@ -975,8 +958,7 @@
     // only ever renders the location's own Collective Board now, never a subgroup's chat.
 
     function load() {
-      var req = pinnedLocation ? api("/api/admin/board/" + level, { present_location: pinnedLocation }) : api("/api/board/" + level);
-      return req.then(render).catch(function (e) {
+      return api("/api/board/" + level).then(render).catch(function (e) {
         titleEl.textContent = "Collective Board"; subEl.textContent = ""; feed.innerHTML = ""; feed.appendChild(el("p", "bd-empty", e.message)); composeBar.hidden = true;
       });
     }
@@ -1130,9 +1112,6 @@
     });
   }
   window.qmOpenReportDetail = openReportDetail;
-  // 2026-10-28 (Founder/Council multi-view): lets multiview.js mount a Board on any .bd-shaped
-  // root it clones from #qm-mv-board-template, passing {pinnedLocation} for a remote location.
-  window.QMBoard = Board;
 
   var boardInstances = [];
   var boards = [["bd-global", "global-root-tabs", "qm-dash-global"], ["bd-public", "public-root-tabs", "qm-dash-public"]];

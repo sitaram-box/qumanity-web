@@ -57,7 +57,7 @@
       if (i) nav.appendChild(el("span", "ex-crumb-sep", "›"));
       var last = i === data.breadcrumb.length - 1;
       var item = last ? el("span", "ex-crumb is-current", c.name) : el("a", "ex-crumb", c.name);
-      if (!last) item.href = exploreUrl(c.id);
+      if (!last) { item.href = exploreUrl(c.id); item.setAttribute("data-id", c.id); }
       item.title = c.label + " · " + c.id;
       if (last) item.setAttribute("aria-current", "page");
       nav.appendChild(item);
@@ -84,7 +84,7 @@
       var c = byLevel[l];
       var current = c.id === data.place.id;
       var chip = el(current ? "span" : "a", "ex-level" + (current ? " is-current" : ""));
-      if (!current) chip.href = exploreUrl(c.id);
+      if (!current) { chip.href = exploreUrl(c.id); chip.setAttribute("data-id", c.id); }
       chip.appendChild(el("small", "", c.label));
       chip.appendChild(el("b", "", c.name));
       strip.appendChild(chip);
@@ -114,6 +114,7 @@
         : "This is your " + p.label + ". To post and vote, use your Dashboard. "));
       var a = el("a", "", "Open Dashboard");
       a.href = "/dashboard";
+      a.target = "_top";
       banner.appendChild(a);
     } else {
       banner.className = "ex-banner";
@@ -294,6 +295,17 @@
         renderStats();
       })
       .catch(function () { showError("This place could not be opened. Check your connection and reload.", false); });
+  }
+
+  // Inside the Back Office Location Explorer (?embed=1): moving to another level goes through the
+  // Back Office, which writes the audit record first and then loads the new board here.
+  if (body.getAttribute("data-embed") === "1" && window.parent !== window) {
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest && e.target.closest("a[data-id]");
+      if (!a) return;
+      e.preventDefault();
+      window.parent.postMessage({ type: "qm-explore-open", id: a.getAttribute("data-id") }, window.location.origin);
+    });
   }
 
   $("ex-tab-public").addEventListener("click", function () { if (data) { tab = "public"; renderLevels(); } });

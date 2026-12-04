@@ -47,6 +47,13 @@ def check(label, cond):
 
 client = appmod.app.test_client()
 
+# Location IDs typed by staff (Manager grants) resolve through the place index since 2026-12-04;
+# build it up front instead of racing the app's background build.
+import search_core  # noqa: E402
+_idx = dbmod.get_db()
+search_core.ensure_index(_idx, force=True, background=False)
+_idx.close()
+
 VILLAGE_A = {
     "continent": {"id": "O_AS", "name": "Asia"}, "country": {"id": "O_AS_IND", "name": "India"},
     "zone": {"id": "IND/CS", "name": "Central State"}, "state": {"id": "CS.DL", "name": "Delhi"},

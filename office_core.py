@@ -350,6 +350,14 @@ def rows_for(conn, v, key) -> list:
     return out
 
 
+def can_explore(v) -> bool:
+    """The Back Office Location Explorer (2026-12-04, Search plan step 4): Mentors, Managers and
+    serving council members. Agents work their own cases and do not get it (owner decision #7).
+    Every member can already read any board on /explore; what the Back Office adds is the Account ID
+    chain for staff whose role covers that person, and an audit record of every board opened."""
+    return bool(v["mentor"] or v["managers"] or any(r["role"] == "council" for r in v["roles"]))
+
+
 def sidebar(conn, v) -> dict:
     """Sections (with counts) and tools for this viewer's roles."""
     keys = visible_queues(v)
@@ -366,8 +374,8 @@ def sidebar(conn, v) -> dict:
             sections.append({"title": title, "items": groups[title]})
 
     tools = []
-    if v["mentor"] or v["village_heads"]:
-        tools.append({"key": "explorer", "label": "Location Explorer", "href": "/dashboard#lbe"})
+    if can_explore(v):
+        tools.append({"key": "explorer", "label": "Location Explorer"})
     if v["mentor"] or v["managers"]:
         tools.append({"key": "agents", "label": "Agents"})
     if v["mentor"]:

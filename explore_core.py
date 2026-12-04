@@ -11,8 +11,9 @@ Privacy for visitors (owner decisions #5 and #6):
 A resident of the place sees what their own dashboard board already shows them.
 
 The board itself comes from board_core.board_view(), given the place's chain from the search
-index (search_core.chain_for), with every write flag forced off here, the same way
-/api/admin/board/<level> does it. This page never writes: no vote, post, comment or seed.
+index (search_core.chain_for), with every write flag forced off here. This page never writes:
+no vote, post, comment or seed. The Back Office Location Explorer shows this same page embedded
+(?embed=1), after logging the open (app.py's /api/office/explorer/open).
 """
 
 import board_core

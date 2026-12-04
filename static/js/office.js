@@ -125,14 +125,15 @@
     officeShowList();
     apDetail.innerHTML = "";
     apDetail.appendChild(apEl("p", "qm-dash-empty", "Select an item from the list."));
-    if (key === "staff" || key === "audit" || key === "agents" || key === "suppliers") {
+    if (key === "staff" || key === "audit" || key === "agents" || key === "suppliers" || key === "explorer") {
       shell.classList.add("is-tool");
-      listTitle.textContent = { staff: "Staff and roles", audit: "Audit log", agents: "Agents", suppliers: "Supplier directory" }[key];
+      listTitle.textContent = { staff: "Staff and roles", audit: "Audit log", agents: "Agents", suppliers: "Supplier directory", explorer: "Location Explorer" }[key];
       listCount.textContent = "";
       apList.innerHTML = "";
       if (key === "staff") apOpenStaff();
       else if (key === "audit") apOpenAudit();
       else if (key === "suppliers") openSuppliers();
+      else if (key === "explorer") openExplorer();
       else openAgents();
       officeShowDetail();
       return;
@@ -467,6 +468,178 @@
     apDetail.appendChild(row);
     apDetail.appendChild(msg);
   }
+
+  // ---- Location Explorer (2026-12-04, Search plan step 4) ----
+  // One search box for a place name, a Location ID or an Account ID, using the same /api/search
+  // as the dashboard. A place opens its read-only board right here, in an embedded /explore page.
+  // Every open goes through POST /api/office/explorer/open first, which writes the audit record;
+  // the pane never loads a board without it. An Account ID shows the person's Zone-to-Village
+  // chain (only when your role covers where they live) with an Open button per level.
+  var EX_LEVEL = { earth: "Earth", continent: "Continent", country: "Country", zone: "Zone", state: "State",
+                   district: "District", tehsil: "Tehsil", village: "Village" };
+  var EX_PLURAL = { earth: "Earth", continent: "Continents", country: "Countries", zone: "Zones", state: "States",
+                    district: "Districts", tehsil: "Tehsils", village: "Villages" };
+  var ex = { query: "", frame: null, results: null, boardBox: null, status: null };
+
+  function openExplorer() {
+    apDetail.innerHTML = "";
+    var wrap = apEl("div", "of-ex");
+    var head = apEl("div", "of-ex-head");
+    head.appendChild(apEl("h3", "ap-detail-title", "Location Explorer"));
+    head.appendChild(apEl("p", "ap-detail-meta", "Search a place by name or Location ID, or a member by Account ID. Boards open read-only, and every board you open here is recorded in the Audit log."));
+    var form = apEl("form", "of-inline-form of-ex-form");
+    var input = apEl("input", "ap-reply-input of-ex-input");
+    input.type = "search";
+    input.placeholder = "Puri, CS.DL.3.4.1A, or an Account ID";
+    input.setAttribute("aria-label", "Search places or an Account ID");
+    input.value = ex.query;
+    var go = apEl("button", "qm-btn qm-btn-primary", "Search");
+    go.type = "submit";
+    form.appendChild(input); form.appendChild(go);
+    head.appendChild(form);
+    ex.status = apEl("p", "qm-dash-empty of-ex-status");
+    ex.status.hidden = true;
+    head.appendChild(ex.status);
+    wrap.appendChild(head);
+    ex.results = apEl("div", "of-ex-results");
+    wrap.appendChild(ex.results);
+    ex.boardBox = apEl("div", "of-ex-board");
+    ex.boardBox.hidden = true;
+    wrap.appendChild(ex.boardBox);
+    apDetail.appendChild(wrap);
+
+    var timer = null;
+    form.addEventListener("submit", function (e) { e.preventDefault(); clearTimeout(timer); exSearch(input.value); });
+    input.addEventListener("input", function () { clearTimeout(timer); timer = setTimeout(function () { exSearch(input.value); }, 300); });
+    if (ex.query) exSearch(ex.query);
+    input.focus();
+  }
+
+  function exSetStatus(msg) { ex.status.textContent = msg || ""; ex.status.hidden = !msg; }
+
+  function exSearch(raw) {
+    var q = (raw || "").trim();
+    ex.query = q;
+    exShowResults();
+    ex.results.innerHTML = "";
+    exSetStatus("");
+    if (q.replace(/\s/g, "").length < 2) return;
+    ex.results.appendChild(apEl("p", "qm-dash-empty", "Searching…"));
+    apGet("/api/search?q=" + encodeURIComponent(q)).then(function (d) {
+      if (ex.query !== q) return;
+      ex.results.innerHTML = "";
+      exRender(d, q);
+    }).catch(function (e) {
+      if (ex.query !== q) return;
+      ex.results.innerHTML = "";
+      ex.results.appendChild(apEl("p", "qm-dash-empty", e.message));
+    });
+  }
+
+  function exPlaceButton(p, source, via) {
+    var b = apEl("button", "of-ex-place");
+    b.type = "button";
+    var t = apEl("span", "of-ex-place-name", p.name);
+    b.appendChild(t);
+    b.appendChild(apEl("span", "of-ex-place-meta", [EX_LEVEL[p.level] || p.level, p.context, p.id].filter(Boolean).join(" · ")));
+    b.addEventListener("click", function () { exOpen(p.id, source, via); });
+    return b;
+  }
+
+  function exGroupButton(g) {
+    var b = apEl("button", "of-ex-place is-group");
+    b.type = "button";
+    b.appendChild(apEl("span", "of-ex-place-name", g.name));
+    b.appendChild(apEl("span", "of-ex-place-meta", g.count + " " + (EX_PLURAL[g.level] || g.level).toLowerCase() + " with this name · show all"));
+    b.addEventListener("click", function () {
+      b.disabled = true;
+      apGet("/api/search?kind=places&exact=1&limit=50&level=" + g.level + "&q=" + encodeURIComponent(g.name)).then(function (d) {
+        var grp = (d.groups || [])[0];
+        var frag = document.createDocumentFragment();
+        (grp ? grp.items : []).forEach(function (p) { frag.appendChild(exPlaceButton(p, "search")); });
+        b.parentNode.replaceChild(frag, b);
+      }).catch(function (e) { b.disabled = false; exSetStatus(e.message); });
+    });
+    return b;
+  }
+
+  function exRender(d, q) {
+    var any = false;
+    (d.groups || []).forEach(function (g) {
+      if (!g.items.length) return;
+      any = true;
+      ex.results.appendChild(apEl("p", "of-section-title", EX_PLURAL[g.level] || g.level));
+      var list = apEl("div", "of-ex-list");
+      g.items.forEach(function (p) {
+        list.appendChild(p.type === "group" ? exGroupButton(p) : exPlaceButton(p, d.detected === "location_id" ? "location_id" : "search"));
+      });
+      ex.results.appendChild(list);
+    });
+    (d.people || []).forEach(function (p) {
+      any = true;
+      ex.results.appendChild(apEl("p", "of-section-title", d.detected === "account_id" ? "Account ID" : "Member"));
+      var card = apEl("div", "of-action-box of-ex-person");
+      card.appendChild(apEl("b", null, p.hidden ? "Private member" : p.name));
+      card.appendChild(apEl("p", "ap-detail-meta", [p.public_id ? "Public ID " + String(p.public_id).replace(/(\d{4})(?=\d)/g, "$1 ") : null, p.age_group, p.location].filter(Boolean).join(" · ")));
+      if (p.chain) {
+        card.appendChild(apEl("p", "of-section-title", "Where they live"));
+        ["zone", "state", "district", "tehsil", "village"].forEach(function (lvl) {
+          var node = p.chain[lvl];
+          if (!node || !node.id) return;
+          var row = apEl("div", "of-ex-chain-row");
+          row.appendChild(apEl("span", "of-ex-chain-level", EX_LEVEL[lvl]));
+          row.appendChild(apEl("span", "of-ex-chain-name", node.name + " · " + node.id));
+          var open = apEl("button", "qm-btn qm-btn-ghost of-small-btn", "Open");
+          open.type = "button";
+          open.addEventListener("click", function () { exOpen(node.id, "chain", d.detected === "account_id" ? q : null); });
+          row.appendChild(open);
+          card.appendChild(row);
+        });
+      } else if (d.detected === "account_id") {
+        card.appendChild(apEl("p", "qm-dash-empty", "Where they live is shown only to staff whose area covers it."));
+      }
+      ex.results.appendChild(card);
+    });
+    if (!any) ex.results.appendChild(apEl("p", "qm-dash-empty", d.detected === "private_id" ? "Private IDs are never looked up. Use the member's Account ID or Public ID." : "Nothing matches “" + q + "”."));
+  }
+
+  function exShowResults() {
+    if (ex.results) ex.results.hidden = false;
+    if (ex.boardBox) { ex.boardBox.hidden = true; ex.boardBox.innerHTML = ""; ex.frame = null; }
+  }
+
+  function exOpen(locationId, source, via) {
+    exSetStatus("Opening…");
+    apApi("/api/office/explorer/open", { location_id: locationId, source: source, via: via || null }).then(function (d) {
+      exSetStatus("");
+      ex.results.hidden = true;
+      ex.boardBox.hidden = false;
+      ex.boardBox.innerHTML = "";
+      var bar = apEl("div", "of-ex-board-bar");
+      var back = apEl("button", "qm-btn qm-btn-ghost of-small-btn", "← Results");
+      back.type = "button";
+      back.addEventListener("click", exShowResults);
+      bar.appendChild(back);
+      bar.appendChild(apEl("b", "of-ex-board-title", d.place.label + " · " + d.place.name));
+      var tab = apEl("a", "qm-btn qm-btn-ghost of-small-btn", "Open in new tab");
+      tab.href = d.url.replace(/[?&]embed=1/, "");
+      tab.target = "_blank"; tab.rel = "noopener";
+      bar.appendChild(tab);
+      ex.boardBox.appendChild(bar);
+      var frame = apEl("iframe", "of-ex-frame");
+      frame.title = d.place.name + " board (read only)";
+      frame.src = d.url;
+      ex.boardBox.appendChild(frame);
+      ex.frame = frame;
+    }).catch(function (e) { exSetStatus(e.message); });
+  }
+
+  // Breadcrumb and level clicks inside the embedded board come back here, so they are logged too.
+  window.addEventListener("message", function (e) {
+    if (e.origin !== window.location.origin || !ex.frame || e.source !== ex.frame.contentWindow) return;
+    var m = e.data || {};
+    if (m.type === "qm-explore-open" && typeof m.id === "string") exOpen(m.id, "breadcrumb");
+  });
 
   function openSuppliers() {
     apDetail.innerHTML = "";

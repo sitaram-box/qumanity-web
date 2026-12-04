@@ -46,6 +46,13 @@ def check(label, cond):
 
 client = appmod.app.test_client()
 
+# Location IDs typed by staff (Manager grants) resolve through the place index since 2026-12-04;
+# build it up front instead of racing the app's background build.
+import search_core  # noqa: E402
+_idx = dbmod.get_db()
+search_core.ensure_index(_idx, force=True, background=False)
+_idx.close()
+
 VILLAGE_A = {
     "continent": {"id": "O_AS", "name": "Asia"}, "country": {"id": "O_AS_IND", "name": "India"},
     "zone": {"id": "IND/CS", "name": "Central State"}, "state": {"id": "CS.DL", "name": "Delhi"},
@@ -223,7 +230,7 @@ check("a Mentor opens /office (200)", client.get("/office").status_code == 200)
 html = client.get("/dashboard", follow_redirects=True).get_data(as_text=True)
 check("the Mentor's Admin button now links to /office", 'id="qm-office-link"' in html and 'href="/office"' in html)
 check("the old Admin Queue pane is gone from the dashboard", 'id="ap-list"' not in html)
-check("the Explorer modal is still there for the Location Explorer", 'id="qm-explorer-modal"' in html)
+check("the old Explorer modal is gone (the Location Explorer is a Back Office tool)", 'id="qm-explorer-modal"' not in html and "multiview.js" not in html)
 logout()
 
 print("=" * 70)
@@ -266,8 +273,8 @@ logout()
 
 login(manager["private_code"])
 code, m = me()
-check("Manager: Cases (all + unassigned + escalated) and the Agents tool only",
-      set(keys(m)) == {"all", "case", "case_unassigned", "case_escalated"} and tools(m) == ["agents"])
+check("Manager: Cases (all + unassigned + escalated), the Location Explorer and the Agents tool",
+      set(keys(m)) == {"all", "case", "case_unassigned", "case_escalated"} and tools(m) == ["explorer", "agents"])
 code, rows = queue("case")
 check("Manager for District CS.DL.3 sees cases in both of its villages", sorted(r["id"] for r in rows) == sorted([case_a, case_b]))
 res = client.get(f"/api/office/cases/{case_a}")

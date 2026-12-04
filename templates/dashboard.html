@@ -71,8 +71,7 @@
       <div class="qm-header-actions-top">
         {% if is_staff %}
         <!-- 2026-12-03 (Back Office, plan step 5): opens /office for every staff role (Mentor,
-             Nayak/Nayika, Manager, Agent), no longer the Explorer modal. The Location Explorer is
-             reached from the Back Office's Tools list (/dashboard#lbe opens it here). -->
+             Nayak/Nayika, Manager, Agent). The Location Explorer is a Back Office tool (2026-12-04). -->
         <a class="qm-btn qm-btn-ghost qm-admin-header-btn" id="qm-office-link" href="{{ url_for('office_page') }}" title="Back Office">Admin</a>
         {% endif %}
         <!-- Universal search (2026-12-04, Search plan step 3): places and people. static/js/search.js
@@ -607,19 +606,6 @@
       <p class="bd-note" hidden></p>
     </section>
     {% endmacro %}
-
-    {% if is_admin_panel_user %}
-    <!-- Cloned once per opened dock tab (multiview.js, the persistent cross-tab dock) -- the exact
-         same board macro every real Global/Public board uses, so a monitored location's board
-         looks and behaves identically (read-only overrides come from app.py's /api/admin/board
-         response itself, not from any difference in this markup). Inert until cloned: a
-         template's content is never rendered or queried by id directly, so the macro's own
-         "qm-dock-template-board" id never collides with anything live -- multiview.js assigns
-         each clone a fresh unique id before mounting it. Placed deliberately below this macro's
-         own definition above, since Jinja needs a macro defined before it is called, even inside
-         a plain HTML comment. -->
-    <template id="qm-dock-board-template">{{ board('qm-dock-template', 'village') }}</template>
-    {% endif %}
 
     <section class="qm-dash-panel qm-dash-3col" id="qm-dash-global" hidden>
       <div class="qm-panel-tabs qm-location-tabs-row" id="global-root-tabs">
@@ -1229,57 +1215,6 @@
     </div>
   </div>
 
-  {% if is_admin_panel_user %}
-  <!-- 2026-10-28 (Hierarchical Explorer redesign): the trigger button itself moved into the header
-       (.qm-header-actions, next to the language selector) in the Dashboard Redesign Phase 1
-       (2026-12-01) -- was a floating action button at the bottom-left corner before that. Gated on
-       the SAME is_admin_panel_user context var -- Founder ("global" scope) or a currently-serving
-       council head ("limited" scope, zodiac-month-windowed, re-checked fresh by
-       GET /api/admin/viewable-locations every time this opens, never cached across the session).
-       Only the modal lives here now; the button is above, in the header. -->
-  <div class="dq-modal qm-explorer-modal" id="qm-explorer-modal" hidden role="dialog" aria-modal="true">
-    <div class="dq-modal-box dq-modal-wide">
-      <button type="button" class="dq-modal-back" data-close aria-label="Close" title="Close">← Close</button>
-      <div class="qm-explorer-subtabs">
-        <button type="button" class="qm-explorer-subtab is-active" data-sub="locations" title="Location Board Explorer" aria-label="LBE — Location Board Explorer">📍 LBE</button>
-        <a class="qm-explorer-subtab" href="{{ url_for('office_page') }}">🛡️ Back Office</a>
-      </div>
-
-      <!-- 2026-11-12 (Multi-View fixes): replaces the old continent-by-continent drill-down with a
-           direct Location ID / Account ID search -- multiview.js's new lbeSearch() calls
-           POST /api/admin/lbe/resolve and, on success, opens the result in the existing dock
-           (openDockTab()), unchanged. #lbe-locked is shown instead of the search box when
-           GET /api/admin/viewable-locations reports scope "none" (not eligible, or a council head
-           outside their own zodiac-month training window) -- same gate the old drill-down used. -->
-      <div class="qm-explorer-pane" id="qm-explorer-pane-locations">
-        <h3>Location Board Explorer</h3>
-        <p class="qm-dash-empty" id="lbe-instructions">Enter a Location ID or Account ID to open its board directly.</p>
-        <div class="pt-search-row">
-          <input type="text" class="qm-explorer-search" id="lbe-search-input" placeholder="Enter Location ID or Account ID (e.g. CS.DL.3.4.1A)" />
-          <button type="button" class="qm-btn qm-btn-primary" id="lbe-search-btn">Search</button>
-        </div>
-        <p class="qm-dash-empty" id="lbe-search-status" hidden></p>
-      </div>
-
-      <!-- The Admin Queue pane that lived here moved to the Back Office (/office, 2026-12-03). -->
-    </div>
-  </div>
-
-  <!-- Persistent cross-tab dock (2026-10-28, full-screen redesign 2026-11-12): lives outside
-       <main> entirely, so it is visible regardless of which dashboard tab (Global/Public/Personal/
-       Private) was showing underneath. Hidden by multiview.js until at least one location is open.
-       Opening a location board now hides <main> entirely and shows #qm-dock-panel full-screen in
-       its place (not a half-height drawer); #qm-dock-bar (the tab strip, always "My Dashboard"
-       first, then one tab per open board) stays fixed to the very bottom regardless of which tab
-       is active -- see multiview.js's activateDockTab(). -->
-  <div class="qm-dock" id="qm-dock" hidden>
-    <div class="qm-dock-panel" id="qm-dock-panel" hidden></div>
-    <div class="qm-dock-bar" id="qm-dock-bar">
-      <div class="qm-dock-tabs" id="qm-dock-tabs"></div>
-    </div>
-  </div>
-  {% endif %}
-
   <!-- Detailed Stats modal (2026-10-27): the "📊 Stats" button on a Global/Public board opens
        this instead of just scrolling to the cramped, always-on explorer sidebar -- same
        stat_block macro, a second time, with its own "qm-stats-modal" prefix (see dashboard.js's
@@ -1711,12 +1646,6 @@
   <script src="https://unpkg.com/quill@2.0.3/dist/quill.js"></script>
   <script src="{{ url_for('static', filename='js/board_editor.js') }}"></script>
   <script src="{{ url_for('static', filename='js/board.js') }}"></script>
-  {% if is_admin_panel_user %}
-  <!-- 2026-10-28: the Hierarchical Explorer's generic level-by-level drill-down (multiview.js)
-       reuses the same location data endpoints the old map-based wizard did, just without the
-       map -- Leaflet/india_map.js/searchable_select.js/location_select.js are no longer needed. -->
-  <script src="{{ url_for('static', filename='js/multiview.js') }}"></script>
-  {% endif %}
   <script src="{{ url_for('static', filename='js/social.js') }}"></script>
   <script src="{{ url_for('static', filename='js/family.js') }}"></script>
   <script src="https://unpkg.com/d3@7.9.0/dist/d3.min.js"></script>

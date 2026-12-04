@@ -5674,17 +5674,23 @@ def api_staff_me():
 
 
 def _staff_location(raw):
-    """A typed Location ID -> (level, id, name), or raises StaffError. Same resolver the Location
-    Board Explorer uses, so only real ids pass."""
+    """A typed Location ID -> (level, id, name), or raises StaffError. Resolved through the search
+    index (search_core), the same lookup the Location Explorer and /explore use, so only real ids
+    pass."""
     raw = str(raw or "").strip()
     if not raw:
         raise staff_core.StaffError("Enter the Location ID this Manager looks after")
-    resolved = _resolve_location_id(raw)
-    if not resolved or resolved["level"] not in _STAFF_LEVELS:
+    conn = get_db()
+    try:
+        search_core.ensure_index(conn)
+        if not search_core.index_ready(conn):
+            raise staff_core.StaffError("Places are still loading. Please try again in a minute.")
+        place = explore_core.place_for(conn, raw)
+    finally:
+        conn.close()
+    if not place or place["level"] not in _STAFF_LEVELS:
         raise staff_core.StaffError(f"No location found for \"{raw}\"")
-    level = resolved["level"]
-    node = resolved["chain"].get(level) or {}
-    return level, node.get("id") or raw, node.get("name")
+    return place["level"], place["id"], place["name"]
 
 
 def _staff_person(conn, public_id):
@@ -5810,6 +5816,51 @@ def office_page():
     if not viewer["roles"]:
         return redirect(url_for("dashboard"))
     return render_template("office.html", user_name=user["name"])
+
+
+_EXPLORER_SOURCES = ("search", "location_id", "account_id", "chain", "breadcrumb")
+
+
+@app.route("/api/office/explorer/open", methods=["POST"])
+@login_required
+def api_office_explorer_open():
+    """The Back Office Location Explorer opening one board (2026-12-04, Search plan step 4).
+
+    Body: {location_id, source?, via?}. Resolves the place through the search index, writes one
+    staff_actions row (action "open_board", target_type "location") and only then answers with
+    the embedded read-only page to show. The right pane never loads a board without this call,
+    so every board a staff member opens from the Back Office is on the audit log, including the
+    ones reached by clicking the breadcrumb or level strip inside an already-open board.
+    `via` is the Account ID typed, when the board was reached through a person's chain."""
+    data = request.get_json(silent=True) or {}
+    raw = str(data.get("location_id") or "").strip()
+    source = data.get("source") if data.get("source") in _EXPLORER_SOURCES else "search"
+    via = str(data.get("via") or "").strip()[:80] or None
+    if not raw:
+        return jsonify({"error": "location_id is required"}), 400
+    conn = get_db()
+    try:
+        user, viewer = _office_viewer(conn)
+        if not office_core.can_explore(viewer):
+            return jsonify({"error": "The Location Explorer is for Mentors, Managers and council members"}), 403
+        search_core.ensure_index(conn)
+        if not search_core.index_ready(conn):
+            return jsonify({"error": "Places are still loading. Please try again in a minute.", "warming_up": True}), 503
+        place = explore_core.place_for(conn, raw)
+        if not place:
+            return jsonify({"error": "No place has the Location ID " + raw}), 404
+        staff_core.log_action(
+            conn, user["id"], staff_core.primary_role(viewer["roles"]), "open_board", "location", place["id"],
+            location_id=place["id"], after={"level": place["level"], "name": place["name"], "source": source, "via": via},
+            note=f"Opened the {board_core.LEVEL_LABEL[place['level']]} board of {place['name']}",
+        )
+    finally:
+        conn.close()
+    return jsonify({
+        "place": {"id": place["id"], "level": place["level"], "name": place["name"],
+                  "label": board_core.LEVEL_LABEL[place["level"]]},
+        "url": url_for("explore_page", location_id=place["id"], embed=1),
+    })
 
 
 @app.route("/api/office/me")
@@ -7620,359 +7671,6 @@ def _flatten_location_chain(location: dict) -> str:
     return ", ".join(parts)
 
 
-# ---- Founder/Council Hierarchical Explorer (2026-10-28, redesigned from the earlier Multi-View
-# panel) ----
-# "Build what the data supports, extension-point the rest" (the approved scope decision, still
-# in force): the Founder can monitor ANY location (village data is real for all 9 Sub-continent
-# countries, country-level only everywhere else); a currently-serving VILLAGE council head can
-# monitor sibling villages in their own Tehsil, but only during their OWN birth sign's month --
-# reviving the spirit of the old training/leadership split (docs/zodiac_council_voting.md)
-# without reverting election_core._winner_term()'s own "leads immediately" decision: they're
-# council all year, Explorer access just doesn't open until their own zodiac month arrives within
-# it. Country/Zone/State/District/Tehsil council members don't exist in any form yet
-# (village_council has no equivalent table at those levels) -- _viewable_locations_scope()
-# returns scope "none" for them, the same shape a real implementation would fill in later, not a
-# different contract.
-#
-# `root` (2026-10-28 redesign) replaces the old village-only `parent`/`locations` pair: the
-# Explorer's frontend (multiview.js) now drills down GENERICALLY from `root` using the same
-# location-data endpoints the old map-based picker already called (/api/world-data,
-# /api/subcontinent, /api/subcontinent/districts, /api/india-villages/<tehsil_id>) -- this
-# function no longer needs to pre-compute a sibling list itself, just the one root node to start
-# from, which for a village council head is the SAME Tehsil their old `parent` field already named.
-
-
-def _viewable_locations_scope() -> dict:
-    """{"scope": "global", "root": {level:"earth", id:"EARTH", name:"Earth"}} (Founder/Admin,
-    _is_admin()) | {"scope": "limited", "root": {level:"tehsil", id, name}, "access_window"}
-    (a village council head, inside their own sign's month -- root is their own Tehsil; the
-    Explorer lists its villages as root's own children, same as browsing any other Tehsil) |
-    {"scope": "none", "reason": "not_eligible" | "training", "access_window"?}. Re-derived fresh
-    on every call -- no caching -- so a head whose own zodiac month just ended loses Explorer
-    access on their very next request, same guarantee _is_admin_panel_user() already makes for
-    the admin panel's own location scope."""
-    if _is_admin():
-        return {"scope": "global", "root": {"level": "earth", "id": "EARTH", "name": "Earth"}}
-    panel = _is_admin_panel_user()
-    if not panel or panel["scope"] != "location" or panel["level"] != "village":
-        return {"scope": "none", "reason": "not_eligible"}
-    conn = get_db()
-    try:
-        user = _current_user_row(conn)
-        zodiac = conn.execute("SELECT sun_sign FROM user_zodiac WHERE user_id = ?", (user["id"],)).fetchone()
-        if not zodiac:
-            return {"scope": "none", "reason": "not_eligible"}
-        today = dt.date.today()
-        start, end = election_core._sign_window(zodiac["sun_sign"], today)
-        window = {"sign": zodiac["sun_sign"], "opens": start.isoformat(), "closes": end.isoformat()}
-        if not (start <= today <= end):
-            return {"scope": "none", "reason": "training", "access_window": window}
-        present = json.loads(user["present_location_json"] or "{}")
-        tehsil = present.get("tehsil") or {}
-        if not tehsil.get("id"):
-            return {"scope": "none", "reason": "not_eligible"}
-        return {
-            "scope": "limited", "root": {"level": "tehsil", "id": tehsil["id"], "name": tehsil.get("name")},
-            "access_window": window,
-        }
-    finally:
-        conn.close()
-
-
-@app.route("/api/admin/viewable-locations")
-@login_required
-def api_admin_viewable_locations():
-    return jsonify(_viewable_locations_scope())
-
-
-def _within_scope_root(present_location: dict, level: str, root: dict) -> bool:
-    """Is the location actually being opened at or below `scope["root"]`?
-
-    Checks ONLY `present_location[level]`'s own id -- the one field board_core.board_view()
-    itself ever reads to resolve which group this call opens (chain_of() builds every ancestor
-    entry independently and group_for() picks out just the `level` one; nothing anywhere cross-
-    checks that a submitted "tehsil" entry is the REAL parent of a submitted "village" entry).
-    An earlier version of this check validated `present_location[root["level"]]` instead (e.g. the
-    "tehsil" entry) -- that trusts a self-reported ancestor field board_view() never actually
-    uses for resolution, so a request could claim a truthful tehsil ancestor while asking to open
-    an entirely different village elsewhere. Found and fixed during this feature's own live
-    verification, before ever being committed.
-
-    The Sub-continent's ids already encode ancestry in the string itself (a village id like
-    "CS.DL.3.4.1A" literally starts with its own Tehsil's id "CS.DL.3.4" plus a dot) -- that
-    prefix, checked against the id actually being requested, is what makes this unforgeable: the
-    attacker doesn't get to invent a village id, the real one is what determines which board
-    opens, and only real ids for real villages under the viewer's own root have that prefix."""
-    if root["level"] == "earth":
-        return True  # everything is under Earth
-    target = (present_location.get(level) or {}).get("id")
-    if not target:
-        return False
-    if level == root["level"]:
-        return target == root["id"]
-    return target == root["id"] or target.startswith(root["id"] + ".")
-
-
-@app.route("/api/admin/board/<level>", methods=["POST"])
-@login_required
-@_board_error
-def api_admin_board(level):
-    """Opens a board for a location OTHER than the viewer's own present_location -- the
-    Hierarchical Explorer's dock tabs. The Explorer already drilled down the full hierarchy to
-    make its selection (no reverse id->chain lookup exists anywhere, so none is built here
-    either) -- the client sends that same chain back whole, this route only validates it against
-    a freshly recomputed _viewable_locations_scope(), never trusts it blind.
-
-    Always read-only, regardless of scope: can_post/can_pay_post/every post's can_vote are forced
-    False on the way out. This is a monitoring view -- a Founder "visiting" a village they don't
-    live in must never be able to vote there as though they were a resident just because the
-    submitted present_location says so; board_core's own residency check only ever sees whatever
-    chain this route is handed, so forcing these flags here (not trusting board_view's own
-    is_resident math for this one purpose) is the actual safety boundary, not a UI nicety."""
-    if level not in board_core.LEVELS:
-        return jsonify({"error": "Unknown level"}), 404
-    data = request.get_json(silent=True) or {}
-    present_location = data.get("present_location")
-    if not isinstance(present_location, dict):
-        return jsonify({"error": "present_location is required"}), 400
-    scope = _viewable_locations_scope()
-    if scope["scope"] == "global":
-        pass
-    elif scope["scope"] == "limited":
-        if not _within_scope_root(present_location, level, scope["root"]):
-            return jsonify({"error": "That location is outside your " + scope["root"]["level"].capitalize()}), 403
-    else:
-        reason = scope.get("reason")
-        return jsonify({"error": "Explorer access is not open for you right now"
-                         if reason == "training" else "The Explorer is for Admins and serving council heads"}), 403
-    conn, user, _loc = _board_user()
-    view = board_core.board_view(conn, user["id"], present_location, level, is_admin=(scope["scope"] == "global"))
-    conn.close()
-    if view is None:
-        return jsonify({"error": "No group at this level for that location"}), 404
-    view["can_post"] = False
-    view["can_pay_post"] = False
-    for p in view["posts"]:
-        p["can_vote"] = False
-        p["can_edit"] = False
-        p["can_delete"] = False
-    view["readonly"] = True
-    return jsonify(view)
-
-
-# ---- LBE: Location Board Explorer ID search (2026-11-12) ----
-# Replaces the Explorer's old continent-by-continent drill-down with a direct Location ID / Account
-# ID lookup. Reuses exactly the same canonical data the drill-down already read (the /api/subcontinent,
-# /api/subcontinent/districts and /api/india-villages/<id> endpoints' own JSON files, plus the
-# account_ids table social_core.find_person() already queries by Account ID) -- no new location data,
-# no new ids, nothing generated. The one thing that didn't exist before is the REVERSE direction: given
-# a bare id, which level is it, and what are its ancestors' ids and names. _resolve_location_id() below
-# builds that once per call from the same static files the forward drill-down fetches; this module
-# does no geography migration of any kind.
-
-def _resolve_location_id(raw_id: str) -> dict | None:
-    """raw_id -> {"level": ..., "chain": {continent, country, zone, state, district, tehsil?, village?}}
-    or None if it matches no state/district/tehsil/village/country id anywhere. Checked deepest-first
-    (village, via the india_villages DB table -- the only tier not in a static file) down to country
-    (global_countries.json, so a Founder can still open any country's board by id, same as the old
-    drill-down could)."""
-    states_data = _load_json(SUBCONTINENT_STATES_FILE)
-    districts_data = _load_json(SUBCONTINENT_DISTRICTS_FILE)
-
-    state_info: dict[str, dict] = {}
-    for country in states_data.get("countries", []):
-        for zone in country.get("zones", []):
-            for state in zone.get("states", []):
-                state_info[state["id"]] = {
-                    "name": state["name"],
-                    "zone_id": state.get("zone_id", zone["id"]), "zone_name": state.get("zone_name", zone["name"]),
-                    "country_id": country["id"], "country_name": country["name"],
-                }
-
-    district_info: dict[str, dict] = {}
-    tehsil_info: dict[str, dict] = {}
-    for state_id, state_entry in districts_data.get("states", {}).items():
-        for district in state_entry.get("districts", []):
-            district_info[district["id"]] = {"name": district["name"], "state_id": state_id}
-            for tehsil in district.get("tehsils") or []:
-                tehsil_info[tehsil["id"]] = {"name": tehsil["name"], "district_id": district["id"]}
-
-    def chain_from_state(state_id):
-        info = state_info.get(state_id)
-        if not info:
-            return None
-        return {
-            "continent": {"id": "O_AS", "name": "Asia"},
-            "country": {"id": info["country_id"], "name": info["country_name"]},
-            "zone": {"id": info["zone_id"], "name": info["zone_name"]},
-            "state": {"id": state_id, "name": info["name"]},
-        }
-
-    # Village (and a village under a district with no Tehsil tier -- india_villages.tehsil_id
-    # holds the district id directly for those, same dual meaning /api/india-villages/<id> relies on)
-    conn = get_db()
-    village_row = conn.execute("SELECT id, name, tehsil_id FROM india_villages WHERE id = ?", (raw_id,)).fetchone()
-    conn.close()
-    if village_row:
-        parent_id = village_row["tehsil_id"]
-        tehsil = tehsil_info.get(parent_id)
-        if tehsil:
-            district = district_info.get(tehsil["district_id"])
-            district_id, tehsil_entry = tehsil["district_id"], {"id": parent_id, "name": tehsil["name"]}
-        else:
-            district = district_info.get(parent_id)
-            district_id, tehsil_entry = parent_id, None
-        if district:
-            chain = chain_from_state(district["state_id"])
-            if chain:
-                chain["district"] = {"id": district_id, "name": district["name"]}
-                if tehsil_entry:
-                    chain["tehsil"] = tehsil_entry
-                chain["village"] = {"id": village_row["id"], "name": village_row["name"]}
-                return {"level": "village", "chain": chain}
-
-    if raw_id in tehsil_info:
-        t = tehsil_info[raw_id]
-        district = district_info.get(t["district_id"])
-        if district:
-            chain = chain_from_state(district["state_id"])
-            if chain:
-                chain["district"] = {"id": t["district_id"], "name": district["name"]}
-                chain["tehsil"] = {"id": raw_id, "name": t["name"]}
-                return {"level": "tehsil", "chain": chain}
-
-    if raw_id in district_info:
-        d = district_info[raw_id]
-        chain = chain_from_state(d["state_id"])
-        if chain:
-            chain["district"] = {"id": raw_id, "name": d["name"]}
-            return {"level": "district", "chain": chain}
-
-    chain = chain_from_state(raw_id)
-    if chain:
-        return {"level": "state", "chain": chain}
-
-    world = _load_json(WORLD_DATA_FILE)
-    for continent in world.get("continents", []):
-        for c in continent.get("countries", []):
-            if c["id"] == raw_id:
-                return {"level": "country", "chain": {
-                    "continent": {"id": continent["id"], "name": continent["name"]},
-                    "country": {"id": c["id"], "name": c["name"]},
-                }}
-    return None
-
-
-def _resolve_account_id(raw_id: str) -> dict | None:
-    """raw_id -> {"level": ..., "chain": present_location} for the member whose CURRENT Account ID
-    this is, read fresh from account_ids/users -- never the location baked into the Account ID
-    string's own cosmetic suffix (a present location can be corrected without regenerating that
-    display string, per social_core.regenerate_account_id()). None for no match, a retired account,
-    or a match with no resolvable location at all (shouldn't happen for a real account, but this
-    function never assumes it)."""
-    conn = get_db()
-    try:
-        row = conn.execute(
-            "SELECT user_id FROM account_ids WHERE account_id = ? AND is_current = 1",
-            (raw_id.strip().upper(),),
-        ).fetchone()
-        if not row:
-            return None
-        user = conn.execute(
-            "SELECT present_location_json, is_removed FROM users WHERE id = ?", (row["user_id"],)
-        ).fetchone()
-    finally:
-        conn.close()
-    if not user or user["is_removed"]:
-        return None
-    present = json.loads(user["present_location_json"] or "{}")
-    for lvl in ("village", "tehsil", "district", "state", "zone", "country"):
-        if (present.get(lvl) or {}).get("id"):
-            return {"level": lvl, "chain": present}
-    return None
-
-
-@app.route("/api/admin/lbe/resolve", methods=["POST"])
-@login_required
-def api_admin_lbe_resolve():
-    """The LBE search box's only backend call: resolve a typed Location ID or Account ID to a
-    board-openable chain, enforcing the exact same scope _viewable_locations_scope()/_within_scope_root()
-    already enforce for the drill-down's "Open board" button -- a council head cannot reach outside
-    their own Tehsil this way either, and the result is never trusted by the frontend without this
-    check, same as /api/admin/board/<level> already does for the drill-down."""
-    scope = _viewable_locations_scope()
-    if scope["scope"] == "none":
-        reason = scope.get("reason")
-        return jsonify({"error": "Explorer access is not open for you right now"
-                         if reason == "training" else "The Explorer is for Admins and serving council heads"}), 403
-    raw = (request.get_json(silent=True) or {}).get("query", "")
-    raw = raw.strip()
-    if not raw:
-        return jsonify({"error": "Enter a Location ID or Account ID"}), 400
-    result = _resolve_location_id(raw) or _resolve_account_id(raw)
-    if not result:
-        return jsonify({"error": "No location or account found for \"" + raw + "\""}), 404
-    if scope["scope"] == "limited" and not _within_scope_root(result["chain"], result["level"], scope["root"]):
-        return jsonify({"error": "That location is outside your " + scope["root"]["level"].capitalize()}), 403
-    return jsonify(result)
-
-
-def _ensure_location_views_table(conn):
-    conn.execute("""CREATE TABLE IF NOT EXISTS admin_location_views (
-        id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER NOT NULL, event TEXT NOT NULL,
-        location_level TEXT NOT NULL, location_id TEXT NOT NULL, location_name TEXT, source TEXT,
-        viewed_at TEXT NOT NULL)""")
-    conn.commit()
-
-
-_LBE_EVENTS = ("BOARD_OPENED", "BOARD_CLOSED")
-_LBE_SOURCES = ("lbe_location_id", "lbe_account_id", "drilldown")
-
-
-@app.route("/api/admin/lbe/log-event", methods=["POST"])
-@login_required
-def api_admin_lbe_log_event():
-    """Audit trail for Part 6: one row per real board open/close in the Explorer dock. The caller
-    (multiview.js) only ever POSTs here right after a tab is actually created or actually removed --
-    never on a reactivated-existing-tab click, so re-opening an already-open board is never logged
-    as a second BOARD_OPENED (see openDockTab()'s own duplicate check). user_id always comes from
-    the server-side session, never the request body; viewed_at is always generated here, server-side,
-    in UTC -- the client's own timestamp, if it sent one, would be ignored even if present.
-
-    BOARD_OPENED re-checks scope the same way /api/admin/lbe/resolve and /api/admin/board/<level>
-    do, so a hand-crafted request can't log (or imply) access to a location outside the caller's own
-    scope either. BOARD_CLOSED only requires being signed in -- closing a tab you already had open
-    grants nothing new, so there is nothing further to authorize."""
-    data = request.get_json(silent=True) or {}
-    event = data.get("event")
-    level = (data.get("location_level") or "").strip()
-    location_id = (data.get("location_id") or "").strip()
-    if event not in _LBE_EVENTS or not level or not location_id:
-        return jsonify({"error": "event, location_level and location_id are required"}), 400
-    source = data.get("source") if data.get("source") in _LBE_SOURCES else None
-    location_name = (data.get("location_name") or "").strip() or None
-
-    if event == "BOARD_OPENED":
-        scope = _viewable_locations_scope()
-        if scope["scope"] == "none":
-            return jsonify({"error": "The Explorer is for Admins and serving council heads"}), 403
-        if scope["scope"] == "limited":
-            probe = {level: {"id": location_id}}
-            if not _within_scope_root(probe, level, scope["root"]):
-                return jsonify({"error": "That location is outside your " + scope["root"]["level"].capitalize()}), 403
-
-    conn = get_db()
-    _ensure_location_views_table(conn)
-    conn.execute(
-        "INSERT INTO admin_location_views (user_id, event, location_level, location_id, location_name, source, viewed_at) "
-        "VALUES (?, ?, ?, ?, ?, ?, ?)",
-        (session["user_id"], event, level, location_id, location_name, source, dt.datetime.now(dt.timezone.utc).isoformat()),
-    )
-    conn.commit()
-    conn.close()
-    return jsonify({"ok": True})
-
-
 # ---- Universal search (2026-12-03, Location Explorer plan step 1) ----
 # One endpoint for the dashboard search icon, the /explore page and the Back Office Location
 # Explorer (plan steps 2-4). search_core.py holds the derived place index and the ranking; this
@@ -8051,10 +7749,12 @@ def explore_page(location_id):
         place = explore_core.place_for(conn, location_id) if search_core.index_ready(conn) else None
     finally:
         conn.close()
+    embed = request.args.get("embed") == "1"  # inside the Back Office Location Explorer's pane
     if place and place["id"] != location_id:
-        return redirect(url_for("explore_page", location_id=place["id"]))  # e.g. typed lower-case
+        # e.g. typed lower-case
+        return redirect(url_for("explore_page", location_id=place["id"], **({"embed": 1} if embed else {})))
     return render_template("explore.html", location_id=location_id,
-                           place_name=place["name"] if place else location_id)
+                           place_name=place["name"] if place else location_id, embed=embed)
 
 
 def _explore_stats(conn, place):

@@ -1691,57 +1691,12 @@ span.qm-help-trigger { display: inline-flex; flex: 0 0 auto; align-items: center
 .qp-cascade-roster-row span { flex: 1; color: var(--qm-text-dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .qp-cascade-roster-row small { flex: 0 0 auto; color: var(--qm-text-dim); font-style: italic; }
 
-/* ---- Hierarchical Explorer: FAB + modal (2026-10-28 redesign, replaces the old top-level
-   Admin/Multi-View tabs and the panel-scoped .qm-mv-* rules) ---- */
-.qm-explorer-fab {
-  position: fixed; left: 20px; bottom: 20px; z-index: 150;
-  width: 56px; height: 56px; border-radius: 50%; border: none;
-  background: linear-gradient(135deg, #ff8a1f, #ffd24a); font-size: 1.4rem; line-height: 56px; text-align: center; padding: 0;
-  box-shadow: 0 6px 20px rgba(10, 25, 41, 0.35); cursor: pointer; transition: transform 0.15s ease;
-}
-.qm-explorer-fab:hover { transform: scale(1.06); }
-.qm-explorer-subtabs { display: flex; gap: 8px; margin: 4px 0 14px; border-bottom: 1px solid var(--qm-input-border); }
-.qm-explorer-subtab { padding: 8px 14px; border: none; border-bottom: 2px solid transparent; background: none; color: var(--qm-text-dim); font: 700 0.85rem "Inter", system-ui, sans-serif; cursor: pointer; }
-.qm-explorer-subtab.is-active { color: var(--qm-gold-text); border-bottom-color: #B8860B; }
-.qm-explorer-pane[hidden] { display: none; }
-.qm-explorer-breadcrumb { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-bottom: 12px; font-size: 0.85rem; }
-.qm-explorer-crumb { background: none; border: none; color: var(--qm-gold-text); cursor: pointer; font-weight: 600; padding: 2px 4px; }
-.qm-explorer-crumb.is-current { color: var(--qm-text); cursor: default; }
-.qm-explorer-crumb-sep { color: var(--qm-text-dim); }
-.qm-explorer-openbtn { margin-bottom: 12px; }
-.qm-explorer-body { max-height: 50vh; overflow-y: auto; }
-.qm-explorer-list { display: flex; flex-direction: column; gap: 6px; }
+/* ---- Explorer tree rows (the Global/Public sidebar tree, dashboard.js buildNode()). The old
+   Location Board Explorer modal and its board dock were removed 2026-12-04 (Search plan step 4:
+   the Location Explorer is a Back Office tool now); only these two rules, which the sidebar tree
+   still relies on, are kept from that block. ---- */
 .qm-explorer-row { text-align: left; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--qm-input-border); background: var(--qm-input-bg); color: var(--qm-text); font: 600 0.88rem "Inter", system-ui, sans-serif; cursor: pointer; }
 .qm-explorer-row:hover { border-color: #B8860B; background: rgba(255, 210, 74, 0.1); }
-
-/* ---- Persistent cross-tab dock (2026-10-28): sits outside every dashboard tab panel, visible
-   on all of Global/Public/Personal/Private, independent of the Explorer modal's own open/closed
-   state. ---- */
-.qm-dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 140; }
-.qm-dock[hidden] { display: none; }
-.qm-dock-bar { position: relative; z-index: 2; display: flex; align-items: center; gap: 6px; padding: 8px 12px; overflow-x: auto; background: var(--qm-panel-bg); border-top: 1px solid var(--qm-input-border); box-shadow: 0 -4px 16px rgba(10, 25, 41, 0.12); }
-.qm-dock-tabs { display: flex; gap: 6px; overflow-x: auto; flex: 1 1 auto; }
-.qm-dock-tab { display: flex; align-items: center; gap: 8px; padding: 7px 12px; border-radius: 8px; border: 1px solid var(--qm-input-border); background: var(--qm-input-bg); color: var(--qm-text); font: 600 0.8rem "Inter", system-ui, sans-serif; cursor: pointer; white-space: nowrap; flex: 0 0 auto; }
-.qm-dock-tab.is-active { border-color: #B8860B; background: rgba(255, 210, 74, 0.18); color: var(--qm-gold-text); }
-.qm-dock-tab-close { opacity: 0.55; font-size: 0.75rem; } .qm-dock-tab-close:hover { opacity: 1; }
-/* 2026-11-12 (Multi-View full-screen redesign): a location board now REPLACES <main> entirely
-   instead of sharing the screen with it in a half-height drawer -- fixed to the viewport, spanning
-   from the header's own measured height down to the tab bar's own measured height (both set as CSS
-   vars by multiview.js's measureDockOffsets(), so this works at any header/bar size, any viewport,
-   without hardcoding a pixel value that would drift the moment either one's content changes). The
-   two defaults below only matter for the first paint before JS has measured anything. */
-.qm-dock-panel {
-  position: fixed; left: 0; right: 0; z-index: 1;
-  top: var(--qm-header-h, 72px); bottom: var(--qm-dock-bar-h, 54px);
-  background: var(--qm-bg); overflow-y: auto; display: flex;
-}
-.qm-dock-panel[hidden] { display: none; }
-.qm-dock-panel .bd { height: 100%; width: 100%; max-height: none; border-radius: 0; }
-/* .bd's own base rule (display: flex) beats the bare [hidden] UA style on specificity -- every
-   other use of `hidden` in this codebase toggles a whole .qm-dash-panel (which DOES have its own
-   [hidden] override, far above), never an individual .bd directly; this dock is the one place
-   that hides/shows .bd elements one at a time within an already-visible container. */
-.qm-dock-panel .bd[hidden] { display: none; }
 
 /* ==================== Chat-as-Dashboard Phase 2 Step 2 (2026-11-24), restructured by the
    Dashboard Redesign Phase 1 (2026-12-01) ====================

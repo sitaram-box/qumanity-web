@@ -106,3 +106,8 @@ a.ex-level:hover { border-color: rgba(201, 150, 12, 0.5); background: rgba(201, 
   .ex-header { padding: 10px 16px; }
   .ex-place-name { font-size: 1.3rem; }
 }
+
+/* Embedded in the Back Office Location Explorer (2026-12-04, Search plan step 4): no header, the
+   pane gives the page its width. */
+.ex-embed .ex-shell { max-width: none; padding: 12px 16px 24px; }
+html:has(> body.ex-embed) { background: transparent; }

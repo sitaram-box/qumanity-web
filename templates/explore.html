@@ -13,7 +13,8 @@
 <!-- /explore/<Location ID> (2026-12-04, Search plan step 2): any place's Collective Board,
      read-only, with its level chain and statistics. Everything below is filled by explore.js
      from GET /api/explore/<id>; nothing on this page can post, vote or comment. -->
-<body class="qm-cosmic-dashboard ex-body" data-location-id="{{ location_id }}">
+<body class="qm-cosmic-dashboard ex-body{% if embed %} ex-embed{% endif %}" data-location-id="{{ location_id }}"{% if embed %} data-embed="1"{% endif %}>
+  {% if not embed %}
   <header class="ex-header">
     <a href="{{ url_for('dashboard') }}" class="ex-brand" title="Back to Dashboard">
       <img src="{{ static_versioned('images/logo-qumanity-icon.svg') }}" alt="" width="32" height="32" />
@@ -23,6 +24,7 @@
       <a href="{{ url_for('dashboard') }}" class="qm-btn qm-btn-ghost">Dashboard</a>
     </nav>
   </header>
+  {% endif %}
 
   <main class="ex-shell">
     <nav class="ex-crumbs" id="ex-crumbs" aria-label="Where this place is"></nav>
