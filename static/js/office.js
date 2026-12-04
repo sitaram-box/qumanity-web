@@ -490,7 +490,7 @@
     var form = apEl("form", "of-inline-form of-ex-form");
     var input = apEl("input", "ap-reply-input of-ex-input");
     input.type = "search";
-    input.placeholder = "Puri, CS.DL.3.4.1A, or an Account ID";
+    input.placeholder = "Search a place name, a Location ID, or an Account ID";
     input.setAttribute("aria-label", "Search places or an Account ID");
     input.value = ex.query;
     var go = apEl("button", "qm-btn qm-btn-primary", "Search");
