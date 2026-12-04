@@ -2,6 +2,8 @@
    ap-* detail styles the old Admin Queue already used (the detail renderers moved over as-is). */
 
 .of-body { min-height: 100vh; margin: 0; background: var(--qm-bg, #0d0b1e); color: var(--qm-text); }
+/* Phone: style.css paints <html> cream; any gap under a tall detail pane showed it. */
+html:has(> body.of-body) { background: #0d0b1e; }
 
 .of-header {
   display: flex; align-items: center; gap: 16px; padding: 10px 20px;
@@ -18,7 +20,7 @@
   display: grid; grid-template-columns: 230px minmax(280px, 380px) 1fr; gap: 0;
   height: calc(100vh - 61px); min-height: 480px;
 }
-.of-shell.is-tool { grid-template-columns: 230px 0 1fr; }
+.of-shell.is-tool { grid-template-columns: 230px 1fr; }  /* the hidden list pane takes no grid cell */
 .of-shell.is-tool .of-list-pane { display: none; }
 
 /* Sidebar */
@@ -62,6 +64,16 @@
 .of-detail-body { flex: 1; border: 0; border-radius: 0; padding: 20px 24px; background: transparent; }
 .of-back { display: none; margin: 10px 12px 0; align-self: flex-start; }
 .of-note { margin-top: 12px; }
+
+/* Manager desk (2026-12-03, plan step 7): assign and escalate boxes on a case. */
+.of-section-title { margin: 18px 0 8px; font: 700 0.72rem "Inter", system-ui, sans-serif; letter-spacing: 0.06em; text-transform: uppercase; color: var(--qm-text-dim); }
+.of-action-box { margin-top: 14px; padding: 12px 14px; border: 1px solid var(--qm-border); border-radius: 12px; display: flex; flex-direction: column; gap: 8px; max-width: 560px; }
+.of-action-box .of-section-title { margin: 0; }
+.of-action-box .ap-detail-meta { margin: 0; }
+.of-select { width: 100%; }
+.of-action-row { display: flex; gap: 8px; }
+.ap-update-row.is-internal { border-left: 2px dashed var(--qm-text-dim); padding-left: 8px; }
+.of-internal-tag { margin-left: 6px; font-size: 0.7rem; color: var(--qm-text-dim); text-transform: uppercase; letter-spacing: 0.04em; }
 
 @media (max-width: 860px) {
   .of-header { padding: 8px 12px; gap: 10px; flex-wrap: wrap; }

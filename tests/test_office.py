@@ -266,8 +266,8 @@ logout()
 
 login(manager["private_code"])
 code, m = me()
-check("Manager: Cases (all + unassigned) and the Agents tool only",
-      set(keys(m)) == {"all", "case", "case_unassigned"} and tools(m) == ["agents"])
+check("Manager: Cases (all + unassigned + escalated) and the Agents tool only",
+      set(keys(m)) == {"all", "case", "case_unassigned", "case_escalated"} and tools(m) == ["agents"])
 code, rows = queue("case")
 check("Manager for District CS.DL.3 sees cases in both of its villages", sorted(r["id"] for r in rows) == sorted([case_a, case_b]))
 res = client.get(f"/api/office/cases/{case_a}")

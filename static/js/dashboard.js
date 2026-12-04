@@ -103,7 +103,7 @@
     pending_supplier: "Awaiting Supplier", pending_payment: "Pending Payment", in_progress: "In Progress",
     resolved: "Resolved", disputed: "Disputed", escalated: "Escalated", cancelled: "Cancelled",
   };
-  var CASE_ROLE_LABEL = { member: "You", agent: "Agent", supplier: "Supplier", system: "System", council: "Council" };
+  var CASE_ROLE_LABEL = { member: "You", agent: "Agent", supplier: "Supplier", system: "System", council: "Council", manager: "Qumanity staff", mentor: "Qumanity staff" };
   // "CASE-VIL-1042" (the brief's own example format) -- VIL today since every Case opens at
   // Village level (case_core.py); the location_level prefix keeps this correct if that ever
   // changes rather than hardcoding "VIL".

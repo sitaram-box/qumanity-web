@@ -43,7 +43,7 @@
     pending_supplier: "Awaiting Supplier", pending_payment: "Pending Payment", in_progress: "In Progress",
     resolved: "Resolved", disputed: "Disputed", escalated: "Escalated", cancelled: "Cancelled",
   };
-  var CASE_ROLE_LABEL = { member: "Member", agent: "You", supplier: "Supplier", system: "System", council: "Council" };
+  var CASE_ROLE_LABEL = { member: "Member", agent: "You", supplier: "Supplier", system: "System", council: "Council", manager: "Manager", mentor: "Mentor" };
   var CASE_TERMINAL = { resolved: true, cancelled: true };
   // The manually-selectable next statuses, in the order the brief's own worked chain uses them.
   // Deliberately excludes 'resolved'/'cancelled' (their own dedicated Resolve button / the

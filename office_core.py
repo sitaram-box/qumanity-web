@@ -245,7 +245,12 @@ def _cases(conn, v):
 
 
 def _cases_unassigned(conn, v):
-    return [r for r in _cases(conn, v) if r["status"] in ("created", "escalated")]
+    """Waiting for an Agent: new, or escalated with nobody on it."""
+    return [r for r in _cases(conn, v) if r["status"] == "created" or (r["status"] == "escalated" and not r["assignee"])]
+
+
+def _cases_escalated(conn, v):
+    return [r for r in _cases(conn, v) if r["status"] == "escalated"]
 
 
 def _cases_mine(conn, v):
@@ -279,6 +284,7 @@ QUEUES = {
     "local_area": ("Local Area moves", "Queues", _is_mentor_or_head, _local_area_moves),
     "case": ("Service requests", "Cases", lambda v: v["mentor"] or bool(v["village_heads"]) or bool(v["managers"]), _cases),
     "case_unassigned": ("Unassigned", "Cases", lambda v: v["mentor"] or bool(v["managers"]), _cases_unassigned),
+    "case_escalated": ("Escalated", "Cases", lambda v: v["mentor"] or bool(v["managers"]), _cases_escalated),
     "case_mine": ("My cases", "Agent", lambda v: v["agent"], _cases_mine),
     "case_unclaimed": ("Unclaimed here", "Agent", lambda v: v["agent"], _cases_unclaimed),
 }
@@ -346,23 +352,133 @@ def sidebar(conn, v) -> dict:
     return {"sections": sections, "tools": tools}
 
 
+def _in_manager_scope(v, location_id) -> bool:
+    return v["mentor"] or any(staff_core.location_covers(loc, location_id) for loc in v["managers"])
+
+
 def agents_roster(conn, v) -> list:
     """Active Agents the viewer looks after: every one for a Mentor, those under a Manager's
-    Location ID prefix otherwise. Read-only here; hiring and assigning are plan step 7."""
+    Location ID prefix otherwise. Read-only (hiring stays with the Mentor for now)."""
     case_core.ensure_tables(conn)
     rows = conn.execute(
         """SELECT a.user_id, a.location_id, a.location_level, a.created_at, u.name, u.public_id_12,
                   (SELECT COUNT(*) FROM qumanity_cases c WHERE c.agent_user_id = a.user_id
-                     AND c.status NOT IN ('resolved', 'cancelled')) AS open_cases
+                     AND c.status NOT IN ('resolved', 'cancelled')) AS open_cases,
+                  (SELECT MIN(c.created_at) FROM qumanity_cases c WHERE c.agent_user_id = a.user_id
+                     AND c.status NOT IN ('resolved', 'cancelled')) AS oldest_open,
+                  (SELECT COUNT(*) FROM qumanity_cases c WHERE c.agent_user_id = a.user_id
+                     AND c.status = 'resolved') AS resolved_cases
            FROM agents a JOIN users u ON u.id = a.user_id WHERE a.is_active = 1 ORDER BY u.name"""
     ).fetchall()
-    out = []
-    for r in rows:
-        if v["mentor"] or any(staff_core.location_covers(loc, r["location_id"]) for loc in v["managers"]):
-            out.append({"user_id": r["user_id"], "name": r["name"], "public_id": r["public_id_12"],
-                        "location": _loc(r["location_level"], r["location_id"]), "open_cases": r["open_cases"],
-                        "since": r["created_at"]})
+    return [{"user_id": r["user_id"], "name": r["name"], "public_id": r["public_id_12"],
+             "location": _loc(r["location_level"], r["location_id"]), "location_id": r["location_id"],
+             "open_cases": r["open_cases"], "oldest_open": r["oldest_open"],
+             "resolved_cases": r["resolved_cases"], "since": r["created_at"]}
+            for r in rows if _in_manager_scope(v, r["location_id"])]
+
+
+# ---- Manager desk (2026-12-03, plan step 7) ----
+
+OPEN_FOR_ASSIGN = ("created", "escalated")
+REASSIGNABLE = ("agent_assigned",)   # an Agent is named but hasn't started yet
+
+
+def can_manage_case(v, case) -> bool:
+    """Assigning is for Mentors and for Managers whose Location ID prefix covers the case
+    (owner decision: councils view and escalate, they don't assign)."""
+    return _in_manager_scope(v, case["location_id"])
+
+
+def can_escalate_case(v, case) -> bool:
+    if case["status"] in case_core.TERMINAL_STATUSES or case["status"] == "escalated":
+        return False
+    legal = case["status"] == "created" or "escalated" in case_core.TRANSITIONS[case["case_type"]].get(case["status"], set())
+    if not legal:
+        return False
+    return (bool(v["managers"]) and can_manage_case(v, case)) or (
+        case["location_level"] == "village" and case["location_id"] in v["village_heads"])
+
+
+def _staff_case_role(v, case) -> str:
+    if any(staff_core.location_covers(loc, case["location_id"]) for loc in v["managers"]):
+        return "manager"
+    if v["mentor"]:
+        return "mentor"
+    return "council"
+
+
+def agents_for_case(conn, v, case) -> list:
+    """Agents this viewer may give the case to: active, working at the case's place or a
+    level above it, and inside the viewer's own scope. Fewest open cases first."""
+    out = [a for a in agents_roster(conn, v) if staff_core.location_covers(a["location_id"], case["location_id"])]
+    out.sort(key=lambda a: (a["open_cases"], a["name"] or ""))
     return out
+
+
+def assign_case(conn, v, case_id: int, agent_user_id, note=None) -> dict:
+    case_core.ensure_tables(conn)
+    case = case_core.get_case(conn, case_id)
+    if not case or not can_view_case(conn, v, case):
+        raise LookupError("Case not found")
+    if not can_manage_case(v, case):
+        raise PermissionError("Only a Mentor or a Manager for this area can assign Agents")
+    try:
+        agent_user_id = int(agent_user_id)
+    except (TypeError, ValueError):
+        raise ValueError("Choose an Agent")
+    if case["status"] not in OPEN_FOR_ASSIGN + REASSIGNABLE:
+        raise ValueError(f"This case is '{case['status'].replace('_', ' ')}' and can't be reassigned now")
+    if case["agent_user_id"] == agent_user_id:
+        raise ValueError("That Agent already has this case")
+    agent = next((a for a in agents_for_case(conn, v, case) if a["user_id"] == agent_user_id), None)
+    if not agent:
+        raise ValueError("That person isn't an active Agent for this case's area")
+    previous = case["agent_user_id"]
+    conn.execute(
+        "UPDATE qumanity_cases SET agent_user_id = ?, status = 'agent_assigned', updated_at = ? WHERE id = ?",
+        (agent_user_id, case_core._now(), case_id),
+    )
+    role = _staff_case_role(v, case)
+    case_core._log(conn, case_id, v["user_id"], role, "status_change",
+                   ("Case moved to Agent " if previous else "Agent assigned: ") + (agent["name"] or "Agent"))
+    note = (note or "").strip()
+    if note:
+        case_core._log(conn, case_id, v["user_id"], role, "comment", note[:1000], visibility="internal")
+    conn.commit()
+    return {"case": case_core.get_case(conn, case_id), "agent": agent, "previous_agent_user_id": previous}
+
+
+def escalate_case(conn, v, case_id: int, reason) -> dict:
+    case_core.ensure_tables(conn)
+    case = case_core.get_case(conn, case_id)
+    if not case or not can_view_case(conn, v, case):
+        raise LookupError("Case not found")
+    reason = (reason or "").strip()
+    if not reason:
+        raise ValueError("Say why you're escalating it")
+    if not can_escalate_case(v, case):
+        if case["status"] == "escalated":
+            raise ValueError("This case is already escalated")
+        raise PermissionError("You can't escalate this case")
+    conn.execute("UPDATE qumanity_cases SET status = 'escalated', updated_at = ? WHERE id = ?",
+                 (case_core._now(), case_id))
+    role = _staff_case_role(v, case)
+    case_core._log(conn, case_id, v["user_id"], role, "status_change", "Passed up for senior review")
+    case_core._log(conn, case_id, v["user_id"], role, "comment", "Escalation reason: " + reason[:1000],
+                   visibility="internal")
+    conn.commit()
+    return {"case": case_core.get_case(conn, case_id)}
+
+
+def case_logs_for_staff(conn, v, case) -> list:
+    """Every log line, internal notes included, for a viewer can_view_case() allows. Oversight
+    roles see internal notes (case_core.logs_for's own rule); an Agent viewer sees them only on
+    their own case."""
+    oversight = v["mentor"] or bool(v["managers"]) or bool(v["village_heads"])
+    q = "SELECT * FROM case_logs WHERE case_id = ?"
+    if not (oversight or case["agent_user_id"] == v["user_id"]):
+        q += " AND visibility = 'member'"
+    return [dict(r) for r in conn.execute(q + " ORDER BY id", (case["id"],))]
 
 
 def can_view_case(conn, v, case) -> bool:

@@ -148,7 +148,7 @@ def ensure_tables(conn) -> None:
 # 'pending_escrow' status in it), and the Phase 1 design doc's own diagrams. Flagged, not guessed
 # silently -- worth a quick confirmation if 2026-11-25's intent was actually to skip straight to
 # an escrow-pending state.
-ROLES = ("member", "agent", "supplier", "system", "council")
+ROLES = ("member", "agent", "supplier", "system", "council", "manager", "mentor")  # manager/mentor: Back Office, 2026-12-03
 
 # service_request: created -> agent_assigned -> in_progress -> resolved (+ escalated branch).
 _SERVICE_REQUEST_TRANSITIONS = {

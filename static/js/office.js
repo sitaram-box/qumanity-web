@@ -251,6 +251,8 @@
     apDetail.appendChild(actions);
   }
 
+  var CASE_ROLE = { member: "Member", agent: "Agent", supplier: "Supplier", system: "System", council: "Council", manager: "Manager", mentor: "Mentor" };
+
   function apOpenCase(id) {
     fetch("/api/office/cases/" + id)
       .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || "Could not load"); return j; }); })
@@ -260,47 +262,117 @@
         apDetail.appendChild(apEl("h3", "ap-detail-title", c.ref + " · " + c.subject));
         apDetail.appendChild(apEl("p", "ap-detail-meta", "Opened by " + (c.member_name || "a member") + " in " + c.location_level + " " + c.location_id + " · " + apAgo(c.created_at)));
         apDetail.appendChild(apEl("p", "ap-detail-meta", "Status: " + String(c.status).replace(/_/g, " ") + " · " + (c.agent_name ? "Agent: " + c.agent_name : "No Agent yet") + " · " + (c.case_type === "commerce" ? "Commerce" : "Service request")));
+
+        // Manager desk (2026-12-03, plan step 7): assign or move to an Agent, and escalate.
+        if (d.can_assign) apDetail.appendChild(caseAssignBox(c, d.agents || []));
+        if (d.can_escalate) apDetail.appendChild(caseEscalateBox(c));
+
         var box = apEl("div", "ap-updates");
         (d.logs || []).forEach(function (l) {
-          var row = apEl("div", "ap-update-row");
-          row.appendChild(apEl("b", "", (l.author_role || "system") + " "));
+          var row = apEl("div", "ap-update-row" + (l.visibility === "internal" ? " is-internal" : ""));
+          row.appendChild(apEl("b", "", (CASE_ROLE[l.author_role] || l.author_role || "System") + " "));
           row.appendChild(apEl("span", "", (l.message || l.log_type || "") + " · " + apAgo(l.created_at)));
+          if (l.visibility === "internal") row.appendChild(apEl("small", "of-internal-tag", "staff only"));
           box.appendChild(row);
         });
         if (!(d.logs || []).length) box.appendChild(apEl("span", "ap-detail-meta", "No activity yet."));
+        apDetail.appendChild(apEl("h4", "of-section-title", "Activity"));
         apDetail.appendChild(box);
         var agentCan = c.viewer_is_agent && (c.is_my_case || c.status === "created");
-        var note = apEl("p", "ap-detail-meta of-note");
-        note.textContent = agentCan
-          ? "Replying, claiming and resolving still happen on the Agent page for now."
-          : "Read-only here for now. Assigning an Agent arrives with the Manager desk.";
-        apDetail.appendChild(note);
         if (agentCan) {
+          apDetail.appendChild(apEl("p", "ap-detail-meta of-note", "Replying, claiming and resolving still happen on the Agent page for now."));
           var link = apEl("a", "qm-btn qm-btn-primary", "Open in Agent page");
           link.href = "/agent";
           apDetail.appendChild(link);
+        } else if (!d.can_assign && !d.can_escalate) {
+          apDetail.appendChild(apEl("p", "ap-detail-meta of-note", "View only. The Agent on this case replies and resolves it."));
         }
       })
       .catch(function (e) { apDetail.innerHTML = ""; apDetail.appendChild(apEl("p", "qm-dash-empty", e.message)); });
   }
 
+  function caseAssignBox(c, agents) {
+    var box = apEl("div", "of-action-box");
+    box.appendChild(apEl("h4", "of-section-title", c.agent_user_id ? "Move to another Agent" : "Assign an Agent"));
+    if (!agents.length) {
+      box.appendChild(apEl("p", "ap-detail-meta", "No active Agent works in this area yet."));
+      return box;
+    }
+    var select = apEl("select", "ap-reply-input of-select");
+    select.setAttribute("aria-label", "Agent");
+    agents.forEach(function (a) {
+      if (a.user_id === c.agent_user_id) return;
+      var o = apEl("option", null, a.name + " · " + a.location + " · " + a.open_cases + " open");
+      o.value = a.user_id;
+      select.appendChild(o);
+    });
+    if (!select.options.length) {
+      box.appendChild(apEl("p", "ap-detail-meta", "No other Agent works in this area."));
+      return box;
+    }
+    var note = apEl("input", "ap-reply-input");
+    note.type = "text"; note.maxLength = 1000; note.placeholder = "Note for the Agent (optional, staff only)";
+    var btn = apEl("button", "qm-btn qm-btn-primary", c.agent_user_id ? "Move case" : "Assign");
+    btn.type = "button";
+    var msg = apEl("p", "ap-detail-meta");
+    btn.addEventListener("click", function () {
+      btn.disabled = true;
+      apApi("/api/office/cases/" + c.id + "/assign", { agent_user_id: Number(select.value), note: note.value })
+        .then(function (r) { apLoadFeed(); apOpenCase(c.id); })
+        .catch(function (e) { btn.disabled = false; msg.textContent = e.message; msg.className = "qm-summary-error"; });
+    });
+    box.appendChild(select); box.appendChild(note);
+    var row = apEl("div", "of-action-row"); row.appendChild(btn); box.appendChild(row);
+    box.appendChild(apEl("p", "ap-detail-meta", "Fewest open cases first. Only Agents working in this case's area are listed."));
+    box.appendChild(msg);
+    return box;
+  }
+
+  function caseEscalateBox(c) {
+    var box = apEl("div", "of-action-box");
+    box.appendChild(apEl("h4", "of-section-title", "Escalate"));
+    var reason = apEl("input", "ap-reply-input");
+    reason.type = "text"; reason.maxLength = 1000; reason.placeholder = "Why does this need a senior look? (staff only)";
+    var btn = apEl("button", "qm-btn qm-btn-ghost", "Escalate case");
+    btn.type = "button";
+    var msg = apEl("p", "ap-detail-meta");
+    btn.addEventListener("click", function () {
+      if (!reason.value.trim()) { msg.textContent = "Say why you're escalating it."; msg.className = "qm-summary-error"; return; }
+      btn.disabled = true;
+      apApi("/api/office/cases/" + c.id + "/escalate", { reason: reason.value })
+        .then(function () { apLoadFeed(); apOpenCase(c.id); })
+        .catch(function (e) { btn.disabled = false; msg.textContent = e.message; msg.className = "qm-summary-error"; });
+    });
+    box.appendChild(reason);
+    var row = apEl("div", "of-action-row"); row.appendChild(btn); box.appendChild(row);
+    box.appendChild(apEl("p", "ap-detail-meta", "The member sees \u201cpassed up for senior review\u201d. Your reason stays with staff."));
+    box.appendChild(msg);
+    return box;
+  }
+
   function openAgents() {
     apDetail.innerHTML = "";
     apDetail.appendChild(apEl("h3", "ap-detail-title", "Agents"));
-    apDetail.appendChild(apEl("p", "ap-detail-meta", "Active Agents you look after. Hiring and assigning arrive with the Manager desk."));
+    apDetail.appendChild(apEl("p", "ap-detail-meta", "Active Agents in your area. To give one a case, open the case."));
     fetch("/api/office/agents")
       .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || "Could not load"); return j; }); })
       .then(function (d) {
         if (!d.agents.length) { apDetail.appendChild(apEl("p", "qm-dash-empty", "No Agents yet.")); return; }
-        var table = apEl("table", "ap-diff");
+        var table = apEl("table", "ap-diff ap-staff-table");
         var head = apEl("tr");
-        ["Agent", "Location", "Open cases"].forEach(function (h) { head.appendChild(apEl("th", null, h)); });
+        ["Agent", "Works in", "Open", "Oldest open", "Resolved", "Agent since"].forEach(function (h) { head.appendChild(apEl("th", null, h)); });
         table.appendChild(head);
         d.agents.forEach(function (a) {
           var tr = apEl("tr");
-          tr.appendChild(apEl("td", null, a.name));
+          var who = apEl("td");
+          who.appendChild(apEl("div", null, a.name));
+          if (a.public_id) who.appendChild(apEl("small", "ap-staff-id", "ID " + apSpacedId(a.public_id)));
+          tr.appendChild(who);
           tr.appendChild(apEl("td", null, a.location));
           tr.appendChild(apEl("td", null, String(a.open_cases)));
+          tr.appendChild(apEl("td", null, a.oldest_open ? apAgo(a.oldest_open) : "—"));
+          tr.appendChild(apEl("td", null, String(a.resolved_cases)));
+          tr.appendChild(apEl("td", null, a.since ? String(a.since).slice(0, 10) : "—"));
           table.appendChild(tr);
         });
         var wrap = apEl("div", "ap-diff-wrap"); wrap.appendChild(table); apDetail.appendChild(wrap);

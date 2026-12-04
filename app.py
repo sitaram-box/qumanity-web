@@ -369,6 +369,8 @@ _AUDITED_ENDPOINTS = {
     "api_agent_case_status": ("case", "status"),
     "api_agent_case_message": ("case", "reply"),
     "api_agent_case_resolve": ("case", "resolve"),
+    "api_office_case_assign": ("case", "assign"),
+    "api_office_case_escalate": ("case", "escalate"),
     "api_admin_q_card_mark_paid": ("q_card", "mark_paid"),
     "api_admin_q_card_mark_free": ("q_card", "mark_free"),
     "api_admin_q_card_mark_delivered": ("q_card", "mark_delivered"),
@@ -5834,8 +5836,8 @@ def api_office_queue(key):
 @app.route("/api/office/cases/<int:case_id>")
 @login_required
 def api_office_case(case_id):
-    """Read-only Case view for the Back Office. Assigning and replying stay on their existing
-    routes (Manager desk = step 7, Agent desk = step 8)."""
+    """Case view for the Back Office. Managers and Mentors also get the Agents they may assign
+    (step 7); replying and resolving stay on the Agent routes until the Agent desk (step 8)."""
     conn = get_db()
     try:
         case_core.ensure_tables(conn)
@@ -5843,13 +5845,13 @@ def api_office_case(case_id):
         case = case_core.get_case(conn, case_id)
         if not case or not office_core.can_view_case(conn, viewer, case):
             return jsonify({"error": "Case not found"}), 404
-        oversight = viewer["mentor"] or bool(viewer["managers"]) or bool(viewer["village_heads"])
-        try:
-            logs = case_core.logs_for(conn, case_id, viewer["user_id"], oversight)
-        except PermissionError:
-            logs = []
+        logs = office_core.case_logs_for_staff(conn, viewer, case)
         member = conn.execute("SELECT name FROM users WHERE id = ?", (case["member_user_id"],)).fetchone()
         agent = conn.execute("SELECT name FROM users WHERE id = ?", (case["agent_user_id"],)).fetchone() if case["agent_user_id"] else None
+        can_assign = (office_core.can_manage_case(viewer, case)
+                      and case["status"] in office_core.OPEN_FOR_ASSIGN + office_core.REASSIGNABLE)
+        agents = office_core.agents_for_case(conn, viewer, case) if can_assign else []
+        can_escalate = office_core.can_escalate_case(viewer, case)
     finally:
         conn.close()
     case = dict(case)
@@ -5858,7 +5860,53 @@ def api_office_case(case_id):
     case["agent_name"] = agent["name"] if agent else None
     case["is_my_case"] = case["agent_user_id"] == viewer["user_id"]
     case["viewer_is_agent"] = viewer["agent"]
-    return jsonify({"case": case, "logs": logs})
+    return jsonify({"case": case, "logs": logs, "can_assign": can_assign, "can_escalate": can_escalate,
+                    "agents": [{"user_id": a["user_id"], "name": a["name"], "location": a["location"],
+                                "open_cases": a["open_cases"]} for a in agents]})
+
+
+@app.route("/api/office/cases/<int:case_id>/assign", methods=["POST"])
+@login_required
+def api_office_case_assign(case_id):
+    """Manager desk (2026-12-03, plan step 7): a Mentor, or a Manager whose area covers the case,
+    gives it to an active Agent working there. Also moves a named-but-not-started case."""
+    data = request.get_json(silent=True) or {}
+    conn = get_db()
+    try:
+        _, viewer = _office_viewer(conn)
+        result = office_core.assign_case(conn, viewer, case_id, data.get("agent_user_id"), data.get("note"))
+    except LookupError as e:
+        return jsonify({"error": str(e)}), 404
+    except PermissionError as e:
+        return jsonify({"error": str(e)}), 403
+    except ValueError as e:
+        return jsonify({"error": str(e)}), 400
+    finally:
+        conn.close()
+    return jsonify({"status": "assigned", "case_status": result["case"]["status"],
+                    "agent": {"user_id": result["agent"]["user_id"], "name": result["agent"]["name"]},
+                    "previous_agent_user_id": result["previous_agent_user_id"]})
+
+
+@app.route("/api/office/cases/<int:case_id>/escalate", methods=["POST"])
+@login_required
+def api_office_case_escalate(case_id):
+    """A Manager, or the village's council head, passes a case up for senior review with a
+    reason. It then shows in the Escalated queue for Mentors and Managers above it."""
+    data = request.get_json(silent=True) or {}
+    conn = get_db()
+    try:
+        _, viewer = _office_viewer(conn)
+        office_core.escalate_case(conn, viewer, case_id, data.get("reason"))
+    except LookupError as e:
+        return jsonify({"error": str(e)}), 404
+    except PermissionError as e:
+        return jsonify({"error": str(e)}), 403
+    except ValueError as e:
+        return jsonify({"error": str(e)}), 400
+    finally:
+        conn.close()
+    return jsonify({"status": "escalated"})
 
 
 @app.route("/api/office/agents")
