@@ -82,6 +82,16 @@ def ensure_tables(conn):
     cols = {r["name"] for r in conn.execute("PRAGMA table_info(subgroups)")}
     if "admin_label" not in cols:
         conn.execute("ALTER TABLE subgroups ADD COLUMN admin_label TEXT")
+    # Staff moderation on visited boards (2026-12-04, Search plan step 5): who returned a post to
+    # its author or hid a comment, when, and why. The full record is in staff_actions as well.
+    post_cols = {r["name"] for r in conn.execute("PRAGMA table_info(board_posts)")}
+    for col, decl in (("moderated_by", "INTEGER"), ("moderated_at", "TEXT"), ("moderation_reason", "TEXT")):
+        if col not in post_cols:
+            conn.execute(f"ALTER TABLE board_posts ADD COLUMN {col} {decl}")
+    comment_cols = {r["name"] for r in conn.execute("PRAGMA table_info(board_comments)")}
+    for col, decl in (("hidden_by", "INTEGER"), ("hidden_at", "TEXT"), ("hidden_reason", "TEXT")):
+        if col not in comment_cols:
+            conn.execute(f"ALTER TABLE board_comments ADD COLUMN {col} {decl}")
     conn.commit()
 
 
@@ -538,11 +548,13 @@ def board_view(conn, user_id, present_location, level, now=None, is_admin=False)
         active = p["status"] == "active"
         comments = []
         if not active:
-            comments = [{"who": c["name"], "user_id": c["user_id"], "gender": c["gender"],
+            # A comment hidden by staff (hidden_at set) is left out for everyone.
+            comments = [{"id": c["id"], "who": c["name"], "user_id": c["user_id"], "gender": c["gender"],
                          "profile_picture_url": f"/api/users/{c['user_id']}/profile-picture" if c["has_picture"] else None,
                          "text": c["text"], "at": c["created_at"]} for c in conn.execute(
-                """SELECT c.text, c.created_at, c.user_id, u.name, u.gender, u.profile_picture IS NOT NULL AS has_picture
-                   FROM board_comments c JOIN users u ON u.id = c.user_id WHERE c.post_id=? ORDER BY c.id LIMIT 50""", (p["id"],))]
+                """SELECT c.id, c.text, c.created_at, c.user_id, u.name, u.gender, u.profile_picture IS NOT NULL AS has_picture
+                   FROM board_comments c JOIN users u ON u.id = c.user_id
+                   WHERE c.post_id=? AND c.hidden_at IS NULL ORDER BY c.id LIMIT 50""", (p["id"],))]
         origin = None
         if p["origin_post_id"]:
             o = conn.execute("SELECT level, score FROM board_posts WHERE id=?", (p["origin_post_id"],)).fetchone()
@@ -624,10 +636,55 @@ def board_view(conn, user_id, present_location, level, now=None, is_admin=False)
     }
 
 
+def staff_return_post(conn, post_id, group_id, level, staff_user_id, reason, now=None):
+    """A staff member returns a post on a board they are visiting to its author (2026-12-04,
+    Search plan step 5). The post leaves the board for everyone, exactly like a post whose score
+    ended at or below zero, and shows in the author's own returned posts with the reason. Votes
+    already cast are kept (the record of what happened), but nothing settles on it any more.
+    Returns the post row as it was before, for the audit log."""
+    now = now or dt.datetime.now(dt.timezone.utc)
+    reason = (reason or "").strip()
+    if not 5 <= len(reason) <= 500:
+        raise ValueError("Give a reason the author will see (5 to 500 characters)")
+    post = conn.execute("SELECT * FROM board_posts WHERE id = ?", (post_id,)).fetchone()
+    if not post or post["group_id"] != group_id or post["level"] != level:
+        raise LookupError("That post is not on this board")
+    if post["status"] == "returned_to_author":
+        raise ValueError("That post has already been returned to its author")
+    conn.execute(
+        "UPDATE board_posts SET status = 'returned_to_author', moderated_by = ?, moderated_at = ?, moderation_reason = ? WHERE id = ?",
+        (staff_user_id, _iso(now), reason, post_id),
+    )
+    conn.commit()
+    return dict(post)
+
+
+def staff_hide_comment(conn, comment_id, group_id, level, staff_user_id, reason, now=None):
+    """A staff member hides one comment on a board they are visiting. The text stays in the
+    database (and in the audit log) but is no longer shown to anyone. Returns the comment as it was."""
+    now = now or dt.datetime.now(dt.timezone.utc)
+    reason = (reason or "").strip()
+    if not 5 <= len(reason) <= 500:
+        raise ValueError("Give a reason (5 to 500 characters)")
+    c = conn.execute(
+        """SELECT c.*, p.group_id, p.level FROM board_comments c JOIN board_posts p ON p.id = c.post_id
+           WHERE c.id = ?""", (comment_id,)).fetchone()
+    if not c or c["group_id"] != group_id or c["level"] != level:
+        raise LookupError("That comment is not on this board")
+    if c["hidden_at"]:
+        raise ValueError("That comment is already hidden")
+    conn.execute("UPDATE board_comments SET hidden_by = ?, hidden_at = ?, hidden_reason = ? WHERE id = ?",
+                 (staff_user_id, _iso(now), reason, comment_id))
+    conn.commit()
+    return {"id": c["id"], "post_id": c["post_id"], "user_id": c["user_id"], "text": c["text"], "created_at": c["created_at"]}
+
+
 def returned_posts(conn, user_id):
     """A member's own posts returned to them (score <= 0 when their window closed) -- renamed
     from removed_posts() in Q-Play Phase 1 (2026-11-30) to match status='returned_to_author'."""
-    return [{"id": r["id"], "level": LEVEL_LABEL[r["level"]], "group": r["group_name"], "content": r["content"], "score": r["score"], "at": r["voting_end"]}
+    # by_staff/reason (2026-12-04): set when a staff member returned it rather than the vote.
+    return [{"id": r["id"], "level": LEVEL_LABEL[r["level"]], "group": r["group_name"], "content": r["content"], "score": r["score"],
+             "at": r["moderated_at"] or r["voting_end"], "by_staff": bool(r["moderated_by"]), "reason": r["moderation_reason"]}
             for r in conn.execute("SELECT * FROM board_posts WHERE author_id=? AND status='returned_to_author' ORDER BY id DESC LIMIT 50", (user_id,))]
 
 

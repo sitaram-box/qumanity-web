@@ -12,7 +12,8 @@
 </head>
 <!-- /explore/<Location ID> (2026-12-04, Search plan step 2): any place's Collective Board,
      read-only, with its level chain and statistics. Everything below is filled by explore.js
-     from GET /api/explore/<id>; nothing on this page can post, vote or comment. -->
+     from GET /api/explore/<id>; nothing on this page can post, vote or comment as a member.
+     Staff tools (Search plan step 5) appear only when /api/explore says this viewer may act. -->
 <body class="qm-cosmic-dashboard ex-body{% if embed %} ex-embed{% endif %}" data-location-id="{{ location_id }}"{% if embed %} data-embed="1"{% endif %}>
   {% if not embed %}
   <header class="ex-header">
@@ -55,6 +56,8 @@
           <h2 class="ex-board-title" id="ex-board-title">Collective Board</h2>
           <button type="button" class="qm-btn qm-btn-ghost ex-toggle" id="ex-toggle"></button>
         </div>
+        <div class="ex-staff" id="ex-staff" hidden></div>
+        <div class="ex-notices" id="ex-notices" hidden></div>
         <div class="bd-feed ex-feed" id="ex-feed"></div>
       </section>
 
@@ -66,7 +69,8 @@
     </div>
   </main>
 
-  <!-- Full post, read-only: no vote, comment, edit or delete controls exist on this page. -->
+  <!-- Full post, read-only: no vote, comment, edit or delete controls exist on this page. Staff
+       who may act see a Moderate panel (return to author, hide a comment) in #ex-read-mod. -->
   <div class="ex-modal" id="ex-read-modal" hidden>
     <div class="ex-modal-card" role="dialog" aria-modal="true" aria-labelledby="ex-read-title">
       <button type="button" class="ex-modal-close" id="ex-read-close" aria-label="Close">×</button>
@@ -75,6 +79,7 @@
       <div class="ex-read-body" id="ex-read-body"></div>
       <div class="ex-read-meta" id="ex-read-meta"></div>
       <div class="ex-read-comments" id="ex-read-comments"></div>
+      <div class="ex-read-mod" id="ex-read-mod" hidden></div>
     </div>
   </div>
 

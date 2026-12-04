@@ -7793,6 +7793,9 @@ def api_explore(location_id):
         resident = explore_core.is_resident(viewer_loc, place)
         board = explore_core.read_only_board(conn, viewer, place, resident)
         stats = _explore_stats(conn, place)
+        staff = _explore_staff(conn, viewer, place)
+        announcements_core.ensure_tables(conn)
+        notices = announcements_core.list_for_location(conn, viewer["id"], place["level"], place["id"], limit=5)
     finally:
         conn.close()
     return jsonify({
@@ -7803,7 +7806,125 @@ def api_explore(location_id):
         "resident": resident,
         "board": board,
         "stats": stats,
+        "staff": staff,
+        "notices": [{"id": n["id"], "title": n["title"], "body": n["body"], "at": n["created_at"]} for n in notices],
     })
+
+
+# ---- Staff actions on a visited board (2026-12-04, Search plan step 5, owner decision #8) ----
+# A Mentor anywhere, a Manager inside their area, and a council member inside their council's area
+# (only during their own sign's month) may return a post to its author, hide a comment, publish an
+# official notice and message the place's council. Every action is written to staff_actions.
+# None of these routes can post to the board as a member or cast a vote.
+
+def _explore_staff(conn, viewer, place):
+    """The "staff" block of /api/explore: None for a member with no staff role, so the page shows
+    no staff tools at all."""
+    scope = explore_core.staff_scope(conn, viewer, place)
+    if not scope["can_act"] and not scope["reason"]:
+        return None
+    out = dict(scope, role_label=explore_core.STAFF_ROLE_LABEL.get(scope["role"]))
+    if scope["can_act"]:
+        out["council"] = explore_core.council_heads(conn, place, viewer["id"])
+    return out
+
+
+def _explore_staff_place(location_id):
+    """(conn, viewer, place, scope) for a staff action, or raises the error the route returns."""
+    conn, viewer, _ = _board_user()
+    search_core.ensure_index(conn)
+    if not search_core.index_ready(conn):
+        conn.close()
+        raise ValueError("Places are still loading. Please try again in a minute.")
+    place = explore_core.place_for(conn, location_id)
+    if not place:
+        conn.close()
+        raise LookupError("No place has the Location ID " + location_id)
+    scope = explore_core.staff_scope(conn, viewer, place)
+    if not scope["can_act"]:
+        conn.close()
+        raise PermissionError(scope["reason"] or "Only Mentors, Managers and council members can do this.")
+    return conn, viewer, place, scope
+
+
+@app.route("/api/explore/<path:location_id>/moderate/post", methods=["POST"])
+@login_required
+@_board_error
+def api_explore_return_post(location_id):
+    """Return a post to its author: it leaves the board and shows in the author's returned posts
+    with the reason."""
+    data = request.get_json(silent=True) or {}
+    conn, viewer, place, scope = _explore_staff_place(location_id)
+    try:
+        post_id = int(data.get("post_id") or 0)
+        reason = (data.get("reason") or "").strip()
+        before = board_core.staff_return_post(conn, post_id, place["id"], place["level"], viewer["id"], reason)
+        staff_core.log_action(conn, viewer["id"], scope["role"], "return_post", "board_post", post_id,
+                              location_id=place["id"],
+                              before={"status": before["status"], "score": before["score"], "author_id": before["author_id"],
+                                      "title": before.get("title"), "content": before["content"]},
+                              after={"status": "returned_to_author"}, note=reason)
+    finally:
+        conn.close()
+    return jsonify({"ok": True})
+
+
+@app.route("/api/explore/<path:location_id>/moderate/comment", methods=["POST"])
+@login_required
+@_board_error
+def api_explore_hide_comment(location_id):
+    data = request.get_json(silent=True) or {}
+    conn, viewer, place, scope = _explore_staff_place(location_id)
+    try:
+        comment_id = int(data.get("comment_id") or 0)
+        reason = (data.get("reason") or "").strip()
+        before = board_core.staff_hide_comment(conn, comment_id, place["id"], place["level"], viewer["id"], reason)
+        staff_core.log_action(conn, viewer["id"], scope["role"], "hide_comment", "board_comment", comment_id,
+                              target_ref=f"post {before['post_id']}", location_id=place["id"],
+                              before=before, after={"hidden": True}, note=reason)
+    finally:
+        conn.close()
+    return jsonify({"ok": True})
+
+
+@app.route("/api/explore/<path:location_id>/notice", methods=["POST"])
+@login_required
+@_board_error
+def api_explore_notice(location_id):
+    """An official notice: an announcement for the place, shown to its residents in their
+    dashboard (pinned atop the board, header bell) and on this page to every visitor."""
+    data = request.get_json(silent=True) or {}
+    title = (data.get("title") or "").strip()[:120]
+    body = (data.get("body") or "").strip()
+    if not 5 <= len(body) <= 4000:
+        raise ValueError("Write a notice of 5 to 4000 characters")
+    conn, viewer, place, scope = _explore_staff_place(location_id)
+    try:
+        announcements_core.ensure_tables(conn)
+        notice_id = announcements_core.create(conn, viewer["id"], place["id"], place["level"], title, body)
+        staff_core.log_action(conn, viewer["id"], scope["role"], "publish_notice", "announcement", notice_id,
+                              location_id=place["id"], after={"title": title, "body": body})
+    finally:
+        conn.close()
+    return jsonify({"ok": True, "id": notice_id})
+
+
+@app.route("/api/explore/<path:location_id>/message-council", methods=["POST"])
+@login_required
+@_board_error
+def api_explore_message_council(location_id):
+    """A note to the place's council (Nayak/Nayika). It lands in that place's council inbox, the
+    same queue a Qmail to the council's address lands in."""
+    data = request.get_json(silent=True) or {}
+    conn, viewer, place, scope = _explore_staff_place(location_id)
+    try:
+        msg_id = explore_core.message_council(conn, place, viewer["id"], data.get("subject"), data.get("body"))
+        staff_core.log_action(conn, viewer["id"], scope["role"], "message_council", "council_message", msg_id,
+                              location_id=place["id"],
+                              after={"subject": (data.get("subject") or "").strip()[:150], "body": (data.get("body") or "").strip()})
+    finally:
+        conn.close()
+    return jsonify({"ok": True, "id": msg_id})
 
 
 # ---- Admin member export (2026-10-18) ----

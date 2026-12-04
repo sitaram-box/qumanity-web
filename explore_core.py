@@ -104,3 +104,105 @@ def read_only_board(conn, viewer, place, resident):
                     c.update({"who": PRIVATE_NAME, "user_id": None, "gender": None,
                               "profile_picture_url": None, "private": True})
     return view
+
+
+# ---- staff actions on a visited board (2026-12-04, Search plan step 5, owner decision #8) ----
+# A Mentor anywhere, a Manager inside their area, and a council member inside their council's
+# area may: return a post to its author, hide a comment, publish an official notice, and message
+# the place's council. Never post or vote as a resident: those routes stay resident-only.
+# Council members act only during their own birth sign's month (owner decision #9); viewing is
+# open to everyone all year.
+
+STAFF_ROLE_LABEL = {"mentor": "Mentor", "manager": "Manager", "council": "Council"}
+
+
+def staff_scope(conn, user, place, today=None) -> dict:
+    """{"can_act": bool, "role": "mentor" | "manager" | "council" | None, "reason": str | None,
+    "opens": date-iso | None}. `reason` explains a refusal to someone who holds a staff role."""
+    import datetime as dt
+    import staff_core
+    today = today or dt.date.today()
+    roles = staff_core.roles_for(conn, user, today)
+    if any(r["role"] == "mentor" for r in roles):
+        return {"can_act": True, "role": "mentor", "reason": None, "opens": None}
+    target = place["id"]
+    if place["level"] != "earth":
+        if any(r["role"] == "manager" and staff_core.location_covers(r["location_id"], target) for r in roles):
+            return {"can_act": True, "role": "manager", "reason": None, "opens": None}
+        councils = [r for r in roles if r["role"] == "council" and staff_core.location_covers(r["location_id"], target)]
+        if councils:
+            window = _sign_month(conn, user["id"], today)
+            if window and window[0] <= today <= window[1]:
+                return {"can_act": True, "role": "council", "reason": None, "opens": None}
+            opens = window[0].isoformat() if window else None
+            return {"can_act": False, "role": "council", "opens": opens,
+                    "reason": "Council actions open during your own sign's month" + (f" (from {opens})." if opens else ".")}
+    if roles:
+        return {"can_act": False, "role": None, "opens": None, "reason": "This place is outside the area your role covers."}
+    return {"can_act": False, "role": None, "opens": None, "reason": None}
+
+
+def _sign_month(conn, user_id, today):
+    import election_core
+    row = conn.execute("SELECT sun_sign FROM user_zodiac WHERE user_id = ?", (user_id,)).fetchone()
+    if not row or not row["sun_sign"]:
+        return None
+    try:
+        start, end = election_core._sign_window(row["sun_sign"], today)
+    except Exception:  # noqa: BLE001 -- unknown sign text
+        return None
+    if end < today:  # this year's month is over: the next one is a year on
+        start, end = start.replace(year=start.year + 1), end.replace(year=end.year + 1)
+    return start, end
+
+
+def council_heads(conn, place, viewer_id=None) -> list:
+    """Who a "Message Council" note reaches today: [{title, name}], Nayak/Nayika first. Empty when
+    no council is serving (the message still waits in that place's council inbox)."""
+    import datetime as dt
+    today = dt.date.today().isoformat()
+    heads = []
+    try:
+        if place["level"] == "village":
+            r = conn.execute(
+                """SELECT male_head_user_id, female_head_user_id FROM village_council
+                   WHERE village_id = ? AND leadership_start <= ? AND leadership_end >= ? ORDER BY leadership_start DESC LIMIT 1""",
+                (place["id"], today, today)).fetchone()
+            if r:
+                heads = [("Nayak", r["male_head_user_id"]), ("Nayika", r["female_head_user_id"])]
+        else:
+            r = conn.execute(
+                """SELECT head_user_id FROM qpunch_councils WHERE location_id = ? AND term_start <= ? AND term_end >= ?
+                   ORDER BY term_start DESC LIMIT 1""", (place["id"], today, today)).fetchone()
+            if r and r["head_user_id"]:
+                g = conn.execute("SELECT gender FROM users WHERE id = ?", (r["head_user_id"],)).fetchone()
+                heads = [("Nayak" if g and g["gender"] == "male" else "Nayika", r["head_user_id"])]
+    except Exception:  # noqa: BLE001 -- council tables missing on a fresh DB
+        return []
+    out = []
+    for title, uid in heads:
+        if not uid:
+            continue
+        u = conn.execute("SELECT name, hide_identity FROM users WHERE id = ?", (uid,)).fetchone()
+        if u:
+            hidden = u["hide_identity"] and not social_core.is_family_member(conn, uid, viewer_id)
+            out.append({"title": title, "name": PRIVATE_NAME if hidden else u["name"]})
+    return out
+
+
+def message_council(conn, place, sender_id, subject, body):
+    """Drops a staff note into the place's council inbox (qpunch_queue_messages, the same queue a
+    Qmail to the council's address lands in, read in the Back Office's Council inbox)."""
+    import datetime as dt
+    subject = (subject or "").strip()[:150]
+    body = (body or "").strip()
+    if not 5 <= len(body) <= 4000:
+        raise ValueError("Write a message of 5 to 4000 characters")
+    cur = conn.execute(
+        "INSERT INTO qpunch_queue_messages (level, location_id, sender_id, subject, body, status, created_at) "
+        "VALUES (?, ?, ?, ?, ?, 'open', ?)",
+        (place["level"], place["id"], sender_id, subject or "Message from staff", body,
+         dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")),
+    )
+    conn.commit()
+    return cur.lastrowid

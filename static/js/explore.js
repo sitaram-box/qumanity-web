@@ -2,7 +2,11 @@
  * explore.js -- the /explore/<Location ID> page (2026-12-04, Search plan step 2).
  *
  * Read-only on purpose: this file has no vote, post, comment, edit or delete code at all, and
- * /api/explore/<id> sends every can_* flag as false anyway. It is a separate renderer, not a
+ * /api/explore/<id> sends every can_* flag as false anyway. The one exception is the staff tools
+ * (2026-12-04, Search plan step 5): when data.staff.can_act is true, a Mentor, a Manager in their
+ * area or a council member in their sign's month may return a post to its author, hide a comment,
+ * publish an official notice and message the council. The server checks the same scope again and
+ * logs every action; nothing here can post or vote as a member. It is a separate renderer, not a
  * reuse of board.js, because board.js is wired to the dashboard's own modals and sidebar ids.
  * Post bodies go through window.qmRenderBlockFormattedText (qmail_format.js), which never uses
  * innerHTML for user text.
@@ -44,6 +48,19 @@
     if (s < 3600) return Math.ceil(s / 60) + "m left";
     if (s < 86400) return Math.floor(s / 3600) + "h left";
     return Math.floor(s / 86400) + "d left";
+  }
+  function canAct() { return !!(data && data.staff && data.staff.can_act); }
+  function locationPath() { return locationId.split("/").map(encodeURIComponent).join("/"); }
+  function postJSON(path, payload) {
+    return fetch("/api/explore/" + locationPath() + path, {
+      method: "POST", credentials: "same-origin",
+      headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload)
+    }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (j) {
+        if (!r.ok) throw new Error(j.error || "That did not work. Please try again.");
+        return j;
+      });
+    });
   }
   function avatar(name, gender, url, size) {
     return window.QMAvatar ? window.QMAvatar.render({ name: name, gender: gender, profile_picture_url: url }, size) : el("span");
@@ -155,6 +172,12 @@
       line.appendChild(el("span", "", (p.status === "active" ? "Score " : "Final score ") + fmt(p.score)));
     }
     b.appendChild(line);
+    if (canAct()) {
+      var mod = el("button", "ex-mod-btn", "Moderate");
+      mod.type = "button";
+      mod.addEventListener("click", function (e) { e.stopPropagation(); openRead(p, true); });
+      b.appendChild(mod);
+    }
     b.tabIndex = 0;
     b.setAttribute("role", "button");
     b.addEventListener("click", function () { openRead(p); });
@@ -192,7 +215,7 @@
 
   // ---- full post (read-only) ----
   var modal = $("ex-read-modal");
-  function openRead(p) {
+  function openRead(p, moderate) {
     var author = $("ex-read-author");
     author.innerHTML = "";
     author.appendChild(avatar(p.author, p.author_gender, p.author_profile_picture_url, 36));
@@ -209,6 +232,9 @@
     if (p.post_kind !== "council_update") meta.appendChild(el("div", "", statusText(p) + " · " + (p.status === "active" ? "Score " : "Final score ") + fmt(p.score)));
     if (p.reward) meta.appendChild(el("div", "", "Earned " + count(p.reward.qoins) + " Qoins for " + data.place.name));
     meta.appendChild(el("div", "ex-read-note", "Read only. Voting and comments are for residents."));
+    var modBox = $("ex-read-mod");
+    modBox.innerHTML = "";
+    modBox.hidden = !canAct();
     var comments = $("ex-read-comments");
     comments.innerHTML = "";
     if (p.comments && p.comments.length) {
@@ -216,16 +242,196 @@
       p.comments.forEach(function (c) {
         var row = el("div", "ex-comment");
         row.appendChild(avatar(c.who, c.gender, c.profile_picture_url, 24));
-        var t = el("div");
+        var t = el("div", "ex-comment-text");
         t.appendChild(el("b", c.private ? "ex-private" : "", c.who));
         t.appendChild(el("small", "", " · " + ago(c.at)));
         t.appendChild(el("p", "", c.text));
         row.appendChild(t);
+        if (canAct() && c.id) row.appendChild(hideCommentButton(c, row));
         comments.appendChild(row);
       });
     }
+    if (canAct()) renderModeration(p, modBox);
     modal.hidden = false;
-    $("ex-read-close").focus();
+    if (moderate && canAct()) { modBox.scrollIntoView({ block: "nearest" }); $("ex-mod-reason").focus(); }
+    else $("ex-read-close").focus();
+  }
+
+  // ---- staff: moderation inside the full post ----
+  function reasonBox(id, placeholder) {
+    var t = el("textarea", "ex-input");
+    t.id = id;
+    t.rows = 2;
+    t.maxLength = 500;
+    t.placeholder = placeholder;
+    return t;
+  }
+
+  function renderModeration(p, box) {
+    box.appendChild(el("p", "ex-section", "Moderate · " + data.staff.role_label));
+    box.appendChild(el("p", "ex-mod-help", "Returning a post takes it off this board for everyone. Its author sees it in their returned posts, with your reason. This is recorded in the staff log."));
+    box.appendChild(reasonBox("ex-mod-reason", "Reason the author will see (5 to 500 characters)"));
+    var row = el("div", "ex-form-actions");
+    var btn = el("button", "qm-btn ex-danger", "Return post to its author");
+    btn.type = "button";
+    var msg = el("span", "ex-form-msg");
+    btn.addEventListener("click", function () {
+      var reason = $("ex-mod-reason").value.trim();
+      if (reason.length < 5) { msg.textContent = "Give a reason of at least 5 characters."; return; }
+      btn.disabled = true;
+      postJSON("/moderate/post", { post_id: p.id, reason: reason }).then(function () {
+        closeRead();
+        flash("Post returned to its author.");
+        load();
+      }).catch(function (e) { msg.textContent = e.message; btn.disabled = false; });
+    });
+    row.appendChild(btn);
+    row.appendChild(msg);
+    box.appendChild(row);
+  }
+
+  function hideCommentButton(c, row) {
+    var b = el("button", "ex-link-btn", "Hide");
+    b.type = "button";
+    b.title = "Hide this comment";
+    b.addEventListener("click", function () {
+      if (row.querySelector(".ex-hide-form")) return;
+      var f = el("div", "ex-hide-form");
+      var t = reasonBox("", "Why hide this comment? (5 to 500 characters)");
+      var ok = el("button", "qm-btn ex-danger", "Hide comment");
+      ok.type = "button";
+      var msg = el("span", "ex-form-msg");
+      ok.addEventListener("click", function () {
+        var reason = t.value.trim();
+        if (reason.length < 5) { msg.textContent = "Give a reason of at least 5 characters."; return; }
+        ok.disabled = true;
+        postJSON("/moderate/comment", { comment_id: c.id, reason: reason }).then(function () {
+          row.remove();
+          flash("Comment hidden.");
+          load();
+        }).catch(function (e) { msg.textContent = e.message; ok.disabled = false; });
+      });
+      f.appendChild(t);
+      var actions = el("div", "ex-form-actions");
+      actions.appendChild(ok);
+      actions.appendChild(msg);
+      f.appendChild(actions);
+      row.querySelector(".ex-comment-text").appendChild(f);
+      t.focus();
+    });
+    return b;
+  }
+
+  // ---- staff: tools bar (notice, council) and the official notices list ----
+  function flash(text) {
+    var f = $("ex-flash");
+    if (!f) { f = el("div", "ex-flash"); f.id = "ex-flash"; f.setAttribute("role", "status"); document.body.appendChild(f); }
+    f.textContent = text;
+    f.classList.add("is-on");
+    clearTimeout(flash.t);
+    flash.t = setTimeout(function () { f.classList.remove("is-on"); }, 3500);
+  }
+
+  function input(id, placeholder, max) {
+    var i = el("input", "ex-input");
+    i.id = id;
+    i.type = "text";
+    i.maxLength = max;
+    i.placeholder = placeholder;
+    return i;
+  }
+
+  function composeForm(kind) {
+    var f = el("div", "ex-compose");
+    var council = kind === "council";
+    if (council) {
+      var heads = data.staff.council || [];
+      f.appendChild(el("p", "ex-compose-to", heads.length
+        ? "To: " + heads.map(function (h) { return h.title + " " + h.name; }).join(", ") + " (" + data.place.name + " council)"
+        : "No council is serving in " + data.place.name + " right now. Your message will wait in its council inbox."));
+    } else {
+      f.appendChild(el("p", "ex-compose-to", "Shown to everyone in " + data.place.name + " as an official notice. Residents also see it on their dashboard."));
+    }
+    var title = input(council ? "ex-council-subject" : "ex-notice-title", council ? "Subject (optional)" : "Title (optional)", council ? 150 : 120);
+    var text = el("textarea", "ex-input");
+    text.rows = 4;
+    text.maxLength = 4000;
+    text.placeholder = council ? "Your message to the council (5 to 4000 characters)" : "The notice (5 to 4000 characters)";
+    f.appendChild(title);
+    f.appendChild(text);
+    var actions = el("div", "ex-form-actions");
+    var send = el("button", "qm-btn qm-btn-primary", council ? "Send to council" : "Publish notice");
+    send.type = "button";
+    var cancel = el("button", "qm-btn qm-btn-ghost", "Cancel");
+    cancel.type = "button";
+    var msg = el("span", "ex-form-msg");
+    cancel.addEventListener("click", function () { f.remove(); });
+    send.addEventListener("click", function () {
+      var body = text.value.trim();
+      if (body.length < 5) { msg.textContent = "Write at least 5 characters."; return; }
+      send.disabled = true;
+      var payload = council ? { subject: title.value.trim(), body: body } : { title: title.value.trim(), body: body };
+      postJSON(council ? "/message-council" : "/notice", payload).then(function () {
+        f.remove();
+        flash(council ? "Message sent to the council." : "Official notice published.");
+        if (!council) load();
+      }).catch(function (e) { msg.textContent = e.message; send.disabled = false; });
+    });
+    actions.appendChild(send);
+    actions.appendChild(cancel);
+    actions.appendChild(msg);
+    f.appendChild(actions);
+    setTimeout(function () { text.focus(); }, 0);
+    return f;
+  }
+
+  function renderStaff() {
+    var bar = $("ex-staff");
+    var s = data.staff;
+    bar.innerHTML = "";
+    bar.hidden = !s;
+    if (!s) return;
+    if (!s.can_act) {
+      bar.className = "ex-staff is-locked";
+      bar.appendChild(el("p", "ex-staff-note", "Staff tools: " + s.reason));
+      return;
+    }
+    bar.className = "ex-staff";
+    var head = el("div", "ex-staff-head");
+    head.appendChild(el("span", "ex-staff-label", "Staff tools · " + s.role_label));
+    var actions = el("div", "ex-staff-actions");
+    [["notice", "📣 Publish Official Notice"], ["council", "✉️ Message Council"]].forEach(function (a) {
+      var b = el("button", "qm-btn qm-btn-ghost ex-staff-btn", a[1]);
+      b.type = "button";
+      b.setAttribute("data-staff", a[0]);
+      b.addEventListener("click", function () {
+        var open = bar.querySelector(".ex-compose");
+        var same = open && open.getAttribute("data-kind") === a[0];
+        if (open) open.remove();
+        if (same) return;
+        var f = composeForm(a[0]);
+        f.setAttribute("data-kind", a[0]);
+        bar.appendChild(f);
+      });
+      actions.appendChild(b);
+    });
+    head.appendChild(actions);
+    bar.appendChild(head);
+    bar.appendChild(el("p", "ex-staff-note", "You can moderate, publish notices and message the council here. Posting and voting stay with residents. Every action is recorded in the staff log."));
+  }
+
+  function renderNotices() {
+    var box = $("ex-notices");
+    var list = data.notices || [];
+    box.innerHTML = "";
+    box.hidden = !list.length;
+    list.forEach(function (n) {
+      var item = el("div", "ex-notice");
+      item.appendChild(el("span", "ex-notice-tag", "📣 Official notice · " + ago(n.at)));
+      if (n.title) item.appendChild(el("b", "ex-notice-title", n.title));
+      item.appendChild(el("p", "ex-notice-body", n.body));
+      box.appendChild(item);
+    });
   }
   function closeRead() { modal.hidden = true; }
   $("ex-read-close").addEventListener("click", closeRead);
@@ -280,7 +486,7 @@
   }
 
   function load() {
-    fetch("/api/explore/" + locationId.split("/").map(encodeURIComponent).join("/"), { credentials: "same-origin" })
+    fetch("/api/explore/" + locationPath(), { credentials: "same-origin" })
       .then(function (r) { return r.json().then(function (j) { return { status: r.status, body: j }; }); })
       .then(function (res) {
         if (res.status !== 200) { showError(res.body.error || "This place could not be opened.", res.body.warming_up); return; }
@@ -291,6 +497,8 @@
         renderCrumbs();
         renderPlace();
         renderLevels();
+        renderStaff();
+        renderNotices();
         renderBoard();
         renderStats();
       })
