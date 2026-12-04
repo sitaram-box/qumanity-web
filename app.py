@@ -62,6 +62,7 @@ import admin_queries_core
 import q_card_core
 import reports_core
 import search_core
+import explore_core
 import qplay_core
 import board_core
 import case_core
@@ -8016,6 +8017,93 @@ def api_search():
     finally:
         conn.close()
     return jsonify(result)
+
+
+# ---- /explore/<Location ID> (2026-12-04, Search plan step 2) ----
+# Any signed-in member can open any place read-only: its Collective Board, its level chain and its
+# statistics. Board privacy and the read-only flags live in explore_core.py.
+
+@app.route("/explore")
+@login_required
+def explore_home():
+    """No place named: open the viewer's own village (or the deepest level they have)."""
+    conn = get_db()
+    try:
+        viewer = _current_user_row(conn)
+    finally:
+        conn.close()
+    loc = json.loads(viewer["present_location_json"] or "{}")
+    for level in board_core.LEVELS[:-1]:
+        node = loc.get(level) or {}
+        if node.get("id"):
+            return redirect(url_for("explore_page", location_id=node["id"]))
+    return redirect(url_for("explore_page", location_id="EARTH"))
+
+
+@app.route("/explore/<path:location_id>")
+@login_required
+def explore_page(location_id):
+    """The page shell. The place itself is loaded by static/js/explore.js from /api/explore/<id>,
+    so the page still opens while the search index is warming up after a deploy."""
+    conn = get_db()
+    try:
+        search_core.ensure_index(conn)
+        place = explore_core.place_for(conn, location_id) if search_core.index_ready(conn) else None
+    finally:
+        conn.close()
+    if place and place["id"] != location_id:
+        return redirect(url_for("explore_page", location_id=place["id"]))  # e.g. typed lower-case
+    return render_template("explore.html", location_id=location_id,
+                           place_name=place["name"] if place else location_id)
+
+
+def _explore_stats(conn, place):
+    """The place's member statistics, by PRESENT location (the people who live there), with the
+    same <5 rule as everywhere else. /api/home/stats can't serve this: it only knows the homepage's
+    four birth-location scopes (India, Sub-continent, Asia, Earth)."""
+    if place["level"] == "earth":
+        rows = conn.execute(
+            """SELECT u.gender, u.dob, z.sun_sign, z.sun_element
+               FROM users u JOIN user_zodiac z ON z.user_id = u.id
+               WHERE u.is_demo = 0 AND u.is_removed = 0"""
+        ).fetchall()
+        stats = _suppress_registered_user_stats(elemental_core.registered_user_stats_from_rows(rows))
+    else:
+        stats = _location_stats_payload(conn, place["level"], place["id"], "present")
+    keep = ("total_humans", "gender", "age_bands", "elements", "karma_total")
+    return {k: stats[k] for k in keep if k in stats}
+
+
+@app.route("/api/explore/<path:location_id>")
+@login_required
+@_board_error
+def api_explore(location_id):
+    """{place, breadcrumb, tab, resident, board, stats} for one Location ID. Read-only for
+    everyone: every can_post/can_vote/can_comment flag is False. A visitor (not living there)
+    sees hidden members as "Private member" and member counts of 1-4 as "<5"."""
+    conn, viewer, viewer_loc = _board_user()
+    try:
+        search_core.ensure_index(conn)
+        if not search_core.index_ready(conn):
+            return jsonify({"error": "Places are still loading. Please try again in a minute.",
+                            "warming_up": True}), 503
+        place = explore_core.place_for(conn, location_id)
+        if not place:
+            return jsonify({"error": "No place has the Location ID " + location_id}), 404
+        resident = explore_core.is_resident(viewer_loc, place)
+        board = explore_core.read_only_board(conn, viewer, place, resident)
+        stats = _explore_stats(conn, place)
+    finally:
+        conn.close()
+    return jsonify({
+        "place": {"id": place["id"], "level": place["level"], "name": place["name"],
+                  "label": board_core.LEVEL_LABEL[place["level"]]},
+        "breadcrumb": explore_core.breadcrumb(place),
+        "tab": explore_core.tab_of(place["level"]),
+        "resident": resident,
+        "board": board,
+        "stats": stats,
+    })
 
 
 # ---- Admin member export (2026-10-18) ----

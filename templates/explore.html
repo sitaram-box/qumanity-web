@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{ place_name }} — Qumanity Explore</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/cosmic.css') }}" />
+  <link rel="stylesheet" href="{{ static_versioned('css/explore.css') }}" />
+  <link rel="icon" type="image/svg+xml" href="{{ static_versioned('images/logo-qumanity-icon.svg') }}" />
+</head>
+<!-- /explore/<Location ID> (2026-12-04, Search plan step 2): any place's Collective Board,
+     read-only, with its level chain and statistics. Everything below is filled by explore.js
+     from GET /api/explore/<id>; nothing on this page can post, vote or comment. -->
+<body class="qm-cosmic-dashboard ex-body" data-location-id="{{ location_id }}">
+  <header class="ex-header">
+    <a href="{{ url_for('dashboard') }}" class="ex-brand" title="Back to Dashboard">
+      <img src="{{ static_versioned('images/logo-qumanity-icon.svg') }}" alt="" width="32" height="32" />
+      <span>Explore</span>
+    </a>
+    <nav class="ex-header-actions">
+      <a href="{{ url_for('dashboard') }}" class="qm-btn qm-btn-ghost">Dashboard</a>
+    </nav>
+  </header>
+
+  <main class="ex-shell">
+    <nav class="ex-crumbs" id="ex-crumbs" aria-label="Where this place is"></nav>
+
+    <section class="ex-place" aria-live="polite">
+      <div class="ex-place-head">
+        <div>
+          <p class="ex-place-level" id="ex-place-level"></p>
+          <h1 class="ex-place-name" id="ex-place-name">{{ place_name }}</h1>
+          <p class="ex-place-id" id="ex-place-id"></p>
+        </div>
+        <div class="ex-place-counts" id="ex-place-counts"></div>
+      </div>
+
+      <div class="ex-tabs" role="tablist" aria-label="Public or Global levels">
+        <button type="button" class="ex-tab" role="tab" data-tab="public" id="ex-tab-public">Public</button>
+        <button type="button" class="ex-tab" role="tab" data-tab="global" id="ex-tab-global">Global</button>
+      </div>
+      <div class="ex-levels" id="ex-levels" role="tabpanel"></div>
+    </section>
+
+    <p class="ex-banner" id="ex-banner" hidden></p>
+    <p class="ex-loading" id="ex-loading">Loading…</p>
+
+    <div class="ex-grid" id="ex-grid" hidden>
+      <section class="ex-board" aria-label="Collective Board">
+        <div class="ex-board-head">
+          <h2 class="ex-board-title" id="ex-board-title">Collective Board</h2>
+          <button type="button" class="qm-btn qm-btn-ghost ex-toggle" id="ex-toggle"></button>
+        </div>
+        <div class="bd-feed ex-feed" id="ex-feed"></div>
+      </section>
+
+      <aside class="ex-stats" aria-label="Statistics">
+        <h2 class="ex-stats-title">Statistics</h2>
+        <p class="ex-stats-note">People who live here now. Counts under 5 show as “&lt;5”.</p>
+        <div id="ex-stats-body"></div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Full post, read-only: no vote, comment, edit or delete controls exist on this page. -->
+  <div class="ex-modal" id="ex-read-modal" hidden>
+    <div class="ex-modal-card" role="dialog" aria-modal="true" aria-labelledby="ex-read-title">
+      <button type="button" class="ex-modal-close" id="ex-read-close" aria-label="Close">×</button>
+      <div class="ex-read-author" id="ex-read-author"></div>
+      <h3 class="ex-read-title" id="ex-read-title"></h3>
+      <div class="ex-read-body" id="ex-read-body"></div>
+      <div class="ex-read-meta" id="ex-read-meta"></div>
+      <div class="ex-read-comments" id="ex-read-comments"></div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/avatar.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/qmail_format.js') }}"></script>
+  <script src="{{ static_versioned('js/explore.js') }}"></script>
+</body>
+</html>
