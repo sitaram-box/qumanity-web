@@ -1,9 +1,9 @@
 """Verifies election_test_scheduler.daily_tick() end to end: nomination week picks candidates,
 voting week casts votes from both demo pools (the 50-account board-test naming convention and the
 500-account election-pilot naming convention -- functionally identical to election_core, which
-scopes only on village + sun sign, never is_demo or name, but kept visibly distinct here so the
-test demonstrates both), a second tick never double-votes, and a closed cycle is left untouched by
-further ticks.
+scopes on village + sun sign + is_demo = 1 / is_removed = 0 (never name), but kept visibly distinct
+here so the test demonstrates both), a second tick never double-votes, and a closed cycle is left
+untouched by further ticks. Real members are covered by tests/test_election_auto_vote_real_members.py.
 
 Standalone script, same convention as tests/test_post_kinds.py: no test framework (none installed
 in this project), a throwaway DB built from the real migration pipeline, PASS/FAIL printing, exit

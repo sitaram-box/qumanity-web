@@ -9053,7 +9053,8 @@ def api_election_summary():
 @app.route("/api/admin/election/auto-nominate", methods=["POST"])
 @login_required
 def api_admin_election_auto_nominate():
-    """Week 1 automation: randomly choose 3 eligible men and 3 eligible women of this month's sign."""
+    """Week 1 automation: randomly choose 3 eligible men and 3 eligible women of this month's sign.
+    Demo accounts only (is_demo = 1, is_removed = 0); real members are never picked."""
     if not _is_admin():
         return jsonify({"error": "Admin only"}), 403
     conn = get_db()
@@ -9068,7 +9069,9 @@ def api_admin_election_auto_nominate():
 @app.route("/api/admin/election/auto-vote", methods=["POST"])
 @login_required
 def api_admin_election_auto_vote():
-    """Weeks 2-3 automation: eligible members of this month's sign who haven't voted vote at random."""
+    """Weeks 2-3 automation: eligible demo accounts of this month's sign who haven't voted vote at
+    random, for demo candidates only. Real members are never voted for or on behalf of, and these
+    simulated votes never unlock Qoins."""
     if not _is_admin():
         return jsonify({"error": "Admin only"}), 403
     conn = get_db()
@@ -9964,7 +9967,11 @@ test_cycle_scheduler.init_scheduler(app)
 # Q-Punch council election automation for the pilot village (2026-10-27): a THIRD, independent
 # BackgroundScheduler instance -- see election_test_scheduler.py's own docstring for why this is
 # a daily tick, not a calendar cron like test_cycle_scheduler's above.
-election_test_scheduler.init_scheduler(app)
+# DISABLED 2026-12-04 (owner decision): the 03:00 IST tick cast votes and nominations for REAL
+# members of the pilot village. Elections are driven only by members voting by their own hand.
+# Do not re-enable. daily_tick() stays importable for the admin-only /api/admin/election-test/tick
+# route, and auto_nominate()/auto_vote() now refuse anyone who isn't an active demo account.
+# election_test_scheduler.init_scheduler(app)
 
 # Crowdsourced Location System MVP (2026-11): a FOURTH, independent BackgroundScheduler instance
 # -- the periodic half of Phase E's hybrid activation engine (see

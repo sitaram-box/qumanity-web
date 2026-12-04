@@ -630,7 +630,8 @@ def candidates_for_cycle(conn, cycle_id: int) -> dict:
 
 
 def cast_vote(conn, user_row, candidate_user_id: int, gender: str, today: dt.date | None = None,
-              level: str = "village", location_id: str | None = None, element: str | None = None) -> None:
+              level: str = "village", location_id: str | None = None, element: str | None = None,
+              simulated: bool = False) -> None:
     """level/location_id/element (2026-11-16, Q-Punch cascade Phase 3): level='village' (the
     default) is exactly the original village vote, unchanged -- every existing caller that never
     passes these three keywords is unaffected. level='tehsil'..'earth' casts a Lower House seat
@@ -641,7 +642,11 @@ def cast_vote(conn, user_row, candidate_user_id: int, gender: str, today: dt.dat
     ever needed to allow 2. The wallet-share-unlock reward below is deliberately NOT extended to
     cascade voting -- it's specifically "a resident's first-ever vote in the village pilot"
     (wallet_core.unlock_user_share()'s own contract), and the brief doesn't ask for a second,
-    separate reward trigger here."""
+    separate reward trigger here.
+
+    simulated (2026-12-04, election auto-vote fix): True only when auto_vote() casts the vote on a
+    demo account's behalf. A simulated vote is recorded exactly like any other, but it NEVER calls
+    wallet_core.unlock_user_share() -- Qoins unlock only when a member votes by their own hand."""
     if level != "village":
         if not location_id or not element:
             raise ValueError("location_id and element are required for a non-village vote")
@@ -714,7 +719,7 @@ def cast_vote(conn, user_row, candidate_user_id: int, gender: str, today: dt.dat
     )
     conn.commit()
 
-    if is_first_vote_ever:
+    if is_first_vote_ever and not simulated:
         wallet_core.unlock_user_share(conn, user_row["id"])
 
 
@@ -1836,9 +1841,23 @@ _FORM_CHANGES = ["Monthly open meetings in the park.", "A helpline for elders.",
                  "Better street lights and CCTV.", "Skill classes for youth."]
 
 
+# Simulation pool (2026-12-04): auto_nominate()/auto_vote() -- and the admin routes and the
+# election_test_scheduler tick that call them -- may only ever act for accounts explicitly flagged
+# as demo (is_demo = 1) and still active (is_removed = 0). Real members are never nominated, never
+# voted for and never voted on behalf of by a script; they only ever take part by their own hand.
+_SIMULATION_POOL_SQL = ("SELECT u.* FROM users u JOIN user_zodiac z ON z.user_id = u.id "
+                        "WHERE json_extract(u.present_location_json, '$.village.id') = ? AND z.sun_sign = ? "
+                        "AND u.is_demo = 1 AND u.is_removed = 0")
+
+
+def _is_simulation_account(user_row) -> bool:
+    return bool(user_row["is_demo"]) and not bool(user_row["is_removed"])
+
+
 def auto_nominate(conn, village_id: str, per_gender: int = CANDIDATES_PER_GENDER, rng=None, today: dt.date | None = None) -> dict:
     """Week 1: randomly choose `per_gender` eligible men and women of this month's sign as candidates
-    (approved at once). Idempotent: tops up to `per_gender` per gender, never adds more."""
+    (approved at once). Idempotent: tops up to `per_gender` per gender, never adds more.
+    Demo accounts only (is_demo = 1, is_removed = 0) -- a real member is never nominated by a script."""
     import random
     rng = rng or random.Random()
     ensure_council_columns(conn)
@@ -1847,14 +1866,13 @@ def auto_nominate(conn, village_id: str, per_gender: int = CANDIDATES_PER_GENDER
     if cycle["status"] != "nomination":
         raise ValueError("Candidates are chosen in week 1 (nomination) only.")
     picked = {"male": [], "female": []}
-    rows = conn.execute("SELECT u.* FROM users u JOIN user_zodiac z ON z.user_id = u.id "
-                        "WHERE json_extract(u.present_location_json, '$.village.id') = ? AND z.sun_sign = ?",
-                        (village_id, cycle["zodiac_sign"])).fetchall()
+    rows = conn.execute(_SIMULATION_POOL_SQL, (village_id, cycle["zodiac_sign"])).fetchall()
     for gender in ("male", "female"):
         have = conn.execute("SELECT COUNT(*) FROM election_candidates WHERE election_cycle_id = ? AND gender = ?",
                             (cycle["id"], gender)).fetchone()[0]
         already = {r["user_id"] for r in conn.execute("SELECT user_id FROM election_candidates WHERE election_cycle_id = ?", (cycle["id"],))}
-        pool = [u for u in rows if (u["gender"] or "").lower() == gender and u["id"] not in already and nomination_eligible(conn, u, cycle)[0]]
+        pool = [u for u in rows if _is_simulation_account(u) and (u["gender"] or "").lower() == gender
+                and u["id"] not in already and nomination_eligible(conn, u, cycle)[0]]
         rng.shuffle(pool)
         for u in pool[: max(0, per_gender - have)]:
             conn.execute(
@@ -1872,26 +1890,32 @@ def auto_nominate(conn, village_id: str, per_gender: int = CANDIDATES_PER_GENDER
 def auto_vote(conn, village_id: str, rng=None, today: dt.date | None = None, turnout: float = 1.0) -> dict:
     """Weeks 2-3: every eligible member of this month's sign who hasn't voted picks one candidate of
     their gender at random (`turnout` = share of eligible members who vote). Goes through cast_vote,
-    so every rule is enforced exactly as for a real voter."""
+    so every rule is enforced exactly as for a real voter.
+
+    Demo accounts only, on both sides (2026-12-04): only is_demo = 1, is_removed = 0 accounts vote,
+    and they only vote for candidates who are demo accounts themselves, so a simulated vote can never
+    change a real candidate's tally. Votes are cast with simulated=True, so they never unlock Qoins."""
     import random
     rng = rng or random.Random()
     today = today or dt.date.today()
     cycle = current_cycle_for_village(conn, village_id, today)
     if cycle["status"] != "voting":
         raise ValueError("Automated voting runs in weeks 2-3 (voting) only.")
-    cands = candidates_for_cycle(conn, cycle["id"])
+    demo_candidate_ids = {r["id"] for r in conn.execute(
+        "SELECT u.id FROM election_candidates ec JOIN users u ON u.id = ec.user_id "
+        "WHERE ec.election_cycle_id = ? AND u.is_demo = 1 AND u.is_removed = 0", (cycle["id"],))}
+    cands = {g: [c for c in lst if c["user_id"] in demo_candidate_ids]
+             for g, lst in candidates_for_cycle(conn, cycle["id"]).items()}
     cast = {"male": 0, "female": 0, "skipped": 0}
-    rows = conn.execute("SELECT u.* FROM users u JOIN user_zodiac z ON z.user_id = u.id "
-                        "WHERE json_extract(u.present_location_json, '$.village.id') = ? AND z.sun_sign = ?",
-                        (village_id, cycle["zodiac_sign"])).fetchall()
+    rows = conn.execute(_SIMULATION_POOL_SQL, (village_id, cycle["zodiac_sign"])).fetchall()
     for u in rows:
         gender = (u["gender"] or "").lower()
-        if gender not in ("male", "female") or not cands.get(gender) or rng.random() > turnout:
+        if not _is_simulation_account(u) or gender not in ("male", "female") or not cands.get(gender) or rng.random() > turnout:
             cast["skipped"] += 1
             continue
         choice = rng.choice(cands[gender])
         try:
-            cast_vote(conn, u, choice["user_id"], gender, today)
+            cast_vote(conn, u, choice["user_id"], gender, today, simulated=True)
             cast[gender] += 1
         except ValueError:
             cast["skipped"] += 1

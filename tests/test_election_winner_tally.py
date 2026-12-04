@@ -96,6 +96,10 @@ def register_resident(gender, dob="1990-10-01"):
     # karma to remain auto_nominate()-eligible exactly as before this rule existed.
     conn = dbmod.get_db()
     karma_core.add_individual_karma(conn, user_id, "noncommercial", E.MIN_CANDIDATE_KARMA, "test fixture: candidacy karma threshold")
+    # 2026-12-04: auto_nominate()/auto_vote() now only ever act for demo accounts (is_demo = 1),
+    # never real members -- these fixtures stand in for the seeded demo voters, so flag them.
+    conn.execute("UPDATE users SET is_demo = 1 WHERE id = ?", (user_id,))
+    conn.commit()
     conn.close()
     return user_id
 
