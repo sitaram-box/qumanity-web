@@ -106,7 +106,9 @@ hi = load("static", "locales", "hi.json")
 ta = load("static", "locales", "ta.json")
 check("existing translations are untouched", hi["tab_global"] == "वैश्विक" and ta["logout"] == "வெளியேறு")
 check("a split-off key keeps the translation it showed before (sign_out from logout)", hi["sign_out"] == hi["logout"])
-check("new keys start in English", hi["reg_assist_banner"] == EN["reg_assist_banner"])
+# Since the Hindi pass, reg_assist_banner is translated; a key still in "todo" (here a brand
+# name that stays Latin) keeps showing its English.
+check("untranslated keys show their English", hi["dash.page.q_punch"] == EN["dash.page.q_punch"])
 
 print("Tools")
 run = subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "i18n_extract.py"), "--check"], capture_output=True, text=True)
