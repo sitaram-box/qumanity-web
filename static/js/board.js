@@ -52,9 +52,10 @@
   // this block is the live-tab half of the fix, independent of where that post itself sits.
   function emptyPromptBlock(prompt) {
     var box = el("div", "bd-empty-prompt");
-    box.appendChild(el("p", "bd-empty-prompt-headline", "🌱 " + prompt.headline));
-    box.appendChild(el("p", "bd-empty-prompt-body", prompt.body));
-    box.appendChild(el("p", "bd-empty-prompt-cta", prompt.cta));
+    // The server sends English (the phone app shows it as is); the page shows the catalog's words.
+    box.appendChild(el("p", "bd-empty-prompt-headline", "🌱 " + T("board.empty.headline", "This village hasn't spoken yet.")));
+    box.appendChild(el("p", "bd-empty-prompt-body", T("board.empty.body", "“Every voice starts somewhere. Yours could be the first.” — The Founder")));
+    box.appendChild(el("p", "bd-empty-prompt-cta", T("board.empty.cta", "Be the first to propose a change in your village")));
     return box;
   }
 

@@ -153,7 +153,17 @@
   var dobMonthSelect = document.getElementById("field-dob-month");
   var dobYearSelect = document.getElementById("field-dob-year");
   var dobHidden = document.getElementById("field-dob");
-  var MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  // Month names in the page's language (localization Step 7), redrawn on a switch.
+  function monthNames() {
+    return [t("reg_month_1", "January"), t("reg_month_2", "February"), t("reg_month_3", "March"), t("reg_month_4", "April"),
+      t("reg_month_5", "May"), t("reg_month_6", "June"), t("reg_month_7", "July"), t("reg_month_8", "August"),
+      t("reg_month_9", "September"), t("reg_month_10", "October"), t("reg_month_11", "November"), t("reg_month_12", "December")];
+  }
+  var MONTH_NAMES = monthNames();
+  document.addEventListener("qm-lang", function () {
+    var names = monthNames();
+    Array.prototype.forEach.call(dobMonthSelect.options, function (o) { if (o.value) o.textContent = names[Number(o.value) - 1]; });
+  });
   var todayISO = new Date().toISOString().slice(0, 10);
   var currentYear = new Date().getFullYear();
 

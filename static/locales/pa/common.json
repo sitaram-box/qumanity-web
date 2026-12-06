@@ -1,5 +1,6 @@
 {
   "account_id": "ਖਾਤਾ ਆਈਡੀ",
+  "common.language": "Language",
   "login": "ਲਾਗਇਨ",
   "signin.failed": "Sign-in failed. Please try again.",
   "signin.invalid": "Invalid Private ID or PIN",

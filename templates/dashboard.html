@@ -1254,7 +1254,7 @@
       <h3 data-i18n="dash.qm_stats_modal_request_j.request_to_join" id="qm-request-join-title">🤝 Request to Join</h3>
       <p class="pv-hint" id="qm-request-join-location"></p>
       <label class="qm-field"><span data-i18n="dash.qm_request_join_modal.reason_for_requesting_access">Reason for requesting access</span>
-        <textarea id="qm-request-join-reason" rows="3" maxlength="500" placeholder="e.g. I work virtually in this village and need to coordinate with the council."></textarea>
+        <textarea data-i18n-attr="placeholder:dash.qm_request_join_modal.reason_placeholder" id="qm-request-join-reason" rows="3" maxlength="500" placeholder="e.g. I work virtually in this village and need to coordinate with the council."></textarea>
       </label>
       <div class="qm-confirm-actions">
         <button data-i18n="dash.qm_request_join_modal.cancel" type="button" class="qm-btn qm-btn-ghost" data-close>Cancel</button>
@@ -1426,7 +1426,7 @@
         <button data-i18n-attr="aria-label:dash.rating_stars.5_stars" type="button" class="qm-star" data-value="5" aria-label="5 stars">★</button>
       </div>
       <label class="qm-field"><span data-i18n="dash.rating_modal.tell_us_more_optional">Tell us more (optional)</span>
-        <textarea id="rating-review-text" maxlength="500" rows="3" placeholder="What's working, what isn't…"></textarea>
+        <textarea data-i18n-attr="placeholder:dash.rating_modal.review_placeholder" id="rating-review-text" maxlength="500" rows="3" placeholder="What's working, what isn't…"></textarea>
       </label>
       <div class="qm-confirm-actions" style="margin-top:14px;">
         <button data-i18n="dash.rating_modal.skip" type="button" class="qm-btn qm-btn-ghost" id="rating-skip-btn">Skip</button>
@@ -1595,7 +1595,7 @@
       <h3 data-i18n="dash.contact_agent_modal.service_request" id="contact-agent-title">📋 Service Request</h3>
       <form id="contact-agent-form">
         <label data-i18n="dash.contact_agent_form.describe_your_demand_or_issue" class="ca-label" for="contact-agent-subject">Describe your demand or issue</label>
-        <textarea id="contact-agent-subject" class="ca-textarea" rows="4" maxlength="500" required
+        <textarea data-i18n-attr="placeholder:dash.contact_agent_form.subject_placeholder" id="contact-agent-subject" class="ca-textarea" rows="4" maxlength="500" required
           placeholder="e.g. I need a plumber to fix a leak, or my ration hasn't arrived this month"></textarea>
         <!-- 2026-12-02: the Commerce/Service Request choice is gone -- a member shouldn't have to
              classify their own request; board.js's submit handler now sends case_type
@@ -1620,7 +1620,7 @@
     var QM_PREFERRED_LANG = {{ lang | tojson }};
     var QM_USER_ID = {{ session.user_id | tojson }};
   </script>
-  {% with i18n_areas="common dash explore board" %}{% include "partials/_i18n.html" %}{% endwith %}
+  {% with i18n_areas="common dash explore board family chat" %}{% include "partials/_i18n.html" %}{% endwith %}
   <script src="{{ url_for('static', filename='js/avatar.js') }}"></script>
   <script src="{{ url_for('static', filename='js/qmail_format.js') }}"></script>
   <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>

@@ -3553,6 +3553,7 @@ def api_election_history():
             "party": election_core.get_party_history(conn, session["user_id"], country_code),
             "qpunch": election_core.qpunch_history(conn, session["user_id"]),
             "parties": election_core.parties_for_country(country_code),
+            "country": country_code,   # additive (localization Step 7): the page names India's parties per language
         })
     finally:
         conn.close()

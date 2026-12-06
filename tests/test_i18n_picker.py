@@ -96,7 +96,7 @@ check("dashboard menu: only English and Odia, even with an old daily language", 
 # A new member's dashboard opens in the mother tongue (owner decision D3, set at registration since Step 4).
 check("the dashboard opens in Odia and the button shows its name", re.search(r'<span class="qm-lang-current">ଓଡ଼ିଆ</span>', dash))
 check("the dashboard tells the loader the member is signed in, with its text areas",
-      re.search(r'data-areas="common dash explore board"[^>]*data-signed-in="true"', dash))
+      re.search(r'data-areas="common dash explore board family chat"[^>]*data-signed-in="true"', dash))
 check("the daily-use language control is gone from the Private tab", 'id="daily-lang"' not in dash)
 api = client.get("/api/user/languages").get_json()
 check("GET: two languages, English first; current is the mother tongue", [l["code"] for l in api["languages"]] == ["en", "or"] and api["current"] == "or")

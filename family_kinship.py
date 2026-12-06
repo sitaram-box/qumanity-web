@@ -246,9 +246,12 @@ def _path_key(path):
 class Kinship:
     """Result of one walk for one viewer. Build with kinship_for(conn, viewer_user_id)."""
 
-    def __init__(self, conn, viewer_user_id):
+    def __init__(self, conn, viewer_user_id, lang=None):
         self.conn = conn
         self.viewer_user_id = viewer_user_id
+        # Names come out in this language (localization Step 7): the request's own language when
+        # built inside a request, English otherwise. English uses the labels below unchanged.
+        self.lang = lang or _request_lang()
         self.g = _Graph(conn)
         row = conn.execute("SELECT id FROM family_nodes WHERE claimed_user_id = ?", (viewer_user_id,)).fetchone()
         self.self_node = row["id"] if row else None
@@ -369,7 +372,12 @@ class Kinship:
 
     def person_label(self, node_id):
         rel = self.relation(node_id)
-        return rel["label"] if rel else None
+        if not rel:
+            return None
+        if self.lang != "en":
+            import family_kinship_i18n
+            return family_kinship_i18n.person_label(self, self.paths[node_id], self.lang)
+        return rel["label"]
 
     # ---- Units ----
 
@@ -407,6 +415,9 @@ class Kinship:
         h, w = self.g.founders(gid)
         if self.self_node and self.self_node in (h, w):
             other = w if h == self.self_node else h
+            if self.lang != "en":
+                import family_kinship_i18n
+                return family_kinship_i18n.unit_label(self, (), self.lang, is_self=True), other
             return "My Family", other
         best = None
         for f in (h, w):
@@ -427,6 +438,9 @@ class Kinship:
             anchor = path[-3][1]
         elif rel["key"].startswith("spouse_of_") and len(path) >= 2:
             anchor = path[-2][1]
+        if self.lang != "en":
+            import family_kinship_i18n
+            return family_kinship_i18n.unit_label(self, path, self.lang), anchor
         return _unit_phrase(rel), anchor
 
 
@@ -565,11 +579,22 @@ def _unit_phrase(rel):
     return f"My {rel['label']}'s Family"           # "My Brother's Family", "My Son's Family"
 
 
-def kinship_for(conn, viewer_user_id):
-    return Kinship(conn, viewer_user_id)
+def _request_lang():
+    """g.lang inside a request (app._set_request_language), else English."""
+    try:
+        from flask import g, has_request_context
+        if has_request_context():
+            return getattr(g, "lang", None) or "en"
+    except ImportError:
+        pass
+    return "en"
 
 
-def fallback_unit_name(conn, group_id):
+def kinship_for(conn, viewer_user_id, lang=None):
+    return Kinship(conn, viewer_user_id, lang)
+
+
+def fallback_unit_name(conn, group_id, lang=None):
     """A unit nobody in the viewer's walk reaches (or a viewer with no node yet): the founders'
     FIRST names ("Pardeep and Neelam's Family"), never the stored surname code."""
     row = conn.execute(
@@ -582,6 +607,10 @@ def fallback_unit_name(conn, group_id):
     if not row:
         return None
     firsts = [n.split()[0] for n in (row["h_name"], row["w_name"]) if n and n.split()]
+    lang = lang or _request_lang()
+    if lang != "en":
+        import family_kinship_i18n
+        return family_kinship_i18n.names_family(lang, firsts)
     if not firsts:
         return "Family Group"
     return f"{' and '.join(firsts)}'s Family"

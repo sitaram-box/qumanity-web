@@ -314,13 +314,22 @@
       var label = (parties.filter(function (p) { return p.code === value; })[0] || {}).label || value;
       return el("span", "eh-locked-chip", "🔒 " + label);
     }
-    api("/api/election-history").then(function (d) {
-      var parties = d.parties.map(function (p) { return { code: p[0], label: p[1] }; });
+    // Drawn by drawElectionHistory(d) so a language switch redraws it from the same answer.
+    var ehData = null, years = [];
+    function partyLabel(code, label) {
+      // India's party names and "Not Voted" are catalogued; other countries keep their own names.
+      return T("dash.party." + (code === "NOTVOTED" ? "notvoted" : ehCountry + "." + code.toLowerCase()), label);
+    }
+    var ehCountry = "ind";
+    function drawElectionHistory(d) {
+      ehCountry = String(d.country || "IND").toLowerCase();
+      var parties = d.parties.map(function (p) { return { code: p[0], label: partyLabel(p[0], p[1]) }; });
       // Always the 2 most recent elections + the next one, rolling forward automatically
       // (election_core.loksabha_years) -- never a fixed year list.
-      var years = d.party.loksabha_years.map(String);
+      years = d.party.loksabha_years.map(String);
       var nextYear = years[years.length - 1];
       var lsRow = $("eh-loksabha");
+      lsRow.innerHTML = "";
       years.forEach(function (y) {
         var value = d.party.loksabha[y] || "";
         var locked = y !== nextYear && !!value;
@@ -330,6 +339,7 @@
         lsRow.appendChild(wrap);
       });
       var vsRow = $("eh-vidhansabha");
+      vsRow.innerHTML = "";
       [["last", T("dash.election_history.last_election", "Last election")], ["next", T("dash.election_history.next_election", "Next election")]].forEach(function (k) {
         var value = d.party.vidhansabha[k[0]] || "";
         var locked = k[0] === "last" && !!value;
@@ -338,22 +348,34 @@
         wrap.appendChild(locked ? partyLockedChip(value, parties) : partySelect("eh-vs-" + k[0], value, parties));
         vsRow.appendChild(wrap);
       });
-      $("eh-save-btn").addEventListener("click", function () {
-        var payload = { loksabha: {}, vidhansabha: {} };
-        // Only read editable slots -- a locked slot has no <select> to read from anymore, and
-        // resubmitting its already-saved value isn't needed (the backend only rejects a CHANGE).
-        years.forEach(function (y) { var s_ = $("eh-ls-" + y); if (s_) payload.loksabha[y] = s_.value; });
-        var vsLast = $("eh-vs-last"); if (vsLast) payload.vidhansabha.last = vsLast.value;
-        var vsNext = $("eh-vs-next"); if (vsNext) payload.vidhansabha.next = vsNext.value;
-        api("/api/election-history", payload).then(function () { $("eh-saved").hidden = false; setTimeout(function () { $("eh-saved").hidden = true; }, 2500); }).catch(function (e) { alert(e.message); });
-      });
-      var qp = $("eh-qpunch"); $("eh-qpunch-empty").hidden = d.qpunch.length > 0;
+      var qp = $("eh-qpunch"); qp.innerHTML = ""; $("eh-qpunch-empty").hidden = d.qpunch.length > 0;
       d.qpunch.forEach(function (v) {
         var li = document.createElement("li");
         li.textContent = T("dash.election_history.qpunch_row", "{year} {sign} cycle: voted for {candidate}", { year: String(v.year), sign: signLabel(v.sign), candidate: v.candidate }) +
           " " + (v.won ? T("dash.election_history.won", "✅ Won") : T("dash.election_history.lost", "❌ Lost"));
         qp.appendChild(li);
       });
+    }
+    $("eh-save-btn").addEventListener("click", function () {
+      var payload = { loksabha: {}, vidhansabha: {} };
+      // Only read editable slots -- a locked slot has no <select> to read from anymore, and
+      // resubmitting its already-saved value isn't needed (the backend only rejects a CHANGE).
+      years.forEach(function (y) { var s_ = $("eh-ls-" + y); if (s_) payload.loksabha[y] = s_.value; });
+      var vsLast = $("eh-vs-last"); if (vsLast) payload.vidhansabha.last = vsLast.value;
+      var vsNext = $("eh-vs-next"); if (vsNext) payload.vidhansabha.next = vsNext.value;
+      api("/api/election-history", payload).then(function () { $("eh-saved").hidden = false; setTimeout(function () { $("eh-saved").hidden = true; }, 2500); }).catch(function (e) { alert(e.message); });
+    });
+    document.addEventListener("qm-lang", function () {
+      if (!ehData) return;
+      // Keep what the member picked but has not saved yet (saved values stay as the server sent them).
+      var picked = {};
+      Array.prototype.forEach.call(ehCard.querySelectorAll("select"), function (sel) { picked[sel.id] = sel.value; });
+      drawElectionHistory(ehData);
+      Object.keys(picked).forEach(function (id) { var sel = $(id); if (sel) sel.value = picked[id]; });
+    });
+    api("/api/election-history").then(function (d) {
+      ehData = d;
+      drawElectionHistory(d);
     }).catch(function () {});
   }
 

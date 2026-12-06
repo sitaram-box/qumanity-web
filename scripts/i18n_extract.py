@@ -148,6 +148,9 @@ DYNAMIC_KEYS = {
         # dash_extras.js: "dash.house_status." + kundali_analyser's house status
         "dash.house_status.strong": "Strong", "dash.house_status.weak": "Weak",
         "dash.house_status.neutral": "Neutral", "dash.house_status.empty": "Empty",
+        # dash_extras.js election history: "dash.party.<country>.<code>" (India only) and "Not Voted"
+        "dash.party.ind.bjp": "BJP / NDA Alliance", "dash.party.ind.inc": "INC / INDIA Alliance",
+        "dash.party.ind.oth": "Other", "dash.party.notvoted": "Not Voted / NOTA",
     },
     "explore": {
         "search.levels.earth": "Earth", "search.levels.continent": "Continents", "search.levels.country": "Countries",
@@ -161,6 +164,11 @@ DYNAMIC_KEYS = {
         "search.gender.male": "Male", "search.gender.female": "Female", "search.gender.both": "Other",
     },
 }
+
+# Kinship names the Family Tree builds from the kinship path (family_kinship_i18n.KEYS): every
+# relation word, join pattern and unit name a language may need.
+import family_kinship_i18n  # noqa: E402
+DYNAMIC_KEYS["family"] = dict(family_kinship_i18n.KEYS)
 
 # A key split off an older one starts from the older key's translations, so a page that showed a
 # translation before the split still shows it: {new key: old key}.

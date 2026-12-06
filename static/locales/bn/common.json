@@ -1,5 +1,6 @@
 {
   "account_id": "অ্যাকাউন্ট আইডি",
+  "common.language": "Language",
   "login": "লগইন",
   "signin.failed": "Sign-in failed. Please try again.",
   "signin.invalid": "Invalid Private ID or PIN",

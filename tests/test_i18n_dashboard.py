@@ -140,7 +140,7 @@ for name in ("dashboard.js", "dash_extras.js"):
             check(f"{name}: {key} is in the English catalog", False)
 # Collective Board shell (board.js): the strings the owner named are catalogued in the board area,
 # and the dashboard loads that area.
-check("dashboard loads the board area", 'i18n_areas="common dash explore board"' in read("templates", "dashboard.html"))
+check("dashboard loads the board, family and chat areas", 'i18n_areas="common dash explore board family chat"' in read("templates", "dashboard.html"))
 en_board = catalog("en", "board")
 for key in ("board.frozen_posts_n", "board.compose.placeholder", "board.compose.post", "board.score", "board.final_score",
             "board.sg.open_chat", "board.voted_range"):

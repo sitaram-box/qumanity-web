@@ -1,5 +1,6 @@
 {
   "account_id": "கணக்கு ஐடி",
+  "common.language": "Language",
   "login": "உள்நுழை",
   "signin.failed": "Sign-in failed. Please try again.",
   "signin.invalid": "Invalid Private ID or PIN",

@@ -1,5 +1,6 @@
 {
   "account_id": "ఖాతా ఐడి",
+  "common.language": "Language",
   "login": "లాగిన్",
   "signin.failed": "Sign-in failed. Please try again.",
   "signin.invalid": "Invalid Private ID or PIN",

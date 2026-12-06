@@ -44,9 +44,18 @@
   // linked member, or a "Link member" button / "Not on Qumanity" for a placeholder.
   var ID_H = 16;
 
+  // Localization (plan Step 7): T(key, English, vars) reads the current language at call time;
+  // the tree redraws on "qm-lang" (see the end of this file). Area "family". Kinship names
+  // ("Paternal Grandmother", "My Parents") come from the server already in the viewer's language.
+  function T(key, english, vars) {
+    if (window.QM && QM.i18n) return QM.i18n.t(key, english, vars);
+    return vars ? String(english).replace(/\{(\w+)\}/g, function (m, n) { return n in vars ? String(vars[n]) : m; }) : english;
+  }
+  function N(n) { return window.QM && QM.i18n ? QM.i18n.fmtNum(n) : String(n); }
+
   function api(url, body) {
     var opt = body !== undefined ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : {};
-    return fetch(url, opt).then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || "Something went wrong"); return j; }); });
+    return fetch(url, opt).then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || T("family.tree.error", "Something went wrong")); return j; }); });
   }
 
   // view (2026-12-03, Step 3): "close" = the compact Close family view (owner decision 5), the
@@ -76,9 +85,9 @@
   function unitSubtitle(unit) {
     // A unit the viewer can see but isn't a member of (2026-12-02): its chat roster count would
     // read as "0 members" for a grandparents' unit nobody has joined -- say what it is instead.
-    if (unit.is_member === false) return "View only";
+    if (unit.is_member === false) return T("family.tree.view_only", "View only");
     var n = unit.members || 0;
-    return n + " member" + (n === 1 ? "" : "s");
+    return n === 1 ? T("family.tree.one_member", "{n} member", { n: N(n) }) : T("family.tree.members_count", "{n} members", { n: N(n) });
   }
 
   // ---- Dynamic node sizing (Phase 2, 2026-11-01): real browser text measurement (Canvas
@@ -107,7 +116,7 @@
 
   // One line if it already fits maxWidth, else wrapped across as many as it needs.
   function personLines(person, maxWidth, font) {
-    var label = person ? personLabel(person) : "+ Add";
+    var label = person ? personLabel(person) : T("family.tree.add_short", "+ Add");
     if (textWidth(label, font) <= maxWidth) return { lines: [label], width: textWidth(label, font) };
     var lines = wrapText(label, font, maxWidth);
     return { lines: lines, width: Math.max.apply(null, lines.map(function (l) { return textWidth(l, font); })) };
@@ -236,7 +245,7 @@
           event.stopPropagation();
           goToFamilyChat(unit.group_id);
         });
-      chatIcon.append("title").text("Join Chat");
+      chatIcon.append("title").text(T("family.tree.join_chat", "Join Chat"));
       chatIcon.append("circle").attr("r", 13);
       chatIcon.append("text").attr("class", "ft-chat-icon-glyph").attr("y", 5).text("💬");
     }
@@ -254,7 +263,7 @@
     var p = group.append("g").attr("class", cls).attr("transform", "translate(" + offsetX + ",0)");
     renderAvatar(p, person, 0, -12, AVATAR_R);
     var textEl = p.append("text");
-    var nameLines = lines && lines.length ? lines : [person ? personLabel(person) : "+ Add"];
+    var nameLines = lines && lines.length ? lines : [person ? personLabel(person) : T("family.tree.add_short", "+ Add")];
     nameLines.forEach(function (line, i) {
       textEl.append("tspan").attr("x", 0).attr("y", 18 + i * LINE_H).text(line);
     });
@@ -276,7 +285,7 @@
       .attr("x", -width / 2).attr("y", topY).attr("width", width).attr("height", height).attr("rx", 10);
     renderAvatar(group, person, 0, topY + 12, AVATAR_R * 0.8);
     var textEl = group.append("text").attr("class", person.claimed ? null : "ft-empty-label");
-    var nameLines = lines && lines.length ? lines : [person ? personLabel(person) : "+ Add"];
+    var nameLines = lines && lines.length ? lines : [person ? personLabel(person) : T("family.tree.add_short", "+ Add")];
     nameLines.forEach(function (line, i) {
       textEl.append("tspan").attr("x", 0).attr("y", topY + 34 + i * LINE_H).text(line);
     });
@@ -296,12 +305,12 @@
     if (!person) return;
     if (person.claimed) {
       parent.append("text").attr("class", "ft-id-line is-linked").attr("y", y)
-        .text(person.public_id ? "ID " + formatPublicId(person.public_id) : "On Qumanity ✓");
+        .text(person.public_id ? T("family.tree.id_line", "ID {id}", { id: formatPublicId(person.public_id) }) : T("family.tree.on_qumanity", "On Qumanity ✓"));
       return;
     }
     if (readOnly || person.is_deceased) {
       parent.append("text").attr("class", "ft-id-line is-placeholder").attr("y", y)
-        .text(person.is_deceased ? "Placeholder" : (person.invite_pending ? "Request sent" : "Not on Qumanity"));
+        .text(person.is_deceased ? T("family.tree.placeholder", "Placeholder") : (person.invite_pending ? T("family.tree.request_sent", "Request sent") : T("family.tree.not_on_qumanity", "Not on Qumanity")));
       return;
     }
     // 2026-12-03 (Link Member = invite and confirm): a waiting request shows "Request sent"
@@ -316,10 +325,11 @@
           profileLinkInput.focus();
         }
       });
-    btn.append("title").text(pending ? "Waiting for them to confirm it's them" : "Ask a Qumanity member to confirm they are this person");
-    var w = pending ? 84 : 76;
+    btn.append("title").text(pending ? T("family.tree.waiting_confirm", "Waiting for them to confirm it's them") : T("family.tree.link_member_hint", "Ask a Qumanity member to confirm they are this person"));
+    var btnLabel = pending ? T("family.tree.request_sent", "Request sent") : T("family.tree.link_member", "Link member");
+    var w = Math.max(pending ? 84 : 76, textWidth(btnLabel, fontSpec(10, 600)) + 16);
     btn.append("rect").attr("x", -w / 2).attr("y", -8).attr("width", w).attr("height", 16).attr("rx", 8);
-    btn.append("text").attr("y", 0).text(pending ? "Request sent" : "Link member");
+    btn.append("text").attr("y", 0).text(btnLabel);
   }
 
   function renderAddUnitCard(group, width, label) {
@@ -392,7 +402,7 @@
           renderPersonCard(group, d.data, d.width, d.height, d.contextGroupId, d.lines, nbh.is_member === false);
           break;
         case "add-parents":
-          renderAddUnitCard(group, d.width, d.side === "husband" ? "+ Add Father's Family" : "+ Add Mother's Family");
+          renderAddUnitCard(group, d.width, d.side === "husband" ? T("family.tree.add_fathers_family_btn", "+ Add Father's Family") : T("family.tree.add_mothers_family_btn", "+ Add Mother's Family"));
           break;
         default:
           renderUnitCard(group, d.data, d.width, d.height, d === selfCard, d.role, d.husbandLines, d.wifeLines,
@@ -629,7 +639,7 @@
   // founder's parent unit, or "down" a unit's hidden children (siblings, uncles' families,
   // cousins come from repeating that). "−" closes the hop; anything reached only through it
   // disappears with it, because visibility is recomputed from the centre every time. No new API.
-  function firstName(name) { return String(name || "").split(/\s+/)[0] || "Parent"; }
+  function firstName(name) { return String(name || "").split(/\s+/)[0] || T("family.tree.parent", "Parent"); }
 
   function compactTree(tree) {
     var units = {}, kidsOf = {};
@@ -678,16 +688,18 @@
         var hkey = "up:" + gid + ":" + side, open = !!state.expanded[hkey];
         if (!open && showU[pg]) return;   // already on screen through another branch
         // A hide_identity founder's name is their Account ID here -- never put that in a label.
-        var who = u[side] && !u[side].masked ? firstName(u[side].name) + "'s parents"
-          : (side === "husband" ? "His parents" : "Her parents");
+        var who = u[side] && !u[side].masked ? T("family.tree.name_parents", "{name}'s parents", { name: firstName(u[side].name) })
+          : (side === "husband" ? T("family.tree.his_parents", "His parents") : T("family.tree.her_parents", "Her parents"));
         handles.push({ gid: gid, dir: "up", side: side, key: hkey, open: open, label: (open ? "− " : "+ ") + who });
       });
       if (gid === center.group_id) return;   // My Children always show
       var kids = kidsOf[gid] || [], dkey = "down:" + gid, isOpen = !!state.expanded[dkey];
       var hidden = kids.filter(function (e) { return !shown(e); }).length;
-      var noun = gid === birthUnit ? (hidden === 1 ? "sibling" : "siblings") : (hidden === 1 ? "child" : "children");
-      if (isOpen) handles.push({ gid: gid, dir: "down", key: dkey, open: true, label: "− Hide " + (gid === birthUnit ? "siblings" : "children") });
-      else if (hidden) handles.push({ gid: gid, dir: "down", key: dkey, open: false, label: "+ " + hidden + " " + noun });
+      var sib = gid === birthUnit;
+      var more = sib ? (hidden === 1 ? T("family.tree.more_sibling", "+ {n} sibling", { n: N(hidden) }) : T("family.tree.more_siblings", "+ {n} siblings", { n: N(hidden) }))
+        : (hidden === 1 ? T("family.tree.more_child", "+ {n} child", { n: N(hidden) }) : T("family.tree.more_children", "+ {n} children", { n: N(hidden) }));
+      if (isOpen) handles.push({ gid: gid, dir: "down", key: dkey, open: true, label: sib ? T("family.tree.hide_siblings", "− Hide siblings") : T("family.tree.hide_children", "− Hide children") });
+      else if (hidden) handles.push({ gid: gid, dir: "down", key: dkey, open: false, label: more });
     });
 
     return {
@@ -724,7 +736,7 @@
         .attr("transform", "translate(" + x + "," + y + ")")
         .style("cursor", "pointer")
         .on("click", function (event) { event.stopPropagation(); toggleHandle(h.key); });
-      g.append("title").text(h.open ? "Fold this back" : "Show one more generation");
+      g.append("title").text(h.open ? T("family.tree.fold_back", "Fold this back") : T("family.tree.show_generation", "Show one more generation"));
       g.append("rect").attr("x", -w / 2).attr("y", -11).attr("width", w).attr("height", 22).attr("rx", 11);
       g.append("text").attr("y", 0).text(h.label);
     });
@@ -769,7 +781,7 @@
       if (d.kind === "person") {
         renderPersonCard(group, d.data, d.width, d.height, d.contextGroupId, d.lines, !unitIsMember(tree, d.contextGroupId));
       } else if (d.kind === "add-parents") {
-        renderAddUnitCard(group, d.width, d.side === "husband" ? "+ Add Father's Family" : "+ Add Mother's Family");
+        renderAddUnitCard(group, d.width, d.side === "husband" ? T("family.tree.add_fathers_family_btn", "+ Add Father's Family") : T("family.tree.add_mothers_family_btn", "+ Add Mother's Family"));
       } else {
         renderUnitCard(group, d.data, d.width, d.height, false, laneClass(d.data, d === model.center),
                        d.husbandLines, d.wifeLines, d.data.is_member, !d.data.is_member);
@@ -893,6 +905,9 @@
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(refresh, 200);
   });
+  // Language switch (Step 7): re-fetch, so the server's kinship names come back in the new
+  // language too, and redraw every label.
+  document.addEventListener("qm-lang", refresh);
 
   backBtn.addEventListener("click", function () {
     container.hidden = true;
@@ -905,7 +920,7 @@
     leaveBtn.addEventListener("click", function () {
       if (!state.currentGroupId) return;
       leaveErrorEl.hidden = true;
-      if (!window.confirm("Leave this Family Group? You can rejoin later by requesting again.")) return;
+      if (!window.confirm(T("family.tree.leave_confirm", "Leave this Family Group? You can rejoin later by requesting again."))) return;
       api("/api/family-groups/" + state.currentGroupId + "/leave", {}).then(function () {
         container.hidden = true;
         summaryEl.hidden = false;
@@ -949,17 +964,17 @@
       resultEl.innerHTML = "";
       if (errorEl) errorEl.hidden = true;
       if (code.length !== 12) return;
-      resultEl.appendChild(el("p", "qm-dash-empty", "Searching…"));
+      resultEl.appendChild(el("p", "qm-dash-empty", T("family.tree.searching", "Searching…")));
       api("/api/people/search?q=" + encodeURIComponent(code)).then(function (p) {
         resultEl.innerHTML = "";
         var card = el("div", "fw-suggestion-row");
         var top = el("div", "fw-suggestion-top");
         if (window.QMAvatar) top.appendChild(QMAvatar.render(p, 40));
         var textWrap = el("div", "fw-suggestion-text");
-        textWrap.appendChild(el("p", "", p.name + " · " + (GENDER_LABEL[p.gender] || p.gender)));
+        textWrap.appendChild(el("p", "", p.name + " · " + (genderLabel(p.gender) || p.gender)));
         top.appendChild(textWrap);
         card.appendChild(top);
-        var btn = el("button", "qm-btn qm-btn-primary", actionLabel); btn.type = "button";
+        var btn = el("button", "qm-btn qm-btn-primary", typeof actionLabel === "function" ? actionLabel() : actionLabel); btn.type = "button";
         btn.addEventListener("click", function () { onAction(p, btn, code); });
         card.appendChild(btn);
         resultEl.appendChild(card);
@@ -1009,16 +1024,18 @@
     if (e.target === profileModal || e.target.hasAttribute("data-close")) profileModal.hidden = true;
   });
 
-  function genderDisplay(gender) { return GENDER_LABEL[gender] || "Unknown"; }
+  function genderDisplay(gender) { return genderLabel(gender) || T("family.tree.unknown", "Unknown"); }
   function ageDisplay(person) {
-    if (person.age_years == null) return "Unknown";
-    return person.age_years + (person.age_is_approx ? " (approx.)" : "");
+    if (person.age_years == null) return T("family.tree.unknown", "Unknown");
+    return person.age_is_approx ? T("family.tree.age_approx", "{n} (approx.)", { n: N(person.age_years) }) : N(person.age_years);
   }
 
   function renderClaimedBody(person) {
     profileClaimedBodyEl.innerHTML = "";
-    [["Full Name", person.name], ["Age", ageDisplay(person)], ["Gender", genderDisplay(person.gender)],
-     ["Public ID", formatPublicId(person.public_id)], ["Account ID", person.account_id || "—"]].forEach(function (pair) {
+    [[T("family.tree.full_name", "Full Name"), person.name], [T("family.tree.age", "Age"), ageDisplay(person)],
+     [T("family.tree.gender", "Gender"), genderDisplay(person.gender)],
+     [T("family.tree.public_id", "Public ID"), formatPublicId(person.public_id)],
+     [T("family.tree.account_id", "Account ID"), person.account_id || "—"]].forEach(function (pair) {
       var row = document.createElement("div");
       row.appendChild(el("dt", "", pair[0]));
       row.appendChild(el("dd", "", pair[1]));
@@ -1086,8 +1103,8 @@
     profileAvatarEl.innerHTML = "";
     if (window.QMAvatar) profileAvatarEl.appendChild(QMAvatar.render(person, 64));
     profileNameEl.textContent = person.name + (person.is_deceased ? " 🕊️" : "");
-    profileRelationshipEl.textContent = person.is_viewer ? "You" : (person.relationship_to_viewer || "Family Member");
-    profileBadgeEl.textContent = person.claimed ? "✅ Registered Member" : "Placeholder";
+    profileRelationshipEl.textContent = person.is_viewer ? T("family.tree.you", "You") : (person.relationship_to_viewer || T("family.tree.family_member", "Family Member"));
+    profileBadgeEl.textContent = person.claimed ? T("family.tree.registered_member", "✅ Registered Member") : T("family.tree.placeholder", "Placeholder");
     profileBadgeEl.className = "ft-profile-badge" + (person.claimed ? " is-claimed" : " is-unclaimed");
 
     var showDetails = person.claimed || readOnly;
@@ -1132,19 +1149,19 @@
     if (!cascade) { profileCascadeEl.hidden = true; return; }
     var rows = [];
     if (cascade.parents) {
-      rows.push(cascadePersonRow("Father", cascade.parents.father));
-      rows.push(cascadePersonRow("Mother", cascade.parents.mother));
+      rows.push(cascadePersonRow(T("family.tree.father", "Father"), cascade.parents.father));
+      rows.push(cascadePersonRow(T("family.tree.mother", "Mother"), cascade.parents.mother));
     }
-    (cascade.siblings || []).forEach(function (s) { rows.push(cascadePersonRow("Sibling", s)); });
+    (cascade.siblings || []).forEach(function (s) { rows.push(cascadePersonRow(T("family.tree.sibling", "Sibling"), s)); });
     (cascade.grandparent_groups || []).forEach(function (g) {
-      rows.push(cascadeGroupRow(g.side === "paternal" ? "Paternal Grandparents" : "Maternal Grandparents", g));
+      rows.push(cascadeGroupRow(g.side === "paternal" ? T("family.tree.paternal_grandparents", "Paternal Grandparents") : T("family.tree.maternal_grandparents", "Maternal Grandparents"), g));
     });
-    rows.push(cascadePersonRow("Spouse", cascade.spouse));
-    (cascade.children || []).forEach(function (c) { rows.push(cascadePersonRow("Child", c)); });
-    (cascade.child_groups || []).forEach(function (g) { rows.push(cascadeGroupRow("Their own family", g)); });
+    rows.push(cascadePersonRow(T("family.tree.spouse", "Spouse"), cascade.spouse));
+    (cascade.children || []).forEach(function (c) { rows.push(cascadePersonRow(T("family.tree.child", "Child"), c)); });
+    (cascade.child_groups || []).forEach(function (g) { rows.push(cascadeGroupRow(T("family.tree.their_own_family", "Their own family"), g)); });
     rows = rows.filter(Boolean);
     if (!rows.length) { profileCascadeEl.hidden = true; return; }
-    profileCascadeEl.appendChild(el("h4", "qm-form-section-title", "🌳 Family Found"));
+    profileCascadeEl.appendChild(el("h4", "qm-form-section-title", T("family.tree.family_found", "🌳 Family Found")));
     rows.forEach(function (r) { profileCascadeEl.appendChild(r); });
     profileCascadeEl.hidden = false;
   }
@@ -1152,19 +1169,19 @@
   // Link Member (2026-12-03): invite and confirm, replacing the instant /link here. The match
   // preview above is the "check"; "Send request" asks that member to confirm in their own
   // requests. The tree changes only when they accept (family_core.accept_relation_invite()).
-  wireAutoSearch(profileLinkInput, profileLinkResultEl, null, "Send request", function (p, btn, code) {
-    btn.disabled = true; btn.textContent = "Sending…";
+  wireAutoSearch(profileLinkInput, profileLinkResultEl, null, function () { return T("family.tree.send_request", "Send request"); }, function (p, btn, code) {
+    btn.disabled = true; btn.textContent = T("family.tree.sending", "Sending…");
     var nodeId = profile.nodeId;
     api("/api/family/node/" + nodeId + "/link-invite", { public_id: code }).then(function () {
       profileLinkResultEl.innerHTML = "";
       profileLinkResultEl.appendChild(el("p", "qm-timeline-note ft-link-sent",
-        "Request sent to " + p.name + ". They'll see it in their requests and confirm it's them."));
+        T("family.tree.request_sent_to", "Request sent to {name}. They'll see it in their requests and confirm it's them.", { name: p.name })));
       showLinkPending(true);
       profileLinkFormEl.hidden = false;      // keep the confirmation line visible under the notice
       setLinkInputHidden(true);
       refresh();
     }).catch(function (e) {
-      btn.disabled = false; btn.textContent = "Send request";
+      btn.disabled = false; btn.textContent = T("family.tree.send_request", "Send request");
       profileLinkResultEl.appendChild(el("p", "qm-summary-error", e.message));
     });
   });
@@ -1192,19 +1209,19 @@
   profileSaveBtn.addEventListener("click", function () {
     profileSaveErrorEl.hidden = true; profileSaveSuccessEl.hidden = true;
     var first = profileFirstNameInput.value.trim();
-    if (!first) { profileSaveErrorEl.textContent = "First name is required."; profileSaveErrorEl.hidden = false; return; }
+    if (!first) { profileSaveErrorEl.textContent = T("family.tree.first_name_required", "First name is required."); profileSaveErrorEl.hidden = false; return; }
     var name = [first, profileMiddleNameInput.value.trim(), profileLastNameInput.value.trim()].filter(Boolean).join(" ");
     var payload = { name: name, gender: profile.gender };
     var approxAge = profileApproxAgeInput.value.trim();
     if (approxAge !== "") payload.approximate_age = parseInt(approxAge, 10);
-    profileSaveBtn.disabled = true; profileSaveBtn.textContent = "Saving…";
+    profileSaveBtn.disabled = true; profileSaveBtn.textContent = T("family.tree.saving", "Saving…");
     api("/api/family/node/" + profile.nodeId + "/details", payload).then(function () {
-      profileSaveBtn.disabled = false; profileSaveBtn.textContent = "Save";
+      profileSaveBtn.disabled = false; profileSaveBtn.textContent = T("family.tree.save", "Save");
       profileSaveSuccessEl.hidden = false;
       refresh();
     }).catch(function (e) {
       // Validation failure: the fields above keep exactly what the user typed, nothing is reset.
-      profileSaveBtn.disabled = false; profileSaveBtn.textContent = "Save";
+      profileSaveBtn.disabled = false; profileSaveBtn.textContent = T("family.tree.save", "Save");
       profileSaveErrorEl.textContent = e.message; profileSaveErrorEl.hidden = false;
     });
   });
@@ -1213,9 +1230,15 @@
   // inline form inside the card itself rather than a separate modal -- one shared shell, built
   // fresh per action so there's exactly one place that knows how to build it. ----
   var ADD_ACTION = {
-    sibling: { route: "sibling", verb: "Sibling", needsGroupContext: false },
-    child: { route: "child", verb: "Child", needsGroupContext: true },
-    spouse: { route: "spouse", verb: "Spouse", needsGroupContext: false },
+    sibling: { route: "sibling", needsGroupContext: false,
+      name: function () { return T("family.tree.sibling_name", "Sibling's Name"); },
+      add: function () { return T("family.tree.add_sibling", "Add Sibling"); } },
+    child: { route: "child", needsGroupContext: true,
+      name: function () { return T("family.tree.child_name", "Child's Name"); },
+      add: function () { return T("family.tree.add_child", "Add Child"); } },
+    spouse: { route: "spouse", needsGroupContext: false,
+      name: function () { return T("family.tree.spouse_name", "Spouse's Name"); },
+      add: function () { return T("family.tree.add_spouse", "Add Spouse"); } },
   };
 
   function openInlineAddForm(kind) {
@@ -1225,7 +1248,7 @@
     profileInlineFormEl.hidden = false;
 
     var nameLabel = el("label", "qm-field");
-    nameLabel.appendChild(el("span", "", cfg.verb + "'s Name"));
+    nameLabel.appendChild(el("span", "", cfg.name()));
     var nameInputEl = document.createElement("input");
     nameInputEl.type = "text"; nameInputEl.maxLength = 80;
     nameLabel.appendChild(nameInputEl);
@@ -1233,10 +1256,11 @@
 
     var genderGroup = el("div", "qm-gender-group");
     var chosenGender = null;
-    [["male", "👦", "Male"], ["female", "👧", "Female"], ["both", "⚧️", "Third Gender"]].forEach(function (g) {
+    [["male", "👦"], ["female", "👧"], ["both", "⚧️"]].forEach(function (g) {
       var genderBtn = document.createElement("button");
       genderBtn.type = "button"; genderBtn.className = "qm-gender-btn";
-      genderBtn.innerHTML = g[1] + "<span>" + g[2] + "</span>";
+      genderBtn.appendChild(document.createTextNode(g[1]));
+      genderBtn.appendChild(el("span", "", genderLabel(g[0])));
       genderBtn.addEventListener("click", function () {
         chosenGender = g[0];
         Array.prototype.forEach.call(genderGroup.children, function (b) { b.classList.toggle("is-active", b === genderBtn); });
@@ -1246,18 +1270,18 @@
     profileInlineFormEl.appendChild(genderGroup);
 
     var actionsRow = el("div", "qm-summary-actions");
-    var cancelBtn = el("button", "qm-btn qm-btn-ghost", "Cancel");
+    var cancelBtn = el("button", "qm-btn qm-btn-ghost", T("family.tree.cancel", "Cancel"));
     cancelBtn.type = "button";
     cancelBtn.addEventListener("click", function () { profileInlineFormEl.hidden = true; profileInlineFormEl.innerHTML = ""; });
-    var saveBtn = el("button", "qm-btn qm-btn-primary", "Add " + cfg.verb);
+    var saveBtn = el("button", "qm-btn qm-btn-primary", cfg.add());
     saveBtn.type = "button";
     saveBtn.addEventListener("click", function () {
       var name = nameInputEl.value.trim();
-      if (!name) { profileActionErrorEl.textContent = "A name is required."; profileActionErrorEl.hidden = false; return; }
+      if (!name) { profileActionErrorEl.textContent = T("family.tree.name_required", "A name is required."); profileActionErrorEl.hidden = false; return; }
       var payload = { name: name, gender: chosenGender };
       if (cfg.needsGroupContext && profile.contextGroupId) payload.group_id = profile.contextGroupId;
       var actedNodeId = profile.nodeId;
-      saveBtn.disabled = true; saveBtn.textContent = "Adding…";
+      saveBtn.disabled = true; saveBtn.textContent = T("family.tree.adding", "Adding…");
       api("/api/family/person/" + actedNodeId + "/" + cfg.route, payload).then(function (result) {
         refresh();
         profileInlineFormEl.hidden = true; profileInlineFormEl.innerHTML = "";
@@ -1265,7 +1289,7 @@
           if (cascade) openProfileCard(cascade.node, result.group_id || profile.contextGroupId);
         });
       }).catch(function (e) {
-        saveBtn.disabled = false; saveBtn.textContent = "Add " + cfg.verb;
+        saveBtn.disabled = false; saveBtn.textContent = cfg.add();
         profileActionErrorEl.textContent = e.message; profileActionErrorEl.hidden = false;
       });
     });
@@ -1300,7 +1324,7 @@
     addState.side = opts.side || null;
     addErrorEl.hidden = true;
     addFatherInput.value = ""; addMotherInput.value = "";
-    addModalTitle.textContent = opts.side === "husband" ? "Add Father's Family" : "Add Mother's Family";
+    addModalTitle.textContent = opts.side === "husband" ? T("family.tree.add_fathers_family", "Add Father's Family") : T("family.tree.add_mothers_family", "Add Mother's Family");
     addModal.hidden = false;
   }
 
@@ -1312,7 +1336,7 @@
   document.getElementById("ft-add-save-btn").addEventListener("click", function () {
     addErrorEl.hidden = true;
     var father = addFatherInput.value.trim(), mother = addMotherInput.value.trim();
-    if (!father && !mother) { addErrorEl.textContent = "Enter at least one parent's name."; addErrorEl.hidden = false; return; }
+    if (!father && !mother) { addErrorEl.textContent = T("family.tree.parent_name_required", "Enter at least one parent's name."); addErrorEl.hidden = false; return; }
     api("/api/family/node/" + addState.groupId + "/add-parents", {
       side: addState.side,
       father: father ? { name: father } : null,
@@ -1325,11 +1349,15 @@
   // D3 cards themselves, and there was no admin-initiated invite at all for Family Groups (only
   // the self-service "request to join" flow). ----
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
-  var GENDER_LABEL = { male: "Male", female: "Female", both: "Third Gender" };
+  function genderLabel(g) {
+    return { male: T("family.tree.male", "Male"), female: T("family.tree.female", "Female"), both: T("family.tree.third_gender", "Third Gender") }[g];
+  }
   // 'founder' | 'admin' | 'member' (2026-10-27) -- the honest three-way label. A unit's creator
   // is also always granted admin even when they're just a plain child (create_group()'s own
   // additive grant), so is_admin alone can't tell them apart from an actual husband/wife founder.
-  var ROLE_LABEL = { founder: "Founder", admin: "Admin", member: "Member" };
+  function roleLabel(r) {
+    return { founder: T("family.tree.role_founder", "Founder"), admin: T("family.tree.role_admin", "Admin"), member: T("family.tree.role_member", "Member") }[r];
+  }
 
   var membersModal = document.getElementById("ft-members-modal");
   var membersList = document.getElementById("ft-members-list");
@@ -1347,11 +1375,11 @@
       var li = el("li", "ft-member-row");
       if (window.QMAvatar) li.appendChild(QMAvatar.render(m, 40));
       var textWrap = el("div", "ft-member-text");
-      textWrap.appendChild(el("b", "", m.name + (m.you ? " (You)" : "")));
-      var meta = [GENDER_LABEL[m.gender] || m.gender, m.age_group, m.present_location].filter(Boolean).join(" · ");
+      textWrap.appendChild(el("b", "", m.you ? T("family.tree.name_you", "{name} (You)", { name: m.name }) : m.name));
+      var meta = [genderLabel(m.gender) || m.gender, m.age_group, m.present_location].filter(Boolean).join(" · ");
       textWrap.appendChild(el("span", "ft-member-meta", meta));
       li.appendChild(textWrap);
-      li.appendChild(el("span", "ft-member-role" + (m.role !== "member" ? " is-admin" : ""), ROLE_LABEL[m.role] || "Member"));
+      li.appendChild(el("span", "ft-member-role" + (m.role !== "member" ? " is-admin" : ""), roleLabel(m.role) || roleLabel("member")));
       membersList.appendChild(li);
     });
   }
@@ -1377,12 +1405,12 @@
   // not editing a known Father/Mother/Spouse/Child slot) -- so the shared auto-search's action is
   // always "Invite" (POST .../invite), never "Link". See wireAutoSearch()'s own note for why the
   // two call sites share this search/preview UI but differ in what the button does.
-  wireAutoSearch(membersSearchInput, membersSearchResult, membersErrorEl, "Send Invite", function (p, btn) {
-    btn.disabled = true; btn.textContent = "Inviting…";
+  wireAutoSearch(membersSearchInput, membersSearchResult, membersErrorEl, function () { return T("family.tree.send_invite", "Send Invite"); }, function (p, btn) {
+    btn.disabled = true; btn.textContent = T("family.tree.inviting", "Inviting…");
     api("/api/family-groups/" + state.currentGroupId + "/invite", { user_id: p.user_id }).then(function () {
-      btn.textContent = "✓ Invited"; membersSearchInput.value = "";
+      btn.textContent = T("family.tree.invited", "✓ Invited"); membersSearchInput.value = "";
     }).catch(function (e) {
-      btn.disabled = false; btn.textContent = "Send Invite";
+      btn.disabled = false; btn.textContent = T("family.tree.send_invite", "Send Invite");
       membersErrorEl.textContent = e.message; membersErrorEl.hidden = false;
     });
   });

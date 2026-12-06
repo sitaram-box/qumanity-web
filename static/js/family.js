@@ -13,10 +13,17 @@
   var panel = document.getElementById("pt-family-panel");
   if (!panel) return;
 
+  // Localization (plan Step 7): T(key, English, vars) reads the current language at call time.
+  // Area "family". Labels are functions (not tables) so a language switch shows at once.
+  function T(key, english, vars) {
+    if (window.QM && QM.i18n) return QM.i18n.t(key, english, vars);
+    return vars ? String(english).replace(/\{(\w+)\}/g, function (m, n) { return n in vars ? String(vars[n]) : m; }) : english;
+  }
+  function N(n) { return window.QM && QM.i18n ? QM.i18n.fmtNum(n) : String(n); }
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
   function api(url, body) {
     var opt = body !== undefined ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : {};
-    return fetch(url, opt).then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || "Something went wrong"); return j; }); });
+    return fetch(url, opt).then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || T("family.tree.error", "Something went wrong")); return j; }); });
   }
 
   var gateEl = document.getElementById("family-activation-gate");
@@ -40,14 +47,27 @@
   // richer, family_groups-only enum) -- the same wizard answer feeds two different destination
   // columns with two different vocabularies, never one value reused for both.
   var MARRIAGE_STATUS_MAP = { married: "active", separated: "separated", divorced: "dissolved", widowed: "active" };
-  var SPOUSE_HEADINGS = { married: "💍 Spouse", separated: "🤝 Former Spouse", divorced: "📄 Former Spouse", widowed: "🕊️ Late Spouse" };
-  var STATUS_LABELS = { single: "Single / Never Married", married: "Married", separated: "Separated", divorced: "Divorced", widowed: "Widowed" };
+  function spouseHeading(rel) {
+    return {
+      married: T("family.wizard.heading_spouse", "💍 Spouse"), separated: T("family.wizard.heading_former_separated", "🤝 Former Spouse"),
+      divorced: T("family.wizard.heading_former_divorced", "📄 Former Spouse"), widowed: T("family.wizard.heading_late_spouse", "🕊️ Late Spouse"),
+    }[rel];
+  }
+  function statusLabel(rel) {
+    return {
+      single: T("family.wizard.status_single", "Single / Never Married"), married: T("family.wizard.status_married", "Married"),
+      separated: T("family.wizard.status_separated", "Separated"), divorced: T("family.wizard.status_divorced", "Divorced"),
+      widowed: T("family.wizard.status_widowed", "Widowed"),
+    }[rel];
+  }
   // Same 3 values registration offers (templates/register.html's male/female/both) -- the label
   // here is just a different, relationship-appropriate framing of the identical underlying value,
   // never a 4th option of its own. Keeping the value set consistent everywhere matters in practice:
   // a claimed child's gender resolves live from their own real users.gender once claimed (see
   // family_core.py's _person_summary()), so the placeholder's gender must speak the same vocabulary.
-  var GENDER_LABELS = { male: "Son", female: "Daughter", both: "Third Gender" };
+  function childGenderLabel(g) {
+    return { male: T("family.wizard.son", "Son"), female: T("family.wizard.daughter", "Daughter"), both: T("family.tree.third_gender", "Third Gender") }[g];
+  }
 
   // state.slots is the single source of truth by Step 5 -- each entry already carries the exact
   // shape activate_timeline()/marry_timeline() expect ({name, action, gender?, group_id?,
@@ -111,7 +131,7 @@
   // own docstring for why is_founder and is_admin are two independent signals, not one.
   function renderGroupsList(groups) {
     groupsListEl.innerHTML = "";
-    if (!groups.length) { groupsListEl.appendChild(el("li", "pt-empty-row", "No groups yet.")); return; }
+    if (!groups.length) { groupsListEl.appendChild(el("li", "pt-empty-row", T("family.groups.none", "No groups yet."))); return; }
     var sorted = groups.slice().sort(function (a, b) { return (b.is_founder ? 1 : 0) - (a.is_founder ? 1 : 0); });
     sorted.forEach(function (g) {
       var li = el("li", "pt-group-row");
@@ -119,9 +139,11 @@
       btn.type = "button";
       if (g.is_founder) btn.appendChild(el("span", "ft-group-dot"));
       btn.appendChild(el("span", "ft-group-name", g.name));
-      var badgeText = g.is_founder ? "My Family" : (g.role === "admin" ? "Joined Family · Admin" : "Joined Family · Member");
+      var badgeText = g.is_founder ? T("family.groups.my_family", "My Family")
+        : (g.role === "admin" ? T("family.groups.joined_admin", "Joined Family · Admin") : T("family.groups.joined_member", "Joined Family · Member"));
       btn.appendChild(el("span", "ft-group-badge", badgeText));
-      btn.appendChild(el("span", "ft-group-meta", g.members + " member" + (g.members === 1 ? "" : "s") + "  🌳"));
+      btn.appendChild(el("span", "ft-group-meta", (g.members === 1 ? T("family.tree.one_member", "{n} member", { n: N(g.members) })
+        : T("family.tree.members_count", "{n} members", { n: N(g.members) })) + "  🌳"));
       btn.addEventListener("click", function () {
         if (window.QMFamilyTree) window.QMFamilyTree.showTree(g.id);
       });
@@ -142,7 +164,8 @@
     return div;
   }
   function genderLabel(gender) {
-    return gender === "male" ? "Male" : gender === "female" ? "Female" : gender === "both" ? "Third Gender" : "";
+    return gender === "male" ? T("family.tree.male", "Male") : gender === "female" ? T("family.tree.female", "Female")
+      : gender === "both" ? T("family.tree.third_gender", "Third Gender") : "";
   }
 
   // Piggyback on the Personal tab's existing top-tab switcher (social.js owns show/hide) --
@@ -192,7 +215,7 @@
 
     document.getElementById("fw-status-error").hidden = true;
     Array.prototype.forEach.call(document.querySelectorAll("#fw-status-group .qm-gender-btn"), function (b) { b.classList.remove("is-active"); });
-    document.getElementById("fw-spouse-heading").textContent = "💍 Spouse";
+    document.getElementById("fw-spouse-heading").textContent = spouseHeading("married");
 
     document.getElementById("fw-spouse-name").value = "";
     document.getElementById("fw-spouse-onapp").checked = false;
@@ -253,7 +276,7 @@
     var motherName = document.getElementById("fw-mother-name").value.trim();
     var errEl = document.getElementById("fw-parents-error");
     if (!fatherName || !motherName) {
-      errEl.textContent = "Both parents' names are required.";
+      errEl.textContent = T("family.wizard.parents_required", "Both parents' names are required.");
       errEl.hidden = false;
       return;
     }
@@ -285,7 +308,7 @@
   document.getElementById("fw-status-next-btn").addEventListener("click", function () {
     var errEl = document.getElementById("fw-status-error");
     if (!state.relationship) {
-      errEl.textContent = "Please choose your relationship status.";
+      errEl.textContent = T("family.wizard.status_required", "Please choose your relationship status.");
       errEl.hidden = false;
       return;
     }
@@ -298,7 +321,7 @@
       buildSlotsAndEnterDiscover();
       return;
     }
-    document.getElementById("fw-spouse-heading").textContent = SPOUSE_HEADINGS[state.relationship];
+    document.getElementById("fw-spouse-heading").textContent = spouseHeading(state.relationship);
     goToFwStep("spouse");
   });
 
@@ -314,14 +337,14 @@
     var resultEl = document.getElementById("fw-spouse-search-result");
     if (!q) return;
     resultEl.innerHTML = "";
-    resultEl.appendChild(el("p", "qm-dash-empty", "Searching…"));
+    resultEl.appendChild(el("p", "qm-dash-empty", T("family.tree.searching", "Searching…")));
     api("/api/people/search?q=" + encodeURIComponent(q)).then(function (person) {
       state.spouse = { name: person.name, viaExactId: true, resolvedUserId: person.user_id, resolvedAccountId: person.account_id };
       resultEl.innerHTML = "";
       // Never show an ID (2026-10-26): a hidden member's "name" here IS their Account ID.
-      var who = person.hidden ? "Private until you are family" : person.name;
+      var who = person.hidden ? T("family.wizard.private_until_family", "Private until you are family") : person.name;
       var details = [genderLabel(person.gender), person.age_group, person.location].filter(Boolean).join(" · ");
-      resultEl.appendChild(el("p", "qm-dash-empty", "✅ Found: " + who + (details ? " — " + details : "")));
+      resultEl.appendChild(el("p", "qm-dash-empty", T("family.wizard.found", "✅ Found: {who}", { who: who }) + (details ? " — " + details : "")));
     }).catch(function (e) {
       resultEl.innerHTML = "";
       resultEl.appendChild(el("p", "qm-summary-error", e.message));
@@ -347,9 +370,9 @@
     var errEl = document.getElementById("fw-marital-error");
     var name = document.getElementById("fw-spouse-name").value.trim();
     var onApp = document.getElementById("fw-spouse-onapp").checked;
-    if (!name) { errEl.textContent = "Spouse's name is required."; errEl.hidden = false; return; }
+    if (!name) { errEl.textContent = T("family.wizard.spouse_required", "Spouse's name is required."); errEl.hidden = false; return; }
     if (onApp && !(state.spouse && state.spouse.viaExactId)) {
-      errEl.textContent = "Find your spouse's exact Public ID above, or uncheck the box.";
+      errEl.textContent = T("family.wizard.spouse_id_required", "Find your spouse's exact Public ID above, or uncheck the box.");
       errEl.hidden = false;
       return;
     }
@@ -378,20 +401,21 @@
     var row = el("div", "fw-child-row");
     row.dataset.gender = presetGender || "";
     var input = document.createElement("input");
-    input.type = "text"; input.maxLength = 80; input.placeholder = "Child " + idx + " name";
+    input.type = "text"; input.maxLength = 80; input.placeholder = T("family.wizard.child_n_name", "Child {n} name", { n: N(idx) });
     input.className = "fw-child-input";
 
     var genderGroup = el("div", "qm-gender-group fw-child-gender-group");
     [
-      { gender: "male", icon: "👦", label: "Son" },
-      { gender: "female", icon: "👧", label: "Daughter" },
-      { gender: "both", icon: "⚧️", label: "Third Gender" },
+      { gender: "male", icon: "👦" },
+      { gender: "female", icon: "👧" },
+      { gender: "both", icon: "⚧️" },
     ].forEach(function (g) {
       var btn = document.createElement("button");
       btn.type = "button";
       btn.className = "qm-gender-btn fw-child-gender-btn";
       btn.setAttribute("data-gender", g.gender);
-      btn.innerHTML = g.icon + "<span>" + g.label + "</span>";
+      btn.appendChild(document.createTextNode(g.icon));
+      btn.appendChild(el("span", "", childGenderLabel(g.gender)));
       if (g.gender === presetGender) btn.classList.add("is-active");
       btn.addEventListener("click", function () {
         row.dataset.gender = g.gender;
@@ -402,7 +426,7 @@
 
     var removeBtn = el("button", "qm-btn qm-btn-ghost fw-child-remove", "✕");
     removeBtn.type = "button";
-    removeBtn.setAttribute("aria-label", "Remove this child");
+    removeBtn.setAttribute("aria-label", T("family.wizard.remove_child", "Remove this child"));
     removeBtn.addEventListener("click", function () { row.remove(); });
 
     row.appendChild(input);
@@ -429,7 +453,7 @@
     var errEl = document.getElementById("fw-children-error");
     errEl.hidden = true;
     if (state.hasChildren === null) {
-      errEl.textContent = "Please choose Yes or No.";
+      errEl.textContent = T("family.wizard.yes_no_required", "Please choose Yes or No.");
       errEl.hidden = false;
       return;
     }
@@ -445,14 +469,14 @@
       if (!name) continue;
       var gender = rows[i].dataset.gender;
       if (!gender) {
-        errEl.textContent = "Please choose Son, Daughter or Child for " + name + ".";
+        errEl.textContent = T("family.wizard.child_gender_required", "Please choose Son, Daughter or Third Gender for {name}.", { name: name });
         errEl.hidden = false;
         return;
       }
       children.push({ name: name, gender: gender });
     }
     if (!children.length) {
-      errEl.textContent = "Add at least one child, or go back and choose No.";
+      errEl.textContent = T("family.wizard.child_required", "Add at least one child, or go back and choose No.");
       errEl.hidden = false;
       return;
     }
@@ -463,35 +487,47 @@
   // ---- Step 5: Discover or Create ----
   function buildSlotsAndEnterDiscover() {
     state.slots = [
-      { key: "father", label: "Father", name: state.father.name, is_deceased: state.father.is_deceased, action: "create" },
-      { key: "mother", label: "Mother", name: state.mother.name, is_deceased: state.mother.is_deceased, action: "create" },
+      { key: "father", name: state.father.name, is_deceased: state.father.is_deceased, action: "create" },
+      { key: "mother", name: state.mother.name, is_deceased: state.mother.is_deceased, action: "create" },
     ];
     // Grandparents (and the spouse's parents, below) are always "create" -- not run through the
     // Discover step's existing-group matching, a deliberate scoped simplification -- but still
     // shown in Discover/Review for transparency before Activate, reusing the same slot pipeline.
     [
-      ["fatherFather", "father_father", "Father's Father"], ["fatherMother", "father_mother", "Father's Mother"],
-      ["motherFather", "mother_father", "Mother's Father"], ["motherMother", "mother_mother", "Mother's Mother"],
+      ["fatherFather", "father_father"], ["fatherMother", "father_mother"],
+      ["motherFather", "mother_father"], ["motherMother", "mother_mother"],
     ].forEach(function (g) {
       var v = state[g[0]];
-      if (v && v.name) state.slots.push({ key: g[1], label: g[2], name: v.name, is_deceased: v.is_deceased, action: "create", skipDiscover: true });
+      if (v && v.name) state.slots.push({ key: g[1], name: v.name, is_deceased: v.is_deceased, action: "create", skipDiscover: true });
     });
     if (state.spouse) {
       if (state.spouse.viaExactId) {
-        state.slots.push({ key: "spouse", label: "Spouse", name: state.spouse.name, action: "notify", user_id: state.spouse.resolvedUserId, resolved: true });
+        state.slots.push({ key: "spouse", name: state.spouse.name, action: "notify", user_id: state.spouse.resolvedUserId, resolved: true });
       } else {
-        state.slots.push({ key: "spouse", label: "Spouse", name: state.spouse.name, is_deceased: !!state.spouse.is_deceased, action: "create" });
+        state.slots.push({ key: "spouse", name: state.spouse.name, is_deceased: !!state.spouse.is_deceased, action: "create" });
       }
     }
-    [["spouseFather", "spouse_father", "Spouse's Father"], ["spouseMother", "spouse_mother", "Spouse's Mother"]].forEach(function (g) {
+    [["spouseFather", "spouse_father"], ["spouseMother", "spouse_mother"]].forEach(function (g) {
       var v = state[g[0]];
-      if (v && v.name) state.slots.push({ key: g[1], label: g[2], name: v.name, is_deceased: v.is_deceased, action: "create", skipDiscover: true });
+      if (v && v.name) state.slots.push({ key: g[1], name: v.name, is_deceased: v.is_deceased, action: "create", skipDiscover: true });
     });
     state.children.forEach(function (c, i) {
-      state.slots.push({ key: "child_" + (i + 1), label: "Child " + (i + 1), name: c.name, gender: c.gender, action: "create" });
+      state.slots.push({ key: "child_" + (i + 1), name: c.name, gender: c.gender, action: "create" });
     });
     goToFwStep("discover");
     renderDiscoverList();
+  }
+
+  // A slot's heading, in the language showing now (slots outlive a language switch).
+  function slotLabel(slot) {
+    var fixed = {
+      father: T("family.tree.father", "Father"), mother: T("family.tree.mother", "Mother"),
+      father_father: T("family.wizard.fathers_father", "Father's Father"), father_mother: T("family.wizard.fathers_mother", "Father's Mother"),
+      mother_father: T("family.wizard.mothers_father", "Mother's Father"), mother_mother: T("family.wizard.mothers_mother", "Mother's Mother"),
+      spouse: T("family.tree.spouse", "Spouse"), spouse_father: T("family.wizard.spouses_father", "Spouse's Father"),
+      spouse_mother: T("family.wizard.spouses_mother", "Spouse's Mother"),
+    }[slot.key];
+    return fixed || T("family.wizard.child_n", "Child {n}", { n: N(slot.key.replace("child_", "")) });
   }
 
   function markSlotResolved(card, text) {
@@ -505,25 +541,25 @@
     listEl.innerHTML = "";
     state.slots.forEach(function (slot, i) {
       var card = el("div", "qm-private-col fw-discover-card");
-      card.appendChild(el("h3", "qm-form-section-title", slot.label + ": " + slot.name));
+      card.appendChild(el("h3", "qm-form-section-title", slotLabel(slot) + ": " + slot.name));
       var body = el("div", "fw-discover-body");
       card.appendChild(body);
       listEl.appendChild(card);
 
       if (slot.resolved) {
-        markSlotResolved(card, "Linked to an existing Qumanity member — we'll notify them.");
+        markSlotResolved(card, T("family.wizard.linked_existing", "Linked to an existing Qumanity member — we'll notify them."));
         return;
       }
       if (slot.skipDiscover) {
-        markSlotResolved(card, "Will create a new profile for " + slot.name + ".");
+        markSlotResolved(card, T("family.wizard.will_create", "Will create a new profile for {name}.", { name: slot.name }));
         return;
       }
-      body.appendChild(el("p", "qm-dash-empty", "Checking…"));
+      body.appendChild(el("p", "qm-dash-empty", T("family.wizard.checking", "Checking…")));
       api("/api/family/suggest?name=" + encodeURIComponent(slot.name)).then(function (d) {
         renderSlotSuggestions(card, body, slot, i, d.results);
       }).catch(function () {
         body.innerHTML = "";
-        body.appendChild(el("p", "qm-dash-empty", "Couldn't check — will create a new profile."));
+        body.appendChild(el("p", "qm-dash-empty", T("family.wizard.check_failed", "Couldn't check — will create a new profile.")));
       });
     });
   }
@@ -534,7 +570,7 @@
     var userMatches = results.filter(function (r) { return r.type === "unactivated_user"; });
 
     if (!groupMatches.length && !userMatches.length) {
-      body.appendChild(el("p", "qm-dash-empty", "No existing match — we'll create a new profile."));
+      body.appendChild(el("p", "qm-dash-empty", T("family.wizard.no_match", "No existing match — we'll create a new profile.")));
       return;
     }
 
@@ -545,17 +581,18 @@
     var isSpouseSlot = slot.key === "spouse";
     groupMatches.forEach(function (m) {
       var row = el("div", "fw-suggestion-row");
-      row.appendChild(el("p", "", "We found " + m.group_name + " (" + m.member_count +
-        " member" + (m.member_count === 1 ? "" : "s") + ") — matched via " + m.matched_name + "."));
-      var joinBtn = el("button", "qm-btn qm-btn-primary", isSpouseSlot ? "Join Instantly" : "Request to Join");
+      var count = m.member_count === 1 ? T("family.tree.one_member", "{n} member", { n: N(1) }) : T("family.tree.members_count", "{n} members", { n: N(m.member_count) });
+      row.appendChild(el("p", "", T("family.wizard.found_group", "We found {group} ({count}) — matched via {name}.",
+        { group: m.group_name, count: count, name: m.matched_name })));
+      var joinBtn = el("button", "qm-btn qm-btn-primary", isSpouseSlot ? T("family.wizard.join_instantly", "Join Instantly") : T("family.wizard.request_to_join", "Request to Join"));
       joinBtn.type = "button";
       joinBtn.addEventListener("click", function () {
         state.slots[slotIndex].action = "join";
         state.slots[slotIndex].group_id = m.group_id;
         state.slots[slotIndex].matched_node_id = m.matched_node_id;
         markSlotResolved(card, isSpouseSlot
-          ? "You'll join " + m.group_name + " immediately as their spouse — no approval needed. They'll be notified."
-          : "Will request to join " + m.group_name + ".");
+          ? T("family.wizard.will_join_spouse", "You'll join {group} immediately as their spouse — no approval needed. They'll be notified.", { group: m.group_name })
+          : T("family.wizard.will_request", "Will request to join {group}.", { group: m.group_name }));
       });
       row.appendChild(joinBtn);
       body.appendChild(row);
@@ -566,27 +603,27 @@
       var top = el("div", "fw-suggestion-top");
       top.appendChild(suggestionAvatar(m.name, m.profile_picture_url));
       var textWrap = el("div", "fw-suggestion-text");
-      textWrap.appendChild(el("p", "", m.name + (m.gender ? " · " + genderLabel(m.gender) : "") +
-        " is already on Qumanity but hasn't activated their Family Timeline."));
+      textWrap.appendChild(el("p", "", T("family.wizard.user_not_activated", "{name} is already on Qumanity but hasn't activated their Family Timeline.",
+        { name: m.name + (m.gender ? " · " + genderLabel(m.gender) : "") })));
       top.appendChild(textWrap);
       row.appendChild(top);
-      var notifyBtn = el("button", "qm-btn qm-btn-ghost", "Notify Them");
+      var notifyBtn = el("button", "qm-btn qm-btn-ghost", T("family.wizard.notify_them", "Notify Them"));
       notifyBtn.type = "button";
       notifyBtn.addEventListener("click", function () {
         state.slots[slotIndex].action = "notify";
         state.slots[slotIndex].user_id = m.user_id;
-        markSlotResolved(card, "Will notify " + m.name + " to activate.");
+        markSlotResolved(card, T("family.wizard.will_notify", "Will notify {name} to activate.", { name: m.name }));
       });
       row.appendChild(notifyBtn);
       body.appendChild(row);
     });
 
-    var createBtn = el("button", "qm-btn qm-btn-ghost", "Not them — create new instead");
+    var createBtn = el("button", "qm-btn qm-btn-ghost", T("family.wizard.not_them", "Not them — create new instead"));
     createBtn.type = "button";
     createBtn.addEventListener("click", function () {
       var s = state.slots[slotIndex];
       s.action = "create"; delete s.group_id; delete s.matched_node_id; delete s.user_id;
-      markSlotResolved(card, "Will create a new profile for " + slot.name + ".");
+      markSlotResolved(card, T("family.wizard.will_create", "Will create a new profile for {name}.", { name: slot.name }));
     });
     body.appendChild(createBtn);
   }
@@ -613,8 +650,8 @@
   }
 
   function actionLabel(action, slotKey) {
-    if (action === "join") return slotKey === "spouse" ? "Join instantly — no approval needed" : "Request to join an existing group";
-    return action === "notify" ? "Notify an existing member" : "Create a new profile";
+    if (action === "join") return slotKey === "spouse" ? T("family.wizard.action_join_spouse", "Join instantly — no approval needed") : T("family.wizard.action_join", "Request to join an existing group");
+    return action === "notify" ? T("family.wizard.action_notify", "Notify an existing member") : T("family.wizard.action_create", "Create a new profile");
   }
 
   function renderReview() {
@@ -622,16 +659,16 @@
     listEl.innerHTML = "";
 
     var statusRow = document.createElement("div");
-    statusRow.appendChild(el("dt", "", "Your Status"));
-    statusRow.appendChild(el("dd", "", STATUS_LABELS[state.relationship] || state.relationship));
+    statusRow.appendChild(el("dt", "", T("family.wizard.your_status", "Your Status")));
+    statusRow.appendChild(el("dd", "", statusLabel(state.relationship) || state.relationship));
     listEl.appendChild(statusRow);
 
     state.slots.forEach(function (slot) {
       var row = document.createElement("div");
-      row.appendChild(el("dt", "", slot.label));
+      row.appendChild(el("dt", "", slotLabel(slot)));
       var detail = slot.name
-        + (slot.gender ? " (" + GENDER_LABELS[slot.gender] + ")" : "")
-        + (slot.is_deceased ? " (deceased)" : "")
+        + (slot.gender ? " (" + childGenderLabel(slot.gender) + ")" : "")
+        + (slot.is_deceased ? " " + T("family.wizard.deceased", "(deceased)") : "")
         + " — " + actionLabel(slot.action, slot.key);
       row.appendChild(el("dd", "", detail));
       listEl.appendChild(row);
@@ -647,7 +684,7 @@
     var errEl = document.getElementById("fw-review-error");
     var noteEl = document.getElementById("fw-review-partial-note");
     errEl.hidden = true; noteEl.hidden = true;
-    btn.disabled = true; btn.textContent = "Activating…";
+    btn.disabled = true; btn.textContent = T("family.wizard.activating", "Activating…");
 
     var activatePayload = {
       father: slotPayload("father"), mother: slotPayload("mother"), relationship: state.relationship,
@@ -665,7 +702,7 @@
       var failed = (result.joined_requests || []).filter(function (e) { return e.status === "error"; });
       if (!failed.length) return null;
       var names = failed.map(function (e) { return e.label + " (" + e.name + ")"; }).join(", ");
-      return "We couldn't queue a join request for: " + names + " — " + failed[0].error + ".";
+      return T("family.wizard.join_errors", "We couldn't queue a join request for: {names} — {error}.", { names: names, error: failed[0].error });
     }
 
     api("/api/family/activate", activatePayload).then(function (activateResult) {
@@ -689,20 +726,19 @@
         var marryNote = joinErrorsNote(marryResult);
         var combined = [activateNote, marryNote].filter(Boolean).join(" ");
         if (combined) {
-          noteEl.textContent = "Your Family Timeline is active. " + combined + " You can retry this from your Personal tab.";
+          noteEl.textContent = T("family.wizard.active_with_notes", "Your Family Timeline is active. {notes} You can retry this from your Personal tab.", { notes: combined });
           noteEl.hidden = false;
         }
         finishWizard();
       }).catch(function (e) {
-        noteEl.textContent = "Your Family Timeline is active. Adding your spouse ran into a problem: " +
-          e.message + " — you can retry this from your Personal tab.";
+        noteEl.textContent = T("family.wizard.spouse_failed", "Your Family Timeline is active. Adding your spouse ran into a problem: {error} — you can retry this from your Personal tab.", { error: e.message });
         noteEl.hidden = false;
         finishWizard();
       });
     }).catch(function (e) {
       errEl.textContent = e.message;
       errEl.hidden = false;
-      btn.disabled = false; btn.textContent = "✅ Activate";
+      btn.disabled = false; btn.textContent = T("family.wizard.activate", "✅ Activate");
     });
   });
 
@@ -713,4 +749,10 @@
 
   // Exposed so family_tree.js can refresh the groups list after a successful "Leave this unit".
   window.QMFamilyRefresh = refreshFamilyPanel;
+  // Language switch (Step 7): the groups list and the wizard's built lists redraw in the new language.
+  document.addEventListener("qm-lang", function () {
+    refreshFamilyPanel();
+    if (screenEls.discover && !screenEls.discover.hidden && state.slots) renderDiscoverList();
+    if (screenEls.review && !screenEls.review.hidden && state.slots) renderReview();
+  });
 })();
