@@ -10,3 +10,4 @@ reportlab>=5.1
 qrcode>=7.4
 pypdf>=6.0
 indic_transliteration>=2.3
+anthropic>=2.17

@@ -56,6 +56,7 @@ import office_core
 import kundali_analyser
 import local_area_core
 import location_i18n_core
+import ugc_translate_core
 import lunar_core
 import logout_review_core
 import announcements_core
@@ -9982,6 +9983,7 @@ def ensure_database_ready() -> None:
         reports_core.ensure_tables(conn)
         qplay_core.ensure_tables(conn)
         location_i18n_core.ensure_tables(conn)
+        ugc_translate_core.ensure_tables(conn)
     finally:
         conn.close()
 
