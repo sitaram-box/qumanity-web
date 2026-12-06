@@ -58,6 +58,7 @@ import local_area_core
 import location_i18n_core
 import ugc_translate_core
 import post_lang_core
+import board_lock_core
 import lunar_core
 import logout_review_core
 import announcements_core
@@ -1844,10 +1845,64 @@ def api_board_vote():
     data = request.get_json(silent=True) or {}
     conn, user, loc = _board_user()
     try:
-        score = board_core.cast_vote(conn, user["id"], loc, int(data.get("post_id", 0)), int(data.get("value", 9)))
+        post_id = int(data.get("post_id", 0))
+        # B8: with QM_BOARD_STRICT_OPEN on, a first vote needs the post opened first.
+        board_lock_core.check_vote_allowed(conn, user["id"], post_id)
+        # The vote also releases the voting lock on this post, in the same transaction.
+        score = board_core.cast_vote(conn, user["id"], loc, post_id, int(data.get("value", 9)))
+    except board_lock_core.OpenFirst as e:
+        return jsonify({"error": str(e), "error_code": e.error_code}), 403
     finally:
         conn.close()
     return jsonify({"score": score})
+
+
+# ---- The voting lock (board translation plan Step 3, owner decisions B6-B9; board_lock_core) ----
+# A member who opens a post they can vote on cannot open another post until they vote on it. The
+# lock is a row in board_open_posts, so it survives refreshes, sign-outs and switching devices.
+
+@app.route("/api/board/<int:post_id>/open", methods=["POST"])
+@login_required
+@_board_error
+def api_board_open(post_id):
+    """Opens a post and returns its full text. 409 board.vote_pending (with the post that is still
+    open) when a different post is waiting for this member's vote -- the page shows the vote popup
+    for that post instead."""
+    is_admin = _is_admin()
+    conn, user, loc = _board_user()
+    try:
+        out = board_lock_core.open_post(conn, user["id"], loc, post_id, is_admin=is_admin)
+    except board_lock_core.VotePending as e:
+        return jsonify({"error": str(e), "error_code": e.error_code, "pending": e.pending}), 409
+    finally:
+        conn.close()
+    return jsonify(out)
+
+
+@app.route("/api/board/<int:post_id>/minimize", methods=["POST"])
+@login_required
+@_board_error
+def api_board_minimize(post_id):
+    """The post goes to the floating "waiting for your vote" bar. The lock does not change."""
+    conn, user, _loc = _board_user()
+    try:
+        out = board_lock_core.minimize(conn, user["id"], post_id)
+    finally:
+        conn.close()
+    return jsonify(out)
+
+
+@app.route("/api/board/pending")
+@login_required
+def api_board_pending():
+    """{"pending": the open unvoted post or null, "released": a one-time notice when a lock was
+    dropped because voting became impossible (window closed, post gone, member moved)}."""
+    conn, user, loc = _board_user()
+    try:
+        out = board_lock_core.pending(conn, user["id"], loc)
+    finally:
+        conn.close()
+    return jsonify(out)
 
 
 @app.route("/api/board/comment", methods=["POST"])
@@ -4906,6 +4961,17 @@ def api_me():
         profile.pop(hidden, None)
     profile["is_admin"] = _is_admin()
     profile["profile_picture_url"] = f"/api/users/{session['user_id']}/profile-picture" if profile.get("has_profile_picture") else None
+    # The voting lock (board translation plan Step 3): the post waiting for this member's vote, so
+    # any page (and the phone app) can show the floating bar. Added fields only.
+    conn = get_db()
+    try:
+        board_core.ensure_tables(conn)
+        user = _current_user_row(conn)
+        lock = board_lock_core.pending(conn, user["id"], json.loads(user["present_location_json"] or "{}"))
+    finally:
+        conn.close()
+    profile["board_pending"] = lock["pending"]
+    profile["board_released"] = lock["released"]
     return jsonify(profile)
 
 

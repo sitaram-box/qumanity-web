@@ -21,6 +21,7 @@ from __future__ import annotations
 import datetime as dt
 import json
 
+import board_lock_core
 import cycle_middleware
 import post_lang_core
 import qoin_core
@@ -80,6 +81,7 @@ def ensure_tables(conn):
     # subgroups from prior use); ensure_sub_tables() is idempotent, so calling it here makes this
     # function self-sufficient regardless of what's called it, including on a brand-new DB.
     ensure_sub_tables(conn)
+    board_lock_core.ensure_tables(conn)   # the voting lock (board translation plan Step 3)
     cols = {r["name"] for r in conn.execute("PRAGMA table_info(subgroups)")}
     if "admin_label" not in cols:
         conn.execute("ALTER TABLE subgroups ADD COLUMN admin_label TEXT")
@@ -460,6 +462,8 @@ def cast_vote(conn, user_id, present_location, post_id, value, now=None):
         (post_id, user_id, value, cycle_middleware.get_active_cycle_id(conn), _iso(now)),
     )
     conn.execute("UPDATE board_posts SET score = score + ? WHERE id = ?", (value - (old["value"] if old else 0), post_id))
+    # The vote releases the voting lock on this post (board_lock_core) in the same transaction.
+    board_lock_core.clear_on_vote(conn, user_id, post_id)
     conn.commit()
     return conn.execute("SELECT score FROM board_posts WHERE id=?", (post_id,)).fetchone()["score"]
 
@@ -630,6 +634,9 @@ def board_view(conn, user_id, present_location, level, now=None, is_admin=False)
             # Qoins when its own voting window closed.
             post_dict["reward"] = reward_by_post[p["id"]]
         posts.append(post_dict)
+    # B8 (board_lock_core): with QM_BOARD_STRICT_OPEN on, posts this member still has to vote on
+    # carry no body here -- it comes from POST /api/board/<id>/open. Off: unchanged.
+    board_lock_core.withhold_bodies(posts)
     post_price = None if level not in PAID_LEVELS else qoin_core.post_price(level, "text")
     currency_code, currency_symbol, currency_name = qoin_core.currency_for((present_location.get("country") or {}).get("code"))
     # 2026-10-28 ("first impression" upgrade, empty-state problem): a village with nobody posting
