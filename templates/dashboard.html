@@ -1578,6 +1578,16 @@
       <form id="bd-compose-form">
         <input data-i18n-attr="placeholder:dash.announce_new_form.title_optional" type="text" class="bd-title-input" id="bd-compose-title-input" maxlength="150" placeholder="Title (optional)" />
         <div class="bd-editor" id="bd-compose-editor"></div>
+        <!-- "Written in: Hindi · change" (board translation plan Step 2, B4): board.js fills it from
+             POST /api/board/detect-language as the author types; choosing from the list sends
+             lang_code with the post and stops the detection from changing it. -->
+        <div class="bd-lang-chip" id="bd-compose-lang" hidden>
+          <span data-i18n="board.compose.written_in">Written in:</span>
+          <b id="bd-compose-lang-name"></b>
+          <span aria-hidden="true">·</span>
+          <button type="button" class="bd-lang-change" id="bd-compose-lang-change" data-i18n="board.compose.change_lang">change</button>
+          <select id="bd-compose-lang-select" class="bd-lang-select" hidden data-i18n-attr="aria-label:board.compose.lang_select_label" aria-label="Language of this post"></select>
+        </div>
         <div class="bd-compose-footer">
           <label class="bd-test-toggle" id="bd-compose-test-toggle" hidden><input type="checkbox" id="bd-compose-test-checkbox"> <span data-i18n="dash.bd_compose_form.mark_as_test">🧪 Mark as test</span></label>
           <button data-i18n="dash.bd_compose_form.post" type="submit" class="qm-btn qm-btn-primary" id="bd-compose-submit-btn">Post</button>

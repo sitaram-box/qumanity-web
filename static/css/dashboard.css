@@ -1227,6 +1227,12 @@ span.qm-help-trigger { display: inline-flex; flex: 0 0 auto; align-items: center
 .bd-react:hover { border-color: #B8860B; }
 .bd-react.is-on { background: linear-gradient(120deg, #ff8a1f, #ffd24a); color: #1a1205; border-color: transparent; }
 
+.bd-lang-chip { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin-top: 8px; font-size: 0.85rem; color: var(--qm-text-dim); }
+.bd-lang-chip[hidden] { display: none; }
+.bd-lang-chip b { color: var(--qm-text); font-weight: 600; }
+.bd-lang-change { background: none; border: 0; padding: 4px 2px; min-height: 32px; font: inherit; color: var(--qm-gold-text); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+.bd-lang-select { font-size: 16px; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--qm-input-border); background: var(--qm-input-bg); color: var(--qm-text); max-width: 100%; }
+.bd-lang-select[hidden] { display: none; }
 .bd-test-toggle { display: flex; align-items: center; gap: 6px; font-size: 0.8rem; color: var(--qm-text-dim); cursor: pointer; }
 .bd-test-toggle[hidden] { display: none; }
 .bd-test-toggle input { margin: 0; }

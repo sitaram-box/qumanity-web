@@ -57,6 +57,7 @@ import kundali_analyser
 import local_area_core
 import location_i18n_core
 import ugc_translate_core
+import post_lang_core
 import lunar_core
 import logout_review_core
 import announcements_core
@@ -1760,9 +1761,11 @@ def api_board_post():
     is_test = _is_admin() and bool(data.get("is_test"))
     post_kind = "test" if is_test else "member"
     pid = board_core.create_post(conn, user["id"], loc, data.get("content"), data.get("level", "village"),
-                                  post_kind=post_kind, title=data.get("title"))
+                                  post_kind=post_kind, title=data.get("title"), lang_code=data.get("lang_code"))
+    row = conn.execute("SELECT lang_code, lang_source FROM board_posts WHERE id = ?", (pid,)).fetchone()
     conn.close()
-    return jsonify({"id": pid}), 201
+    # lang_code/lang_source (board translation plan Step 2): what was stored, so the page can show it.
+    return jsonify({"id": pid, "lang_code": row["lang_code"], "lang_source": row["lang_source"]}), 201
 
 
 @app.route("/api/board/<int:post_id>/edit", methods=["POST"])
@@ -1772,10 +1775,30 @@ def api_board_edit(post_id):
     data = request.get_json(silent=True) or {}
     conn, user, _loc = _board_user()
     try:
-        board_core.edit_post(conn, user["id"], post_id, data.get("title"), data.get("content"))
+        board_core.edit_post(conn, user["id"], post_id, data.get("title"), data.get("content"), lang_code=data.get("lang_code"))
+        row = conn.execute("SELECT lang_code, lang_source FROM board_posts WHERE id = ?", (post_id,)).fetchone()
     finally:
         conn.close()
-    return jsonify({"status": "ok"})
+    return jsonify({"status": "ok", "lang_code": row["lang_code"], "lang_source": row["lang_source"]})
+
+
+@app.route("/api/board/detect-language", methods=["POST"])
+@login_required
+def api_board_detect_language():
+    """The compose box's "Written in: Hindi · change" chip (board translation plan Step 2, B4):
+    what post_lang_core.detect() reads from the text so far, with the author's mother tongue as the
+    tie-break -- the same rule create_post() applies when the post is sent. Local, no service call,
+    nothing stored. choices is the list behind "change": English and the 12 languages."""
+    data = request.get_json(silent=True) or {}
+    text = post_lang_core.post_text(str(data.get("title") or "")[:board_core.MAX_TITLE_CHARS],
+                                    str(data.get("content") or "")[:20_000])
+    conn = get_db()
+    try:
+        mother = post_lang_core.author_mother_tongue(conn, session["user_id"])
+    finally:
+        conn.close()
+    code = post_lang_core.detect(text, mother)
+    return jsonify({"lang_code": code, "language": post_lang_core.describe(code), "choices": post_lang_core.choices()})
 
 
 @app.route("/api/board/<int:post_id>/delete", methods=["POST"])

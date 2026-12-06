@@ -22,6 +22,7 @@ import datetime as dt
 import json
 
 import cycle_middleware
+import post_lang_core
 import qoin_core
 
 LEVELS = ["village", "tehsil", "district", "state", "zone", "country", "continent", "earth"]
@@ -85,7 +86,10 @@ def ensure_tables(conn):
     # Staff moderation on visited boards (2026-12-04, Search plan step 5): who returned a post to
     # its author or hid a comment, when, and why. The full record is in staff_actions as well.
     post_cols = {r["name"] for r in conn.execute("PRAGMA table_info(board_posts)")}
-    for col, decl in (("moderated_by", "INTEGER"), ("moderated_at", "TEXT"), ("moderation_reason", "TEXT")):
+    # The post's language (board translation plan, Step 2): migration 062 adds and backfills these
+    # on an existing database; adding them here too keeps a brand-new database whole either way.
+    for col, decl in (("moderated_by", "INTEGER"), ("moderated_at", "TEXT"), ("moderation_reason", "TEXT"),
+                      ("lang_code", "TEXT"), ("lang_source", "TEXT")):
         if col not in post_cols:
             conn.execute(f"ALTER TABLE board_posts ADD COLUMN {col} {decl}")
     comment_cols = {r["name"] for r in conn.execute("PRAGMA table_info(board_comments)")}
@@ -118,22 +122,28 @@ def group_for(chain: list[dict], level: str):
     return next((g for g in chain if g["level"] == level), None)
 
 
-def _open_window(conn, author_id, chain, idx, content, origin_id, now, post_kind="member", is_demo_post=False, title=None):
+def _open_window(conn, author_id, chain, idx, content, origin_id, now, post_kind="member", is_demo_post=False, title=None,
+                 lang_code=None, lang_source=None):
     """post_kind/is_demo_post are written in THIS SAME INSERT, never by a follow-up UPDATE --
     is_test is computed from post_kind right here in SQL (1 only when post_kind='test'), so the
     invariant is_test == (post_kind == 'test') holds from the instant the row exists; there is no
     window, however small, where a test post could exist without its test flag set (2026-10-17).
 
     title (2026-12-01): carried forward unchanged on elevation, same as content -- a post that
-    climbs from Village to Tehsil keeps the headline it was given, it isn't re-titled."""
+    climbs from Village to Tehsil keeps the headline it was given, it isn't re-titled.
+
+    lang_code/lang_source (2026-12-06, post_lang_core): the post's language, carried forward on
+    elevation like the title."""
     g = chain[idx]
     end = now + dt.timedelta(days=WINDOW_DAYS[g["level"]])
     cur = conn.execute(
         """INSERT INTO board_posts (author_id, level, group_id, group_name, content, title, status, score, voting_start, voting_end,
-                                    origin_post_id, chain_json, created_at, cycle_id, post_kind, is_test, is_demo_post)
-           VALUES (?, ?, ?, ?, ?, ?, 'active', 0, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+                                    origin_post_id, chain_json, created_at, cycle_id, post_kind, is_test, is_demo_post,
+                                    lang_code, lang_source)
+           VALUES (?, ?, ?, ?, ?, ?, 'active', 0, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
         (author_id, g["level"], g["id"], g["name"], content, title, _iso(now), _iso(end), origin_id, json.dumps(chain), _iso(now),
-         cycle_middleware.get_active_cycle_id(conn), post_kind, 1 if post_kind == "test" else 0, 1 if is_demo_post else 0),
+         cycle_middleware.get_active_cycle_id(conn), post_kind, 1 if post_kind == "test" else 0, 1 if is_demo_post else 0,
+         lang_code, lang_source),
     )
     return cur.lastrowid
 
@@ -142,7 +152,7 @@ PAID_LEVELS = ("tehsil", "district", "state", "zone")  # text-only paid posting;
 
 
 def create_post(conn, user_id, present_location, content, level="village", now=None, post_kind="member", is_demo_post=False,
-                 title=None):
+                 title=None, lang_code=None):
     """Village posting is free. Tehsil→Zone posting is a paid text-only service (qoin_core.post_price);
     the price is debited from the poster's wallet before the post opens for voting.
 
@@ -156,7 +166,10 @@ def create_post(conn, user_id, present_location, content, level="village", now=N
     data gap. content itself stays the safe whitelist-markup text qmail_format.js already knows
     how to render (never raw HTML) -- extended client-side (static/js/board_editor.js) with list/
     table syntax, same convention as Qmail; this function has no formatting opinion either way,
-    it only enforces length."""
+    it only enforces length.
+
+    lang_code (2026-12-06, board translation plan B4): the language the author says the post is
+    in; None (every caller before this date) detects it from the script -- post_lang_core.resolve()."""
     import wallet_core
     now = now or dt.datetime.now(dt.timezone.utc)
     content = (content or "").strip()
@@ -167,6 +180,7 @@ def create_post(conn, user_id, present_location, content, level="village", now=N
         raise ValueError(f"Posts can be at most {MAX_POST_CHARS} characters")
     if title and len(title) > MAX_TITLE_CHARS:
         raise ValueError(f"Titles can be at most {MAX_TITLE_CHARS} characters")
+    lang_code, lang_source = post_lang_core.resolve(conn, user_id, title, content, lang_code)
     chain = chain_of(present_location)
     if level == "village":
         if chain[0]["level"] != "village":
@@ -183,19 +197,23 @@ def create_post(conn, user_id, present_location, content, level="village", now=N
         if balance < price:
             raise ValueError(f"Posting here costs {price} Qoins and your wallet has {balance}")
         wallet_core._credit(conn, "user", str(user_id), -price, f"Paid post at {LEVEL_LABEL[level]}")
-    pid = _open_window(conn, user_id, chain, idx, content, None, now, post_kind=post_kind, is_demo_post=is_demo_post, title=title)
+    pid = _open_window(conn, user_id, chain, idx, content, None, now, post_kind=post_kind, is_demo_post=is_demo_post, title=title,
+                       lang_code=lang_code, lang_source=lang_source)
     conn.commit()
     return pid
 
 
-def edit_post(conn, user_id, post_id, title, content, now=None):
+def edit_post(conn, user_id, post_id, title, content, now=None, lang_code=None):
     """Village-only, author-only, within EDIT_WINDOW_HOURS of creation -- matches create_post()'s
     own validation for content/title length. Votes already cast are left standing on purpose
     (2026-12-01 decision): resetting them on every edit would let an author farm repeated "fresh"
     voting windows on the same post by editing it over and over. The server is the only gate here
     (the edit/delete buttons are also hidden client-side past the window, for a clean UI, but that
     never substitutes for this check -- same "never trust the client" rule as create_post()'s own
-    is_test gate in app.py)."""
+    is_test gate in app.py).
+
+    lang_code: as in create_post(). Left out, a language the author chose before is kept and a
+    detected one is detected again from the new text."""
     now = now or dt.datetime.now(dt.timezone.utc)
     content = (content or "").strip()
     title = (title or "").strip() or None
@@ -214,7 +232,9 @@ def edit_post(conn, user_id, post_id, title, content, now=None):
         raise PermissionError("Posts above Village cannot be edited")
     if now - _parse(post["created_at"]) > dt.timedelta(hours=EDIT_WINDOW_HOURS):
         raise PermissionError("The 24-hour edit window has closed")
-    conn.execute("UPDATE board_posts SET title = ?, content = ?, edited_at = ? WHERE id = ?", (title, content, _iso(now), post_id))
+    lang_code, lang_source = post_lang_core.resolve(conn, user_id, title, content, lang_code, previous=post)
+    conn.execute("UPDATE board_posts SET title = ?, content = ?, edited_at = ?, lang_code = ?, lang_source = ? WHERE id = ?",
+                 (title, content, _iso(now), lang_code, lang_source, post_id))
     conn.commit()
 
 
@@ -257,12 +277,14 @@ def create_council_update(conn, user_id, present_location, content, level="villa
     g = group_for(chain, level)
     if not g:
         raise ValueError("You have no group at this level")
+    lang_code, lang_source = post_lang_core.resolve(conn, user_id, None, content)
     cur = conn.execute(
         """INSERT INTO board_posts (author_id, level, group_id, group_name, content, status, score, voting_start, voting_end,
-                                    origin_post_id, chain_json, created_at, cycle_id, post_kind, is_test, is_demo_post)
-           VALUES (?, ?, ?, ?, ?, 'published', 0, ?, ?, NULL, ?, ?, ?, 'council_update', 0, 0)""",
+                                    origin_post_id, chain_json, created_at, cycle_id, post_kind, is_test, is_demo_post,
+                                    lang_code, lang_source)
+           VALUES (?, ?, ?, ?, ?, 'published', 0, ?, ?, NULL, ?, ?, ?, 'council_update', 0, 0, ?, ?)""",
         (user_id, g["level"], g["id"], g["name"], content, _iso(now), _iso(now), json.dumps(chain), _iso(now),
-         cycle_middleware.get_active_cycle_id(conn)),
+         cycle_middleware.get_active_cycle_id(conn), lang_code, lang_source),
     )
     conn.commit()
     return cur.lastrowid
@@ -353,7 +375,8 @@ def settle(conn, now=None):
                 # 'member' (the default), immediately visible to real members, votable by
                 # anyone, and real-rewarded, defeating the entire point of testing elevation.
                 new_id = _open_window(conn, p["author_id"], chain, nxt, p["content"], p["id"], _parse(p["voting_end"]),
-                                       post_kind=p["post_kind"], is_demo_post=bool(p["is_demo_post"]), title=p["title"])
+                                       post_kind=p["post_kind"], is_demo_post=bool(p["is_demo_post"]), title=p["title"],
+                                       lang_code=p["lang_code"], lang_source=p["lang_source"])
                 # Q-Play Phase 1 (2026-11-30): the ORIGINAL post's own row no longer gets a
                 # distinct 'elevated' status -- it becomes 'freeze' just like a non-winning
                 # positive post (so it keeps showing on the current level's board, and in
@@ -580,7 +603,7 @@ def board_view(conn, user_id, present_location, level, now=None, is_admin=False)
             "author_public_id": p["author_public_id"],
             "mine": p["author_id"] == user_id, "title": p["title"], "content": p["content"], "status": p["status"],
             "score": p["score"], "my_vote": p["my_vote"], "created_at": p["created_at"], "voting_end": p["voting_end"],
-            "edited_at": p["edited_at"],
+            "edited_at": p["edited_at"], "lang_code": p["lang_code"],
             "threshold": THRESHOLD[level], "window_days": WINDOW_DAYS[level], "origin": origin, "elevated_to": nxt, "comments": comments,
             # 2026-10-27: test posts are votable too (cast_vote() already allowed this -- this
             # flag just never matched it, which is exactly why an escalated test post couldn't be

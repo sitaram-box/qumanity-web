@@ -953,11 +953,79 @@
     var composeSubmitBtn = document.getElementById("bd-compose-submit-btn");
     var composeEditor = null; // one lazily-created Quill instance, reused for every board's compose modal
 
+    // ---- "Written in: Hindi · change" (board translation plan Step 2, owner decision B4). The
+    // server reads the language from the script (POST /api/board/detect-language, the same rule
+    // create_post() uses), 600 ms after the author stops typing. Choosing from the list makes it
+    // the author's choice: it is sent as lang_code and typing no longer changes it. Nothing chosen
+    // means no lang_code is sent and the server detects it again when the post arrives.
+    var langChip = document.getElementById("bd-compose-lang");
+    var langNameEl = document.getElementById("bd-compose-lang-name");
+    var langChangeBtn = document.getElementById("bd-compose-lang-change");
+    var langSelect = document.getElementById("bd-compose-lang-select");
+    var langState = { chosen: null, detected: null, choices: [], timer: null, seq: 0 };
+    function langLabel(info) { return !info ? "" : (info.native && info.native !== info.name ? info.name + " · " + info.native : info.name); }
+    function showLang() {
+      var code = langState.chosen || langState.detected;
+      var info = langState.choices.filter(function (c) { return c.code === code; })[0];
+      langChip.hidden = !info;
+      langNameEl.textContent = langLabel(info);
+    }
+    function fillLangSelect() {
+      langSelect.innerHTML = "";
+      langState.choices.forEach(function (c) {
+        var o = el("option", "", langLabel(c)); o.value = c.code;
+        if (c.code === (langState.chosen || langState.detected)) o.selected = true;
+        langSelect.appendChild(o);
+      });
+    }
+    function detectLangSoon() {
+      if (langState.chosen) return;
+      clearTimeout(langState.timer);
+      langState.timer = setTimeout(function () {
+        var seq = ++langState.seq;
+        api("/api/board/detect-language", { title: composeTitleInput.value, content: composeEditor ? composeEditor.getMarkup() : "" })
+          .then(function (d) {
+            if (seq !== langState.seq || langState.chosen) return;   // an older answer, or the author has chosen
+            langState.choices = d.choices || [];
+            langState.detected = d.lang_code;
+            showLang();
+          }).catch(function () {});
+      }, 600);
+    }
+    function resetLang() {
+      clearTimeout(langState.timer);
+      langState.seq++;
+      langState.chosen = null; langState.detected = null;
+      langChip.hidden = true; showChangeLink(true);
+    }
+    function showChangeLink(on) {
+      // The "·" before "change" goes with it, so the open list never trails a lone dot.
+      langChangeBtn.hidden = !on;
+      langChangeBtn.previousElementSibling.hidden = !on;
+      langSelect.hidden = on;
+    }
+    if (langChip) {
+      langChangeBtn.addEventListener("click", function () {
+        fillLangSelect();
+        showChangeLink(false);
+        langSelect.focus();
+      });
+      langSelect.addEventListener("change", function () {
+        langState.chosen = langSelect.value;
+        showChangeLink(true);
+        showLang();
+      });
+      composeTitleInput.addEventListener("input", detectLangSoon);
+    }
+
     function openComposeModal(v, lvl, reload) {
       composeModalTitle.textContent = v.can_post ? T("board.compose.share_title", "Share something with your village") : T("board.compose.write_title", "Write your post");
       composeTitleInput.value = "";
-      if (!composeEditor) composeEditor = window.QMBoardEditor.create(document.getElementById("bd-compose-editor"), { placeholder: T("board.compose.placeholder", "Write your post…") });
-      else composeEditor.clear();
+      if (!composeEditor) {
+        composeEditor = window.QMBoardEditor.create(document.getElementById("bd-compose-editor"), { placeholder: T("board.compose.placeholder", "Write your post…") });
+        if (langChip) composeEditor.quill.on("text-change", detectLangSoon);
+      } else composeEditor.clear();
+      if (langChip) resetLang();
       composeTestToggleBox.hidden = !v.is_admin;
       composeTestCheckbox.checked = false;
       composeSubmitBtn.textContent = v.can_post ? T("board.compose.post", "Post") : T("board.compose.post", "Post") + " · " + priceLine(v);
@@ -967,6 +1035,7 @@
         if (composeEditor.isEmpty()) { alert(T("board.write_something", "Write something to post")); return; }
         if (v.can_pay_post && !window.confirm(T("board.compose.wallet_confirm", "{price} — from your wallet. Continue?", { price: priceLine(v) }))) return;
         var postBody = { title: composeTitleInput.value, content: composeEditor.getMarkup(), level: lvl };
+        if (langState.chosen) postBody.lang_code = langState.chosen;
         if (composeTestCheckbox.checked) postBody.is_test = true;
         api("/api/board/post", postBody).then(function () { composeModal.hidden = true; reload(); }).catch(function (er) { alert(er.message); });
       };

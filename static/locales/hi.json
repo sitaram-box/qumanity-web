@@ -2558,5 +2558,8 @@
   "reg_month_6": "जून",
   "reg_month_7": "जुलाई",
   "reg_month_8": "अगस्त",
-  "reg_month_9": "सितंबर"
+  "reg_month_9": "सितंबर",
+  "board.compose.change_lang": "बदलें",
+  "board.compose.lang_select_label": "इस पोस्ट की भाषा",
+  "board.compose.written_in": "भाषा:"
 }
