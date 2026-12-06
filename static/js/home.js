@@ -67,7 +67,7 @@
   });
 
   // ---- Count-up numbers + scroll reveals ----
-  function fmt(n) { return n.toLocaleString("en-US"); }
+  function fmt(n) { return window.QM && QM.i18n ? QM.i18n.fmtNum(n) : n.toLocaleString("en-IN"); }
   function countUp(el) {
     var target = parseInt(el.getAttribute("data-count"), 10);
     var suffix = el.getAttribute("data-suffix") || "";

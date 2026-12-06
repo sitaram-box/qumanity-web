@@ -66,7 +66,10 @@ code_en, code_areas, _ = cat.scan_code()
 check("every key the code uses is in the English master", set(code_areas) <= set(EN), short(set(code_areas) - set(EN)))
 check("the master's English matches the code's English", all(EN[k] == v for k, v in code_en.items() if k in EN),
       short(k for k, v in code_en.items() if EN.get(k) != v))
-check("no English value carries escaped HTML", not [k for k, v in EN.items() if re.search(r"&(amp|lt|gt|quot|#\d+);", v)])
+# Plain-text values must hold "&", not "&amp;". A data-i18n-html value (Step 3) is inline HTML, where
+# "&amp;" is the right spelling, so a value carrying tags is left out of this check.
+check("no plain-text English value carries escaped HTML",
+      not [k for k, v in EN.items() if re.search(r"&(amp|lt|gt|quot|#\d+);", v) and not re.search(r"</?[a-z]+[ >/]", v)])
 check("the 209 keys missing before Step 0 are there (registration, checklist, welcome, tour)",
       {"reg_assist_banner", "gs_key", "wel_title", "tour_nav_title"} <= set(EN))
 

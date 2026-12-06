@@ -193,3 +193,161 @@ def _row_get(row, key):
         return row[key]
     except (KeyError, IndexError):
         return None
+
+
+# ---------- Drawing a page in its language (localization plan Step 3, 2026-12-06) ----------
+# Templates keep their English text and mark it with data-i18n attributes (the same marks
+# static/js/qm_i18n.js uses to switch language live). translate_html() runs over a rendered page
+# before it is sent and swaps each marked text for its translation, so a visitor sees their own
+# language from the first paint, with no English flash. It only swaps text that still reads
+# exactly as the English master says: anything a template filled in from data stays as it is.
+#   data-i18n="key"        the element's text (an element with no child elements)
+#   data-i18n-html="key"   the element's content, which may hold <b>, <em>, <a> and similar
+#   data-i18n-attr="placeholder:key|title:key"   attribute values
+# A swapped element gets data-i18n-tr (so the page script knows its English is in the catalog,
+# not in the page) and, for Urdu, dir="rtl" (owner decision D8: text blocks only).
+
+_MARKED_TAG_RE = re.compile(r"<([a-zA-Z][\w-]*)(\s[^<>]*?\bdata-i18n(?:-html|-attr)?=[^<>]*?)(/?)>")
+_ATTR_RE = re.compile(r'([^\s=/>]+)(?:\s*=\s*("[^"]*"|\'[^\']*\'|[^\s"\'=<>`]+))?')
+INLINE_TAGS = frozenset({"b", "strong", "em", "i", "br", "a", "small", "u", "mark", "abbr", "sup", "sub"})
+_SAFE_ATTRS = {"class", "title", "href", "target", "rel"}
+
+
+def _attrs(raw: str) -> list:
+    """[(name, value as written -- entities still escaped -- or None, the attribute's own text)]"""
+    out = []
+    for m in _ATTR_RE.finditer(raw):
+        value = m.group(2)
+        if value is not None and value[:1] in "\"'":
+            value = value[1:-1]
+        out.append((m.group(1), value, m.group(0)))
+    return out
+
+
+def _norm(text: str) -> str:
+    return " ".join(text.split())
+
+
+def inner_end(src: str, pos: int, tag: str) -> int | None:
+    """Where the element whose start tag ends at `pos` closes (the index of its "</tag"), counting
+    nested elements of the same name. None if it never closes."""
+    open_re = re.compile(r"<(/?)" + re.escape(tag) + r"\b[^>]*?(/?)>", re.I)
+    depth = 1
+    for m in open_re.finditer(src, pos):
+        if m.group(1):
+            depth -= 1
+            if depth == 0:
+                return m.start()
+        elif not m.group(2):
+            depth += 1
+    return None
+
+
+def sanitize_inline(markup: str, allowed_hrefs=()) -> str:
+    """Translated inline markup, cut down to INLINE_TAGS with class/title attributes and, on <a>,
+    only an href the English text itself had. Everything else is kept as escaped text."""
+    from html.parser import HTMLParser
+    import html as _html
+    out = []
+    hrefs = set(allowed_hrefs)
+
+    class _P(HTMLParser):
+        def handle_starttag(self, tag, attrs):
+            if tag not in INLINE_TAGS:
+                return
+            keep = []
+            for k, v in attrs:
+                if k not in _SAFE_ATTRS or v is None:
+                    continue
+                if k == "href" and v not in hrefs:
+                    continue
+                keep.append(f' {k}="{_html.escape(v, quote=True)}"')
+            out.append(f"<{tag}{''.join(keep)}>")
+
+        def handle_endtag(self, tag):
+            if tag in INLINE_TAGS and tag != "br":
+                out.append(f"</{tag}>")
+
+        def handle_data(self, data):
+            out.append(_html.escape(data, quote=False))
+
+    p = _P(convert_charrefs=True)
+    p.feed(markup)
+    p.close()
+    return "".join(out)
+
+
+def translate_html(page: str, lang: str | None) -> str:
+    """The rendered page with every marked English text swapped for `lang`'s translation (see above)."""
+    import html as _html
+    lang = normalize(lang)
+    if not lang or lang == DEFAULT_LANG or "data-i18n" not in page:
+        return page
+    cat = catalog()
+    own, en = cat.get(lang, {}), cat[DEFAULT_LANG]
+    rtl = lang in RTL_LANGS
+
+    def translation(key):
+        text = own.get(key)
+        return text if text and key in en and text != en[key] else None
+
+    out, pos = [], 0
+    for m in _MARKED_TAG_RE.finditer(page):
+        if m.start() < pos:
+            continue  # inside content already replaced
+        tag, raw_attrs, selfclose = m.group(1).lower(), m.group(2), m.group(3)
+        attrs = _attrs(raw_attrs)
+        names = {k for k, _, _ in attrs}
+        changed, new_attrs = False, []
+        attr_map = {}
+        for k, v, _ in attrs:
+            if k == "data-i18n-attr" and v:
+                for pair in v.split("|"):
+                    name, _, key = pair.partition(":")
+                    if name.strip() and key.strip():
+                        attr_map[name.strip()] = key.strip()
+        for k, v, written in attrs:
+            if k in attr_map and v is not None:
+                key = attr_map[k]
+                tr = translation(key)
+                if tr and _norm(_html.unescape(v)) == _norm(en[key]):
+                    written = f'{k}="{_html.escape(tr, quote=True)}"'
+                    changed = True
+            new_attrs.append(written)
+
+        body_key = next((v for k, v, _ in attrs if k == "data-i18n" and v), None)
+        html_key = next((v for k, v, _ in attrs if k == "data-i18n-html" and v), None)
+        content_start, content_end, new_content = m.end(), None, None
+        if not selfclose and (body_key or html_key):
+            if body_key:
+                lt = page.find("<", content_start)
+                if lt != -1 and page[lt:lt + 2 + len(tag)].lower() == f"</{tag}":
+                    inner = page[content_start:lt]
+                    tr = translation(body_key)
+                    if tr and _norm(_html.unescape(inner)) == _norm(en[body_key]):
+                        content_end, new_content = lt, _html.escape(tr, quote=False)
+            else:
+                end = inner_end(page, content_start, tag)
+                if end is not None:
+                    inner = page[content_start:end]
+                    tr = translation(html_key)
+                    if tr and _norm(inner) == _norm(en[html_key]):
+                        hrefs = [_html.unescape(v) for k, v, _ in _attrs(" ".join(re.findall(r"<a\b([^>]*)>", inner))) if k == "href" and v]
+                        content_end, new_content = end, sanitize_inline(tr, hrefs)
+
+        if not changed and new_content is None:
+            continue
+        if new_content is not None:
+            new_attrs.append("data-i18n-tr")
+            if rtl and "dir" not in names:
+                new_attrs.append('dir="rtl"')
+        rebuilt = "<" + m.group(1) + "".join(" " + a for a in new_attrs) + (" /" if selfclose else "") + ">"
+        out.append(page[pos:m.start()])
+        out.append(rebuilt)
+        if new_content is not None:
+            out.append(new_content)
+            pos = content_end
+        else:
+            pos = m.end()
+    out.append(page[pos:])
+    return "".join(out)

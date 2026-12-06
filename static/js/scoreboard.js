@@ -11,7 +11,16 @@
   var statesMore = document.getElementById("sb-states-more");
   if (!totalEl) return;
 
-  function fmt(n) { return n.toLocaleString("en-US"); }
+  // Words come from the catalog (home.sb.*); zone and state names are location names, which get
+  // their own translations in localization plan Step 5.
+  function T(key, fallback, vars) {
+    if (window.QM && QM.i18n) return QM.i18n.t(key, fallback, vars);
+    return String(fallback).replace(/\{(\w+)\}/g, function (m, k) { return vars && k in vars ? fmt(vars[k]) : m; });
+  }
+  function fmt(n) { return window.QM && QM.i18n ? QM.i18n.fmtNum(n) : n.toLocaleString("en-IN"); }
+  function members(n) {
+    return n === 1 ? T("home.sb.member_one", "1 member") : T("home.sb.members_n", "{n} members", { n: n });
+  }
 
   function countUp(el, target) {
     var start = null, dur = 1200;
@@ -61,7 +70,7 @@
 
       var count = document.createElement("span");
       count.className = "hm-sb-count";
-      count.textContent = fmt(row.total_users || 0) + " member" + (row.total_users === 1 ? "" : "s");
+      count.textContent = members(row.total_users || 0);
       a.appendChild(count);
 
       li.appendChild(a);
@@ -69,16 +78,28 @@
     });
   }
 
+  var last = null;
+  function render(data) {
+    renderList(zonesList, data.zones || [], "zone");
+    renderList(statesList, data.states || [], "state");
+    if (data.states_total_count > (data.states || []).length) {
+      statesMore.hidden = false;
+      statesMore.textContent = T("home.sb.more_states", "+ {n} more States", { n: data.states_total_count - data.states.length });
+    }
+  }
+  // A language switch redraws the lists and the total in the new language.
+  document.addEventListener("qm-lang", function () {
+    if (!last) return;
+    totalEl.textContent = fmt(last.total_members || 0);
+    render(last);
+  });
+
   fetch("/api/scoreboard/india")
     .then(function (r) { return r.json(); })
     .then(function (data) {
+      last = data;
       countUp(totalEl, data.total_members || 0);
-      renderList(zonesList, data.zones || [], "zone");
-      renderList(statesList, data.states || [], "state");
-      if (data.states_total_count > (data.states || []).length) {
-        statesMore.hidden = false;
-        statesMore.textContent = "+ " + (data.states_total_count - data.states.length) + " more States";
-      }
+      render(data);
     })
     .catch(function (err) { console.error("Failed to load the India scoreboard", err); });
 })();

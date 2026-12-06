@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import sys
 import tempfile
 
@@ -171,7 +172,9 @@ check("#live breakdown present", all(s in html for s in (
 check("#live dropdown has the same four choices", html.count('value="subcontinent"') == 2 and html.count('value="earth"') == 2)
 check("breakdown script after the hero map script", html.index("js/home_hero_map.js") < html.index("js/home_live_breakdown.js"))
 check("scoreboard kept", 'id="sb-total-count"' in html)
-nav = html[html.index('<nav class="hm-links"'):html.index("</nav>")]
+# The tag also carries data-i18n-attr since localization Step 3, so find it by its class.
+_nav_at = re.search(r'<nav[^>]*\sclass="hm-links"', html).start()
+nav = html[_nav_at:html.index("</nav>", _nav_at)]
 check("nav: About dropdown, Live stats, Future, Sign in", all(s in nav for s in (
     'id="hm-about-btn"', 'data-i18n="nav_about"', 'href="#live" data-i18n="nav_live_stats"', 'data-i18n="nav_future"', 'data-i18n="login"')))
 check("nav: About links moved into the dropdown", nav.index('id="hm-about-menu"') < nav.index('data-i18n="nav_vision"') < nav.index('data-i18n="nav_roadmap"'))

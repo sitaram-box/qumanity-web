@@ -27,8 +27,18 @@
   if (!root || !fab || !panel || !chat || !form || !input) return;
 
   var LOGGED_IN = root.getAttribute("data-logged-in") === "true";
+  // Text in the visitor's language (static/js/qm_i18n.js; support.* keys in the common area),
+  // English where a page doesn't load it or a line isn't translated yet. Lines already in the
+  // transcript stay in the language they were written in.
+  function T(key, fallback, vars) {
+    if (window.QM && QM.i18n) return QM.i18n.t(key, fallback, vars);
+    return String(fallback).replace(/\{(\w+)\}/g, function (m, k) { return vars && k in vars ? vars[k] : m; });
+  }
   var STORE_KEY = "qs_support_v1";
-  var CATEGORIES = [["query", "A question"], ["complaint", "A complaint"], ["proposal", "A proposal"]];
+  function categories() {
+    return [["query", T("support.cat.query", "A question")], ["complaint", T("support.cat.complaint", "A complaint")],
+      ["proposal", T("support.cat.proposal", "A proposal")]];
+  }
   var EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
   var PHONE_RE = /^[+]?[0-9][0-9 \-]{6,19}$/;
 
@@ -51,6 +61,8 @@
   function renderMsg(entry) {
     var el = document.createElement("div");
     el.className = "qs-msg " + (entry.who === "user" ? "is-user" : "is-bot") + (entry.kind ? " is-" + entry.kind : "");
+    // Urdu lines (bot or visitor) run right to left; the browser decides from the text itself (D8).
+    el.setAttribute("dir", "auto");
     if (entry.kind === "ref" && entry.ref) {
       // "Ticket <b>QS-000123</b> received..." -- built with text nodes, never innerHTML.
       el.appendChild(document.createTextNode(entry.before || ""));
@@ -75,6 +87,7 @@
   function renderChoices(options) {
     var wrap = document.createElement("div");
     wrap.className = "qs-choices";
+    wrap.setAttribute("dir", "auto");
     options.forEach(function (opt) {
       var btn = document.createElement("button");
       btn.type = "button";
@@ -101,19 +114,19 @@
   // ---- The steps ----
   function promptForStep() {
     if (state.step === "category") {
-      setInput(false, "Pick an option above…");
-      renderChoices(CATEGORIES.map(function (c) {
+      setInput(false, T("support.ph.pick", "Pick an option above…"));
+      renderChoices(categories().map(function (c) {
         return [c[0], c[1], function () { say("user", c[1]); state.category = c[0]; afterCategory(); }];
       }));
     } else if (state.step === "name") {
-      setInput(true, "Your name…");
+      setInput(true, T("support.ph.name", "Your name…"));
     } else if (state.step === "contact") {
-      setInput(true, "Email or phone number…");
+      setInput(true, T("support.ph.contact", "Email or phone number…"));
     } else if (state.step === "body") {
-      setInput(true, "Type your message…");
+      setInput(true, T("support.ph.message", "Type your message…"));
     } else if (state.step === "done") {
-      setInput(false, "Ticket sent");
-      renderChoices([["new", "Start a new request", function () { startNew(); }]]);
+      setInput(false, T("support.ph.sent", "Ticket sent"));
+      renderChoices([["new", T("support.new_request", "Start a new request"), function () { startNew(); }]]);
     } else {
       setInput(false, "");
     }
@@ -122,10 +135,10 @@
   function afterCategory() {
     if (LOGGED_IN) {
       state.step = "body";
-      say("bot", "What would you like to tell us?");
+      say("bot", T("support.ask_message", "What would you like to tell us?"));
     } else {
       state.step = "name";
-      say("bot", "What's your name?");
+      say("bot", T("support.ask_name", "What's your name?"));
     }
     promptForStep();
   }
@@ -133,7 +146,7 @@
   function startNew() {
     chat.innerHTML = "";
     state = { step: "category", category: null, name: null, contact: null, log: [] };
-    say("bot", "Hi! I'm Qumanity's support assistant. What's this about?");
+    say("bot", T("support.greeting", "Hi! I'm Qumanity's support assistant. What's this about?"));
     promptForStep();
   }
 
@@ -151,19 +164,19 @@
       say("user", value);
       state.name = value.slice(0, 200);
       state.step = "contact";
-      say("bot", "Thanks, " + state.name + ". What email address or phone number should we reply to?");
+      say("bot", T("support.ask_contact", "Thanks, {name}. What email address or phone number should we reply to?", { name: state.name }));
       promptForStep();
     } else if (state.step === "contact") {
       if (!value) return;
       say("user", value);
       if (!EMAIL_RE.test(value) && !PHONE_RE.test(value)) {
-        say("bot", "That doesn't look like an email address or phone number. We need one to reply to you. Please try again.", "error");
+        say("bot", T("support.bad_contact", "That doesn't look like an email address or phone number. We need one to reply to you. Please try again."), "error");
         promptForStep();
         return;
       }
       state.contact = value.slice(0, 200);
       state.step = "body";
-      say("bot", "What would you like to tell us?");
+      say("bot", T("support.ask_message", "What would you like to tell us?"));
       promptForStep();
     } else if (state.step === "body") {
       if (!value) return;
@@ -175,10 +188,11 @@
   function submitTicket(body) {
     state.step = "submitting";
     save();
-    setInput(false, "Sending…");
+    setInput(false, T("support.ph.sending", "Sending…"));
     var waiting = document.createElement("div");
     waiting.className = "qs-msg is-bot";
-    waiting.textContent = "One moment…";
+    waiting.setAttribute("dir", "auto");
+    waiting.textContent = T("support.waiting", "One moment…");
     chat.appendChild(waiting);
     scrollDown();
 
@@ -193,18 +207,20 @@
     })
       .then(function (r) {
         return r.json().catch(function () { return {}; }).then(function (j) {
-          if (!r.ok) throw new Error(j.error || "Something went wrong");
+          if (!r.ok) throw new Error(j.error || T("support.error_generic", "Something went wrong"));
           return j;
         });
       })
       .then(function (data) {
         waiting.remove();
-        var after = LOGGED_IN
-          ? " received. We'll reply in My Tickets in your Private account."
-          : " received. We'll reply to " + state.contact + ".";
-        var entry = { who: "bot", kind: "ref", ref: data.ticket_ref || "", before: "Ticket ", after: after,
-          text: "Ticket " + (data.ticket_ref || "") + after };
-        if (!data.ticket_ref) { entry = { who: "bot", text: data.message || "Thanks, we've received your message." }; }
+        // One sentence per case, with {ref} where the ticket number goes (shown in bold).
+        var sentence = LOGGED_IN
+          ? T("support.sent_member", "Ticket {ref} received. We'll reply in My Tickets in your Private account.")
+          : T("support.sent_visitor", "Ticket {ref} received. We'll reply to {contact}.", { contact: state.contact });
+        var parts = sentence.split("{ref}");
+        var entry = { who: "bot", kind: "ref", ref: data.ticket_ref || "", before: parts[0], after: parts.slice(1).join(data.ticket_ref || ""),
+          text: sentence.replace("{ref}", data.ticket_ref || "") };
+        if (!data.ticket_ref) { entry = { who: "bot", text: data.message || T("support.sent_plain", "Thanks, we've received your message.") }; }
         state.log.push(entry);
         renderMsg(entry);
         state.step = "done";
@@ -214,7 +230,7 @@
       .catch(function (e) {
         waiting.remove();
         state.step = "body";
-        say("bot", "Sorry, that didn't go through (" + e.message + "). Please send your message again.", "error");
+        say("bot", T("support.send_failed", "Sorry, that didn't go through ({reason}). Please send your message again.", { reason: e.message }), "error");
         promptForStep();
       });
   }
@@ -233,7 +249,7 @@
     panel.hidden = false;
     root.classList.add("is-open");
     fab.setAttribute("aria-expanded", "true");
-    fab.setAttribute("aria-label", "Close Qumanity Support chat");
+    fab.setAttribute("aria-label", T("support.fab_close", "Close Qumanity Support chat"));
     if (!state) {
       var saved = load();
       if (saved) restore(saved); else startNew();
@@ -246,7 +262,7 @@
     panel.hidden = true;
     root.classList.remove("is-open");
     fab.setAttribute("aria-expanded", "false");
-    fab.setAttribute("aria-label", "Open Qumanity Support chat");
+    fab.setAttribute("aria-label", T("support.fab_open", "Open Qumanity Support chat"));
     fab.focus();
   }
 

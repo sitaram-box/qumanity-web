@@ -30,12 +30,36 @@
     sign: document.getElementById("hm-bd-sign"),
   };
 
+  // Words come from the catalog: home.gender.*, home.bd.*, zodiac.element.*, zodiac.sign.* (the
+  // keys built from a variable are listed in scripts/i18n_extract.py DYNAMIC_KEYS).
+  function T(key, fallback, vars) {
+    if (window.QM && QM.i18n) return QM.i18n.t(key, fallback, vars);
+    return String(fallback).replace(/\{(\w+)\}/g, function (m, k) { return vars && k in vars ? vars[k] : m; });
+  }
   var GENDER_LABELS = { male: "Male", female: "Female", both: "Third gender" };
-  var NOUN = { india: "in India", subcontinent: "in the Sub-continent", continent: "in Asia", earth: "on Earth" };
+  function genderLabel(g) { return GENDER_LABELS[g] ? T("home.gender." + g, GENDER_LABELS[g]) : g; }
+  // Element and sign names arrive in English (elemental_core.ELEMENTS / ZODIAC_RANGES).
+  function zodiacLabel(kind, name) { return T("zodiac." + kind + "." + String(name).toLowerCase(), name); }
+  function totalLabel(scope, label) {
+    if (scope === "india") return T("home.bd.total_india", "registered humans born in India");
+    if (scope === "subcontinent") return T("home.bd.total_subcontinent", "registered humans born in the Sub-continent");
+    if (scope === "continent") return T("home.bd.total_asia", "registered humans born in Asia");
+    if (scope === "earth") return T("home.bd.total_earth", "registered humans born on Earth");
+    return T("home.bd.total_in", "registered humans born in {place}", { place: label });
+  }
+  function scopeTitle(st) {
+    var names = { india: T("home.hm_scope.india", "India"), subcontinent: T("home.map.scope_subcontinent", "Indian Sub-continent"),
+      continent: T("home.map.scope_asia", "Asia"), earth: T("home.hm_scope.earth", "Earth") };
+    return names[st.scope] || st.label || "";
+  }
+  var lastStats = null;
   var SCOPE_FOR_VIEW = { india: "india", subcontinent: "subcontinent", asia: "continent", earth: "earth" };
   var requestNo = 0;
 
-  function fmt(n) { return typeof n === "number" ? n.toLocaleString("en-US") : String(n); }
+  function fmt(n) {
+    if (typeof n !== "number") return String(n);
+    return window.QM && QM.i18n ? QM.i18n.fmtNum(n) : n.toLocaleString("en-IN");
+  }
 
   function renderRows(container, pairs) {
     container.textContent = "";
@@ -47,6 +71,7 @@
       row.className = "hm-bar";
       var label = document.createElement("span");
       label.className = "hm-bar-label";
+      label.setAttribute("dir", "auto");
       label.textContent = pair[0];
       var track = document.createElement("div");
       track.className = "hm-bar-track";
@@ -65,18 +90,19 @@
   }
 
   function render(st) {
+    lastStats = st;
     var b = st.breakdown || {};
     select.value = st.scope;
-    titleEl.textContent = st.label || "";
+    titleEl.textContent = scopeTitle(st);
     totalEl.textContent = fmt(st.total_humans);
-    totalLabelEl.textContent = "registered humans born " + (NOUN[st.scope] || "in " + st.label);
+    totalLabelEl.textContent = totalLabel(st.scope, st.label);
     emptyEl.hidden = st.total_humans !== 0;
     var gender = b.gender || {};
-    renderRows(lists.gender, Object.keys(gender).map(function (g) { return [GENDER_LABELS[g] || g, gender[g]]; }));
+    renderRows(lists.gender, Object.keys(gender).map(function (g) { return [genderLabel(g), gender[g]]; }));
     renderRows(lists.age, (b.age_bands || []).map(function (a) { return [a.label, a.count]; }));
     var el = b.elements || {}, sg = b.signs || {};
-    renderRows(lists.element, Object.keys(el).map(function (k) { return [k, el[k]]; }));
-    renderRows(lists.sign, Object.keys(sg).map(function (k) { return [k, sg[k]]; }));
+    renderRows(lists.element, Object.keys(el).map(function (k) { return [zodiacLabel("element", k), el[k]]; }));
+    renderRows(lists.sign, Object.keys(sg).map(function (k) { return [zodiacLabel("sign", k), sg[k]]; }));
     panel.removeAttribute("aria-busy");
   }
 
@@ -91,13 +117,17 @@
         if (mine !== requestNo) return;
         panel.removeAttribute("aria-busy");
         totalEl.textContent = "—";
-        totalLabelEl.textContent = "Live numbers couldn't load just now. Please try again in a moment.";
+        totalLabelEl.textContent = T("home.map.load_failed", "Live numbers couldn't load just now. Please try again in a moment.");
       });
   }
 
   document.addEventListener("qm:hero-scope", function (e) {
     if (e.detail) { requestNo++; render(e.detail); }
   });
+
+  // A language switch redraws the last numbers in the new language. The hero map redraws itself
+  // and fires qm:hero-scope again, so this only matters when the map isn't running.
+  document.addEventListener("qm-lang", function () { if (lastStats && !window.QMHeroMap) render(lastStats); });
 
   select.addEventListener("change", function () {
     panel.setAttribute("aria-busy", "true");

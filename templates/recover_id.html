@@ -3,9 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Qumanity — Recover Private ID</title>
+  <title data-i18n="auth.page.qumanity_recover_private_id">Qumanity — Recover Private ID</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
   <link rel="stylesheet" href="{{ url_for('static', filename='css/register.css') }}" />
+  <link rel="stylesheet" href="{{ static_versioned('css/lang_picker.css') }}" />
   <link rel="icon" type="image/svg+xml" href="{{ static_versioned('images/logo-qumanity-icon.svg') }}" />
   <style>
     /* Three-tab shell (2026-11-25) -- scoped to this page only, no new shared stylesheet for
@@ -24,81 +25,99 @@
 <body>
   <header class="qm-header">
     <a href="{{ logo_href }}" style="display:contents">
-      <img class="qm-logo" src="{{ static_versioned('images/logo-qumanity-sm.svg') }}" alt="Qumanity" />
+      <img data-i18n-attr="alt:auth.page.qumanity" class="qm-logo" src="{{ static_versioned('images/logo-qumanity-sm.svg') }}" alt="Qumanity" />
     </a>
     <div class="qm-header-text">
-      <h1>Forgot your Private ID?</h1>
-      <p>Three ways to recover it, depending on what you still remember.</p>
+      <h1 data-i18n="auth.page.forgot_your_private_id">Forgot your Private ID?</h1>
+      <p data-i18n="auth.page.three_ways_to_recover_it">Three ways to recover it, depending on what you still remember.</p>
     </div>
+    <nav class="qm-header-actions">
+      {% include "partials/_lang_picker.html" %}
+    </nav>
   </header>
 
   <main class="qm-register-main">
     <section class="qm-screen is-active">
       <div class="ri-tabs" id="ri-tabs">
-        <button type="button" class="ri-tab-btn is-active" data-ri-tab="pin">🔑 I know my PIN</button>
-        <button type="button" class="ri-tab-btn" data-ri-tab="family">👪 I forgot everything (family OTP)</button>
-        <button type="button" class="ri-tab-btn" data-ri-tab="letter">✉️ Mail me a letter</button>
+        <button data-i18n="auth.ri_tabs.i_know_my_pin" type="button" class="ri-tab-btn is-active" data-ri-tab="pin">🔑 I know my PIN</button>
+        <button data-i18n="auth.ri_tabs.i_forgot_everything_family_otp" type="button" class="ri-tab-btn" data-ri-tab="family">👪 I forgot everything (family OTP)</button>
+        <button data-i18n="auth.ri_tabs.mail_me_a_letter" type="button" class="ri-tab-btn" data-ri-tab="letter">✉️ Mail me a letter</button>
       </div>
 
       <!-- Path 1: PIN-based lookup (instant, self-service) -->
       <div class="ri-panel" id="ri-panel-pin">
         <form id="ri-pin-form" class="qm-form">
-          <label class="qm-field"><span>👤 Full name (as you registered it)</span><input type="text" id="ri-pin-name" required /></label>
-          <label class="qm-field"><span>📅 Date of birth</span><input type="date" id="ri-pin-dob" required /></label>
-          <label class="qm-field"><span>🌍 Birth country</span><select id="ri-pin-country" required><option value="">Select a country…</option></select></label>
-          <label class="qm-field"><span>🔢 PIN</span><input type="password" id="ri-pin-pin" maxlength="5" required /></label>
-          <button type="submit" class="qm-btn qm-btn-primary qm-form-submit">Find my Private ID →</button>
+          <label class="qm-field"><span data-i18n="auth.ri_pin_form.full_name_as_you_registered">👤 Full name (as you registered it)</span><input type="text" id="ri-pin-name" required /></label>
+          <label class="qm-field"><span data-i18n="auth.ri_pin_form.date_of_birth">📅 Date of birth</span><input type="date" id="ri-pin-dob" required /></label>
+          <label class="qm-field"><span data-i18n="auth.ri_pin_form.birth_country">🌍 Birth country</span><select id="ri-pin-country" required><option data-i18n="auth.ri_pin_country.select_a_country" value="">Select a country…</option></select></label>
+          <label class="qm-field"><span data-i18n="auth.ri_pin_form.pin">🔢 PIN</span><input type="password" id="ri-pin-pin" maxlength="5" required /></label>
+          <button data-i18n="auth.ri_pin_form.find_my_private_id" type="submit" class="qm-btn qm-btn-primary qm-form-submit">Find my Private ID →</button>
         </form>
-        <p class="qm-summary-error" id="ri-pin-error" hidden></p>
-        <div class="qm-timeline-note" id="ri-pin-success" hidden></div>
+        <p class="qm-summary-error" id="ri-pin-error" dir="auto" hidden></p>
+        <div class="qm-timeline-note" id="ri-pin-success" dir="auto" hidden></div>
       </div>
 
       <!-- Path 3: Family-member OTP (two-step: request, then verify) -->
       <div class="ri-panel" id="ri-panel-family" hidden>
-        <p class="qm-timeline-note">For when you've forgotten both your Private ID and your PIN. We'll send a one-time code to a parent, child, sibling, or spouse's phone who is already a verified family member on your Family Tree -- not to you.</p>
+        <p data-i18n="auth.ri_panel_family.for_when_you_ve_forgotten" class="qm-timeline-note">For when you've forgotten both your Private ID and your PIN. We'll send a one-time code to a parent, child, sibling, or spouse's phone who is already a verified family member on your Family Tree -- not to you.</p>
         <form id="ri-family-request-form" class="qm-form">
-          <label class="qm-field"><span>👤 Your full name (as you registered it)</span><input type="text" id="ri-family-name" required /></label>
-          <label class="qm-field"><span>📅 Your date of birth</span><input type="date" id="ri-family-dob" required /></label>
-          <label class="qm-field"><span>🌍 Your birth country</span><select id="ri-family-country" required><option value="">Select a country…</option></select></label>
-          <label class="qm-field"><span>📱 That family member's phone number</span><input type="text" id="ri-family-phone" placeholder="parent / child / sibling / spouse" required /></label>
-          <button type="submit" class="qm-btn qm-btn-primary qm-form-submit">Send OTP →</button>
+          <label class="qm-field"><span data-i18n="auth.ri_family_request_form.your_full_name_as_you">👤 Your full name (as you registered it)</span><input type="text" id="ri-family-name" required /></label>
+          <label class="qm-field"><span data-i18n="auth.ri_family_request_form.your_date_of_birth">📅 Your date of birth</span><input type="date" id="ri-family-dob" required /></label>
+          <label class="qm-field"><span data-i18n="auth.ri_family_request_form.your_birth_country">🌍 Your birth country</span><select id="ri-family-country" required><option data-i18n="auth.ri_pin_country.select_a_country" value="">Select a country…</option></select></label>
+          <label class="qm-field"><span data-i18n="auth.ri_family_request_form.that_family_member_s_phone">📱 That family member's phone number</span><input data-i18n-attr="placeholder:auth.ri_family_request_form.parent_child_sibling_spouse" type="text" id="ri-family-phone" placeholder="parent / child / sibling / spouse" required /></label>
+          <button data-i18n="auth.ri_family_request_form.send_otp" type="submit" class="qm-btn qm-btn-primary qm-form-submit">Send OTP →</button>
         </form>
-        <p class="qm-summary-error" id="ri-family-request-error" hidden></p>
-        <div class="qm-timeline-note" id="ri-family-sent-note" hidden></div>
+        <p class="qm-summary-error" id="ri-family-request-error" dir="auto" hidden></p>
+        <div class="qm-timeline-note" id="ri-family-sent-note" dir="auto" hidden></div>
 
         <form id="ri-family-verify-form" class="qm-form" hidden>
-          <label class="qm-field"><span>🔢 Enter the OTP sent to that phone</span><input type="text" id="ri-family-otp" inputmode="numeric" maxlength="6" required /></label>
-          <button type="submit" class="qm-btn qm-btn-primary qm-form-submit">Verify →</button>
+          <label class="qm-field"><span data-i18n="auth.ri_family_verify_form.enter_the_otp_sent_to">🔢 Enter the OTP sent to that phone</span><input type="text" id="ri-family-otp" inputmode="numeric" maxlength="6" required /></label>
+          <button data-i18n="auth.ri_family_verify_form.verify" type="submit" class="qm-btn qm-btn-primary qm-form-submit">Verify →</button>
         </form>
-        <p class="qm-summary-error" id="ri-family-verify-error" hidden></p>
-        <div class="qm-timeline-note" id="ri-family-success" hidden></div>
+        <p class="qm-summary-error" id="ri-family-verify-error" dir="auto" hidden></p>
+        <div class="qm-timeline-note" id="ri-family-success" dir="auto" hidden></div>
       </div>
 
       <!-- Path 2 (existing, unchanged): mail-a-letter, manual Admin-mediated reveal -->
       <div class="ri-panel" id="ri-panel-letter" hidden>
         <form id="ri-form" class="qm-form">
-          <label class="qm-field"><span>👤 Full name (as you registered it)</span><input type="text" id="ri-name" required /></label>
-          <label class="qm-field"><span>📅 Date of birth</span><input type="date" id="ri-dob" required /></label>
-          <label class="qm-field"><span>🌍 Birth country (optional, narrows the search)</span><input type="text" id="ri-country" placeholder="e.g. India" /></label>
+          <label class="qm-field"><span data-i18n="auth.ri_pin_form.full_name_as_you_registered">👤 Full name (as you registered it)</span><input type="text" id="ri-name" required /></label>
+          <label class="qm-field"><span data-i18n="auth.ri_pin_form.date_of_birth">📅 Date of birth</span><input type="date" id="ri-dob" required /></label>
+          <label class="qm-field"><span data-i18n="auth.ri_form.birth_country_optional_narrows_the">🌍 Birth country (optional, narrows the search)</span><input data-i18n-attr="placeholder:auth.ri_form.e_g_india" type="text" id="ri-country" placeholder="e.g. India" /></label>
           <div class="qm-row2">
-            <label class="qm-field"><span>📱 Phone</span><input type="text" id="ri-phone" placeholder="at least one of phone/email" /></label>
-            <label class="qm-field"><span>📧 Email</span><input type="email" id="ri-email" /></label>
+            <label class="qm-field"><span data-i18n="auth.ri_form.phone">📱 Phone</span><input data-i18n-attr="placeholder:auth.ri_form.at_least_one_of_phone" type="text" id="ri-phone" placeholder="at least one of phone/email" /></label>
+            <label class="qm-field"><span data-i18n="auth.ri_form.email">📧 Email</span><input type="email" id="ri-email" /></label>
           </div>
-          <label class="qm-field"><span>🏠 Home mailing address (where the letter should go)</span><textarea id="ri-address" rows="3" required></textarea></label>
-          <label class="qm-field"><span>📝 Anything else that helps us confirm it's you (optional)</span><textarea id="ri-note" rows="2"></textarea></label>
-          <p class="qm-timeline-note">⚠️ This is a manual process reviewed by our team — it is not instant, and your Private ID is only ever sent by physical post, never electronically.</p>
-          <button type="submit" class="qm-btn qm-btn-primary qm-form-submit">Submit request →</button>
+          <label class="qm-field"><span data-i18n="auth.ri_form.home_mailing_address_where_the">🏠 Home mailing address (where the letter should go)</span><textarea id="ri-address" rows="3" required></textarea></label>
+          <label class="qm-field"><span data-i18n="auth.ri_form.anything_else_that_helps_us">📝 Anything else that helps us confirm it's you (optional)</span><textarea id="ri-note" rows="2"></textarea></label>
+          <p data-i18n="auth.ri_form.this_is_a_manual_process" class="qm-timeline-note">⚠️ This is a manual process reviewed by our team — it is not instant, and your Private ID is only ever sent by physical post, never electronically.</p>
+          <button data-i18n="auth.ri_form.submit_request" type="submit" class="qm-btn qm-btn-primary qm-form-submit">Submit request →</button>
         </form>
-        <p class="qm-summary-error" id="ri-error" hidden></p>
-        <div class="qm-timeline-note" id="ri-success" hidden></div>
+        <p class="qm-summary-error" id="ri-error" dir="auto" hidden></p>
+        <div class="qm-timeline-note" id="ri-success" dir="auto" hidden></div>
       </div>
     </section>
   </main>
 
+  {% with i18n_areas="common auth" %}{% include "partials/_i18n.html" %}{% endwith %}
   <script>
     (function () {
       "use strict";
       function $(id) { return document.getElementById(id); }
+      // Words come from the catalog (auth.ri.*). The server's own error text is still English
+      // until API errors carry an error_code (localization plan Step 9).
+      function T(key, fallback, vars) {
+        var text = window.QM && QM.i18n ? QM.i18n.t(key, fallback) : fallback;
+        return text.replace(/\{(\w+)\}/g, function (m, k) { return vars && k in vars ? vars[k] : m; });
+      }
+      // "Your Private ID is {id}. ..." with the ID in its own highlighted span, built as DOM nodes.
+      function showFoundId(el, id) {
+        var parts = T("auth.ri.found_id", "Your Private ID is {id}. Use it with your PIN to sign in.").split("{id}");
+        el.textContent = "✅ " + parts[0];
+        var span = document.createElement("span"); span.className = "ri-reveal"; span.textContent = id;
+        el.appendChild(span);
+        el.appendChild(document.createTextNode(parts.slice(1).join("")));
+      }
       function api(url, body) {
         return fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
           .then(function (r) { return r.json().then(function (b) { return { ok: r.ok, status: r.status, b: b }; }); });
@@ -143,10 +162,10 @@
           name: $("ri-pin-name").value.trim(), dob: $("ri-pin-dob").value,
           country_id: $("ri-pin-country").value, pin: $("ri-pin-pin").value.trim(),
         }).then(function (res) {
-          if (!res.ok) throw new Error(res.b.error || "We couldn't verify those details.");
+          if (!res.ok) throw new Error(res.b.error || T("auth.ri.verify_failed", "We couldn't verify those details."));
           pinForm.hidden = true;
           pinSuccess.hidden = false;
-          pinSuccess.innerHTML = "✅ Your Private ID is <span class=\"ri-reveal\">" + res.b.private_id_9digit + "</span>. Use it with your PIN to sign in.";
+          showFoundId(pinSuccess, res.b.private_id_9digit);
         }).catch(function (err) { pinError.textContent = err.message; pinError.hidden = false; });
       });
 
@@ -162,10 +181,10 @@
           country_id: $("ri-family-country").value, family_phone: $("ri-family-phone").value.trim(),
         };
         api("/api/auth/recover-id-by-family-otp", familyFields).then(function (res) {
-          if (!res.ok) throw new Error(res.b.error || "Something went wrong");
+          if (!res.ok) throw new Error(res.b.error || T("auth.ri.something_wrong", "Something went wrong"));
           familyRequestForm.hidden = true;
           familySentNote.hidden = false;
-          familySentNote.textContent = "📨 If those details matched, we sent a code to " + res.b.masked_target + ". Ask that family member for the code, then enter it below.";
+          familySentNote.textContent = "📨 " + T("auth.ri.family_code_sent", "If those details matched, we sent a code to {target}. Ask that family member for the code, then enter it below.", { target: res.b.masked_target });
           familyVerifyForm.hidden = false;
         }).catch(function (err) { familyRequestError.textContent = err.message; familyRequestError.hidden = false; });
       });
@@ -173,10 +192,10 @@
         e.preventDefault();
         familyVerifyError.hidden = true;
         api("/api/auth/verify-family-otp", Object.assign({}, familyFields, { otp: $("ri-family-otp").value.trim() })).then(function (res) {
-          if (!res.ok) throw new Error(res.b.error || "Incorrect code");
+          if (!res.ok) throw new Error(res.b.error || T("auth.ri.wrong_code", "Incorrect code"));
           familyVerifyForm.hidden = true;
           familySuccess.hidden = false;
-          familySuccess.innerHTML = "✅ Your Private ID is <span class=\"ri-reveal\">" + res.b.private_id_9digit + "</span>. Use it with your PIN to sign in.";
+          showFoundId(familySuccess, res.b.private_id_9digit);
         }).catch(function (err) { familyVerifyError.textContent = err.message; familyVerifyError.hidden = false; });
       });
 
@@ -191,10 +210,10 @@
           phone: $("ri-phone").value.trim(), email: $("ri-email").value.trim(),
           mailing_address: $("ri-address").value.trim(), note: $("ri-note").value.trim(),
         }).then(function (res) {
-          if (!res.ok) throw new Error(res.b.error || "Could not submit your request");
+          if (!res.ok) throw new Error(res.b.error || T("auth.ri.submit_failed", "Could not submit your request"));
           form.hidden = true;
           successEl.hidden = false;
-          successEl.textContent = "✅ Request received — reference " + res.b.reference + ". Keep this reference in case you need to follow up.";
+          successEl.textContent = "✅ " + T("auth.ri.request_received", "Request received — reference {ref}. Keep this reference in case you need to follow up.", { ref: res.b.reference });
         }).catch(function (err) { errorEl.textContent = err.message; errorEl.hidden = false; });
       });
     })();

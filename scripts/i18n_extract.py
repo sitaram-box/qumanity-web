@@ -23,7 +23,8 @@ Layout
                                      the hash no longer matches and --report lists the key as stale.
 
 Where keys come from
-  templates/**/*.html  data-i18n="key">English<   and   data-i18n-ph="key" ... placeholder="English"
+  templates/**/*.html  data-i18n="key">English<   data-i18n-html="key">English with <b>tags</b><
+                       data-i18n-attr="placeholder:key|title:key"   data-i18n-ph="key" (placeholder)
   static/js/*.js       T("key", "English"), t(...), tr(...), qmTr(...) -- the helpers the pages use
   DYNAMIC_KEYS below   keys the code builds from a variable, so no literal call names them
 
@@ -48,6 +49,8 @@ import sys
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(BASE_DIR))
+import i18n_core  # noqa: E402  (inner_end, shared with the server's page translation)
 LOCALES = BASE_DIR / "static" / "locales"
 STATUS_DIR = BASE_DIR / "i18n" / "status"
 
@@ -59,7 +62,7 @@ STATES = ("todo", "machine", "reviewed")
 # First match wins. Paths are relative to the repository root.
 AREA_RULES = [
     ("templates/partials/_support_widget.html", "common"), ("static/js/ai_support.js", "common"),
-    ("templates/home.html", "home"), ("static/js/home*.js", "home"),
+    ("templates/home.html", "home"), ("static/js/home*.js", "home"), ("static/js/scoreboard.js", "home"),
     ("templates/about.html", "about"), ("static/js/about.js", "about"),
     ("templates/founders_message.html", "about"),
     ("static/js/about_signin.js", "auth"), ("templates/forgot_pin.html", "auth"),
@@ -82,6 +85,26 @@ DEFAULT_AREA = "common"
 
 # Keys the code builds from a variable, with their English (moved from sync_ui_locale_keys.py).
 DYNAMIC_KEYS = {
+    "home": {
+        # home_hero_map.js: "home.fact." + the fact key api_home_stats sends, "home.zone." + zone
+        "home.fact.zones": "Zones", "home.fact.states": "States & UTs", "home.fact.countries": "Countries",
+        "home.fact.india_share": "Born in India", "home.fact.subcontinent_share": "From the Sub-continent",
+        "home.fact.continents": "Continents", "home.fact.villages": "Villages mapped",
+        "home.zone.central": "Central", "home.zone.east": "East", "home.zone.north": "North",
+        "home.zone.south": "South", "home.zone.west": "West",
+        # home_live_breakdown.js: "home.gender." + the gender key in the stats breakdown
+        "home.gender.male": "Male", "home.gender.female": "Female", "home.gender.both": "Third gender",
+    },
+    "common": {
+        # Element and sign names arrive in English from the server (elemental_core); any page that
+        # shows them looks up "zodiac.element." / "zodiac.sign." + the lower-case name.
+        "zodiac.element.fire": "Fire", "zodiac.element.earth": "Earth", "zodiac.element.air": "Air",
+        "zodiac.element.water": "Water",
+        "zodiac.sign.aries": "Aries", "zodiac.sign.taurus": "Taurus", "zodiac.sign.gemini": "Gemini",
+        "zodiac.sign.cancer": "Cancer", "zodiac.sign.leo": "Leo", "zodiac.sign.virgo": "Virgo",
+        "zodiac.sign.libra": "Libra", "zodiac.sign.scorpio": "Scorpio", "zodiac.sign.sagittarius": "Sagittarius",
+        "zodiac.sign.capricorn": "Capricorn", "zodiac.sign.aquarius": "Aquarius", "zodiac.sign.pisces": "Pisces",
+    },
     "future": {"future.slide_of": "Slide {n} of {total}"},
     "explore": {
         "search.levels.earth": "Earth", "search.levels.continent": "Continents", "search.levels.country": "Countries",
@@ -101,10 +124,13 @@ DYNAMIC_KEYS = {
 SEED_FROM = {"sign_out": "logout", "private_id_label": "private_id"}
 
 _TAG_RE = re.compile(r'<([a-zA-Z][\w-]*)\b([^>]*?)\sdata-i18n="([^"]+)"([^>]*)>')
+_HTML_RE = re.compile(r'<([a-zA-Z][\w-]*)\b[^>]*\sdata-i18n-html="([^"]+)"[^>]*>')
+_ATTRMAP_RE = re.compile(r'<[a-zA-Z][\w-]*\b[^>]*\sdata-i18n-attr="([^"]+)"[^>]*>')
 _PH_RE = re.compile(r'<[a-zA-Z][\w-]*\b[^>]*\bdata-i18n-ph="([^"]+)"[^>]*>')
 _PLACEHOLDER_RE = re.compile(r'\bplaceholder="([^"]*)"')
 _JS_CALL_RE = re.compile(r'\b(?:T|t|tr|qmTr)\(\s*(["\'])([a-z][\w.]*)\1\s*,\s*(["\'])((?:(?!\3)[^\\\n]|\\.)*)\3')
 _VAR_RE = re.compile(r"\{(\w+)\}")
+_INLINE_SCRIPT_RE = re.compile(r"<script>(.*?)</script>", re.S)
 
 
 class CatalogError(Exception):
@@ -154,9 +180,31 @@ def scan_code() -> tuple[dict, dict, list]:
                 continue
             text = _clean(body)
             add(key, text or None, rel)
+        for m in _HTML_RE.finditer(src):
+            tag, key = m.group(1).lower(), m.group(2)
+            end = i18n_core.inner_end(src, m.end(), tag)
+            body = src[m.end():end] if end is not None else ""
+            if end is None or "{{" in body or "{%" in body:
+                warnings.append(f"{rel}: {key} (data-i18n-html) does not close or holds a template expression")
+                add(key, None, rel)
+                continue
+            add(key, " ".join(body.split()) or None, rel)
+        for m in _ATTRMAP_RE.finditer(src):
+            for pair in m.group(1).split("|"):
+                name, _, key = pair.partition(":")
+                value = re.search(r'\s' + re.escape(name.strip()) + r'="([^"]*)"', m.group(0))
+                text = _clean(value.group(1)) if value else None
+                if text is not None and ("{{" in text or "{%" in text):
+                    warnings.append(f"{rel}: {key.strip()} ({name.strip()}) holds a template expression")
+                    text = None
+                add(key.strip(), text or None, rel)
         for m in _PH_RE.finditer(src):
             ph = _PLACEHOLDER_RE.search(m.group(0))
             add(m.group(1), _clean(ph.group(1)) if ph else None, rel)
+        # T("key", "English") calls in a template's own inline <script> blocks.
+        for block in _INLINE_SCRIPT_RE.findall(src):
+            for m in _JS_CALL_RE.finditer(block):
+                add(m.group(2), _js_unescape(m.group(4)), rel)
 
     for path in sorted(BASE_DIR.glob("static/js/*.js")):
         rel, src = _rel(path), path.read_text(encoding="utf-8")

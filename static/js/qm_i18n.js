@@ -12,6 +12,8 @@
  *
  * Markup:
  *   data-i18n="key"                       the element's text
+ *   data-i18n-html="key"                  the element's content, which may hold <b>, <em>, <a> and
+ *                                         similar (cleaned to that short list before use)
  *   data-i18n-attr="placeholder:key|title:key|aria-label:key"   attributes
  *   data-i18n-ph="key"                    old form of data-i18n-attr="placeholder:key" (register.html)
  *   data-i18n-vars='{"n": 5, "name": "Asha"}'   fills {n} and {name}; numbers get lakh/crore grouping
@@ -49,11 +51,10 @@
 
   var root = document.documentElement;
   var lang = (root.getAttribute("lang") || "en").toLowerCase();
-  // Until a page's template prints its text through t() (Step 3 onward), the server draws it in
-  // English whatever <html lang> says, and that English -- what the page's own scripts may have
-  // just written -- wins over the catalog. A template that prints translated text marks <html>
-  // with data-i18n-drawn; its English then comes from the catalog when the visitor switches.
-  var drawnInEnglish = !root.hasAttribute("data-i18n-drawn");
+  // The server swaps marked English for the page's language before sending it
+  // (i18n_core.translate_html) and marks each swapped element data-i18n-tr. Those elements get
+  // their English from the catalog when the visitor switches to English; every other element's
+  // English is the text it was drawn with (which the page's own scripts may have just written).
   var tables = {}; // {lang: {key: text}} once loaded
   var loading = {};
 
@@ -68,9 +69,14 @@
   }
 
   function t(key, fallback, vars) {
-    var own = lang === "en" ? {} : tables[lang] || {}, en = tables.en || {};
-    var text = own[key] || fallback || en[key] || key;
+    var en = tables.en || {};
+    var text = (translated(key) ? tables[lang][key] : null) || fallback || en[key] || key;
     return fill(text, vars);
+  }
+  // True when `key` has its own text in the current language (not the English placeholder).
+  function translated(key) {
+    var own = tables[lang], en = tables.en || {};
+    return !!(lang !== "en" && own && own[key] && own[key] !== en[key]);
   }
 
   // ---------- numbers and dates: 0-9 digits, Indian grouping (owner decision D5) ----------
@@ -99,17 +105,55 @@
     if (!raw) return null;
     try { return JSON.parse(raw); } catch (e) { return null; }
   }
-  function setDir(el) {
-    if (RTL[lang]) { el.setAttribute("dir", "rtl"); el.__qmDir = true; }
+  // Urdu text runs right to left -- only where the text really is Urdu (owner decision D8).
+  function setDir(el, key) {
+    if (RTL[lang] && translated(key)) { if (!el.hasAttribute("dir") || el.__qmDir) { el.setAttribute("dir", "rtl"); el.__qmDir = true; } }
     else if (el.__qmDir) { el.removeAttribute("dir"); el.__qmDir = false; }
+  }
+  var INLINE = { B: 1, STRONG: 1, EM: 1, I: 1, BR: 1, A: 1, SMALL: 1, U: 1, MARK: 1, ABBR: 1, SUP: 1, SUB: 1 };
+  // Translated inline markup, cut down to the tags above with class/title and, on <a>, only an
+  // href the English text itself had (the same rule as i18n_core.sanitize_inline on the server).
+  function cleanInline(markup, hrefs) {
+    var tpl = document.createElement("template");
+    tpl.innerHTML = markup;
+    (function walk(node) {
+      Array.prototype.slice.call(node.childNodes).forEach(function (c) {
+        if (c.nodeType === 3) return;
+        if (c.nodeType !== 1 || !INLINE[c.tagName]) { node.replaceChild(document.createTextNode(c.textContent), c); return; }
+        Array.prototype.slice.call(c.attributes).forEach(function (a) {
+          var ok = a.name === "class" || a.name === "title" || (c.tagName === "A" && (a.name === "target" || a.name === "rel" || (a.name === "href" && hrefs.indexOf(a.value) !== -1)));
+          if (!ok) c.removeAttribute(a.name);
+        });
+        walk(c);
+      });
+    })(tpl.content);
+    return tpl.innerHTML;
+  }
+  function englishOf(el, kind) {
+    // Swapped by the server: the English is in the catalog. Otherwise: what the page was drawn with.
+    if (el.hasAttribute("data-i18n-tr")) return null;
+    return kind === "html" ? el.innerHTML : el.textContent;
   }
   function applyOne(el) {
     var key = el.getAttribute("data-i18n");
     if (key) {
-      if (el.__qmEn === undefined) el.__qmEn = drawnInEnglish ? el.textContent : null;
+      if (el.__qmEn === undefined) el.__qmEn = englishOf(el, "text");
       var text = t(key, el.__qmEn, vars(el));
       if (el.textContent !== text) el.textContent = text;
-      setDir(el);
+      setDir(el, key);
+    }
+    var hkey = el.getAttribute("data-i18n-html");
+    if (hkey) {
+      if (el.__qmEnHtml === undefined) {
+        el.__qmEnHtml = englishOf(el, "html");
+        el.__qmHrefs = Array.prototype.map.call(el.querySelectorAll("a[href]"), function (a) { return a.getAttribute("href"); });
+      }
+      var markup = translated(hkey) ? tables[lang][hkey] : (el.__qmEnHtml !== null ? el.__qmEnHtml : (tables.en || {})[hkey]);
+      if (markup != null) {
+        var clean = markup === el.__qmEnHtml ? markup : cleanInline(markup, el.__qmHrefs || []);
+        if (el.innerHTML !== clean) el.innerHTML = clean;
+      }
+      setDir(el, hkey);
     }
     var attrs = el.getAttribute("data-i18n-attr");
     if (el.hasAttribute("data-i18n-ph")) attrs = (attrs ? attrs + "|" : "") + "placeholder:" + el.getAttribute("data-i18n-ph");
@@ -119,14 +163,14 @@
         var i = pair.indexOf(":");
         if (i < 1) return;
         var name = pair.slice(0, i).trim(), k = pair.slice(i + 1).trim();
-        if (el.__qmEnAttr[name] === undefined) el.__qmEnAttr[name] = drawnInEnglish ? el.getAttribute(name) || "" : null;
+        if (el.__qmEnAttr[name] === undefined) el.__qmEnAttr[name] = el.hasAttribute("data-i18n-tr") ? null : el.getAttribute(name) || "";
         el.setAttribute(name, t(k, el.__qmEnAttr[name], vars(el)));
       });
     }
     if (el.hasAttribute("data-i18n-num")) el.textContent = fmtNum(el.getAttribute("data-i18n-num"));
     if (el.hasAttribute("data-i18n-date")) el.textContent = fmtDate(el.getAttribute("data-i18n-date"));
   }
-  var SELECTOR = "[data-i18n],[data-i18n-attr],[data-i18n-ph],[data-i18n-num],[data-i18n-date]";
+  var SELECTOR = "[data-i18n],[data-i18n-html],[data-i18n-attr],[data-i18n-ph],[data-i18n-num],[data-i18n-date]";
   function apply(scope) {
     scope = scope || document;
     if (scope.nodeType === 1 && scope.matches(SELECTOR)) applyOne(scope);
@@ -153,7 +197,7 @@
     // Translated text uses the script's Noto face, so phones without that script's own font still
     // show real letters; text the page shows in English keeps the page's own fonts.
     var style = document.createElement("style");
-    style.textContent = 'html[lang="' + code + '"] [data-i18n], html[lang="' + code + '"] [data-i18n-attr], html[lang="' + code + '"] .qm-lang-native' +
+    style.textContent = 'html[lang="' + code + '"] [data-i18n], html[lang="' + code + '"] [data-i18n-html], html[lang="' + code + '"] [data-i18n-attr]' +
       ' { font-family: "' + family + '", system-ui, -apple-system, "Segoe UI", sans-serif; }';
     document.head.appendChild(style);
   }
@@ -180,8 +224,9 @@
     lang = code;
     root.setAttribute("lang", code);
     if (code !== "en") loadFont(code);
-    // The English catalog is only needed when the page itself is not in English.
-    var needed = [code === "en" ? null : load(code), drawnInEnglish ? null : load("en")].filter(Boolean);
+    // The English catalog is needed to tell real translations from English placeholders, and for
+    // the elements the server swapped (data-i18n-tr) when switching back to English.
+    var needed = [code === "en" ? null : load(code), (code !== "en" || document.querySelector("[data-i18n-tr]")) ? load("en") : null].filter(Boolean);
     return Promise.all(needed).then(function () {
       apply(document);
       updatePickers();

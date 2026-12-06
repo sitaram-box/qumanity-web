@@ -345,6 +345,24 @@ def _remember_language(response):
     return response
 
 
+@app.after_request
+def _draw_page_in_language(response):
+    """Swaps every data-i18n-marked English text in an HTML page for the request's language before
+    it is sent (i18n_core.translate_html, localization plan Step 3), so a visitor reading Odia sees
+    Odia from the first paint. English pages, API JSON, files and redirects pass through untouched.
+    Only pages that load the browser loader (partials/_i18n.html) are drawn: a page not translated
+    yet stays wholly English instead of showing a translated Support widget inside English text."""
+    lang = g.get("lang")
+    if (not lang or lang == i18n_core.DEFAULT_LANG or response.status_code != 200
+            or response.direct_passthrough or response.mimetype != "text/html"):
+        return response
+    page = response.get_data(as_text=True)
+    if "js/qm_i18n.js" not in page:
+        return response
+    response.set_data(i18n_core.translate_html(page, lang))
+    return response
+
+
 def _jinja_t(key, default=None, **values):
     """{{ t('nav.register') }} in a template: the text in this request's language (i18n_core.t)."""
     return i18n_core.t(g.get("lang"), key, default, **values)

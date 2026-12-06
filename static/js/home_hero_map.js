@@ -37,7 +37,34 @@
     { id: "O_AS_BLC", name: "Balochistan", latlng: [28.4, 65.6] },
   ];
   var SAFFRON = "#FF9933", GOLD = "#D4AF37", INK = "#0b0d22", MUTED = "#2a2f5e";
-  var NOUN = { india: "in India", subcontinent: "in the Sub-continent", continent: "in Asia", earth: "on Earth" };
+  // Words come from the catalog (home.map.*, home.fact.*, home.zone.*); English is the fallback.
+  function T(key, fallback, vars) {
+    if (window.QM && QM.i18n) return QM.i18n.t(key, fallback, vars);
+    return String(fallback).replace(/\{(\w+)\}/g, function (m, k) { return vars && k in vars ? fmt(vars[k]) : m; });
+  }
+  function bornIn(scope, label) {
+    if (scope === "india") return T("home.map.born_india", "Humans born in India");
+    if (scope === "subcontinent") return T("home.map.born_subcontinent", "Humans born in the Sub-continent");
+    if (scope === "continent") return T("home.map.born_asia", "Humans born in Asia");
+    if (scope === "earth") return T("home.map.born_earth", "Humans born on Earth");
+    return T("home.map.born_in", "Humans born in {place}", { place: label });
+  }
+  function scopeName(st) {
+    var names = { india: T("home.hm_scope.india", "India"), subcontinent: T("home.map.scope_subcontinent", "Indian Sub-continent"),
+      continent: T("home.map.scope_asia", "Asia"), earth: T("home.hm_scope.earth", "Earth") };
+    return names[st.scope] || st.label;
+  }
+  // One key per fact the server sends (api_home_stats); an unknown key shows the server's English.
+  function factLabel(f) {
+    var en = { zones: "Zones", states: "States & UTs", countries: "Countries", india_share: "Born in India",
+      subcontinent_share: "From the Sub-continent", continents: "Continents", villages: "Villages mapped" };
+    return en[f.key] ? T("home.fact." + f.key, en[f.key]) : f.label;
+  }
+  var ZONE_EN = { "IND/CS": "Central", "IND/ES": "East", "IND/NS": "North", "IND/SS": "South", "IND/WS": "West" };
+  function zoneLabel(p) {
+    var en = ZONE_EN[p.qm_zone_id];
+    return en ? T("home.zone." + en.toLowerCase(), en) : p.qm_zone_name.replace(/ State$/, "").replace(/ India$/, "");
+  }
 
   var map = L.map(el, {
     zoomControl: false, attributionControl: false, dragging: false, scrollWheelZoom: false,
@@ -50,6 +77,7 @@
   var layer = null;
   var current = null;
   var requestNo = 0;
+  var drawnLang = null;
 
   function getJSON(url, cache) {
     if (!cache[url]) {
@@ -66,19 +94,21 @@
 
   function fmt(v) {
     if (v === null || v === undefined) return "—";
-    return typeof v === "number" ? v.toLocaleString("en-US") : String(v);
+    if (typeof v !== "number") return String(v);
+    return window.QM && QM.i18n ? QM.i18n.fmtNum(v) : v.toLocaleString("en-IN");
   }
   function humans(v) {
-    if (v === "<5") return "fewer than 5 humans";
-    if (v === 1) return "1 human";
-    return fmt(v || 0) + " humans";
+    if (v === "<5") return T("home.map.humans_few", "fewer than 5 humans");
+    if (v === 1) return T("home.map.humans_one", "1 human");
+    return T("home.map.humans_n", "{n} humans", { n: typeof v === "number" ? v : 0 });
   }
   function tip(name, count) {
     // Tooltip content is built from text nodes -- names come from data files, never as HTML.
     var wrap = document.createElement("div");
+    wrap.setAttribute("dir", "auto");
     var b = document.createElement("b"); b.textContent = name; wrap.appendChild(b);
     wrap.appendChild(document.createElement("br"));
-    wrap.appendChild(document.createTextNode(humans(count) + " born here"));
+    wrap.appendChild(document.createTextNode(T("home.map.born_here", "{humans} born here", { humans: humans(count) })));
     return wrap;
   }
 
@@ -100,7 +130,7 @@
       var outline = L.geoJSON(d[1], { interactive: false, style: { fill: false, color: GOLD, weight: 1.4, opacity: 1 } });
       setLegend(d[1].features.map(function (f) {
         var zc = st.zones ? st.zones[f.properties.qm_zone_id] : null;
-        return { color: f.properties.qm_zone_color, label: f.properties.qm_zone_name.replace(/ State$/, "").replace(/ India$/, ""), count: zc };
+        return { color: f.properties.qm_zone_color, label: zoneLabel(f.properties), count: zc };
       }));
       return L.featureGroup([states, zones, outline]);
     });
@@ -124,7 +154,8 @@
         return L.circleMarker(p.latlng, { radius: 5, color: "#ffffff", weight: 1, fillColor: GOLD, fillOpacity: 0.9 })
           .bindTooltip(tip(p.name, counts[p.id]), { className: "hm-map-tip" });
       });
-      setLegend([{ color: SAFFRON, label: "India" }, { color: GOLD, label: "Other Sub-continent countries" }]);
+      setLegend([{ color: SAFFRON, label: T("home.hm_scope.india", "India") },
+        { color: GOLD, label: T("home.map.legend_other_sub", "Other Sub-continent countries") }]);
       return L.featureGroup([countries].concat(dots));
     });
   }
@@ -147,9 +178,12 @@
           lyr.on("mouseout", function () { countries.resetStyle(lyr); });
         },
       });
+      var india = { color: SAFFRON, label: T("home.hm_scope.india", "India") };
+      var sub = { color: GOLD, label: T("home.hm_scope.sub_continent", "Sub-continent") };
       setLegend(asiaOnly
-        ? [{ color: SAFFRON, label: "India" }, { color: GOLD, label: "Sub-continent" }, { color: MUTED, label: "Rest of Asia" }]
-        : [{ color: SAFFRON, label: "India" }, { color: GOLD, label: "Sub-continent" }, { color: "#7b6a3a", label: "Rest of Asia" }, { color: MUTED, label: "Rest of the world" }]);
+        ? [india, sub, { color: MUTED, label: T("home.map.legend_rest_asia", "Rest of Asia") }]
+        : [india, sub, { color: "#7b6a3a", label: T("home.map.legend_rest_asia", "Rest of Asia") },
+          { color: MUTED, label: T("home.map.legend_rest_world", "Rest of the world") }]);
       return countries;
     });
   }
@@ -174,14 +208,14 @@
     var main = document.createElement("div");
     main.className = "hm-tile hm-tile-main";
     var b = document.createElement("b"); b.textContent = fmt(st.total_humans);
-    var s = document.createElement("span"); s.textContent = "Humans born " + (NOUN[st.scope] || "in " + st.label);
+    var s = document.createElement("span"); s.textContent = bornIn(st.scope, st.label); s.setAttribute("dir", "auto");
     main.appendChild(b); main.appendChild(s);
     tilesEl.appendChild(main);
     (st.facts || []).forEach(function (f) {
       var t = document.createElement("div");
       t.className = "hm-tile";
       var fb = document.createElement("b"); fb.textContent = fmt(f.value) + (f.suffix || "");
-      var fs = document.createElement("span"); fs.textContent = f.label;
+      var fs = document.createElement("span"); fs.textContent = factLabel(f); fs.setAttribute("dir", "auto");
       t.appendChild(fb); t.appendChild(fs);
       tilesEl.appendChild(t);
     });
@@ -206,6 +240,7 @@
   function show(scope, push) {
     if (!SCOPE_FOR_VIEW[VIEW_FOR_SCOPE[scope]]) scope = "india";
     current = scope;
+    drawnLang = window.QM && QM.i18n ? QM.i18n.lang : "en";
     var mine = ++requestNo;
     select.value = scope;
     el.setAttribute("aria-busy", "true");
@@ -226,8 +261,9 @@
         if (layer) map.removeLayer(layer);
         layer = group.addTo(map);
         fit(group, scope);
-        el.setAttribute("aria-label", "Map of " + st.label + ". " + humans(st.total_humans) + " born here have registered.");
-        if (statusEl) statusEl.textContent = st.label + ": " + humans(st.total_humans) + ".";
+        var place = scopeName(st), people = humans(st.total_humans);
+        el.setAttribute("aria-label", T("home.map.aria", "Map of {place}. {humans} born here have registered.", { place: place, humans: people }));
+        if (statusEl) statusEl.textContent = T("home.map.status", "{place}: {humans}.", { place: place, humans: people });
         try { document.dispatchEvent(new CustomEvent("qm:hero-scope", { detail: st })); } catch (e) { /* IE */ }
       });
     }).catch(function () {
@@ -235,7 +271,8 @@
       tilesEl.textContent = "";
       var p = document.createElement("p");
       p.className = "hm-tile-error";
-      p.textContent = "Live numbers couldn't load just now. Please try again in a moment.";
+      p.setAttribute("dir", "auto");
+      p.textContent = T("home.map.load_failed", "Live numbers couldn't load just now. Please try again in a moment.");
       tilesEl.appendChild(p);
     }).then(function () {
       if (mine === requestNo) el.removeAttribute("aria-busy");
@@ -243,6 +280,8 @@
   }
 
   select.addEventListener("change", function () { show(select.value, true); });
+  // A language switch redraws the tiles, legend and tooltips in the new language (data is cached).
+  document.addEventListener("qm-lang", function (e) { if (current && e.detail !== drawnLang) show(current, false); });
   // Lets the #live breakdown's own "Area" dropdown move the map too (home_live_breakdown.js).
   window.QMHeroMap = { show: function (scope) { show(scope, true); } };
   var resizeTimer = null;

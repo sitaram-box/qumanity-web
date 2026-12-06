@@ -3,64 +3,75 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Qumanity — Forgot PIN</title>
+  <title data-i18n="auth.page.qumanity_forgot_pin">Qumanity — Forgot PIN</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
   <link rel="stylesheet" href="{{ url_for('static', filename='css/register.css') }}" />
+  <link rel="stylesheet" href="{{ static_versioned('css/lang_picker.css') }}" />
   <link rel="icon" type="image/svg+xml" href="{{ static_versioned('images/logo-qumanity-icon.svg') }}" />
 </head>
 <body>
   <header class="qm-header">
     <a href="{{ logo_href }}" style="display:contents">
-      <img class="qm-logo" src="{{ static_versioned('images/logo-qumanity-sm.svg') }}" alt="Qumanity" />
+      <img data-i18n-attr="alt:auth.page.qumanity" class="qm-logo" src="{{ static_versioned('images/logo-qumanity-sm.svg') }}" alt="Qumanity" />
     </a>
     <div class="qm-header-text">
-      <h1>Forgot your PIN?</h1>
-      <p>We'll send a one-time code to the phone or email on your account.</p>
+      <h1 data-i18n="auth.page.forgot_your_pin">Forgot your PIN?</h1>
+      <p data-i18n="auth.page.we_ll_send_a_one">We'll send a one-time code to the phone or email on your account.</p>
     </div>
+    <nav class="qm-header-actions">
+      {% include "partials/_lang_picker.html" %}
+    </nav>
   </header>
 
   <main class="qm-register-main">
     <section class="qm-screen is-active">
       <form id="step1" class="qm-form">
         <label class="qm-field">
-          <span>🔢 Your 9-digit Private ID</span>
+          <span data-i18n="auth.step1.your_9_digit_private_id">🔢 Your 9-digit Private ID</span>
           <input type="text" id="fp-private-id" required inputmode="numeric" pattern="[0-9]{9}" maxlength="9" autocomplete="off" autocorrect="off" autocapitalize="off" placeholder="e.g. 583294017" />
         </label>
         <label class="qm-field">
-          <span>Send the code by</span>
+          <span data-i18n="auth.step1.send_the_code_by">Send the code by</span>
           <select id="fp-channel">
-            <option value="phone">📱 SMS to my phone</option>
-            <option value="email">📧 Email</option>
+            <option data-i18n="auth.fp_channel.sms_to_my_phone" value="phone">📱 SMS to my phone</option>
+            <option data-i18n="auth.fp_channel.email" value="email">📧 Email</option>
           </select>
         </label>
-        <button type="submit" class="qm-btn qm-btn-primary qm-form-submit">Send code →</button>
+        <button data-i18n="auth.step1.send_code" type="submit" class="qm-btn qm-btn-primary qm-form-submit">Send code →</button>
       </form>
 
       <form id="step2" class="qm-form" novalidate hidden>
-        <p class="qm-timeline-note" id="fp-sent-note"></p>
+        <p class="qm-timeline-note" id="fp-sent-note" dir="auto"></p>
         <label class="qm-field">
-          <span>🔐 6-digit code</span>
+          <span data-i18n="auth.step2.6_digit_code">🔐 6-digit code</span>
           <input type="text" id="fp-otp" required inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="••••••" />
         </label>
         <label class="qm-field">
-          <span>🔑 New 5-character PIN</span>
+          <span data-i18n="auth.step2.new_5_character_pin">🔑 New 5-character PIN</span>
           <input type="password" id="fp-new-pin" required pattern="(?=.*[A-Za-z0-9])[A-Za-z0-9!@#$%^&amp;*()_+\-=\[\]{}|;:'&quot;,.&lt;&gt;/?]{5}" maxlength="5" placeholder="•••••" />
         </label>
-        <button type="submit" class="qm-btn qm-btn-primary qm-form-submit">Reset PIN →</button>
+        <button data-i18n="auth.step2.reset_pin" type="submit" class="qm-btn qm-btn-primary qm-form-submit">Reset PIN →</button>
       </form>
 
-      <p class="qm-summary-error" id="fp-error" hidden></p>
-      <p class="qm-timeline-note" id="fp-success" hidden>✅ Your PIN has been reset. <a href="/login">Sign in</a></p>
-      <p class="qm-timeline-note">Lost your Private ID too? <a href="/recover-id">Recover it here</a>.</p>
+      <p class="qm-summary-error" id="fp-error" dir="auto" hidden></p>
+      <p data-i18n-html="auth.page.your_pin_has_been_reset" class="qm-timeline-note" id="fp-success" hidden>✅ Your PIN has been reset. <a href="/login">Sign in</a></p>
+      <p data-i18n-html="auth.page.lost_your_private_id_too" class="qm-timeline-note">Lost your Private ID too? <a href="/recover-id">Recover it here</a>.</p>
     </section>
   </main>
 
+  {% with i18n_areas="common auth" %}{% include "partials/_i18n.html" %}{% endwith %}
   <script>
     (function () {
       "use strict";
       var step1 = document.getElementById("step1"), step2 = document.getElementById("step2");
       var errorEl = document.getElementById("fp-error"), successEl = document.getElementById("fp-success");
       var privateId = "";
+      // Words come from the catalog (auth.fp.*). The server's own error text is still English
+      // until API errors carry an error_code (localization plan Step 9).
+      function T(key, fallback, vars) {
+        var text = window.QM && QM.i18n ? QM.i18n.t(key, fallback) : fallback;
+        return text.replace(/\{(\w+)\}/g, function (m, k) { return vars && k in vars ? vars[k] : m; });
+      }
 
       step1.addEventListener("submit", function (e) {
         e.preventDefault();
@@ -72,8 +83,8 @@
         })
           .then(function (r) { return r.json().then(function (b) { return { ok: r.ok, b: b }; }); })
           .then(function (res) {
-            if (!res.ok) throw new Error(res.b.error || "Could not send a code");
-            document.getElementById("fp-sent-note").textContent = "A code was sent to " + res.b.masked_target + ".";
+            if (!res.ok) throw new Error(res.b.error || T("auth.fp.send_failed", "Could not send a code"));
+            document.getElementById("fp-sent-note").textContent = T("auth.fp.code_sent", "A code was sent to {target}.", { target: res.b.masked_target });
             if (res.b.dev_code) document.getElementById("fp-sent-note").textContent += " (dev mode — code: " + res.b.dev_code + ")";
             step1.hidden = true; step2.hidden = false;
           })
@@ -89,7 +100,7 @@
         })
           .then(function (r) { return r.json().then(function (b) { return { ok: r.ok, b: b }; }); })
           .then(function (res) {
-            if (!res.ok) throw new Error(res.b.error || "Could not reset your PIN");
+            if (!res.ok) throw new Error(res.b.error || T("auth.fp.reset_failed", "Could not reset your PIN"));
             step2.hidden = true; successEl.hidden = false;
           })
           .catch(function (err) { errorEl.textContent = err.message; errorEl.hidden = false; });
