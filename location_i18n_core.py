@@ -93,3 +93,83 @@ def get_or_translate_location_name(conn, location_id: str | None, english_name: 
     )
     conn.commit()
     return translated
+
+
+# ---- Native names for place lists (localization plan Step 4, 2026-12-06) ----
+# Registration and the other place menus show "English / native" (owner decision D6). The native
+# name comes from the best source there is, never invented on the spot:
+#   1. a hand-checked row in location_translations (source='manual')
+#   2. the curated table static/data/location_names_i18n.json (continents, Sub-continent countries,
+#      India's zones and states, in all 12 languages)
+#   3. a transliteration already cached in location_translations (source='machine')
+# Reading never writes: a place with none of these simply has no native name yet. Filling the rest
+# (official names, machine fallback, "suggest a better spelling") is localization plan Step 5.
+import json as _json
+from pathlib import Path as _Path
+
+_CURATED_FILE = _Path(__file__).resolve().parent / "static" / "data" / "location_names_i18n.json"
+_curated_cache = None
+
+
+def _curated() -> dict:
+    global _curated_cache
+    if _curated_cache is None:
+        try:
+            with open(_CURATED_FILE, encoding="utf-8") as f:
+                _curated_cache = _json.load(f)
+        except (OSError, ValueError):
+            _curated_cache = {}
+    return _curated_cache
+
+
+def local_names(conn, lang_code: str | None) -> dict:
+    """{location id: native name} for every place that has one in `lang_code`. One query: the
+    translations table is small (only names someone has looked at), and the curated file is
+    read once per process."""
+    if not lang_code or lang_code == "en":
+        return {}
+    machine, manual = {}, {}
+    try:
+        rows = conn.execute(
+            "SELECT location_id, translated_name, source FROM location_translations WHERE lang_code = ?",
+            (lang_code,),
+        ).fetchall()
+    except Exception:  # table not created yet (a fresh database before migration 054)
+        rows = []
+    for r in rows:
+        (manual if r["source"] == "manual" else machine)[r["location_id"]] = r["translated_name"]
+    names = dict(machine)
+    names.update(_curated().get(lang_code, {}))
+    names.update(manual)
+    return {k: v for k, v in names.items() if v}
+
+
+def add_name_local(data, names: dict):
+    """Adds "name_local" to every {"id", "name"} object inside `data` (dicts and lists, any depth)
+    that has a native name differing from its English one. Changes `data` in place and returns it;
+    the field is additive, so a client that doesn't know it is unaffected."""
+    if not names:
+        return data
+    stack = [data]
+    while stack:
+        node = stack.pop()
+        if isinstance(node, dict):
+            loc_id, name = node.get("id"), node.get("name")
+            if isinstance(loc_id, str) and isinstance(name, str):
+                local = names.get(loc_id)
+                if local and local != name:
+                    node["name_local"] = local
+            stack.extend(v for v in node.values() if isinstance(v, (dict, list)))
+        elif isinstance(node, list):
+            stack.extend(v for v in node if isinstance(v, (dict, list)))
+    return data
+
+
+def without_local_names(data):
+    """A copy of `data` with every "name_local" key removed, for a location a client sends back
+    to be stored (registration): the native name is shown, never saved."""
+    if isinstance(data, dict):
+        return {k: without_local_names(v) for k, v in data.items() if k != "name_local"}
+    if isinstance(data, list):
+        return [without_local_names(v) for v in data]
+    return data

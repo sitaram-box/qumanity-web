@@ -6172,12 +6172,27 @@ def api_global_data():
     return jsonify(_load_json(DATA_FILE))
 
 
+def _with_local_names(data):
+    """Adds name_local (the place's name in the request's language) to every place in `data` for a
+    non-English visitor -- see location_i18n_core.local_names (localization plan Step 4). English
+    requests get the payload unchanged, so the phone app and old clients see no difference."""
+    lang = g.get("lang")
+    if not lang or lang == i18n_core.DEFAULT_LANG:
+        return data
+    conn = get_db()
+    try:
+        names = location_i18n_core.local_names(conn, lang)
+    finally:
+        conn.close()
+    return location_i18n_core.add_name_local(data, names)
+
+
 @app.route("/api/world-data")
 def api_world_data():
     """All 7 continents and their 229 countries, parsed from the real
     'O राम - World Data.xlsx' sheet — used for the continent/country
     markers on the globe and the country-picker panel."""
-    return jsonify(_load_json(WORLD_DATA_FILE))
+    return jsonify(_with_local_names(_load_json(WORLD_DATA_FILE)))
 
 
 @app.route("/api/india-states")
@@ -6232,7 +6247,7 @@ def api_subcontinent():
     """The 9 Sub-continent countries with their zones and states -- India's
     from the SITAXML-derived india_states.json, the other 8 from the
     compiled location master (scripts/build_subcontinent_data.py)."""
-    return jsonify(_load_json(SUBCONTINENT_STATES_FILE))
+    return jsonify(_with_local_names(_load_json(SUBCONTINENT_STATES_FILE)))
 
 
 @app.route("/api/subcontinent/districts")
@@ -6240,7 +6255,7 @@ def api_subcontinent_districts():
     """District/tehsil names per state id for all 9 countries. A district
     with `direct_villages` has villages hanging straight off it (no tehsil
     tier) -- fetch them with /api/india-villages/<district_id>."""
-    return jsonify(_load_json(SUBCONTINENT_DISTRICTS_FILE))
+    return jsonify(_with_local_names(_load_json(SUBCONTINENT_DISTRICTS_FILE)))
 
 
 @app.route("/api/subcontinent/stats")
@@ -6312,7 +6327,7 @@ def api_india_villages(tehsil_id):
         "SELECT id, name FROM india_villages WHERE tehsil_id = ? ORDER BY name", (tehsil_id,)
     ).fetchall()
     conn.close()
-    return jsonify({"tehsil_id": tehsil_id, "villages": [dict(r) for r in rows]})
+    return jsonify(_with_local_names({"tehsil_id": tehsil_id, "villages": [dict(r) for r in rows]}))
 
 
 # ---- Crowdsourced Location System MVP (2026-11): registration fallback for a missing Tehsil or
@@ -6339,7 +6354,7 @@ def api_locations_search():
         conn.close()
         return jsonify({"error": str(e)}), 400
     conn.close()
-    return jsonify({"results": results})
+    return jsonify({"results": _with_local_names(results)})
 
 
 @app.route("/api/locations/provisional", methods=["POST"])
@@ -7117,8 +7132,10 @@ def api_auth_register():
         elif session.get("user_id"):
             helper_user_id = session["user_id"]
 
-    birth_location = data["birth_location"]
-    present_location = data["present_location"]
+    # name_local is display-only (the place menus' native names, localization Step 4): it is never
+    # stored, so a stored location stays the same whatever language the member registered in.
+    birth_location = location_i18n_core.without_local_names(data["birth_location"])
+    present_location = location_i18n_core.without_local_names(data["present_location"])
     new_places = present_location.pop("new_places", None) if isinstance(present_location, dict) else None
     new_place_plan = {}
     birth_ok, birth_reason = account_core.validate_birth_location(birth_location)
@@ -7255,6 +7272,11 @@ def api_auth_register():
          (dt.datetime.utcnow().isoformat() + "Z") if religion_belief else None),
     )
     user_id = cur.lastrowid
+    # Owner decision D3 (localization plan): a new member's dashboard opens in their mother tongue
+    # when the site has that language; English stays one tap away in the language menu.
+    first_lang = i18n_core.mother_tongue_code({"language": data.get("language")})
+    if first_lang:
+        conn.execute("UPDATE users SET preferred_language = ? WHERE id = ?", (first_lang, user_id))
     if helper_user_id:
         conn.execute("UPDATE users SET referred_by_user_id = ? WHERE id = ?", (helper_user_id, user_id))
     if new_place_plan:

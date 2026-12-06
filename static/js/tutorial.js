@@ -279,7 +279,10 @@
 
   // A brand-new member sees the first-day welcome first (welcome.js), which starts the tour itself.
   if (document.getElementById("qm-dash-private")) {
-    fetch("/api/onboarding").then(function (r) { return r.json(); }).then(function (d) {
+    // Wait for the page's words (qm_i18n.js), so nothing here shows in English first (localization Step 4).
+    var wordsReady = window.QM && QM.i18n && QM.i18n.ready ? QM.i18n.ready.catch(function () {}) : Promise.resolve();
+    Promise.all([fetch("/api/onboarding").then(function (r) { return r.json(); }), wordsReady]).then(function (res) {
+      var d = res[0];
       if (!d.tour && d.welcome !== "pending") start();
     }).catch(function () {});
   }

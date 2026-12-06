@@ -67,7 +67,7 @@ AREA_RULES = [
     ("templates/founders_message.html", "about"),
     ("static/js/about_signin.js", "auth"), ("templates/forgot_pin.html", "auth"),
     ("templates/recover_id.html", "auth"),
-    ("templates/register.html", "register"), ("static/js/register*.js", "register"),
+    ("templates/register.html", "register"), ("static/js/register*.js", "register"), ("static/js/time_picker.js", "register"),
     ("templates/dashboard.html", "dash"), ("static/js/dashboard.js", "dash"),
     ("static/js/dash_extras.js", "dash"), ("static/js/getting_started.js", "dash"),
     ("static/js/welcome.js", "dash"), ("static/js/tutorial.js", "dash"),
@@ -85,6 +85,17 @@ DEFAULT_AREA = "common"
 
 # Keys the code builds from a variable, with their English (moved from sync_ui_locale_keys.py).
 DYNAMIC_KEYS = {
+    "register": {
+        # register.js tierName(): "reg_level_" + each country's own tier name (subcontinent_states.json labels)
+        "reg_level_zone": "Zone", "reg_level_state": "State", "reg_level_district": "District",
+        "reg_level_tehsil": "Tehsil", "reg_level_village": "Village", "reg_level_province": "Province",
+        "reg_level_local_level": "Local Level", "reg_level_ward": "Ward",
+        "reg_level_dzongkhag": "Dzongkhag", "reg_level_gewog": "Gewog", "reg_level_chiwog": "Chiwog",
+        "reg_level_division": "Division", "reg_level_upazila": "Upazila",
+        "reg_level_state_region": "State / Region", "reg_level_township": "Township",
+        "reg_level_ds_division": "DS Division", "reg_level_gn_division": "GN Division",
+        "reg_level_atoll": "Atoll", "reg_level_area": "Area", "reg_level_island": "Island",
+    },
     "home": {
         # home_hero_map.js: "home.fact." + the fact key api_home_stats sends, "home.zone." + zone
         "home.fact.zones": "Zones", "home.fact.states": "States & UTs", "home.fact.countries": "Countries",

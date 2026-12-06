@@ -7,6 +7,9 @@
  *   cantFind -- { label(), when(), onTick(query) }: while when() is true, the very last row of the
  *               list is a small "Can't find it?" tick box; choosing it closes the menu and calls
  *               onTick with whatever was typed (used for Tehsil and Village).
+ * An item may carry `local`, its name in the page's language (localization plan Step 4): the menu
+ * and the field then show "English / native", and typing either name finds it. `label` stays the
+ * English name, which is what the rest of the form and the server use.
  * All item text goes in through textContent, never as HTML.
  *
  * Usage:
@@ -19,6 +22,7 @@
 
   var uid = 0;
 
+  function shownText(it) { return it && it.local && it.local !== it.label ? it.label + " / " + it.local : (it ? it.label : ""); }
   function norm(s) { return String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""); }
 
   function create(input, opts) {
@@ -53,12 +57,12 @@
     function filter(q) {
       var nq = norm(q);
       var pool = items;
-      if (!nq || (selected && q === selected.label)) return pool.slice(0, MAX);
+      if (!nq || (selected && q === shownText(selected))) return pool.slice(0, MAX);
       var starts = [], inside = [];
       pool.forEach(function (it) {
-        var l = norm(it.label);
-        if (l.indexOf(nq) === 0 || l.indexOf(" " + nq) !== -1) starts.push(it);
-        else if (l.indexOf(nq) !== -1 || norm(it.sub).indexOf(nq) !== -1) inside.push(it);
+        var l = norm(it.label), lo = norm(it.local);
+        if (l.indexOf(nq) === 0 || l.indexOf(" " + nq) !== -1 || (lo && lo.indexOf(nq) === 0)) starts.push(it);
+        else if (l.indexOf(nq) !== -1 || (lo && lo.indexOf(nq) !== -1) || norm(it.sub).indexOf(nq) !== -1) inside.push(it);
       });
       return starts.concat(inside).slice(0, MAX);
     }
@@ -66,7 +70,7 @@
     function render() {
       var q = query();
       shown = filter(q);
-      var cant = opts.cantFind && opts.cantFind.when() ? { cantFind: true, q: selected && q === selected.label ? "" : q } : null;
+      var cant = opts.cantFind && opts.cantFind.when() ? { cantFind: true, q: selected && q === shownText(selected) ? "" : q } : null;
       list.textContent = "";
       if (!shown.length) {
         var none = document.createElement("li");
@@ -86,7 +90,7 @@
           li.appendChild(document.createTextNode(opts.cantFind.label()));
         } else {
           var b = document.createElement("span");
-          b.textContent = it.label;
+          b.textContent = shownText(it);
           li.appendChild(b);
           if (it.sub) { var s = document.createElement("small"); s.textContent = it.sub; li.appendChild(s); }
           if (selected && it.id === selected.id) li.setAttribute("aria-selected", "true");
@@ -150,7 +154,7 @@
         return;
       }
       selected = it;
-      input.value = it.label;
+      input.value = shownText(it);
       close();
       if (opts.onSelect) opts.onSelect(it);
     }
@@ -162,13 +166,13 @@
       if (e.key === "ArrowDown") { e.preventDefault(); if (list.hidden) open(); else setActive(Math.min(active + 1, shown.length - 1)); }
       else if (e.key === "ArrowUp") { e.preventDefault(); setActive(Math.max(active - 1, 0)); }
       else if (e.key === "Enter") { if (!list.hidden && active >= 0) { e.preventDefault(); choose(active); } }
-      else if (e.key === "Escape") { if (!list.hidden) { e.preventDefault(); close(); input.value = selected ? selected.label : ""; } }
+      else if (e.key === "Escape") { if (!list.hidden) { e.preventDefault(); close(); input.value = shownText(selected); } }
       else if (e.key === "Tab") { close(); }
     });
     input.addEventListener("blur", function () {
       close();
       // Typed text that wasn't picked from the list never counts as an answer.
-      input.value = selected ? selected.label : "";
+      input.value = shownText(selected);
     });
 
     return {
@@ -178,7 +182,7 @@
         selected = null;
         for (var i = 0; i < items.length; i++) if (items[i].id === itemId) { selected = items[i]; break; }
         if (!selected && fallbackItem) selected = fallbackItem;
-        input.value = selected ? selected.label : "";
+        input.value = shownText(selected);
       },
       value: function () { return selected; },
       clear: function () { selected = null; input.value = ""; },

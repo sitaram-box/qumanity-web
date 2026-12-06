@@ -304,10 +304,13 @@
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
   }
 
+  var readyResolve;
   QM.i18n = {
     get lang() { return lang; },
     t: t, fmtNum: fmtNum, fmtDate: fmtDate, apply: apply, set: set,
-    ready: null,
+    // Resolves once the page's words are loaded and applied. A promise from the start, so a script
+    // that runs before DOMContentLoaded can already wait on it (register.js does).
+    ready: new Promise(function (resolve) { readyResolve = resolve; }),
   };
   window.qmTr = function (key, fallback) { return t(key, fallback); };
 
@@ -323,8 +326,8 @@
         if (old && old !== "en" && document.querySelector("[data-qm-lang-picker] button[data-code='" + old + "']")) initial = old;
       } catch (e) { /* private mode */ }
     }
-    if (initial !== lang) { QM.i18n.ready = set(initial); }
-    else { QM.i18n.ready = show(lang); }
+    var first = initial !== lang ? set(initial) : show(lang);
+    Promise.resolve(first).then(readyResolve, readyResolve);
     observer.observe(document.body, { childList: true, subtree: true });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);

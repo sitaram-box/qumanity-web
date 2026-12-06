@@ -33,6 +33,9 @@
   ];
   var EARTH_FRAME = [[-56, -168], [76, 178]];
   var TARGET_COLOR = { birth: GOLD, present: SAFFRON };
+  // Words come from the catalog (reg_map_*); place names stay as the map data has them, with the
+  // native name added by opts.localName(id) when the page has one (localization plan Step 4).
+  function T(key, fallback) { return global.QM && global.QM.i18n ? global.QM.i18n.t(key, fallback) : fallback; }
 
   function create(el, opts) {
     opts = opts || {};
@@ -54,9 +57,9 @@
     // ---- Overlay controls: breadcrumb, zoom buttons, legend, live status ----
     var crumb = document.createElement("nav");
     crumb.className = "qm-map-crumb";
-    crumb.setAttribute("aria-label", "Map level");
+    crumb.setAttribute("aria-label", T("reg_map_level", "Map level"));
     var crumbBtns = {};
-    [["earth", "Earth"], ["subcontinent", "Sub-continent"], ["india", "India"]].forEach(function (c) {
+    [["earth", T("reg_map_earth", "Earth")], ["subcontinent", T("reg_map_subcontinent", "Sub-continent")], ["india", T("reg_map_india", "India")]].forEach(function (c) {
       var b = document.createElement("button");
       b.type = "button"; b.textContent = c[1]; b.setAttribute("data-view", c[0]);
       b.addEventListener("click", function () { show(c[0]); });
@@ -64,7 +67,8 @@
     });
     var zoom = document.createElement("div");
     zoom.className = "qm-map-zoom";
-    [["+", "Zoom in", function () { map.zoomIn(0.75); }], ["−", "Zoom out", function () { map.zoomOut(0.75); }], ["⌂", "Fit to view", function () { fit(); }]].forEach(function (z) {
+    [["+", T("reg_map_zoom_in", "Zoom in"), function () { map.zoomIn(0.75); }], ["−", T("reg_map_zoom_out", "Zoom out"), function () { map.zoomOut(0.75); }],
+      ["⌂", T("reg_map_fit", "Fit to view"), function () { fit(); }]].forEach(function (z) {
       var b = document.createElement("button");
       b.type = "button"; b.textContent = z[0]; b.setAttribute("aria-label", z[1]); b.title = z[1];
       b.addEventListener("click", z[2]);
@@ -72,11 +76,12 @@
     });
     var legend = document.createElement("p");
     legend.className = "qm-map-legend";
-    [["birth", "Born in"], ["present", "Live in"]].forEach(function (l) {
+    [["birth", T("reg_born_in", "Born in")], ["present", T("reg_live_in", "Live in")]].forEach(function (l) {
       var s = document.createElement("span");
       var i = document.createElement("i"); i.style.background = TARGET_COLOR[l[0]];
-      s.appendChild(i); s.appendChild(document.createTextNode(l[1]));
-      s.setAttribute("data-i18n", l[0] === "birth" ? "reg_born_in" : "reg_live_in");
+      // The words get their own element: a data-i18n swap on the outer span would drop the swatch.
+      var w = document.createElement("span"); w.textContent = l[1];
+      s.appendChild(i); s.appendChild(w);
       legend.appendChild(s);
     });
     var status = document.createElement("p");
@@ -98,10 +103,11 @@
       return cache[name];
     }
 
-    function tip(name) {
+    function tip(name, id) {
       var w = document.createElement("div");
-      var b = document.createElement("b"); b.textContent = name; w.appendChild(b);
-      var s = document.createElement("span"); s.textContent = "Click to choose"; w.appendChild(s);
+      var local = opts.localName ? opts.localName(id) : "";
+      var b = document.createElement("b"); b.textContent = local && local !== name ? name + " / " + local : name; w.appendChild(b);
+      var s = document.createElement("span"); s.textContent = T("reg_map_click", "Click to choose"); w.appendChild(s);
       return w;
     }
 
@@ -116,7 +122,7 @@
     // Each view is built into its own `reg` (id -> {layer, restyle}); show() swaps it in.
     function wire(reg, lyr, id, name, level, restyle) {
       reg[id] = { layer: lyr, restyle: restyle };
-      lyr.bindTooltip(tip(name), { sticky: true, className: "qm-map-tip", direction: "top", offset: [0, -8] });
+      lyr.bindTooltip(tip(name, id), { sticky: true, className: "qm-map-tip", direction: "top", offset: [0, -8] });
       lyr.on("mouseover", function () {
         if (lyr.setStyle) lyr.setStyle({ fillColor: TARGET_COLOR[target], fillOpacity: 0.7, weight: 1.6, opacity: 1, color: "#fff7e0" });
       });
@@ -210,9 +216,10 @@
         layer = group.addTo(map);
         restyleAll();
         fit(o.id);
-        status.textContent = { earth: "Showing the whole Earth", subcontinent: "Showing the Indian Sub-continent", india: "Showing India's states" }[next];
+        status.textContent = { earth: T("reg_map_showing_earth", "Showing the whole Earth"),
+          subcontinent: T("reg_map_showing_sub", "Showing the Indian Sub-continent"), india: T("reg_map_showing_india", "Showing India's states") }[next];
       }).catch(function () {
-        status.textContent = "The map couldn't load. You can still choose from the menus.";
+        status.textContent = T("reg_map_failed", "The map couldn't load. You can still choose from the menus.");
       }).then(function () { if (mine === requestNo) el.removeAttribute("aria-busy"); });
     }
 

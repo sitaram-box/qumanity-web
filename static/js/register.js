@@ -51,6 +51,13 @@
   // t() is for text this script builds. Any key not translated yet keeps its English. ----
   function t(key, fallback) { return window.QM && QM.i18n ? QM.i18n.t(key, fallback) : fallback; }
   document.addEventListener("qm-lang", function () { updateCompactStepper(); });
+  // The page's language code ("en", "or", ...), for the mother-tongue suggestion below.
+  function pageLang() { return window.QM && QM.i18n ? QM.i18n.lang : (document.documentElement.lang || "en"); }
+  // Tier names (State, Province, Dzongkhag...) come in English with the country data; each has a
+  // key reg_level_<name> (listed in scripts/i18n_extract.py DYNAMIC_KEYS).
+  function tierName(name) {
+    return name ? t("reg_level_" + name.toLowerCase().replace(/[^a-z]+/g, "_").replace(/^_|_$/g, ""), name) : name;
+  }
 
   function copyToClipboard(text) {
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text);
@@ -355,7 +362,7 @@
       target.type = showing ? "password" : "text";
       btn.classList.toggle("is-on", !showing);
       btn.setAttribute("aria-pressed", showing ? "false" : "true");
-      btn.setAttribute("aria-label", showing ? "Show PIN" : "Hide PIN");
+      btn.setAttribute("aria-label", showing ? t("register.signin_form.show_pin", "Show PIN") : t("reg_hide_pin", "Hide PIN"));
     });
   });
 
@@ -368,7 +375,7 @@
         message: t("reg_err_pin", "Use exactly 5 characters: letters, numbers or a mix (not only symbols)"),
       };
     }
-    return { valid: true, message: "PIN is valid" };
+    return { valid: true, message: "" };
   }
 
   // ---- About you: checks ----
@@ -427,7 +434,7 @@
     fetch("/api/zodiac/preview?dob=" + encodeURIComponent(state.form.dob))
       .then(function (r) { return r.json(); })
       .then(function (data) { state.zodiacPreview = data; })
-      .catch(function (err) { console.error("Failed to load zodiac preview", err); });
+      .catch(function (err) { console.error("zodiac preview", err); });
   }
 
   // ---- Sign-in: PIN, contact, referral (moved out of the old Step 1, 2026-12-02) ----
@@ -482,7 +489,9 @@
   var SUB_CODES = ["IND", "NPL", "BTN", "BGD", "MMR", "LKA", "PAK", "BLC", "AFG", "MDV"];
   function isSub(country) { return !!country && SUB_CODES.indexOf(country.code) !== -1; }
   function $id(id) { return document.getElementById(id); }
-  function compact(x) { return x ? { id: x.id, name: x.name } : null; }
+  // name_local (native name) rides along for the Review card only; withoutLocalNames() drops it
+  // before the place is sent.
+  function compact(x) { return x ? (x.name_local ? { id: x.id, name: x.name, name_local: x.name_local } : { id: x.id, name: x.name }) : null; }
   // The continent as stored on the account: no countries list riding along (it used to add ~5KB).
   function continentOnly(c) { return { id: c.id, code: c.code, name: c.name, lat: c.lat, lng: c.lng }; }
   var BLANK_BUCKET = { zone: null, state: null, district: null, tehsil: null, village: null };
@@ -497,7 +506,7 @@
   function bucketOf(target) { return target === "birth" ? state.birthPublic : state.presentPublic; }
   function locOf(target) { return target === "birth" ? state.birthLocation : state.presentLocation; }
   function labelsFor(country) { return (country && countryLabels[country.id]) || {}; }
-  function levelLabel(country, level, fallback) { return labelsFor(country)[level] || fallback; }
+  function levelLabel(country, level, fallback) { return tierName(labelsFor(country)[level] || fallback); }
 
   function birthInSubcontinent() { return !!(state.birthLocation && isSub(state.birthLocation.country)); }
   function presentInSubcontinent() { return !!(state.presentLocation && isSub(state.presentLocation.country)); }
@@ -507,7 +516,7 @@
     var subs = [], rest = [];
     (worldData ? worldData.continents : []).forEach(function (c) {
       c.countries.forEach(function (co) {
-        var it = { id: co.id, label: co.name, sub: c.name, continent: c, country: co };
+        var it = { id: co.id, label: co.name, local: co.name_local, sub: c.name_local || c.name, continent: c, country: co };
         (SUB_CODES.indexOf(co.code) !== -1 ? subs : rest).push(it);
       });
     });
@@ -518,7 +527,7 @@
     var out = [];
     indiaStates.zones.forEach(function (z) {
       if (z.country_id !== country.id) return;
-      z.states.forEach(function (st) { out.push({ id: st.id, label: st.name, sub: z.name, entry: st, zone: z }); });
+      z.states.forEach(function (st) { out.push({ id: st.id, label: st.name, local: st.name_local, sub: z.name_local || z.name, entry: st, zone: z }); });
     });
     return out.sort(function (a, b) { return a.label.localeCompare(b.label); });
   }
@@ -543,7 +552,7 @@
     if (target === "birth") state.birthLocation = loc; else state.presentLocation = loc;
     combos[target + "-country"].setValue(item.id, item);
     clearFieldError($id(target + "-country"));
-    setHint(target + "-continent-hint", t("reg_continent_is", "Continent: {c}").replace("{c}", item.continent.name));
+    setHint(target + "-continent-hint", t("reg_continent_is", "Continent: {c}").replace("{c}", item.continent.name_local || item.continent.name));
     if (!prev || prev.country.id !== item.country.id) {
       Object.assign(bucketOf(target), BLANK_BUCKET);
       if (target === "present") clearNewPlaces();
@@ -574,14 +583,14 @@
     combos[target + "-state"].setValue(item.id, item);
     clearFieldError($id(target + "-state"));
     var country = locOf(target).country;
-    setHint(target + "-zone-hint", levelLabel(country, "zone", "Zone") + ": " + item.zone.name);
+    setHint(target + "-zone-hint", levelLabel(country, "zone", "Zone") + ": " + (item.zone.name_local || item.zone.name));
     if (target === "present" && changed) {
       resetBelow("state");
       var data = indiaDistricts.states[item.id];
       var label = levelLabel(country, "district", null);
       if (data && data.districts.length && label) {
         setLabel("present-district-label", label);
-        combos["present-district"].setItems(data.districts.map(function (d) { return { id: d.id, label: d.name, district: d }; })
+        combos["present-district"].setItems(data.districts.map(function (d) { return { id: d.id, label: d.name, local: d.name_local, district: d }; })
           .sort(function (a, c) { return a.label.localeCompare(c.label); }));
         showField("present-district-f", true);
       }
@@ -613,7 +622,7 @@
     var tehsilLabel = levelLabel(country, "tehsil", null);
     if (tehsilLabel && item.district.tehsils && item.district.tehsils.length) {
       setLabel("present-tehsil-label", tehsilLabel);
-      combos["present-tehsil"].setItems(item.district.tehsils.map(function (x) { return { id: x.id, label: x.name, tehsil: x }; })
+      combos["present-tehsil"].setItems(item.district.tehsils.map(function (x) { return { id: x.id, label: x.name, local: x.name_local, tehsil: x }; })
         .sort(function (a, c) { return a.label.localeCompare(c.label); }));
       showField("present-tehsil-f", true);
       $id("present-tehsil-cant-wrap").hidden = true;
@@ -649,14 +658,14 @@
       .then(function (r) { return r.json(); })
       .then(function (data) {
         if (mine !== villageRequest) return;
-        c.setItems((data.villages || []).map(function (v) { return { id: v.id, label: v.name }; }));
+        c.setItems((data.villages || []).map(function (v) { return { id: v.id, label: v.name, local: v.name_local }; }));
         c.setDisabled(false, t("reg_type_search", "Type to search"));
       })
       .catch(function () { c.setDisabled(false, t("reg_type_search", "Type to search")); });
   }
 
   function pickVillage(item) {
-    state.presentPublic.village = { id: item.id, name: item.label || item.name };
+    state.presentPublic.village = compact({ id: item.id, name: item.label || item.name, name_local: item.local });
     combos["present-village"].setValue(item.id, item);
     clearFieldError($id("present-village"));
     afterPlaceChange("present");
@@ -689,7 +698,7 @@
       combo.clear();
       combo.setDisabled(true, t("reg_not_in_list", "Not in the list"));
       var nameEl = $id("present-" + level + "-name");
-      nameEl.placeholder = t("reg_new_" + level + "_ph", level === "tehsil" ? "Name of your tehsil" : "Name of your village");
+      nameEl.placeholder = level === "tehsil" ? t("reg_new_tehsil_ph", "Name of your tehsil") : t("reg_new_village_ph", "Name of your village");
       $id("present-" + level + "-new-hint").textContent = newPlaceHint(level);
       if (!silent) setTimeout(function () { nameEl.focus(); }, 0);
       if (level === "tehsil") {
@@ -767,10 +776,10 @@
     });
   });
   function useExistingPlace(level, r) {
-    var item = { id: r.id, label: r.name };
+    var item = { id: r.id, label: r.name, local: r.name_local };
     setCantFind(level, false, true);
     if (level === "tehsil") {
-      pickTehsil({ id: r.id, label: r.name, tehsil: { id: r.id, name: r.name } }).then(function () {
+      pickTehsil({ id: r.id, label: r.name, local: r.name_local, tehsil: { id: r.id, name: r.name } }).then(function () {
         if (String(r.id).indexOf("PROV-") === 0) {
           // A member-added tehsil has no village list yet.
           showField("present-village-f", true);
@@ -858,13 +867,14 @@
   function placeSummary(target) {
     var loc = locOf(target), b = bucketOf(target);
     if (!loc) return t("reg_not_chosen", "Not chosen yet");
-    var parts = [loc.country.name];
-    if (b.state && b.state.name !== loc.country.name) parts.push(b.state.name);
+    function both(p) { return p.name_local && p.name_local !== p.name ? p.name + " / " + p.name_local : p.name; }
+    var parts = [both(loc.country)];
+    if (b.state && b.state.name !== loc.country.name) parts.push(both(b.state));
     if (target === "present") {
-      if (b.district) parts.push(b.district.name);
-      var te = state.newPlaces.tehsil || (b.tehsil && b.tehsil.name);
+      if (b.district) parts.push(both(b.district));
+      var te = state.newPlaces.tehsil || (b.tehsil && both(b.tehsil));
       if (te) parts.push(te);
-      var vi = state.newPlaces.village || (b.village && b.village.name);
+      var vi = state.newPlaces.village || (b.village && both(b.village));
       if (vi) parts.push(vi);
     }
     return parts.join(" · ");
@@ -902,13 +912,31 @@
     saveDraft();
   }
 
+  // Native name of a country or state for the map's tooltips (from the same name_local the menus use).
+  var localNames = null;
+  function localNameOf(id) {
+    if (!localNames) {
+      localNames = {};
+      (worldData ? worldData.continents : []).forEach(function (c) {
+        c.countries.forEach(function (co) { if (co.name_local) localNames[co.id] = co.name_local; });
+      });
+      (indiaStates ? indiaStates.zones : []).forEach(function (z) {
+        z.states.forEach(function (st) { if (st.name_local) localNames[st.id] = st.name_local; });
+      });
+    }
+    return localNames[id] || "";
+  }
+
   // ---- Mother tongue: chips suggested from both places, plus a full menu ----
   var languageList = [];
   function computeSuggestedLanguages() {
     var names = [];
     function add(name) { if (name && names.indexOf(name) === -1) names.push(name); }
     var known = languageList.map(function (l) { return l.id; });
-    // Up to two from where you live, then up to two from where you were born, then English.
+    // The language the visitor is reading the site in comes first (localization Step 4), then up to
+    // two from where you live, then up to two from where you were born, then English.
+    var reading = pageLanguage();
+    if (reading) add(reading.id);
     function fromLocation(loc, pub) {
       if (!loc) return;
       var stateId = pub && pub.state && pub.state.id;
@@ -919,6 +947,12 @@
     fromLocation(state.birthLocation, state.birthPublic);
     add("English");
     return names;
+  }
+  // The languages.json entry for the page's own language, or null in English.
+  function pageLanguage() {
+    var code = pageLang();
+    if (code === "en") return null;
+    return languageList.filter(function (l) { return l.code === code; })[0] || null;
   }
   function pickLanguage(name) {
     var item = languageList.filter(function (l) { return l.id === name; })[0];
@@ -938,7 +972,8 @@
       var b = document.createElement("button");
       b.type = "button";
       b.className = "qm-chip" + (name === current ? " is-on" : "");
-      b.textContent = name;
+      var lang = languageList.filter(function (l) { return l.id === name; })[0];
+      b.textContent = lang && lang.local && lang.local !== name ? name + " / " + lang.local : name;
       b.setAttribute("aria-pressed", name === current ? "true" : "false");
       b.addEventListener("click", function () { pickLanguage(name); });
       wrap.appendChild(b);
@@ -950,7 +985,7 @@
     if (!placesMap) {
       var subIds = [];
       countryItems().forEach(function (it) { if (SUB_CODES.indexOf(it.country.code) !== -1) subIds.push(it.id); });
-      placesMap = QMRegisterMap.create($id("places-map"), { onPick: onMapPick, subcontinent: subIds });
+      placesMap = QMRegisterMap.create($id("places-map"), { onPick: onMapPick, subcontinent: subIds, localName: localNameOf });
     }
     setTimeout(function () {
       placesMap.resize();
@@ -1041,7 +1076,7 @@
     centroidBox.addEventListener("change", function () {
       if (centroidBox.checked && !storageBox.checked) {
         storageBox.checked = true;
-        setStatus("Centroid aggregation needs storage permission too -- both boxes are now checked.");
+        setStatus(t("reg_gps_both_checked", "Centroid aggregation needs storage permission too -- both boxes are now checked."));
         maybeCapture();
       }
     });
@@ -1052,30 +1087,30 @@
       captureAttempted = true;
       if (!navigator.geolocation) {
         deniedReason = "unavailable";
-        setStatus("GPS is not supported by this browser — you can continue registration normally.");
+        setStatus(t("reg_gps_unsupported", "GPS is not supported by this browser — you can continue registration normally."));
         return;
       }
-      setStatus("Requesting location permission…");
+      setStatus(t("reg_gps_requesting", "Requesting location permission…"));
       var settled = false;
       var timer = setTimeout(function () {
         if (settled) return;
         settled = true; deniedReason = "timeout";
-        setStatus("GPS timed out — you can continue registration normally.");
+        setStatus(t("reg_gps_timeout", "GPS timed out — you can continue registration normally."));
       }, 8000);
       navigator.geolocation.getCurrentPosition(
         function (pos) {
           if (settled) return;
           settled = true; clearTimeout(timer);
           capturedPosition = { lat: pos.coords.latitude, lon: pos.coords.longitude, accuracy: pos.coords.accuracy };
-          setStatus("Location captured — thank you for helping build Q-Map.");
+          setStatus(t("reg_gps_captured", "Location captured — thank you for helping build Q-Map."));
         },
         function (err) {
           if (settled) return;
           settled = true; clearTimeout(timer);
           deniedReason = (err.code === err.PERMISSION_DENIED) ? "permission_denied" : "unavailable";
           setStatus(deniedReason === "permission_denied"
-            ? "Location permission denied — you can continue registration normally."
-            : "Could not get your location — you can continue registration normally.");
+            ? t("reg_gps_denied", "Location permission denied — you can continue registration normally.")
+            : t("reg_gps_failed", "Could not get your location — you can continue registration normally."));
         },
         { timeout: 8000, maximumAge: 60000 }
       );
@@ -1133,7 +1168,7 @@
     var fullName = f.middle_name ? f.name.replace(" ", " " + f.middle_name + " ") : f.name;
     setText("rv-name", fullName + (genderBtn ? " · " + genderBtn.textContent.trim() : ""));
     setText("rv-birth", niceDate(f.dob) + " · " + (f.tobUnknown ? t("reg_time_unknown", "birth time not known") : niceTime(f.tob)));
-    setText("rv-sign", zp ? (zp.age_name + " (" + zp.age_range + ") · " + t("reg_sun_in", "Sun in {s}").replace("{s}", zp.sign)) : "");
+    setText("rv-sign", zp ? (zp.age_name + " (" + zp.age_range + ") · " + t("reg_sun_in", "Sun in {s}").replace("{s}", t("zodiac.sign." + String(zp.sign).toLowerCase(), zp.sign))) : "");
 
     setText("rv-born", placeSummary("birth"));
     setText("rv-lives", placeSummary("present"));
@@ -1187,6 +1222,11 @@
     return loc;
   }
 
+  // Native names are only for showing: the stored place is the same in every language.
+  function withoutLocalNames(loc) {
+    return JSON.parse(JSON.stringify(loc, function (k, v) { return k === "name_local" ? undefined : v; }));
+  }
+
   var reviewSubmitBtn = $id("review-submit-btn");
   var dupDialog = $id("dup-dialog");
   function submitRegistration(confirmDuplicate) {
@@ -1201,8 +1241,8 @@
       name: state.form.name, middle_name: state.form.middle_name, gender: state.form.gender, dob: state.form.dob, tob: state.form.tob,
       tob_unknown: state.form.tobUnknown,
       language: state.form.language, religion_belief: state.form.religion, email: state.form.email, phone: state.form.phone, pin: state.form.pin,
-      birth_location: buildLocationPayload(state.birthLocation, state.birthPublic, true),
-      present_location: buildLocationPayload(state.presentLocation, state.presentPublic),
+      birth_location: withoutLocalNames(buildLocationPayload(state.birthLocation, state.birthPublic, true)),
+      present_location: withoutLocalNames(buildLocationPayload(state.presentLocation, state.presentPublic)),
       assisted: hasHelper,
       referred_by_public_id: hasHelper ? "" : state.form.referredByPublicId,
     };
@@ -1217,7 +1257,7 @@
           if (dupDialog.showModal) dupDialog.showModal(); else dupDialog.setAttribute("open", "");
           return;
         }
-        if (!result.ok) throw new Error(result.body.error || "Registration failed");
+        if (!result.ok) throw new Error(result.body.error || t("reg_failed", "Registration failed"));
         state.registeredResult = result.body;
         try { sessionStorage.removeItem(DRAFT_KEY); } catch (e) {}
         draftPaused = true;
@@ -1307,6 +1347,7 @@
       json("/api/subcontinent/districts"),
       json("/static/data/location_languages.json"),
       json("/static/data/languages.json"),
+      wordsReady,   // the menus below are built with the page's words
     ]).then(function (results) {
       worldData = results[0];
       indiaStates = { zones: [] };
@@ -1321,7 +1362,7 @@
       var langs = results[4];
       ["common", "indian", "subcontinent"].forEach(function (group) {
         (langs[group] || []).forEach(function (l) {
-          languageList.push({ id: l.name, label: l.name, sub: l.native !== l.name ? l.native : "" });
+          languageList.push({ id: l.name, label: l.name, local: l.native, code: l.code });
         });
       });
       initPlaces();
@@ -1343,7 +1384,7 @@
       if (target === "birth" || !ids.district) return Promise.resolve();
       var dd = (indiaDistricts.states[st.id] || { districts: [] }).districts.filter(function (d) { return d.id === ids.district; })[0];
       if (!dd) return Promise.resolve();
-      pickDistrict({ id: dd.id, label: dd.name, district: dd });
+      pickDistrict({ id: dd.id, label: dd.name, local: dd.name_local, district: dd });
       var np = p.newPlaces || {};
       var after = Promise.resolve();
       if (np.tehsil) {
@@ -1351,7 +1392,7 @@
         $id("present-tehsil-name").value = np.tehsil; state.newPlaces.tehsil = np.tehsil;
       } else if (ids.tehsil) {
         var te = (dd.tehsils || []).filter(function (x) { return x.id === ids.tehsil; })[0];
-        after = te ? pickTehsil({ id: te.id, label: te.name, tehsil: te }) : Promise.resolve();
+        after = te ? pickTehsil({ id: te.id, label: te.name, local: te.name_local, tehsil: te }) : Promise.resolve();
       }
       return after.then(function () {
         if (np.village) {
@@ -1360,21 +1401,30 @@
         } else if (ids.village) {
           var v = combos["present-village"];
           v.setValue(ids.village);
-          if (v.value()) state.presentPublic.village = { id: v.value().id, name: v.value().label };
+          if (v.value()) state.presentPublic.village = compact({ id: v.value().id, name: v.value().label, name_local: v.value().local });
         }
       });
     }
     return pickById("birth", p.birth).then(function () { return pickById("present", p.present); });
   }
 
-  loadData().then(function () {
+  // The page's words load alongside the place data, so nothing this script writes shows in English
+  // first and then changes (localization Step 4). A page in English needs no wait.
+  var wordsReady = window.QM && QM.i18n && QM.i18n.ready ? QM.i18n.ready.catch(function () {}) : Promise.resolve();
+  // Browsing in Odia suggests Odia: the mother tongue starts as the page's language, still changeable.
+  function suggestPageLanguage() {
+    var pl = pageLanguage();
+    if (pl) pickLanguage(pl.id);
+  }
+
+  Promise.all([loadData(), wordsReady]).then(function () {
     var d = readDraft();
-    if (!d) { clearForms(); draftPaused = false; goToStep("private"); return; }
+    if (!d) { clearForms(); suggestPageLanguage(); draftPaused = false; goToStep("private"); return; }
     restoreAbout(d);
     collectAbout();
     return restorePlaces(d.places || {}).then(function () {
-      if (d.language) pickLanguage(d.language);
-      state.form.language = d.language || "";
+      if (d.language) pickLanguage(d.language); else suggestPageLanguage();
+      state.form.language = d.language || $id("field-language").value || "";
       state.maxStepIndex = Math.max(STEP_ORDER.indexOf("places"), Math.min(d.maxStep || 0, STEP_ORDER.indexOf("signin")));
       var step = d.step === "review" ? "signin" : d.step;
       draftPaused = false;

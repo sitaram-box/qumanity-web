@@ -323,7 +323,11 @@
     return d;
   }
 
-  function refresh() { return api().then(apply).catch(function () {}); }
+  // Wait for the page's words (qm_i18n.js), so nothing here shows in English first (localization Step 4).
+  var wordsReady = window.QM && QM.i18n && QM.i18n.ready ? QM.i18n.ready.catch(function () {}) : Promise.resolve();
+  function refresh() { return Promise.all([api(), wordsReady]).then(function (res) { return apply(res[0]); }).catch(function () {}); }
+  // The dashboard's language menu redraws the checklist in the new language.
+  document.addEventListener("qm-lang", function () { if (state) render(); });
 
   // Wait while the first-day welcome is open; it hands over to the tour, which ends on this tab.
   document.addEventListener("qm:tour-ended", refresh);

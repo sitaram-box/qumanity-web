@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Create your account · Qumanity</title>
+  <title data-i18n="register.page.create_your_account_qumanity">Create your account · Qumanity</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&display=swap" />
@@ -25,12 +25,12 @@
        "Sign in" link -- the old light header, page title and slogan are gone. The logo keeps
        logo_nav.js's "Leave registration?" confirmation via data-logo-nav on <body>. -->
   <header class="qm-reg-top">
-    <a class="qm-reg-brand" href="{{ logo_href }}"><img class="qm-logo" src="{{ static_versioned('images/logo-qumanity-lockup-dark.svg') }}" alt="Qumanity" /></a>
+    <a class="qm-reg-brand" href="{{ logo_href }}"><img data-i18n-attr="alt:register.page.qumanity" class="qm-logo" src="{{ static_versioned('images/logo-qumanity-lockup-dark.svg') }}" alt="Qumanity" /></a>
     <p class="qm-reg-top-signin"><span data-i18n="reg_already_member">Already a member?</span> <a href="{{ url_for('index') }}#hm-signin-slot" data-i18n="login">Sign in</a></p>
   </header>
 
   <!-- Four fixed steps, one screen each (register.js STEP_ORDER). -->
-  <nav class="qm-stepper" id="qm-steps" aria-label="Registration progress">
+  <nav data-i18n-attr="aria-label:register.page.registration_progress" class="qm-stepper" id="qm-steps" aria-label="Registration progress">
     <ol>
       <li class="qm-stepper-item is-active" data-step="about"><span class="qm-stepper-bar"></span><span class="qm-stepper-label"><b><span class="qm-stepper-num">1</span> <span data-i18n="reg_step_about">About you</span></b><small data-i18n="reg_step_about_hint">Name, birth</small></span></li>
       <li class="qm-stepper-item" data-step="places"><span class="qm-stepper-bar"></span><span class="qm-stepper-label"><b><span class="qm-stepper-num">2</span> <span data-i18n="reg_step_places">Your places</span></b><small data-i18n="reg_step_places_hint">Born in, live in</small></span></li>
@@ -87,9 +87,9 @@
             <div class="qm-f" id="dob-field">
               <span class="qm-f-label" id="dob-label" data-i18n="reg_dob">Date of birth</span>
               <div class="qm-dob" role="group" aria-labelledby="dob-label">
-                <select class="qm-input" id="field-dob-day" aria-label="Day"><option value="">Day</option></select>
-                <select class="qm-input" id="field-dob-month" aria-label="Month"><option value="">Month</option></select>
-                <select class="qm-input" id="field-dob-year" aria-label="Year"><option value="">Year</option></select>
+                <select data-i18n-attr="aria-label:register.dob_field.day" class="qm-input" id="field-dob-day" aria-label="Day"><option data-i18n="register.dob_field.day" value="">Day</option></select>
+                <select data-i18n-attr="aria-label:register.dob_field.month" class="qm-input" id="field-dob-month" aria-label="Month"><option data-i18n="register.dob_field.month" value="">Month</option></select>
+                <select data-i18n-attr="aria-label:register.dob_field.year" class="qm-input" id="field-dob-year" aria-label="Year"><option data-i18n="register.dob_field.year" value="">Year</option></select>
               </div>
               <input type="hidden" id="field-dob" required />
               <p class="qm-f-error" hidden></p>
@@ -98,8 +98,8 @@
             <div class="qm-f" id="tob-field">
               <label class="qm-f-label" for="field-tob-display"><span data-i18n="reg_tob">Time of birth</span> <em data-i18n="reg_if_known">if known</em></label>
               <div class="qm-f-box qm-f-box-btn">
-                <input class="qm-input" type="text" id="field-tob-display" readonly placeholder="hh : mm" autocomplete="off" />
-                <button type="button" class="qm-f-iconbtn" id="field-tob-btn" title="Pick time on a clock" aria-label="Pick time on a clock"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></button>
+                <input data-i18n-attr="placeholder:register.tob_field.hh_mm" class="qm-input" type="text" id="field-tob-display" readonly placeholder="hh : mm" autocomplete="off" />
+                <button data-i18n-attr="title:register.tob_field.pick_time_on_a_clock|aria-label:register.tob_field.pick_time_on_a_clock" type="button" class="qm-f-iconbtn" id="field-tob-btn" title="Pick time on a clock" aria-label="Pick time on a clock"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></button>
               </div>
               <input type="hidden" id="field-tob" />
               <p class="qm-f-error" hidden></p>
@@ -112,12 +112,12 @@
             <div class="qm-f-box">
               <select class="qm-input" id="field-religion">
                 <option value="" data-i18n="reg_religion_none">Prefer not to answer now</option>
-                <option value="hindu">Hindu</option>
-                <option value="christian">Christian</option>
-                <option value="muslim">Muslim</option>
-                <option value="sikh">Sikh</option>
-                <option value="buddhist">Buddhist</option>
-                <option value="jain">Jain</option>
+                <option data-i18n="register.field_religion.hindu" value="hindu">Hindu</option>
+                <option data-i18n="register.field_religion.christian" value="christian">Christian</option>
+                <option data-i18n="register.field_religion.muslim" value="muslim">Muslim</option>
+                <option data-i18n="register.field_religion.sikh" value="sikh">Sikh</option>
+                <option data-i18n="register.field_religion.buddhist" value="buddhist">Buddhist</option>
+                <option data-i18n="register.field_religion.jain" value="jain">Jain</option>
                 <option value="other" data-i18n="reg_religion_other">Other</option>
                 <option value="prefer_not_to_say" data-i18n="reg_religion_prefer_not">Prefer not to say</option>
               </select>
@@ -127,7 +127,7 @@
         </div>
 
         {% if helper %}
-        <p class="qm-assist-bar qm-registered-by"><span data-i18n="reg_registered_by">You are being registered by:</span> <strong>{{ helper.name }}</strong> <small>(Account ID: {{ helper.account_id }})</small></p>
+        <p class="qm-assist-bar qm-registered-by"><span data-i18n="reg_registered_by">You are being registered by:</span> <strong>{{ helper.name }}</strong> <small>(<span data-i18n="reg_helper_account_id">Account ID:</span> {{ helper.account_id }})</small></p>
         {% endif %}
 
         <p class="qm-flow-consent"><span data-i18n="reg_consent">By continuing, you agree to Qumanity's</span> <a href="{{ url_for('privacy_policy') }}" target="_blank" rel="noopener" data-i18n="reg_privacy">Privacy Policy</a> <span data-i18n="reg_and">and</span> <a href="{{ url_for('terms_of_service') }}" target="_blank" rel="noopener" data-i18n="reg_terms">Terms of Service</a>.</p>
@@ -153,7 +153,7 @@
 
       <div class="qm-places">
         <div class="qm-places-map">
-          <div id="places-map" class="qm-map" role="region" aria-label="Map of countries and Indian states"></div>
+          <div data-i18n-attr="aria-label:register.screen_places.map_of_countries_and_indian" id="places-map" class="qm-map" role="region" aria-label="Map of countries and Indian states"></div>
         </div>
 
         <div class="qm-places-panel">
@@ -247,7 +247,7 @@
           <div class="qm-tongue" id="tongue-card">
             <div class="qm-f" id="tongue-f">
               <label class="qm-f-label" for="field-language-search" data-i18n="reg_tongue">Language you speak most (Mother tongue)</label>
-              <div class="qm-chips" id="tongue-chips" aria-label="Suggested languages"></div>
+              <div data-i18n-attr="aria-label:register.tongue_f.suggested_languages" class="qm-chips" id="tongue-chips" aria-label="Suggested languages"></div>
               <input class="qm-input" type="text" id="field-language-search" placeholder="Type a language" data-i18n-ph="reg_type_language" />
               <input type="hidden" id="field-language" />
               <p class="qm-f-error" hidden></p>
@@ -259,18 +259,18 @@
                is asynchronous and never blocks anything; see window.QMGpsConsent in register.js. -->
           <details class="qm-gps-fold" id="gps-consent-card" hidden>
             <summary data-i18n="reg_gps_title">Help build Q-Map (optional)</summary>
-            <p class="qm-f-note">Qumanity is preparing Q-Map, a future map of villages and tehsils. You can help by sharing your approximate location. Registration works the same either way.</p>
+            <p data-i18n="register.gps_consent_card.qumanity_is_preparing_q_map" class="qm-f-note">Qumanity is preparing Q-Map, a future map of villages and tehsils. You can help by sharing your approximate location. Registration works the same either way.</p>
             <label class="qm-check">
               <input type="checkbox" id="gps-consent-storage" />
-              <span>Allow Qumanity to securely store my GPS coordinates for improving geographical accuracy.</span>
+              <span data-i18n="register.gps_consent_card.allow_qumanity_to_securely_store">Allow Qumanity to securely store my GPS coordinates for improving geographical accuracy.</span>
             </label>
             <label class="qm-check">
               <input type="checkbox" id="gps-consent-centroid" />
-              <span>Allow my GPS coordinates to contribute to an aggregated Village/Tehsil location estimate for future Q-Map development.</span>
+              <span data-i18n="register.gps_consent_card.allow_my_gps_coordinates_to">Allow my GPS coordinates to contribute to an aggregated Village/Tehsil location estimate for future Q-Map development.</span>
             </label>
             <label class="qm-check">
               <input type="checkbox" id="gps-consent-overpass" />
-              <span>Allow Qumanity to send my GPS coordinates to the public OpenStreetMap Overpass service to find nearby roads, buildings and points of interest for Q-Map. This sends your coordinates to an external service outside Qumanity.</span>
+              <span data-i18n="register.gps_consent_card.allow_qumanity_to_send_my">Allow Qumanity to send my GPS coordinates to the public OpenStreetMap Overpass service to find nearby roads, buildings and points of interest for Q-Map. This sends your coordinates to an external service outside Qumanity.</span>
             </label>
             <p class="qm-f-note" id="gps-status-text"></p>
           </details>
@@ -297,19 +297,19 @@
           <div class="qm-f-row">
             <div class="qm-f">
               <label class="qm-f-label" for="field-password" data-i18n="reg_pin">5-character PIN</label>
-              <div class="qm-f-box qm-f-box-btn"><svg class="qm-f-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><input class="qm-input" type="password" id="field-password" required pattern="(?=.*[A-Za-z0-9])[A-Za-z0-9!@#$%^&amp;*()_+\-=\[\]{}|;:'&quot;,.&lt;&gt;/?]{5}" maxlength="5" autocomplete="new-password" /><button type="button" class="qm-f-iconbtn qm-pin-eye-btn" data-target="field-password" aria-label="Show PIN" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+              <div class="qm-f-box qm-f-box-btn"><svg class="qm-f-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><input class="qm-input" type="password" id="field-password" required pattern="(?=.*[A-Za-z0-9])[A-Za-z0-9!@#$%^&amp;*()_+\-=\[\]{}|;:'&quot;,.&lt;&gt;/?]{5}" maxlength="5" autocomplete="new-password" /><button data-i18n-attr="aria-label:register.signin_form.show_pin" type="button" class="qm-f-iconbtn qm-pin-eye-btn" data-target="field-password" aria-label="Show PIN" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
               <p class="qm-f-error" hidden></p>
             </div>
             <div class="qm-f">
               <label class="qm-f-label" for="field-password-confirm" data-i18n="reg_pin_again">Type it again</label>
-              <div class="qm-f-box qm-f-box-btn"><input class="qm-input" type="password" id="field-password-confirm" required maxlength="5" autocomplete="new-password" /><button type="button" class="qm-f-iconbtn qm-pin-eye-btn" data-target="field-password-confirm" aria-label="Show PIN" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+              <div class="qm-f-box qm-f-box-btn"><input class="qm-input" type="password" id="field-password-confirm" required maxlength="5" autocomplete="new-password" /><button data-i18n-attr="aria-label:register.signin_form.show_pin" type="button" class="qm-f-iconbtn qm-pin-eye-btn" data-target="field-password-confirm" aria-label="Show PIN" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
               <p class="qm-f-ok" id="pin-match-note" hidden data-i18n="reg_pin_match">PINs match</p>
               <p class="qm-f-error" hidden></p>
             </div>
           </div>
           <p class="qm-f-hint" data-i18n="reg_pin_hint">Letters, numbers or a mix (not only symbols). We can't recover a lost PIN.</p>
           {% if test_pin %}
-          <button type="button" class="qm-flow-link qm-test-pw" id="use-test-password" data-pw="{{ test_pin }}">Use test PIN</button>
+          <button data-i18n="register.signin_form.use_test_pin" type="button" class="qm-flow-link qm-test-pw" id="use-test-password" data-pw="{{ test_pin }}">Use test PIN</button>
           {% endif %}
 
           <div class="qm-f-row">
@@ -416,7 +416,7 @@
   </main>
 
   <footer class="qm-footer qm-reg-foot">
-    <p><a href="https://github.com/sitaram-box/qumanity-web">Licensed under AGPL-3.0</a></p>
+    <p><a data-i18n="register.page.licensed_under_agpl_3_0" href="https://github.com/sitaram-box/qumanity-web">Licensed under AGPL-3.0</a></p>
   </footer>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>

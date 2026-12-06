@@ -28,6 +28,9 @@
     var trigger = opts.trigger;
     var host = opts.host;
 
+    // Words from the catalog (reg_tp_*), English if the page has no translation yet.
+    function T(key, fallback) { return window.QM && QM.i18n ? QM.i18n.t(key, fallback) : fallback; }
+    function esc(text) { return String(text).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
     var st = { h: 6, m: 0, ap: "AM", mode: "hour" };
     var open = false;
 
@@ -35,7 +38,7 @@
     pop.className = "qm-tp";
     pop.hidden = true;
     pop.setAttribute("role", "dialog");
-    pop.setAttribute("aria-label", "Select time of birth");
+    pop.setAttribute("aria-label", T("reg_tp_title", "Select time of birth"));
     pop.innerHTML =
       '<div class="qm-tp-head">' +
         '<div class="qm-tp-time">' +
@@ -51,8 +54,8 @@
       '<svg class="qm-tp-dial" viewBox="0 0 240 240" aria-hidden="true"></svg>' +
       '<p class="qm-tp-hint"></p>' +
       '<div class="qm-tp-actions">' +
-        '<button type="button" class="qm-btn qm-btn-ghost" data-act="cancel">Cancel</button>' +
-        '<button type="button" class="qm-btn qm-btn-primary" data-act="ok">OK</button>' +
+        '<button type="button" class="qm-btn qm-btn-ghost" data-act="cancel">' + esc(T("reg_tp_cancel", "Cancel")) + '</button>' +
+        '<button type="button" class="qm-btn qm-btn-primary" data-act="ok">' + esc(T("reg_tp_ok", "OK")) + '</button>' +
       '</div>';
     var backdrop = document.createElement("div");
     backdrop.className = "qm-tp-backdrop"; backdrop.hidden = true;
@@ -118,7 +121,7 @@
       hourSeg.classList.toggle("is-active", st.mode === "hour");
       minSeg.classList.toggle("is-active", st.mode === "minute");
       apBtns.forEach(function (b) { b.classList.toggle("is-active", b.getAttribute("data-ap") === st.ap); });
-      hint.textContent = st.mode === "hour" ? "Tap the hour on the clock" : "Tap or drag to the minute";
+      hint.textContent = st.mode === "hour" ? T("reg_tp_hint_hour", "Tap the hour on the clock") : T("reg_tp_hint_minute", "Tap or drag to the minute");
     }
 
     function render() { renderHead(); renderDial(); }
@@ -174,6 +177,10 @@
         st.m = parseInt(cur.slice(3), 10);
       }
       st.mode = "hour";
+      // Words are set on each opening: the picker is built before the page's words have loaded.
+      pop.setAttribute("aria-label", T("reg_tp_title", "Select time of birth"));
+      pop.querySelector('[data-act="cancel"]').textContent = T("reg_tp_cancel", "Cancel");
+      pop.querySelector('[data-act="ok"]').textContent = T("reg_tp_ok", "OK");
       render();
       pop.hidden = false; backdrop.hidden = false;
       open = true;
