@@ -79,10 +79,7 @@
         <button type="button" class="dq-dot dq-dot-icon" id="qs-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="qs-panel" aria-label="Search places and people" title="Search places and people (/)">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
         </button>
-        <div class="dq-pop" id="ui-lang-wrap">
-          <button type="button" class="dq-dot dq-dot-lang" id="ui-lang-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Language" title="Change language"></button>
-          <ul class="dq-menu" id="ui-lang-menu" role="listbox" hidden></ul>
-        </div>
+        {% with picker_btn_class="dq-dot dq-dot-lang", picker_show_current=true %}{% include "partials/_lang_picker.html" %}{% endwith %}
         <div class="dq-pop" id="notif-wrap">
           <button type="button" class="dq-dot dq-dot-icon" id="notif-btn" aria-haspopup="true" aria-expanded="false" aria-label="Notifications" title="New messages and requests">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 00-6 6v3.5L4 16h16l-2-3.5V9a6 6 0 00-6-6z"/><path d="M9.5 19a2.5 2.5 0 005 0"/></svg>
@@ -440,18 +437,6 @@
             <div class="pv-langs">
               <div class="pv-lang"><label data-i18n="mother_tongue">Mother tongue</label><b>{{ profile.mother_tongue }}</b><small data-i18n="locked">locked</small></div>
               <div class="pv-lang"><label data-i18n="second_lang">Second language</label><b>English</b><small data-i18n="locked">locked</small></div>
-              <div class="pv-lang pv-lang-edit">
-                <label for="daily-lang" data-i18n="daily_lang">Daily-use language (optional)</label>
-                <div class="pv-lang-row">
-                  <select id="daily-lang">
-                    <option value="">— none —</option>
-                    {% for l in all_languages %}{% if l.name != 'English' and l.name != profile.mother_tongue %}
-                    <option value="{{ l.name }}" {{ 'selected' if l.name == profile.daily_language }}>{{ l.name }}{% if l.native != l.name %} — {{ l.native }}{% endif %}</option>
-                    {% endif %}{% endfor %}
-                  </select>
-                  <button type="button" class="qm-btn qm-btn-ghost" id="daily-lang-save" data-i18n="save">Save</button>
-                </div>
-              </div>
             </div>
             <div class="pv-field" id="pref-lang-field" style="margin-top:10px;">
               <label data-i18n="pref_lang_title">Preferred language</label>
@@ -1625,10 +1610,10 @@
   <script>
     var QM_KUNDALI = {{ profile.kundali_view | tojson }};
     var QM_LANGS = {{ profile.languages | tojson }};
-    var QM_PREFERRED_LANG = {{ profile.preferred_language | tojson }};
+    var QM_PREFERRED_LANG = {{ lang | tojson }};
     var QM_USER_ID = {{ session.user_id | tojson }};
   </script>
-  <script src="{{ url_for('static', filename='js/i18n.js') }}"></script>
+  {% with i18n_areas="common dash explore" %}{% include "partials/_i18n.html" %}{% endwith %}
   <script src="{{ url_for('static', filename='js/avatar.js') }}"></script>
   <script src="{{ url_for('static', filename='js/qmail_format.js') }}"></script>
   <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>

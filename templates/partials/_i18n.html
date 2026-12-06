@@ -1,0 +1,4 @@
+{#- The page-language loader (localization plan Step 2). Set i18n_areas before including, e.g.
+    {% with i18n_areas="common home" %}{% include "partials/_i18n.html" %}{% endwith %}
+    Not deferred: it defines window.qmTr and QM.i18n for the scripts after it. -#}
+<script src="{{ static_versioned('js/qm_i18n.js') }}" data-areas="{{ i18n_areas | default('common') }}" data-version="{{ i18n_version }}" data-signed-in="{{ 'true' if lang_signed_in else 'false' }}"></script>

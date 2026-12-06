@@ -30,10 +30,9 @@
  *
  *  3. Live numbers. Slide 11 reads /api/home/stats?scope=india once and counts up the totals.
  *
- *  4. Language (2026-12-04, Search plan step 6). Every text on the page carries a future.* key.
- *     A visitor who picked a language on the homepage (home_i18n.js, "qm_home_lang") or on the
- *     dashboard (i18n.js, "qm_ui_lang") sees it here too, from the same
- *     static/locales/<code>.json files; a key missing from one keeps its English.
+ *  4. Language (2026-12-04, Search plan step 6; loader moved to qm_i18n.js 2026-12-06). Every
+ *     text on the page carries a future.* key. The page opens in the visitor's language (the
+ *     qm_lang cookie, or a member's own choice); a key not translated yet keeps its English.
  *
  * Without JavaScript the slides are plain scrolling sections (html.qmf-no-js in future.css).
  * If d3 or the map file fails to load, the deck still works over a static CSS orb.
@@ -43,24 +42,9 @@
   "use strict";
 
   // ==================== Language (part 4 above) ====================
-  var futureT = {};
-  function futureText(key, fallback) { return futureT[key] || fallback; }
-  (function applySavedLanguage() {
-    var lang = "en";
-    try { lang = localStorage.getItem("qm_home_lang") || localStorage.getItem("qm_ui_lang") || "en"; } catch (e) {}
-    if (!/^[a-z]{2,3}$/.test(lang) || lang === "en") return;
-    fetch("/static/locales/" + lang + ".json")
-      .then(function (r) { if (!r.ok) throw new Error("no locale file"); return r.json(); })
-      .then(function (data) {
-        futureT = data || {};
-        document.documentElement.setAttribute("lang", lang);
-        Array.prototype.forEach.call(document.querySelectorAll("[data-i18n]"), function (el) {
-          var text = futureT[el.getAttribute("data-i18n")];
-          if (text) el.textContent = text;
-        });
-      })
-      .catch(function () { /* no file for this language yet: the page stays in English */ });
-  })();
+  // static/js/qm_i18n.js (loaded first by future.html) translates every data-i18n element into the
+  // page's language; futureText() is for the few strings this script builds itself.
+  function futureText(key, fallback) { return window.QM && QM.i18n ? QM.i18n.t(key, fallback) : fallback; }
 
   // ==================== Slide states (same order as the <section>s in future.html) ====================
   // cam: [longitude, latitude, zoom] -- zoom 1 shows the whole Earth.

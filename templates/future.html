@@ -248,6 +248,7 @@
 
   <!-- d3 7.9.0, same version and CDN dashboard.html already loads. Deferred, so the slides and
        their navigation work before (and without) the globe. -->
+  {% with i18n_areas="common future" %}{% include "partials/_i18n.html" %}{% endwith %}
   <script src="https://unpkg.com/d3@7.9.0/dist/d3.min.js" defer></script>
   <script src="{{ static_versioned('js/future.js') }}" defer></script>
   {% include "partials/_support_widget.html" %}

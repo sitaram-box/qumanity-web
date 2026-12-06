@@ -7,6 +7,7 @@
   <meta name="description" content="Qumanity — quantum plus humanity: a nested, transparent planetary ledger of Space, Time and Consciousness — identity, timelines, the Qoin economy, Quantum Punch governance and more." />
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
   <link rel="stylesheet" href="{{ url_for('static', filename='css/about.css') }}" />
+  <link rel="stylesheet" href="{{ static_versioned('css/lang_picker.css') }}" />
   <!-- Sign In popup (2026-12-01): pulls in the shared .qm-form/.qm-field/.qm-form-submit styles
        the homepage hero's own sign-in form already uses (register.css), rather than duplicating
        them in about.css. -->
@@ -35,6 +36,7 @@
       <img class="ab-header-logo" src="{{ static_versioned('images/logo-qumanity-lockup-dark.svg') }}" alt="Qumanity" />
     </a>
     <nav class="qm-header-actions">
+      {% include "partials/_lang_picker.html" %}
       <a class="qm-btn qm-btn-ghost" href="{{ url_for('index') }}">Home</a>
       <!-- Sign In popup (2026-12-01, Layout & Flow fixes): was a plain link to the now-retired
            /login page -- clicking any of this page's 3 "Login" buttons (this one, plus the two
@@ -1223,6 +1225,7 @@
     <p><a href="https://github.com/sitaram-box/qumanity-web" style="color:inherit">Licensed under AGPL-3.0</a></p>
   </footer>
 
+  {% with i18n_areas="common about" %}{% include "partials/_i18n.html" %}{% endwith %}
   <script src="{{ url_for('static', filename='js/about.js') }}"></script>
   <script src="{{ url_for('static', filename='js/logo_nav.js') }}"></script>
   <script src="{{ url_for('static', filename='js/about_signin.js') }}"></script>

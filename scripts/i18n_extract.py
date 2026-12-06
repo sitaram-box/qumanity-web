@@ -12,11 +12,11 @@ Layout
   static/locales/en/<area>.json      English master: every key, with the English the code shows.
   static/locales/<lang>/<area>.json  One file per area for each of the 12 languages. Same keys as
                                      English; a key not translated yet holds the English text.
-  static/locales/<lang>.json         The old flat file per language, still read by i18n.js,
-                                     home_i18n.js, register.js and future.js. Rebuilt here as the
-                                     union of that language's area files until Step 2 of the plan
-                                     moves the pages to the area files; edit the area files, never
-                                     these.
+  static/locales/<lang>.json         The old flat file per language. Since Step 2 no page reads it
+                                     (static/js/qm_i18n.js loads the area files); it is still
+                                     rebuilt here as the union of the area files for anything
+                                     outside the site that fetched it, until it is removed. Edit
+                                     the area files, never these.
   i18n/status/<lang>.json            Per key: "todo" (still English), "machine" (machine draft) or
                                      "reviewed" (checked by a native speaker), plus "en", a short
                                      hash of the English it was made from. When the English changes
@@ -67,7 +67,7 @@ AREA_RULES = [
     ("templates/register.html", "register"), ("static/js/register*.js", "register"),
     ("templates/dashboard.html", "dash"), ("static/js/dashboard.js", "dash"),
     ("static/js/dash_extras.js", "dash"), ("static/js/getting_started.js", "dash"),
-    ("static/js/welcome.js", "dash"), ("static/js/tutorial.js", "dash"), ("static/js/i18n.js", "dash"),
+    ("static/js/welcome.js", "dash"), ("static/js/tutorial.js", "dash"),
     ("static/js/board*.js", "board"),
     ("static/js/family*.js", "family"),
     ("static/js/social.js", "chat"), ("templates/qmail.html", "chat"), ("static/js/qmail*.js", "chat"),

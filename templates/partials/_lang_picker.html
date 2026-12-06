@@ -1,0 +1,17 @@
+{#- The language menu (localization plan Step 2), driven by static/js/qm_i18n.js. Lists English
+    and the 12 languages for a signed-out visitor, English and the mother tongue for a signed-in
+    member (ui_langs, from app.py). Optional before including:
+      picker_btn_class      the button's classes (default "qm-lang-btn")
+      picker_show_current   true: the button shows the current language's name; false: a globe -#}
+{%- set _langs = ui_langs() -%}
+{%- set _current = (_langs | selectattr('code', 'equalto', lang) | first) or _langs[0] -%}
+<div class="dq-pop qm-lang-pop" data-qm-lang-picker>
+  <button type="button" class="{{ picker_btn_class | default('qm-lang-btn') }}" data-qm-lang-btn aria-haspopup="listbox" aria-expanded="false" aria-label="Language" title="Language">
+    {%- if picker_show_current %}<span class="qm-lang-current">{{ _current.native }}</span>{% else %}🌐{% endif -%}
+  </button>
+  <ul class="dq-menu qm-lang-menu" data-qm-lang-menu role="listbox" aria-label="Language" hidden>
+    {%- for l in _langs %}
+    <li><button type="button" role="option" data-code="{{ l.code }}" data-native="{{ l.native }}" lang="{{ l.code }}"{% if l.code == lang %} class="is-active" aria-selected="true"{% else %} aria-selected="false"{% endif %}><span>{{ l.native }}{% if l.native != l.name %} · {{ l.name }}{% endif %}</span><i>✓</i></button></li>
+    {%- endfor %}
+  </ul>
+</div>

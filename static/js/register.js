@@ -46,30 +46,11 @@
   };
   var stepEls = Array.prototype.slice.call(document.querySelectorAll(".qm-stepper-item"));
 
-  // ---- Language (2026-12-02): every new label carries a data-i18n key. A visitor who already
-  // picked a language on the homepage (home_i18n.js, localStorage "qm_home_lang") sees it here
-  // too; any key missing from that language's static/locales/<code>.json keeps its English. ----
-  var T = {};
-  function t(key, fallback) { return (T && T[key]) || fallback; }
-  (function applySavedLanguage() {
-    var lang = "en";
-    try { lang = localStorage.getItem("qm_home_lang") || "en"; } catch (e) {}
-    if (lang === "en") return;
-    fetch("/static/locales/" + lang + ".json")
-      .then(function (r) { if (!r.ok) throw new Error("no locale file"); return r.json(); })
-      .then(function (data) {
-        T = data || {};
-        document.documentElement.setAttribute("lang", lang);
-        Array.prototype.forEach.call(document.querySelectorAll("[data-i18n]"), function (el) {
-          if (T[el.getAttribute("data-i18n")]) el.textContent = T[el.getAttribute("data-i18n")];
-        });
-        Array.prototype.forEach.call(document.querySelectorAll("[data-i18n-ph]"), function (el) {
-          if (T[el.getAttribute("data-i18n-ph")]) el.placeholder = T[el.getAttribute("data-i18n-ph")];
-        });
-        updateCompactStepper();
-      })
-      .catch(function () {});
-  })();
+  // ---- Language: the page is drawn in the visitor's language (the server reads the qm_lang
+  // cookie the homepage's menu sets) and static/js/qm_i18n.js translates every data-i18n label;
+  // t() is for text this script builds. Any key not translated yet keeps its English. ----
+  function t(key, fallback) { return window.QM && QM.i18n ? QM.i18n.t(key, fallback) : fallback; }
+  document.addEventListener("qm-lang", function () { updateCompactStepper(); });
 
   function copyToClipboard(text) {
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text);

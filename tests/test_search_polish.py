@@ -159,7 +159,7 @@ check("the catalog tool reports nothing missing",
       subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "i18n_extract.py"), "--check"],
                      capture_output=True).returncode == 0)
 fjs = open(os.path.join(ROOT, "static", "js", "future.js"), encoding="utf-8").read()
-check("the Future page loads the saved language", "qm_home_lang" in fjs and "/static/locales/" in fjs)
+check("the Future page uses the shared loader (qm_i18n.js) for its own strings", "QM.i18n.t" in fjs)
 check("search.js shows the rate-limit message", "search.too_fast" in js)
 
 print()

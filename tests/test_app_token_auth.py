@@ -100,9 +100,9 @@ def post_count(user_id):
     return n
 
 
-def daily_language(user_id):
+def preferred_language(user_id):
     conn = dbmod.get_db()
-    v = conn.execute("SELECT daily_language FROM users WHERE id = ?", (user_id,)).fetchone()[0]
+    v = conn.execute("SELECT preferred_language FROM users WHERE id = ?", (user_id,)).fetchone()[0]
     conn.close()
     return v
 
@@ -124,9 +124,11 @@ check("...and it is that member's own profile", (r.get_json() or {}).get("name")
 r = client.post("/api/board/post", headers=bearer(active["token"]), json={"level": "village", "content": "Active member's post"})
 check("active account, valid token: village board post -> 201", r.status_code == 201)
 check("...and the post row exists", post_count(active["user_id"]) == 1)
-r = client.post("/api/user/languages", headers=bearer(active["token"]), json={"daily": "Hindi"})
-check("active account, valid token: POST /api/user/languages {daily: Hindi} -> 200 and saved",
-      r.status_code == 200 and daily_language(active["user_id"]) == "Hindi")
+# 2026-12-06 (localization Step 2): the profile write used here was {daily: Hindi}; the daily-use
+# language is retired (2-language rule), so the same route's other write, {preferred: en}, is used.
+r = client.post("/api/user/languages", headers=bearer(active["token"]), json={"preferred": "en"})
+check("active account, valid token: POST /api/user/languages {preferred: en} -> 200 and saved",
+      r.status_code == 200 and preferred_language(active["user_id"]) == "en")
 r = client.get("/api/me")
 check("no token and no cookie: /api/me is not served (existing login_required redirect)", r.status_code in (302, 401))
 
@@ -140,7 +142,7 @@ r = client.get("/api/me", headers=bearer(rtok))
 check("before retirement the token works (/api/me -> 200)", r.status_code == 200)
 r = client.post("/api/board/post", headers=bearer(rtok), json={"level": "village", "content": "Posted before retirement"})
 check("before retirement a village post works (201)", r.status_code == 201)
-lang_before = daily_language(rid)
+lang_before = preferred_language(rid)
 posts_before = post_count(rid)
 
 set_removed(rid, 1)
@@ -152,9 +154,9 @@ check("...with the same generic message as any bad token (no hint the account ex
 r = client.post("/api/board/post", headers=bearer(rtok), json={"level": "village", "content": "Posted AFTER retirement"})
 check("retired account, same token: village board post -> 401", r.status_code == 401)
 check("...and no board post was created", post_count(rid) == posts_before)
-r = client.post("/api/user/languages", headers=bearer(rtok), json={"daily": "Hindi"})
+r = client.post("/api/user/languages", headers=bearer(rtok), json={"preferred": "en"})
 check("retired account, same token: POST /api/user/languages (profile write) -> 401", r.status_code == 401)
-check("...and the profile was not changed (the same write an active member just made)", lang_before is None and daily_language(rid) is None)
+check("...and the profile was not changed (the same write an active member just made)", lang_before is None and preferred_language(rid) is None)
 r = client.get("/api/notifications/summary", headers=bearer(rtok))
 check("retired account, same token: GET /api/notifications/summary -> 401", r.status_code == 401)
 r = client.post("/login", json={"private_id": retired["private_code"], "pin": "12345", "client": "app"})

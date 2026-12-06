@@ -55,10 +55,7 @@
         <a href="#hm-signin-slot" class="hm-links-signin" data-i18n="login">Sign in</a>
       </nav>
       <div class="hm-nav-cta">
-        <div class="dq-pop" id="home-lang-wrap">
-          <button type="button" class="hm-lang-btn" id="home-lang-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Language" title="Language">🌐</button>
-          <ul class="dq-menu" id="home-lang-menu" role="listbox" hidden></ul>
-        </div>
+        {% with picker_btn_class="hm-lang-btn" %}{% include "partials/_lang_picker.html" %}{% endwith %}
         <a class="qm-btn qm-btn-ghost hm-nav-signin" href="#hm-signin-slot" data-i18n="login">Sign in</a>
         <a class="qm-btn qm-btn-primary" href="{{ url_for('register') }}" data-i18n="register">Register</a>
         <button class="hm-burger" id="hm-burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="hm-links"><span></span><span></span><span></span></button>
@@ -476,7 +473,7 @@
   <script src="{{ url_for('static', filename='js/cosmic.js') }}"></script>
   <script src="{{ url_for('static', filename='js/home_signin.js') }}"></script>
   <script src="{{ url_for('static', filename='js/scoreboard.js') }}"></script>
-  <script src="{{ url_for('static', filename='js/home_i18n.js') }}"></script>
+  {% with i18n_areas="common home" %}{% include "partials/_i18n.html" %}{% endwith %}
   <script src="{{ url_for('static', filename='js/logo_nav.js') }}"></script>
   <!-- Floating Qumanity Support chat (2026-12-02) -- replaces the old bottom-of-page modal. -->
   {% include "partials/_support_widget.html" %}

@@ -227,7 +227,7 @@ check("a friend (not Family) still sees 'Private member'", "Private member" in h
 print("Dashboard header")
 html = client.get("/dashboard", follow_redirects=True).get_data(as_text=True)
 check("search icon present", 'id="qs-btn"' in html)
-check("search icon sits before the language selector", html.find('id="qs-btn"') < html.find('id="ui-lang-wrap"'))
+check("search icon sits before the language selector", -1 < html.find('id="qs-btn"') < html.find('data-qm-lang-picker'))
 check("search.js and search.css loaded", "js/search.js" in html and "css/search.css" in html)
 
 logout()

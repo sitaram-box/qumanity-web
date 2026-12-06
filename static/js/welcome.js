@@ -24,7 +24,7 @@
   var code = null;
   try { code = sessionStorage.getItem("qm_welcome_code"); } catch (e) {}
 
-  // The Dashboard's own translations (i18n.js), with English as the fallback.
+  // The Dashboard's own translations (qm_i18n.js), with English as the fallback.
   function T(key, fallback) { return window.qmTr ? window.qmTr(key, fallback) : fallback; }
   function el(tag, cls, text) {
     var n = document.createElement(tag);

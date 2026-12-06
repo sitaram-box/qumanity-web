@@ -176,14 +176,10 @@ def _ensure_user_columns():
 
 
 def _user_languages(user):
-    """A user's language list, at most 3: mother tongue, English (everyone), optional daily-use language."""
-    table = _language_table()
-    out, seen = [], set()
-    for kind, name in (("mother", user["language"]), ("english", "English"), ("daily", user["daily_language"])):
-        if name and name in table and name not in seen:
-            seen.add(name)
-            out.append({"kind": kind, "name": name, "code": table[name]["code"], "native": table[name]["native"]})
-    return out
+    """The languages a member's interface can show: English, plus the mother tongue when it is one
+    of the 12 with interface text (owner's 2-language rule, 2026-12-06; the old optional third
+    "daily-use" language is no longer offered). Each entry {kind, name, code, native}, English first."""
+    return i18n_core.ui_languages(user)
 
 
 app = Flask(__name__)
@@ -333,6 +329,7 @@ def _set_request_language():
     param = request.args.get("lang")
     g.lang = i18n_core.resolve_lang(user, param, request.cookies.get(i18n_core.COOKIE_NAME))
     g.lang_param = i18n_core.normalize(param) if user is None else None
+    g.lang_signed_in = user is not None
     return None
 
 
@@ -361,7 +358,20 @@ def inject_language():
     """lang / html_dir for every template's <html lang dir> tag, text_dir for text blocks (Urdu
     text is right to left; the page layout stays left to right until mirroring is approved)."""
     lang = g.get("lang") or i18n_core.DEFAULT_LANG
-    return {"lang": lang, "html_dir": i18n_core.page_dir(lang), "text_dir": i18n_core.text_dir(lang)}
+    return {"lang": lang, "html_dir": i18n_core.page_dir(lang), "text_dir": i18n_core.text_dir(lang),
+            "lang_signed_in": bool(g.get("lang_signed_in")), "i18n_version": i18n_core.catalog_version(),
+            "ui_langs": _picker_languages}
+
+
+def _picker_languages():
+    """What templates/partials/_lang_picker.html lists (called from the template, so pages without
+    a picker never pay for it): English + mother tongue when signed in, English + the 12 when not."""
+    if not g.get("lang_signed_in"):
+        return i18n_core.public_languages()
+    conn = get_db()
+    user = conn.execute("SELECT language FROM users WHERE id = ?", (session.get("user_id"),)).fetchone()
+    conn.close()
+    return i18n_core.ui_languages(user) if user else i18n_core.public_languages()
 
 
 @app.after_request
@@ -4707,35 +4717,34 @@ def api_qoins_preview():
 @app.route("/api/user/languages", methods=["GET", "POST"])
 @login_required
 def api_user_languages():
-    """GET the user's languages (mother tongue, English, optional daily-use one) + which one is
-    preferred for the UI. POST {"daily": "<language name>"|""} sets/clears the third language;
-    POST {"preferred": "<language code>"} sets which of the (now up to 3) languages the UI shows
-    in -- must be one of the user's own languages, enforced both here and by the picker itself
-    only ever offering those 3."""
+    """GET the member's interface languages and which one is in use. POST {"preferred": "<code>"}
+    switches it. Owner's 2-language rule (2026-12-06): the code must be English or the member's
+    mother tongue (i18n_core.ui_languages); anything else is refused, and the retired third
+    "daily-use" language can no longer be set ({"daily": ...} is refused too).
+
+    Answers {"languages": [...], "preferred": <stored code or null>, "current": <code in use>};
+    "current" is what pages are drawn in (i18n_core.resolve_lang), which can differ from a stored
+    preference that is no longer allowed."""
     conn = get_db()
     user = _current_user_row(conn)
     if request.method == "POST":
         data = request.get_json(silent=True) or {}
-        if "daily" in data:
-            name = (data.get("daily") or "").strip()
-            table = _language_table()
-            if name and (name not in table or name in ("English", user["language"])):
-                conn.close()
-                return jsonify({"error": "Choose a language other than your mother tongue and English"}), 400
-            conn.execute("UPDATE users SET daily_language = ? WHERE id = ?", (name or None, user["id"]))
-            conn.commit()
-            user = _current_user_row(conn)
+        if data.get("daily"):
+            conn.close()
+            return jsonify({"error": "The daily-use language is no longer offered. Choose English or your mother tongue.",
+                            "error_code": "lang.daily_retired"}), 400
         if "preferred" in data:
-            code = (data.get("preferred") or "").strip()
-            available = {l["code"] for l in _user_languages(user)}
+            code = (data.get("preferred") or "").strip().lower()
+            available = {l["code"] for l in i18n_core.ui_languages(user)}
             if code and code not in available:
                 conn.close()
-                return jsonify({"error": "Preferred language must be one of your own 3 languages"}), 400
+                return jsonify({"error": "Choose English or your mother tongue.", "error_code": "lang.not_allowed"}), 400
             conn.execute("UPDATE users SET preferred_language = ? WHERE id = ?", (code or None, user["id"]))
             conn.commit()
             user = _current_user_row(conn)
     conn.close()
-    return jsonify({"languages": _user_languages(user), "preferred": user["preferred_language"]})
+    return jsonify({"languages": i18n_core.ui_languages(user), "preferred": user["preferred_language"],
+                    "current": i18n_core.resolve_lang(user)})
 
 
 @app.route("/dashboard")

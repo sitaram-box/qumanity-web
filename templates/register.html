@@ -420,6 +420,7 @@
   </footer>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  {% with i18n_areas="common register" %}{% include "partials/_i18n.html" %}{% endwith %}
   <script src="{{ url_for('static', filename='js/register_combobox.js') }}"></script>
   <script src="{{ url_for('static', filename='js/register_map.js') }}"></script>
   <script src="{{ url_for('static', filename='js/time_picker.js') }}"></script>

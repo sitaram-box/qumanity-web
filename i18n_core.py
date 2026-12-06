@@ -20,6 +20,7 @@ Only English and the 12 languages below exist. Do not add one without the owner'
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import threading
@@ -55,16 +56,30 @@ def _read_json(path: Path) -> dict:
         return {}
 
 
+_version = ""
+
+
 def _load_catalog() -> dict:
-    catalog = {}
+    global _version
+    catalog, stamp = {}, hashlib.sha1()
     for lang in SUPPORTED:
         table = {}
         folder = LOCALES_DIR / lang
         if folder.is_dir():
             for path in sorted(folder.glob("*.json")):
                 table.update({k: v for k, v in _read_json(path).items() if isinstance(v, str)})
+                st = path.stat()
+                stamp.update(f"{lang}/{path.name}:{st.st_size}:{st.st_mtime_ns};".encode())
         catalog[lang] = table
+    _version = stamp.hexdigest()[:10]
     return catalog
+
+
+def catalog_version() -> str:
+    """A short fingerprint of the catalog files, for the ?v= on the browser's requests for them,
+    so a deploy with new text is never hidden behind a cached copy."""
+    catalog()
+    return _version
 
 
 def catalog() -> dict:

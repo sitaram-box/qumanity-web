@@ -33,7 +33,7 @@
   };
   var MATCH_NOTE = { inside: "part of the name", variant: "sounds like", typo: "closest spelling" };
 
-  // Text goes through window.qmTr (static/js/i18n.js) with the English as the fallback, keyed
+  // Text goes through window.qmTr (static/js/qm_i18n.js) with the English as the fallback, keyed
   // search.* in static/locales/<code>.json (2026-12-04, Search plan step 6). {name}-style
   // placeholders are filled after translation, so a translator can move them.
   function T(key, fallback, vars) {

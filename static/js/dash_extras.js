@@ -583,17 +583,9 @@
     });
   }
 
-  // ---- Daily-use (third) language ----
-  var saveBtn = $("daily-lang-save");
-  if (saveBtn) saveBtn.addEventListener("click", function () {
-    saveBtn.disabled = true;
-    fetch("/api/user/languages", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ daily: $("daily-lang").value }) })
-      .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || "Could not save"); return j; }); })
-      .then(function () { location.reload(); })
-      .catch(function (e) { alert(e.message); saveBtn.disabled = false; });
-  });
-
-  // ---- Preferred language (which of the user's up-to-3 languages the whole UI shows in) ----
+  // ---- Preferred language: English or the mother tongue (owner's 2-language rule, 2026-12-06) ----
+  // Same switch as the header's language menu (qm_i18n.js): saved server-side, applied without a
+  // reload. The radios follow the header menu too, through the "qm-lang" event.
   var prefWrap = $("pref-lang-options");
   if (prefWrap && window.QM_LANGS) {
     window.QM_LANGS.forEach(function (l) {
@@ -603,14 +595,14 @@
       radio.type = "radio"; radio.name = "pref-lang"; radio.value = l.code;
       radio.checked = (window.QM_PREFERRED_LANG || "en") === l.code;
       radio.addEventListener("change", function () {
-        fetch("/api/user/languages", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ preferred: l.code }) })
-          .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || "Could not save"); return j; }); })
-          .then(function () { location.reload(); })
-          .catch(function (e) { alert(e.message); });
+        if (window.QM && QM.i18n) QM.i18n.set(l.code);
       });
       label.appendChild(radio);
       label.appendChild(document.createTextNode(" " + l.native + (l.native !== l.name ? " (" + l.name + ")" : "")));
       prefWrap.appendChild(label);
+    });
+    document.addEventListener("qm-lang", function (e) {
+      Array.prototype.forEach.call(prefWrap.querySelectorAll("input[name=pref-lang]"), function (r) { r.checked = r.value === e.detail; });
     });
   }
 
