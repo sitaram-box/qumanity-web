@@ -115,8 +115,40 @@ DYNAMIC_KEYS = {
         "zodiac.sign.cancer": "Cancer", "zodiac.sign.leo": "Leo", "zodiac.sign.virgo": "Virgo",
         "zodiac.sign.libra": "Libra", "zodiac.sign.scorpio": "Scorpio", "zodiac.sign.sagittarius": "Sagittarius",
         "zodiac.sign.capricorn": "Capricorn", "zodiac.sign.aquarius": "Aquarius", "zodiac.sign.pisces": "Pisces",
+        # Planet (graha) names, from kundali_analyser.POINT_ORDER: "zodiac.planet." + the lower-case name
+        "zodiac.planet.ascendant": "Ascendant", "zodiac.planet.sun": "Sun", "zodiac.planet.moon": "Moon",
+        "zodiac.planet.mars": "Mars", "zodiac.planet.mercury": "Mercury", "zodiac.planet.jupiter": "Jupiter",
+        "zodiac.planet.venus": "Venus", "zodiac.planet.saturn": "Saturn", "zodiac.planet.rahu": "Rahu",
+        "zodiac.planet.ketu": "Ketu",
+        # Time-box (dash_extras.js): the weekday half of timebox_core's Vaar and the lunar month
+        "zodiac.weekday.sunday": "Sunday", "zodiac.weekday.monday": "Monday", "zodiac.weekday.tuesday": "Tuesday",
+        "zodiac.weekday.wednesday": "Wednesday", "zodiac.weekday.thursday": "Thursday",
+        "zodiac.weekday.friday": "Friday", "zodiac.weekday.saturday": "Saturday",
+        "zodiac.lunar_month.chaitra": "Chaitra", "zodiac.lunar_month.vaishakha": "Vaishakha",
+        "zodiac.lunar_month.jyeshtha": "Jyeshtha", "zodiac.lunar_month.ashadha": "Ashadha",
+        "zodiac.lunar_month.shravana": "Shravana", "zodiac.lunar_month.bhadrapada": "Bhadrapada",
+        "zodiac.lunar_month.ashwin": "Ashwin", "zodiac.lunar_month.kartika": "Kartika",
+        "zodiac.lunar_month.margashirsha": "Margashirsha", "zodiac.lunar_month.pausha": "Pausha",
+        "zodiac.lunar_month.magha": "Magha", "zodiac.lunar_month.phalguna": "Phalguna",
     },
     "future": {"future.slide_of": "Slide {n} of {total}"},
+    "dash": {
+        # dashboard.html / dashboard.js: "dash.level." + the place level of a row, tab or heading
+        "dash.level.continent": "Continent", "dash.level.country": "Country", "dash.level.zone": "Zone",
+        "dash.level.state": "State", "dash.level.district": "District", "dash.level.tehsil": "Tehsil",
+        "dash.level.village": "Village",
+        # "dash.gender." + users.gender; "dash.age_category." + the lower-case age code (A1-A4)
+        "dash.gender.male": "Male", "dash.gender.female": "Female", "dash.gender.both": "Third gender",
+        "dash.age_category.a1": "Balak (Child)", "dash.age_category.a2": "Yuvak (Youth)",
+        "dash.age_category.a3": "Vridh (Elder)", "dash.age_category.a4": "Mentor",
+        # "dash.religion." + users.religion_belief
+        "dash.religion.hindu": "Hindu", "dash.religion.christian": "Christian", "dash.religion.muslim": "Muslim",
+        "dash.religion.sikh": "Sikh", "dash.religion.buddhist": "Buddhist", "dash.religion.jain": "Jain",
+        "dash.religion.other": "Other", "dash.religion.prefer_not_to_say": "Prefer not to say",
+        # dash_extras.js: "dash.house_status." + kundali_analyser's house status
+        "dash.house_status.strong": "Strong", "dash.house_status.weak": "Weak",
+        "dash.house_status.neutral": "Neutral", "dash.house_status.empty": "Empty",
+    },
     "explore": {
         "search.levels.earth": "Earth", "search.levels.continent": "Continents", "search.levels.country": "Countries",
         "search.levels.zone": "Zones", "search.levels.state": "States", "search.levels.district": "Districts",
@@ -141,7 +173,6 @@ _PH_RE = re.compile(r'<[a-zA-Z][\w-]*\b[^>]*\bdata-i18n-ph="([^"]+)"[^>]*>')
 _PLACEHOLDER_RE = re.compile(r'\bplaceholder="([^"]*)"')
 _JS_CALL_RE = re.compile(r'\b(?:T|t|tr|qmTr)\(\s*(["\'])([a-z][\w.]*)\1\s*,\s*(["\'])((?:(?!\3)[^\\\n]|\\.)*)\3')
 _VAR_RE = re.compile(r"\{(\w+)\}")
-_INLINE_SCRIPT_RE = re.compile(r"<script>(.*?)</script>", re.S)
 
 
 class CatalogError(Exception):
@@ -180,6 +211,8 @@ def scan_code() -> tuple[dict, dict, list]:
         rel, src = _rel(path), path.read_text(encoding="utf-8")
         for m in _TAG_RE.finditer(src):
             tag, key = m.group(1).lower(), m.group(3)
+            if "{{" in key or "{%" in key:
+                continue  # key built from a template variable: DYNAMIC_KEYS lists every value it takes
             rest = src[m.end():]
             body = rest[:rest.find("<")] if "<" in rest else rest
             after = rest[len(body):]
@@ -212,10 +245,10 @@ def scan_code() -> tuple[dict, dict, list]:
         for m in _PH_RE.finditer(src):
             ph = _PLACEHOLDER_RE.search(m.group(0))
             add(m.group(1), _clean(ph.group(1)) if ph else None, rel)
-        # T("key", "English") calls in a template's own inline <script> blocks.
-        for block in _INLINE_SCRIPT_RE.findall(src):
-            for m in _JS_CALL_RE.finditer(block):
-                add(m.group(2), _js_unescape(m.group(4)), rel)
+        # T("key", "English") calls in a template's inline <script> blocks, and {{ t("key", "English") }}
+        # in the template itself (Jinja's t(), app._jinja_t) -- the same call shape, so one pattern.
+        for m in _JS_CALL_RE.finditer(src):
+            add(m.group(2), _js_unescape(m.group(4)), rel)
 
     for path in sorted(BASE_DIR.glob("static/js/*.js")):
         rel, src = _rel(path), path.read_text(encoding="utf-8")

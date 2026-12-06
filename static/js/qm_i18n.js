@@ -134,16 +134,24 @@
     if (el.hasAttribute("data-i18n-tr")) return null;
     return kind === "html" ? el.innerHTML : el.textContent;
   }
+  // A tagged element whose text a page script has since replaced (a heading that now names a
+  // place, a count) belongs to that script: switching language leaves it alone and the script
+  // redraws it on "qm-lang". __qmLast is the text this file (or the server) last put there.
+  function ownedByScript(el, html) {
+    var last = html ? el.__qmLastHtml : el.__qmLast;
+    return last !== undefined && (html ? el.innerHTML : el.textContent) !== last;
+  }
   function applyOne(el) {
     var key = el.getAttribute("data-i18n");
-    if (key) {
+    if (key && !ownedByScript(el, false)) {
       if (el.__qmEn === undefined) el.__qmEn = englishOf(el, "text");
       var text = t(key, el.__qmEn, vars(el));
       if (el.textContent !== text) el.textContent = text;
+      el.__qmLast = el.textContent;
       setDir(el, key);
     }
     var hkey = el.getAttribute("data-i18n-html");
-    if (hkey) {
+    if (hkey && !ownedByScript(el, true)) {
       if (el.__qmEnHtml === undefined) {
         el.__qmEnHtml = englishOf(el, "html");
         el.__qmHrefs = Array.prototype.map.call(el.querySelectorAll("a[href]"), function (a) { return a.getAttribute("href"); });
@@ -153,6 +161,7 @@
         var clean = markup === el.__qmEnHtml ? markup : cleanInline(markup, el.__qmHrefs || []);
         if (el.innerHTML !== clean) el.innerHTML = clean;
       }
+      el.__qmLastHtml = el.innerHTML;
       setDir(el, hkey);
     }
     var attrs = el.getAttribute("data-i18n-attr");
@@ -176,6 +185,11 @@
     if (scope.nodeType === 1 && scope.matches(SELECTOR)) applyOne(scope);
     Array.prototype.forEach.call(scope.querySelectorAll ? scope.querySelectorAll(SELECTOR) : [], applyOne);
   }
+
+  // What the server drew, noted before any page script runs (this file loads ahead of them), so
+  // ownedByScript() can tell a script's text from the page's own.
+  Array.prototype.forEach.call(document.querySelectorAll("[data-i18n]"), function (el) { el.__qmLast = el.textContent; });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-i18n-html]"), function (el) { el.__qmLastHtml = el.innerHTML; });
 
   // Content added later (chat rows, modals, cards built by script) is translated as it arrives.
   var observer = new MutationObserver(function (records) {

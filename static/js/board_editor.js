@@ -149,7 +149,7 @@
   function create(container, opts) {
     var quill = new Quill(container, {
       theme: "snow",
-      placeholder: (opts && opts.placeholder) || "Write your post…",
+      placeholder: (opts && opts.placeholder) || (window.QM && QM.i18n ? QM.i18n.t("board.compose.placeholder", "Write your post…") : "Write your post…"),
       modules: { toolbar: [["bold", "italic"], [{ list: "ordered" }, { list: "bullet" }], ["clean"]] },
     });
     var toolbar = container.previousElementSibling && container.previousElementSibling.classList.contains("ql-toolbar")

@@ -17,6 +17,15 @@
   // it was deleted.
   var PERCEPTION_CALC_ENABLED = false;
 
+  // Localization plan Step 6: every word this file writes goes through the page's catalog (area
+  // "dash", plus "common" for zodiac terms). T() falls back to the English when qm_i18n.js isn't
+  // on the page. Text built from a variable uses a key the extractor's DYNAMIC_KEYS lists.
+  function T(key, english, vars) {
+    if (window.QM && QM.i18n) return QM.i18n.t(key, english, vars);
+    return vars ? String(english).replace(/\{(\w+)\}/g, function (m, n) { return n in vars ? String(vars[n]) : m; }) : english;
+  }
+  // Numbers keep 0-9 digits with lakh/crore grouping (plan D5).
+  function N(n) { return window.QM && QM.i18n ? QM.i18n.fmtNum(n) : Number(n).toLocaleString("en-IN"); }
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
 
   var tabs = Array.prototype.slice.call(document.querySelectorAll(".qm-dash-tab"));
@@ -78,7 +87,7 @@
       : {};
     return fetch(url, opt).then(function (r) {
       return r.json().then(function (j) {
-        if (!r.ok) throw new Error(j.error || "Something went wrong");
+        if (!r.ok) throw new Error(j.error || T("dash.js.something_went_wrong", "Something went wrong"));
         return j;
       });
     });
@@ -90,20 +99,40 @@
     return sameDay ? d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : d.toLocaleDateString();
   }
 
-  var CHAT_KIND_LABEL = { private: "Private chat", group: "Group chat", family: "Family group", sub: "Council Chat", local: "Local Area", case: "Case" };
+  // Label maps are functions so each call reads the current language (live switching, Step 6).
+  function chatKindLabel(kind) {
+    return {
+      private: T("dash.chat.kind_private", "Private chat"), group: T("dash.chat.kind_group", "Group chat"),
+      family: T("dash.chat.kind_family", "Family group"), sub: T("dash.chat.kind_sub", "Council Chat"),
+      local: T("dash.chat.kind_local", "Local Area"), case: T("dash.chat.kind_case", "Case"),
+    }[kind];
+  }
 
   // ---- Economic Engine, Member UI Task 2 (2026-11-25): Cases on the Home tab ----
   // kind:'case' rows are NOT produced by chat_core.list_my_conversations() -- they're fetched
   // separately (GET /api/cases/my-cases) and merged into chatState.conversations by
   // loadConversations() below, each carrying case_type/status/agent_user_id/escrow_amount
   // alongside the normal row shape every other kind already has.
-  var CASE_TYPE_LABEL = { commerce: "Commerce", service_request: "Service Request" };
-  var CASE_STATUS_LABEL = {
-    created: "Pending Agent", agent_assigned: "Agent Assigned", supplier_contacted: "Supplier Contacted",
-    pending_supplier: "Awaiting Supplier", pending_payment: "Pending Payment", in_progress: "In Progress",
-    resolved: "Resolved", disputed: "Disputed", escalated: "Escalated", cancelled: "Cancelled",
-  };
-  var CASE_ROLE_LABEL = { member: "You", agent: "Agent", supplier: "Supplier", system: "System", council: "Council", manager: "Qumanity staff", mentor: "Qumanity staff" };
+  function caseTypeLabel(type) {
+    return { commerce: T("dash.case.type_commerce", "Commerce"), service_request: T("dash.case.type_service_request", "Service Request") }[type] || type;
+  }
+  function caseStatusLabel(status) {
+    return {
+      created: T("dash.case.status_created", "Pending Agent"), agent_assigned: T("dash.case.status_agent_assigned", "Agent Assigned"),
+      supplier_contacted: T("dash.case.status_supplier_contacted", "Supplier Contacted"),
+      pending_supplier: T("dash.case.status_pending_supplier", "Awaiting Supplier"),
+      pending_payment: T("dash.case.status_pending_payment", "Pending Payment"), in_progress: T("dash.case.status_in_progress", "In Progress"),
+      resolved: T("dash.case.status_resolved", "Resolved"), disputed: T("dash.case.status_disputed", "Disputed"),
+      escalated: T("dash.case.status_escalated", "Escalated"), cancelled: T("dash.case.status_cancelled", "Cancelled"),
+    }[status] || status || T("dash.case.status_created", "Pending Agent");
+  }
+  function caseRoleLabel(role) {
+    return {
+      member: T("dash.case.role_member", "You"), agent: T("dash.case.role_agent", "Agent"), supplier: T("dash.case.role_supplier", "Supplier"),
+      system: T("dash.case.role_system", "System"), council: T("dash.case.role_council", "Council"),
+      manager: T("dash.case.role_staff", "Qumanity staff"), mentor: T("dash.case.role_staff", "Qumanity staff"),
+    }[role] || role;
+  }
   // "CASE-VIL-1042" (the brief's own example format) -- VIL today since every Case opens at
   // Village level (case_core.py); the location_level prefix keeps this correct if that ever
   // changes rather than hardcoding "VIL".
@@ -118,12 +147,18 @@
   // they used to share one "Channel" label before Task 4 of this pass told them apart.
   function chatRowSubtitle(c) {
     if (c.kind === "case") {
-      return (CASE_TYPE_LABEL[c.case_type] || c.case_type) + " · " + (CASE_STATUS_LABEL[c.status] || c.status || "Pending Agent");
+      return caseTypeLabel(c.case_type) + " · " + caseStatusLabel(c.status);
     }
+    var lvl = { level: levelLabel(c.location_level) };
     var base = c.pane === "channel" && c.location_level
-      ? c.location_level.charAt(0).toUpperCase() + c.location_level.slice(1) + (c.kind === "sub" ? " Council" : c.kind === "local" ? " Local Area" : " Channel")
-      : (CHAT_KIND_LABEL[c.kind] || "Chat");
-    if (c.member_count != null) base += " · " + c.member_count + " member" + (c.member_count === 1 ? "" : "s");
+      ? (c.kind === "sub" ? T("dash.chat.level_council", "{level} Council", lvl)
+        : c.kind === "local" ? T("dash.chat.level_local_area", "{level} Local Area", lvl)
+        : T("dash.chat.level_channel", "{level} Channel", lvl))
+      : (chatKindLabel(c.kind) || T("dash.chat.chat", "Chat"));
+    if (c.member_count != null) {
+      base += " · " + (c.member_count === 1 ? T("dash.chat.one_member", "1 member")
+        : T("dash.chat.n_members", "{n} members", { n: c.member_count }));
+    }
     return base;
   }
 
@@ -137,7 +172,10 @@
   };
 
   var CHAT_PRESENCE_COLOR = { green: "#3DBE6B", yellow: "#F2B705", grey: "#8A97A3", red: "#E0483E" };
-  var CHAT_PRESENCE_LABEL = { green: "Active now", yellow: "Away", grey: "Offline", red: "Busy" };
+  function presenceLabel(status) {
+    return { green: T("dash.chat.presence_green", "Active now"), yellow: T("dash.chat.presence_yellow", "Away"),
+             grey: T("dash.chat.presence_grey", "Offline"), red: T("dash.chat.presence_red", "Busy") }[status] || "";
+  }
 
   var chatState = {
     conversations: [],
@@ -200,7 +238,7 @@
   if (chatHiddenToggle) {
     chatHiddenToggle.addEventListener("click", function () {
       chatState.showHidden = !chatState.showHidden;
-      chatHiddenToggle.textContent = chatState.showHidden ? "← Back to chats" : "Show Hidden Chats";
+      chatHiddenToggle.textContent = chatState.showHidden ? T("dash.chat.back_to_chats", "← Back to chats") : T("dash.chat.show_hidden_chats", "Show Hidden Chats");
       chatHiddenToggle.classList.toggle("is-active", chatState.showHidden);
       renderChatList();
     });
@@ -242,10 +280,10 @@
       .filter(matchesChatFilter)
       .filter(matchesChatTypeFilter);
     if (!visible.length) {
-      var emptyText = chatState.showHidden ? "No hidden chats."
-        : chatState.filter === "unread" ? "No unread conversations."
-        : chatState.filter === "mentions" ? "No mentions yet."
-        : "Nothing here yet.";
+      var emptyText = chatState.showHidden ? T("dash.chat.no_hidden_chats", "No hidden chats.")
+        : chatState.filter === "unread" ? T("dash.chat.no_unread", "No unread conversations.")
+        : chatState.filter === "mentions" ? T("dash.chat.no_mentions", "No mentions yet.")
+        : T("dash.chat.nothing_here_yet", "Nothing here yet.");
       list.appendChild(el("p", "qm-chat-empty", emptyText));
       return;
     }
@@ -273,7 +311,7 @@
       order.forEach(function (key) {
         var group = groups[key];
         var level = group[0].location_level;
-        var label = level ? level.charAt(0).toUpperCase() + level.slice(1) + " · " + group[0].location_id : "Channel";
+        var label = level ? levelLabel(level) + " · " + group[0].location_id : T("dash.chat.channel", "Channel");
         list.appendChild(el("div", "qm-chat-list-group-label", label));
         group.forEach(function (c) { list.appendChild(buildChatRow(c)); });
       });
@@ -282,14 +320,14 @@
     // Member's own Cases are never shared with anyone else to group by), ahead of Council Chats
     // for the same "most actionable first" reasoning that already put Councils/Areas above Private.
     if (caseItems.length) {
-      list.appendChild(el("div", "qm-chat-list-section-title", "My Cases"));
+      list.appendChild(el("div", "qm-chat-list-section-title", T("dash.chat.my_cases", "My Cases")));
       caseItems.forEach(function (c) { list.appendChild(buildChatRow(c)); });
     }
-    renderChannelSection("Council Chats", councilItems);
-    renderChannelSection("Local Areas", areaItems);
+    renderChannelSection(T("dash.chat.council_chats", "Council Chats"), councilItems);
+    renderChannelSection(T("dash.chat.local_areas", "Local Areas"), areaItems);
 
     if (privateItems.length) {
-      list.appendChild(el("div", "qm-chat-list-section-title", "Private"));
+      list.appendChild(el("div", "qm-chat-list-section-title", T("dash.chat.private", "Private")));
       privateItems.forEach(function (c) { list.appendChild(buildChatRow(c)); });
     }
   }
@@ -330,8 +368,8 @@
     if (c.kind !== "case") {
       var hideBtn = el("span", "qm-chat-row-hide-btn" + (chatState.showHidden ? " is-restore" : ""), chatState.showHidden ? "↺" : "✕");
       hideBtn.setAttribute("role", "button");
-      hideBtn.setAttribute("title", chatState.showHidden ? "Restore to chat list" : "Hide from chat list");
-      hideBtn.setAttribute("aria-label", chatState.showHidden ? "Restore chat" : "Hide chat");
+      hideBtn.setAttribute("title", chatState.showHidden ? T("dash.chat.restore_to_list", "Restore to chat list") : T("dash.chat.hide_from_list", "Hide from chat list"));
+      hideBtn.setAttribute("aria-label", chatState.showHidden ? T("dash.chat.restore_chat", "Restore chat") : T("dash.chat.hide_chat", "Hide chat"));
       hideBtn.addEventListener("click", function (e) {
         e.stopPropagation();
         if (chatState.showHidden) unhideConversation(c); else hideConversation(c);
@@ -350,7 +388,7 @@
       Object.keys(r.statuses).forEach(function (uid) {
         document.querySelectorAll('[data-presence-for="' + uid + '"]').forEach(function (dot) {
           dot.className = "qm-presence-dot qm-presence-dot--" + r.statuses[uid];
-          dot.title = CHAT_PRESENCE_LABEL[r.statuses[uid]] || "";
+          dot.title = presenceLabel(r.statuses[uid]);
         });
       });
     }).catch(function () { /* presence is advisory; a failed fetch just leaves the grey default */ });
@@ -389,7 +427,7 @@
     // Temporary Member badge (Step 3, 2026-11-24) -- chat_core.list_my_conversations()'s own
     // `membership` field, 'channel'-pane rows only.
     $("qm-chat-feed-temp-badge").hidden = c.membership !== "temporary";
-    $("qm-chat-messages").innerHTML = "<p class=\"qm-chat-empty\">Loading…</p>";
+    $("qm-chat-messages").innerHTML = "<p class=\"qm-chat-empty\">" + T("dash.js.loading", "Loading…") + "</p>";
 
     chatApi(CHAT_ROUTE[c.kind](c.id)).then(function (r) {
       chatState.activeMembers = (r.extra && r.extra.members) || [];
@@ -413,9 +451,9 @@
     $("qm-chat-feed-temp-badge").hidden = true;
     $("qm-chat-members-btn").hidden = true;
     $("qm-chat-feed-name").textContent = c.title;
-    $("qm-chat-feed-desc").textContent = (CASE_TYPE_LABEL[c.case_type] || c.case_type || "");
+    $("qm-chat-feed-desc").textContent = caseTypeLabel(c.case_type) || "";
     renderCaseStatusBar(c);
-    $("qm-chat-messages").innerHTML = "<p class=\"qm-chat-empty\">Loading…</p>";
+    $("qm-chat-messages").innerHTML = "<p class=\"qm-chat-empty\">" + T("dash.js.loading", "Loading…") + "</p>";
     chatApi("/api/cases/" + c.id + "/logs").then(function (r) {
       renderCaseLog(r.logs || []);
     }).catch(function (e) {
@@ -428,8 +466,8 @@
     var bar = $("qm-case-status-bar");
     bar.hidden = false;
     $("qm-case-status-text").textContent =
-      (CASE_STATUS_LABEL[c.status] || c.status || "Pending Agent") + " · " +
-      (c.agent_user_id ? "Agent assigned" : "Waiting for an Agent");
+      caseStatusLabel(c.status) + " · " +
+      (c.agent_user_id ? T("dash.case.agent_assigned", "Agent assigned") : T("dash.case.waiting_for_agent", "Waiting for an Agent"));
     // "Pay to Escrow" (brief's own wording) -- POST /api/cases/<id>/pay, a Member-facing route
     // added alongside this UI (app.py) since the existing /api/agent/cases/<id>/status is
     // Agent/council-only; case_core.update_status() now also accepts the Case's own Member, but
@@ -440,18 +478,18 @@
   function renderCaseLog(logs) {
     var box = $("qm-chat-messages");
     box.innerHTML = "";
-    if (!logs.length) { box.appendChild(el("p", "qm-chat-empty", "No activity yet.")); return; }
+    if (!logs.length) { box.appendChild(el("p", "qm-chat-empty", T("dash.case.no_activity", "No activity yet."))); return; }
     logs.forEach(function (l) {
       // Automated/system entries (the brief's own examples: "[System] Agent assigned",
       // "[System] Escrow locked: 500 Qoins") render as a single centered line, never a bubble --
       // every log_type except 'comment' is one of these (case_core.py's LOG_TYPES).
       if (l.log_type !== "comment") {
-        box.appendChild(el("div", "qm-chat-system-log", "⚙️ [System] " + (l.message || l.log_type)));
+        box.appendChild(el("div", "qm-chat-system-log", "⚙️ [" + T("dash.case.role_system", "System") + "] " + (l.message || l.log_type)));
         return;
       }
       var mine = l.author_user_id === QM_USER_ID;
       var row = el("div", "qm-chat-message" + (mine ? " qm-chat-message--mine" : ""));
-      if (!mine) row.appendChild(el("div", "qm-chat-message-who", CASE_ROLE_LABEL[l.author_role] || l.author_role));
+      if (!mine) row.appendChild(el("div", "qm-chat-message-who", caseRoleLabel(l.author_role)));
       var bubble = el("div", "qm-chat-message-bubble");
       bubble.appendChild(el("span", "qm-chat-message-text", l.message));
       row.appendChild(bubble);
@@ -465,10 +503,10 @@
   if (casePayBtn) {
     casePayBtn.addEventListener("click", function () {
       if (!chatState.active || chatState.active.kind !== "case") return;
-      var amountStr = window.prompt("How many Qoins should be locked in escrow for this Case? (Ask the Agent for the agreed price.)");
+      var amountStr = window.prompt(T("dash.case.escrow_prompt", "How many Qoins should be locked in escrow for this Case? (Ask the Agent for the agreed price.)"));
       if (amountStr == null) return;
       var amount = parseInt(amountStr, 10);
-      if (!amount || amount <= 0) { window.alert("Enter a whole number of Qoins greater than 0."); return; }
+      if (!amount || amount <= 0) { window.alert(T("dash.case.escrow_whole_number", "Enter a whole number of Qoins greater than 0.")); return; }
       casePayBtn.disabled = true;
       chatApi("/api/cases/" + chatState.active.id + "/pay", { amount: amount }).then(function (updated) {
         casePayBtn.disabled = false;
@@ -510,7 +548,7 @@
     if (tryOpen()) return;
     loadConversations().then(function () {
       if (tryOpen()) return;
-      if (kind && id != null) openConversation({ kind: kind, id: id, title: title || "Chat", pane: "channel" });
+      if (kind && id != null) openConversation({ kind: kind, id: id, title: title || T("dash.chat.chat", "Chat"), pane: "channel" });
     });
   };
 
@@ -582,13 +620,13 @@
       if (!chatState.active) return;
       var overlay = $("qm-chat-members-overlay");
       var listEl = $("qm-chat-members-list");
-      listEl.innerHTML = "<p class=\"qm-chat-empty\">Loading…</p>";
+      listEl.innerHTML = "<p class=\"qm-chat-empty\">" + T("dash.js.loading", "Loading…") + "</p>";
       overlay.hidden = false;
 
       chatMembersFor(chatState.active).then(function (members) {
         listEl.innerHTML = "";
         if (!members.length) {
-          listEl.appendChild(el("p", "qm-chat-empty", "No other members yet."));
+          listEl.appendChild(el("p", "qm-chat-empty", T("dash.chat.no_other_members", "No other members yet.")));
           return;
         }
         members.forEach(function (m) {
@@ -606,7 +644,7 @@
           Object.keys(r.statuses).forEach(function (uid) {
             listEl.querySelectorAll('[data-presence-for="' + uid + '"]').forEach(function (dot) {
               dot.className = "qm-presence-dot qm-presence-dot--" + r.statuses[uid];
-              dot.title = CHAT_PRESENCE_LABEL[r.statuses[uid]] || "";
+              dot.title = presenceLabel(r.statuses[uid]);
             });
           });
         }).catch(function () { /* advisory only */ });
@@ -646,7 +684,7 @@
   // now walked in an explicit, hardcoded order below -- Object.keys() on any of them is never
   // trusted again.
   function isSuppressed(v) { return v === "<5"; }
-  function formatCount(v) { return isSuppressed(v) ? "<5" : String(v); }
+  function formatCount(v) { return isSuppressed(v) ? "<5" : N(v); }
 
   // A suppressed slice/bar's TRUE value (1-4) is deliberately unknowable -- 2 is just a plausible
   // stand-in used ONLY to size its wedge/bar so it reads as "a small amount" relative to the rest,
@@ -666,14 +704,20 @@
   }
   function pctLabel(value, total) {
     var pct = computePct(value, total);
-    return pct === null ? "<5" : pct + "%";
+    return pct === null ? "<5" : N(pct) + "%";
   }
   function countAndPctLabel(value, total) {
     var pct = computePct(value, total);
-    return pct === null ? formatCount(value) : formatCount(value) + " · " + pct + "%";
+    return pct === null ? formatCount(value) : formatCount(value) + " · " + N(pct) + "%";
   }
 
-  var GENDER_LABELS = { male: "Male", female: "Female", both: "Third gender" };
+  // "dash.gender." + the key; "zodiac.element." / "zodiac.sign." + the lower-case English name
+  // (DYNAMIC_KEYS in scripts/i18n_extract.py). Chart colours and order stay keyed by English.
+  function genderLabel(key) {
+    return { male: T("dash.gender.male", "Male"), female: T("dash.gender.female", "Female"), both: T("dash.gender.both", "Third gender") }[key] || key;
+  }
+  function elementLabel(name) { return T("zodiac.element." + String(name).toLowerCase(), name); }
+  function signLabel(name) { return T("zodiac.sign." + String(name).toLowerCase(), name); }
   var GENDER_ORDER = ["female", "male", "both"];
   var GENDER_COLORS = { female: "#E85D9E", male: "#4FA3E0", both: "#B08BF0" };
 
@@ -826,7 +870,7 @@
     GENDER_ORDER.forEach(function (key) {
       var value = stats.gender[key];
       var row = el("div", "qm-stat-row");
-      row.appendChild(el("span", "qm-stat-row-label", GENDER_LABELS[key]));
+      row.appendChild(el("span", "qm-stat-row-label", genderLabel(key)));
       var barWrap = el("div", "qm-stat-row-bar");
       var barFill = el("div", "qm-stat-row-bar-fill");
       barFill.style.width = (sliceFraction(value, total) * 100) + "%";
@@ -862,9 +906,9 @@
     chart.innerHTML = ""; legend.innerHTML = "";
     var total = stats.total_humans;
     chart.appendChild(buildDonutSVG(ELEMENT_ORDER.map(function (name) {
-      return { frac: sliceFraction(stats.elements[name], total), color: ELEMENT_COLORS[name], title: name };
+      return { frac: sliceFraction(stats.elements[name], total), color: ELEMENT_COLORS[name], title: elementLabel(name) };
     }), 120, 20));
-    ELEMENT_ORDER.forEach(function (name) { legend.appendChild(legendRow(ELEMENT_COLORS[name], name, stats.elements[name], total)); });
+    ELEMENT_ORDER.forEach(function (name) { legend.appendChild(legendRow(ELEMENT_COLORS[name], elementLabel(name), stats.elements[name], total)); });
   }
 
   // Four small pies, one per element, each showing its own 3 signs -- matches the Phone App's
@@ -882,14 +926,14 @@
     ELEMENT_ORDER.forEach(function (name) {
       var signs = ELEMENT_SIGNS[name];
       var cell = el("div", "qm-sign-cell");
-      var title = el("div", "qm-sign-cell-title", name + " · " + pctLabel(stats.elements[name], total));
+      var title = el("div", "qm-sign-cell-title", elementLabel(name) + " · " + pctLabel(stats.elements[name], total));
       title.style.color = ELEMENT_COLORS[name];
       cell.appendChild(title);
       cell.appendChild(buildPieSVG(signs.map(function (s) {
-        return { frac: isSuppressed(stats.signs[s]) ? SUPPRESSED_SIZE_ESTIMATE : (stats.signs[s] || 0), color: SIGN_COLORS[s], title: s };
+        return { frac: isSuppressed(stats.signs[s]) ? SUPPRESSED_SIZE_ESTIMATE : (stats.signs[s] || 0), color: SIGN_COLORS[s], title: signLabel(s) };
       }), 104));
       var cellLegend = el("div", "qm-sign-cell-legend");
-      signs.forEach(function (s) { cellLegend.appendChild(legendRow(SIGN_COLORS[s], s, stats.signs[s], total)); });
+      signs.forEach(function (s) { cellLegend.appendChild(legendRow(SIGN_COLORS[s], signLabel(s), stats.signs[s], total)); });
       cell.appendChild(cellLegend);
       grid.appendChild(cell);
     });
@@ -909,8 +953,8 @@
       // narrow down who's who far more than the flat total alone, defeating the suppression this
       // is meant to provide. Same message either way; only the wording differs.
       emptyNote.textContent = suppressedTotal
-        ? "Fewer than 5 registered here — detailed breakdown hidden to protect their privacy."
-        : "No one has registered here yet.";
+        ? T("dash.stats.fewer_than_5", "Fewer than 5 registered here — detailed breakdown hidden to protect their privacy.")
+        : T("dash.page.no_one_has_registered_here", "No one has registered here yet.");
     }
     ["gender", "age", "element", "sign"].forEach(function (key) {
       var section = document.getElementById(prefix + "-" + key + "-section");
@@ -923,10 +967,12 @@
     renderZodiacPies(prefix, stats);
   }
 
+  // The last stats each panel drew, so a language switch can redraw them without a new request.
+  var lastStats = {};
   function loadStatsFor(prefix, url) {
     fetch(url)
       .then(function (r) { return r.json(); })
-      .then(function (stats) { renderRegisteredStats(prefix, stats); })
+      .then(function (stats) { lastStats[prefix] = stats; renderRegisteredStats(prefix, stats); })
       .catch(function (err) { console.error("Failed to load dashboard stats from " + url, err); });
   }
 
@@ -945,9 +991,9 @@
         // balance_qoins (council/admin) -- never derived client-side from qoin_count, which would
         // just be re-inventing the same leak this gate exists to prevent.
         var n = data.qoin_count || 0;
-        el.textContent = n.toLocaleString() + " Qoins";
+        el.textContent = T("dash.stats.n_qoins", "{n} Qoins", { n: n });
         if (showCurrency && data.balance_qoins !== undefined) {
-          el.textContent += " ≈ ₹" + data.balance_qoins.toLocaleString() + ".00";
+          el.textContent += " ≈ ₹" + N(data.balance_qoins) + ".00";
         }
       })
       .catch(function (err) { console.error("Failed to load wallet balance for " + prefix, err); });
@@ -965,16 +1011,16 @@
     fetch("/api/wallet/history/" + locationType + "/" + encodeURIComponent(locationId))
       .then(function (r) { return r.json(); })
       .then(function (h) {
-        if (!h.is_council) { note.textContent = "Showing the last 3 months; full history is for council members."; note.hidden = false; }
-        else if (h.older_weeks_hidden) { note.textContent = h.older_weeks_hidden + " older week(s) available to council members."; note.hidden = false; }
+        if (!h.is_council) { note.textContent = T("dash.stats.last_3_months", "Showing the last 3 months; full history is for council members."); note.hidden = false; }
+        else if (h.older_weeks_hidden) { note.textContent = T("dash.stats.older_weeks_hidden", "{n} older week(s) available to council members.", { n: h.older_weeks_hidden }); note.hidden = false; }
         empty.hidden = (h.weeks || []).length !== 0;
         (h.weeks || []).forEach(function (wk) {
           var box = el("div", "wh-week");
-          box.appendChild(el("b", "", wk.start + " – " + wk.end + " · " + (wk.change >= 0 ? "+" : "") + wk.change + " Qoins"));
+          box.appendChild(el("b", "", wk.start + " – " + wk.end + " · " + (wk.change >= 0 ? "+" : "") + T("dash.stats.n_qoins", "{n} Qoins", { n: wk.change })));
           wk.rows.forEach(function (r) {
             var when = new Date((r.at || "").replace(" ", "T"));
             var whenText = isNaN(when.getTime()) ? r.at : when.toLocaleString();
-            box.appendChild(el("small", "", (r.amount >= 0 ? "+" : "") + r.amount + " · " + r.reason + " · " + whenText));
+            box.appendChild(el("small", "", (r.amount >= 0 ? "+" : "") + N(r.amount) + " · " + r.reason + " · " + whenText));
           });
           list.appendChild(box);
         });
@@ -987,7 +1033,7 @@
     if (!el) return;
     fetch("/api/karma/collective/" + locationType + "/" + encodeURIComponent(locationId))
       .then(function (r) { return r.json(); })
-      .then(function (data) { el.textContent = data.points; })
+      .then(function (data) { el.textContent = N(data.points); })
       .catch(function (err) { console.error("Failed to load collective karma for " + prefix, err); });
   }
 
@@ -1042,7 +1088,7 @@
   }
 
   function levelLabel(level) {
-    return level ? level.charAt(0).toUpperCase() + level.slice(1) : level;
+    return level ? T("dash.level." + level, level.charAt(0).toUpperCase() + level.slice(1)) : level;
   }
 
   var requestJoinTarget = null; // {level, locationId} -- set when the reason modal opens, read on submit
@@ -1055,7 +1101,7 @@
     var idEl = document.getElementById("qm-stats-modal-request-join-id");
     var statusEl = document.getElementById("qm-stats-modal-request-join-status");
     var btn = document.getElementById("qm-stats-modal-request-join-btn");
-    idEl.textContent = "Location ID: " + locationId;
+    idEl.textContent = T("dash.stats.location_id", "Location ID: {id}", { id: locationId });
     statusEl.hidden = true;
     btn.hidden = true;
 
@@ -1066,17 +1112,18 @@
       if (live) {
         statusEl.hidden = false;
         if (live.status === "active") {
-          statusEl.textContent = "✅ Temporary Member";
+          statusEl.textContent = T("dash.stats.temporary_member", "✅ Temporary Member");
         } else {
           // strike_count counts REJECTIONS so far -- the attempt currently in progress is
           // strike_count + 1 (the exact arithmetic chat_core.decide_temporary_access() itself
           // uses for the strike it's about to log).
           var strikeNumber = (live.strike_count || 0) + 1;
-          statusEl.textContent = "⏳ Pending (Strike " + strikeNumber + ": " + levelLabel(live.decision_level || level) + " Council)";
+          statusEl.textContent = T("dash.stats.pending_strike", "⏳ Pending (Strike {n}: {level} Council)",
+            { n: strikeNumber, level: levelLabel(live.decision_level || level) });
         }
       } else if (deniedFinal) {
         statusEl.hidden = false;
-        statusEl.textContent = "🚫 Denied Final — this location can't be requested again.";
+        statusEl.textContent = T("dash.stats.denied_final", "🚫 Denied Final — this location can't be requested again.");
       } else {
         btn.hidden = false;
       }
@@ -1084,7 +1131,7 @@
 
     btn.onclick = function () {
       requestJoinTarget = { level: level, locationId: locationId };
-      document.getElementById("qm-request-join-location").textContent = levelLabel(level) + " · Location ID: " + locationId;
+      document.getElementById("qm-request-join-location").textContent = levelLabel(level) + " · " + T("dash.stats.location_id", "Location ID: {id}", { id: locationId });
       document.getElementById("qm-request-join-reason").value = "";
       document.getElementById("qm-request-join-error").hidden = true;
       document.getElementById("qm-request-join-modal").hidden = false;
@@ -1103,7 +1150,7 @@
         method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ location_level: requestJoinTarget.level, location_id: requestJoinTarget.locationId, reason: reason }),
       }).then(function (r) {
-        return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || "Something went wrong"); return j; });
+        return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || T("dash.js.something_went_wrong", "Something went wrong")); return j; });
       }).then(function () {
         requestJoinSubmitBtn.disabled = false;
         document.getElementById("qm-request-join-modal").hidden = true;
@@ -1137,7 +1184,7 @@
       method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ approve: approve, location_name: locationName }),
     }).then(function (r) {
-      return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || "Something went wrong"); return j; });
+      return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || T("dash.js.something_went_wrong", "Something went wrong")); return j; });
     }).then(function () {
       renderAccessRequests();
     }).catch(function (e) {
@@ -1159,13 +1206,14 @@
         var li = el("li", "qm-access-request-row");
         var strikeNumber = (r.strike_count || 0) + 1;
         li.appendChild(el("div", "qm-access-request-head", r.requester_name + " → " + levelLabel(r.location_level) + " (" + r.location_id + ")"));
-        li.appendChild(el("div", "qm-access-request-meta", "Strike " + strikeNumber + " · decided at " + levelLabel(r.decision_level) + " level"));
+        li.appendChild(el("div", "qm-access-request-meta", T("dash.access.strike_decided_at", "Strike {n} · decided at {level} level",
+          { n: strikeNumber, level: levelLabel(r.decision_level) })));
         if (r.reason) li.appendChild(el("p", "qm-access-request-reason", "“" + r.reason + "”"));
 
         var actions = el("div", "qm-access-request-actions");
-        var approveBtn = el("button", "qm-btn qm-btn-primary", "Approve");
+        var approveBtn = el("button", "qm-btn qm-btn-primary", T("dash.access.approve", "Approve"));
         approveBtn.type = "button";
-        var denyBtn = el("button", "qm-btn qm-btn-ghost", "Deny");
+        var denyBtn = el("button", "qm-btn qm-btn-ghost", T("dash.access.deny", "Deny"));
         denyBtn.type = "button";
         actions.appendChild(approveBtn);
         actions.appendChild(denyBtn);
@@ -1391,16 +1439,17 @@
 
   function renderGlobalExplorer(root) {
     if (root === "earth") {
-      renderTreeRoot("global-explorer-tree", (worldData.continents || []).map(function (c) { return continentNode("global", c, 0); }), "No continents available.");
+      renderTreeRoot("global-explorer-tree", (worldData.continents || []).map(function (c) { return continentNode("global", c, 0); }), T("dash.explorer.no_continents", "No continents available."));
       loadStatsFor("qm-dg-stats", "/api/earth/stats");
       loadWalletBalanceFor("qm-dg-stats", "earth", "EARTH");
       loadCollectiveKarmaFor("qm-dg-stats", "earth", "EARTH");
-      document.getElementById("qm-dg-stats-heading").textContent = "🌍 Earth statistics";
+      headingState["qm-dg-stats"] = { earth: true };
+      drawStatsHeading("qm-dg-stats");
       var earthPanel = document.getElementById("qm-dg-stats-content");
       if (earthPanel) { earthPanel.dataset.level = "earth"; earthPanel.dataset.locationId = "EARTH"; earthPanel.dataset.name = "Earth"; }
     } else if (root === "continent") {
       var continent = presentLocation.continent && findContinentById(presentLocation.continent.id);
-      renderTreeRoot("global-explorer-tree", continent ? continent.countries.map(function (c) { return countryLeafNode("global", c, 0); }) : [], "Continent not set.");
+      renderTreeRoot("global-explorer-tree", continent ? continent.countries.map(function (c) { return countryLeafNode("global", c, 0); }) : [], T("dash.explorer.continent_not_set", "Continent not set."));
       if (presentLocation.continent) selectLocation("global", "continent", presentLocation.continent.id, placeName(presentLocation.continent));
     } else if (root === "country") {
       if (presentLocation.country && SUBCONTINENT_CODES.indexOf(presentLocation.country.code) !== -1) {
@@ -1410,9 +1459,9 @@
           return buildNode("global", z, z.id, function () { selectLocation("global", "zone", z.id, placeName(z)); }, function () {
             return (z.states || []).map(function (s) { return stateNode("global", s, 1); });
           }, 0);
-        }), "No zones available.");
+        }), T("dash.explorer.no_zones", "No zones available."));
       } else {
-        renderTreeRoot("global-explorer-tree", [], "No further breakdown available for this country.");
+        renderTreeRoot("global-explorer-tree", [], T("dash.explorer.no_breakdown_country", "No further breakdown available for this country."));
       }
       if (presentLocation.country) selectLocation("global", "country", presentLocation.country.id, placeName(presentLocation.country));
     }
@@ -1422,20 +1471,20 @@
     var p = presentLocation;
     if (root === "zone" && p.zone) {
       var zone = findZoneById(p.zone.id);
-      renderTreeRoot("public-explorer-tree", zone ? zone.states.map(function (s) { return stateNode("public", s, 0); }) : [], "Zone not found.");
+      renderTreeRoot("public-explorer-tree", zone ? zone.states.map(function (s) { return stateNode("public", s, 0); }) : [], T("dash.explorer.zone_not_found", "Zone not found."));
       selectLocation("public", "zone", p.zone.id, placeName(p.zone));
     } else if (root === "state" && p.state) {
       var stateData = indiaDistricts.states[p.state.id];
-      renderTreeRoot("public-explorer-tree", stateData ? stateData.districts.map(function (d) { return districtNode("public", d, 0); }) : [], "State not found.");
+      renderTreeRoot("public-explorer-tree", stateData ? stateData.districts.map(function (d) { return districtNode("public", d, 0); }) : [], T("dash.explorer.state_not_found", "State not found."));
       selectLocation("public", "state", p.state.id, placeName(p.state));
     } else if (root === "district" && p.district) {
       var district = findDistrictById(p.state.id, p.district.id);
       if (district) {
         Promise.resolve(districtChildren("public", district, 0)).then(function (nodes) {
-          renderTreeRoot("public-explorer-tree", nodes, "No tehsils or villages found.");
+          renderTreeRoot("public-explorer-tree", nodes, T("dash.explorer.no_tehsils_or_villages", "No tehsils or villages found."));
         });
       } else {
-        renderTreeRoot("public-explorer-tree", [], "District not found.");
+        renderTreeRoot("public-explorer-tree", [], T("dash.explorer.district_not_found", "District not found."));
       }
       selectLocation("public", "district", p.district.id, placeName(p.district));
     } else if (root === "tehsil" && p.tehsil) {
@@ -1443,7 +1492,7 @@
       fetch("/api/india-villages/" + encodeURIComponent(p.tehsil.id))
         .then(function (r) { return r.json(); })
         .then(function (data) {
-          renderTreeRoot("public-explorer-tree", (data.villages || []).map(function (v) { return villageNode("public", v, 0); }), "No villages found.");
+          renderTreeRoot("public-explorer-tree", (data.villages || []).map(function (v) { return villageNode("public", v, 0); }), T("dash.explorer.no_villages", "No villages found."));
         });
       selectLocation("public", "tehsil", p.tehsil.id, placeName(p.tehsil));
     } else if (root === "village" && p.village) {
@@ -1465,9 +1514,20 @@
     });
   }
 
+  // What each stats heading shows: {earth: true} or {name: the place's name}. Kept so the heading
+  // can be redrawn in a new language (the place name itself is redrawn after the place data reloads).
+  var headingState = {};
+  function drawStatsHeading(prefix) {
+    var h = document.getElementById(prefix + "-heading"), st = headingState[prefix];
+    if (!h || !st) return;
+    h.textContent = st.earth ? T("dash.stats.earth_statistics", "🌍 Earth statistics")
+      : st.name ? "📊 " + st.name : T("dash.page.statistics", "Statistics");
+  }
+
   function selectLocation(tab, level, id, name) {
     var prefix = tab === "global" ? "qm-dg-stats" : "qm-dp-stats";
-    document.getElementById(prefix + "-heading").textContent = name ? "📊 " + name : "Statistics";
+    headingState[prefix] = { name: name || "" };
+    drawStatsHeading(prefix);
     var panel = document.getElementById(prefix + "-content");
     if (panel) { panel.dataset.level = level; panel.dataset.locationId = id; panel.dataset.name = name || ""; }
     loadStatsFor(prefix, "/api/location/stats/" + level + "/" + encodeURIComponent(id) + "?basis=present");
@@ -1513,7 +1573,7 @@
     if (!data.results_visible) {
       if (resultsBox) { resultsBox.hidden = true; }
       var hiddenNote = document.getElementById(prefix + "-hidden-note");
-      if (hiddenNote) { hiddenNote.hidden = false; hiddenNote.textContent = "📊 " + (data.results_reason || "Results are not shown yet."); }
+      if (hiddenNote) { hiddenNote.hidden = false; hiddenNote.textContent = "📊 " + (data.results_reason || T("dash.perception.results_not_shown", "Results are not shown yet.")); }
     } else {
       if (resultsBox) { resultsBox.hidden = false; }
       var hiddenNote2 = document.getElementById(prefix + "-hidden-note");
@@ -1531,7 +1591,7 @@
     var note = document.getElementById(prefix + "-note");
     if (data.my_vote) {
       voteBlock.hidden = true;
-      note.textContent = "You voted " + data.my_vote + " this year.";
+      note.textContent = T("dash.perception.you_voted", "You voted {vote} this year.", { vote: data.my_vote });
     } else if (data.can_vote) {
       voteBlock.hidden = false;
       note.textContent = "";
@@ -1569,7 +1629,7 @@
         })
           .then(function (res) { return res.json().then(function (body) { return { ok: res.ok, body: body }; }); })
           .then(function (result) {
-            if (!result.ok) throw new Error(result.body.error || "Could not cast Perception vote");
+            if (!result.ok) throw new Error(result.body.error || T("dash.perception.could_not_vote", "Could not cast Perception vote"));
             var name = document.getElementById(prefix + "-name").textContent;
             if (kind === "country") loadCountryPerception(id, name); else loadZonePerception(id, name);
           })
@@ -1626,20 +1686,107 @@
     '<h3 id="qm-member-popup-name"></h3>' +
     '<p id="qm-member-popup-meta"></p>' +
     '<div class="qm-member-popup-actions">' +
-    '<button type="button" class="qm-btn qm-btn-ghost" disabled>✉️ Send Message</button>' +
-    '<button type="button" class="qm-btn qm-btn-ghost" disabled>🤝 Add Friend</button>' +
-    '<button type="button" class="qm-btn qm-btn-ghost" disabled>👪 Add Family</button>' +
-    '<p class="qm-member-popup-note">Coming soon — Message Box &amp; connections ship in a later update.</p>' +
+    '<button type="button" class="qm-btn qm-btn-ghost" disabled data-i18n="dash.member_popup.send_message">✉️ Send Message</button>' +
+    '<button type="button" class="qm-btn qm-btn-ghost" disabled data-i18n="dash.member_popup.add_friend">🤝 Add Friend</button>' +
+    '<button type="button" class="qm-btn qm-btn-ghost" disabled data-i18n="dash.member_popup.add_family">👪 Add Family</button>' +
+    '<p class="qm-member-popup-note" data-i18n="dash.member_popup.coming_soon">Coming soon — Message Box &amp; connections ship in a later update.</p>' +
     '</div>' +
-    '<div class="qm-summary-actions" style="margin-top:14px;"><button type="button" class="qm-btn qm-btn-ghost" id="qm-member-popup-close">Close</button></div>';
+    '<div class="qm-summary-actions" style="margin-top:14px;"><button type="button" class="qm-btn qm-btn-ghost" id="qm-member-popup-close" data-i18n="dash.member_popup.close">Close</button></div>';
   document.body.appendChild(memberPopup);
   memberPopup.querySelector("#qm-member-popup-close").addEventListener("click", function () { memberPopup.hidden = true; });
 
+  // /api/location/members/village sends the age category's short English name.
+  function ageShortLabel(name) {
+    return { Balak: T("dash.age_short.balak", "Balak"), Yuvak: T("dash.age_short.yuvak", "Yuvak"),
+             Vridh: T("dash.age_short.vridh", "Vridh"), Mentor: T("dash.age_short.mentor", "Mentor") }[name] || name;
+  }
+
   function openMemberPopup(member) {
     memberPopup.querySelector("#qm-member-popup-name").textContent = member.name;
-    memberPopup.querySelector("#qm-member-popup-meta").textContent = member.gender + " · " + member.age_category;
+    memberPopup.querySelector("#qm-member-popup-meta").textContent = genderLabel(member.gender) + " · " + ageShortLabel(member.age_category);
     memberPopup.hidden = false;
   }
+
+  // ---- Live language switching (localization plan Step 6) ----
+  // qm_i18n.js fires "qm-lang" once the page's words are loaded and again after every switch.
+  // Tagged template text switches by itself; this redraws what this file built with T(): the
+  // stats panels and headings, the chat list, an open Edit Profile form. Place names come from
+  // the server in the page's language (name_local), so after a real switch the place data is
+  // fetched again and the open explorer tab, the place tabs and the Private tab's Locations
+  // table are drawn from it. The explorer goes back to the tab's own place (not a deeper pick).
+  var placeLang = (document.documentElement.getAttribute("lang") || "en").toLowerCase();
+
+  function placeNodeInto(target, node, fallback) {
+    target.textContent = "";
+    if (node && node.name_local && node.name_local !== node.name) {
+      var span = el("span", "", node.name_local);
+      span.title = node.name;
+      target.appendChild(span);
+    } else {
+      target.appendChild(document.createTextNode(node && node.name ? node.name : fallback));
+    }
+  }
+
+  function redrawPlaceTabs() {
+    ["global-root-tabs", "public-root-tabs"].forEach(function (groupId) {
+      var group = document.getElementById(groupId);
+      if (!group) return;
+      Array.prototype.forEach.call(group.querySelectorAll(".qm-panel-tab[data-root]"), function (btn) {
+        var root = btn.getAttribute("data-root");
+        if (root === "earth") return; // tagged in the template, switches by itself
+        if (!btn.hasAttribute("data-emoji")) btn.setAttribute("data-emoji", btn.textContent.trim().split(/\s+/)[0]);
+        var label = el("span");
+        placeNodeInto(label, presentLocation[root], levelLabel(root));
+        btn.textContent = btn.getAttribute("data-emoji") + " ";
+        btn.appendChild(label);
+      });
+    });
+  }
+
+  function redrawLocationsTable(me) {
+    Array.prototype.forEach.call(document.querySelectorAll("td[data-place-side]"), function (td) {
+      var struct = td.getAttribute("data-place-side") === "birth" ? me.birth_location_struct : me.present_location_struct;
+      placeNodeInto(td, (struct || {})[td.getAttribute("data-place-level")], "—");
+    });
+  }
+
+  function reopenExplorerTabs() {
+    [["global-root-tabs", renderGlobalExplorer], ["public-root-tabs", renderPublicExplorer]].forEach(function (pair) {
+      var group = document.getElementById(pair[0]);
+      var active = group && group.querySelector(".qm-panel-tab.is-active");
+      if (active && !active.disabled) pair[1](active.getAttribute("data-root"));
+    });
+  }
+
+  function reloadPlacesIn(code) {
+    placeLang = code;
+    var me = fetch("/api/me", { credentials: "same-origin" }).then(function (r) { if (!r.ok) throw new Error(); return r.json(); });
+    var trees = (document.getElementById("global-explorer-tree") || document.getElementById("public-explorer-tree")) ? loadTreeData() : null;
+    me.then(function (data) {
+      if (code !== placeLang) return; // switched again meanwhile
+      if (data.present_location_struct) {
+        Object.keys(presentLocation).forEach(function (k) { delete presentLocation[k]; });
+        Object.assign(presentLocation, data.present_location_struct);
+      }
+      redrawPlaceTabs();
+      redrawLocationsTable(data);
+      return trees;
+    }).then(function () {
+      if (code === placeLang && trees) reopenExplorerTabs();
+    }).catch(function (err) { console.error("Failed to reload place names", err); });
+  }
+
+  document.addEventListener("qm-lang", function (e) {
+    var code = String((e && e.detail) || (window.QM && QM.i18n && QM.i18n.lang) || "en").toLowerCase();
+    Object.keys(lastStats).forEach(function (prefix) { renderRegisteredStats(prefix, lastStats[prefix]); });
+    Object.keys(headingState).forEach(drawStatsHeading);
+    if (chatHiddenToggle) chatHiddenToggle.textContent = chatState.showHidden ? T("dash.chat.back_to_chats", "← Back to chats") : T("dash.chat.show_hidden_chats", "Show Hidden Chats");
+    if (chatState.conversations && chatState.conversations.length) renderChatList();
+    if (editModal && !editModal.hidden && editState) { peRenderPending(); peRefresh(); }
+    if (qp5DetailsToggle && qp5Details) qp5DetailsToggle.textContent = !qp5Details.hidden ? T("dash.election.hide_details", "Hide election details ▴") : T("dash.election.view_details", "View election details ▾");
+    if (electionsCard && !electionsCard.hidden) { loadElectionStatus(); loadElectionCouncil(); loadElectionSummary(); }
+    if (code !== placeLang) reloadPlacesIn(code);
+  });
 
   if (document.getElementById("global-explorer-tree") || document.getElementById("public-explorer-tree")) {
     loadTreeData().then(function () {
@@ -1670,7 +1817,10 @@
   var editPending = document.getElementById("edit-pending");
   var editPendingText = document.getElementById("edit-pending-text");
   var editPendingCancel = document.getElementById("edit-pending-cancel");
-  var EDIT_LABELS = { name: "name", middle_name: "middle name", email: "email", phone: "phone" };
+  function editLabel(field) {
+    return { name: T("dash.edit.field_name", "name"), middle_name: T("dash.edit.field_middle_name", "middle name"),
+             email: T("dash.edit.field_email", "email"), phone: T("dash.edit.field_phone", "phone") }[field] || field;
+  }
   var editInputs = Array.prototype.slice.call(editForm.querySelectorAll("input[data-field]"));
   var editState = null;
 
@@ -1700,20 +1850,23 @@
       var field = inp.getAttribute("data-field");
       var kind = peKind(field, inp.value);
       var current = editForm.querySelector('[data-current-for="' + field + '"]');
-      if (kind === "add") { adds++; peSetTag(field, "Adding · saves now", "pe-tag-add"); }
-      else if (kind === "change") { changes.push(EDIT_LABELS[field]); peSetTag(field, peClean(inp.value) ? "Changing · needs approval" : "Removing · needs approval", "pe-tag-change"); }
-      else if (editState && (field === "email" || field === "phone") && editState.values[field] && !editState.verified[field]) peSetTag(field, "Unverified", "pe-tag-unverified");
+      if (kind === "add") { adds++; peSetTag(field, T("dash.edit.tag_adding", "Adding · saves now"), "pe-tag-add"); }
+      else if (kind === "change") {
+        changes.push(editLabel(field));
+        peSetTag(field, peClean(inp.value) ? T("dash.edit.tag_changing", "Changing · needs approval") : T("dash.edit.tag_removing", "Removing · needs approval"), "pe-tag-change");
+      }
+      else if (editState && (field === "email" || field === "phone") && editState.values[field] && !editState.verified[field]) peSetTag(field, T("dash.edit.tag_unverified", "Unverified"), "pe-tag-unverified");
       else peSetTag(field, "", "");
       if (current) {
         current.hidden = kind !== "change";
-        current.textContent = kind === "change" ? "Currently: " + editState.values[field] : "";
+        current.textContent = kind === "change" ? T("dash.edit.currently", "Currently: {value}", { value: editState.values[field] }) : "";
       }
       inp.classList.toggle("pe-input-add", kind === "add");
       inp.classList.toggle("pe-input-change", kind === "change");
     });
     editReasonWrap.hidden = !changes.length;
-    editReasonLabel.textContent = "Reason for the " + changes.join(" and ") + " change";
-    editSubmit.textContent = changes.length ? (adds ? "Save and send change" : "Send change for approval") : "Save";
+    editReasonLabel.textContent = T("dash.edit.reason_for", "Reason for the {fields} change", { fields: changes.join(T("dash.edit.and", " and ")) });
+    editSubmit.textContent = changes.length ? (adds ? T("dash.edit.save_and_send", "Save and send change") : T("dash.edit.send_for_approval", "Send change for approval")) : T("dash.edit.save", "Save");
     editSubmit.disabled = !changes.length && !adds;
   }
 
@@ -1722,9 +1875,9 @@
     editPending.hidden = !p;
     if (!p) return;
     var parts = Object.keys(p.fields).map(function (f) {
-      return (EDIT_LABELS[f] || f) + " → " + (p.fields[f] || "(remove)");
+      return editLabel(f) + " → " + (p.fields[f] || T("dash.edit.remove", "(remove)"));
     });
-    editPendingText.textContent = "Waiting for a Mentor (" + p.ref + "): " + parts.join(", ") + ".";
+    editPendingText.textContent = T("dash.edit.waiting_for_mentor", "Waiting for a Mentor ({ref}): {changes}.", { ref: p.ref, changes: parts.join(", ") });
   }
 
   function peApplyState(state) {
@@ -1737,7 +1890,7 @@
 
   function peLoad() {
     return fetch("/api/profile/save")
-      .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || "Could not load your details"); return j; }); })
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || T("dash.edit.could_not_load", "Could not load your details")); return j; }); })
       .then(peApplyState)
       .catch(function (err) { editError.textContent = err.message; editError.hidden = false; });
   }
@@ -1755,8 +1908,8 @@
   editPendingCancel.addEventListener("click", function () {
     editError.hidden = true;
     fetch("/api/profile/save/cancel", { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" })
-      .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || "Could not cancel"); return j; }); })
-      .then(function (j) { peApplyState(j.state); editSuccess.textContent = "Request cancelled."; editSuccess.hidden = false; })
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || T("dash.edit.could_not_cancel", "Could not cancel")); return j; }); })
+      .then(function (j) { peApplyState(j.state); editSuccess.textContent = T("dash.edit.request_cancelled", "Request cancelled."); editSuccess.hidden = false; })
       .catch(function (err) { editError.textContent = err.message; editError.hidden = false; });
   });
 
@@ -1780,10 +1933,13 @@
         return res.json().then(function (j) { return { ok: res.ok, body: j }; });
       })
       .then(function (result) {
-        if (!result.ok) throw new Error(result.body.error || "Could not save");
+        if (!result.ok) throw new Error(result.body.error || T("dash.edit.could_not_save", "Could not save"));
         var r = result.body, msg = [];
-        if (r.saved.length) msg.push("Saved: " + r.saved.map(function (f) { return EDIT_LABELS[f]; }).join(", ") + ".");
-        if (r.queued.length) msg.push("Sent for approval (" + r.ref + "): " + r.queued.map(function (f) { return EDIT_LABELS[f]; }).join(", ") + ". Your current details keep working until then.");
+        if (r.saved.length) msg.push(T("dash.edit.saved_fields", "Saved: {fields}.", { fields: r.saved.map(editLabel).join(", ") }));
+        if (r.queued.length) {
+          msg.push(T("dash.edit.sent_for_approval", "Sent for approval ({ref}): {fields}. Your current details keep working until then.",
+            { ref: r.ref, fields: r.queued.map(editLabel).join(", ") }));
+        }
         peApplyState(r.state);
         editSuccess.textContent = msg.join(" ");
         editSuccess.hidden = false;
@@ -1816,7 +1972,7 @@
         .then(function (res) { return res.json().then(function (body) { return { ok: res.ok, body: body }; }); })
         .then(function (result) {
           avatarUploadBtn.disabled = false;
-          if (!result.ok) throw new Error(result.body.error || "Could not upload picture");
+          if (!result.ok) throw new Error(result.body.error || T("dash.edit.could_not_upload_picture", "Could not upload picture"));
           avatarEl.style.backgroundImage = "url('/api/users/" + QM_USER_ID + "/profile-picture?v=" + Date.now() + "')";
           avatarInitialEl.hidden = true;
         })
@@ -1842,11 +1998,11 @@
         // (GET /api/wallet/history) only when actually opened, so a visitor who never opens it
         // never pays for that second request. The modal's own balance/locked-note line is mirrored
         // from this SAME response (no second /api/wallet/balance call needed when it opens).
-        walletBalanceEl.textContent = data.balance_qoins;
+        walletBalanceEl.textContent = N(data.balance_qoins);
         document.getElementById("qm-wallet-locked-note").hidden = !data.has_locked_share;
         var modalBalanceEl = document.getElementById("qm-wallet-modal-balance");
         var modalLockedEl = document.getElementById("qm-wallet-modal-locked-note");
-        if (modalBalanceEl) modalBalanceEl.textContent = data.balance_qoins;
+        if (modalBalanceEl) modalBalanceEl.textContent = N(data.balance_qoins);
         if (modalLockedEl) modalLockedEl.hidden = !data.has_locked_share;
       })
       .catch(function (err) { console.error("Failed to load wallet", err); });
@@ -1861,16 +2017,16 @@
     fetch("/api/karma/me")
       .then(function (r) { return r.json(); })
       .then(function (data) {
-        karmaTotalEl.textContent = data.score.total;
-        document.getElementById("qm-karma-commercial").textContent = data.score.commercial;
-        document.getElementById("qm-karma-noncommercial").textContent = data.score.noncommercial;
+        karmaTotalEl.textContent = N(data.score.total);
+        document.getElementById("qm-karma-commercial").textContent = N(data.score.commercial);
+        document.getElementById("qm-karma-noncommercial").textContent = N(data.score.noncommercial);
         var list = document.getElementById("qm-karma-history-list");
         var empty = document.getElementById("qm-karma-history-empty");
         list.innerHTML = "";
         (data.history || []).forEach(function (entry) {
           var li = document.createElement("li");
           var sign = entry.points >= 0 ? "+" : "";
-          li.textContent = sign + entry.points + " — " + entry.reason;
+          li.textContent = sign + N(entry.points) + " — " + entry.reason;
           list.appendChild(li);
         });
         empty.hidden = (data.history || []).length !== 0;
@@ -1904,6 +2060,10 @@
   // load independently, so each loader below just calls this again once its own data lands.
   var lastElectionCycle = null;
   var lastElectionCouncilRows = null;
+  function electionPhaseLabel(status) {
+    return { nomination: T("dash.election.phase_nomination", "nomination"), voting: T("dash.election.phase_voting", "voting"),
+             closed: T("dash.election.phase_closed", "closed") }[status] || status;
+  }
   function renderQp5Seats() {
     if (!lastElectionCycle) return;
     var sign = lastElectionCycle.zodiac_sign;
@@ -1914,15 +2074,15 @@
       var nameEl = document.getElementById(prefix + "-name");
       var badgeEl = document.getElementById(prefix + "-badge");
       if (!nameEl || !badgeEl) return;
-      nameEl.textContent = name || "Seat empty";
+      nameEl.textContent = name || T("dash.election.seat_empty", "Seat empty");
       nameEl.classList.toggle("qp5-name--empty", !name);
-      badgeEl.textContent = name ? ("Active " + role)
-        : lastElectionCycle.status === "nomination" ? "Nomination open"
-        : lastElectionCycle.status === "voting" ? "Voting now"
-        : "Awaiting results";
+      badgeEl.textContent = name ? T("dash.election.active_role", "Active {role}", { role: role })
+        : lastElectionCycle.status === "nomination" ? T("dash.election.nomination_open", "Nomination open")
+        : lastElectionCycle.status === "voting" ? T("dash.election.voting_now", "Voting now")
+        : T("dash.election.awaiting_results", "Awaiting results");
     }
-    fill("qp5-nayak", "Nayak", seat && seat.male_head_name);
-    fill("qp5-nayika", "Nayika", seat && seat.female_head_name);
+    fill("qp5-nayak", T("dash.election.nayak", "Nayak"), seat && seat.male_head_name);
+    fill("qp5-nayika", T("dash.election.nayika", "Nayika"), seat && seat.female_head_name);
   }
 
   var qp5DetailsToggle = document.getElementById("qp5-details-toggle");
@@ -1932,7 +2092,7 @@
       var opening = qp5Details.hidden;
       qp5Details.hidden = !opening;
       qp5DetailsToggle.setAttribute("aria-expanded", String(opening));
-      qp5DetailsToggle.textContent = opening ? "Hide election details ▴" : "View election details ▾";
+      qp5DetailsToggle.textContent = opening ? T("dash.election.hide_details", "Hide election details ▴") : T("dash.election.view_details", "View election details ▾");
     });
   }
 
@@ -1946,13 +2106,13 @@
         if (candidates.restricted) {
           empty.hidden = false;
           empty.textContent = candidates.your_sign
-            ? "This cycle's candidates are only shown to members born under " + candidates.cycle_sign + "."
-            : "Sign in to see this cycle's candidates.";
+            ? T("dash.election.candidates_restricted", "This cycle's candidates are only shown to members born under {sign}.", { sign: signLabel(candidates.cycle_sign) })
+            : T("dash.election.sign_in_to_see", "Sign in to see this cycle's candidates.");
           return;
         }
         var total = (candidates.male || []).length + (candidates.female || []).length;
         empty.hidden = total !== 0;
-        empty.textContent = "No approved candidates yet.";
+        empty.textContent = T("dash.election.no_candidates", "No approved candidates yet.");
 
         ["male", "female"].forEach(function (gender) {
           (candidates[gender] || []).forEach(function (c) {
@@ -1965,14 +2125,14 @@
             head.textContent = c.name;
             report.appendChild(head);
             report.appendChild(document.createTextNode(
-              " (" + gender + ") · Karma Score: " + karmaTotal
+              " (" + genderLabel(gender) + ") · " + T("dash.election.karma_score", "Karma Score: {n}", { n: karmaTotal })
             ));
             var dl = document.createElement("dl");
             [
-              ["Why running", c.form_reason || c.manifest || ""],
-              ["Why vote for me", c.form_why_vote || ""],
-              ["What I'll change", c.form_changes || ""],
-            ].concat(c.form_past_work ? [["Past work", c.form_past_work]] : [])
+              [T("dash.election.why_running", "Why running"), c.form_reason || c.manifest || ""],
+              [T("dash.election.why_vote_for_me", "Why vote for me"), c.form_why_vote || ""],
+              [T("dash.election.what_ill_change", "What I'll change"), c.form_changes || ""],
+            ].concat(c.form_past_work ? [[T("dash.election.past_work", "Past work"), c.form_past_work]] : [])
               .forEach(function (pair) {
                 var dt = document.createElement("dt");
                 dt.textContent = pair[0];
@@ -1990,7 +2150,7 @@
               var btn = document.createElement("button");
               btn.type = "button";
               btn.className = "qm-btn qm-btn-ghost";
-              btn.textContent = "Vote";
+              btn.textContent = T("dash.election.vote", "Vote");
               btn.addEventListener("click", function () {
                 fetch("/api/election/vote", {
                   method: "POST",
@@ -1999,7 +2159,7 @@
                 })
                   .then(function (res) { return res.json().then(function (body) { return { ok: res.ok, body: body }; }); })
                   .then(function (result) {
-                    if (!result.ok) throw new Error(result.body.error || "Could not vote");
+                    if (!result.ok) throw new Error(result.body.error || T("dash.election.could_not_vote", "Could not vote"));
                     loadElectionStatus();
                     loadElectionCandidates();
                     loadElectionSummary();
@@ -2027,9 +2187,10 @@
         renderQp5Seats();
         data.council.forEach(function (seat) {
           var li = document.createElement("li");
-          li.textContent = seat.zodiac_sign + " " + seat.year + " — Nayak: " +
-            (seat.male_head_name || "—") + ", Nayika: " + (seat.female_head_name || "—") +
-            " (" + seat.term_status + ")";
+          li.textContent = T("dash.election.council_row", "{sign} {year} — Nayak: {nayak}, Nayika: {nayika} ({status})", {
+            sign: signLabel(seat.zodiac_sign), year: String(seat.year), nayak: seat.male_head_name || "—",
+            nayika: seat.female_head_name || "—", status: seat.term_status,
+          });
           list.appendChild(li);
         });
       })
@@ -2043,11 +2204,13 @@
         lastElectionEligibility = data.eligibility;
         lastElectionCycle = data.cycle;
         renderQp5Seats();
-        document.getElementById("qm-election-sign").textContent = data.cycle.zodiac_sign + " (" + data.cycle.element + ")";
-        document.getElementById("qm-election-phase").textContent = data.cycle.status;
+        document.getElementById("qm-election-sign").textContent = signLabel(data.cycle.zodiac_sign) + " (" + elementLabel(data.cycle.element) + ")";
+        document.getElementById("qm-election-phase").textContent = electionPhaseLabel(data.cycle.status);
         document.getElementById("qm-election-window").textContent =
-          "Nomination " + data.cycle.nomination_start + " – " + data.cycle.nomination_end +
-          " · Voting " + data.cycle.voting_start + " – " + data.cycle.voting_end;
+          T("dash.election.window", "Nomination {n_start} – {n_end} · Voting {v_start} – {v_end}", {
+            n_start: data.cycle.nomination_start, n_end: data.cycle.nomination_end,
+            v_start: data.cycle.voting_start, v_end: data.cycle.voting_end,
+          });
         // The 4-week rhythm and what THIS member should do (same guide as Q-Punch and the phone app).
         var guideEl = document.getElementById("qm-election-guide");
         if (!guideEl) {
@@ -2058,7 +2221,7 @@
         }
         if (data.guide) {
           var wk = (data.weeks || []).filter(function (w) { return w.week === data.week; })[0];
-          guideEl.textContent = (data.guide.action ? "📣 " : "ℹ️ ") + "Week " + data.week + " of 4" +
+          guideEl.textContent = (data.guide.action ? "📣 " : "ℹ️ ") + T("dash.election.week_of_4", "Week {n} of 4", { n: data.week }) +
             (wk ? " · " + wk.title : "") + " — " + data.guide.text;
           guideEl.classList.toggle("is-action", !!data.guide.action);
         }
@@ -2067,7 +2230,7 @@
         var nominateNote = document.getElementById("qm-election-nominate-note");
         nominateBlock.hidden = !data.eligibility.can_nominate;
         if (data.eligibility.already_nominated) {
-          nominateNote.textContent = "You've submitted a nomination for this cycle.";
+          nominateNote.textContent = T("dash.election.already_nominated", "You've submitted a nomination for this cycle.");
           nominateNote.hidden = false;
         } else if (!data.eligibility.can_nominate && data.eligibility.nominate_reason) {
           nominateNote.textContent = data.eligibility.nominate_reason;
@@ -2106,13 +2269,13 @@
     box.hidden = false;
     var pct = summary.eligible_voters > 0 ? Math.round((summary.turnout / summary.eligible_voters) * 100) : 0;
     document.getElementById("qm-election-turnout-text").textContent =
-      "👥 Turnout: " + summary.turnout.toLocaleString() + " / " + summary.eligible_voters.toLocaleString() +
-      " eligible voted (" + pct + "%)";
+      T("dash.election.turnout", "👥 Turnout: {voted} / {eligible} eligible voted ({pct}%)",
+        { voted: summary.turnout, eligible: summary.eligible_voters, pct: pct });
     document.getElementById("qm-election-turnout-fill").style.width = pct + "%";
     var note = document.getElementById("qm-election-turnout-note");
     note.textContent = summary.status === "closed"
-      ? "Voting closed — final turnout for " + summary.sign + " " + summary.year + "."
-      : "Votes are counted live — results stay sealed until voting closes.";
+      ? T("dash.election.voting_closed", "Voting closed — final turnout for {sign} {year}.", { sign: signLabel(summary.sign), year: String(summary.year) })
+      : T("dash.election.counted_live", "Votes are counted live — results stay sealed until voting closes.");
   }
 
   function renderElectionResults(summary) {
@@ -2126,7 +2289,7 @@
       var cands = (summary.candidates && summary.candidates[gender]) || [];
       if (!cands.length) return;
       var maxVotes = Math.max.apply(null, cands.map(function (c) { return c.votes || 0; }).concat([1]));
-      var seat = gender === "male" ? "Nayak" : "Nayika";
+      var seat = gender === "male" ? T("dash.election.nayak", "Nayak") : T("dash.election.nayika", "Nayika");
       body.appendChild(el("h4", "qp-results-seat", seat + (winners[gender] ? " — " + winners[gender] : "")));
       cands.slice().sort(function (a, b) { return (b.votes || 0) - (a.votes || 0); }).forEach(function (c) {
         var votes = c.votes || 0;
@@ -2137,7 +2300,7 @@
         fill.style.width = Math.round((votes / maxVotes) * 100) + "%";
         bar.appendChild(fill);
         row.appendChild(bar);
-        row.appendChild(el("span", "qp-results-count", votes.toLocaleString() + " vote" + (votes === 1 ? "" : "s")));
+        row.appendChild(el("span", "qp-results-count", votes === 1 ? T("dash.election.one_vote", "1 vote") : T("dash.election.n_votes", "{n} votes", { n: votes })));
         body.appendChild(row);
       });
     });
@@ -2174,7 +2337,7 @@
       })
         .then(function (res) { return res.json().then(function (body) { return { ok: res.ok, body: body }; }); })
         .then(function (result) {
-          if (!result.ok) throw new Error(result.body.error || "Could not submit nomination");
+          if (!result.ok) throw new Error(result.body.error || T("dash.election.could_not_nominate", "Could not submit nomination"));
           loadElectionStatus();
         })
         .catch(function (err) { alert(err.message); });
@@ -2229,7 +2392,7 @@
     fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" })
       .then(function (r) { return r.json().then(function (body) { return { ok: r.ok, body: body }; }); })
       .then(function (result) {
-        if (!result.ok) throw new Error(result.body.error || "Could not complete that action");
+        if (!result.ok) throw new Error(result.body.error || T("dash.admin.could_not_complete", "Could not complete that action"));
         errEl.hidden = true;
         loadTestCycle();
       })
@@ -2241,7 +2404,7 @@
     var startBtnEl = document.getElementById("qm-testcycle-start-btn");
     if (renewBtnEl) renewBtnEl.addEventListener("click", function () { testCycleAction("/api/admin/test-cycle/renew"); });
     if (stopBtnEl) stopBtnEl.addEventListener("click", function () {
-      testCycleAction("/api/admin/test-cycle/stop", "Stop the active Post Testing window? Demo users are not retired by this.");
+      testCycleAction("/api/admin/test-cycle/stop", T("dash.admin.stop_test_window", "Stop the active Post Testing window? Demo users are not retired by this."));
     });
     if (startBtnEl) startBtnEl.addEventListener("click", function () { testCycleAction("/api/admin/test-cycle/start"); });
   }
@@ -2276,14 +2439,14 @@
       meErr.hidden = true;
       meResults.hidden = true;
       if (meLevel.value !== "earth" && !meLocInput.value.trim()) {
-        meErr.textContent = "Enter a Location ID, or choose Earth (everyone).";
+        meErr.textContent = T("dash.admin.enter_location_id", "Enter a Location ID, or choose Earth (everyone).");
         meErr.hidden = false;
         return;
       }
       fetch("/api/admin/users/export?" + meQueryString())
         .then(function (r) { return r.json().then(function (body) { return { ok: r.ok, body: body }; }); })
         .then(function (result) {
-          if (!result.ok) throw new Error(result.body.error || "Could not load members");
+          if (!result.ok) throw new Error(result.body.error || T("dash.admin.could_not_load_members", "Could not load members"));
           meTbody.innerHTML = "";
           result.body.members.forEach(function (m) {
             var tr = document.createElement("tr");
@@ -2294,7 +2457,7 @@
             });
             meTbody.appendChild(tr);
           });
-          meCount.textContent = result.body.count + " member" + (result.body.count === 1 ? "" : "s") + " found.";
+          meCount.textContent = result.body.count === 1 ? T("dash.admin.one_member_found", "1 member found.") : T("dash.admin.n_members_found", "{n} members found.", { n: result.body.count });
           meResults.hidden = false;
         })
         .catch(function (err) { meErr.textContent = err.message; meErr.hidden = false; });
@@ -2303,7 +2466,7 @@
     document.getElementById("qm-memberexport-csv-btn").addEventListener("click", function () {
       meErr.hidden = true;
       if (meLevel.value !== "earth" && !meLocInput.value.trim()) {
-        meErr.textContent = "Enter a Location ID, or choose Earth (everyone).";
+        meErr.textContent = T("dash.admin.enter_location_id", "Enter a Location ID, or choose Earth (everyone).");
         meErr.hidden = false;
         return;
       }

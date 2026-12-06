@@ -9,26 +9,40 @@
   // Global/Public country+state boards -- flip back to true to restore it unchanged.
   var ELECTION_SENTIMENT_ENABLED = false;
 
+  // Localization (plan Step 6, board shell): T(key, English, vars) reads the current language at
+  // call time; the board redraws on "qm-lang" (see the end of board()). Area "board".
+  function T(key, english, vars) {
+    if (window.QM && QM.i18n) return QM.i18n.t(key, english, vars);
+    return vars ? String(english).replace(/\{(\w+)\}/g, function (m, n) { return n in vars ? String(vars[n]) : m; }) : english;
+  }
+  function N(n) { return window.QM && QM.i18n ? QM.i18n.fmtNum(n) : Number(n).toLocaleString("en-IN"); }
+  function levelName(level) { return level ? T("dash.level." + level, level.charAt(0).toUpperCase() + level.slice(1)) : level; }
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
   function api(url, body) {
     var opt = body ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : {};
-    return fetch(url, opt).then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || "Something went wrong"); return j; }); });
+    return fetch(url, opt).then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || T("dash.js.something_went_wrong", "Something went wrong")); return j; }); });
   }
   function ago(iso) {
     var s = Math.max(0, (Date.now() - new Date(iso).getTime()) / 1000);
-    if (s < 60) return "just now"; if (s < 3600) return Math.floor(s / 60) + " min ago";
-    if (s < 86400) return Math.floor(s / 3600) + " h ago"; return Math.floor(s / 86400) + " d ago";
+    if (s < 60) return T("board.time.just_now", "just now");
+    if (s < 3600) return T("board.time.min_ago", "{n} min ago", { n: Math.floor(s / 60) });
+    if (s < 86400) return T("board.time.h_ago", "{n} h ago", { n: Math.floor(s / 3600) });
+    return T("board.time.d_ago", "{n} d ago", { n: Math.floor(s / 86400) });
   }
   function left(iso) {
     var s = (new Date(iso).getTime() - Date.now()) / 1000;
-    if (s <= 0) return "closing now";
+    if (s <= 0) return T("board.time.closing_now", "closing now");
     var d = Math.floor(s / 86400), h = Math.floor((s % 86400) / 3600), m = Math.floor((s % 3600) / 60);
-    return d ? d + "d " + h + "h left" : h ? h + "h " + m + "m left" : m + "m left";
+    return d ? T("board.time.d_h_left", "{d}d {h}h left", { d: d, h: h }) : h ? T("board.time.h_m_left", "{h}h {m}m left", { h: h, m: m })
+      : T("board.time.m_left", "{m}m left", { m: m });
   }
-  function fmt(n) { return (n > 0 ? "+" : "") + n.toLocaleString(); }
+  function fmt(n) { return (n > 0 ? "+" : "") + N(n); }
   // "Oct 20 – Oct 27" (2026-10-27, Frozen Posts' missing exact timeline) -- the precise voting
   // window, alongside (not instead of) the existing relative "closed X ago" phrasing.
-  function fmtDate(iso) { return new Date(iso).toLocaleDateString(undefined, { month: "short", day: "numeric" }); }
+  function fmtDate(iso) {
+    return window.QM && QM.i18n ? QM.i18n.fmtDate(iso, { month: "short", day: "numeric", year: undefined })
+      : new Date(iso).toLocaleDateString(undefined, { month: "short", day: "numeric" });
+  }
 
   // 2026-10-28 ("first impression" upgrade, empty-state problem): v.empty_prompt (board_core.py's
   // board_view()) replaces the old bare "Nothing is being voted on" string with the Founder's own
@@ -562,7 +576,7 @@
     // up (qoin_core.to_qoins: e.g. ₹1000 = two 500-value Qoins). No sentence.
     function priceLine(v) {
       var n = v.post_price_qoins.length;
-      return v.currency_symbol + v.post_price.toLocaleString() + " | " + n + " Qoin" + (n === 1 ? "" : "s");
+      return v.currency_symbol + N(v.post_price) + " | " + (n === 1 ? T("board.one_qoin", "1 Qoin") : T("board.n_qoins", "{n} Qoins", { n: n }));
     }
 
     function render(v) {
@@ -570,15 +584,16 @@
       titleEl.textContent = v.group_local || v.group;
       titleEl.title = v.group_local ? v.group : "";
       subEl.innerHTML = "";
-      subEl.appendChild(el("span", "bd-count", "\uD83D\uDC65 " + v.members.toLocaleString() + " member" + (v.members === 1 ? "" : "s")));
-      subEl.appendChild(el("span", "bd-count", "\uD83D\uDD37 " + v.qoins.toLocaleString() + " Qoins"));
+      subEl.appendChild(el("span", "bd-count", "\uD83D\uDC65 " + (v.members === 1 ? T("board.one_member", "1 member") : T("board.n_members", "{n} members", { n: v.members }))));
+      subEl.appendChild(el("span", "bd-count", "\uD83D\uDD37 " + T("board.n_qoins", "{n} Qoins", { n: v.qoins })));
       if (ELECTION_SENTIMENT_ENABLED && (level === "country" || level === "state")) loadSentiment(level, v.group_id); else if (sentimentBox) sentimentBox.hidden = true;
       if (contactAgentBtn) contactAgentBtn.hidden = v.level !== "village";
       composeBar.hidden = !(v.can_post || v.can_pay_post);
       reportBtn.hidden = !v.can_post;
-      composeOpenText.textContent = v.can_post ? "Share something with your village…" : v.can_pay_post ? "Write your post · " + priceLine(v) : "";
+      composeOpenText.textContent = v.can_post ? T("board.share_with_village", "Share something with your village…")
+        : v.can_pay_post ? T("board.write_your_post_price", "Write your post · {price}", { price: priceLine(v) }) : "";
       note.hidden = v.can_post || v.can_pay_post;
-      note.textContent = "Posts are made in your Village and rise here through votes. You can read, vote and — after voting ends — comment.";
+      note.textContent = T("board.posts_rise_note", "Posts are made in your Village and rise here through votes. You can read, vote and — after voting ends — comment.");
       feed.innerHTML = "";
       lastView = v;
       // 2026-10-28 (tutorial impact-framing): the one thing tutorial.js reads from outside this
@@ -591,11 +606,13 @@
       var done = v.posts.filter(function (p) { return p.status !== "active"; }).sort(function (a, b) { return b.score - a.score; });
       foot.hidden = false;
       if (view === "live") {
-        toggle.querySelector("span").textContent = "Frozen posts (" + done.length + ")";
-        feed.appendChild(section("🗳️ Open for live voting", live.length + " post" + (live.length === 1 ? "" : "s")));
+        toggle.querySelector("span").textContent = T("board.frozen_posts_n", "Frozen posts ({n})", { n: done.length });
+        feed.appendChild(section(T("board.open_for_live_voting", "🗳️ Open for live voting"),
+          live.length === 1 ? T("board.one_post", "1 post") : T("board.n_posts", "{n} posts", { n: live.length })));
         if (!live.length) {
           if (v.empty_prompt) feed.appendChild(emptyPromptBlock(v.empty_prompt));
-          else feed.appendChild(el("p", "bd-empty", v.can_post ? "Nothing is being voted on — start the conversation below." : "Nothing is open for voting at this level."));
+          else feed.appendChild(el("p", "bd-empty", v.can_post ? T("board.nothing_voted_start", "Nothing is being voted on — start the conversation below.")
+            : T("board.nothing_open_level", "Nothing is open for voting at this level.")));
         }
         // Chat-style order (2026-12-01): v.posts arrives newest-first (board_core.py's own
         // created_at DESC) -- reversed here so the OLDEST live post is at the top and the newest
@@ -605,9 +622,9 @@
         live.slice().reverse().forEach(function (p) { feed.appendChild(p.post_kind === "council_update" ? bubble(p, v) : previewCard(p, v)); });
         feed.scrollTop = feed.scrollHeight;
       } else {
-        toggle.querySelector("span").textContent = "← Back to live voting";
-        feed.appendChild(section("❄️ Frozen & elevated posts", "best scores first · comments open"));
-        if (!done.length) feed.appendChild(el("p", "bd-empty", "No closed posts yet."));
+        toggle.querySelector("span").textContent = T("board.back_to_live", "← Back to live voting");
+        feed.appendChild(section(T("board.frozen_and_elevated", "❄️ Frozen & elevated posts"), T("board.best_scores_first", "best scores first · comments open")));
+        if (!done.length) feed.appendChild(el("p", "bd-empty", T("board.no_closed_posts", "No closed posts yet.")));
         done.forEach(function (p, i) { feed.appendChild(p.post_kind === "council_update" ? bubble(p, v, i) : previewCard(p, v, i)); });
       }
       renderAnnouncements(v);
@@ -652,7 +669,7 @@
         var li = el("li", "qm-announce-item");
         if (a.title) li.appendChild(el("b", "", a.title));
         li.appendChild(el("p", "", a.body.slice(0, 120) + (a.body.length > 120 ? "…" : "")));
-        li.appendChild(el("small", "", (a.author_name || "Council") + " · " + ago(a.created_at)));
+        li.appendChild(el("small", "", (a.author_name || T("board.council", "Council")) + " · " + ago(a.created_at)));
         listEl.appendChild(li);
       });
       emptyEl.hidden = announceItems.length > 0;
@@ -680,7 +697,7 @@
           var li = el("li", "qm-announce-item");
           li.style.cursor = "pointer";
           li.appendChild(el("p", "", r.body_preview));
-          li.appendChild(el("small", "", (r.author_name || "Citizen") + " · SLA " + left(r.sla_deadline)));
+          li.appendChild(el("small", "", (r.author_name || T("board.citizen", "Citizen")) + " · " + T("board.sla", "SLA {left}", { left: left(r.sla_deadline) })));
           li.addEventListener("click", function () { openReportDetail(r.id); });
           listEl.appendChild(li);
         });
@@ -693,9 +710,9 @@
       api("/api/election-sentiment/" + lvl + "/" + encodeURIComponent(groupId)).then(function (s) {
         sentimentBox.hidden = false; sentimentBox.innerHTML = "";
         if (!s.visible) {
-          sentimentBox.appendChild(el("b", "", "📊 Election sentiment is not shown yet — " + s.reason));
+          sentimentBox.appendChild(el("b", "", T("board.sentiment_hidden", "📊 Election sentiment is not shown yet — {reason}", { reason: s.reason })));
         } else {
-          sentimentBox.appendChild(el("b", "", "📊 " + s.label + " sentiment · based on " + s.total_responses + " response" + (s.total_responses === 1 ? "" : "s")));
+          sentimentBox.appendChild(el("b", "", T("board.sentiment_based_on", "📊 {label} sentiment · based on {n} responses", { label: s.label, n: s.total_responses })));
           s.parties.forEach(function (p) {
             var row = el("div", "bd-sentiment-row");
             row.appendChild(el("span", "", p.label));
@@ -711,8 +728,8 @@
     // post_kind badge text (2026-10-17) -- exact strings per the four combinations; 'member'
     // posts get no badge at all (function returns null, caller skips appending anything).
     function postBadge(p) {
-      if (p.post_kind === "council_update") return "Council Update";
-      if (p.post_kind === "test") return p.is_demo_post ? "Demo · Test" : "Admin · Test";
+      if (p.post_kind === "council_update") return T("board.badge_council_update", "Council Update");
+      if (p.post_kind === "test") return p.is_demo_post ? T("board.badge_demo_test", "Demo · Test") : T("board.badge_admin_test", "Admin · Test");
       return null;
     }
 
@@ -724,14 +741,13 @@
     // the exact instant; this is an approximation, not a precise timestamp.
     function testRecordBlock(tr) {
       var box = el("div", "bd-test-record");
-      box.appendChild(el("div", "bd-test-record-row", "Voting window: " + ago(tr.voting_start) + " → " + ago(tr.voting_end)));
-      box.appendChild(el("div", "bd-test-record-row", "Final score " + fmt(tr.final_score)));
+      box.appendChild(el("div", "bd-test-record-row", T("board.test.voting_window", "Voting window: {start} → {end}", { start: ago(tr.voting_start), end: ago(tr.voting_end) })));
+      box.appendChild(el("div", "bd-test-record-row", T("board.test.final_score", "Final score {score}", { score: fmt(tr.final_score) })));
       box.appendChild(el("div", "bd-test-record-row", tr.reward_inr != null
-        ? ("Reward: ₹" + tr.reward_inr.toLocaleString() + " (test — not credited)")
-        : "No reward earned"));
-      box.appendChild(el("div", "bd-test-record-row",
-        "Voted by " + tr.demo_voter_count + " demo user" + (tr.demo_voter_count === 1 ? "" : "s") + " for testing purposes"));
-      box.appendChild(el("div", "bd-test-record-row", "Frozen " + ago(tr.voting_end)));
+        ? T("board.test.reward_not_credited", "Reward: ₹{inr} (test — not credited)", { inr: tr.reward_inr })
+        : T("board.test.no_reward", "No reward earned")));
+      box.appendChild(el("div", "bd-test-record-row", T("board.test.voted_by_demo", "Voted by {n} demo users for testing purposes", { n: tr.demo_voter_count })));
+      box.appendChild(el("div", "bd-test-record-row", T("board.test.frozen_ago", "Frozen {when}", { when: ago(tr.voting_end) })));
       return box;
     }
 
@@ -741,10 +757,10 @@
     function rewardBlock(p) {
       var box = el("div", "bd-test-record");
       box.appendChild(el("div", "bd-test-record-row",
-        "Voted " + fmtDate(p.created_at) + " – " + fmtDate(p.voting_end)));
+        T("board.voted_range", "Voted {start} – {end}", { start: fmtDate(p.created_at), end: fmtDate(p.voting_end) })));
       box.appendChild(el("div", "bd-test-record-row",
-        "Reward: " + p.reward.qoins.toLocaleString() + " Qoin" + (p.reward.qoins === 1 ? "" : "s")
-        + (p.reward.inr != null ? " (₹" + p.reward.inr.toLocaleString() + ")" : "")));
+        (p.reward.qoins === 1 ? T("board.reward_one", "Reward: 1 Qoin") : T("board.reward_many", "Reward: {n} Qoins", { n: N(p.reward.qoins) }))
+        + (p.reward.inr != null ? " (₹" + N(p.reward.inr) + ")" : "")));
       return box;
     }
 
@@ -790,7 +806,7 @@
       if (window.QMAvatar) head.appendChild(window.QMAvatar.render({ name: p.author, gender: p.author_gender, profile_picture_url: p.author_profile_picture_url }, 32));
       var who = el("div", "bd-preview-who");
       who.appendChild(el("b", "", p.author));
-      if (p.author_public_id) who.appendChild(el("small", "bd-preview-pid", "ID " + p.author_public_id.replace(/(\d{4})(?=\d)/g, "$1 ")));
+      if (p.author_public_id) who.appendChild(el("small", "bd-preview-pid", T("board.id_prefix", "ID") + " " + p.author_public_id.replace(/(\d{4})(?=\d)/g, "$1 ")));
       head.appendChild(who);
       head.appendChild(el("small", "bd-preview-time", ago(p.created_at)));
       b.appendChild(head);
@@ -798,12 +814,13 @@
       if (badge) b.appendChild(el("span", "bd-badge bd-badge-" + p.post_kind, badge));
       b.appendChild(el("h4", "bd-preview-title", p.title || (p.content.length > 90 ? p.content.slice(0, 90) + "…" : p.content)));
       var status = p.status === "active" ? "🗳️ " + left(p.voting_end)
-        : p.elevated_to ? "⬆️ Elevated to " + p.elevated_to : "❄️ Frozen · closed " + ago(p.voting_end);
+        : p.elevated_to ? "⬆️ " + T("board.elevated_to", "Elevated to {level}", { level: levelName(p.elevated_to) })
+        : "❄️ " + T("board.frozen_closed", "Frozen · closed {when}", { when: ago(p.voting_end) });
       var statusLine = el("div", "bd-preview-status");
       statusLine.appendChild(el("span", "", status));
-      statusLine.appendChild(el("span", "", (p.status === "active" ? "Score " : "Final score ") + fmt(p.score)));
+      statusLine.appendChild(el("span", "", (p.status === "active" ? T("board.score", "Score") : T("board.final_score", "Final score")) + " " + fmt(p.score)));
       b.appendChild(statusLine);
-      if (p.edited_at) b.appendChild(el("small", "bd-preview-edited", "edited"));
+      if (p.edited_at) b.appendChild(el("small", "bd-preview-edited", T("board.edited", "edited")));
       b.addEventListener("click", function () { openReadModal(p, v); });
       return b;
     }
@@ -840,26 +857,27 @@
       if (window.QMAvatar) readAuthorEl.appendChild(window.QMAvatar.render({ name: p.author, gender: p.author_gender, profile_picture_url: p.author_profile_picture_url }, 36));
       var who = el("div");
       who.appendChild(el("b", "", p.author));
-      if (p.author_public_id) who.appendChild(el("div", "bd-preview-pid", "ID " + p.author_public_id.replace(/(\d{4})(?=\d)/g, "$1 ")));
+      if (p.author_public_id) who.appendChild(el("div", "bd-preview-pid", T("board.id_prefix", "ID") + " " + p.author_public_id.replace(/(\d{4})(?=\d)/g, "$1 ")));
       readAuthorEl.appendChild(who);
-      readMetaEl.textContent = ago(p.created_at) + (p.edited_at ? " · edited " + ago(p.edited_at) : "");
+      readMetaEl.textContent = ago(p.created_at) + (p.edited_at ? " · " + T("board.edited_ago", "edited {when}", { when: ago(p.edited_at) }) : "");
       readTitleEl.textContent = p.title || "";
       readTitleEl.hidden = !p.title;
       readBodyEl.innerHTML = "";
       readBodyEl.appendChild(window.qmRenderBlockFormattedText(p.content));
       readVotingEl.innerHTML = "";
-      if (p.origin) readVotingEl.appendChild(el("div", "bd-origin", "⬆️ Escalated from " + p.origin.from_level + " to " + p.origin.to_level + " · final score " + fmt(p.origin.score)));
+      if (p.origin) readVotingEl.appendChild(el("div", "bd-origin", "⬆️ " + T("board.escalated_from", "Escalated from {from} to {to} · final score {score}", { from: levelName(p.origin.from_level), to: levelName(p.origin.to_level), score: fmt(p.origin.score) })));
       var meta = el("div", "bd-meta");
-      var status = p.status === "active" ? "🗳️ Voting · " + left(p.voting_end)
-        : p.elevated_to ? "⬆️ Elevated to " + p.elevated_to : "❄️ Frozen · voting closed " + ago(p.voting_end);
+      var status = p.status === "active" ? "🗳️ " + T("board.voting_left", "Voting · {left}", { left: left(p.voting_end) })
+        : p.elevated_to ? "⬆️ " + T("board.elevated_to", "Elevated to {level}", { level: levelName(p.elevated_to) })
+        : "❄️ " + T("board.frozen_voting_closed", "Frozen · voting closed {when}", { when: ago(p.voting_end) });
       meta.appendChild(el("span", "bd-status", status));
-      meta.appendChild(el("span", "bd-score", (p.status === "active" ? "Score " : "Final score ") + fmt(p.score)));
+      meta.appendChild(el("span", "bd-score", (p.status === "active" ? T("board.score", "Score") : T("board.final_score", "Final score")) + " " + fmt(p.score)));
       readVotingEl.appendChild(meta);
       var bar = el("div", "bd-bar"), fill = el("i"); fill.style.width = Math.max(0, Math.min(100, Math.round(100 * p.score / p.threshold))) + "%";
       bar.appendChild(fill); readVotingEl.appendChild(bar);
       if (p.test_record) readVotingEl.appendChild(testRecordBlock(p.test_record));
       else if (p.reward) readVotingEl.appendChild(rewardBlock(p));
-      else if (p.status !== "active") readVotingEl.appendChild(el("div", "bd-meta-timeline", "Voted " + fmtDate(p.created_at) + " – " + fmtDate(p.voting_end)));
+      else if (p.status !== "active") readVotingEl.appendChild(el("div", "bd-meta-timeline", T("board.voted_range", "Voted {start} – {end}", { start: fmtDate(p.created_at), end: fmtDate(p.voting_end) })));
       if (p.can_vote) {
         var votes = el("div", "bd-votes");
         [[1, "👍 +1"], [0, "➖ 0"], [-1, "👎 −1"]].forEach(function (x) {
@@ -874,19 +892,19 @@
         // Clarifies why no vote buttons show here -- can_vote already (correctly, unchanged)
         // excludes the post's own author; this just makes that visible instead of silent, since a
         // blank space where the vote buttons would be reads as broken rather than as a rule.
-        readVotingEl.appendChild(el("p", "bd-note", "You can't vote on your own post."));
+        readVotingEl.appendChild(el("p", "bd-note", T("board.no_self_vote", "You can't vote on your own post.")));
       }
       readCommentsEl.innerHTML = "";
       if (!p.can_vote) {
         var cm = el("div", "bd-comments");
-        cm.appendChild(el("small", "", p.comments.length ? p.comments.length + " comment" + (p.comments.length === 1 ? "" : "s") : "No comments yet"));
+        cm.appendChild(el("small", "", p.comments.length ? (p.comments.length === 1 ? T("board.comments_one", "1 comment") : T("board.comments_many", "{n} comments", { n: N(p.comments.length) })) : T("board.no_comments", "No comments yet")));
         p.comments.forEach(function (c) {
           var r = el("div", "bd-comment");
           if (window.QMAvatar) r.appendChild(window.QMAvatar.render({ name: c.who, gender: c.gender, profile_picture_url: c.profile_picture_url }, 22));
           r.appendChild(el("b", "", c.who)); r.appendChild(el("span", "", " " + c.text)); cm.appendChild(r);
         });
-        var f = el("form", "bd-cform"), i = el("input"); i.type = "text"; i.maxLength = 500; i.placeholder = "Write a comment…"; i.required = true;
-        var go = el("button", "", "Send"); go.type = "submit"; f.appendChild(i); f.appendChild(go);
+        var f = el("form", "bd-cform"), i = el("input"); i.type = "text"; i.maxLength = 500; i.placeholder = T("board.comment_placeholder", "Write a comment…"); i.required = true;
+        var go = el("button", "", T("board.send", "Send")); go.type = "submit"; f.appendChild(i); f.appendChild(go);
         f.addEventListener("submit", function (e) {
           e.preventDefault();
           api("/api/board/comment", { post_id: p.id, text: i.value }).then(function () { closeReadModal(); load(); }).catch(function (er) { alert(er.message); });
@@ -903,18 +921,18 @@
         readActionsEl.hidden = true;
         readEditBox.hidden = false;
         readEditTitleInput.value = p.title || "";
-        if (!readEditor) readEditor = window.QMBoardEditor.create(document.getElementById("bd-read-edit-editor"), { placeholder: "Edit your post…" });
+        if (!readEditor) readEditor = window.QMBoardEditor.create(document.getElementById("bd-read-edit-editor"), { placeholder: T("board.edit_placeholder", "Edit your post…") });
         readEditor.setMarkup(p.content);
       };
       readCancelBtn.onclick = function () { renderReadView(p); };
       readSaveBtn.onclick = function () {
-        if (!readEditor || readEditor.isEmpty()) { alert("Write something to post"); return; }
+        if (!readEditor || readEditor.isEmpty()) { alert(T("board.write_something", "Write something to post")); return; }
         api("/api/board/" + p.id + "/edit", { title: readEditTitleInput.value, content: readEditor.getMarkup() })
           .then(function () { closeReadModal(); load(); })
           .catch(function (e) { alert(e.message); });
       };
       readDeleteBtn.onclick = function () {
-        if (!window.confirm("Delete this post? This cannot be undone.")) return;
+        if (!window.confirm(T("board.delete_confirm", "Delete this post? This cannot be undone."))) return;
         api("/api/board/" + p.id + "/delete", {}).then(function () { closeReadModal(); load(); }).catch(function (e) { alert(e.message); });
       };
     }
@@ -935,18 +953,18 @@
     var composeEditor = null; // one lazily-created Quill instance, reused for every board's compose modal
 
     function openComposeModal(v, lvl, reload) {
-      composeModalTitle.textContent = v.can_post ? "Share something with your village" : "Write your post";
+      composeModalTitle.textContent = v.can_post ? T("board.compose.share_title", "Share something with your village") : T("board.compose.write_title", "Write your post");
       composeTitleInput.value = "";
-      if (!composeEditor) composeEditor = window.QMBoardEditor.create(document.getElementById("bd-compose-editor"), { placeholder: "Write your post…" });
+      if (!composeEditor) composeEditor = window.QMBoardEditor.create(document.getElementById("bd-compose-editor"), { placeholder: T("board.compose.placeholder", "Write your post…") });
       else composeEditor.clear();
       composeTestToggleBox.hidden = !v.is_admin;
       composeTestCheckbox.checked = false;
-      composeSubmitBtn.textContent = v.can_post ? "Post" : "Post · " + priceLine(v);
+      composeSubmitBtn.textContent = v.can_post ? T("board.compose.post", "Post") : T("board.compose.post", "Post") + " · " + priceLine(v);
       composeModal.hidden = false;
       composeForm.onsubmit = function (e) {
         e.preventDefault();
-        if (composeEditor.isEmpty()) { alert("Write something to post"); return; }
-        if (v.can_pay_post && !window.confirm(priceLine(v) + " — from your wallet. Continue?")) return;
+        if (composeEditor.isEmpty()) { alert(T("board.write_something", "Write something to post")); return; }
+        if (v.can_pay_post && !window.confirm(T("board.compose.wallet_confirm", "{price} — from your wallet. Continue?", { price: priceLine(v) }))) return;
         var postBody = { title: composeTitleInput.value, content: composeEditor.getMarkup(), level: lvl };
         if (composeTestCheckbox.checked) postBody.is_test = true;
         api("/api/board/post", postBody).then(function () { composeModal.hidden = true; reload(); }).catch(function (er) { alert(er.message); });
@@ -961,11 +979,13 @@
 
     function load() {
       return api("/api/board/" + level).then(render).catch(function (e) {
-        titleEl.textContent = "Collective Board"; subEl.textContent = ""; feed.innerHTML = ""; feed.appendChild(el("p", "bd-empty", e.message)); composeBar.hidden = true;
+        titleEl.textContent = T("board.title", "Collective Board"); subEl.textContent = ""; feed.innerHTML = ""; feed.appendChild(el("p", "bd-empty", e.message)); composeBar.hidden = true;
       });
     }
     composeOpenBtn.addEventListener("click", function () { if (lastView) openComposeModal(lastView, level, load); });
     toggle.addEventListener("click", function () { view = view === "live" ? "frozen" : "live"; if (lastView) render(lastView); feed.scrollTop = 0; });
+    // Live language switch: redraw this board's feed from the cached view (no refetch).
+    document.addEventListener("qm-lang", function () { if (lastView) render(lastView); });
     self.setLevel = function (l) { view = "live"; level = l; root.setAttribute("data-level", l); return load(); };
     self.load = load;
     return self;
@@ -1012,10 +1032,10 @@
         var li = el("li", "qm-announce-item");
         if (a.title) li.appendChild(el("b", "", a.title));
         li.appendChild(el("p", "", a.body));
-        li.appendChild(el("small", "", (a.author_name || "Council") + " · " + ago(a.created_at)));
+        li.appendChild(el("small", "", (a.author_name || T("board.council", "Council")) + " · " + ago(a.created_at)));
         listEl.appendChild(li);
       });
-    }).catch(function () { emptyEl.hidden = false; emptyEl.textContent = "Could not load announcements right now."; });
+    }).catch(function () { emptyEl.hidden = false; emptyEl.textContent = T("board.announce_load_failed", "Could not load announcements right now."); });
   }
 
   // ---- Item 9: Citizen Report (FIR) -- choice popup, submit modal, shared detail/reply modal ----
@@ -1064,17 +1084,17 @@
   function openReportDetail(reportId) {
     currentReportId = reportId;
     reportDetailModal.hidden = false;
-    reportDetailMeta.textContent = "Loading…";
+    reportDetailMeta.textContent = T("board.loading", "Loading…");
     reportDetailBody.textContent = "";
     reportDetailTimeline.innerHTML = "";
     reportDetailReply.hidden = true;
     api("/api/reports/" + reportId).then(renderReportDetail).catch(function (er) {
-      reportDetailMeta.textContent = "Could not load this report: " + er.message;
+      reportDetailMeta.textContent = T("board.report.load_failed", "Could not load this report: {error}", { error: er.message });
     });
   }
 
   function renderReportDetail(d) {
-    reportDetailMeta.textContent = (d.anonymous ? "Anonymous Citizen" : d.author_name) + " · " + d.status + " · holder: " + d.current_holder_level + " · SLA " + left(d.sla_deadline);
+    reportDetailMeta.textContent = (d.anonymous ? T("board.report.anonymous", "Anonymous Citizen") : d.author_name) + " · " + d.status + " · " + T("board.report.holder", "holder: {level}", { level: levelName(d.current_holder_level) }) + " · " + T("board.report.sla", "SLA {left}", { left: left(d.sla_deadline) });
     reportDetailBody.textContent = d.body;
     reportDetailTimeline.innerHTML = "";
     d.updates.forEach(function (u) {
@@ -1098,7 +1118,7 @@
       var type = reportReplyType.value;
       var newDeadline = document.getElementById("report-reply-deadline").value;
       if (type === "needs_time" && !newDeadline) {
-        reportReplyError.textContent = "Please choose a new deadline"; reportReplyError.hidden = false; return;
+        reportReplyError.textContent = T("board.report.choose_deadline", "Please choose a new deadline"); reportReplyError.hidden = false; return;
       }
       api("/api/reports/" + currentReportId + "/update", {
         update_type: type, message: document.getElementById("report-reply-message").value.trim(),
@@ -1121,12 +1141,13 @@
     var root = document.getElementById(cfg[0] + "-board"); if (!root) return;
     var b = Board(root), tabs = document.getElementById(cfg[1]), panel = document.getElementById(cfg[2]);
     boardInstances.push(b);
-    var CHILD = { earth: "Continents", continent: "Countries", country: "Zones", zone: "States", state: "Districts", district: "Tehsils", tehsil: "Villages" };
+    var CHILD = { earth: "continent", continent: "country", country: "zone", zone: "state", state: "district", district: "tehsil", tehsil: "village" };
+    var CHILD_EN = { continent: "Continents", country: "Countries", zone: "Zones", state: "States", district: "Districts", tehsil: "Tehsils", village: "Villages" };
     var heading = document.getElementById(cfg[0] === "bd-public" ? "public-places-h" : "global-places-h"), tree = panel.querySelector(".qm-explorer-tree");
     var sgBox = document.getElementById("subgroups-box");
     function applyLevel(l) {
       var village = l === "village";
-      if (heading) { heading.textContent = CHILD[l] || ""; heading.hidden = village; }
+      if (heading) { heading.textContent = CHILD[l] ? T("search.levels." + CHILD[l], CHILD_EN[CHILD[l]]) : ""; heading.hidden = village; }
       tree.hidden = village;
       Array.prototype.forEach.call(panel.querySelectorAll(".qm-explorer-note"), function (n) { n.hidden = village; });
       if (sgBox && cfg[0] === "bd-public") sgBox.hidden = !village;
@@ -1134,13 +1155,14 @@
       // "groups" below that level) -- Village keeps "Local Areas" (places within the village);
       // Tehsil and up (Tehsil/District/State/Zone/Country/Continent/Earth) reads "Sub-Groups"
       // (the places one level down, nested inside this one). Same button/drawer, label only.
-      var groupsLabel = village ? "Local Areas" : "Sub-Groups";
+      var groupsLabel = village ? T("dash.chat.local_areas", "Local Areas") : T("board.sub_groups", "Sub-Groups");
       var groupsBtnLabel = root.querySelector(".bd-groups-label");
       if (groupsBtnLabel) groupsBtnLabel.textContent = groupsLabel;
       var drGroupsLabel = panel.querySelector(".dr-groups-label");
       if (drGroupsLabel) drGroupsLabel.textContent = groupsLabel;
     }
     applyLevel(root.getAttribute("data-level"));
+    document.addEventListener("qm-lang", function () { applyLevel(root.getAttribute("data-level")); });
     if (tabs) tabs.addEventListener("click", function (e) {
       var t = e.target.closest("[data-root]"); if (t && !t.disabled) { applyLevel(t.getAttribute("data-root")); b.setLevel(t.getAttribute("data-root")); }
     });
@@ -1164,7 +1186,7 @@
         box.hidden = root.getAttribute("data-level") !== "village"; list.innerHTML = ""; empty.hidden = d.groups.length > 0; createForm.hidden = !d.is_admin;
         d.groups.forEach(function (g) {
           var li = el("li", "sg-item"), row = el("div", "sg-row"), left_ = el("div");
-          left_.appendChild(el("b", "", g.name)); left_.appendChild(el("small", "", g.members + " member" + (g.members === 1 ? "" : "s") + (g.description ? " · " + g.description : "")));
+          left_.appendChild(el("b", "", g.name)); left_.appendChild(el("small", "", (g.members === 1 ? T("board.members_one", "1 member") : T("board.members_many", "{n} members", { n: N(g.members) })) + (g.description ? " · " + g.description : "")));
           row.appendChild(left_);
           var btn = el("button", "sg-btn"); btn.type = "button";
           // Universal Inbox pass (2026-11-25): "Open chat" now goes straight to the dashboard's
@@ -1172,13 +1194,13 @@
           // own comment above. The name is passed through as a fallback title for the one real
           // edge case that needs it: an admin opening a channel they hold no approved
           // subgroup_members row in, which chat_core.list_my_conversations() won't have listed.
-          if (g.my_status === "approved" || d.is_admin) { btn.textContent = "Open chat"; btn.addEventListener("click", function () { setDrawer(false); window.QMOpenHomeChat("sub", g.id, g.name); }); }
-          else if (g.my_status === "pending") { btn.textContent = "Requested"; btn.disabled = true; }
-          else { btn.textContent = "Ask to join"; btn.addEventListener("click", function () { api("/api/subgroups/" + g.id + "/join", {}).then(loadSubgroups).catch(function (e) { alert(e.message); }); }); }
+          if (g.my_status === "approved" || d.is_admin) { btn.textContent = T("board.sg.open_chat", "Open chat"); btn.addEventListener("click", function () { setDrawer(false); window.QMOpenHomeChat("sub", g.id, g.name); }); }
+          else if (g.my_status === "pending") { btn.textContent = T("board.sg.requested", "Requested"); btn.disabled = true; }
+          else { btn.textContent = T("board.sg.ask_to_join", "Ask to join"); btn.addEventListener("click", function () { api("/api/subgroups/" + g.id + "/join", {}).then(loadSubgroups).catch(function (e) { alert(e.message); }); }); }
           row.appendChild(btn); li.appendChild(row);
           (g.pending || []).forEach(function (p) {
-            var pr = el("div", "sg-pending"), r = el("div", "sg-row"); r.appendChild(el("span", "", p.name + " wants to join"));
-            var ok = el("button", "sg-btn", "Approve"), no = el("button", "sg-btn", "Decline"); ok.type = no.type = "button";
+            var pr = el("div", "sg-pending"), r = el("div", "sg-row"); r.appendChild(el("span", "", T("board.sg.wants_to_join", "{name} wants to join", { name: p.name })));
+            var ok = el("button", "sg-btn", T("dash.access.approve", "Approve")), no = el("button", "sg-btn", T("board.decline", "Decline")); ok.type = no.type = "button";
             ok.addEventListener("click", function () { api("/api/subgroups/" + g.id + "/decide", { user_id: p.user_id, approve: true }).then(loadSubgroups); });
             no.addEventListener("click", function () { api("/api/subgroups/" + g.id + "/decide", { user_id: p.user_id, approve: false }).then(loadSubgroups); });
             r.appendChild(ok); r.appendChild(no); pr.appendChild(r); li.appendChild(pr);

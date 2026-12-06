@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Qumanity — Dashboard</title>
+  <title data-i18n="dash.page.qumanity_dashboard">Qumanity — Dashboard</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
   <link rel="stylesheet" href="{{ url_for('static', filename='css/register.css') }}" />
   <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}" />
@@ -57,7 +57,7 @@
       </a>
       <div class="qm-dash-brand-id">
         <span class="qm-dash-brand-name">{{ profile.name }}</span>
-        <button type="button" class="qm-dash-brand-pid" id="qm-dash-brand-pid" title="Click to copy your Public ID" aria-label="Copy your Public ID">
+        <button data-i18n-attr="title:dash.page.click_to_copy_your_public|aria-label:dash.page.copy_your_public_id" type="button" class="qm-dash-brand-pid" id="qm-dash-brand-pid" title="Click to copy your Public ID" aria-label="Copy your Public ID">
           <span id="qm-dash-brand-pid-text">…</span>
           <span class="qm-dash-brand-copy-icon" aria-hidden="true">⧉</span>
         </button>
@@ -79,29 +79,29 @@
         {% if is_staff %}
         <!-- 2026-12-03 (Back Office, plan step 5): opens /office for every staff role (Mentor,
              Nayak/Nayika, Manager, Agent). The Location Explorer is a Back Office tool (2026-12-04). -->
-        <a class="qm-btn qm-btn-ghost qm-admin-header-btn" id="qm-office-link" href="{{ url_for('office_page') }}" title="Back Office">Admin</a>
+        <a data-i18n="dash.page.admin" data-i18n-attr="title:dash.page.back_office" class="qm-btn qm-btn-ghost qm-admin-header-btn" id="qm-office-link" href="{{ url_for('office_page') }}" title="Back Office">Admin</a>
         {% endif %}
         <!-- Universal search (2026-12-04, Search plan step 3): places and people. static/js/search.js
              builds the dropdown (a full-screen sheet on a phone) and the person profile sheet. -->
-        <button type="button" class="dq-dot dq-dot-icon" id="qs-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="qs-panel" aria-label="Search places and people" title="Search places and people (/)">
+        <button data-i18n-attr="title:dash.page.search_places_and_people|aria-label:dash.page.search_places_and_people_2" type="button" class="dq-dot dq-dot-icon" id="qs-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="qs-panel" aria-label="Search places and people" title="Search places and people (/)">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
         </button>
         {% with picker_btn_class="dq-dot dq-dot-lang", picker_show_current=true %}{% include "partials/_lang_picker.html" %}{% endwith %}
         <div class="dq-pop" id="notif-wrap">
-          <button type="button" class="dq-dot dq-dot-icon" id="notif-btn" aria-haspopup="true" aria-expanded="false" aria-label="Notifications" title="New messages and requests">
+          <button data-i18n-attr="title:dash.notif_wrap.new_messages_and_requests|aria-label:dash.notif_wrap.notifications" type="button" class="dq-dot dq-dot-icon" id="notif-btn" aria-haspopup="true" aria-expanded="false" aria-label="Notifications" title="New messages and requests">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 00-6 6v3.5L4 16h16l-2-3.5V9a6 6 0 00-6-6z"/><path d="M9.5 19a2.5 2.5 0 005 0"/></svg>
             <span class="dq-badge" id="notif-badge" hidden>0</span>
           </button>
           <div class="dq-menu qm-notif-dropdown" id="notif-menu" hidden>
             <div class="qm-notif-section">
-              <p class="qm-notif-section-title">Announcements</p>
+              <p data-i18n="dash.notif_menu.announcements" class="qm-notif-section-title">Announcements</p>
               <ul class="qm-announce-dropdown" id="notif-announce-list"></ul>
-              <button type="button" class="qm-btn qm-btn-ghost qm-notif-viewall" id="notif-announce-viewall">View all</button>
+              <button data-i18n="dash.notif_menu.view_all" type="button" class="qm-btn qm-btn-ghost qm-notif-viewall" id="notif-announce-viewall">View all</button>
             </div>
             <div class="qm-notif-section">
-              <p class="qm-notif-section-title">Notifications</p>
+              <p data-i18n="dash.notif_wrap.notifications" class="qm-notif-section-title">Notifications</p>
               <ul class="qm-announce-dropdown" id="notif-personal-list"></ul>
-              <button type="button" class="qm-btn qm-btn-ghost qm-notif-viewall" id="notif-personal-viewall">View all</button>
+              <button data-i18n="dash.notif_menu.view_all" type="button" class="qm-btn qm-btn-ghost qm-notif-viewall" id="notif-personal-viewall">View all</button>
             </div>
             <!-- The Approver View (Chat-as-Dashboard Phase 2 Step 3, 2026-11-24): hidden outright
                  (not just empty) for anyone with zero decision authority anywhere -- see
@@ -109,7 +109,7 @@
                  GET /api/chat/temporary-access/pending returns at least one row. A council member
                  or the Founder only ever sees requests they can ACTUALLY decide right now. -->
             <div class="qm-notif-section" id="notif-access-requests-section" hidden>
-              <p class="qm-notif-section-title">🔑 Access Requests</p>
+              <p data-i18n="dash.notif_access_requests_se.access_requests" class="qm-notif-section-title">🔑 Access Requests</p>
               <ul class="qm-announce-dropdown" id="notif-access-requests-list"></ul>
             </div>
           </div>
@@ -123,7 +123,7 @@
              Clicking it still opens #timebox-modal for the full panchang/sky detail, exactly as
              the old icon did -- dash_extras.js's render() keeps filling that modal body, just
              ALSO now fills these inline spans on load rather than only once the modal is opened. -->
-        <button type="button" class="qm-timebox-box" id="timebox-btn" aria-label="Time, weather and Vedic calendar — click for more detail" title="Time · weather · Vedic calendar — click for more detail">
+        <button data-i18n-attr="title:dash.page.time_weather_vedic_calendar_click|aria-label:dash.page.time_weather_and_vedic_calendar" type="button" class="qm-timebox-box" id="timebox-btn" aria-label="Time, weather and Vedic calendar — click for more detail" title="Time · weather · Vedic calendar — click for more detail">
           <span class="tb-inline-date" id="tb-inline-date">—</span>
           <span class="tb-inline-time" id="tb-inline-time">—</span>
           <span class="tb-inline-sun" id="tb-inline-sun">☉ —</span>
@@ -155,14 +155,14 @@
          (#qm-home-overlay-backdrop, just after .qm-dash-shell closes below) and the close button
          just below both dismissing it -- no other call site needed to change. -->
     <section class="qm-dash-panel qm-chat-dash-shell" id="qm-dash-home" hidden>
-      <button type="button" class="qm-home-overlay-close" id="qm-home-overlay-close" aria-label="Close">✕</button>
+      <button data-i18n-attr="aria-label:dash.qm_dash_home.close" type="button" class="qm-home-overlay-close" id="qm-home-overlay-close" aria-label="Close">✕</button>
       <section class="qm-chat-list-pane">
         <div class="qm-chat-list-header">
-          <h1>Chat</h1>
+          <h1 data-i18n="dash.qm_dash_home.chat">Chat</h1>
           <div class="qm-chat-filter-tabs" role="tablist">
-            <button type="button" class="qm-chat-filter-tab is-active" data-filter="all" role="tab" aria-selected="true">All</button>
-            <button type="button" class="qm-chat-filter-tab" data-filter="unread" role="tab" aria-selected="false">Unread</button>
-            <button type="button" class="qm-chat-filter-tab" data-filter="mentions" role="tab" aria-selected="false">Mentions</button>
+            <button data-i18n="dash.qm_dash_home.all" type="button" class="qm-chat-filter-tab is-active" data-filter="all" role="tab" aria-selected="true">All</button>
+            <button data-i18n="dash.qm_dash_home.unread" type="button" class="qm-chat-filter-tab" data-filter="unread" role="tab" aria-selected="false">Unread</button>
+            <button data-i18n="dash.qm_dash_home.mentions" type="button" class="qm-chat-filter-tab" data-filter="mentions" role="tab" aria-selected="false">Mentions</button>
           </div>
           <!-- Chat-type filter (2026-11-25, Universal Inbox pass): a second, independent row from
                the read-status one above -- see dashboard.js's matchesChatTypeFilter(). "Groups"
@@ -171,33 +171,33 @@
                two filters (and two sections, see renderChatList()) from one combined "Councils"
                bucket a day earlier, now that both are real, separately-filterable kinds. -->
           <div class="qm-chat-filter-tabs qm-chat-type-filter-tabs" role="tablist">
-            <button type="button" class="qm-chat-type-filter-tab is-active" data-type-filter="all" role="tab" aria-selected="true">All</button>
-            <button type="button" class="qm-chat-type-filter-tab" data-type-filter="private" role="tab" aria-selected="false">Private</button>
-            <button type="button" class="qm-chat-type-filter-tab" data-type-filter="groups" role="tab" aria-selected="false">Groups</button>
-            <button type="button" class="qm-chat-type-filter-tab" data-type-filter="areas" role="tab" aria-selected="false">Areas</button>
-            <button type="button" class="qm-chat-type-filter-tab" data-type-filter="councils" role="tab" aria-selected="false">Councils</button>
+            <button data-i18n="dash.qm_dash_home.all" type="button" class="qm-chat-type-filter-tab is-active" data-type-filter="all" role="tab" aria-selected="true">All</button>
+            <button data-i18n="dash.qm_dash_home.private" type="button" class="qm-chat-type-filter-tab" data-type-filter="private" role="tab" aria-selected="false">Private</button>
+            <button data-i18n="dash.qm_dash_home.groups" type="button" class="qm-chat-type-filter-tab" data-type-filter="groups" role="tab" aria-selected="false">Groups</button>
+            <button data-i18n="dash.qm_dash_home.areas" type="button" class="qm-chat-type-filter-tab" data-type-filter="areas" role="tab" aria-selected="false">Areas</button>
+            <button data-i18n="dash.qm_dash_home.councils" type="button" class="qm-chat-type-filter-tab" data-type-filter="councils" role="tab" aria-selected="false">Councils</button>
             <!-- Economic Engine, Member UI Task 2 (2026-11-25): Cases are fetched separately
                  (GET /api/cases/my-cases, chat_core.list_my_conversations() is untouched) and
                  merged into chatState.conversations client-side -- see dashboard.js's
                  loadConversations(). kind:'case' is a 6th kind, not folded into "Councils": a
                  Case is a status-driven object (the TID Comments log), not a Governance Channel. -->
-            <button type="button" class="qm-chat-type-filter-tab" data-type-filter="cases" role="tab" aria-selected="false">Cases</button>
+            <button data-i18n="dash.qm_dash_home.cases" type="button" class="qm-chat-type-filter-tab" data-type-filter="cases" role="tab" aria-selected="false">Cases</button>
           </div>
         </div>
         <div class="qm-chat-list" id="qm-chat-list">
-          <p class="qm-chat-empty">Loading…</p>
+          <p data-i18n="dash.qm_chat_list.loading" class="qm-chat-empty">Loading…</p>
         </div>
         <!-- Hidden chats (2026-11-25): hiding a row (the ✕ on hover, buildChatRow()) only ever
              sets a per-user display flag -- see chat_core.set_conversation_hidden()'s own
              docstring for why it never touches membership. This toggle switches the list between
              the normal view and a review-only view of just the hidden rows, each with a Restore
              action instead of ✕ -- see dashboard.js's renderChatList(). -->
-        <button type="button" class="qm-chat-list-hidden-toggle" id="qm-chat-hidden-toggle">Show Hidden Chats</button>
+        <button data-i18n="dash.qm_dash_home.show_hidden_chats" type="button" class="qm-chat-list-hidden-toggle" id="qm-chat-hidden-toggle">Show Hidden Chats</button>
       </section>
 
       <section class="qm-chat-feed">
         <div class="qm-chat-feed-empty" id="qm-chat-feed-empty">
-          <p>Select a conversation from the list.</p>
+          <p data-i18n="dash.qm_chat_feed_empty.select_a_conversation_from_the">Select a conversation from the list.</p>
         </div>
         <div class="qm-chat-feed-active" id="qm-chat-feed-active" hidden>
           <header class="qm-chat-feed-header">
@@ -213,8 +213,8 @@
                  foreign location anyway); every real vote/post/comment/rating gate elsewhere is
                  already refused server-side by residency regardless, see chat_core.py's own
                  module docstring. -->
-            <span class="qm-temp-badge" id="qm-chat-feed-temp-badge" hidden>🔸 Temporary Member</span>
-            <button type="button" class="qm-chat-members-btn" id="qm-chat-members-btn" title="Members" aria-label="Members">
+            <span data-i18n="dash.qm_chat_feed_active.temporary_member" class="qm-temp-badge" id="qm-chat-feed-temp-badge" hidden>🔸 Temporary Member</span>
+            <button data-i18n-attr="title:dash.qm_chat_feed_active.members|aria-label:dash.qm_chat_feed_active.members" type="button" class="qm-chat-members-btn" id="qm-chat-members-btn" title="Members" aria-label="Members">
               👥 <span id="qm-chat-members-count"></span>
             </button>
           </header>
@@ -223,12 +223,12 @@
                kind:'case'. "Pay to Escrow" only appears while the Case is 'pending_payment'. -->
           <div class="qm-case-status-bar" id="qm-case-status-bar" hidden>
             <span id="qm-case-status-text"></span>
-            <button type="button" class="qm-btn qm-btn-primary" id="qm-case-pay-btn" hidden>💰 Pay to Escrow</button>
+            <button data-i18n="dash.qm_case_status_bar.pay_to_escrow" type="button" class="qm-btn qm-btn-primary" id="qm-case-pay-btn" hidden>💰 Pay to Escrow</button>
           </div>
           <div class="qm-chat-messages" id="qm-chat-messages"></div>
           <form class="qm-chat-composer" id="qm-chat-composer">
-            <input type="text" id="qm-chat-input" placeholder="Write a message…" maxlength="1000" autocomplete="off" />
-            <button type="submit" class="qm-btn qm-btn-primary">Send</button>
+            <input data-i18n-attr="placeholder:dash.qm_chat_composer.write_a_message" type="text" id="qm-chat-input" placeholder="Write a message…" maxlength="1000" autocomplete="off" />
+            <button data-i18n="dash.qm_chat_composer.send" type="submit" class="qm-btn qm-btn-primary">Send</button>
           </form>
         </div>
       </section>
@@ -241,23 +241,23 @@
                {% if profile.has_profile_picture %}style="background-image:url('/api/users/{{ session.user_id }}/profile-picture?v={{ profile.profile_picture_updated_at }}')"{% endif %}>
             <span id="pv-avatar-initial" {% if profile.has_profile_picture %}hidden{% endif %}>{{ profile.name[:1] }}</span>
           </div>
-          <button type="button" class="pv-avatar-upload-btn" id="pv-avatar-upload-btn" title="Change profile picture">📷</button>
+          <button data-i18n-attr="title:dash.qm_dash_private.change_profile_picture" type="button" class="pv-avatar-upload-btn" id="pv-avatar-upload-btn" title="Change profile picture">📷</button>
           <input type="file" id="pv-avatar-input" accept="image/png,image/jpeg,image/webp" hidden />
           <small class="pv-avatar-error" id="pv-avatar-error" hidden></small>
         </div>
         <div class="pv-hero-main">
           <h2 class="pv-name">{{ profile.name }}</h2>
           <div class="pv-chips">
-            <span class="pv-chip">{{ profile.gender | capitalize }}</span>
-            <span class="pv-chip">{{ profile.age_years }} · {{ profile.age_category }}</span>
-            <span class="pv-chip pv-chip-zodiac">✨ {{ profile.sun_sign }} · {{ profile.sun_element }}</span>
-            <span class="pv-chip pv-chip-lang">🗣️ {{ profile.mother_tongue }}</span>
+            <span class="pv-chip" data-i18n="dash.gender.{{ profile.gender }}">{{ {"male": "Male", "female": "Female", "both": "Third gender"}.get(profile.gender, profile.gender | capitalize) }}</span>
+            <span class="pv-chip"><span data-i18n-num="{{ profile.age_years }}">{{ profile.age_years }}</span> · <span data-i18n="dash.age_category.{{ profile.age_code | lower }}">{{ profile.age_category }}</span></span>
+            <span class="pv-chip pv-chip-zodiac">✨ {% if profile.sun_sign %}<span data-i18n="zodiac.sign.{{ profile.sun_sign | lower }}">{{ profile.sun_sign }}</span> · <span data-i18n="zodiac.element.{{ profile.sun_element | lower }}">{{ profile.sun_element }}</span>{% else %}—{% endif %}</span>
+            <span class="pv-chip pv-chip-lang" title="{{ profile.mother_tongue }}">🗣️ {{ profile.mother_tongue_native }}</span>
           </div>
         </div>
         <div class="pv-hero-actions">
           <button class="qm-btn qm-btn-primary" id="kundali-btn" type="button">🪐 <span data-i18n="kundali">Kundali</span></button>
           <button class="qm-btn qm-btn-ghost" id="edit-profile-btn" type="button">✏️ <span data-i18n="edit_profile">Edit Profile</span></button>
-          <button class="qm-btn qm-btn-ghost" id="tutorial-replay-btn" type="button" title="Replay the guided tour">🎓 Tutorial</button>
+          <button data-i18n="dash.qm_dash_private.tutorial" data-i18n-attr="title:dash.qm_dash_private.replay_the_guided_tour" class="qm-btn qm-btn-ghost" id="tutorial-replay-btn" type="button" title="Replay the guided tour">🎓 Tutorial</button>
         </div>
       </div>
 
@@ -265,34 +265,34 @@
         <article class="pv-card" id="pv-identity-card">
           <h3><span class="pv-ico">🆔</span> <span data-i18n="identity">Identity</span></h3>
           <div class="pv-field"><label data-i18n="private_id_label">Private ID (9 digits)</label>
-            <div class="pv-secret"><code id="private-code">•••••••••</code><button type="button" class="sg-btn" id="private-code-btn">Show</button></div>
-            <small class="pv-hint pv-hintline">Keep it private — it is your sign-in ID.</small></div>
+            <div class="pv-secret"><code id="private-code">•••••••••</code><button data-i18n="dash.pv_identity_card.show" type="button" class="sg-btn" id="private-code-btn">Show</button></div>
+            <small data-i18n="dash.pv_identity_card.keep_it_private_it_is" class="pv-hint pv-hintline">Keep it private — it is your sign-in ID.</small></div>
           <div class="pv-field"><label data-i18n="account_id">Account ID</label><code>{{ profile.account_id }}</code></div>
-          <div class="pv-field"><label>🔎 Public ID <small class="pv-hint">safe to share</small></label><code id="pv-search-code">…</code>
-            <small class="pv-hintline">Others can find you with this 12-digit ID. It is the same number printed on your Q-Card and never changes.</small></div>
+          <div class="pv-field"><label data-i18n-html="dash.pv_identity_card.public_id_safe_to_share">🔎 Public ID <small class="pv-hint">safe to share</small></label><code id="pv-search-code">…</code>
+            <small data-i18n="dash.pv_identity_card.others_can_find_you_with" class="pv-hintline">Others can find you with this 12-digit ID. It is the same number printed on your Q-Card and never changes.</small></div>
           <div class="pv-mini" style="margin-top:8px;">
-            <div><label data-i18n="dob">Date of birth</label><b>{{ profile.dob }}</b><small>{{ profile.tob }}</small></div>
+            <div><label data-i18n="dob">Date of birth</label><b data-i18n-date="{{ profile.dob }}">{{ profile.dob }}</b><small>{{ profile.tob }}</small></div>
             <div><label data-i18n="email">Email</label><b>{{ profile.email or "—" }}</b></div>
             <div><label data-i18n="phone">Phone</label><b>{{ profile.phone or "—" }}</b></div>
           </div>
-          <button type="button" class="sg-btn" id="account-history-btn" style="margin-top:6px;">Past Account IDs →</button>
+          <button data-i18n="dash.pv_identity_card.past_account_ids" type="button" class="sg-btn" id="account-history-btn" style="margin-top:6px;">Past Account IDs →</button>
           <div id="account-history-box" hidden></div>
         </article>
 
         <article class="pv-card" id="qm-qmail-card">
-          <h3><span class="pv-ico">✉️</span> Qmail <small class="pv-hint">internal messaging only — not a real inbox; nothing from outside Qumanity reaches this address</small></h3>
+          <h3><span class="pv-ico">✉️</span> <span data-i18n="dash.qm_qmail_card.qmail">Qmail</span> <small data-i18n="dash.qm_qmail_card.internal_messaging_only_not_a" class="pv-hint">internal messaging only — not a real inbox; nothing from outside Qumanity reaches this address</small></h3>
           <div id="qm-qmail-inactive">
-            <p class="pv-hint pv-hintline">Choose a username (8–15 characters: letters, numbers, dots, underscores or hyphens) to activate your Qumanity address.</p>
+            <p data-i18n="dash.qm_qmail_inactive.choose_a_username_8_15" class="pv-hint pv-hintline">Choose a username (8–15 characters: letters, numbers, dots, underscores or hyphens) to activate your Qumanity address.</p>
             <div class="pv-field">
-              <label for="qm-qmail-username-input">Username</label>
-              <input type="text" id="qm-qmail-username-input" maxlength="15" placeholder="e.g. rohit.delhi" />
+              <label data-i18n="dash.qm_qmail_inactive.username" for="qm-qmail-username-input">Username</label>
+              <input data-i18n-attr="placeholder:dash.qm_qmail_inactive.e_g_rohit_delhi" type="text" id="qm-qmail-username-input" maxlength="15" placeholder="e.g. rohit.delhi" />
             </div>
-            <button type="button" class="sg-btn" id="qm-qmail-activate-btn">Activate Qmail</button>
+            <button data-i18n="dash.qm_qmail_inactive.activate_qmail" type="button" class="sg-btn" id="qm-qmail-activate-btn">Activate Qmail</button>
             <p class="qm-timeline-note" id="qm-qmail-activate-error" hidden></p>
           </div>
           <div id="qm-qmail-active" hidden>
-            <div class="pv-field"><label>Your Qmail address</label><code id="qm-qmail-address"></code></div>
-            <a href="{{ url_for('qmail_page') }}" class="sg-btn" style="display:inline-block;margin-top:8px;text-decoration:none;">Open Qmail →</a>
+            <div class="pv-field"><label data-i18n="dash.qm_qmail_active.your_qmail_address">Your Qmail address</label><code id="qm-qmail-address"></code></div>
+            <a data-i18n="dash.qm_qmail_active.open_qmail" href="{{ url_for('qmail_page') }}" class="sg-btn" style="display:inline-block;margin-top:8px;text-decoration:none;">Open Qmail →</a>
           </div>
           <p class="qm-timeline-note" id="qm-qmail-changed-banner" hidden></p>
         </article>
@@ -307,9 +307,9 @@
               {% set p = profile.present_location_struct.get(level) %}
               {% if b or p %}
               <tr>
-                <th scope="row">{{ label }}</th>
-                <td data-label="Birth">{{ place_name(b) }}</td>
-                <td data-label="Present">{{ place_name(p) }}</td>
+                <th scope="row" data-i18n="dash.level.{{ level }}">{{ label }}</th>
+                <td data-i18n-attr="data-label:birth" data-label="Birth" data-place-side="birth" data-place-level="{{ level }}">{{ place_name(b) }}</td>
+                <td data-i18n-attr="data-label:present" data-label="Present" data-place-side="present" data-place-level="{{ level }}">{{ place_name(p) }}</td>
               </tr>
               {% endif %}
               {% endfor %}
@@ -323,115 +323,115 @@
              #qm-stats-modal), reached by the same button, same id, same existing fetch. -->
         <article class="pv-card" id="qm-wallet-card">
           <h3><span class="pv-ico">💰</span> <span data-i18n="wallet">Qoins Wallet</span></h3>
-          <p class="qm-wallet-balance"><span id="qm-wallet-balance">0</span> Qoins</p>
-          <p class="qm-dash-empty" id="qm-wallet-locked-note" hidden>Some Qoins are locked until you cast your first election vote.</p>
-          <button class="qm-btn qm-btn-ghost" id="qm-wallet-history-btn" type="button">📊 Full statistics</button>
+          <p class="qm-wallet-balance"><span id="qm-wallet-balance">0</span> <span data-i18n="dash.qm_wallet_card.qoins">Qoins</span></p>
+          <p data-i18n="dash.qm_wallet_card.some_qoins_are_locked_until" class="qm-dash-empty" id="qm-wallet-locked-note" hidden>Some Qoins are locked until you cast your first election vote.</p>
+          <button data-i18n="dash.qm_wallet_card.full_statistics" class="qm-btn qm-btn-ghost" id="qm-wallet-history-btn" type="button">📊 Full statistics</button>
         </article>
 
         <article class="pv-card" id="qm-karma-card">
-          <h3><span class="pv-ico">🪷</span> Your <span data-i18n="karma">Karma</span> <small class="pv-hint">a Social Credit score — never money, separate from Qoins</small></h3>
-          <p class="qm-wallet-balance"><span id="qm-karma-total">0</span> Karma</p>
-          <p class="qm-dash-empty">Commercial: <span id="qm-karma-commercial">0</span> · Non-commercial: <span id="qm-karma-noncommercial">0</span></p>
-          <button class="qm-btn qm-btn-ghost" id="qm-karma-history-btn" type="button">📜 History</button>
+          <h3><span class="pv-ico">🪷</span> <span data-i18n="dash.qm_karma_card.your">Your</span> <span data-i18n="karma">Karma</span> <small data-i18n="dash.qm_karma_card.a_social_credit_score_never" class="pv-hint">a Social Credit score — never money, separate from Qoins</small></h3>
+          <p class="qm-wallet-balance"><span id="qm-karma-total">0</span> <span data-i18n="dash.qm_karma_card.karma">Karma</span></p>
+          <p class="qm-dash-empty"><span data-i18n="dash.qm_karma_card.commercial">Commercial:</span> <span id="qm-karma-commercial">0</span> <span data-i18n="dash.qm_karma_card.non_commercial">· Non-commercial:</span> <span id="qm-karma-noncommercial">0</span></p>
+          <button data-i18n="dash.qm_karma_card.history" class="qm-btn qm-btn-ghost" id="qm-karma-history-btn" type="button">📜 History</button>
           <ul class="qm-wallet-tx-list" id="qm-karma-history-list" hidden></ul>
-          <p class="qm-dash-empty" id="qm-karma-history-empty" hidden>No karma entries yet.</p>
+          <p data-i18n="dash.qm_karma_card.no_karma_entries_yet" class="qm-dash-empty" id="qm-karma-history-empty" hidden>No karma entries yet.</p>
         </article>
 
         <article class="pv-card pv-card-wide" id="election-history-card">
-          <h3><span class="pv-ico">🗳️</span> <span data-i18n="election_history">Election history</span> <small class="pv-hint">private &amp; optional — only you see this</small></h3>
+          <h3><span class="pv-ico">🗳️</span> <span data-i18n="election_history">Election history</span> <small data-i18n="dash.election_history_card.private_optional_only_you_see" class="pv-hint">private &amp; optional — only you see this</small></h3>
           <div class="eh-grid">
             <div>
-              <h4>National Election</h4>
+              <h4 data-i18n="dash.election_history_card.national_election">National Election</h4>
               <div class="eh-row" id="eh-loksabha"></div>
             </div>
             <div>
-              <h4>State Election</h4>
+              <h4 data-i18n="dash.election_history_card.state_election">State Election</h4>
               <div class="eh-row" id="eh-vidhansabha"></div>
             </div>
           </div>
-          <button type="button" class="qm-btn qm-btn-ghost" id="eh-save-btn">Save</button>
-          <p class="qm-timeline-note" id="eh-saved" hidden>Saved.</p>
-          <h4 style="margin-top:16px;">Q-Punch (village council) — your real ballots</h4>
+          <button data-i18n="dash.election_history_card.save" type="button" class="qm-btn qm-btn-ghost" id="eh-save-btn">Save</button>
+          <p data-i18n="dash.election_history_card.saved" class="qm-timeline-note" id="eh-saved" hidden>Saved.</p>
+          <h4 data-i18n="dash.election_history_card.q_punch_village_council_your" style="margin-top:16px;">Q-Punch (village council) — your real ballots</h4>
           <ul class="eh-qpunch" id="eh-qpunch"></ul>
-          <p class="qm-dash-empty" id="eh-qpunch-empty" hidden>You haven't voted in a Q-Punch election yet.</p>
+          <p data-i18n="dash.election_history_card.you_haven_t_voted_in" class="qm-dash-empty" id="eh-qpunch-empty" hidden>You haven't voted in a Q-Punch election yet.</p>
         </article>
 
         <article class="pv-card" id="qm-myreports-card">
-          <h3><span class="pv-ico">🚨</span> <span data-i18n="my_reports">My Reports</span> <small class="pv-hint">private — only you and the holding council see these</small></h3>
+          <h3><span class="pv-ico">🚨</span> <span data-i18n="my_reports">My Reports</span> <small data-i18n="dash.qm_myreports_card.private_only_you_and_the" class="pv-hint">private — only you and the holding council see these</small></h3>
           <ul class="qm-myreports-list" id="qm-myreports-list"></ul>
-          <p class="qm-dash-empty" id="qm-myreports-empty" hidden>You haven't submitted a Report yet.</p>
+          <p data-i18n="dash.qm_myreports_card.you_haven_t_submitted_a" class="qm-dash-empty" id="qm-myreports-empty" hidden>You haven't submitted a Report yet.</p>
         </article>
 
         <article class="pv-card" id="removed-card" hidden>
-          <h3><span class="pv-ico">🗂️</span> <span data-i18n="removed_posts">Removed posts</span> <small class="pv-hint">saved here, only you can see them</small></h3>
+          <h3><span class="pv-ico">🗂️</span> <span data-i18n="removed_posts">Removed posts</span> <small data-i18n="dash.removed_card.saved_here_only_you_can" class="pv-hint">saved here, only you can see them</small></h3>
           <ul class="bd-removed" id="removed-list"></ul>
         </article>
 
         <article class="pv-card">
-          <h3><span class="pv-ico">🕘</span> <span data-i18n="activities">Recent Activities</span> <small class="pv-hint">last 5</small></h3>
-          <p class="qm-dash-empty">No activity yet — activity logging isn't built yet.</p>
+          <h3><span class="pv-ico">🕘</span> <span data-i18n="activities">Recent Activities</span> <small data-i18n="dash.qm_dash_private.last_5" class="pv-hint">last 5</small></h3>
+          <p data-i18n="dash.qm_dash_private.no_activity_yet_activity_logging" class="qm-dash-empty">No activity yet — activity logging isn't built yet.</p>
         </article>
 
         {% if is_admin %}
         <article class="pv-card pv-card-wide" id="qm-testcycle-card">
-          <h3><span class="pv-ico">🧪</span> Post Testing cycle <small class="pv-hint">Admin only — docs/test_cycle_design.md</small></h3>
-          <div id="qm-testcycle-empty" class="qm-dash-empty" hidden>No testing window has been created yet.</div>
+          <h3><span class="pv-ico">🧪</span> <span data-i18n="dash.qm_testcycle_card.post_testing_cycle">Post Testing cycle</span> <small data-i18n="dash.qm_testcycle_card.admin_only_docs_test_cycle" class="pv-hint">Admin only — docs/test_cycle_design.md</small></h3>
+          <div data-i18n="dash.qm_testcycle_card.no_testing_window_has_been" id="qm-testcycle-empty" class="qm-dash-empty" hidden>No testing window has been created yet.</div>
           <div id="qm-testcycle-body" hidden>
-            <p class="qm-testcycle-row">Testing window: <b id="qm-testcycle-window-start"></b> → <b id="qm-testcycle-window-end"></b></p>
-            <p class="qm-testcycle-row">Status: <b id="qm-testcycle-status"></b></p>
-            <p class="qm-testcycle-row">Demo users: <b id="qm-testcycle-count"></b></p>
-            <p class="qm-testcycle-row">Vote distribution: <b id="qm-testcycle-dist"></b></p>
-            <p class="qm-testcycle-row">Posts created this month: <b id="qm-testcycle-posts"></b></p>
-            <p class="qm-testcycle-row">Votes cast this month: <b id="qm-testcycle-votes"></b></p>
+            <p class="qm-testcycle-row"><span data-i18n="dash.qm_testcycle_body.testing_window">Testing window:</span> <b id="qm-testcycle-window-start"></b> → <b id="qm-testcycle-window-end"></b></p>
+            <p class="qm-testcycle-row"><span data-i18n="dash.qm_testcycle_body.status">Status:</span> <b id="qm-testcycle-status"></b></p>
+            <p class="qm-testcycle-row"><span data-i18n="dash.qm_testcycle_body.demo_users">Demo users:</span> <b id="qm-testcycle-count"></b></p>
+            <p class="qm-testcycle-row"><span data-i18n="dash.qm_testcycle_body.vote_distribution">Vote distribution:</span> <b id="qm-testcycle-dist"></b></p>
+            <p class="qm-testcycle-row"><span data-i18n="dash.qm_testcycle_body.posts_created_this_month">Posts created this month:</span> <b id="qm-testcycle-posts"></b></p>
+            <p class="qm-testcycle-row"><span data-i18n="dash.qm_testcycle_body.votes_cast_this_month">Votes cast this month:</span> <b id="qm-testcycle-votes"></b></p>
           </div>
           <div class="qm-testcycle-actions">
-            <button type="button" class="qm-btn qm-btn-primary" id="qm-testcycle-renew-btn" hidden>Renew for another year</button>
-            <button type="button" class="qm-btn qm-btn-ghost" id="qm-testcycle-stop-btn" hidden>Stop testing now</button>
-            <button type="button" class="qm-btn qm-btn-primary" id="qm-testcycle-start-btn" hidden>Start a new test period</button>
+            <button data-i18n="dash.qm_testcycle_card.renew_for_another_year" type="button" class="qm-btn qm-btn-primary" id="qm-testcycle-renew-btn" hidden>Renew for another year</button>
+            <button data-i18n="dash.qm_testcycle_card.stop_testing_now" type="button" class="qm-btn qm-btn-ghost" id="qm-testcycle-stop-btn" hidden>Stop testing now</button>
+            <button data-i18n="dash.qm_testcycle_card.start_a_new_test_period" type="button" class="qm-btn qm-btn-primary" id="qm-testcycle-start-btn" hidden>Start a new test period</button>
           </div>
           <p class="qm-timeline-note" id="qm-testcycle-error" hidden></p>
         </article>
 
         <article class="pv-card pv-card-wide" id="qm-memberexport-card">
-          <h3><span class="pv-ico">📇</span> Member export <small class="pv-hint">Admin only — for ID recovery lookups; every export is logged</small></h3>
+          <h3><span class="pv-ico">📇</span> <span data-i18n="dash.qm_memberexport_card.member_export">Member export</span> <small data-i18n="dash.qm_memberexport_card.admin_only_for_id_recovery" class="pv-hint">Admin only — for ID recovery lookups; every export is logged</small></h3>
           <div class="qm-memberexport-filters">
             <label class="qm-field">
-              <span>Location level</span>
+              <span data-i18n="dash.qm_memberexport_card.location_level">Location level</span>
               <select id="qm-memberexport-level">
-                <option value="earth">Earth (everyone)</option>
-                <option value="continent">Continent</option>
-                <option value="country">Country</option>
-                <option value="zone">Zone</option>
-                <option value="state">State</option>
-                <option value="district">District</option>
-                <option value="tehsil">Tehsil</option>
-                <option value="village">Village</option>
+                <option data-i18n="dash.qm_memberexport_level.earth_everyone" value="earth">Earth (everyone)</option>
+                <option data-i18n="dash.qm_memberexport_level.continent" value="continent">Continent</option>
+                <option data-i18n="dash.qm_memberexport_level.country" value="country">Country</option>
+                <option data-i18n="dash.qm_memberexport_level.zone" value="zone">Zone</option>
+                <option data-i18n="dash.qm_memberexport_level.state" value="state">State</option>
+                <option data-i18n="dash.qm_memberexport_level.district" value="district">District</option>
+                <option data-i18n="dash.qm_memberexport_level.tehsil" value="tehsil">Tehsil</option>
+                <option data-i18n="dash.qm_memberexport_level.village" value="village">Village</option>
               </select>
             </label>
             <label class="qm-field" id="qm-memberexport-locid-field" hidden>
-              <span>Location ID</span>
-              <input type="text" id="qm-memberexport-locid" placeholder="e.g. CS.DL.3.4.1A" />
+              <span data-i18n="dash.qm_memberexport_locid_fi.location_id">Location ID</span>
+              <input data-i18n-attr="placeholder:dash.qm_memberexport_locid_fi.e_g_cs_dl_3" type="text" id="qm-memberexport-locid" placeholder="e.g. CS.DL.3.4.1A" />
             </label>
             <label class="qm-field">
-              <span>Time period</span>
+              <span data-i18n="dash.qm_memberexport_card.time_period">Time period</span>
               <select id="qm-memberexport-period">
-                <option value="24h">Last 24 hours</option>
-                <option value="7d" selected>Last 7 days</option>
-                <option value="30d">Last 30 days</option>
-                <option value="ytd">Current year to date</option>
-                <option value="all">All time</option>
+                <option data-i18n="dash.qm_memberexport_period.last_24_hours" value="24h">Last 24 hours</option>
+                <option data-i18n="dash.qm_memberexport_period.last_7_days" value="7d" selected>Last 7 days</option>
+                <option data-i18n="dash.qm_memberexport_period.last_30_days" value="30d">Last 30 days</option>
+                <option data-i18n="dash.qm_memberexport_period.current_year_to_date" value="ytd">Current year to date</option>
+                <option data-i18n="dash.qm_memberexport_period.all_time" value="all">All time</option>
               </select>
             </label>
           </div>
           <div class="qm-testcycle-actions">
-            <button type="button" class="qm-btn qm-btn-ghost" id="qm-memberexport-preview-btn">Preview</button>
-            <button type="button" class="qm-btn qm-btn-primary" id="qm-memberexport-csv-btn">⬇️ Download CSV</button>
+            <button data-i18n="dash.qm_memberexport_card.preview" type="button" class="qm-btn qm-btn-ghost" id="qm-memberexport-preview-btn">Preview</button>
+            <button data-i18n="dash.qm_memberexport_card.download_csv" type="button" class="qm-btn qm-btn-primary" id="qm-memberexport-csv-btn">⬇️ Download CSV</button>
           </div>
           <p class="qm-timeline-note" id="qm-memberexport-error" hidden></p>
           <div class="qm-memberexport-results" id="qm-memberexport-results" hidden>
             <p class="qm-dash-empty" id="qm-memberexport-count"></p>
             <table class="qm-memberexport-table">
-              <thead><tr><th>Private ID</th><th>Account ID</th><th>Name</th><th>Location</th><th>Registered</th></tr></thead>
+              <thead><tr><th data-i18n="dash.qm_memberexport_results.private_id">Private ID</th><th data-i18n="dash.qm_memberexport_results.account_id">Account ID</th><th data-i18n="dash.qm_memberexport_results.name">Name</th><th data-i18n="dash.qm_memberexport_results.location">Location</th><th data-i18n="dash.qm_memberexport_results.registered">Registered</th></tr></thead>
               <tbody id="qm-memberexport-tbody"></tbody>
             </table>
           </div>
@@ -439,11 +439,11 @@
         {% endif %}
 
         <details class="pv-card pv-card-wide pv-settings">
-          <summary><span class="pv-ico">⚙️</span> <span data-i18n="settings">Settings</span> <small class="pv-hint">Language, PIN, sign out</small></summary>
+          <summary><span class="pv-ico">⚙️</span> <span data-i18n="settings">Settings</span> <small data-i18n="dash.qm_dash_private.language_pin_sign_out" class="pv-hint">Language, PIN, sign out</small></summary>
           <div class="pv-settings-body">
             <div class="pv-langs">
-              <div class="pv-lang"><label data-i18n="mother_tongue">Mother tongue</label><b>{{ profile.mother_tongue }}</b><small data-i18n="locked">locked</small></div>
-              <div class="pv-lang"><label data-i18n="second_lang">Second language</label><b>English</b><small data-i18n="locked">locked</small></div>
+              <div class="pv-lang"><label data-i18n="mother_tongue">Mother tongue</label><b title="{{ profile.mother_tongue }}">{{ profile.mother_tongue_native }}</b><small data-i18n="locked">locked</small></div>
+              <div class="pv-lang"><label data-i18n="second_lang">Second language</label><b data-i18n="dash.qm_dash_private.english">English</b><small data-i18n="locked">locked</small></div>
             </div>
             <div class="pv-field" id="pref-lang-field" style="margin-top:10px;">
               <label data-i18n="pref_lang_title">Preferred language</label>
@@ -453,28 +453,28 @@
             <div class="pv-field" style="margin-top:14px;">
               <label data-i18n="change_pin">Change PIN</label>
               <form id="pin-change-form" class="pv-pin-form" novalidate>
-                <input type="password" id="pin-current" pattern="(?=.*[A-Za-z0-9])[A-Za-z0-9!@#$%^&amp;*()_+\-=\[\]{}|;:'&quot;,.&lt;&gt;/?]{5}" maxlength="5" placeholder="Current PIN" autocomplete="current-password" required />
-                <input type="password" id="pin-new" pattern="(?=.*[A-Za-z0-9])[A-Za-z0-9!@#$%^&amp;*()_+\-=\[\]{}|;:'&quot;,.&lt;&gt;/?]{5}" maxlength="5" placeholder="New PIN" autocomplete="new-password" required />
+                <input data-i18n-attr="placeholder:dash.pin_change_form.current_pin" type="password" id="pin-current" pattern="(?=.*[A-Za-z0-9])[A-Za-z0-9!@#$%^&amp;*()_+\-=\[\]{}|;:'&quot;,.&lt;&gt;/?]{5}" maxlength="5" placeholder="Current PIN" autocomplete="current-password" required />
+                <input data-i18n-attr="placeholder:dash.pin_change_form.new_pin" type="password" id="pin-new" pattern="(?=.*[A-Za-z0-9])[A-Za-z0-9!@#$%^&amp;*()_+\-=\[\]{}|;:'&quot;,.&lt;&gt;/?]{5}" maxlength="5" placeholder="New PIN" autocomplete="new-password" required />
                 <button type="submit" class="qm-btn qm-btn-ghost" data-i18n="update_pin">Update PIN</button>
               </form>
               <p class="qm-summary-error" id="pin-change-error" hidden></p>
-              <p class="qm-timeline-note" id="pin-change-success" hidden>PIN updated.</p>
+              <p data-i18n="dash.qm_dash_private.pin_updated" class="qm-timeline-note" id="pin-change-success" hidden>PIN updated.</p>
             </div>
 
             {% if not profile.birth_time_known %}
             <div class="pv-field" style="margin-top:14px;">
-              <label>Birth location</label>
-              <button type="button" class="qm-btn qm-btn-ghost" id="update-birth-location-btn">📍 Update Birth Location</button>
-              <small class="pv-hint pv-hintline">You registered without an exact birth time — once you have it, you can also confirm your exact birth location here.</small>
+              <label data-i18n="dash.qm_dash_private.birth_location">Birth location</label>
+              <button data-i18n="dash.qm_dash_private.update_birth_location" type="button" class="qm-btn qm-btn-ghost" id="update-birth-location-btn">📍 Update Birth Location</button>
+              <small data-i18n="dash.qm_dash_private.you_registered_without_an_exact" class="pv-hint pv-hintline">You registered without an exact birth time — once you have it, you can also confirm your exact birth location here.</small>
             </div>
             {% endif %}
 
             {% if profile.religion_belief %}
             <div class="pv-field" style="margin-top:14px;">
-              <label>Spiritual path</label>
-              <p class="qm-timeline-note" style="margin:0 0 8px;">{{ profile.religion_belief.replace('_', ' ')|capitalize }} <small>(locked)</small></p>
-              <button type="button" class="qm-btn qm-btn-ghost" id="request-religion-change-btn">🕉️ Request a Change</button>
-              <small class="pv-hint pv-hintline">Locked after registration. A change needs your birth village council's approval.</small>
+              <label data-i18n="dash.qm_dash_private.spiritual_path">Spiritual path</label>
+              <p class="qm-timeline-note" style="margin:0 0 8px;"><span data-i18n="dash.religion.{{ profile.religion_belief }}">{{ profile.religion_belief.replace('_', ' ')|capitalize }}</span> <small data-i18n="dash.qm_dash_private.locked">(locked)</small></p>
+              <button data-i18n="dash.qm_dash_private.request_a_change" type="button" class="qm-btn qm-btn-ghost" id="request-religion-change-btn">🕉️ Request a Change</button>
+              <small data-i18n="dash.qm_dash_private.locked_after_registration_a_change" class="pv-hint pv-hintline">Locked after registration. A change needs your birth village council's approval.</small>
             </div>
             {% endif %}
 
@@ -490,27 +490,27 @@
     {% macro stat_block(prefix) %}
     <div id="{{ prefix }}-content" class="qm-stats-panel">
       <div class="qm-stats-location-header">
-        <h2 id="{{ prefix }}-heading">Statistics</h2>
+        <h2 data-i18n="dash.page.statistics" id="{{ prefix }}-heading">Statistics</h2>
       </div>
-      <p class="qm-dash-empty" id="{{ prefix }}-empty-note" hidden>No one has registered here yet.</p>
+      <p data-i18n="dash.page.no_one_has_registered_here" class="qm-dash-empty" id="{{ prefix }}-empty-note" hidden>No one has registered here yet.</p>
 
       <div class="qm-stats-section qm-stats-section--big">
-        <div class="qm-stats-section-title">👥 Total Humans</div>
+        <div data-i18n="dash.page.total_humans" class="qm-stats-section-title">👥 Total Humans</div>
         <div class="qm-stat-big-number" id="{{ prefix }}-total">0</div>
-        <div class="qm-stat-big-label">Registered Users</div>
+        <div data-i18n="dash.page.registered_users" class="qm-stat-big-label">Registered Users</div>
       </div>
 
       <div class="qm-stats-section qm-stats-section--big qm-help-trigger">
-        <a class="qm-help-icon" href="{{ url_for('about') }}?from=dashboard#qoins" title="Learn about Qoins" aria-label="Learn about Qoins">?</a>
-        <div class="qm-stats-section-title">💰 Wallet</div>
-        <div class="qm-stat-big-number" id="{{ prefix }}-wallet">0 Qoins</div>
-        <div class="qm-stat-big-label">Total Circulation</div>
+        <a data-i18n-attr="title:dash.page.learn_about_qoins|aria-label:dash.page.learn_about_qoins" class="qm-help-icon" href="{{ url_for('about') }}?from=dashboard#qoins" title="Learn about Qoins" aria-label="Learn about Qoins">?</a>
+        <div data-i18n="dash.page.wallet" class="qm-stats-section-title">💰 Wallet</div>
+        <div data-i18n="dash.page.0_qoins" class="qm-stat-big-number" id="{{ prefix }}-wallet">0 Qoins</div>
+        <div data-i18n="dash.page.total_circulation" class="qm-stat-big-label">Total Circulation</div>
       </div>
 
       <div class="qm-stats-section qm-stats-section--big">
-        <div class="qm-stats-section-title">🏅 Collective Karma</div>
+        <div data-i18n="dash.page.collective_karma" class="qm-stats-section-title">🏅 Collective Karma</div>
         <div class="qm-stat-big-number" id="{{ prefix }}-karma">0</div>
-        <div class="qm-stat-big-label">Recognition earned together here</div>
+        <div data-i18n="dash.page.recognition_earned_together_here" class="qm-stat-big-label">Recognition earned together here</div>
       </div>
 
       <!-- 2026-11-16 (Statistics Dashboard Upgrade, Phase 2): each section below now has its own
@@ -518,17 +518,17 @@
            when total_humans is small-count-suppressed ("<5"); see that function's own comment on
            why a breakdown is hidden outright rather than shown with "<5" rows. -->
       <div class="qm-stats-section" id="{{ prefix }}-gender-section">
-        <div class="qm-stats-section-title">⚧️ Gender Distribution</div>
+        <div data-i18n="dash.page.gender_distribution" class="qm-stats-section-title">⚧️ Gender Distribution</div>
         <div id="{{ prefix }}-gender-list"></div>
       </div>
 
       <div class="qm-stats-section" id="{{ prefix }}-age-section">
-        <div class="qm-stats-section-title">📅 Age Distribution</div>
+        <div data-i18n="dash.page.age_distribution" class="qm-stats-section-title">📅 Age Distribution</div>
         <div class="qm-age-chart" id="{{ prefix }}-age-chart"></div>
       </div>
 
       <div class="qm-stats-section" id="{{ prefix }}-element-section">
-        <div class="qm-stats-section-title">🔥 Element Distribution</div>
+        <div data-i18n="dash.page.element_distribution" class="qm-stats-section-title">🔥 Element Distribution</div>
         <div class="qm-donut-row">
           <div class="qm-donut-chart" id="{{ prefix }}-element-chart"></div>
           <div class="qm-donut-legend" id="{{ prefix }}-element-legend"></div>
@@ -536,7 +536,7 @@
       </div>
 
       <div class="qm-stats-section" id="{{ prefix }}-sign-section">
-        <div class="qm-stats-section-title">♈ Zodiac Sign Distribution</div>
+        <div data-i18n="dash.page.zodiac_sign_distribution" class="qm-stats-section-title">♈ Zodiac Sign Distribution</div>
         <!-- Stacked, not side-by-side like the Element chart above -- 12 rows in a 2-column grid
              need the panel's full width to fit "Sagittarius" without truncating; squeezed next to
              a 120px donut there isn't room for it. -->
@@ -547,17 +547,17 @@
       </div>
 
       <div class="qm-stats-section" id="{{ prefix }}-announce-section">
-        <div class="qm-stats-section-title">📢 Announcements</div>
+        <div data-i18n="dash.page.announcements" class="qm-stats-section-title">📢 Announcements</div>
         <ul class="qm-announce-list" id="{{ prefix }}-announce-list"></ul>
-        <p class="qm-dash-empty" id="{{ prefix }}-announce-empty" hidden>No announcements yet.</p>
-        <button type="button" class="qm-btn qm-btn-ghost" id="{{ prefix }}-announce-viewall" hidden>View all</button>
-        <button type="button" class="qm-btn qm-btn-primary" id="{{ prefix }}-announce-new" hidden>+ New Announcement</button>
+        <p data-i18n="dash.page.no_announcements_yet" class="qm-dash-empty" id="{{ prefix }}-announce-empty" hidden>No announcements yet.</p>
+        <button data-i18n="dash.notif_menu.view_all" type="button" class="qm-btn qm-btn-ghost" id="{{ prefix }}-announce-viewall" hidden>View all</button>
+        <button data-i18n="dash.page.new_announcement" type="button" class="qm-btn qm-btn-primary" id="{{ prefix }}-announce-new" hidden>+ New Announcement</button>
       </div>
 
       <div class="qm-stats-section" id="{{ prefix }}-reportinbox-section" hidden>
-        <div class="qm-stats-section-title">📋 Report Inbox</div>
+        <div data-i18n="dash.page.report_inbox" class="qm-stats-section-title">📋 Report Inbox</div>
         <ul class="qm-announce-list" id="{{ prefix }}-reportinbox-list"></ul>
-        <p class="qm-dash-empty" id="{{ prefix }}-reportinbox-empty" hidden>No open reports.</p>
+        <p data-i18n="dash.page.no_open_reports" class="qm-dash-empty" id="{{ prefix }}-reportinbox-empty" hidden>No open reports.</p>
       </div>
     </div>
     {% endmacro %}
@@ -565,19 +565,19 @@
     {% macro board(prefix, level) %}
     <section class="bd" id="{{ prefix }}-board" data-level="{{ level }}">
       <header class="bd-head">
-        <button type="button" class="bd-groups" title="Village groups and places"><span aria-hidden="true">☰</span> <span class="bd-groups-label">Groups</span></button>
-        <div class="bd-headtext"><b class="bd-title">Loading…</b><small class="bd-sub"></small></div>
-        <button type="button" class="bd-stats" title="Statistics for this place">📊 <span>Stats</span></button>
+        <button data-i18n-attr="title:dash.page.village_groups_and_places" type="button" class="bd-groups" title="Village groups and places"><span aria-hidden="true">☰</span> <span data-i18n="dash.qm_dash_home.groups" class="bd-groups-label">Groups</span></button>
+        <div class="bd-headtext"><b data-i18n="dash.qm_chat_list.loading" class="bd-title">Loading…</b><small class="bd-sub"></small></div>
+        <button data-i18n-attr="title:dash.page.statistics_for_this_place" type="button" class="bd-stats" title="Statistics for this place">📊 <span data-i18n="dash.page.stats">Stats</span></button>
         <span class="qm-help-trigger">
-          <button type="button" class="bd-qp" title="Quantum Punch council of this group">⚖️ <span>Q-Punch</span></button>
-          <a class="qm-help-icon" href="{{ url_for('about') }}?from=dashboard#q-punch" title="Learn about Q-Punch" aria-label="Learn about Q-Punch">?</a>
+          <button data-i18n-attr="title:dash.page.quantum_punch_council_of_this" type="button" class="bd-qp" title="Quantum Punch council of this group">⚖️ <span data-i18n="dash.page.q_punch">Q-Punch</span></button>
+          <a data-i18n-attr="title:dash.page.learn_about_q_punch|aria-label:dash.page.learn_about_q_punch" class="qm-help-icon" href="{{ url_for('about') }}?from=dashboard#q-punch" title="Learn about Q-Punch" aria-label="Learn about Q-Punch">?</a>
         </span>
         <!-- Economic Engine, Member UI Task 1 (2026-11-25): opens contact-agent-modal (below),
              which POSTs /api/cases/create. Village-level only (a Case is always opened against
              the viewer's OWN present Village, regardless of which village's board is on screen --
              see board.js's openContactAgentModal()) -- hidden here by default, shown by board.js's
              render() only when this board is actually showing a village. -->
-        <button type="button" class="bd-contact-agent" title="Ask your village's Agent for help" hidden>📋 <span>Service Request</span></button>
+        <button data-i18n-attr="title:dash.page.ask_your_village_s_agent" type="button" class="bd-contact-agent" title="Ask your village's Agent for help" hidden>📋 <span data-i18n="dash.page.service_request">Service Request</span></button>
       </header>
       <div class="bd-announce-banner" hidden>
         <span class="bd-announce-banner-icon">📢</span>
@@ -585,15 +585,15 @@
         <div class="bd-announce-banner-full" hidden></div>
       </div>
       <div class="bd-feed" aria-live="polite"></div>
-      <div class="bd-foot"><button type="button" class="bd-toggle" title="Switch between live voting and frozen posts">❄️ <span>Frozen posts</span></button></div>
+      <div class="bd-foot"><button data-i18n-attr="title:dash.page.switch_between_live_voting_and" type="button" class="bd-toggle" title="Switch between live voting and frozen posts">❄️ <span data-i18n="dash.page.frozen_posts">Frozen posts</span></button></div>
       <!-- Compose trigger bar (2026-12-01, LinkedIn-style redesign): a slim always-visible row,
            not a full inline editor -- clicking it opens #bd-compose-modal (below, shared across
            every board on the page) with the real Title input + Quill editor at a proper reading
            size. Keeping the editor OUT of this panel's own fixed height is what gives .bd-feed its
            room back to show more than a single post at a time; see board.js's openComposeModal(). -->
       <div class="bd-compose-bar" hidden>
-        <button type="button" class="bd-compose-open">✏️ <span class="bd-compose-open-text">Share something with your village…</span></button>
-        <button type="button" class="qm-btn qm-btn-ghost bd-report-btn" hidden title="Report a concern instead of posting">🚨</button>
+        <button type="button" class="bd-compose-open">✏️ <span data-i18n="dash.page.share_something_with_your_village" class="bd-compose-open-text">Share something with your village…</span></button>
+        <button data-i18n-attr="title:dash.page.report_a_concern_instead_of" type="button" class="qm-btn qm-btn-ghost bd-report-btn" hidden title="Report a concern instead of posting">🚨</button>
       </div>
       <p class="bd-note" hidden></p>
     </section>
@@ -601,14 +601,14 @@
 
     <section class="qm-dash-panel qm-dash-3col" id="qm-dash-global" hidden>
       <div class="qm-panel-tabs qm-location-tabs-row" id="global-root-tabs">
-        <button class="qm-panel-tab is-active" data-root="country" type="button">🌏 {{ place_name(profile.present_location_struct.country, "Country") }}</button>
-        <button class="qm-panel-tab" data-root="continent" type="button">🌎 {{ place_name(profile.present_location_struct.continent, "Continent") }}</button>
-        <button class="qm-panel-tab" data-root="earth" type="button">🌍 Earth</button>
+        <button class="qm-panel-tab is-active" data-root="country" type="button">🌏 {{ place_name(profile.present_location_struct.country, t("dash.level.country", "Country")) }}</button>
+        <button class="qm-panel-tab" data-root="continent" type="button">🌎 {{ place_name(profile.present_location_struct.continent, t("dash.level.continent", "Continent")) }}</button>
+        <button data-i18n="dash.global_root_tabs.earth" class="qm-panel-tab" data-root="earth" type="button">🌍 Earth</button>
       </div>
       <div class="dr-backdrop" hidden></div>
       <div class="qm-explorer-col dr">
-        <div class="dr-head"><b class="dr-groups-label">Groups</b><button type="button" class="dr-close" aria-label="Close">×</button></div>
-        <h4 class="dr-h4" id="global-places-h">Continents</h4>
+        <div class="dr-head"><b data-i18n="dash.qm_dash_home.groups" class="dr-groups-label">Groups</b><button data-i18n-attr="aria-label:dash.qm_dash_home.close" type="button" class="dr-close" aria-label="Close">×</button></div>
+        <h4 data-i18n="dash.qm_dash_global.continents" class="dr-h4" id="global-places-h">Continents</h4>
         <ul class="qm-explorer-tree" id="global-explorer-tree"></ul>
       </div>
       <div class="qm-center-col">
@@ -616,16 +616,16 @@
 
         <div class="qm-dash-card" id="qm-perception-country-card" hidden>
           <h2>🧭 <span data-i18n="country_perception">Country Perception</span></h2>
-          <p class="qm-dash-empty">Pro/Anti sentiment on this country — not your own birth country. Voting is open October 1 – December 31; results shown here are last year's frozen tally.</p>
-          <p><strong id="qm-perception-country-name">—</strong> · results for <span id="qm-perception-country-year">—</span></p>
+          <p data-i18n="dash.qm_perception_country_ca.pro_anti_sentiment_on_this" class="qm-dash-empty">Pro/Anti sentiment on this country — not your own birth country. Voting is open October 1 – December 31; results shown here are last year's frozen tally.</p>
+          <p><strong id="qm-perception-country-name">—</strong> <span data-i18n="dash.qm_perception_country_ca.results_for">· results for</span> <span id="qm-perception-country-year">—</span></p>
           <p class="qm-dash-empty" id="qm-perception-country-hidden-note" hidden></p>
           <div class="qm-perception-bars" id="qm-perception-country-results">
-            <div class="qm-perception-bar-row"><span>👍 Pro</span><div class="qm-perception-bar-track"><div class="qm-perception-bar-fill qm-perception-pro" id="qm-perception-country-pro-bar"></div></div><span id="qm-perception-country-pro-count">0</span></div>
-            <div class="qm-perception-bar-row"><span>👎 Anti</span><div class="qm-perception-bar-track"><div class="qm-perception-bar-fill qm-perception-anti" id="qm-perception-country-anti-bar"></div></div><span id="qm-perception-country-anti-count">0</span></div>
+            <div class="qm-perception-bar-row"><span data-i18n="dash.qm_perception_country_re.pro">👍 Pro</span><div class="qm-perception-bar-track"><div class="qm-perception-bar-fill qm-perception-pro" id="qm-perception-country-pro-bar"></div></div><span id="qm-perception-country-pro-count">0</span></div>
+            <div class="qm-perception-bar-row"><span data-i18n="dash.qm_perception_country_re.anti">👎 Anti</span><div class="qm-perception-bar-track"><div class="qm-perception-bar-fill qm-perception-anti" id="qm-perception-country-anti-bar"></div></div><span id="qm-perception-country-anti-count">0</span></div>
           </div>
           <div id="qm-perception-country-vote-block">
-            <button type="button" class="qm-btn qm-btn-ghost" data-vote="pro" id="qm-perception-country-vote-pro">👍 Vote Pro</button>
-            <button type="button" class="qm-btn qm-btn-ghost" data-vote="anti" id="qm-perception-country-vote-anti">👎 Vote Anti</button>
+            <button data-i18n="dash.qm_perception_country_vo.vote_pro" type="button" class="qm-btn qm-btn-ghost" data-vote="pro" id="qm-perception-country-vote-pro">👍 Vote Pro</button>
+            <button data-i18n="dash.qm_perception_country_vo.vote_anti" type="button" class="qm-btn qm-btn-ghost" data-vote="anti" id="qm-perception-country-vote-anti">👎 Vote Anti</button>
           </div>
           <p class="qm-dash-empty" id="qm-perception-country-note"></p>
         </div>
@@ -636,7 +636,7 @@
            The ribbon is a sibling, not a child, so it stays put (and clickable) while the column
            itself translates off-screen; board.js's own ribbon wiring finds it via
            .closest(".qm-dash-3col") + .querySelector(".qm-stats-col"), not DOM adjacency. -->
-      <button type="button" class="qm-stats-ribbon" data-stats-ribbon title="Statistics" aria-label="Show statistics">📊</button>
+      <button data-i18n-attr="title:dash.page.statistics|aria-label:dash.qm_dash_global.show_statistics" type="button" class="qm-stats-ribbon" data-stats-ribbon title="Statistics" aria-label="Show statistics">📊</button>
       <div class="qm-stats-col">{{ stat_block("qm-dg-stats") }}</div>
     </section>
 
@@ -650,26 +650,26 @@
          below) while Zone/State never are (this whole section is gated on p.zone existing). #}
       {% set default_level = 'village' if p.village else ('tehsil' if p.tehsil else ('district' if p.district else ('state' if p.state else 'zone'))) %}
       <div class="qm-panel-tabs qm-location-tabs-row" id="public-root-tabs">
-        <button class="qm-panel-tab{{ ' is-active' if default_level == 'village' else '' }}" data-root="village" type="button" {{ "disabled" if not p.village }}>🌳 {{ place_name(p.village, "Village") }}</button>
-        <button class="qm-panel-tab{{ ' is-active' if default_level == 'tehsil' else '' }}" data-root="tehsil" type="button" {{ "disabled" if not p.tehsil }}>🏘️ {{ place_name(p.tehsil, "Tehsil") }}</button>
-        <button class="qm-panel-tab{{ ' is-active' if default_level == 'district' else '' }}" data-root="district" type="button" {{ "disabled" if not p.district }}>🏙️ {{ place_name(p.district, "District") }}</button>
+        <button class="qm-panel-tab{{ ' is-active' if default_level == 'village' else '' }}" data-root="village" type="button" {{ "disabled" if not p.village }}>🌳 {{ place_name(p.village, t("dash.level.village", "Village")) }}</button>
+        <button class="qm-panel-tab{{ ' is-active' if default_level == 'tehsil' else '' }}" data-root="tehsil" type="button" {{ "disabled" if not p.tehsil }}>🏘️ {{ place_name(p.tehsil, t("dash.level.tehsil", "Tehsil")) }}</button>
+        <button class="qm-panel-tab{{ ' is-active' if default_level == 'district' else '' }}" data-root="district" type="button" {{ "disabled" if not p.district }}>🏙️ {{ place_name(p.district, t("dash.level.district", "District")) }}</button>
         <button class="qm-panel-tab{{ ' is-active' if default_level == 'state' else '' }}" data-root="state" type="button">🏛️ {{ place_name(p.state) }}</button>
         <button class="qm-panel-tab{{ ' is-active' if default_level == 'zone' else '' }}" data-root="zone" type="button">🗺️ {{ place_name(p.zone) }}</button>
       </div>
       <div class="dr-backdrop" hidden></div>
       <div class="qm-explorer-col dr">
-        <div class="dr-head"><b class="dr-groups-label">Groups</b><button type="button" class="dr-close" aria-label="Close">×</button></div>
+        <div class="dr-head"><b data-i18n="dash.qm_dash_home.groups" class="dr-groups-label">Groups</b><button data-i18n-attr="aria-label:dash.qm_dash_home.close" type="button" class="dr-close" aria-label="Close">×</button></div>
         <section class="dr-section" id="subgroups-box" hidden>
-          <h4>🏘️ Village groups <small>societies · RWAs</small></h4>
+          <h4 data-i18n-html="dash.subgroups_box.village_groups_societies_rwas">🏘️ Village groups <small>societies · RWAs</small></h4>
           <ul class="sg-list" id="subgroups-list"></ul>
-          <p class="qm-dash-empty" id="subgroups-empty" hidden>The council hasn't created any groups in your village yet.</p>
+          <p data-i18n="dash.subgroups_box.the_council_hasn_t_created" class="qm-dash-empty" id="subgroups-empty" hidden>The council hasn't created any groups in your village yet.</p>
           <form class="sg-create" id="subgroup-create" hidden>
-            <input type="text" id="subgroup-name" maxlength="60" placeholder="New group, e.g. Green Park Society" required />
-            <input type="text" id="subgroup-admin-label" maxlength="80" placeholder="Managed by, e.g. RWA Committee or Panchayat" />
-            <button type="submit" class="qm-btn qm-btn-primary">Create</button>
+            <input data-i18n-attr="placeholder:dash.subgroup_create.new_group_e_g_green" type="text" id="subgroup-name" maxlength="60" placeholder="New group, e.g. Green Park Society" required />
+            <input data-i18n-attr="placeholder:dash.subgroup_create.managed_by_e_g_rwa" type="text" id="subgroup-admin-label" maxlength="80" placeholder="Managed by, e.g. RWA Committee or Panchayat" />
+            <button data-i18n="dash.subgroup_create.create" type="submit" class="qm-btn qm-btn-primary">Create</button>
           </form>
         </section>
-        <h4 class="dr-h4" id="public-places-h">Places</h4>
+        <h4 data-i18n="dash.qm_dash_public.places" class="dr-h4" id="public-places-h">Places</h4>
         <ul class="qm-explorer-tree" id="public-explorer-tree"></ul>
       </div>
 
@@ -678,16 +678,16 @@
 
         <div class="qm-dash-card" id="qm-perception-zone-card" hidden>
           <h2>🧭 <span data-i18n="zone_perception">Zone Perception</span></h2>
-          <p class="qm-dash-empty">Pro/Anti sentiment on this zone — not your own birth zone. Voting is open October 1 – December 31; results shown here are last year's frozen tally.</p>
-          <p><strong id="qm-perception-zone-name">—</strong> · results for <span id="qm-perception-zone-year">—</span></p>
+          <p data-i18n="dash.qm_perception_zone_card.pro_anti_sentiment_on_this" class="qm-dash-empty">Pro/Anti sentiment on this zone — not your own birth zone. Voting is open October 1 – December 31; results shown here are last year's frozen tally.</p>
+          <p><strong id="qm-perception-zone-name">—</strong> <span data-i18n="dash.qm_perception_country_ca.results_for">· results for</span> <span id="qm-perception-zone-year">—</span></p>
           <p class="qm-dash-empty" id="qm-perception-zone-hidden-note" hidden></p>
           <div class="qm-perception-bars" id="qm-perception-zone-results">
-            <div class="qm-perception-bar-row"><span>👍 Pro</span><div class="qm-perception-bar-track"><div class="qm-perception-bar-fill qm-perception-pro" id="qm-perception-zone-pro-bar"></div></div><span id="qm-perception-zone-pro-count">0</span></div>
-            <div class="qm-perception-bar-row"><span>👎 Anti</span><div class="qm-perception-bar-track"><div class="qm-perception-bar-fill qm-perception-anti" id="qm-perception-zone-anti-bar"></div></div><span id="qm-perception-zone-anti-count">0</span></div>
+            <div class="qm-perception-bar-row"><span data-i18n="dash.qm_perception_country_re.pro">👍 Pro</span><div class="qm-perception-bar-track"><div class="qm-perception-bar-fill qm-perception-pro" id="qm-perception-zone-pro-bar"></div></div><span id="qm-perception-zone-pro-count">0</span></div>
+            <div class="qm-perception-bar-row"><span data-i18n="dash.qm_perception_country_re.anti">👎 Anti</span><div class="qm-perception-bar-track"><div class="qm-perception-bar-fill qm-perception-anti" id="qm-perception-zone-anti-bar"></div></div><span id="qm-perception-zone-anti-count">0</span></div>
           </div>
           <div id="qm-perception-zone-vote-block">
-            <button type="button" class="qm-btn qm-btn-ghost" data-vote="pro" id="qm-perception-zone-vote-pro">👍 Vote Pro</button>
-            <button type="button" class="qm-btn qm-btn-ghost" data-vote="anti" id="qm-perception-zone-vote-anti">👎 Vote Anti</button>
+            <button data-i18n="dash.qm_perception_country_vo.vote_pro" type="button" class="qm-btn qm-btn-ghost" data-vote="pro" id="qm-perception-zone-vote-pro">👍 Vote Pro</button>
+            <button data-i18n="dash.qm_perception_country_vo.vote_anti" type="button" class="qm-btn qm-btn-ghost" data-vote="anti" id="qm-perception-zone-vote-anti">👎 Vote Anti</button>
           </div>
           <p class="qm-dash-empty" id="qm-perception-zone-note"></p>
         </div>
@@ -696,7 +696,7 @@
 
       <!-- Stats drawer (2026-12-02, Collective Board layout fixes) -- see the matching comment on
            the Global panel's ribbon above; same mechanics, mirrored here for Public. -->
-      <button type="button" class="qm-stats-ribbon" data-stats-ribbon title="Statistics" aria-label="Show statistics">📊</button>
+      <button data-i18n-attr="title:dash.page.statistics|aria-label:dash.qm_dash_global.show_statistics" type="button" class="qm-stats-ribbon" data-stats-ribbon title="Statistics" aria-label="Show statistics">📊</button>
       <div class="qm-stats-col">
 
         <!-- Q-Punch 5-profile widget (2026-12-02, replacing the old full-width "Village Council
@@ -710,16 +710,16 @@
              completely unchanged, just moved behind the "View election details" disclosure below
              instead of being on by default -- same ids, same dashboard.js functions. -->
         <div class="qm-dash-card qp5-widget" id="qm-elections-card" hidden>
-          <h2>⚖️ Q-Punch Council</h2>
+          <h2 data-i18n="dash.qm_elections_card.q_punch_council">⚖️ Q-Punch Council</h2>
           <ul class="qp5-list">
             <li class="qp5-row">
-              <div class="qp5-avatar qp5-avatar--mentor" aria-hidden="true"><span class="qp5-avatar-watermark">FOUNDER</span><span class="qp5-avatar-icon">👤</span></div>
-              <div class="qp5-body"><b class="qp5-role">Mentor</b><span class="qp5-name">Founder</span></div>
+              <div class="qp5-avatar qp5-avatar--mentor" aria-hidden="true"><span data-i18n="dash.qm_elections_card.founder" class="qp5-avatar-watermark">FOUNDER</span><span class="qp5-avatar-icon">👤</span></div>
+              <div class="qp5-body"><b data-i18n="dash.qm_elections_card.mentor" class="qp5-role">Mentor</b><span data-i18n="dash.qm_elections_card.founder_2" class="qp5-name">Founder</span></div>
             </li>
             <li class="qp5-row">
               <div class="qp5-avatar qp5-avatar--nayak" aria-hidden="true">👨‍⚖️</div>
               <div class="qp5-body">
-                <b class="qp5-role">Nayak</b>
+                <b data-i18n="dash.qm_elections_card.nayak" class="qp5-role">Nayak</b>
                 <span class="qp5-name" id="qp5-nayak-name">—</span>
                 <small class="qp5-badge" id="qp5-nayak-badge"></small>
               </div>
@@ -727,25 +727,25 @@
             <li class="qp5-row">
               <div class="qp5-avatar qp5-avatar--nayika" aria-hidden="true">👩‍⚖️</div>
               <div class="qp5-body">
-                <b class="qp5-role">Nayika</b>
+                <b data-i18n="dash.qm_elections_card.nayika" class="qp5-role">Nayika</b>
                 <span class="qp5-name" id="qp5-nayika-name">—</span>
                 <small class="qp5-badge" id="qp5-nayika-badge"></small>
               </div>
             </li>
             <li class="qp5-row">
               <div class="qp5-avatar qp5-avatar--manager" aria-hidden="true">👥</div>
-              <div class="qp5-body"><b class="qp5-role">Manager</b><span class="qp5-name qp5-name--empty">Not hired yet</span></div>
+              <div class="qp5-body"><b data-i18n="dash.qm_elections_card.manager" class="qp5-role">Manager</b><span data-i18n="dash.qm_elections_card.not_hired_yet" class="qp5-name qp5-name--empty">Not hired yet</span></div>
             </li>
             <li class="qp5-row">
               <div class="qp5-avatar qp5-avatar--agent" aria-hidden="true">🧑‍💻</div>
-              <div class="qp5-body"><b class="qp5-role">Agent</b><span class="qp5-name qp5-name--empty">Not hired yet</span></div>
+              <div class="qp5-body"><b data-i18n="dash.qm_elections_card.agent" class="qp5-role">Agent</b><span data-i18n="dash.qm_elections_card.not_hired_yet" class="qp5-name qp5-name--empty">Not hired yet</span></div>
             </li>
           </ul>
 
-          <button type="button" class="qp5-details-toggle" id="qp5-details-toggle" aria-expanded="false">View election details ▾</button>
+          <button data-i18n="dash.qm_elections_card.view_election_details" type="button" class="qp5-details-toggle" id="qp5-details-toggle" aria-expanded="false">View election details ▾</button>
 
           <div class="qp5-details" id="qp5-details" hidden>
-            <p><strong id="qm-election-sign">—</strong> cycle · <span id="qm-election-phase">—</span></p>
+            <p><strong id="qm-election-sign">—</strong> <span data-i18n="dash.qp5_details.cycle">cycle ·</span> <span id="qm-election-phase">—</span></p>
             <p class="qm-dash-empty" id="qm-election-window"></p>
 
             <!-- 2026-10-28 (Q-Punch transparency): GET /api/election/summary already computed this
@@ -759,7 +759,7 @@
             <div id="qm-election-turnout" hidden>
               <p class="qp-turnout-label"><span id="qm-election-turnout-text"></span></p>
               <div class="qp-turnout-bar"><div class="qp-turnout-fill" id="qm-election-turnout-fill"></div></div>
-              <p class="qm-dash-empty" id="qm-election-turnout-note">Votes are counted live — results stay sealed until voting closes.</p>
+              <p data-i18n="dash.qm_election_turnout.votes_are_counted_live_results" class="qm-dash-empty" id="qm-election-turnout-note">Votes are counted live — results stay sealed until voting closes.</p>
             </div>
 
             <div id="qm-election-results" hidden>
@@ -770,29 +770,29 @@
             <div id="qm-election-nominate-block" hidden>
               <h3 class="qm-panel-subhead" data-i18n="stand_for_election">Stand for election</h3>
               <form id="qm-election-nominate-form" class="qm-form">
-                <label class="qm-field"><span>Why do you want to stand?</span><textarea id="qm-election-reason" rows="2" required></textarea></label>
-                <label class="qm-field"><span>Why should members vote for you?</span><textarea id="qm-election-why-vote" rows="2" required></textarea></label>
-                <label class="qm-field"><span>What changes will you bring?</span><textarea id="qm-election-changes" rows="2" required></textarea></label>
-                <label class="qm-field"><span>Past work (optional)</span><textarea id="qm-election-past-work" rows="2"></textarea></label>
-                <button type="submit" class="qm-btn qm-btn-primary">Submit nomination →</button>
+                <label class="qm-field"><span data-i18n="dash.qm_election_nominate_for.why_do_you_want_to">Why do you want to stand?</span><textarea id="qm-election-reason" rows="2" required></textarea></label>
+                <label class="qm-field"><span data-i18n="dash.qm_election_nominate_for.why_should_members_vote_for">Why should members vote for you?</span><textarea id="qm-election-why-vote" rows="2" required></textarea></label>
+                <label class="qm-field"><span data-i18n="dash.qm_election_nominate_for.what_changes_will_you_bring">What changes will you bring?</span><textarea id="qm-election-changes" rows="2" required></textarea></label>
+                <label class="qm-field"><span data-i18n="dash.qm_election_nominate_for.past_work_optional">Past work (optional)</span><textarea id="qm-election-past-work" rows="2"></textarea></label>
+                <button data-i18n="dash.qm_election_nominate_for.submit_nomination" type="submit" class="qm-btn qm-btn-primary">Submit nomination →</button>
               </form>
             </div>
             <p class="qm-dash-empty" id="qm-election-nominate-note" hidden></p>
 
             <h3 class="qm-panel-subhead" data-i18n="candidates">Candidates</h3>
             <div id="qm-election-candidates"></div>
-            <p class="qm-dash-empty" id="qm-election-candidates-empty" hidden>No approved candidates yet.</p>
+            <p data-i18n="dash.qp5_details.no_approved_candidates_yet" class="qm-dash-empty" id="qm-election-candidates-empty" hidden>No approved candidates yet.</p>
 
             <h3 class="qm-panel-subhead" data-i18n="village_council">Village Council</h3>
             <ul class="qm-council-roster" id="qm-election-council"></ul>
-            <p class="qm-dash-empty" id="qm-election-council-empty" hidden>No council seats elected yet.</p>
+            <p data-i18n="dash.qp5_details.no_council_seats_elected_yet" class="qm-dash-empty" id="qm-election-council-empty" hidden>No council seats elected yet.</p>
           </div>
         </div>
 
         {{ stat_block("qm-dp-stats") }}
       </div>
       {% else %}
-      <p class="qm-dash-empty">No Public Timeline yet — location data for your present country is still being compiled.</p>
+      <p data-i18n="dash.qm_dash_public.no_public_timeline_yet_location" class="qm-dash-empty">No Public Timeline yet — location data for your present country is still being compiled.</p>
       {% endif %}
     </section>
     {% endif %}
@@ -813,48 +813,48 @@
       <div class="pt-layout pt-layout--full">
         <div class="pt-main">
           <div class="qm-dash-tabs" id="personal-top-tabs">
-            <button class="qm-ptab is-active" data-ptab="family" type="button">🏠 Family Tree</button>
-            <button class="qm-ptab" data-ptab="private" type="button">🔒 Self</button>
-            <button class="qm-ptab" data-ptab="friends" type="button">👥 Friend Groups</button>
-            <button class="qm-ptab" data-ptab="business" type="button">💼 Business Groups</button>
-            <button class="qm-ptab" data-ptab="custom" type="button">➕ Create New Group</button>
+            <button data-i18n="dash.personal_top_tabs.family_tree" class="qm-ptab is-active" data-ptab="family" type="button">🏠 Family Tree</button>
+            <button data-i18n="dash.personal_top_tabs.self" class="qm-ptab" data-ptab="private" type="button">🔒 Self</button>
+            <button data-i18n="dash.personal_top_tabs.friend_groups" class="qm-ptab" data-ptab="friends" type="button">👥 Friend Groups</button>
+            <button data-i18n="dash.personal_top_tabs.business_groups" class="qm-ptab" data-ptab="business" type="button">💼 Business Groups</button>
+            <button data-i18n="dash.personal_top_tabs.create_new_group" class="qm-ptab" data-ptab="custom" type="button">➕ Create New Group</button>
           </div>
 
           <div class="pt-panel" id="pt-private-panel" hidden>
-            <p class="qm-dash-empty">One-to-one chats with people who accepted your message request.</p>
+            <p data-i18n="dash.pt_private_panel.one_to_one_chats_with" class="qm-dash-empty">One-to-one chats with people who accepted your message request.</p>
             <ul class="pt-chatlist" id="pt-chat-list"></ul>
-            <p class="qm-dash-empty" id="pt-chat-empty" hidden>No private chats yet — find someone below and send a message.</p>
+            <p data-i18n="dash.pt_private_panel.no_private_chats_yet_find" class="qm-dash-empty" id="pt-chat-empty" hidden>No private chats yet — find someone below and send a message.</p>
           </div>
 
           <div class="pt-panel" id="pt-family-panel">
 
             <div id="family-activation-gate">
               <div class="qm-intro-card qm-help-trigger">
-                <a class="qm-help-icon" href="{{ url_for('about') }}?from=dashboard#family-tree" title="Learn about the Family Tree" aria-label="Learn about the Family Tree">?</a>
-                <p>Your Family Tree is the foundation of your Personal Timeline. Activate it once by
+                <a data-i18n-attr="title:dash.family_activation_gate.learn_about_the_family_tree|aria-label:dash.family_activation_gate.learn_about_the_family_tree" class="qm-help-icon" href="{{ url_for('about') }}?from=dashboard#family-tree" title="Learn about the Family Tree" aria-label="Learn about the Family Tree">?</a>
+                <p data-i18n="dash.family_activation_gate.your_family_tree_is_the">Your Family Tree is the foundation of your Personal Timeline. Activate it once by
                    telling us about your parents (and, if married, your spouse and children) — we'll
                    check whether a Family Group already exists for them before creating a new one.</p>
               </div>
-              <button type="button" class="qm-btn qm-btn-primary" id="family-activate-start-btn">🌳 Activate Family Timeline</button>
+              <button data-i18n="dash.family_activation_gate.activate_family_timeline" type="button" class="qm-btn qm-btn-primary" id="family-activate-start-btn">🌳 Activate Family Timeline</button>
             </div>
 
             <div id="family-activated-summary" hidden>
-              <p class="qm-dash-empty">Your Family Timeline is active. Pick a group below to view its tree:</p>
+              <p data-i18n="dash.family_activated_summary.your_family_timeline_is_active" class="qm-dash-empty">Your Family Timeline is active. Pick a group below to view its tree:</p>
               <ul class="pt-grouplist" id="family-groups-list"></ul>
             </div>
 
             <div id="family-tree-container" hidden>
               <div class="ft-toolbar">
-                <button type="button" class="qm-btn qm-btn-ghost" id="ft-back-btn">← Back to groups</button>
-                <button type="button" class="qm-btn qm-btn-ghost" id="ft-full-btn" hidden>🌳 Full tree</button>
+                <button data-i18n="dash.family_tree_container.back_to_groups" type="button" class="qm-btn qm-btn-ghost" id="ft-back-btn">← Back to groups</button>
+                <button data-i18n="dash.family_tree_container.full_tree" type="button" class="qm-btn qm-btn-ghost" id="ft-full-btn" hidden>🌳 Full tree</button>
                 <!-- Close family / Everyone (2026-12-03, Step 3): the compact view is the default;
                      "Everyone" is the whole reachable tree. Hidden in Focus mode. -->
-                <div class="ft-view-switch" id="ft-view-switch" role="group" aria-label="Tree view">
-                  <button type="button" class="ft-view-btn is-active" data-view="close" aria-pressed="true">Close family</button>
-                  <button type="button" class="ft-view-btn" data-view="everyone" aria-pressed="false">Everyone</button>
+                <div data-i18n-attr="aria-label:dash.family_tree_container.tree_view" class="ft-view-switch" id="ft-view-switch" role="group" aria-label="Tree view">
+                  <button data-i18n="dash.ft_view_switch.close_family" type="button" class="ft-view-btn is-active" data-view="close" aria-pressed="true">Close family</button>
+                  <button data-i18n="dash.ft_view_switch.everyone" type="button" class="ft-view-btn" data-view="everyone" aria-pressed="false">Everyone</button>
                 </div>
-                <button type="button" class="qm-btn qm-btn-ghost" id="ft-members-btn">👥 Members</button>
-                <button type="button" class="qm-btn qm-btn-ghost" id="ft-leave-btn">🚪 Leave this unit</button>
+                <button data-i18n="dash.family_tree_container.members" type="button" class="qm-btn qm-btn-ghost" id="ft-members-btn">👥 Members</button>
+                <button data-i18n="dash.family_tree_container.leave_this_unit" type="button" class="qm-btn qm-btn-ghost" id="ft-leave-btn">🚪 Leave this unit</button>
               </div>
               <p class="qm-summary-error" id="ft-leave-error" hidden></p>
               <div class="ft-svg-wrap">
@@ -864,133 +864,133 @@
 
             <div id="family-wizard" hidden>
               <div class="qm-steps" id="fw-steps">
-                <div class="qm-step is-active" data-fstep="parents"><span class="qm-step-index">1</span> Parents</div>
-                <div class="qm-step" data-fstep="status"><span class="qm-step-index">2</span> Your Status</div>
-                <div class="qm-step" data-fstep="spouse"><span class="qm-step-index">3</span> Spouse</div>
-                <div class="qm-step" data-fstep="children"><span class="qm-step-index">4</span> Children</div>
-                <div class="qm-step" data-fstep="discover"><span class="qm-step-index">5</span> Discover or Create</div>
-                <div class="qm-step" data-fstep="review"><span class="qm-step-index">6</span> Review</div>
+                <div class="qm-step is-active" data-fstep="parents"><span class="qm-step-index">1</span> <span data-i18n="dash.fw_steps.parents">Parents</span></div>
+                <div class="qm-step" data-fstep="status"><span class="qm-step-index">2</span> <span data-i18n="dash.fw_steps.your_status">Your Status</span></div>
+                <div class="qm-step" data-fstep="spouse"><span class="qm-step-index">3</span> <span data-i18n="dash.fw_steps.spouse">Spouse</span></div>
+                <div class="qm-step" data-fstep="children"><span class="qm-step-index">4</span> <span data-i18n="dash.fw_steps.children">Children</span></div>
+                <div class="qm-step" data-fstep="discover"><span class="qm-step-index">5</span> <span data-i18n="dash.fw_steps.discover_or_create">Discover or Create</span></div>
+                <div class="qm-step" data-fstep="review"><span class="qm-step-index">6</span> <span data-i18n="dash.fw_steps.review">Review</span></div>
               </div>
 
               <section class="qm-screen is-active" id="fw-screen-parents">
-                <p class="qm-timeline-note">Your Birth Parents — not your spouse's.</p>
+                <p data-i18n="dash.fw_screen_parents.your_birth_parents_not_your" class="qm-timeline-note">Your Birth Parents — not your spouse's.</p>
                 <div class="qm-private-columns fw-parents-cols">
                   <div class="qm-private-col">
-                    <h3 class="qm-form-section-title">👨 Father</h3>
-                    <label class="qm-field"><span>Father's Name</span><input type="text" id="fw-father-name" maxlength="80" required /></label>
-                    <label class="fw-deceased-check"><input type="checkbox" id="fw-father-deceased" /><span>No longer living</span></label>
+                    <h3 data-i18n="dash.fw_screen_parents.father" class="qm-form-section-title">👨 Father</h3>
+                    <label class="qm-field"><span data-i18n="dash.fw_screen_parents.father_s_name">Father's Name</span><input type="text" id="fw-father-name" maxlength="80" required /></label>
+                    <label class="fw-deceased-check"><input type="checkbox" id="fw-father-deceased" /><span data-i18n="dash.fw_screen_parents.no_longer_living">No longer living</span></label>
                   </div>
                   <div class="qm-private-col">
-                    <h3 class="qm-form-section-title">👩 Mother</h3>
-                    <label class="qm-field"><span>Mother's Name</span><input type="text" id="fw-mother-name" maxlength="80" required /></label>
-                    <label class="fw-deceased-check"><input type="checkbox" id="fw-mother-deceased" /><span>No longer living</span></label>
+                    <h3 data-i18n="dash.fw_screen_parents.mother" class="qm-form-section-title">👩 Mother</h3>
+                    <label class="qm-field"><span data-i18n="dash.fw_screen_parents.mother_s_name">Mother's Name</span><input type="text" id="fw-mother-name" maxlength="80" required /></label>
+                    <label class="fw-deceased-check"><input type="checkbox" id="fw-mother-deceased" /><span data-i18n="dash.fw_screen_parents.no_longer_living">No longer living</span></label>
                   </div>
                 </div>
 
-                <p class="qm-dash-empty">Are your grandparents alive or known?</p>
+                <p data-i18n="dash.fw_screen_parents.are_your_grandparents_alive_or" class="qm-dash-empty">Are your grandparents alive or known?</p>
                 <div class="qm-gender-group" id="fw-grandparents-group">
-                  <button type="button" class="qm-gender-btn" data-grandparents="yes">🧓<span>Yes</span></button>
-                  <button type="button" class="qm-gender-btn" data-grandparents="no">🚫<span>No</span></button>
+                  <button type="button" class="qm-gender-btn" data-grandparents="yes">🧓<span data-i18n="dash.fw_grandparents_group.yes">Yes</span></button>
+                  <button type="button" class="qm-gender-btn" data-grandparents="no">🚫<span data-i18n="dash.fw_grandparents_group.no">No</span></button>
                 </div>
                 <div id="fw-grandparents-wrap" hidden>
                   <div class="qm-private-columns fw-parents-cols">
                     <div class="qm-private-col">
-                      <h3 class="qm-form-section-title">👴👵 Father's Parents</h3>
-                      <label class="qm-field"><span>Grandfather's Name</span><input type="text" id="fw-ff-name" maxlength="80" /></label>
-                      <label class="fw-deceased-check"><input type="checkbox" id="fw-ff-deceased" /><span>No longer living</span></label>
-                      <label class="qm-field"><span>Grandmother's Name</span><input type="text" id="fw-fm-name" maxlength="80" /></label>
-                      <label class="fw-deceased-check"><input type="checkbox" id="fw-fm-deceased" /><span>No longer living</span></label>
+                      <h3 data-i18n="dash.fw_grandparents_wrap.father_s_parents" class="qm-form-section-title">👴👵 Father's Parents</h3>
+                      <label class="qm-field"><span data-i18n="dash.fw_grandparents_wrap.grandfather_s_name">Grandfather's Name</span><input type="text" id="fw-ff-name" maxlength="80" /></label>
+                      <label class="fw-deceased-check"><input type="checkbox" id="fw-ff-deceased" /><span data-i18n="dash.fw_screen_parents.no_longer_living">No longer living</span></label>
+                      <label class="qm-field"><span data-i18n="dash.fw_grandparents_wrap.grandmother_s_name">Grandmother's Name</span><input type="text" id="fw-fm-name" maxlength="80" /></label>
+                      <label class="fw-deceased-check"><input type="checkbox" id="fw-fm-deceased" /><span data-i18n="dash.fw_screen_parents.no_longer_living">No longer living</span></label>
                     </div>
                     <div class="qm-private-col">
-                      <h3 class="qm-form-section-title">👴👵 Mother's Parents</h3>
-                      <label class="qm-field"><span>Grandfather's Name</span><input type="text" id="fw-mf-name" maxlength="80" /></label>
-                      <label class="fw-deceased-check"><input type="checkbox" id="fw-mf-deceased" /><span>No longer living</span></label>
-                      <label class="qm-field"><span>Grandmother's Name</span><input type="text" id="fw-mm-name" maxlength="80" /></label>
-                      <label class="fw-deceased-check"><input type="checkbox" id="fw-mm-deceased" /><span>No longer living</span></label>
+                      <h3 data-i18n="dash.fw_grandparents_wrap.mother_s_parents" class="qm-form-section-title">👴👵 Mother's Parents</h3>
+                      <label class="qm-field"><span data-i18n="dash.fw_grandparents_wrap.grandfather_s_name">Grandfather's Name</span><input type="text" id="fw-mf-name" maxlength="80" /></label>
+                      <label class="fw-deceased-check"><input type="checkbox" id="fw-mf-deceased" /><span data-i18n="dash.fw_screen_parents.no_longer_living">No longer living</span></label>
+                      <label class="qm-field"><span data-i18n="dash.fw_grandparents_wrap.grandmother_s_name">Grandmother's Name</span><input type="text" id="fw-mm-name" maxlength="80" /></label>
+                      <label class="fw-deceased-check"><input type="checkbox" id="fw-mm-deceased" /><span data-i18n="dash.fw_screen_parents.no_longer_living">No longer living</span></label>
                     </div>
                   </div>
                 </div>
 
                 <p class="qm-summary-error" id="fw-parents-error" hidden></p>
-                <div class="qm-summary-actions"><span></span><button type="button" class="qm-btn qm-btn-primary" id="fw-parents-next-btn">Next →</button></div>
+                <div class="qm-summary-actions"><span></span><button data-i18n="dash.fw_screen_parents.next" type="button" class="qm-btn qm-btn-primary" id="fw-parents-next-btn">Next →</button></div>
               </section>
 
               <section class="qm-screen" id="fw-screen-status">
-                <p class="qm-dash-empty">What is your current relationship status?</p>
+                <p data-i18n="dash.fw_screen_status.what_is_your_current_relationship" class="qm-dash-empty">What is your current relationship status?</p>
                 <div class="qm-gender-group" id="fw-status-group">
-                  <button type="button" class="qm-gender-btn" data-relationship="single">🧍<span>Single / Never Married</span></button>
-                  <button type="button" class="qm-gender-btn" data-relationship="married">💍<span>Married</span></button>
-                  <button type="button" class="qm-gender-btn" data-relationship="separated">🤝<span>Separated</span></button>
-                  <button type="button" class="qm-gender-btn" data-relationship="divorced">📄<span>Divorced</span></button>
-                  <button type="button" class="qm-gender-btn" data-relationship="widowed">🕊️<span>Widowed</span></button>
+                  <button type="button" class="qm-gender-btn" data-relationship="single">🧍<span data-i18n="dash.fw_status_group.single_never_married">Single / Never Married</span></button>
+                  <button type="button" class="qm-gender-btn" data-relationship="married">💍<span data-i18n="dash.fw_status_group.married">Married</span></button>
+                  <button type="button" class="qm-gender-btn" data-relationship="separated">🤝<span data-i18n="dash.fw_status_group.separated">Separated</span></button>
+                  <button type="button" class="qm-gender-btn" data-relationship="divorced">📄<span data-i18n="dash.fw_status_group.divorced">Divorced</span></button>
+                  <button type="button" class="qm-gender-btn" data-relationship="widowed">🕊️<span data-i18n="dash.fw_status_group.widowed">Widowed</span></button>
                 </div>
                 <p class="qm-summary-error" id="fw-status-error" hidden></p>
                 <div class="qm-summary-actions">
-                  <button type="button" class="qm-btn qm-btn-ghost" id="fw-status-back-btn">← Back</button>
-                  <button type="button" class="qm-btn qm-btn-primary" id="fw-status-next-btn">Next →</button>
+                  <button data-i18n="dash.fw_screen_status.back" type="button" class="qm-btn qm-btn-ghost" id="fw-status-back-btn">← Back</button>
+                  <button data-i18n="dash.fw_screen_parents.next" type="button" class="qm-btn qm-btn-primary" id="fw-status-next-btn">Next →</button>
                 </div>
               </section>
 
               <section class="qm-screen" id="fw-screen-spouse">
                 <div class="qm-private-col">
-                  <h3 class="qm-form-section-title" id="fw-spouse-heading">💍 Spouse</h3>
-                  <label class="qm-field"><span>Spouse's Name</span><input type="text" id="fw-spouse-name" maxlength="80" /></label>
-                  <label class="fw-deceased-check"><input type="checkbox" id="fw-spouse-onapp" /><span>Is your spouse already on Qumanity?</span></label>
+                  <h3 data-i18n="dash.fw_screen_spouse.spouse" class="qm-form-section-title" id="fw-spouse-heading">💍 Spouse</h3>
+                  <label class="qm-field"><span data-i18n="dash.fw_screen_spouse.spouse_s_name">Spouse's Name</span><input type="text" id="fw-spouse-name" maxlength="80" /></label>
+                  <label class="fw-deceased-check"><input type="checkbox" id="fw-spouse-onapp" /><span data-i18n="dash.fw_screen_spouse.is_your_spouse_already_on">Is your spouse already on Qumanity?</span></label>
                   <div id="fw-spouse-search-row" hidden>
-                    <label class="qm-field"><span>Spouse's 12-digit Public ID</span>
-                      <input type="text" id="fw-spouse-search-input" placeholder="e.g. 123456789012 or X7K-RM-..." />
+                    <label class="qm-field"><span data-i18n="dash.fw_spouse_search_row.spouse_s_12_digit_public">Spouse's 12-digit Public ID</span>
+                      <input data-i18n-attr="placeholder:dash.fw_spouse_search_row.e_g_123456789012_or_x7k" type="text" id="fw-spouse-search-input" placeholder="e.g. 123456789012 or X7K-RM-..." />
                     </label>
-                    <button type="button" class="qm-btn qm-btn-ghost" id="fw-spouse-search-btn">Find</button>
+                    <button data-i18n="dash.fw_spouse_search_row.find" type="button" class="qm-btn qm-btn-ghost" id="fw-spouse-search-btn">Find</button>
                     <div id="fw-spouse-search-result"></div>
                   </div>
                 </div>
 
-                <p class="qm-dash-empty">Are your spouse's parents alive or known?</p>
+                <p data-i18n="dash.fw_screen_spouse.are_your_spouse_s_parents" class="qm-dash-empty">Are your spouse's parents alive or known?</p>
                 <div class="qm-gender-group" id="fw-spouse-grandparents-group">
-                  <button type="button" class="qm-gender-btn" data-spouseparents="yes">🧓<span>Yes</span></button>
-                  <button type="button" class="qm-gender-btn" data-spouseparents="no">🚫<span>No</span></button>
+                  <button type="button" class="qm-gender-btn" data-spouseparents="yes">🧓<span data-i18n="dash.fw_grandparents_group.yes">Yes</span></button>
+                  <button type="button" class="qm-gender-btn" data-spouseparents="no">🚫<span data-i18n="dash.fw_grandparents_group.no">No</span></button>
                 </div>
                 <div id="fw-spouse-parents-wrap" hidden>
                   <div class="qm-private-col">
-                    <h3 class="qm-form-section-title" id="fw-spouse-parents-heading">👴👵 Spouse's Parents</h3>
-                    <label class="qm-field"><span>Spouse's Father's Name</span><input type="text" id="fw-sf-name" maxlength="80" /></label>
-                    <label class="fw-deceased-check"><input type="checkbox" id="fw-sf-deceased" /><span>No longer living</span></label>
-                    <label class="qm-field"><span>Spouse's Mother's Name</span><input type="text" id="fw-sm-name" maxlength="80" /></label>
-                    <label class="fw-deceased-check"><input type="checkbox" id="fw-sm-deceased" /><span>No longer living</span></label>
+                    <h3 data-i18n="dash.fw_spouse_parents_wrap.spouse_s_parents" class="qm-form-section-title" id="fw-spouse-parents-heading">👴👵 Spouse's Parents</h3>
+                    <label class="qm-field"><span data-i18n="dash.fw_spouse_parents_wrap.spouse_s_father_s_name">Spouse's Father's Name</span><input type="text" id="fw-sf-name" maxlength="80" /></label>
+                    <label class="fw-deceased-check"><input type="checkbox" id="fw-sf-deceased" /><span data-i18n="dash.fw_screen_parents.no_longer_living">No longer living</span></label>
+                    <label class="qm-field"><span data-i18n="dash.fw_spouse_parents_wrap.spouse_s_mother_s_name">Spouse's Mother's Name</span><input type="text" id="fw-sm-name" maxlength="80" /></label>
+                    <label class="fw-deceased-check"><input type="checkbox" id="fw-sm-deceased" /><span data-i18n="dash.fw_screen_parents.no_longer_living">No longer living</span></label>
                   </div>
                 </div>
 
                 <p class="qm-summary-error" id="fw-marital-error" hidden></p>
                 <div class="qm-summary-actions">
-                  <button type="button" class="qm-btn qm-btn-ghost" id="fw-marital-back-btn">← Back</button>
-                  <button type="button" class="qm-btn qm-btn-primary" id="fw-marital-next-btn">Next →</button>
+                  <button data-i18n="dash.fw_screen_status.back" type="button" class="qm-btn qm-btn-ghost" id="fw-marital-back-btn">← Back</button>
+                  <button data-i18n="dash.fw_screen_parents.next" type="button" class="qm-btn qm-btn-primary" id="fw-marital-next-btn">Next →</button>
                 </div>
               </section>
 
               <section class="qm-screen" id="fw-screen-children">
-                <p class="qm-dash-empty">Do you have children?</p>
+                <p data-i18n="dash.fw_screen_children.do_you_have_children" class="qm-dash-empty">Do you have children?</p>
                 <div class="qm-gender-group" id="fw-has-children-group">
-                  <button type="button" class="qm-gender-btn" data-haschildren="yes">👶<span>Yes</span></button>
-                  <button type="button" class="qm-gender-btn" data-haschildren="no">🚫<span>No</span></button>
+                  <button type="button" class="qm-gender-btn" data-haschildren="yes">👶<span data-i18n="dash.fw_grandparents_group.yes">Yes</span></button>
+                  <button type="button" class="qm-gender-btn" data-haschildren="no">🚫<span data-i18n="dash.fw_grandparents_group.no">No</span></button>
                 </div>
                 <div id="fw-children-rows-wrap" hidden>
-                  <p class="qm-dash-empty">Add a name, and whether they're your son or daughter, for each child.</p>
+                  <p data-i18n="dash.fw_children_rows_wrap.add_a_name_and_whether" class="qm-dash-empty">Add a name, and whether they're your son or daughter, for each child.</p>
                   <div id="fw-children-rows"></div>
-                  <button type="button" class="qm-btn qm-btn-ghost" id="fw-add-child-btn">+ Add another child</button>
+                  <button data-i18n="dash.fw_children_rows_wrap.add_another_child" type="button" class="qm-btn qm-btn-ghost" id="fw-add-child-btn">+ Add another child</button>
                 </div>
                 <p class="qm-summary-error" id="fw-children-error" hidden></p>
                 <div class="qm-summary-actions">
-                  <button type="button" class="qm-btn qm-btn-ghost" id="fw-children-back-btn">← Back</button>
-                  <button type="button" class="qm-btn qm-btn-primary" id="fw-children-next-btn">Next →</button>
+                  <button data-i18n="dash.fw_screen_status.back" type="button" class="qm-btn qm-btn-ghost" id="fw-children-back-btn">← Back</button>
+                  <button data-i18n="dash.fw_screen_parents.next" type="button" class="qm-btn qm-btn-primary" id="fw-children-next-btn">Next →</button>
                 </div>
               </section>
 
               <section class="qm-screen" id="fw-screen-discover">
-                <p class="qm-dash-empty">We checked each name against existing Family Groups — review each one below.</p>
+                <p data-i18n="dash.fw_screen_discover.we_checked_each_name_against" class="qm-dash-empty">We checked each name against existing Family Groups — review each one below.</p>
                 <div id="fw-discover-list"></div>
                 <div class="qm-summary-actions">
-                  <button type="button" class="qm-btn qm-btn-ghost" id="fw-discover-back-btn">← Back</button>
-                  <button type="button" class="qm-btn qm-btn-primary" id="fw-discover-next-btn">Next →</button>
+                  <button data-i18n="dash.fw_screen_status.back" type="button" class="qm-btn qm-btn-ghost" id="fw-discover-back-btn">← Back</button>
+                  <button data-i18n="dash.fw_screen_parents.next" type="button" class="qm-btn qm-btn-primary" id="fw-discover-next-btn">Next →</button>
                 </div>
               </section>
 
@@ -999,8 +999,8 @@
                 <p class="qm-summary-error" id="fw-review-error" hidden></p>
                 <p class="qm-timeline-note" id="fw-review-partial-note" hidden></p>
                 <div class="qm-summary-actions">
-                  <button type="button" class="qm-btn qm-btn-ghost" id="fw-review-back-btn">← Back</button>
-                  <button type="button" class="qm-btn qm-btn-primary" id="fw-review-activate-btn">✅ Activate</button>
+                  <button data-i18n="dash.fw_screen_status.back" type="button" class="qm-btn qm-btn-ghost" id="fw-review-back-btn">← Back</button>
+                  <button data-i18n="dash.fw_screen_review.activate" type="button" class="qm-btn qm-btn-primary" id="fw-review-activate-btn">✅ Activate</button>
                 </div>
               </section>
             </div>
@@ -1009,29 +1009,29 @@
 
           <div class="pt-panel" id="pt-friends-panel" hidden>
             <ul class="pt-grouplist" id="pt-friends-list"></ul>
-            <form class="pt-new-group-inline" data-category="friends"><input type="text" maxlength="60" placeholder="New friend group, e.g. College Friends" required /><button type="submit" class="qm-btn qm-btn-ghost">+ New</button></form>
+            <form class="pt-new-group-inline" data-category="friends"><input data-i18n-attr="placeholder:dash.pt_friends_panel.new_friend_group_e_g" type="text" maxlength="60" placeholder="New friend group, e.g. College Friends" required /><button data-i18n="dash.pt_friends_panel.new" type="submit" class="qm-btn qm-btn-ghost">+ New</button></form>
           </div>
 
           <div class="pt-panel" id="pt-business-panel" hidden>
-            <p class="qm-dash-empty">Vendors, service providers and colleagues — every business chat you've started.</p>
+            <p data-i18n="dash.pt_business_panel.vendors_service_providers_and_colleagues" class="qm-dash-empty">Vendors, service providers and colleagues — every business chat you've started.</p>
             <ul class="pt-grouplist" id="pt-business-list"></ul>
-            <form class="pt-new-group-inline" data-category="business"><input type="text" maxlength="60" placeholder="New business, e.g. corner shop or a vendor" required /><button type="submit" class="qm-btn qm-btn-ghost">+ New</button></form>
+            <form class="pt-new-group-inline" data-category="business"><input data-i18n-attr="placeholder:dash.pt_business_panel.new_business_e_g_corner" type="text" maxlength="60" placeholder="New business, e.g. corner shop or a vendor" required /><button data-i18n="dash.pt_friends_panel.new" type="submit" class="qm-btn qm-btn-ghost">+ New</button></form>
           </div>
 
           <div class="pt-panel" id="pt-custom-panel" hidden>
-            <p class="qm-dash-empty">Any new group you create, outside Family/Friends/Business. You can move one into those categories later.</p>
+            <p data-i18n="dash.pt_custom_panel.any_new_group_you_create" class="qm-dash-empty">Any new group you create, outside Family/Friends/Business. You can move one into those categories later.</p>
             <ul class="pt-grouplist" id="pt-custom-list"></ul>
-            <form class="pt-new-group-inline" data-category="custom"><input type="text" maxlength="60" placeholder="Name your new group" required /><button type="submit" class="qm-btn qm-btn-ghost">+ Create</button></form>
+            <form class="pt-new-group-inline" data-category="custom"><input data-i18n-attr="placeholder:dash.pt_custom_panel.name_your_new_group" type="text" maxlength="60" placeholder="Name your new group" required /><button data-i18n="dash.pt_custom_panel.create" type="submit" class="qm-btn qm-btn-ghost">+ Create</button></form>
           </div>
         </div>
 
         <aside class="pt-side" hidden>
           <div class="qm-dash-card">
             <h2>🔎 <span data-i18n="find_connect">Find &amp; connect</span></h2>
-            <p class="qm-dash-empty">Search a 12-digit Public ID, an Account ID, or a name.</p>
+            <p data-i18n="dash.qm_dash_personal.search_a_12_digit_public" class="qm-dash-empty">Search a 12-digit Public ID, an Account ID, or a name.</p>
             <div class="pt-search-row">
-              <input type="text" class="qm-explorer-search" id="pt-search-input" placeholder="e.g. 123456789012 or a name" />
-              <button type="button" class="qm-btn qm-btn-ghost" id="pt-search-btn">Search</button>
+              <input data-i18n-attr="placeholder:dash.qm_dash_personal.e_g_123456789012_or_a" type="text" class="qm-explorer-search" id="pt-search-input" placeholder="e.g. 123456789012 or a name" />
+              <button data-i18n="dash.qm_dash_personal.search" type="button" class="qm-btn qm-btn-ghost" id="pt-search-btn">Search</button>
             </div>
             <div id="pt-search-result"></div>
           </div>
@@ -1039,7 +1039,7 @@
           <div class="qm-dash-card">
             <h2>📥 <span data-i18n="requests">Requests</span></h2>
             <ul class="pt-inbox" id="pt-inbox-list"></ul>
-            <p class="qm-dash-empty" id="pt-inbox-empty" hidden>No pending requests.</p>
+            <p data-i18n="dash.qm_dash_personal.no_pending_requests" class="qm-dash-empty" id="pt-inbox-empty" hidden>No pending requests.</p>
           </div>
 
           <!-- The slide-in Family Tree chat panel that used to live here (2026-10-28 "living map"
@@ -1058,14 +1058,14 @@
            unchanged -- Members is a management action, not the conversation itself. -->
       <div class="dq-modal" id="pt-members-modal" hidden role="dialog" aria-modal="true">
         <div class="dq-modal-box dq-modal-wide">
-          <button type="button" class="dq-modal-back" data-close aria-label="Close" title="Close">← Close</button>
+          <button data-i18n="dash.pt_members_modal.close" data-i18n-attr="title:dash.qm_dash_home.close|aria-label:dash.qm_dash_home.close" type="button" class="dq-modal-back" data-close aria-label="Close" title="Close">← Close</button>
           <h3 data-i18n="members">Members</h3>
           <ul class="ft-members-list" id="pt-members-list"></ul>
 
           <div id="pt-members-add-section" hidden>
-            <h4 class="qm-form-section-title">Add Member by Public ID</h4>
-            <label class="qm-field"><span>Enter 12-digit Public ID</span><input type="text" id="pt-members-search-input" placeholder="e.g. 4060 2408 5969" inputmode="numeric" /></label>
-            <button type="button" class="qm-btn qm-btn-ghost" id="pt-members-search-btn">Find</button>
+            <h4 data-i18n="dash.pt_members_add_section.add_member_by_public_id" class="qm-form-section-title">Add Member by Public ID</h4>
+            <label class="qm-field"><span data-i18n="dash.pt_members_add_section.enter_12_digit_public_id">Enter 12-digit Public ID</span><input type="text" id="pt-members-search-input" placeholder="e.g. 4060 2408 5969" inputmode="numeric" /></label>
+            <button data-i18n="dash.fw_spouse_search_row.find" type="button" class="qm-btn qm-btn-ghost" id="pt-members-search-btn">Find</button>
             <div id="pt-members-search-result"></div>
           </div>
 
@@ -1080,7 +1080,7 @@
            based on the clicked person's claimed status. See static/js/family_tree.js. -->
       <div class="dq-modal ft-profile-modal" id="ft-profile-modal" hidden role="dialog" aria-modal="true" aria-labelledby="ft-profile-name">
         <div class="dq-modal-box ft-profile-box">
-          <button type="button" class="dq-modal-back" data-close aria-label="Close profile" title="Close">← Close</button>
+          <button data-i18n="dash.pt_members_modal.close" data-i18n-attr="title:dash.qm_dash_home.close|aria-label:dash.ft_profile_modal.close_profile" type="button" class="dq-modal-back" data-close aria-label="Close profile" title="Close">← Close</button>
 
           <div class="ft-profile-header">
             <div class="ft-profile-avatar" id="ft-profile-avatar"></div>
@@ -1097,45 +1097,45 @@
             <!-- Link Member (2026-12-03): invite and confirm. The person named by Public ID is
                  asked "Is this you?" in their own requests; nothing in the tree changes until they
                  say yes. #ft-profile-link-pending replaces the search while a request waits. -->
-            <h4 class="qm-form-section-title">🔗 Link a Qumanity member</h4>
+            <h4 data-i18n="dash.ft_profile_unclaimed_bod.link_a_qumanity_member" class="qm-form-section-title">🔗 Link a Qumanity member</h4>
             <div class="ft-link-pending" id="ft-profile-link-pending" hidden>
-              <p>A request is waiting for this person to confirm it's them. The card stays a placeholder until they do.</p>
-              <button type="button" class="qm-btn qm-btn-ghost" id="ft-profile-link-cancel">Cancel request</button>
+              <p data-i18n="dash.ft_profile_link_pending.a_request_is_waiting_for">A request is waiting for this person to confirm it's them. The card stays a placeholder until they do.</p>
+              <button data-i18n="dash.ft_profile_link_pending.cancel_request" type="button" class="qm-btn qm-btn-ghost" id="ft-profile-link-cancel">Cancel request</button>
               <p class="qm-summary-error" id="ft-profile-link-cancel-error" hidden></p>
             </div>
             <div id="ft-profile-link-form">
-              <label class="qm-field"><span>Enter their 12-digit Public ID</span>
+              <label class="qm-field"><span data-i18n="dash.ft_profile_link_form.enter_their_12_digit_public">Enter their 12-digit Public ID</span>
                 <input type="text" id="ft-profile-link-input" inputmode="numeric" placeholder="e.g. 4060 2408 5969" />
               </label>
-              <p class="qm-timeline-note ft-link-hint">They'll be asked to confirm it's them before anything changes.</p>
+              <p data-i18n="dash.ft_profile_link_form.they_ll_be_asked_to" class="qm-timeline-note ft-link-hint">They'll be asked to confirm it's them before anything changes.</p>
               <div id="ft-profile-link-result"></div>
             </div>
 
-            <div class="ft-profile-or" role="separator" aria-label="or"><span>OR</span></div>
+            <div data-i18n-attr="aria-label:dash.ft_profile_unclaimed_bod.or" class="ft-profile-or" role="separator" aria-label="or"><span data-i18n="dash.ft_profile_unclaimed_bod.or_2">OR</span></div>
 
-            <h4 class="qm-form-section-title">✏️ Add Family Member Details</h4>
+            <h4 data-i18n="dash.ft_profile_unclaimed_bod.add_family_member_details" class="qm-form-section-title">✏️ Add Family Member Details</h4>
             <div class="qm-private-columns">
-              <label class="qm-field"><span>First Name</span><input type="text" id="ft-profile-first-name" maxlength="60" /></label>
-              <label class="qm-field"><span>Middle Name</span><input type="text" id="ft-profile-middle-name" maxlength="60" /></label>
+              <label class="qm-field"><span data-i18n="dash.ft_profile_unclaimed_bod.first_name">First Name</span><input type="text" id="ft-profile-first-name" maxlength="60" /></label>
+              <label class="qm-field"><span data-i18n="dash.ft_profile_unclaimed_bod.middle_name">Middle Name</span><input type="text" id="ft-profile-middle-name" maxlength="60" /></label>
             </div>
-            <label class="qm-field"><span>Last Name</span><input type="text" id="ft-profile-last-name" maxlength="60" /></label>
+            <label class="qm-field"><span data-i18n="dash.ft_profile_unclaimed_bod.last_name">Last Name</span><input type="text" id="ft-profile-last-name" maxlength="60" /></label>
             <div class="qm-gender-group" id="ft-profile-gender-group">
-              <button type="button" class="qm-gender-btn" data-gender="male">👦<span>Male</span></button>
-              <button type="button" class="qm-gender-btn" data-gender="female">👧<span>Female</span></button>
-              <button type="button" class="qm-gender-btn" data-gender="both">⚧️<span>Third Gender</span></button>
+              <button type="button" class="qm-gender-btn" data-gender="male">👦<span data-i18n="dash.ft_profile_gender_group.male">Male</span></button>
+              <button type="button" class="qm-gender-btn" data-gender="female">👧<span data-i18n="dash.ft_profile_gender_group.female">Female</span></button>
+              <button type="button" class="qm-gender-btn" data-gender="both">⚧️<span data-i18n="dash.ft_profile_gender_group.third_gender">Third Gender</span></button>
             </div>
-            <label class="qm-field"><span>Approximate Age</span><input type="number" id="ft-profile-approx-age" min="0" max="130" inputmode="numeric" /></label>
-            <button type="button" class="qm-btn qm-btn-primary" id="ft-profile-save-btn">Save</button>
+            <label class="qm-field"><span data-i18n="dash.ft_profile_unclaimed_bod.approximate_age">Approximate Age</span><input type="number" id="ft-profile-approx-age" min="0" max="130" inputmode="numeric" /></label>
+            <button data-i18n="dash.election_history_card.save" type="button" class="qm-btn qm-btn-primary" id="ft-profile-save-btn">Save</button>
             <p class="qm-summary-error" id="ft-profile-save-error" hidden></p>
-            <p class="qm-dash-empty" id="ft-profile-save-success" hidden>✓ Saved</p>
+            <p data-i18n="dash.ft_profile_unclaimed_bod.saved" class="qm-dash-empty" id="ft-profile-save-success" hidden>✓ Saved</p>
           </div>
 
           <div class="ft-profile-cascade" id="ft-profile-cascade" hidden></div>
 
           <div class="ft-profile-actions" id="ft-profile-actions">
-            <button type="button" class="qm-btn qm-btn-ghost" id="ft-profile-add-sibling-btn">+ Add Sibling</button>
-            <button type="button" class="qm-btn qm-btn-ghost" id="ft-profile-add-child-btn">+ Add Child</button>
-            <button type="button" class="qm-btn qm-btn-ghost" id="ft-profile-add-spouse-btn">+ Add Spouse</button>
+            <button data-i18n="dash.ft_profile_actions.add_sibling" type="button" class="qm-btn qm-btn-ghost" id="ft-profile-add-sibling-btn">+ Add Sibling</button>
+            <button data-i18n="dash.ft_profile_actions.add_child" type="button" class="qm-btn qm-btn-ghost" id="ft-profile-add-child-btn">+ Add Child</button>
+            <button data-i18n="dash.ft_profile_actions.add_spouse" type="button" class="qm-btn qm-btn-ghost" id="ft-profile-add-spouse-btn">+ Add Spouse</button>
           </div>
           <div class="ft-profile-inline-form" id="ft-profile-inline-form" hidden></div>
           <p class="qm-summary-error" id="ft-profile-action-error" hidden></p>
@@ -1144,27 +1144,27 @@
 
       <div class="dq-modal" id="ft-add-modal" hidden role="dialog" aria-modal="true">
         <div class="dq-modal-box">
-          <button type="button" class="dq-modal-back" data-close aria-label="Close" title="Close">← Close</button>
-          <h3 id="ft-add-modal-title">Add Family Member</h3>
+          <button data-i18n="dash.pt_members_modal.close" data-i18n-attr="title:dash.qm_dash_home.close|aria-label:dash.qm_dash_home.close" type="button" class="dq-modal-back" data-close aria-label="Close" title="Close">← Close</button>
+          <h3 data-i18n="dash.ft_add_modal.add_family_member" id="ft-add-modal-title">Add Family Member</h3>
 
           <div id="ft-add-parents-fields">
-            <label class="qm-field"><span>Father's Name</span><input type="text" id="ft-add-father-name" maxlength="80" /></label>
-            <label class="qm-field"><span>Mother's Name</span><input type="text" id="ft-add-mother-name" maxlength="80" /></label>
+            <label class="qm-field"><span data-i18n="dash.fw_screen_parents.father_s_name">Father's Name</span><input type="text" id="ft-add-father-name" maxlength="80" /></label>
+            <label class="qm-field"><span data-i18n="dash.fw_screen_parents.mother_s_name">Mother's Name</span><input type="text" id="ft-add-mother-name" maxlength="80" /></label>
           </div>
 
-          <button type="button" class="qm-btn qm-btn-primary" id="ft-add-save-btn">Add</button>
+          <button data-i18n="dash.ft_add_modal.add" type="button" class="qm-btn qm-btn-primary" id="ft-add-save-btn">Add</button>
           <p class="qm-summary-error" id="ft-add-error" hidden></p>
         </div>
       </div>
 
       <div class="dq-modal" id="ft-members-modal" hidden role="dialog" aria-modal="true">
         <div class="dq-modal-box dq-modal-wide">
-          <button type="button" class="dq-modal-back" data-close aria-label="Close" title="Close">← Close</button>
+          <button data-i18n="dash.pt_members_modal.close" data-i18n-attr="title:dash.qm_dash_home.close|aria-label:dash.qm_dash_home.close" type="button" class="dq-modal-back" data-close aria-label="Close" title="Close">← Close</button>
           <h3 data-i18n="members">Members</h3>
           <ul class="ft-members-list" id="ft-members-list"></ul>
 
-          <h4 class="qm-form-section-title">Add Member by Public ID</h4>
-          <label class="qm-field"><span>Enter 12-digit Public ID</span><input type="text" id="ft-members-search-input" placeholder="e.g. 4060 2408 5969" inputmode="numeric" /></label>
+          <h4 data-i18n="dash.pt_members_add_section.add_member_by_public_id" class="qm-form-section-title">Add Member by Public ID</h4>
+          <label class="qm-field"><span data-i18n="dash.pt_members_add_section.enter_12_digit_public_id">Enter 12-digit Public ID</span><input type="text" id="ft-members-search-input" placeholder="e.g. 4060 2408 5969" inputmode="numeric" /></label>
           <div id="ft-members-search-result"></div>
 
           <p class="qm-summary-error" id="ft-members-error" hidden></p>
@@ -1175,19 +1175,19 @@
   </main>
   </div>
 
-  <nav class="qm-bottom-nav" aria-label="Timelines">
-    <button class="qm-dash-tab qm-bottom-nav-btn" data-tab="global" type="button" title="Global">
+  <nav data-i18n-attr="aria-label:dash.page.timelines" class="qm-bottom-nav" aria-label="Timelines">
+    <button data-i18n-attr="title:dash.page.global" class="qm-dash-tab qm-bottom-nav-btn" data-tab="global" type="button" title="Global">
       <span aria-hidden="true">🌍</span><small data-i18n="tab_global">Global</small>
     </button>
     {% if not profile.is_global_account %}
-    <button class="qm-dash-tab qm-bottom-nav-btn" data-tab="public" type="button" title="Public">
+    <button data-i18n-attr="title:dash.page.public" class="qm-dash-tab qm-bottom-nav-btn" data-tab="public" type="button" title="Public">
       <span aria-hidden="true">🏘️</span><small data-i18n="tab_public">Public</small>
     </button>
     {% endif %}
-    <button class="qm-dash-tab qm-bottom-nav-btn" data-tab="personal" type="button" title="Personal">
+    <button data-i18n-attr="title:dash.page.personal" class="qm-dash-tab qm-bottom-nav-btn" data-tab="personal" type="button" title="Personal">
       <span aria-hidden="true">❤️</span><small data-i18n="tab_personal">Personal</small>
     </button>
-    <button class="qm-dash-tab qm-bottom-nav-btn is-active" data-tab="private" type="button" title="Private">
+    <button data-i18n-attr="title:dash.qm_dash_home.private" class="qm-dash-tab qm-bottom-nav-btn is-active" data-tab="private" type="button" title="Private">
       <span aria-hidden="true">👤</span><small data-i18n="tab_private">Private</small>
     </button>
   </nav>
@@ -1200,8 +1200,8 @@
   <div class="qm-chat-members-overlay" id="qm-chat-members-overlay" hidden>
     <div class="qm-chat-members-panel">
       <div class="qm-chat-members-head">
-        <span>Members</span>
-        <button type="button" class="qm-chat-members-close" id="qm-chat-members-close" aria-label="Close">✕</button>
+        <span data-i18n="dash.qm_chat_feed_active.members">Members</span>
+        <button data-i18n-attr="aria-label:dash.qm_dash_home.close" type="button" class="qm-chat-members-close" id="qm-chat-members-close" aria-label="Close">✕</button>
       </div>
       <div class="qm-chat-members-list" id="qm-chat-members-list"></div>
     </div>
@@ -1213,17 +1213,17 @@
        openStatsModal()). The sidebar itself is untouched -- it still serves the explorer tree. -->
   <div class="dq-modal" id="qm-stats-modal" hidden role="dialog" aria-modal="true">
     <div class="dq-modal-box dq-modal-wide">
-      <button type="button" class="dq-modal-back" data-close aria-label="Close" title="Close">← Close</button>
+      <button data-i18n="dash.pt_members_modal.close" data-i18n-attr="title:dash.qm_dash_home.close|aria-label:dash.qm_dash_home.close" type="button" class="dq-modal-back" data-close aria-label="Close" title="Close">← Close</button>
       {{ stat_block("qm-stats-modal") }}
       <!-- Transactions (2026-11-01): modal-only, not part of stat_block -- the always-on sidebar
            stays a quick Qoins-count glance; this full list is what clicking it is for. Reuses
            GET /api/wallet/history/<level>/<id>, the same endpoint board.js's Q-Punch panel's own
            "Group wallet — weekly history" button already calls. -->
       <div class="qm-stats-section">
-        <div class="qm-stats-section-title">📜 Transactions</div>
+        <div data-i18n="dash.qm_stats_modal.transactions" class="qm-stats-section-title">📜 Transactions</div>
         <p class="qm-dash-empty" id="qm-stats-modal-tx-note" hidden></p>
         <div class="qp-history" id="qm-stats-modal-tx-list"></div>
-        <p class="qm-dash-empty" id="qm-stats-modal-tx-empty" hidden>No transactions yet.</p>
+        <p data-i18n="dash.qm_stats_modal.no_transactions_yet" class="qm-dash-empty" id="qm-stats-modal-tx-empty" hidden>No transactions yet.</p>
       </div>
       <!-- Request to Join (Chat-as-Dashboard Phase 2 Step 2, 2026-11-24): modal-only, same
            reasoning as Transactions above -- the explorer sidebar's own quick-glance panel is
@@ -1236,10 +1236,10 @@
            Phase 2 Steps 1+3). The button opens #qm-request-join-modal (below) rather than
            posting directly -- the reason textarea lives there. -->
       <div class="qm-stats-section" id="qm-stats-modal-request-join" hidden>
-        <div class="qm-stats-section-title">🤝 Request to Join</div>
+        <div data-i18n="dash.qm_stats_modal_request_j.request_to_join" class="qm-stats-section-title">🤝 Request to Join</div>
         <p class="qm-dash-empty" id="qm-stats-modal-request-join-id"></p>
         <p class="qm-dash-empty" id="qm-stats-modal-request-join-status" hidden></p>
-        <button type="button" class="qm-btn qm-btn-ghost" id="qm-stats-modal-request-join-btn">Request to Join</button>
+        <button data-i18n="dash.qm_stats_modal_request_j.request_to_join_2" type="button" class="qm-btn qm-btn-ghost" id="qm-stats-modal-request-join-btn">Request to Join</button>
       </div>
     </div>
   </div>
@@ -1250,15 +1250,15 @@
        dashboard.css puts this one above). -->
   <div class="dq-modal" id="qm-request-join-modal" hidden role="dialog" aria-modal="true" aria-labelledby="qm-request-join-title">
     <div class="dq-modal-box">
-      <button type="button" class="dq-modal-close" data-close aria-label="Close">×</button>
-      <h3 id="qm-request-join-title">🤝 Request to Join</h3>
+      <button data-i18n-attr="aria-label:dash.qm_dash_home.close" type="button" class="dq-modal-close" data-close aria-label="Close">×</button>
+      <h3 data-i18n="dash.qm_stats_modal_request_j.request_to_join" id="qm-request-join-title">🤝 Request to Join</h3>
       <p class="pv-hint" id="qm-request-join-location"></p>
-      <label class="qm-field"><span>Reason for requesting access</span>
+      <label class="qm-field"><span data-i18n="dash.qm_request_join_modal.reason_for_requesting_access">Reason for requesting access</span>
         <textarea id="qm-request-join-reason" rows="3" maxlength="500" placeholder="e.g. I work virtually in this village and need to coordinate with the council."></textarea>
       </label>
       <div class="qm-confirm-actions">
-        <button type="button" class="qm-btn qm-btn-ghost" data-close>Cancel</button>
-        <button type="button" class="qm-btn qm-btn-primary" id="qm-request-join-submit">Submit request →</button>
+        <button data-i18n="dash.qm_request_join_modal.cancel" type="button" class="qm-btn qm-btn-ghost" data-close>Cancel</button>
+        <button data-i18n="dash.qm_request_join_modal.submit_request" type="button" class="qm-btn qm-btn-primary" id="qm-request-join-submit">Submit request →</button>
       </div>
       <p class="qm-summary-error" id="qm-request-join-error" hidden></p>
     </div>
@@ -1280,14 +1280,14 @@
        user's data -- GET /api/wallet/history takes no id at all, session-scoped server-side. -->
   <div class="dq-modal" id="qm-wallet-history-modal" hidden role="dialog" aria-modal="true" aria-labelledby="qm-wallet-history-title">
     <div class="dq-modal-box">
-      <button type="button" class="dq-modal-close" data-close aria-label="Close">×</button>
-      <h3 id="qm-wallet-history-title">📊 Your Wallet</h3>
-      <p class="qm-wallet-balance"><span id="qm-wallet-modal-balance">0</span> Qoins</p>
-      <p class="qm-dash-empty" id="qm-wallet-modal-locked-note" hidden>Some Qoins are locked until you cast your first election vote.</p>
-      <div class="qm-stats-section-title">📜 Transactions</div>
-      <p class="qm-dash-empty" id="qm-wallet-modal-loading">Loading…</p>
+      <button data-i18n-attr="aria-label:dash.qm_dash_home.close" type="button" class="dq-modal-close" data-close aria-label="Close">×</button>
+      <h3 data-i18n="dash.qm_wallet_history_modal.your_wallet" id="qm-wallet-history-title">📊 Your Wallet</h3>
+      <p class="qm-wallet-balance"><span id="qm-wallet-modal-balance">0</span> <span data-i18n="dash.qm_wallet_card.qoins">Qoins</span></p>
+      <p data-i18n="dash.qm_wallet_card.some_qoins_are_locked_until" class="qm-dash-empty" id="qm-wallet-modal-locked-note" hidden>Some Qoins are locked until you cast your first election vote.</p>
+      <div data-i18n="dash.qm_stats_modal.transactions" class="qm-stats-section-title">📜 Transactions</div>
+      <p data-i18n="dash.qm_chat_list.loading" class="qm-dash-empty" id="qm-wallet-modal-loading">Loading…</p>
       <p class="qm-dash-empty" id="qm-wallet-modal-error" hidden></p>
-      <p class="qm-dash-empty" id="qm-wallet-modal-empty" hidden>No transactions yet.</p>
+      <p data-i18n="dash.qm_stats_modal.no_transactions_yet" class="qm-dash-empty" id="qm-wallet-modal-empty" hidden>No transactions yet.</p>
       <div class="qp-history" id="qm-wallet-modal-history"></div>
     </div>
   </div>
@@ -1296,21 +1296,21 @@
        clearing a saved one goes to a Mentor. Tags and the reason box are only hints -- the server
        (POST /api/profile/save, profile_edit_core.py) re-derives add vs change from saved values. -->
   <div class="qm-gate-message qm-edit-modal" id="edit-profile-modal" hidden>
-    <h3>Edit Profile</h3>
+    <h3 data-i18n="dash.edit_profile_modal.edit_profile">Edit Profile</h3>
     <form id="edit-profile-form" class="qm-form" novalidate>
-      <label class="qm-field"><span>Name <em class="pe-tag" data-tag-for="name" hidden></em></span><input type="text" id="edit-name" value="{{ profile.name }}" data-field="name" maxlength="120" /><small class="pe-current" data-current-for="name" hidden></small></label>
-      <label class="qm-field"><span>Middle Name <small class="pv-hint">optional</small> <em class="pe-tag" data-tag-for="middle_name" hidden></em></span><input type="text" id="edit-middle-name" value="{{ profile.middle_name or '' }}" data-field="middle_name" maxlength="60" /><small class="pe-current" data-current-for="middle_name" hidden></small></label>
-      <label class="qm-field"><span>Email <em class="pe-tag" data-tag-for="email" hidden></em></span><input type="email" id="edit-email" value="{{ profile.email or '' }}" data-field="email" maxlength="200" autocomplete="email" /><small class="pe-current" data-current-for="email" hidden></small></label>
-      <label class="qm-field"><span>Phone <em class="pe-tag" data-tag-for="phone" hidden></em></span><input type="tel" id="edit-phone" value="{{ profile.phone or '' }}" placeholder="+91 98765 43210" data-field="phone" maxlength="30" autocomplete="tel" /><small class="pe-current" data-current-for="phone" hidden></small></label>
+      <label class="qm-field"><span><span data-i18n="dash.qm_memberexport_results.name">Name</span> <em class="pe-tag" data-tag-for="name" hidden></em></span><input type="text" id="edit-name" value="{{ profile.name }}" data-field="name" maxlength="120" /><small class="pe-current" data-current-for="name" hidden></small></label>
+      <label class="qm-field"><span><span data-i18n="dash.ft_profile_unclaimed_bod.middle_name">Middle Name</span> <small data-i18n="dash.edit_profile_form.optional" class="pv-hint">optional</small> <em class="pe-tag" data-tag-for="middle_name" hidden></em></span><input type="text" id="edit-middle-name" value="{{ profile.middle_name or '' }}" data-field="middle_name" maxlength="60" /><small class="pe-current" data-current-for="middle_name" hidden></small></label>
+      <label class="qm-field"><span><span data-i18n="dash.edit_profile_form.email">Email</span> <em class="pe-tag" data-tag-for="email" hidden></em></span><input type="email" id="edit-email" value="{{ profile.email or '' }}" data-field="email" maxlength="200" autocomplete="email" /><small class="pe-current" data-current-for="email" hidden></small></label>
+      <label class="qm-field"><span><span data-i18n="dash.edit_profile_form.phone">Phone</span> <em class="pe-tag" data-tag-for="phone" hidden></em></span><input type="tel" id="edit-phone" value="{{ profile.phone or '' }}" placeholder="+91 98765 43210" data-field="phone" maxlength="30" autocomplete="tel" /><small class="pe-current" data-current-for="phone" hidden></small></label>
       <div class="pe-pending" id="edit-pending" hidden>
         <p class="qm-timeline-note" id="edit-pending-text"></p>
-        <button type="button" class="qm-btn qm-btn-ghost pe-cancel-pending" id="edit-pending-cancel">Cancel request</button>
+        <button data-i18n="dash.ft_profile_link_pending.cancel_request" type="button" class="qm-btn qm-btn-ghost pe-cancel-pending" id="edit-pending-cancel">Cancel request</button>
       </div>
-      <label class="qm-field" id="edit-reason-wrap" hidden><span id="edit-reason-label">Reason for the change</span><input type="text" id="edit-reason" maxlength="500" /></label>
-      <p class="qm-timeline-note" id="edit-profile-hint">Adding a missing detail saves straight away. Changing one you already saved is checked by a Mentor first.</p>
+      <label class="qm-field" id="edit-reason-wrap" hidden><span data-i18n="dash.edit_reason_wrap.reason_for_the_change" id="edit-reason-label">Reason for the change</span><input type="text" id="edit-reason" maxlength="500" /></label>
+      <p data-i18n="dash.edit_profile_form.adding_a_missing_detail_saves" class="qm-timeline-note" id="edit-profile-hint">Adding a missing detail saves straight away. Changing one you already saved is checked by a Mentor first.</p>
       <div class="qm-summary-actions">
-        <button type="button" class="qm-btn qm-btn-ghost" id="edit-profile-cancel">Cancel</button>
-        <button type="submit" class="qm-btn qm-btn-primary" id="edit-profile-submit">Save</button>
+        <button data-i18n="dash.qm_request_join_modal.cancel" type="button" class="qm-btn qm-btn-ghost" id="edit-profile-cancel">Cancel</button>
+        <button data-i18n="dash.election_history_card.save" type="submit" class="qm-btn qm-btn-primary" id="edit-profile-submit">Save</button>
       </div>
       <p class="qm-summary-error" id="edit-profile-error" hidden></p>
       <p class="qm-timeline-note pe-success" id="edit-profile-success" hidden></p>
@@ -1326,25 +1326,25 @@
        standalone /location-select demo already uses -- see dash_extras.js. -->
   <div class="dq-modal" id="birth-location-modal" hidden role="dialog" aria-modal="true" aria-labelledby="birth-location-title">
     <div class="dq-modal-box dq-modal-wide">
-      <button type="button" class="dq-modal-close" data-close aria-label="Close">×</button>
-      <h3 id="birth-location-title">📍 Update Birth Location</h3>
-      <p class="qm-timeline-note">Reviewed by your birth village's council before it applies. Approval also re-issues your 9-digit Private ID, since it was generated from your original birth location.</p>
+      <button data-i18n-attr="aria-label:dash.qm_dash_home.close" type="button" class="dq-modal-close" data-close aria-label="Close">×</button>
+      <h3 data-i18n="dash.qm_dash_private.update_birth_location" id="birth-location-title">📍 Update Birth Location</h3>
+      <p data-i18n="dash.birth_location_modal.reviewed_by_your_birth_village" class="qm-timeline-note">Reviewed by your birth village's council before it applies. Approval also re-issues your 9-digit Private ID, since it was generated from your original birth location.</p>
       <form id="birth-location-form" class="qm-form">
-        <label class="qm-field"><span>Continent</span>
-          <select id="bl-continent-select"><option value="">Select a continent…</option></select>
+        <label class="qm-field"><span data-i18n="dash.qm_memberexport_level.continent">Continent</span>
+          <select id="bl-continent-select"><option data-i18n="dash.bl_continent_select.select_a_continent" value="">Select a continent…</option></select>
         </label>
-        <label class="qm-field"><span>Country</span>
-          <select id="bl-country-select" disabled><option value="">Select a country…</option></select>
+        <label class="qm-field"><span data-i18n="dash.qm_memberexport_level.country">Country</span>
+          <select id="bl-country-select" disabled><option data-i18n="dash.bl_country_select.select_a_country" value="">Select a country…</option></select>
         </label>
         <div id="bl-wizard-container" hidden></div>
-        <label class="qm-field"><span>Reason for change</span><input type="text" id="bl-reason" required /></label>
+        <label class="qm-field"><span data-i18n="dash.birth_location_form.reason_for_change">Reason for change</span><input type="text" id="bl-reason" required /></label>
         <div class="qm-summary-actions">
-          <button type="button" class="qm-btn qm-btn-ghost" id="birth-location-cancel" data-close>Cancel</button>
-          <button type="submit" class="qm-btn qm-btn-primary">Submit for council review →</button>
+          <button data-i18n="dash.qm_request_join_modal.cancel" type="button" class="qm-btn qm-btn-ghost" id="birth-location-cancel" data-close>Cancel</button>
+          <button data-i18n="dash.birth_location_form.submit_for_council_review" type="submit" class="qm-btn qm-btn-primary">Submit for council review →</button>
         </div>
         <p class="qm-summary-error" id="bl-error" hidden></p>
       </form>
-      <p class="qm-timeline-note" id="bl-success" hidden>✓ Queued for your birth village council's review.</p>
+      <p data-i18n="dash.birth_location_modal.queued_for_your_birth_village" class="qm-timeline-note" id="bl-success" hidden>✓ Queued for your birth village council's review.</p>
     </div>
   </div>
 
@@ -1354,43 +1354,43 @@
        it touches no zodiac/Kundali/location data; see identity_core.py's docstring. -->
   <div class="dq-modal" id="religion-change-modal" hidden role="dialog" aria-modal="true" aria-labelledby="religion-change-title">
     <div class="dq-modal-box">
-      <button type="button" class="dq-modal-close" data-close aria-label="Close">×</button>
-      <h3 id="religion-change-title">🕉️ Request a Spiritual Path Change</h3>
-      <p class="qm-timeline-note">Reviewed by your birth village's council before it applies.</p>
+      <button data-i18n-attr="aria-label:dash.qm_dash_home.close" type="button" class="dq-modal-close" data-close aria-label="Close">×</button>
+      <h3 data-i18n="dash.religion_change_modal.request_a_spiritual_path_change" id="religion-change-title">🕉️ Request a Spiritual Path Change</h3>
+      <p data-i18n="dash.religion_change_modal.reviewed_by_your_birth_village" class="qm-timeline-note">Reviewed by your birth village's council before it applies.</p>
       <form id="religion-change-form" class="qm-form">
-        <label class="qm-field"><span>New spiritual path</span>
+        <label class="qm-field"><span data-i18n="dash.religion_change_form.new_spiritual_path">New spiritual path</span>
           <select id="rc-religion-select" required>
-            <option value="">Select…</option>
-            <option value="hindu">Hindu</option>
-            <option value="christian">Christian</option>
-            <option value="muslim">Muslim</option>
-            <option value="sikh">Sikh</option>
-            <option value="buddhist">Buddhist</option>
-            <option value="jain">Jain</option>
-            <option value="other">Other</option>
-            <option value="prefer_not_to_say">Prefer not to say</option>
+            <option data-i18n="dash.rc_religion_select.select" value="">Select…</option>
+            <option data-i18n="dash.rc_religion_select.hindu" value="hindu">Hindu</option>
+            <option data-i18n="dash.rc_religion_select.christian" value="christian">Christian</option>
+            <option data-i18n="dash.rc_religion_select.muslim" value="muslim">Muslim</option>
+            <option data-i18n="dash.rc_religion_select.sikh" value="sikh">Sikh</option>
+            <option data-i18n="dash.rc_religion_select.buddhist" value="buddhist">Buddhist</option>
+            <option data-i18n="dash.rc_religion_select.jain" value="jain">Jain</option>
+            <option data-i18n="dash.rc_religion_select.other" value="other">Other</option>
+            <option data-i18n="dash.rc_religion_select.prefer_not_to_say" value="prefer_not_to_say">Prefer not to say</option>
           </select>
         </label>
-        <label class="qm-field"><span>Reason for change</span><input type="text" id="rc-reason" required /></label>
+        <label class="qm-field"><span data-i18n="dash.birth_location_form.reason_for_change">Reason for change</span><input type="text" id="rc-reason" required /></label>
         <div class="qm-summary-actions">
-          <button type="button" class="qm-btn qm-btn-ghost" id="religion-change-cancel" data-close>Cancel</button>
-          <button type="submit" class="qm-btn qm-btn-primary">Submit for council review →</button>
+          <button data-i18n="dash.qm_request_join_modal.cancel" type="button" class="qm-btn qm-btn-ghost" id="religion-change-cancel" data-close>Cancel</button>
+          <button data-i18n="dash.birth_location_form.submit_for_council_review" type="submit" class="qm-btn qm-btn-primary">Submit for council review →</button>
         </div>
         <p class="qm-summary-error" id="rc-error" hidden></p>
       </form>
-      <p class="qm-timeline-note" id="rc-success" hidden>✓ Queued for your birth village council's review.</p>
+      <p data-i18n="dash.birth_location_modal.queued_for_your_birth_village" class="qm-timeline-note" id="rc-success" hidden>✓ Queued for your birth village council's review.</p>
     </div>
   </div>
 
   <div class="dq-modal" id="kundali-modal" hidden role="dialog" aria-modal="true" aria-labelledby="kundali-title">
     <div class="dq-modal-box dq-modal-wide">
-      <button type="button" class="dq-modal-close" data-close aria-label="Close">×</button>
+      <button data-i18n-attr="aria-label:dash.qm_dash_home.close" type="button" class="dq-modal-close" data-close aria-label="Close">×</button>
       <h3 id="kundali-title">🪐 <span data-i18n="kundali_title">Your Vedic Birth Chart (Kundali)</span></h3>
       <div class="kd-body">
         <div class="kd-chart" id="kundali-chart"></div>
         <div class="kd-tablewrap">
           <table class="kd-table">
-            <thead><tr><th data-i18n="planet">Planet</th><th data-i18n="sign">Sign</th><th>Element</th><th data-i18n="degree">Degree</th><th data-i18n="nakshatra">Nakshatra</th><th>Pada</th><th>House</th></tr></thead>
+            <thead><tr><th data-i18n="planet">Planet</th><th data-i18n="sign">Sign</th><th data-i18n="dash.kundali_modal.element">Element</th><th data-i18n="degree">Degree</th><th data-i18n="nakshatra">Nakshatra</th><th data-i18n="dash.kundali_modal.pada">Pada</th><th data-i18n="dash.kundali_modal.house">House</th></tr></thead>
             <tbody id="kundali-rows"></tbody>
           </table>
         </div>
@@ -1398,16 +1398,16 @@
       <p class="qm-timeline-note">{{ profile.kundali_summary }}</p>
 
       <div class="kd-analysis" id="kd-analysis">
-        <h4 class="qm-panel-subhead">🔥 Elemental Balance</h4>
+        <h4 data-i18n="dash.kd_analysis.elemental_balance" class="qm-panel-subhead">🔥 Elemental Balance</h4>
         <div id="kd-elements" class="kd-elements"></div>
 
-        <h4 class="qm-panel-subhead">🏠 House Strength</h4>
+        <h4 data-i18n="dash.kd_analysis.house_strength" class="qm-panel-subhead">🏠 House Strength</h4>
         <div id="kd-houses" class="kd-houses"></div>
 
-        <h4 class="qm-panel-subhead">👁️ Planetary Aspects (Drishti)</h4>
+        <h4 data-i18n="dash.kd_analysis.planetary_aspects_drishti" class="qm-panel-subhead">👁️ Planetary Aspects (Drishti)</h4>
         <div id="kd-aspects" class="kd-aspects"></div>
 
-        <h4 class="qm-panel-subhead">⏳ Vimshottari Dasha</h4>
+        <h4 data-i18n="dash.kd_analysis.vimshottari_dasha" class="qm-panel-subhead">⏳ Vimshottari Dasha</h4>
         <div id="kd-dasha" class="kd-dasha"></div>
       </div>
     </div>
@@ -1416,44 +1416,44 @@
   <!-- Item 10: Logout rating gate -->
   <div class="dq-modal" id="rating-modal" hidden role="dialog" aria-modal="true" aria-labelledby="rating-title">
     <div class="dq-modal-box">
-      <button type="button" class="dq-modal-close" data-close aria-label="Close">×</button>
-      <h3 id="rating-title">⭐ Rate your experience this cycle</h3>
+      <button data-i18n-attr="aria-label:dash.qm_dash_home.close" type="button" class="dq-modal-close" data-close aria-label="Close">×</button>
+      <h3 data-i18n="dash.rating_modal.rate_your_experience_this_cycle" id="rating-title">⭐ Rate your experience this cycle</h3>
       <div class="qm-star-row" id="rating-stars">
-        <button type="button" class="qm-star" data-value="1" aria-label="1 star">★</button>
-        <button type="button" class="qm-star" data-value="2" aria-label="2 stars">★</button>
-        <button type="button" class="qm-star" data-value="3" aria-label="3 stars">★</button>
-        <button type="button" class="qm-star" data-value="4" aria-label="4 stars">★</button>
-        <button type="button" class="qm-star" data-value="5" aria-label="5 stars">★</button>
+        <button data-i18n-attr="aria-label:dash.rating_stars.1_star" type="button" class="qm-star" data-value="1" aria-label="1 star">★</button>
+        <button data-i18n-attr="aria-label:dash.rating_stars.2_stars" type="button" class="qm-star" data-value="2" aria-label="2 stars">★</button>
+        <button data-i18n-attr="aria-label:dash.rating_stars.3_stars" type="button" class="qm-star" data-value="3" aria-label="3 stars">★</button>
+        <button data-i18n-attr="aria-label:dash.rating_stars.4_stars" type="button" class="qm-star" data-value="4" aria-label="4 stars">★</button>
+        <button data-i18n-attr="aria-label:dash.rating_stars.5_stars" type="button" class="qm-star" data-value="5" aria-label="5 stars">★</button>
       </div>
-      <label class="qm-field"><span>Tell us more (optional)</span>
+      <label class="qm-field"><span data-i18n="dash.rating_modal.tell_us_more_optional">Tell us more (optional)</span>
         <textarea id="rating-review-text" maxlength="500" rows="3" placeholder="What's working, what isn't…"></textarea>
       </label>
       <div class="qm-confirm-actions" style="margin-top:14px;">
-        <button type="button" class="qm-btn qm-btn-ghost" id="rating-skip-btn">Skip</button>
-        <button type="button" class="qm-btn qm-btn-primary" id="rating-submit-btn">Submit</button>
+        <button data-i18n="dash.rating_modal.skip" type="button" class="qm-btn qm-btn-ghost" id="rating-skip-btn">Skip</button>
+        <button data-i18n="dash.rating_modal.submit" type="button" class="qm-btn qm-btn-primary" id="rating-submit-btn">Submit</button>
       </div>
     </div>
   </div>
 
   <div class="dq-modal" id="logout-confirm-modal" hidden role="dialog" aria-modal="true" aria-labelledby="logout-confirm-title">
     <div class="dq-modal-box" style="max-width:360px;">
-      <p id="logout-confirm-title" style="margin:8px 0 18px;font-size:1rem;">Are you sure you want to Logout?</p>
+      <p data-i18n="dash.logout_confirm_modal.are_you_sure_you_want" id="logout-confirm-title" style="margin:8px 0 18px;font-size:1rem;">Are you sure you want to Logout?</p>
       <div class="qm-confirm-actions">
-        <button type="button" class="qm-btn qm-btn-ghost" data-close>Cancel</button>
-        <a class="qm-btn qm-btn-primary" href="{{ url_for('logout') }}">Yes, Logout</a>
+        <button data-i18n="dash.qm_request_join_modal.cancel" type="button" class="qm-btn qm-btn-ghost" data-close>Cancel</button>
+        <a data-i18n="dash.logout_confirm_modal.yes_logout" class="qm-btn qm-btn-primary" href="{{ url_for('logout') }}">Yes, Logout</a>
       </div>
     </div>
   </div>
 
   <div class="dq-modal" id="announce-new-modal" hidden role="dialog" aria-modal="true" aria-labelledby="announce-new-title">
     <div class="dq-modal-box">
-      <button type="button" class="dq-modal-close" data-close aria-label="Close">×</button>
-      <h3 id="announce-new-title">📢 New Announcement</h3>
+      <button data-i18n-attr="aria-label:dash.qm_dash_home.close" type="button" class="dq-modal-close" data-close aria-label="Close">×</button>
+      <h3 data-i18n="dash.announce_new_modal.new_announcement" id="announce-new-title">📢 New Announcement</h3>
       <form id="announce-new-form" class="qm-form" novalidate>
-        <label class="qm-field"><span>Title (optional)</span><input type="text" id="announce-new-title-input" maxlength="120" /></label>
-        <label class="qm-field"><span>Message</span><textarea id="announce-new-body" rows="4" maxlength="2000" required></textarea></label>
-        <label class="qm-field"><span>Image URL (optional)</span><input type="url" id="announce-new-image" placeholder="https://…" /></label>
-        <button type="submit" class="qm-btn qm-btn-primary">Publish →</button>
+        <label class="qm-field"><span data-i18n="dash.announce_new_form.title_optional">Title (optional)</span><input type="text" id="announce-new-title-input" maxlength="120" /></label>
+        <label class="qm-field"><span data-i18n="dash.announce_new_form.message">Message</span><textarea id="announce-new-body" rows="4" maxlength="2000" required></textarea></label>
+        <label class="qm-field"><span data-i18n="dash.announce_new_form.image_url_optional">Image URL (optional)</span><input data-i18n-attr="placeholder:dash.announce_new_form.https" type="url" id="announce-new-image" placeholder="https://…" /></label>
+        <button data-i18n="dash.announce_new_form.publish" type="submit" class="qm-btn qm-btn-primary">Publish →</button>
       </form>
       <p class="qm-summary-error" id="announce-new-error" hidden></p>
     </div>
@@ -1461,77 +1461,77 @@
 
   <div class="dq-modal" id="announce-viewall-modal" hidden role="dialog" aria-modal="true" aria-labelledby="announce-viewall-title">
     <div class="dq-modal-box dq-modal-wide">
-      <button type="button" class="dq-modal-close" data-close aria-label="Close">×</button>
-      <h3 id="announce-viewall-title">📢 Announcements</h3>
+      <button data-i18n-attr="aria-label:dash.qm_dash_home.close" type="button" class="dq-modal-close" data-close aria-label="Close">×</button>
+      <h3 data-i18n="dash.page.announcements" id="announce-viewall-title">📢 Announcements</h3>
       <ul class="qm-announce-list qm-announce-list-full" id="announce-viewall-list"></ul>
-      <p class="qm-dash-empty" id="announce-viewall-empty" hidden>No announcements yet.</p>
+      <p data-i18n="dash.page.no_announcements_yet" class="qm-dash-empty" id="announce-viewall-empty" hidden>No announcements yet.</p>
     </div>
   </div>
 
   <div class="dq-modal" id="post-or-report-modal" hidden role="dialog" aria-modal="true" aria-labelledby="post-or-report-title">
     <div class="dq-modal-box" style="max-width:360px;">
-      <p id="post-or-report-title" style="margin:8px 0 18px;font-size:1rem;">What would you like to do?</p>
+      <p data-i18n="dash.post_or_report_modal.what_would_you_like_to" id="post-or-report-title" style="margin:8px 0 18px;font-size:1rem;">What would you like to do?</p>
       <div class="qm-confirm-actions">
-        <button type="button" class="qm-btn qm-btn-ghost" id="choose-make-post">📝 Make a Post</button>
-        <button type="button" class="qm-btn qm-btn-primary" id="choose-submit-report">🚨 Submit a Report</button>
+        <button data-i18n="dash.post_or_report_modal.make_a_post" type="button" class="qm-btn qm-btn-ghost" id="choose-make-post">📝 Make a Post</button>
+        <button data-i18n="dash.post_or_report_modal.submit_a_report" type="button" class="qm-btn qm-btn-primary" id="choose-submit-report">🚨 Submit a Report</button>
       </div>
     </div>
   </div>
 
   <div class="dq-modal" id="report-new-modal" hidden role="dialog" aria-modal="true" aria-labelledby="report-new-title">
     <div class="dq-modal-box">
-      <button type="button" class="dq-modal-close" data-close aria-label="Close">×</button>
-      <h3 id="report-new-title">🚨 Submit a Report</h3>
-      <p class="qm-timeline-note">This goes only to your village council — never shown publicly.</p>
+      <button data-i18n-attr="aria-label:dash.qm_dash_home.close" type="button" class="dq-modal-close" data-close aria-label="Close">×</button>
+      <h3 data-i18n="dash.post_or_report_modal.submit_a_report" id="report-new-title">🚨 Submit a Report</h3>
+      <p data-i18n="dash.report_new_modal.this_goes_only_to_your" class="qm-timeline-note">This goes only to your village council — never shown publicly.</p>
       <form id="report-new-form" class="qm-form" novalidate>
-        <label class="qm-field"><span>What's the concern?</span><textarea id="report-new-body" rows="5" maxlength="2000" required></textarea></label>
+        <label class="qm-field"><span data-i18n="dash.report_new_form.what_s_the_concern">What's the concern?</span><textarea id="report-new-body" rows="5" maxlength="2000" required></textarea></label>
         <label class="qm-field" style="flex-direction:row;align-items:center;gap:8px;">
           <input type="checkbox" id="report-new-anonymous" style="width:auto;" />
-          <span>Keep my identity hidden from the council</span>
+          <span data-i18n="dash.report_new_form.keep_my_identity_hidden_from">Keep my identity hidden from the council</span>
         </label>
-        <button type="submit" class="qm-btn qm-btn-primary">Submit Report →</button>
+        <button data-i18n="dash.report_new_form.submit_report" type="submit" class="qm-btn qm-btn-primary">Submit Report →</button>
       </form>
       <p class="qm-summary-error" id="report-new-error" hidden></p>
-      <p class="qm-timeline-note" id="report-new-success" hidden>✅ Submitted — the council will respond within 10 days.</p>
+      <p data-i18n="dash.report_new_modal.submitted_the_council_will_respond" class="qm-timeline-note" id="report-new-success" hidden>✅ Submitted — the council will respond within 10 days.</p>
     </div>
   </div>
 
   <div class="dq-modal" id="report-detail-modal" hidden role="dialog" aria-modal="true" aria-labelledby="report-detail-title">
     <div class="dq-modal-box dq-modal-wide">
-      <button type="button" class="dq-modal-close" data-close aria-label="Close">×</button>
-      <h3 id="report-detail-title">🚨 Report</h3>
+      <button data-i18n-attr="aria-label:dash.qm_dash_home.close" type="button" class="dq-modal-close" data-close aria-label="Close">×</button>
+      <h3 data-i18n="dash.report_detail_modal.report" id="report-detail-title">🚨 Report</h3>
       <p id="report-detail-meta" class="qm-timeline-note"></p>
       <p id="report-detail-body" style="white-space:pre-wrap;"></p>
 
       <div id="report-detail-reply" hidden>
-        <h4 class="qm-panel-subhead">Respond</h4>
+        <h4 data-i18n="dash.report_detail_reply.respond" class="qm-panel-subhead">Respond</h4>
         <form id="report-reply-form" class="qm-form">
-          <label class="qm-field"><span>Response type</span>
+          <label class="qm-field"><span data-i18n="dash.report_reply_form.response_type">Response type</span>
             <select id="report-reply-type">
-              <option value="acknowledged">Acknowledged</option>
-              <option value="comment">Comment</option>
-              <option value="needs_time">Needs time (set new deadline)</option>
-              <option value="resolved">Resolved</option>
-              <option value="denied">Denied</option>
+              <option data-i18n="dash.report_reply_type.acknowledged" value="acknowledged">Acknowledged</option>
+              <option data-i18n="dash.report_reply_type.comment" value="comment">Comment</option>
+              <option data-i18n="dash.report_reply_type.needs_time_set_new_deadline" value="needs_time">Needs time (set new deadline)</option>
+              <option data-i18n="dash.report_reply_type.resolved" value="resolved">Resolved</option>
+              <option data-i18n="dash.report_reply_type.denied" value="denied">Denied</option>
             </select>
           </label>
-          <label class="qm-field"><span>Message</span><textarea id="report-reply-message" rows="3"></textarea></label>
-          <label class="qm-field" id="report-reply-deadline-field" hidden><span>New deadline</span><input type="date" id="report-reply-deadline" /></label>
-          <button type="submit" class="qm-btn qm-btn-primary">Send response</button>
+          <label class="qm-field"><span data-i18n="dash.announce_new_form.message">Message</span><textarea id="report-reply-message" rows="3"></textarea></label>
+          <label class="qm-field" id="report-reply-deadline-field" hidden><span data-i18n="dash.report_reply_deadline_fi.new_deadline">New deadline</span><input type="date" id="report-reply-deadline" /></label>
+          <button data-i18n="dash.report_reply_form.send_response" type="submit" class="qm-btn qm-btn-primary">Send response</button>
         </form>
-        <button type="button" class="qm-btn qm-btn-ghost" id="report-escalate-btn">⬆️ Escalate to next level</button>
+        <button data-i18n="dash.report_detail_reply.escalate_to_next_level" type="button" class="qm-btn qm-btn-ghost" id="report-escalate-btn">⬆️ Escalate to next level</button>
         <p class="qm-summary-error" id="report-reply-error" hidden></p>
       </div>
 
-      <h4 class="qm-panel-subhead">Timeline</h4>
+      <h4 data-i18n="dash.report_detail_modal.timeline" class="qm-panel-subhead">Timeline</h4>
       <ul class="qm-report-timeline" id="report-detail-timeline"></ul>
     </div>
   </div>
 
   <div class="dq-modal" id="qp-modal" hidden role="dialog" aria-modal="true" aria-labelledby="qp-title">
     <div class="dq-modal-box">
-      <button type="button" class="dq-modal-close" data-close aria-label="Close">×</button>
-      <h3 id="qp-title">⚖️ Quantum Punch Council</h3>
+      <button data-i18n-attr="aria-label:dash.qm_dash_home.close" type="button" class="dq-modal-close" data-close aria-label="Close">×</button>
+      <h3 data-i18n="dash.qp_modal.quantum_punch_council" id="qp-title">⚖️ Quantum Punch Council</h3>
       <div id="qp-body"></div>
     </div>
   </div>
@@ -1543,7 +1543,7 @@
        board_core.py's board_view() computes those server-side, this modal just reads them. -->
   <div class="dq-modal" id="bd-read-modal" hidden role="dialog" aria-modal="true" aria-labelledby="bd-read-title">
     <div class="dq-modal-box dq-modal-wide">
-      <button type="button" class="dq-modal-close" data-close aria-label="Close">×</button>
+      <button data-i18n-attr="aria-label:dash.qm_dash_home.close" type="button" class="dq-modal-close" data-close aria-label="Close">×</button>
       <div class="bd-read-head">
         <div class="bd-read-author" id="bd-read-author"></div>
         <div class="bd-read-meta" id="bd-read-meta"></div>
@@ -1552,15 +1552,15 @@
       <div class="bd-read-body" id="bd-read-body"></div>
       <div id="bd-read-voting"></div>
       <div class="bd-read-actions" id="bd-read-actions" hidden>
-        <button type="button" class="qm-btn qm-btn-ghost" id="bd-read-edit-btn">✏️ Edit</button>
-        <button type="button" class="qm-btn qm-btn-ghost" id="bd-read-delete-btn">🗑️ Delete</button>
+        <button data-i18n="dash.bd_read_actions.edit" type="button" class="qm-btn qm-btn-ghost" id="bd-read-edit-btn">✏️ Edit</button>
+        <button data-i18n="dash.bd_read_actions.delete" type="button" class="qm-btn qm-btn-ghost" id="bd-read-delete-btn">🗑️ Delete</button>
       </div>
       <div class="bd-read-edit" id="bd-read-edit" hidden>
-        <input type="text" class="bd-title-input" id="bd-read-edit-title" maxlength="150" placeholder="Title (optional)" />
+        <input data-i18n-attr="placeholder:dash.announce_new_form.title_optional" type="text" class="bd-title-input" id="bd-read-edit-title" maxlength="150" placeholder="Title (optional)" />
         <div class="bd-editor" id="bd-read-edit-editor"></div>
         <div class="bd-read-edit-actions">
-          <button type="button" class="qm-btn qm-btn-primary" id="bd-read-save-btn">Save Changes</button>
-          <button type="button" class="qm-btn qm-btn-ghost" id="bd-read-cancel-btn">Cancel</button>
+          <button data-i18n="dash.bd_read_edit.save_changes" type="button" class="qm-btn qm-btn-primary" id="bd-read-save-btn">Save Changes</button>
+          <button data-i18n="dash.qm_request_join_modal.cancel" type="button" class="qm-btn qm-btn-ghost" id="bd-read-cancel-btn">Cancel</button>
         </div>
       </div>
       <div id="bd-read-comments"></div>
@@ -1573,14 +1573,14 @@
        as the read-modal's Edit mode above. -->
   <div class="dq-modal" id="bd-compose-modal" hidden role="dialog" aria-modal="true" aria-labelledby="bd-compose-title">
     <div class="dq-modal-box dq-modal-wide">
-      <button type="button" class="dq-modal-close" data-close aria-label="Close">×</button>
-      <h3 id="bd-compose-title">Share something with your village</h3>
+      <button data-i18n-attr="aria-label:dash.qm_dash_home.close" type="button" class="dq-modal-close" data-close aria-label="Close">×</button>
+      <h3 data-i18n="dash.bd_compose_modal.share_something_with_your_village" id="bd-compose-title">Share something with your village</h3>
       <form id="bd-compose-form">
-        <input type="text" class="bd-title-input" id="bd-compose-title-input" maxlength="150" placeholder="Title (optional)" />
+        <input data-i18n-attr="placeholder:dash.announce_new_form.title_optional" type="text" class="bd-title-input" id="bd-compose-title-input" maxlength="150" placeholder="Title (optional)" />
         <div class="bd-editor" id="bd-compose-editor"></div>
         <div class="bd-compose-footer">
-          <label class="bd-test-toggle" id="bd-compose-test-toggle" hidden><input type="checkbox" id="bd-compose-test-checkbox"> 🧪 Mark as test</label>
-          <button type="submit" class="qm-btn qm-btn-primary" id="bd-compose-submit-btn">Post</button>
+          <label class="bd-test-toggle" id="bd-compose-test-toggle" hidden><input type="checkbox" id="bd-compose-test-checkbox"> <span data-i18n="dash.bd_compose_form.mark_as_test">🧪 Mark as test</span></label>
+          <button data-i18n="dash.bd_compose_form.post" type="submit" class="qm-btn qm-btn-primary" id="bd-compose-submit-btn">Post</button>
         </div>
       </form>
     </div>
@@ -1591,26 +1591,26 @@
        Case straight to the Home tab's Case Chat via window.QMOpenHomeChat(). -->
   <div class="dq-modal" id="contact-agent-modal" hidden role="dialog" aria-modal="true" aria-labelledby="contact-agent-title">
     <div class="dq-modal-box">
-      <button type="button" class="dq-modal-close" data-close aria-label="Close">×</button>
-      <h3 id="contact-agent-title">📋 Service Request</h3>
+      <button data-i18n-attr="aria-label:dash.qm_dash_home.close" type="button" class="dq-modal-close" data-close aria-label="Close">×</button>
+      <h3 data-i18n="dash.contact_agent_modal.service_request" id="contact-agent-title">📋 Service Request</h3>
       <form id="contact-agent-form">
-        <label class="ca-label" for="contact-agent-subject">Describe your demand or issue</label>
+        <label data-i18n="dash.contact_agent_form.describe_your_demand_or_issue" class="ca-label" for="contact-agent-subject">Describe your demand or issue</label>
         <textarea id="contact-agent-subject" class="ca-textarea" rows="4" maxlength="500" required
           placeholder="e.g. I need a plumber to fix a leak, or my ration hasn't arrived this month"></textarea>
         <!-- 2026-12-02: the Commerce/Service Request choice is gone -- a member shouldn't have to
              classify their own request; board.js's submit handler now sends case_type
              "service_request" for every one of these until Agent-side classification exists. -->
         <p class="ca-error" id="contact-agent-error" hidden></p>
-        <button type="submit" class="qm-btn qm-btn-primary">Open Case</button>
+        <button data-i18n="dash.contact_agent_form.open_case" type="submit" class="qm-btn qm-btn-primary">Open Case</button>
       </form>
     </div>
   </div>
 
   <div class="dq-modal" id="timebox-modal" hidden role="dialog" aria-modal="true" aria-labelledby="timebox-title">
     <div class="dq-modal-box">
-      <button type="button" class="dq-modal-close" data-close aria-label="Close">×</button>
-      <h3 id="timebox-title">🕐 Time-box</h3>
-      <div id="timebox-body"><p class="qm-dash-empty">Loading…</p></div>
+      <button data-i18n-attr="aria-label:dash.qm_dash_home.close" type="button" class="dq-modal-close" data-close aria-label="Close">×</button>
+      <h3 data-i18n="dash.timebox_modal.time_box" id="timebox-title">🕐 Time-box</h3>
+      <div id="timebox-body"><p data-i18n="dash.qm_chat_list.loading" class="qm-dash-empty">Loading…</p></div>
     </div>
   </div>
 
@@ -1620,7 +1620,7 @@
     var QM_PREFERRED_LANG = {{ lang | tojson }};
     var QM_USER_ID = {{ session.user_id | tojson }};
   </script>
-  {% with i18n_areas="common dash explore" %}{% include "partials/_i18n.html" %}{% endwith %}
+  {% with i18n_areas="common dash explore board" %}{% include "partials/_i18n.html" %}{% endwith %}
   <script src="{{ url_for('static', filename='js/avatar.js') }}"></script>
   <script src="{{ url_for('static', filename='js/qmail_format.js') }}"></script>
   <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>

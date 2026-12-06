@@ -5082,6 +5082,14 @@ def api_admin_review_approve(review_id):
         conn.close()
 
 
+def _mother_tongue_native(user) -> str:
+    """The member's mother tongue in its own script (e.g. "ଓଡ଼ିଆ" for Odia) when it is one of the
+    interface languages, else the stored English name."""
+    code = i18n_core.mother_tongue_code(user)
+    info = i18n_core.language_info(code) if code else None
+    return (info or {}).get("native") or user["language"] or "—"
+
+
 def _profile_for(user_id):
     """Private-profile data shared by the website dashboard and the app (/api/me); None if no such user."""
     conn = get_db()
@@ -5130,9 +5138,12 @@ def _profile_for(user_id):
         "tob": user["tob"],
         "age_years": age_years,
         "age_category": age_category,
+        "age_code": id_generator.age_code(dob),
         "email": user["email"],
         "phone": user["phone"],
         "mother_tongue": user["language"] or "—",
+        # The mother tongue in its own script (e.g. "ଓଡ଼ିଆ" for Odia), for the dashboard's chips.
+        "mother_tongue_native": _mother_tongue_native(user),
         "daily_language": user["daily_language"] or "",
         "languages": _user_languages(user),
         "preferred_language": user["preferred_language"] or "",

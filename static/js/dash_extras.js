@@ -5,6 +5,41 @@
   "use strict";
   var $ = function (id) { return document.getElementById(id); };
   var tr = function (k, f) { return window.qmTr ? window.qmTr(k, f) : f; };
+  // Localization plan Step 6: T(key, English, vars) reads the current language at call time, so
+  // anything drawn with it is redrawn on "qm-lang" (see the end of this file).
+  function T(key, english, vars) {
+    if (window.QM && QM.i18n) return QM.i18n.t(key, english, vars);
+    return vars ? String(english).replace(/\{(\w+)\}/g, function (m, n) { return n in vars ? String(vars[n]) : m; }) : english;
+  }
+  function N(n) { return window.QM && QM.i18n ? QM.i18n.fmtNum(n) : String(n); }
+  // Zodiac terms arrive in English from the server; "zodiac.<kind>." + the lower-case English name
+  // (DYNAMIC_KEYS in scripts/i18n_extract.py), seeded from static/data/zodiac_terms_i18n.json.
+  function zodiacTerm(kind, name) { return name ? T("zodiac." + kind + "." + String(name).toLowerCase(), name) : name; }
+  function planetLabel(name) { return zodiacTerm("planet", name); }
+  function signLabel(name) { return zodiacTerm("sign", name); }
+  function elementLabel(name) { return zodiacTerm("element", name); }
+  // "Mesha (Aries)" (timebox_core's Rashi (Sign)): in a language that has the sign's own name,
+  // that name alone (it is the Rashi); otherwise as sent.
+  function rashiLabel(text) {
+    var m = /^(.*) \(([^)]+)\)$/.exec(text || "");
+    if (!m) return text;
+    var own = signLabel(m[2]);
+    return own !== m[2] ? own : text;
+  }
+  // "Somavara (Monday)" -> the weekday's own name where the language has one.
+  function vaarLabel(text) {
+    var m = /^(.*) \(([^)]+)\)$/.exec(text || "");
+    if (!m) return text;
+    var own = zodiacTerm("weekday", m[2]);
+    return own !== m[2] ? own : text;
+  }
+  // "Kartika (Shukla paksha)" -> lunar month + fortnight.
+  function chandraMaasLabel(text) {
+    var m = /^(\S+) \((Shukla|Krishna) paksha\)$/.exec(text || "");
+    if (!m) return text;
+    var paksha = m[2] === "Shukla" ? T("dash.timebox.shukla_paksha", "Shukla paksha") : T("dash.timebox.krishna_paksha", "Krishna paksha");
+    return zodiacTerm("lunar_month", m[1]) + " (" + paksha + ")";
+  }
 
   function openModal(m) { m.hidden = false; }
   function closeModal(m) { m.hidden = true; }
@@ -17,7 +52,7 @@
 
   function api(url, body) {
     var opt = body !== undefined ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : {};
-    return fetch(url, opt).then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || "Something went wrong"); return j; }); });
+    return fetch(url, opt).then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || T("dash.js.something_went_wrong", "Something went wrong")); return j; }); });
   }
 
   // ---- Item 10: Logout rating gate ----
@@ -105,7 +140,7 @@
     function renderAnnounceSection(items) {
       notifAnnounceList.innerHTML = "";
       if (!items.length) {
-        var li = el("li", "", "No unread announcements"); li.style.padding = "9px 12px"; notifAnnounceList.appendChild(li);
+        var li = el("li", "", T("dash.notif.no_unread_announcements", "No unread announcements")); li.style.padding = "9px 12px"; notifAnnounceList.appendChild(li);
         return;
       }
       items.forEach(function (a) {
@@ -128,7 +163,7 @@
     function renderPersonalSection(items) {
       notifPersonalList.innerHTML = "";
       if (!items.length) {
-        var li = el("li", "", "Nothing new"); li.style.padding = "9px 12px"; notifPersonalList.appendChild(li);
+        var li = el("li", "", T("dash.notif.nothing_new", "Nothing new")); li.style.padding = "9px 12px"; notifPersonalList.appendChild(li);
         return;
       }
       items.forEach(function (it) {
@@ -176,7 +211,7 @@
           li.appendChild(el("p", "", a.body));
           listEl.appendChild(li);
         });
-      }).catch(function () { emptyEl.hidden = false; emptyEl.textContent = "Could not load announcements right now."; });
+      }).catch(function () { emptyEl.hidden = false; emptyEl.textContent = T("dash.notif.could_not_load", "Could not load announcements right now."); });
     });
     document.addEventListener("click", function (e) { if (!notifWrap.contains(e.target)) closeMenu(); });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeMenu(); });
@@ -206,11 +241,12 @@
         var loc = JSON.parse(a.present_location_json);
         var place = (loc.village || loc.district || loc.state || loc.country || {}).name || "";
         var row = el("div", "pv-field");
-        var lbl = el("label", "", (a.is_current ? "✅ Active" : "⏸️ Inactive") + " · " + new Date(a.created_at).toLocaleDateString());
+        var lbl = el("label", "", (a.is_current ? T("dash.account.active", "✅ Active") : T("dash.account.inactive", "⏸️ Inactive")) + " · " +
+          (window.QM && QM.i18n ? QM.i18n.fmtDate(a.created_at) : new Date(a.created_at).toLocaleDateString()));
         row.appendChild(lbl);
         var line = el("span", "", a.account_id + " — " + place + " ");
         if (!a.is_current) {
-          var sw = document.createElement("button"); sw.type = "button"; sw.className = "sg-btn"; sw.textContent = "Switch to this";
+          var sw = document.createElement("button"); sw.type = "button"; sw.className = "sg-btn"; sw.textContent = T("dash.account.switch_to_this", "Switch to this");
           sw.addEventListener("click", function () {
             api("/api/people/account-ids/switch", { row_id: a.id }).then(function () { location.reload(); }).catch(function (e) { alert(e.message); });
           });
@@ -219,14 +255,14 @@
         row.appendChild(line);
         histBox.appendChild(row);
       });
-      var reqBtn = el("button", "sg-btn", "📍 Request new Account ID (moved to a new place)"); reqBtn.type = "button";
+      var reqBtn = el("button", "sg-btn", T("dash.account.request_new_id", "📍 Request new Account ID (moved to a new place)")); reqBtn.type = "button";
       reqBtn.addEventListener("click", function () {
-        var state = window.prompt("What state/province have you moved to?"); if (!state) return;
-        var village = window.prompt("Village/area name (if you know it — optional):");
+        var state = window.prompt(T("dash.account.which_state", "What state/province have you moved to?")); if (!state) return;
+        var village = window.prompt(T("dash.account.which_village", "Village/area name (if you know it — optional):"));
         var present = { state: { name: state } };
         if (village) present.village = { name: village };
         api("/api/people/account-ids/request", { present_location: present })
-          .then(function () { alert("Sent — a council member in your new area will review and confirm it."); })
+          .then(function () { alert(T("dash.account.request_sent", "Sent — a council member in your new area will review and confirm it.")); })
           .catch(function (e) { alert(e.message); });
       });
       histBox.appendChild(reqBtn);
@@ -265,7 +301,7 @@
   if (ehCard) {
     function partySelect(id, value, parties) {
       var s_ = document.createElement("select"); s_.id = id;
-      var blank = document.createElement("option"); blank.value = ""; blank.textContent = "— not recorded —"; s_.appendChild(blank);
+      var blank = document.createElement("option"); blank.value = ""; blank.textContent = T("dash.election_history.not_recorded", "— not recorded —"); s_.appendChild(blank);
       parties.forEach(function (p) { var o = document.createElement("option"); o.value = p.code; o.textContent = p.label; if (p.code === value) o.selected = true; s_.appendChild(o); });
       return s_;
     }
@@ -289,12 +325,12 @@
         var value = d.party.loksabha[y] || "";
         var locked = y !== nextYear && !!value;
         var wrap = el("div", "pv-lang");
-        wrap.appendChild(el("label", "", y + (y === nextYear ? " (planning to)" : "")));
+        wrap.appendChild(el("label", "", y === nextYear ? T("dash.election_history.year_planning", "{year} (planning to)", { year: y }) : y));
         wrap.appendChild(locked ? partyLockedChip(value, parties) : partySelect("eh-ls-" + y, value, parties));
         lsRow.appendChild(wrap);
       });
       var vsRow = $("eh-vidhansabha");
-      [["last", "Last election"], ["next", "Next election"]].forEach(function (k) {
+      [["last", T("dash.election_history.last_election", "Last election")], ["next", T("dash.election_history.next_election", "Next election")]].forEach(function (k) {
         var value = d.party.vidhansabha[k[0]] || "";
         var locked = k[0] === "last" && !!value;
         var wrap = el("div", "pv-lang");
@@ -314,7 +350,8 @@
       var qp = $("eh-qpunch"); $("eh-qpunch-empty").hidden = d.qpunch.length > 0;
       d.qpunch.forEach(function (v) {
         var li = document.createElement("li");
-        li.textContent = v.year + " " + v.sign + " cycle: voted for " + v.candidate + " " + (v.won ? "✅ Won" : "❌ Lost");
+        li.textContent = T("dash.election_history.qpunch_row", "{year} {sign} cycle: voted for {candidate}", { year: String(v.year), sign: signLabel(v.sign), candidate: v.candidate }) +
+          " " + (v.won ? T("dash.election_history.won", "✅ Won") : T("dash.election_history.lost", "❌ Lost"));
         qp.appendChild(li);
       });
     }).catch(function () {});
@@ -342,17 +379,17 @@
       loading.hidden = true;
       box.dataset.loaded = "1";
       if (!h.weeks.length) { empty.hidden = false; return; }
-      if (h.older_weeks_hidden) box.appendChild(el("p", "qm-dash-empty", h.older_weeks_hidden + " older week(s) — council members only."));
+      if (h.older_weeks_hidden) box.appendChild(el("p", "qm-dash-empty", T("dash.wallet.older_weeks_council_only", "{n} older week(s) — council members only.", { n: h.older_weeks_hidden })));
       h.weeks.forEach(function (wk) {
         var w = el("div", "wh-week");
-        w.appendChild(el("b", "", wk.start + " – " + wk.end + " · " + (wk.change >= 0 ? "+" : "") + wk.change + " Qoins"));
-        wk.rows.forEach(function (r) { w.appendChild(el("small", "", (r.amount >= 0 ? "+" : "") + r.amount + " · " + r.reason)); });
+        w.appendChild(el("b", "", wk.start + " – " + wk.end + " · " + (wk.change >= 0 ? "+" : "") + T("dash.stats.n_qoins", "{n} Qoins", { n: wk.change })));
+        wk.rows.forEach(function (r) { w.appendChild(el("small", "", (r.amount >= 0 ? "+" : "") + N(r.amount) + " · " + r.reason)); });
         box.appendChild(w);
       });
     }).catch(function (e) {
       loading.hidden = true;
       error.hidden = false;
-      error.textContent = e.message || "Could not load your transaction history.";
+      error.textContent = e.message || T("dash.wallet.could_not_load_history", "Could not load your transaction history.");
     });
   });
 
@@ -360,89 +397,109 @@
   // The chart SVG itself is built server-side (kundali_analyser.chart_svg) from verified
   // ephemeris data; the client only injects it and renders the analysis around it.
   var kBtn = $("kundali-btn"), kModal = $("kundali-modal");
+  var kundaliBuilt = false;
+  // Draws the Kundali modal's chart notes, table and analysis from window.QM_KUNDALI. Planet,
+  // sign and element names go through the catalog; it is drawn again after a language switch.
+  function buildKundali() {
+    var k = window.QM_KUNDALI;
+    $("kundali-chart").innerHTML = k.chart_svg;
+    var cap = document.createElement("p"); cap.className = "qm-timeline-note";
+    cap.textContent = T("dash.kundali.chart_caption", "North Indian style · House 1 (top) is the sign the Moon occupies (Chandra Lagna).");
+    $("kundali-chart").appendChild(cap);
+    if (k.ascendant_note) {
+      var ascNote = document.createElement("p"); ascNote.className = "qm-timeline-note";
+      ascNote.textContent = k.ascendant_note;
+      $("kundali-chart").appendChild(ascNote);
+    }
+
+    var tb = $("kundali-rows");
+    tb.innerHTML = "";
+    k.table.forEach(function (r) {
+      var tr_ = document.createElement("tr");
+      [planetLabel(r.point), signLabel(r.sign), elementLabel(r.element), r.degree, r.nakshatra, N(r.pada), N(r.house)].forEach(function (v) {
+        var td = document.createElement("td"); td.textContent = v; tr_.appendChild(td);
+      });
+      tb.appendChild(tr_);
+    });
+
+    var elWrap = $("kd-elements");
+    elWrap.innerHTML = "";
+    var maxEl = Math.max.apply(null, Object.keys(k.elemental_balance.counts).map(function (e) { return k.elemental_balance.counts[e]; })) || 1;
+    Object.keys(k.elemental_balance.counts).forEach(function (name) {
+      var count = k.elemental_balance.counts[name];
+      var row = el("div", "kd-el-row");
+      row.appendChild(el("span", "kd-el-label", name === k.elemental_balance.dominant
+        ? T("dash.kundali.element_dominant", "{element} (dominant)", { element: elementLabel(name) }) : elementLabel(name)));
+      var track = el("div", "kd-el-track");
+      var fill = el("div", "kd-el-fill"); fill.style.width = Math.round(100 * count / maxEl) + "%";
+      track.appendChild(fill); row.appendChild(track);
+      row.appendChild(el("span", "kd-el-count", N(count)));
+      elWrap.appendChild(row);
+    });
+
+    var housesWrap = $("kd-houses");
+    housesWrap.innerHTML = "";
+    for (var n = 1; n <= 12; n++) {
+      var h = k.house_strength[n];
+      var card = el("div", "kd-house kd-house--" + h.status);
+      card.appendChild(el("b", "", T("dash.kundali.house_n", "House {n}", { n: n }) + " · " + signLabel(h.sign)));
+      var status = T("dash.house_status." + h.status, h.status.charAt(0).toUpperCase() + h.status.slice(1));
+      card.appendChild(el("span", "", status + " — " + (h.occupants.length ? h.occupants.map(planetLabel).join(", ") : T("dash.kundali.house_empty", "empty"))));
+      housesWrap.appendChild(card);
+    }
+
+    var aspWrap = $("kd-aspects");
+    aspWrap.innerHTML = "";
+    Object.keys(k.aspects).forEach(function (planet) {
+      var row = el("p", "kd-aspect-row");
+      row.appendChild(el("b", "", planetLabel(planet) + ": "));
+      var houses = k.aspects[planet].map(N).join(", ");
+      row.appendChild(document.createTextNode(k.aspects[planet].length > 1
+        ? T("dash.kundali.views_houses", "views houses {houses}", { houses: houses })
+        : T("dash.kundali.views_house", "views house {houses}", { houses: houses })));
+      aspWrap.appendChild(row);
+    });
+
+    var dashaWrap = $("kd-dasha");
+    dashaWrap.innerHTML = "";
+    if (k.dasha.current) {
+      dashaWrap.appendChild(el("p", "kd-dasha-current", T("dash.kundali.current_mahadasha", "Current Mahadasha: {lord} ({start} → {end})",
+        { lord: planetLabel(k.dasha.current.lord), start: k.dasha.current.start, end: k.dasha.current.end })));
+    }
+    if (k.dasha.upcoming.length) {
+      dashaWrap.appendChild(el("p", "qm-dash-empty", T("dash.kundali.upcoming_periods", "Upcoming periods:")));
+      var list = el("ul", "kd-dasha-list");
+      k.dasha.upcoming.forEach(function (p) {
+        list.appendChild(el("li", "", planetLabel(p.lord) + ": " + p.start + " → " + p.end));
+      });
+      dashaWrap.appendChild(list);
+    }
+    kundaliBuilt = true;
+  }
   if (kBtn && window.QM_KUNDALI) {
-    var built = false;
     kBtn.addEventListener("click", function () {
-      if (!built) {
-        var k = window.QM_KUNDALI;
-        $("kundali-chart").innerHTML = k.chart_svg;
-        var cap = document.createElement("p"); cap.className = "qm-timeline-note";
-        cap.textContent = "North Indian style · House 1 (top) is the sign the Moon occupies (Chandra Lagna).";
-        $("kundali-chart").appendChild(cap);
-        if (k.ascendant_note) {
-          var ascNote = document.createElement("p"); ascNote.className = "qm-timeline-note";
-          ascNote.textContent = k.ascendant_note;
-          $("kundali-chart").appendChild(ascNote);
-        }
-
-        var tb = $("kundali-rows");
-        k.table.forEach(function (r) {
-          var tr_ = document.createElement("tr");
-          [r.point, r.sign, r.element, r.degree, r.nakshatra, r.pada, r.house].forEach(function (v) {
-            var td = document.createElement("td"); td.textContent = v; tr_.appendChild(td);
-          });
-          tb.appendChild(tr_);
-        });
-
-        var elWrap = $("kd-elements");
-        var maxEl = Math.max.apply(null, Object.keys(k.elemental_balance.counts).map(function (e) { return k.elemental_balance.counts[e]; })) || 1;
-        Object.keys(k.elemental_balance.counts).forEach(function (name) {
-          var count = k.elemental_balance.counts[name];
-          var row = el("div", "kd-el-row");
-          row.appendChild(el("span", "kd-el-label", name + (name === k.elemental_balance.dominant ? " (dominant)" : "")));
-          var track = el("div", "kd-el-track");
-          var fill = el("div", "kd-el-fill"); fill.style.width = Math.round(100 * count / maxEl) + "%";
-          track.appendChild(fill); row.appendChild(track);
-          row.appendChild(el("span", "kd-el-count", String(count)));
-          elWrap.appendChild(row);
-        });
-
-        var housesWrap = $("kd-houses");
-        for (var n = 1; n <= 12; n++) {
-          var h = k.house_strength[n];
-          var card = el("div", "kd-house kd-house--" + h.status);
-          card.appendChild(el("b", "", "House " + n + " · " + h.sign));
-          card.appendChild(el("span", "", h.status.charAt(0).toUpperCase() + h.status.slice(1) + (h.occupants.length ? " — " + h.occupants.join(", ") : " — empty")));
-          housesWrap.appendChild(card);
-        }
-
-        var aspWrap = $("kd-aspects");
-        Object.keys(k.aspects).forEach(function (planet) {
-          var row = el("p", "kd-aspect-row");
-          row.appendChild(el("b", "", planet + ": "));
-          row.appendChild(document.createTextNode("views house" + (k.aspects[planet].length > 1 ? "s " : " ") + k.aspects[planet].join(", ")));
-          aspWrap.appendChild(row);
-        });
-
-        var dashaWrap = $("kd-dasha");
-        if (k.dasha.current) {
-          dashaWrap.appendChild(el("p", "kd-dasha-current", "Current Mahadasha: " + k.dasha.current.lord + " (" + k.dasha.current.start + " → " + k.dasha.current.end + ")"));
-        }
-        if (k.dasha.upcoming.length) {
-          dashaWrap.appendChild(el("p", "qm-dash-empty", "Upcoming periods:"));
-          var list = el("ul", "kd-dasha-list");
-          k.dasha.upcoming.forEach(function (p) {
-            list.appendChild(el("li", "", p.lord + ": " + p.start + " → " + p.end));
-          });
-          dashaWrap.appendChild(list);
-        }
-        built = true;
-      }
+      if (!kundaliBuilt) buildKundali();
       openModal(kModal);
     });
   } else if (kBtn) { kBtn.disabled = true; }
 
   // ---- Private ID: hidden until the user types their PIN again ----
   var pcBtn = $("private-code-btn"), pcCode = $("private-code"), pcTimer = null;
+  function hidePrivateCode() {
+    pcCode.textContent = "•••••••••";
+    pcBtn.__shown = false;
+    pcBtn.textContent = T("dash.pv_identity_card.show", "Show");
+  }
   if (pcBtn) pcBtn.addEventListener("click", function () {
-    if (pcBtn.textContent === "Hide") { pcCode.textContent = "•••••••••"; pcBtn.textContent = "Show"; return; }
-    var pin = window.prompt("Enter your 5-digit PIN to show your Private ID");
+    if (pcBtn.__shown) { hidePrivateCode(); return; }
+    var pin = window.prompt(T("dash.private_id.enter_pin", "Enter your 5-digit PIN to show your Private ID"));
     if (!pin) return;
     fetch("/api/user/private-code", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ pin: pin }) })
-      .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || "Could not show the ID"); return j; }); })
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || T("dash.private_id.could_not_show", "Could not show the ID")); return j; }); })
       .then(function (j) {
-        pcCode.textContent = j.private_code.replace(/(\d{3})(\d{3})(\d{3})/, "$1 $2 $3"); pcBtn.textContent = "Hide";
-        clearTimeout(pcTimer); pcTimer = setTimeout(function () { pcCode.textContent = "•••••••••"; pcBtn.textContent = "Show"; }, 30000);
+        pcCode.textContent = j.private_code.replace(/(\d{3})(\d{3})(\d{3})/, "$1 $2 $3");
+        pcBtn.__shown = true; pcBtn.textContent = T("dash.private_id.hide", "Hide");
+        clearTimeout(pcTimer); pcTimer = setTimeout(hidePrivateCode, 30000);
       })
       .catch(function (e) { alert(e.message); });
   });
@@ -535,10 +592,10 @@
     blForm.addEventListener("submit", function (e) {
       e.preventDefault();
       blError.hidden = true;
-      if (!blContinent.value || !blCountry.value) { blError.textContent = "Pick a continent and country."; blError.hidden = false; return; }
+      if (!blContinent.value || !blCountry.value) { blError.textContent = T("dash.birth_location.pick_continent_country", "Pick a continent and country."); blError.hidden = false; return; }
       var countryOpt = blCountry.options[blCountry.selectedIndex];
       var isSubcontinent = SUBCONTINENT_CODES.indexOf(countryOpt.dataset.code) !== -1;
-      if (isSubcontinent && !blConfirmedSel) { blError.textContent = "Finish choosing your Zone through Village below."; blError.hidden = false; return; }
+      if (isSubcontinent && !blConfirmedSel) { blError.textContent = T("dash.birth_location.finish_zone_to_village", "Finish choosing your Zone through Village below."); blError.hidden = false; return; }
       var birthLocation = {
         continent: { id: blContinent.value, name: blContinent.options[blContinent.selectedIndex].textContent },
         country: { id: blCountry.value, name: countryOpt.textContent },
@@ -628,7 +685,21 @@
 
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
   function tile(label, value) { var t = el("div", "tb-tile"); t.appendChild(el("label", "", label)); t.appendChild(el("b", "", value || "—")); return t; }
-  var WMO = { 0: "Clear", 1: "Mostly clear", 2: "Partly cloudy", 3: "Overcast", 45: "Fog", 48: "Fog", 51: "Light drizzle", 53: "Drizzle", 55: "Heavy drizzle", 61: "Light rain", 63: "Rain", 65: "Heavy rain", 80: "Showers", 81: "Showers", 82: "Heavy showers", 95: "Thunderstorm", 96: "Thunderstorm", 99: "Thunderstorm" };
+  function weatherLabel(code) {
+    var clear = T("dash.weather.clear", "Clear"), fog = T("dash.weather.fog", "Fog"), showers = T("dash.weather.showers", "Showers"),
+        storm = T("dash.weather.thunderstorm", "Thunderstorm");
+    return { 0: clear, 1: T("dash.weather.mostly_clear", "Mostly clear"), 2: T("dash.weather.partly_cloudy", "Partly cloudy"),
+             3: T("dash.weather.overcast", "Overcast"), 45: fog, 48: fog, 51: T("dash.weather.light_drizzle", "Light drizzle"),
+             53: T("dash.weather.drizzle", "Drizzle"), 55: T("dash.weather.heavy_drizzle", "Heavy drizzle"),
+             61: T("dash.weather.light_rain", "Light rain"), 63: T("dash.weather.rain", "Rain"), 65: T("dash.weather.heavy_rain", "Heavy rain"),
+             80: showers, 81: showers, 82: T("dash.weather.heavy_showers", "Heavy showers"), 95: storm, 96: storm, 99: storm }[code] || "—";
+  }
+  // The place's date in the page's language (d.date is English: "Saturday, 06 December 2026").
+  function localDate(d) {
+    if (!(window.QM && QM.i18n) || !d.iso) return d.date;
+    try { return QM.i18n.fmtDate(d.iso, { weekday: "long", day: "2-digit", month: "long", year: "numeric", timeZone: d.timezone }); }
+    catch (e) { return d.date; }
+  }
 
   function clock() {
     if (!tData) return;
@@ -648,54 +719,66 @@
   }
   function renderInline(d) {
     var dateEl = $("tb-inline-date"), timeEl = $("tb-inline-time"), sunEl = $("tb-inline-sun"), moonEl = $("tb-inline-moon");
-    if (dateEl) dateEl.textContent = d.date;
+    if (dateEl) dateEl.textContent = localDate(d);
     if (timeEl) timeEl.textContent = d.time;
-    if (sunEl) sunEl.textContent = "☉ " + signOnly(d.panchang.surya_maas);
-    if (moonEl) moonEl.textContent = "☾ " + signOnly(d.panchang.chandra_rashi);
+    if (sunEl) sunEl.textContent = "☉ " + signLabel(signOnly(d.panchang.surya_maas));
+    if (moonEl) moonEl.textContent = "☾ " + signLabel(signOnly(d.panchang.chandra_rashi));
   }
 
-  function render(d) {
+  var tWeather = null; // the last weather reading, so a language switch can redraw without refetching
+  function weatherTile(c) {
+    var t = tile(T("dash.timebox.weather", "Weather"), N(Math.round(c.temperature_2m)) + "°C · " + weatherLabel(c.weather_code));
+    t.id = "tb-weather";
+    return t;
+  }
+  // redraw: drawing the same reading again in a new language -- the weather is not fetched again.
+  function render(d, redraw) {
     tData = d; tBody.innerHTML = "";
     renderInline(d);
     var top = el("div", "tb-clock");
     var big = el("span", "tb-time", d.time); big.id = "tb-clock-time"; top.appendChild(big);
-    top.appendChild(el("span", "", d.date));
+    top.appendChild(el("span", "", localDate(d)));
     tBody.appendChild(top);
     tBody.appendChild(el("p", "tb-place", "📍 " + d.place + " · " + d.timezone + " (" + d.tz_abbr + ")"));
     var row = el("div", "tb-row");
-    var wx = tile("Weather", "Loading…"); wx.id = "tb-weather"; row.appendChild(wx);
-    row.appendChild(tile("🌅 Sunrise", d.sunrise)); row.appendChild(tile("🌇 Sunset", d.sunset));
+    var wx = tile(T("dash.timebox.weather", "Weather"), T("dash.js.loading", "Loading…")); wx.id = "tb-weather"; row.appendChild(wx);
+    row.appendChild(tile(T("dash.timebox.sunrise", "🌅 Sunrise"), d.sunrise)); row.appendChild(tile(T("dash.timebox.sunset", "🌇 Sunset"), d.sunset));
     tBody.appendChild(row);
 
-    tBody.appendChild(el("div", "tb-sec", "Vedic calendar"));
+    tBody.appendChild(el("div", "tb-sec", T("dash.timebox.vedic_calendar", "Vedic calendar")));
     var p = d.panchang, vr = el("div", "tb-row");
-    [["Tithi", p.tithi], ["Vaar", p.vaar], ["Nakshatra", p.nakshatra], ["Chandra Maas", p.chandra_maas], ["Surya Maas", p.surya_maas], ["Chandra Rashi", p.chandra_rashi]].forEach(function (x) { vr.appendChild(tile(x[0], x[1])); });
+    [[T("dash.timebox.tithi", "Tithi"), p.tithi], [T("dash.timebox.vaar", "Vaar"), vaarLabel(p.vaar)], [T("nakshatra", "Nakshatra"), p.nakshatra],
+     [T("dash.timebox.chandra_maas", "Chandra Maas"), chandraMaasLabel(p.chandra_maas)], [T("dash.timebox.surya_maas", "Surya Maas"), rashiLabel(p.surya_maas)],
+     [T("dash.timebox.chandra_rashi", "Chandra Rashi"), rashiLabel(p.chandra_rashi)]].forEach(function (x) { vr.appendChild(tile(x[0], x[1])); });
     tBody.appendChild(vr);
 
-    tBody.appendChild(el("div", "tb-sec", "Planets today · 12 houses (rising sign " + d.sky.ascendant + ")"));
+    tBody.appendChild(el("div", "tb-sec", T("dash.timebox.planets_today", "Planets today · 12 houses (rising sign {sign})", { sign: signLabel(d.sky.ascendant) })));
     var hs = el("div", "tb-houses");
     d.sky.houses.forEach(function (h) {
       var b = el("div", "tb-house" + (h.planets.length ? " has" : ""));
-      b.appendChild(el("b", "", h.n + ". " + h.sign + (h.asc ? " ↑" : "")));
-      if (h.planets.length) h.planets.forEach(function (x) { b.appendChild(el("em", "", x.planet + " " + x.text)); });
+      b.appendChild(el("b", "", N(h.n) + ". " + signLabel(h.sign) + (h.asc ? " ↑" : "")));
+      if (h.planets.length) h.planets.forEach(function (x) { b.appendChild(el("em", "", planetLabel(x.planet) + " " + x.text)); });
       hs.appendChild(b);
     });
     tBody.appendChild(hs);
-    tBody.appendChild(el("p", "qm-timeline-note", d.note));
+    var refNote = T("dash.timebox.reference_point_note", "Location is the country's reference point until village coordinates are stored.");
+    tBody.appendChild(el("p", "qm-timeline-note", d.note === "Location is the country's reference point until village coordinates are stored." ? refNote : d.note));
 
-    fetch("https://api.open-meteo.com/v1/forecast?latitude=" + d.lat + "&longitude=" + d.lng + "&current=temperature_2m,weather_code")
+    if (redraw && tWeather) { var old = $("tb-weather"); if (old) old.replaceWith(weatherTile(tWeather)); }
+    else fetch("https://api.open-meteo.com/v1/forecast?latitude=" + d.lat + "&longitude=" + d.lng + "&current=temperature_2m,weather_code")
       .then(function (r) { return r.json(); })
       .then(function (w) {
         var c = w.current, t = $("tb-weather"); if (!t) return;
-        t.replaceWith(tile("Weather", Math.round(c.temperature_2m) + "°C · " + (WMO[c.weather_code] || "—")));
+        tWeather = c;
+        t.replaceWith(weatherTile(c));
       })
-      .catch(function () { var t = $("tb-weather"); if (t) t.querySelector("b").textContent = "Unavailable"; });
+      .catch(function () { var t = $("tb-weather"); if (t) t.querySelector("b").textContent = T("dash.timebox.unavailable", "Unavailable"); });
     clock(); clearInterval(timer); timer = setInterval(clock, 1000);
   }
 
   function loadTimebox() {
-    return fetch("/api/timebox").then(function (r) { if (!r.ok) throw new Error(); return r.json(); }).then(render)
-      .catch(function () { if (tBody) { tBody.innerHTML = ""; tBody.appendChild(el("p", "qm-dash-empty", "Could not load the time-box right now.")); } });
+    return fetch("/api/timebox").then(function (r) { if (!r.ok) throw new Error(); return r.json(); }).then(function (d) { render(d); })
+      .catch(function () { if (tBody) { tBody.innerHTML = ""; tBody.appendChild(el("p", "qm-dash-empty", T("dash.timebox.could_not_load", "Could not load the time-box right now."))); } });
   }
   if (tBtn) {
     // Loaded immediately (2026-12-01, Dashboard Redesign Phase 1), not only on click, so the
@@ -713,7 +796,7 @@
   var myReportsList = $("qm-myreports-list"), myReportsEmpty = $("qm-myreports-empty");
   function slaLeft(iso) {
     var days = Math.ceil((new Date(iso).getTime() - Date.now()) / 86400000);
-    return days <= 0 ? "overdue" : days + "d left";
+    return days <= 0 ? T("dash.reports.overdue", "overdue") : T("dash.reports.days_left", "{n}d left", { n: days });
   }
   if (myReportsList) {
     api("/api/reports/mine").then(function (d) {
@@ -723,7 +806,7 @@
         var li = el("li", "qm-announce-item"); li.style.cursor = "pointer";
         li.appendChild(el("b", "", r.status.replace("_", " ")));
         li.appendChild(el("p", "", r.body.slice(0, 100) + (r.body.length > 100 ? "…" : "")));
-        li.appendChild(el("small", "", "Holder: " + r.current_holder_level + " · SLA " + slaLeft(r.sla_deadline)));
+        li.appendChild(el("small", "", T("dash.reports.holder_sla", "Holder: {level} · SLA {left}", { level: T("dash.level." + r.current_holder_level, r.current_holder_level), left: slaLeft(r.sla_deadline) })));
         li.addEventListener("click", function () { if (window.qmOpenReportDetail) window.qmOpenReportDetail(r.id); });
         myReportsList.appendChild(li);
       });
@@ -745,9 +828,9 @@
       if (!d.activated) return;
       qmailAddressEl.textContent = d.address || "";
       if (d.changed) {
-        var until = new Date(d.changed.forward_until).toLocaleDateString();
-        qmailBanner.textContent = "Your Qmail address changed to " + d.address + ". Your old address (" +
-          d.changed.old_address + ") still works until " + until + ".";
+        var until = window.QM && QM.i18n ? QM.i18n.fmtDate(d.changed.forward_until) : new Date(d.changed.forward_until).toLocaleDateString();
+        qmailBanner.textContent = T("dash.qmail.address_changed", "Your Qmail address changed to {address}. Your old address ({old}) still works until {until}.",
+          { address: d.address, old: d.changed.old_address, until: until });
         qmailBanner.hidden = false;
       } else {
         qmailBanner.hidden = true;
@@ -768,4 +851,16 @@
       });
     }
   }
+
+  // ---- Live language switching (localization plan Step 6) ----
+  // "qm-lang" fires once the page's words are loaded and after every switch: redraw what this
+  // file built with T() -- the Kundali modal (now if open, else on its next opening), the
+  // Time-box and its header fields, and the Private ID button.
+  document.addEventListener("qm-lang", function () {
+    if (window.QM_KUNDALI && kundaliBuilt) {
+      if (kModal && !kModal.hidden) buildKundali(); else kundaliBuilt = false;
+    }
+    if (tData) render(tData, true);
+    if (pcBtn) pcBtn.textContent = pcBtn.__shown ? T("dash.private_id.hide", "Hide") : T("dash.pv_identity_card.show", "Show");
+  });
 })();
