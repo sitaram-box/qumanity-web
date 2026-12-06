@@ -25,7 +25,7 @@ import sys
 import time
 from pathlib import Path
 
-from flask import Flask, Response, jsonify, redirect, render_template, request, send_file, session, url_for
+from flask import Flask, Response, g, jsonify, redirect, render_template, request, send_file, session, url_for
 from itsdangerous import BadSignature, URLSafeTimedSerializer
 from werkzeug.security import check_password_hash, generate_password_hash
 
@@ -48,6 +48,7 @@ import founder_core
 import id_generator
 import scripts.migrate_to_dob_ids as migrate_to_dob_ids  # reused by api_admin_run_dob_migration() below
 import scripts.rename_migrated_folders as rename_migrated_folders  # reused by api_admin_rename_migrated_folders() below
+import i18n_core
 import identity_core
 import profile_edit_core
 import staff_core
@@ -310,6 +311,57 @@ def _retired_session_guard():
     if row and row["is_removed"]:
         session.pop("user_id", None)
     return None
+
+
+# ---- Interface language (localization plan Step 1, 2026-12-06) ----
+# Registered after the two sign-in hooks above, so session["user_id"] is settled by the time this
+# runs. All the rules live in i18n_core.resolve_lang(); this only gathers its three inputs.
+
+@app.before_request
+def _set_request_language():
+    """Sets g.lang for every page and API request: the signed-in member's own choice (English or
+    their mother tongue), else ?lang=, else the qm_lang cookie, else English. g.lang_param keeps a
+    valid ?lang= from a signed-out visitor so _remember_language() can store it in the cookie."""
+    if request.endpoint == "static":
+        return None
+    user = None
+    uid = session.get("user_id")
+    if uid is not None:
+        conn = get_db()
+        user = conn.execute("SELECT language, preferred_language FROM users WHERE id = ?", (uid,)).fetchone()
+        conn.close()
+    param = request.args.get("lang")
+    g.lang = i18n_core.resolve_lang(user, param, request.cookies.get(i18n_core.COOKIE_NAME))
+    g.lang_param = i18n_core.normalize(param) if user is None else None
+    return None
+
+
+@app.after_request
+def _remember_language(response):
+    """A signed-out visitor who opened a page with a valid ?lang= keeps that language: it goes into
+    the qm_lang cookie (a year, readable by the page's own script, which sets it too when the
+    visitor uses the language menu). Owner decision D11: cookie plus optional ?lang=."""
+    code = g.get("lang_param")
+    if code and request.cookies.get(i18n_core.COOKIE_NAME) != code:
+        response.set_cookie(i18n_core.COOKIE_NAME, code, max_age=i18n_core.COOKIE_MAX_AGE,
+                            samesite="Lax", secure=request.is_secure, httponly=False)
+    return response
+
+
+def _jinja_t(key, default=None, **values):
+    """{{ t('nav.register') }} in a template: the text in this request's language (i18n_core.t)."""
+    return i18n_core.t(g.get("lang"), key, default, **values)
+
+
+app.jinja_env.globals["t"] = _jinja_t
+
+
+@app.context_processor
+def inject_language():
+    """lang / html_dir for every template's <html lang dir> tag, text_dir for text blocks (Urdu
+    text is right to left; the page layout stays left to right until mirroring is approved)."""
+    lang = g.get("lang") or i18n_core.DEFAULT_LANG
+    return {"lang": lang, "html_dir": i18n_core.page_dir(lang), "text_dir": i18n_core.text_dir(lang)}
 
 
 @app.after_request
