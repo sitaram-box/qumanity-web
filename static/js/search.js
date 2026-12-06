@@ -242,7 +242,9 @@
     });
     row.appendChild(el("span", "qs-recent-icon", isRecent ? "🕘" : "📍"));
     var t = el("div", "qs-text");
-    var name = el("b", "", p.name);
+    // English name first, then the place's own name in the member's language (name_local,
+    // localization Step 5) -- a member may type either.
+    var name = el("b", "", p.name_local && p.name_local !== p.name ? p.name + " / " + p.name_local : p.name);
     t.appendChild(name);
     var bits = [levelOne(p.level)];
     if (p.context) bits.push(p.context);

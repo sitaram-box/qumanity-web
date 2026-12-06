@@ -113,7 +113,9 @@
     var p = data.place;
     document.title = p.name + " — Qumanity Explore";
     $("ex-place-level").textContent = p.label;
-    $("ex-place-name").textContent = p.name;
+    // English name, then the place's own name in the member's language when there is one
+    // (name_local, localization Step 5).
+    $("ex-place-name").textContent = p.name_local && p.name_local !== p.name ? p.name + " / " + p.name_local : p.name;
     $("ex-place-id").textContent = "Location ID " + p.id;
     var counts = $("ex-place-counts");
     counts.innerHTML = "";

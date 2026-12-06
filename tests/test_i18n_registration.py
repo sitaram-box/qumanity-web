@@ -2,8 +2,8 @@
 
   - The place APIs add name_local (the place's own name in the visitor's language) for a non-English
     visitor: a hand-checked row in location_translations, then the curated
-    static/data/location_names_i18n.json, then an already-cached transliteration. English requests
-    are unchanged, and reading never writes a translation.
+    static/data/location_names_i18n.json, then a transliteration (cached once, see Step 5's
+    tests/test_i18n_location_resolver.py). English requests are unchanged.
   - name_local is only for showing: a registration that sends it back stores the place without it.
   - A new member whose mother tongue has interface text gets it as preferred_language (owner
     decision D3), so the dashboard opens in it; English or a language without text stays unset.
@@ -81,7 +81,7 @@ check("country in Hindi: India / भारत", (find(world_hi, "O_AS_IND") or {
 check("continent in Hindi: Asia / एशिया", (find(world_hi, "O_AS") or {}).get("name_local") == "एशिया")
 dist = client.get("/api/subcontinent/districts?lang=or").get_json()
 check("district from a hand-checked row", (find(dist, "CS.DL.3") or {}).get("name_local") == "ଉତ୍ତର ପଶ୍ଚିମ ଦିଲ୍ଲୀ")
-check("a district with no native name yet has no field", "name_local" not in (find(dist, "CS.DL.1") or {"name_local": 1}))
+check("a district with no checked name gets a machine name (Step 5)", (find(dist, "CS.DL.1") or {}).get("name_local"))
 vil = client.get("/api/india-villages/CS.DL.3.4?lang=or").get_json()
 check("village from a cached transliteration", vil["villages"][0].get("name_local") == "ରୋହିଣୀ")
 ur = client.get("/api/subcontinent?lang=ur").get_json()
@@ -90,7 +90,9 @@ client.set_cookie("qm_lang", "en")
 en = client.get("/api/subcontinent?lang=en").get_data(as_text=True)
 check("English request: no name_local anywhere", "name_local" not in en)
 conn = appmod.get_db()
-check("reading never writes a translation", conn.execute("SELECT COUNT(*) FROM location_translations").fetchone()[0] == rows_before)
+# Since Step 5 a place with no name yet gets a machine name, cached once; nothing better is replaced.
+check("the hand-checked and curated names were not replaced",
+      conn.execute("SELECT source FROM location_translations WHERE location_id = 'CS.DL.3' AND lang_code = 'or'").fetchone()[0] == "manual")
 conn.close()
 
 print("Registration stores places without native names; D3 first language")

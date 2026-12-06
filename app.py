@@ -1006,14 +1006,13 @@ def _location_display(location: dict, conn=None, lang_code: str | None = None) -
     connection and the viewing user's preferred_language to get each node lazily translated
     (location_i18n_core.get_or_translate_location_name) instead of the raw English name. Omit
     both (the default) for English-only call sites, e.g. the admin panel feed, unchanged."""
-    parts = []
-    for key in ("continent", "country", "state", "district", "tehsil", "village"):
-        node = location.get(key)
-        if node and node.get("name"):
-            name = node["name"]
-            if conn is not None and lang_code:
-                name = location_i18n_core.get_or_translate_location_name(conn, node.get("id"), name, lang_code)
-            parts.append(name)
+    nodes = [location.get(key) for key in ("continent", "country", "state", "district", "tehsil", "village")]
+    nodes = [n for n in nodes if n and n.get("name")]
+    local = {}
+    if conn is not None and lang_code:
+        # One batch for the whole chain (localization Step 5), not one lookup per level.
+        local = location_i18n_core.translate_many(conn, [(n.get("id"), n["name"]) for n in nodes], lang_code)
+    parts = [local.get(n.get("id")) or n["name"] for n in nodes]
     return " › ".join(parts) if parts else "—"
 
 
@@ -1079,7 +1078,8 @@ def api_board(level):
     conn.close()
     if view is None:
         return jsonify({"error": "You have no group at this level"}), 404
-    return jsonify(view)
+    # The board's place name in the member's language: group_local (localization Step 5).
+    return jsonify(_with_local_names(view))
 
 
 def _user_location_chain(user) -> list[tuple[str, str]]:
@@ -5093,6 +5093,9 @@ def _profile_for(user_id):
         conn.close()
         return None
 
+    # The language place names are shown in: the page's own language for a website request (the
+    # member's choice, already checked against the 2-language rule), else the stored choice (app).
+    place_lang = g.get("lang") if g.get("lang_signed_in") else (user["preferred_language"] or None)
     dob = dt.date.fromisoformat(user["dob"])
     today = dt.date.today()
     age_years = today.year - dob.year - ((today.month, today.day) < (dob.month, dob.day))
@@ -5142,10 +5145,11 @@ def _profile_for(user_id):
         "planets": planets,
         "elemental_balance": dict(elemental) if elemental else None,
         "element_bars": element_bars,
-        "birth_location": _location_display(json.loads(user["birth_location_json"]), conn, user["preferred_language"]),
-        "present_location": _location_display(json.loads(user["present_location_json"]), conn, user["preferred_language"]),
-        "birth_location_struct": json.loads(user["birth_location_json"]),
-        "present_location_struct": json.loads(user["present_location_json"]),
+        "birth_location": _location_display(json.loads(user["birth_location_json"]), conn, place_lang),
+        "present_location": _location_display(json.loads(user["present_location_json"]), conn, place_lang),
+        # Each place also carries name_local in the page's language (localization Step 5).
+        "birth_location_struct": location_i18n_core.localize(conn, json.loads(user["birth_location_json"]), place_lang),
+        "present_location_struct": location_i18n_core.localize(conn, json.loads(user["present_location_json"]), place_lang),
         # Global Account (2026-11-08): derived live from present_location_json via
         # account_access_type() -- see that function's docstring for why this is never a
         # separate persisted column. Drives the Dashboard's Public-tab visibility and nothing
@@ -6174,17 +6178,17 @@ def api_global_data():
 
 def _with_local_names(data):
     """Adds name_local (the place's name in the request's language) to every place in `data` for a
-    non-English visitor -- see location_i18n_core.local_names (localization plan Step 4). English
-    requests get the payload unchanged, so the phone app and old clients see no difference."""
+    non-English visitor, resolved in one batch -- see location_i18n_core.localize (localization
+    plan Steps 4-5). English requests get the payload unchanged, so the phone app and old clients
+    see no difference."""
     lang = g.get("lang")
     if not lang or lang == i18n_core.DEFAULT_LANG:
         return data
     conn = get_db()
     try:
-        names = location_i18n_core.local_names(conn, lang)
+        return location_i18n_core.localize(conn, data, lang)
     finally:
         conn.close()
-    return location_i18n_core.add_name_local(data, names)
 
 
 @app.route("/api/world-data")
@@ -7828,7 +7832,8 @@ def api_search():
         )
     finally:
         conn.close()
-    return jsonify(result)
+    # Places in the answer carry name_local in the searcher's language (localization Step 5).
+    return jsonify(_with_local_names(result))
 
 
 # ---- /explore/<Location ID> (2026-12-04, Search plan step 2) ----
@@ -7912,7 +7917,7 @@ def api_explore(location_id):
         notices = announcements_core.list_for_location(conn, viewer["id"], place["level"], place["id"], limit=5)
     finally:
         conn.close()
-    return jsonify({
+    return jsonify(_with_local_names({
         "place": {"id": place["id"], "level": place["level"], "name": place["name"],
                   "label": board_core.LEVEL_LABEL[place["level"]]},
         "breadcrumb": explore_core.breadcrumb(place),
@@ -7922,7 +7927,7 @@ def api_explore(location_id):
         "stats": stats,
         "staff": staff,
         "notices": [{"id": n["id"], "title": n["title"], "body": n["body"], "at": n["created_at"]} for n in notices],
-    })
+    }))
 
 
 # ---- Staff actions on a visited board (2026-12-04, Search plan step 5, owner decision #8) ----

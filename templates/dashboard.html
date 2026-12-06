@@ -26,6 +26,13 @@
   <link rel="icon" type="image/svg+xml" href="{{ static_versioned('images/logo-qumanity-icon.svg') }}" />
 </head>
 <body class="qm-cosmic-dashboard" data-logo-nav="dashboard-private">
+  {#- A place's name in the page's language with its English name on hover (owner decision D6,
+      localization Step 5): name_local comes from _profile_for(); English pages have none. -#}
+  {%- macro place_name(node, fallback="—") -%}
+    {%- if node and node.name_local and node.name_local != node.name -%}<span title="{{ node.name }}">{{ node.name_local }}</span>
+    {%- elif node and node.name -%}{{ node.name }}
+    {%- else -%}{{ fallback }}{%- endif -%}
+  {%- endmacro %}
   <header class="qm-header">
     <!-- Header fix (2026-12-01, Dashboard Redesign Phase 1): the old .qm-header-text block (a
          gold "Qumanity" h1 + the member's own name as a <p>) duplicated what the lockup SVG
@@ -301,8 +308,8 @@
               {% if b or p %}
               <tr>
                 <th scope="row">{{ label }}</th>
-                <td data-label="Birth">{{ b.name if b else "—" }}</td>
-                <td data-label="Present">{{ p.name if p else "—" }}</td>
+                <td data-label="Birth">{{ place_name(b) }}</td>
+                <td data-label="Present">{{ place_name(p) }}</td>
               </tr>
               {% endif %}
               {% endfor %}
@@ -594,8 +601,8 @@
 
     <section class="qm-dash-panel qm-dash-3col" id="qm-dash-global" hidden>
       <div class="qm-panel-tabs qm-location-tabs-row" id="global-root-tabs">
-        <button class="qm-panel-tab is-active" data-root="country" type="button">🌏 {{ profile.present_location_struct.country.name or "Country" }}</button>
-        <button class="qm-panel-tab" data-root="continent" type="button">🌎 {{ profile.present_location_struct.continent.name or "Continent" }}</button>
+        <button class="qm-panel-tab is-active" data-root="country" type="button">🌏 {{ place_name(profile.present_location_struct.country, "Country") }}</button>
+        <button class="qm-panel-tab" data-root="continent" type="button">🌎 {{ place_name(profile.present_location_struct.continent, "Continent") }}</button>
         <button class="qm-panel-tab" data-root="earth" type="button">🌍 Earth</button>
       </div>
       <div class="dr-backdrop" hidden></div>
@@ -643,11 +650,11 @@
          below) while Zone/State never are (this whole section is gated on p.zone existing). #}
       {% set default_level = 'village' if p.village else ('tehsil' if p.tehsil else ('district' if p.district else ('state' if p.state else 'zone'))) %}
       <div class="qm-panel-tabs qm-location-tabs-row" id="public-root-tabs">
-        <button class="qm-panel-tab{{ ' is-active' if default_level == 'village' else '' }}" data-root="village" type="button" {{ "disabled" if not p.village }}>🌳 {{ p.village.name if p.village else "Village" }}</button>
-        <button class="qm-panel-tab{{ ' is-active' if default_level == 'tehsil' else '' }}" data-root="tehsil" type="button" {{ "disabled" if not p.tehsil }}>🏘️ {{ p.tehsil.name if p.tehsil else "Tehsil" }}</button>
-        <button class="qm-panel-tab{{ ' is-active' if default_level == 'district' else '' }}" data-root="district" type="button" {{ "disabled" if not p.district }}>🏙️ {{ p.district.name if p.district else "District" }}</button>
-        <button class="qm-panel-tab{{ ' is-active' if default_level == 'state' else '' }}" data-root="state" type="button">🏛️ {{ p.state.name }}</button>
-        <button class="qm-panel-tab{{ ' is-active' if default_level == 'zone' else '' }}" data-root="zone" type="button">🗺️ {{ p.zone.name }}</button>
+        <button class="qm-panel-tab{{ ' is-active' if default_level == 'village' else '' }}" data-root="village" type="button" {{ "disabled" if not p.village }}>🌳 {{ place_name(p.village, "Village") }}</button>
+        <button class="qm-panel-tab{{ ' is-active' if default_level == 'tehsil' else '' }}" data-root="tehsil" type="button" {{ "disabled" if not p.tehsil }}>🏘️ {{ place_name(p.tehsil, "Tehsil") }}</button>
+        <button class="qm-panel-tab{{ ' is-active' if default_level == 'district' else '' }}" data-root="district" type="button" {{ "disabled" if not p.district }}>🏙️ {{ place_name(p.district, "District") }}</button>
+        <button class="qm-panel-tab{{ ' is-active' if default_level == 'state' else '' }}" data-root="state" type="button">🏛️ {{ place_name(p.state) }}</button>
+        <button class="qm-panel-tab{{ ' is-active' if default_level == 'zone' else '' }}" data-root="zone" type="button">🗺️ {{ place_name(p.zone) }}</button>
       </div>
       <div class="dr-backdrop" hidden></div>
       <div class="qm-explorer-col dr">

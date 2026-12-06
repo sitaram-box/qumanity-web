@@ -566,7 +566,9 @@
     }
 
     function render(v) {
-      titleEl.textContent = v.group;
+      // The place's name in the member's language (group_local, localization Step 5), English on hover.
+      titleEl.textContent = v.group_local || v.group;
+      titleEl.title = v.group_local ? v.group : "";
       subEl.innerHTML = "";
       subEl.appendChild(el("span", "bd-count", "\uD83D\uDC65 " + v.members.toLocaleString() + " member" + (v.members === 1 ? "" : "s")));
       subEl.appendChild(el("span", "bd-count", "\uD83D\uDD37 " + v.qoins.toLocaleString() + " Qoins"));

@@ -1257,6 +1257,9 @@
   // label. Children are built lazily on first expand -- getChildren may
   // return an array (already-cached data) or a Promise (the one live
   // per-tehsil village fetch). ----
+  // A place's name in the page's language when the server sent one (name_local), else English.
+  function placeName(node) { return node ? (node.name_local || node.name) : ""; }
+
   function buildNode(tab, label, idText, onSelect, getChildren, depth) {
     var li = document.createElement("li");
     li.className = "qm-explorer-node";
@@ -1272,7 +1275,14 @@
     var labelBtn = document.createElement("button");
     labelBtn.type = "button";
     labelBtn.className = "qm-explorer-label";
-    labelBtn.textContent = label;
+    // `label` may be the place itself ({name, name_local}): the name shows in the page's language
+    // and the English name is one hover away (owner decision D6, localization Step 5).
+    if (label && typeof label === "object") {
+      labelBtn.textContent = placeName(label);
+      if (label.name_local && label.name_local !== label.name) labelBtn.title = label.name;
+    } else {
+      labelBtn.textContent = label;
+    }
     // Chat-as-Dashboard Phase 2 Step 2 (2026-11-24): the Location ID shown alongside every node,
     // not just the user's own -- "Request to Join" (the stats modal, selectLocation() below)
     // needs the viewer to actually see the id they're requesting against, same reason the old
@@ -1324,10 +1334,10 @@
   }
 
   function villageNode(tab, village, depth) {
-    return buildNode(tab, village.name, village.id, function () { selectLocation(tab, "village", village.id, village.name); }, null, depth);
+    return buildNode(tab, village, village.id, function () { selectLocation(tab, "village", village.id, placeName(village)); }, null, depth);
   }
   function tehsilNode(tab, tehsil, depth) {
-    return buildNode(tab, tehsil.name, tehsil.id, function () { selectLocation(tab, "tehsil", tehsil.id, tehsil.name); }, function () {
+    return buildNode(tab, tehsil, tehsil.id, function () { selectLocation(tab, "tehsil", tehsil.id, placeName(tehsil)); }, function () {
       return fetch("/api/india-villages/" + encodeURIComponent(tehsil.id))
         .then(function (r) { return r.json(); })
         .then(function (data) { return (data.villages || []).map(function (v) { return villageNode(tab, v, depth + 1); }); });
@@ -1345,21 +1355,21 @@
       });
   }
   function districtNode(tab, district, depth) {
-    return buildNode(tab, district.name, district.id, function () { selectLocation(tab, "district", district.id, district.name); }, function () {
+    return buildNode(tab, district, district.id, function () { selectLocation(tab, "district", district.id, placeName(district)); }, function () {
       return districtChildren(tab, district, depth + 1);
     }, depth);
   }
   function stateNode(tab, state, depth) {
-    return buildNode(tab, state.name, state.id, function () { selectLocation(tab, "state", state.id, state.name); }, function () {
+    return buildNode(tab, state, state.id, function () { selectLocation(tab, "state", state.id, placeName(state)); }, function () {
       var stateData = indiaDistricts.states[state.id];
       return (stateData ? stateData.districts : []).map(function (d) { return districtNode(tab, d, depth + 1); });
     }, depth);
   }
   function countryLeafNode(tab, country, depth) {
-    return buildNode(tab, country.name, country.id, function () { selectLocation(tab, "country", country.id, country.name); }, null, depth);
+    return buildNode(tab, country, country.id, function () { selectLocation(tab, "country", country.id, placeName(country)); }, null, depth);
   }
   function continentNode(tab, continent, depth) {
-    return buildNode(tab, continent.name, continent.id, function () { selectLocation(tab, "continent", continent.id, continent.name); }, function () {
+    return buildNode(tab, continent, continent.id, function () { selectLocation(tab, "continent", continent.id, placeName(continent)); }, function () {
       return (continent.countries || []).map(function (c) { return countryLeafNode(tab, c, depth + 1); });
     }, depth);
   }
@@ -1391,20 +1401,20 @@
     } else if (root === "continent") {
       var continent = presentLocation.continent && findContinentById(presentLocation.continent.id);
       renderTreeRoot("global-explorer-tree", continent ? continent.countries.map(function (c) { return countryLeafNode("global", c, 0); }) : [], "Continent not set.");
-      if (presentLocation.continent) selectLocation("global", "continent", presentLocation.continent.id, presentLocation.continent.name);
+      if (presentLocation.continent) selectLocation("global", "continent", presentLocation.continent.id, placeName(presentLocation.continent));
     } else if (root === "country") {
       if (presentLocation.country && SUBCONTINENT_CODES.indexOf(presentLocation.country.code) !== -1) {
         renderTreeRoot("global-explorer-tree", (indiaStates.zones || []).filter(function (z) {
           return z.country_id === presentLocation.country.id;
         }).map(function (z) {
-          return buildNode("global", z.name, z.id, function () { selectLocation("global", "zone", z.id, z.name); }, function () {
+          return buildNode("global", z, z.id, function () { selectLocation("global", "zone", z.id, placeName(z)); }, function () {
             return (z.states || []).map(function (s) { return stateNode("global", s, 1); });
           }, 0);
         }), "No zones available.");
       } else {
         renderTreeRoot("global-explorer-tree", [], "No further breakdown available for this country.");
       }
-      if (presentLocation.country) selectLocation("global", "country", presentLocation.country.id, presentLocation.country.name);
+      if (presentLocation.country) selectLocation("global", "country", presentLocation.country.id, placeName(presentLocation.country));
     }
   }
 
@@ -1413,11 +1423,11 @@
     if (root === "zone" && p.zone) {
       var zone = findZoneById(p.zone.id);
       renderTreeRoot("public-explorer-tree", zone ? zone.states.map(function (s) { return stateNode("public", s, 0); }) : [], "Zone not found.");
-      selectLocation("public", "zone", p.zone.id, p.zone.name);
+      selectLocation("public", "zone", p.zone.id, placeName(p.zone));
     } else if (root === "state" && p.state) {
       var stateData = indiaDistricts.states[p.state.id];
       renderTreeRoot("public-explorer-tree", stateData ? stateData.districts.map(function (d) { return districtNode("public", d, 0); }) : [], "State not found.");
-      selectLocation("public", "state", p.state.id, p.state.name);
+      selectLocation("public", "state", p.state.id, placeName(p.state));
     } else if (root === "district" && p.district) {
       var district = findDistrictById(p.state.id, p.district.id);
       if (district) {
@@ -1427,7 +1437,7 @@
       } else {
         renderTreeRoot("public-explorer-tree", [], "District not found.");
       }
-      selectLocation("public", "district", p.district.id, p.district.name);
+      selectLocation("public", "district", p.district.id, placeName(p.district));
     } else if (root === "tehsil" && p.tehsil) {
       document.getElementById("public-explorer-tree").innerHTML = "";
       fetch("/api/india-villages/" + encodeURIComponent(p.tehsil.id))
@@ -1435,10 +1445,10 @@
         .then(function (data) {
           renderTreeRoot("public-explorer-tree", (data.villages || []).map(function (v) { return villageNode("public", v, 0); }), "No villages found.");
         });
-      selectLocation("public", "tehsil", p.tehsil.id, p.tehsil.name);
+      selectLocation("public", "tehsil", p.tehsil.id, placeName(p.tehsil));
     } else if (root === "village" && p.village) {
       renderTreeRoot("public-explorer-tree", [], "");
-      selectLocation("public", "village", p.village.id, p.village.name);
+      selectLocation("public", "village", p.village.id, placeName(p.village));
     }
   }
 
