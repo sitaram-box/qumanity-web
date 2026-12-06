@@ -1165,7 +1165,7 @@
     if (f.phone) phoneEl.textContent = f.phone; else notAdded(phoneEl, t("reg_phone_not_added", "Phone not added"));
     var ref = $id("rv-referral");
     ref.hidden = !(f.referredByPublicId && !hasHelper);
-    ref.textContent = t("reg_referred_by", "Referred by {id}").replace("{id}", f.referredByPublicId || "");
+    ref.textContent = t("reg_referred_by_id", "Referred by {id}").replace("{id}", f.referredByPublicId || "");
 
     setText("rv-language", f.language || "");
     var rel = $id("field-religion");
@@ -1312,7 +1312,7 @@
     var banner = document.createElement("p");
     banner.className = "qm-assist-bar";
     banner.setAttribute("data-i18n", "reg_assist_banner");
-    banner.textContent = "You're registering this account for someone else. Your own Account ID will be their referral, and you'll stay signed in to your own account afterward.";
+    banner.textContent = t("reg_assist_banner", "You're registering this account for someone else. Your own Account ID will be their referral, and you'll stay signed in to your own account afterward.");
     var stepper = document.getElementById("qm-steps");
     if (stepper) stepper.parentNode.insertBefore(banner, stepper.nextSibling);
   }
@@ -1400,7 +1400,7 @@
       afterPlaceChange("present", { quiet: true, restoring: true });
       goToStep(step);
       if (step === "signin" && d.step !== "places") {
-        signinFormError.textContent = t("reg_pin_again", "For your safety, enter your PIN again.");
+        signinFormError.textContent = t("reg_pin_again_safety", "For your safety, enter your PIN again.");
         signinFormError.hidden = false;
       }
     });

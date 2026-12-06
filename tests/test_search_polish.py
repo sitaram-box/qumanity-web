@@ -155,8 +155,8 @@ check("the dynamic search keys are there too (levels, match, gender)",
       all({"search.levels.village", "search.level.tehsil", "search.match.inside", "search.gender.male"} <= set(t) for t in tables.values()))
 check("new keys carry the English text", tables["hi"]["future.s1.title"].startswith("Eight billion people"))
 check("existing translations are untouched", tables["hi"]["tab_global"] == "वैश्विक" and tables["ta"]["logout"] == "வெளியேறு")
-check("the sync script reports nothing missing",
-      subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "sync_ui_locale_keys.py"), "--check"],
+check("the catalog tool reports nothing missing",
+      subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "i18n_extract.py"), "--check"],
                      capture_output=True).returncode == 0)
 fjs = open(os.path.join(ROOT, "static", "js", "future.js"), encoding="utf-8").read()
 check("the Future page loads the saved language", "qm_home_lang" in fjs and "/static/locales/" in fjs)

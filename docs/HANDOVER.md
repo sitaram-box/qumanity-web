@@ -2577,9 +2577,11 @@ stored in a separate SQLite file (`<db>.search.db`, attached as `qs`).
   It is limited to 10 searches per member per second (Step 6), then returns 429 with
   `Retry-After: 1`. This is an in-memory limiter, correct only with one gunicorn worker.
 - **Language:** search.js text is keyed `search.*` and the Future page `future.*` in the 12
-  `static/locales/*.json` files, English for now. `scripts/sync_ui_locale_keys.py` adds missing
-  keys and never overwrites a translation. Note that `scripts/build_ui_locales.py` is out of date
-  and would drop keys if run.
+  language catalogs, English for now. Since 2026-12-06 (localization plan Step 0) every key lives
+  in `static/locales/en/<area>.json` and `static/locales/<lang>/<area>.json`, maintained by
+  `scripts/i18n_extract.py` (adds missing keys, never overwrites a translation, `--check`,
+  `--report`). The flat `static/locales/<lang>.json` files are rebuilt from the area files; do not
+  edit them by hand. `build_ui_locales.py` and `sync_ui_locale_keys.py` moved to `scripts/_retired/`.
 - **Dashboard UI:** a search icon next to the language selector (`static/js/search.js`), opened
   with `/` or Ctrl/Cmd+K. Results are grouped Places then People, recent searches are kept in
   localStorage, and phones get a full-screen sheet. A profile sheet offers Message and Add to

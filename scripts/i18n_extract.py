@@ -1,0 +1,330 @@
+#!/usr/bin/env python3
+"""The interface-text catalog tool (localization plan Step 0, 2026-12-06).
+
+    python3 scripts/i18n_extract.py            # add new keys, refresh English, rebuild the flat files
+    python3 scripts/i18n_extract.py --check    # change nothing; exit 1 if anything is out of date
+    python3 scripts/i18n_extract.py --report   # per-language counts: translated, still English, stale
+
+Replaces scripts/build_ui_locales.py (retired: it rewrote the files from its own table and would
+have dropped keys) and scripts/sync_ui_locale_keys.py (retired: it knew only future.* and search.*).
+
+Layout
+  static/locales/en/<area>.json      English master: every key, with the English the code shows.
+  static/locales/<lang>/<area>.json  One file per area for each of the 12 languages. Same keys as
+                                     English; a key not translated yet holds the English text.
+  static/locales/<lang>.json         The old flat file per language, still read by i18n.js,
+                                     home_i18n.js, register.js and future.js. Rebuilt here as the
+                                     union of that language's area files until Step 2 of the plan
+                                     moves the pages to the area files; edit the area files, never
+                                     these.
+  i18n/status/<lang>.json            Per key: "todo" (still English), "machine" (machine draft) or
+                                     "reviewed" (checked by a native speaker), plus "en", a short
+                                     hash of the English it was made from. When the English changes
+                                     the hash no longer matches and --report lists the key as stale.
+
+Where keys come from
+  templates/**/*.html  data-i18n="key">English<   and   data-i18n-ph="key" ... placeholder="English"
+  static/js/*.js       T("key", "English"), t(...), tr(...), qmTr(...) -- the helpers the pages use
+  DYNAMIC_KEYS below   keys the code builds from a variable, so no literal call names them
+
+Rules
+  - Keys are never deleted and never renamed here. A key the code no longer uses stays in the
+    catalog (--report lists it) until someone removes it by hand from every file.
+  - A translation is never overwritten. When the English of a key changes, the English master is
+    updated; a language file that still held the old English (not translated yet) gets the new
+    English, and a real translation is kept and shows as stale in --report.
+  - A new key goes to the area of the files that use it, or to "common" when files of more than
+    one area use it. A key already in an area stays there.
+  - Only the 12 languages below exist. Do not add a language without the owner's decision.
+"""
+from __future__ import annotations
+
+import glob
+import hashlib
+import html
+import json
+import re
+import sys
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+LOCALES = BASE_DIR / "static" / "locales"
+STATUS_DIR = BASE_DIR / "i18n" / "status"
+
+LANGS = ["hi", "bn", "ur", "mr", "te", "ta", "gu", "kn", "or", "ml", "pa", "as"]
+AREAS = ["common", "home", "about", "auth", "register", "dash", "board", "family", "chat",
+         "explore", "future", "office", "legal", "email"]
+STATES = ("todo", "machine", "reviewed")
+
+# First match wins. Paths are relative to the repository root.
+AREA_RULES = [
+    ("templates/partials/_support_widget.html", "common"), ("static/js/ai_support.js", "common"),
+    ("templates/home.html", "home"), ("static/js/home*.js", "home"),
+    ("templates/about.html", "about"), ("static/js/about.js", "about"),
+    ("templates/founders_message.html", "about"),
+    ("static/js/about_signin.js", "auth"), ("templates/forgot_pin.html", "auth"),
+    ("templates/recover_id.html", "auth"),
+    ("templates/register.html", "register"), ("static/js/register*.js", "register"),
+    ("templates/dashboard.html", "dash"), ("static/js/dashboard.js", "dash"),
+    ("static/js/dash_extras.js", "dash"), ("static/js/getting_started.js", "dash"),
+    ("static/js/welcome.js", "dash"), ("static/js/tutorial.js", "dash"), ("static/js/i18n.js", "dash"),
+    ("static/js/board*.js", "board"),
+    ("static/js/family*.js", "family"),
+    ("static/js/social.js", "chat"), ("templates/qmail.html", "chat"), ("static/js/qmail*.js", "chat"),
+    ("static/js/search.js", "explore"), ("templates/explore.html", "explore"), ("static/js/explore.js", "explore"),
+    ("templates/future.html", "future"), ("static/js/future.js", "future"),
+    ("templates/office.html", "office"), ("static/js/office.js", "office"),
+    ("templates/agent.html", "office"), ("static/js/agent.js", "office"),
+    ("templates/admin_*.html", "office"), ("static/js/admin_*.js", "office"),
+    ("templates/terms.html", "legal"), ("templates/privacy.html", "legal"), ("templates/copyright_*.html", "legal"),
+]
+DEFAULT_AREA = "common"
+
+# Keys the code builds from a variable, with their English (moved from sync_ui_locale_keys.py).
+DYNAMIC_KEYS = {
+    "future": {"future.slide_of": "Slide {n} of {total}"},
+    "explore": {
+        "search.levels.earth": "Earth", "search.levels.continent": "Continents", "search.levels.country": "Countries",
+        "search.levels.zone": "Zones", "search.levels.state": "States", "search.levels.district": "Districts",
+        "search.levels.tehsil": "Tehsils", "search.levels.village": "Villages",
+        "search.level.earth": "Earth", "search.level.continent": "Continent", "search.level.country": "Country",
+        "search.level.zone": "Zone", "search.level.state": "State", "search.level.district": "District",
+        "search.level.tehsil": "Tehsil", "search.level.village": "Village",
+        "search.match.inside": "part of the name", "search.match.variant": "sounds like",
+        "search.match.typo": "closest spelling",
+        "search.gender.male": "Male", "search.gender.female": "Female", "search.gender.both": "Other",
+    },
+}
+
+# A key split off an older one starts from the older key's translations, so a page that showed a
+# translation before the split still shows it: {new key: old key}.
+SEED_FROM = {"sign_out": "logout", "private_id_label": "private_id"}
+
+_TAG_RE = re.compile(r'<([a-zA-Z][\w-]*)\b([^>]*?)\sdata-i18n="([^"]+)"([^>]*)>')
+_PH_RE = re.compile(r'<[a-zA-Z][\w-]*\b[^>]*\bdata-i18n-ph="([^"]+)"[^>]*>')
+_PLACEHOLDER_RE = re.compile(r'\bplaceholder="([^"]*)"')
+_JS_CALL_RE = re.compile(r'\b(?:T|t|tr|qmTr)\(\s*(["\'])([a-z][\w.]*)\1\s*,\s*(["\'])((?:(?!\3)[^\\\n]|\\.)*)\3')
+_VAR_RE = re.compile(r"\{(\w+)\}")
+
+
+class CatalogError(Exception):
+    pass
+
+
+def _rel(path: Path) -> str:
+    return path.relative_to(BASE_DIR).as_posix()
+
+
+def area_for(rel_path: str) -> str:
+    for pattern, area in AREA_RULES:
+        if Path(rel_path).match(pattern) or rel_path == pattern:
+            return area
+    return DEFAULT_AREA
+
+
+def _clean(text: str) -> str:
+    return " ".join(html.unescape(text).split())
+
+
+def _js_unescape(raw: str) -> str:
+    return re.sub(r"\\(.)", lambda m: {"n": "\n", "t": "\t"}.get(m.group(1), m.group(1)), raw)
+
+
+def scan_code() -> tuple[dict, dict, list]:
+    """Returns ({key: English}, {key: set of areas}, [warnings])."""
+    english, areas, warnings, seen = {}, {}, [], {}
+
+    def add(key, text, rel):
+        areas.setdefault(key, set()).add(area_for(rel))
+        if text is not None:
+            seen.setdefault(key, []).append((text, rel))
+
+    for path in sorted(BASE_DIR.glob("templates/**/*.html")):
+        rel, src = _rel(path), path.read_text(encoding="utf-8")
+        for m in _TAG_RE.finditer(src):
+            tag, key = m.group(1).lower(), m.group(3)
+            rest = src[m.end():]
+            body = rest[:rest.find("<")] if "<" in rest else rest
+            after = rest[len(body):]
+            if not after.lower().startswith(f"</{tag}"):
+                warnings.append(f"{rel}: {key} wraps other tags; the text-only swap would drop them")
+            if "{{" in body or "{%" in body:
+                warnings.append(f"{rel}: {key} holds a template expression; its English is not taken from here")
+                add(key, None, rel)
+                continue
+            text = _clean(body)
+            add(key, text or None, rel)
+        for m in _PH_RE.finditer(src):
+            ph = _PLACEHOLDER_RE.search(m.group(0))
+            add(m.group(1), _clean(ph.group(1)) if ph else None, rel)
+
+    for path in sorted(BASE_DIR.glob("static/js/*.js")):
+        rel, src = _rel(path), path.read_text(encoding="utf-8")
+        for m in _JS_CALL_RE.finditer(src):
+            add(m.group(2), _js_unescape(m.group(4)), rel)
+        for key in re.findall(r'setAttribute\(\s*"data-i18n"\s*,\s*"([^"]+)"', src):
+            add(key, None, rel)
+
+    # One key, one English: a key shown with two different texts would get one translation that
+    # is wrong in one of the places, so that is an error. Give the second place its own key.
+    clashes = []
+    for key, uses in seen.items():
+        texts = list(dict.fromkeys(t for t, _ in uses))
+        if len(texts) > 1:
+            clashes.append(f"{key}: " + " / ".join(f"{t!r} ({r})" for t, r in uses if t in texts))
+        english[key] = texts[0]
+    if clashes:
+        raise CatalogError("keys with two different English texts:\n  " + "\n  ".join(clashes))
+
+    for area, table in DYNAMIC_KEYS.items():
+        for key, text in table.items():
+            areas.setdefault(key, set()).add(area)
+            english.setdefault(key, text)
+    return english, areas, warnings
+
+
+def _read(path: Path) -> dict:
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+
+
+def _dump(data: dict) -> str:
+    return json.dumps(data, ensure_ascii=False, indent=2) + "\n"
+
+
+def _dump_status(data: dict) -> str:
+    """One key per line, so a status change is a one-line diff."""
+    lines = [f"  {json.dumps(k, ensure_ascii=False)}: {json.dumps(v, ensure_ascii=False)}" for k, v in data.items()]
+    return "{\n" + ",\n".join(lines) + "\n}\n"
+
+
+def en_hash(text: str) -> str:
+    return hashlib.sha1(text.encode("utf-8")).hexdigest()[:10]
+
+
+def build() -> tuple[dict, list]:
+    """Computes every file's new content. Returns ({path: text} of files that would change, warnings)."""
+    code_en, code_areas, warnings = scan_code()
+
+    en = {a: _read(LOCALES / "en" / f"{a}.json") for a in AREAS}
+    where = {}
+    for a, table in en.items():
+        for k in table:
+            if k in where:
+                raise CatalogError(f"{k} is in both en/{where[k]}.json and en/{a}.json")
+            where[k] = a
+    old_en = {k: en[a][k] for k, a in where.items()}
+
+    flat_old = {lang: _read(LOCALES / f"{lang}.json") for lang in LANGS}
+    for key in sorted(set(code_en) | set(code_areas)):
+        if key not in code_en and key not in old_en:
+            raise CatalogError(f"{key} is used by the code but has no English anywhere (add it to a T() call or en/<area>.json)")
+    for key, text in code_en.items():
+        if key in where:
+            en[where[key]][key] = text
+        else:
+            used_in = code_areas.get(key, set())
+            area = next(iter(used_in)) if len(used_in) == 1 else "common"
+            en[area][key] = text
+            where[key] = area
+    for lang, table in flat_old.items():
+        for key in table:
+            if key not in where:
+                raise CatalogError(f"{lang}.json has {key}, which has no English in en/*.json or the code")
+
+    out, changes = {}, {}
+    for a in AREAS:
+        en[a] = dict(sorted(en[a].items()))
+        out[LOCALES / "en" / f"{a}.json"] = _dump(en[a])
+
+    for lang in LANGS:
+        status = _read(STATUS_DIR / f"{lang}.json")
+        new_status, merged = {}, {}
+        for a in AREAS:
+            current = _read(LOCALES / lang / f"{a}.json")
+            table = {}
+            for key, text in en[a].items():
+                if key in current:
+                    value = current[key]
+                elif key in flat_old[lang]:
+                    value = flat_old[lang][key]
+                elif SEED_FROM.get(key) in flat_old[lang]:
+                    value = flat_old[lang][SEED_FROM[key]]
+                else:
+                    value = text
+                # Not translated yet and the English changed (or was stored with its HTML entities
+                # still escaped, e.g. "&amp;"): follow the current English.
+                if value != text and (value == old_en.get(key) or html.unescape(value) == text):
+                    value = text
+                table[key] = value
+                prev = status.get(key, {})
+                if value == text:
+                    state = "todo" if prev.get("state") != "reviewed" else "reviewed"
+                else:
+                    state = prev.get("state") if prev.get("state") in ("machine", "reviewed") else "machine"
+                made_from = prev.get("en") if state != "todo" and prev.get("en") else en_hash(text)
+                new_status[key] = {"state": state, "en": made_from}
+            out[LOCALES / lang / f"{a}.json"] = _dump(table)
+            merged.update(table)
+        new_status = dict(sorted(new_status.items()))
+        out[STATUS_DIR / f"{lang}.json"] = _dump_status(new_status)
+        # Flat file: keep its existing key order, append new keys in sorted order.
+        flat = {k: merged[k] for k in flat_old[lang] if k in merged}
+        flat.update({k: merged[k] for k in sorted(merged) if k not in flat})
+        out[LOCALES / f"{lang}.json"] = _dump(flat)
+
+    for path, text in out.items():
+        if not path.exists() or path.read_text(encoding="utf-8") != text:
+            changes[path] = text
+    return changes, warnings
+
+
+def report() -> int:
+    code_en, _, _ = scan_code()
+    en = {}
+    for a in AREAS:
+        en.update(_read(LOCALES / "en" / f"{a}.json"))
+    dynamic = {k for t in DYNAMIC_KEYS.values() for k in t}
+    unused = sorted(k for k in en if k not in code_en and k not in dynamic)
+    print(f"{len(en)} keys in the English master, {len(unused)} not used by the code")
+    print(f"{'lang':6}{'translated':>12}{'reviewed':>10}{'english':>10}{'stale':>8}")
+    for lang in LANGS:
+        status = _read(STATUS_DIR / f"{lang}.json")
+        counts = {s: 0 for s in STATES}
+        stale = 0
+        for key, s in status.items():
+            counts[s["state"]] += 1
+            if s["state"] != "todo" and key in en and s["en"] != en_hash(en[key]):
+                stale += 1
+        print(f"{lang:6}{counts['machine'] + counts['reviewed']:>12}{counts['reviewed']:>10}{counts['todo']:>10}{stale:>8}")
+    if unused:
+        print("not used by the code:", ", ".join(unused))
+    return 0
+
+
+def main(argv: list[str]) -> int:
+    if "--report" in argv:
+        return report()
+    check = "--check" in argv
+    try:
+        changes, warnings = build()
+    except CatalogError as e:
+        print(f"error: {e}")
+        return 1
+    for w in warnings:
+        print(f"warning: {w}")
+    if check:
+        for path in changes:
+            print(f"out of date: {_rel(path)}")
+        print("catalog is up to date" if not changes else f"{len(changes)} files out of date; run scripts/i18n_extract.py")
+        return 1 if changes else 0
+    for path, text in changes.items():
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text, encoding="utf-8")
+        print(f"wrote {_rel(path)}")
+    if not changes:
+        print("nothing to change")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

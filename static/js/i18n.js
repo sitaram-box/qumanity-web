@@ -3,7 +3,7 @@
  *
  * A user keeps at most 3 languages: mother tongue, English, and an optional daily-use one
  * (QM_LANGS, from the server). The dot in the top bar switches the dashboard text between them.
- * Text tables live one-per-language in static/locales/<code>.json (see scripts/build_ui_locales.py)
+ * Text tables live one-per-language in static/locales/<code>.json (built by scripts/i18n_extract.py)
  * -- fetched on demand, not bundled all at once -- keyed by data-i18n; a language with no file yet,
  * or a key missing from it, falls back to the page's own English text.
  *
