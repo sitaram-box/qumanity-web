@@ -14,7 +14,13 @@
   function N(n) { return window.QM && QM.i18n ? QM.i18n.fmtNum(n) : String(n); }
   // Zodiac terms arrive in English from the server; "zodiac.<kind>." + the lower-case English name
   // (DYNAMIC_KEYS in scripts/i18n_extract.py), seeded from static/data/zodiac_terms_i18n.json.
-  function zodiacTerm(kind, name) { return name ? T("zodiac." + kind + "." + String(name).toLowerCase(), name) : name; }
+  function zodiacTerm(kind, name) { return name ? T("zodiac." + kind + "." + String(name).toLowerCase().replace(/\s+/g, "_"), name) : name; }
+  // "Rohini (pada 2)" (timebox_core) -> the nakshatra's own name, pada kept.
+  function nakshatraLabel(text) {
+    var m = /^(.*) \(pada (\d)\)$/.exec(text || "");
+    if (!m) return zodiacTerm("nakshatra", text);
+    return zodiacTerm("nakshatra", m[1]) + " (" + T("dash.timebox.pada", "pada {n}", { n: N(Number(m[2])) }) + ")";
+  }
   function planetLabel(name) { return zodiacTerm("planet", name); }
   function signLabel(name) { return zodiacTerm("sign", name); }
   function elementLabel(name) { return zodiacTerm("element", name); }
@@ -438,7 +444,7 @@
     tb.innerHTML = "";
     k.table.forEach(function (r) {
       var tr_ = document.createElement("tr");
-      [planetLabel(r.point), signLabel(r.sign), elementLabel(r.element), r.degree, r.nakshatra, N(r.pada), N(r.house)].forEach(function (v) {
+      [planetLabel(r.point), signLabel(r.sign), elementLabel(r.element), r.degree, zodiacTerm("nakshatra", r.nakshatra), N(r.pada), N(r.house)].forEach(function (v) {
         var td = document.createElement("td"); td.textContent = v; tr_.appendChild(td);
       });
       tb.appendChild(tr_);
@@ -769,7 +775,7 @@
 
     tBody.appendChild(el("div", "tb-sec", T("dash.timebox.vedic_calendar", "Vedic calendar")));
     var p = d.panchang, vr = el("div", "tb-row");
-    [[T("dash.timebox.tithi", "Tithi"), p.tithi], [T("dash.timebox.vaar", "Vaar"), vaarLabel(p.vaar)], [T("nakshatra", "Nakshatra"), p.nakshatra],
+    [[T("dash.timebox.tithi", "Tithi"), p.tithi], [T("dash.timebox.vaar", "Vaar"), vaarLabel(p.vaar)], [T("nakshatra", "Nakshatra"), nakshatraLabel(p.nakshatra)],
      [T("dash.timebox.chandra_maas", "Chandra Maas"), chandraMaasLabel(p.chandra_maas)], [T("dash.timebox.surya_maas", "Surya Maas"), rashiLabel(p.surya_maas)],
      [T("dash.timebox.chandra_rashi", "Chandra Rashi"), rashiLabel(p.chandra_rashi)]].forEach(function (x) { vr.appendChild(tile(x[0], x[1])); });
     tBody.appendChild(vr);

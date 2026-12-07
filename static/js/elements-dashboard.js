@@ -6,6 +6,18 @@
 (function () {
   "use strict";
 
+  // Localization (plan Step 8): T(key, English, vars) reads the current language at call time;
+  // cards and the lunar list redraw on "qm-lang". Area "explore"; zodiac words from "common".
+  function T(key, english, vars) {
+    if (window.QM && QM.i18n) return QM.i18n.t(key, english, vars);
+    return vars ? String(english).replace(/\{(\w+)\}/g, function (m, n) { return n in vars ? String(vars[n]) : m; }) : english;
+  }
+  function N(n) { return window.QM && QM.i18n ? QM.i18n.fmtNum(n) : String(n); }
+  function slug(s) { return String(s).toLowerCase().replace(/\s+/g, "_"); }
+  function term(kind, name) { return name ? T("zodiac." + kind + "." + slug(name), name) : name; }
+  function esc(s) { var d = document.createElement("div"); d.textContent = s == null ? "" : String(s); return d.innerHTML; }
+  var lunarData = null;
+
   var levelSelect = document.getElementById("location-level");
   var cardsEl = document.getElementById("dashboard-cards");
   var emptyEl = document.getElementById("dashboard-empty");
@@ -32,24 +44,26 @@
       if (isTarget) card.className += " el-card--target";
 
       var h3 = document.createElement("h3");
-      h3.textContent = isTarget && targetName ? targetName : r.location_id;
+      h3.textContent = isTarget && targetName ? targetName
+        : (level === "earth" ? T("explore.elements.opt_earth", "Earth") : r.location_id);
       var sub = document.createElement("p");
       sub.className = "el-card-sub";
-      sub.textContent = r.total_users + " user" + (r.total_users === 1 ? "" : "s") + " registered";
+      sub.textContent = r.total_users === 1 ? T("explore.elements.one_user", "{n} user registered", { n: N(1) })
+        : T("explore.elements.users_registered", "{n} users registered", { n: N(r.total_users) });
       card.appendChild(h3);
       card.appendChild(sub);
 
       [
-        ["fire", "Fire", r.fire_count, r.fire_percentage],
-        ["earth", "Earth", r.earth_count, r.earth_percentage],
-        ["air", "Air", r.air_count, r.air_percentage],
-        ["water", "Water", r.water_count, r.water_percentage],
+        ["fire", term("element", "Fire"), r.fire_count, r.fire_percentage],
+        ["earth", term("element", "Earth"), r.earth_count, r.earth_percentage],
+        ["air", term("element", "Air"), r.air_count, r.air_percentage],
+        ["water", term("element", "Water"), r.water_count, r.water_percentage],
       ].forEach(function (row) {
         var div = document.createElement("div");
         div.className = "el-stat-row";
         div.innerHTML =
-          '<span><span class="el-dot dot--' + row[0] + '"></span>' + row[1] + "</span>" +
-          "<span>" + row[2] + " (" + row[3] + "%)</span>";
+          '<span><span class="el-dot dot--' + row[0] + '"></span>' + esc(row[1]) + "</span>" +
+          "<span>" + esc(N(row[2])) + " (" + esc(N(row[3])) + "%)</span>";
         card.appendChild(div);
       });
 
@@ -74,23 +88,32 @@
   function loadLunar() {
     fetch("/api/lunar/phase")
       .then(function (r) { return r.json(); })
-      .then(function (data) {
-        var c = data.current;
-        document.getElementById("lunar-current").textContent =
-          "Current phase: " + c.phase_name + " (" + Math.round(c.illuminated_fraction * 100) + "% illuminated)";
-
-        var list = document.getElementById("lunar-upcoming");
-        list.innerHTML = "";
-        (data.upcoming || []).forEach(function (e) {
-          var li = document.createElement("li");
-          li.innerHTML =
-            '<span class="le-type">' + e.event_type + (e.zodiac_sign ? " · " + e.zodiac_sign : "") + "</span>" +
-            '<span class="le-date">' + e.date + (e.time ? " " + e.time + " UTC" : "") + "</span>";
-          list.appendChild(li);
-        });
-      })
+      .then(function (data) { lunarData = data; renderLunar(); })
       .catch(function (err) { console.error("Failed to load lunar data", err); });
   }
+
+  function renderLunar() {
+    var data = lunarData;
+    if (!data) return;
+    var c = data.current;
+    document.getElementById("lunar-current").textContent = T("explore.elements.current_phase", "Current phase: {phase} ({n}% illuminated)",
+      { phase: term("moon_phase", c.phase_name), n: N(Math.round(c.illuminated_fraction * 100)) });
+
+    var list = document.getElementById("lunar-upcoming");
+    list.innerHTML = "";
+    (data.upcoming || []).forEach(function (e) {
+      var li = document.createElement("li");
+      li.innerHTML =
+        '<span class="le-type">' + esc(term("moon_phase", e.event_type)) + (e.zodiac_sign ? " · " + esc(term("sign", e.zodiac_sign)) : "") + "</span>" +
+        '<span class="le-date">' + esc(e.date ? (window.QM && QM.i18n ? QM.i18n.fmtDate(e.date) : e.date) : "") + (e.time ? " " + esc(e.time) + " UTC" : "") + "</span>";
+      list.appendChild(li);
+    });
+  }
+
+  document.addEventListener("qm-lang", function () {
+    if (allLocations.length) renderCards(levelSelect.value);
+    renderLunar();
+  });
 
   loadElements();
   loadLunar();

@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Qumanity — Elemental Dashboard</title>
+  <title>Qumanity — {{ t("explore.elements.title", "Elemental Dashboard") }}</title>
+  <link rel="stylesheet" href="{{ static_versioned('css/lang_picker.css') }}" />
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
   <link rel="stylesheet" href="{{ url_for('static', filename='css/register.css') }}" />
   <link rel="stylesheet" href="{{ url_for('static', filename='css/elements.css') }}" />
@@ -15,43 +16,45 @@
       <img class="qm-logo" src="{{ static_versioned('images/logo-qumanity-sm.svg') }}" alt="Qumanity" />
     </a>
     <div class="qm-header-text">
-      <h1>Elemental Dashboard</h1>
-      <p>Fire / Earth / Air / Water distribution across Qumanity's registered users, by location level.</p>
+      <h1 data-i18n="explore.elements.title">Elemental Dashboard</h1>
+      <p data-i18n="explore.elements.subtitle">Fire / Earth / Air / Water distribution across Qumanity's registered users, by location level.</p>
     </div>
+    <nav class="qm-header-actions">{% include "partials/_lang_picker.html" %}</nav>
   </header>
 
   <main class="qm-elements-main">
     <div class="elemental-dashboard">
       <div class="location-selector">
-        <label for="location-level">Level</label>
+        <label for="location-level" data-i18n="explore.elements.level">Level</label>
         <select id="location-level">
-          <option value="earth">Earth</option>
-          <option value="continent">Continent</option>
-          <option value="country">Country</option>
-          <option value="zone">Zone (India)</option>
-          <option value="state">State (India)</option>
-          <option value="district">District (India)</option>
-          <option value="tehsil">Tehsil (India)</option>
-          <option value="village">Village (India)</option>
+          <option value="earth" data-i18n="explore.elements.opt_earth">Earth</option>
+          <option value="continent" data-i18n="explore.elements.opt_continent">Continent</option>
+          <option value="country" data-i18n="explore.elements.opt_country">Country</option>
+          <option value="zone" data-i18n="explore.elements.opt_zone">Zone (India)</option>
+          <option value="state" data-i18n="explore.elements.opt_state">State (India)</option>
+          <option value="district" data-i18n="explore.elements.opt_district">District (India)</option>
+          <option value="tehsil" data-i18n="explore.elements.opt_tehsil">Tehsil (India)</option>
+          <option value="village" data-i18n="explore.elements.opt_village">Village (India)</option>
         </select>
       </div>
 
-      <div id="dashboard-empty" class="qm-picker-empty" hidden>No registrations at this level yet.</div>
+      <div id="dashboard-empty" class="qm-picker-empty" hidden data-i18n="explore.elements.empty">No registrations at this level yet.</div>
       <div id="dashboard-cards" class="dashboard-cards"></div>
     </div>
 
     <div class="lunar-panel" id="lunar-panel">
-      <h2>Lunar Timeline</h2>
+      <h2 data-i18n="explore.elements.lunar_timeline">Lunar Timeline</h2>
       <p id="lunar-current" class="qm-timeline-sub"></p>
       <ul id="lunar-upcoming" class="lunar-events"></ul>
     </div>
   </main>
 
   <footer class="qm-footer">
-    <p>Location-level elemental counts use each user's tropical sun-sign element (see zodiac_core.py). Space is always 0 — it represents the database itself, not a personal trait.</p>
-    <p><a href="https://github.com/sitaram-box/qumanity-web" style="color:inherit">Licensed under AGPL-3.0</a></p>
+    <p data-i18n="explore.elements.footer_note">Location-level elemental counts use each user's tropical sun-sign element (see zodiac_core.py). Space is always 0 — it represents the database itself, not a personal trait.</p>
+    <p><a href="https://github.com/sitaram-box/qumanity-web" style="color:inherit" data-i18n="explore.elements.license">Licensed under AGPL-3.0</a></p>
   </footer>
 
+  {% with i18n_areas="common explore" %}{% include "partials/_i18n.html" %}{% endwith %}
   <script src="{{ url_for('static', filename='js/elements-dashboard.js') }}"></script>
   <script src="{{ url_for('static', filename='js/logo_nav.js') }}"></script>
   {% include "partials/_support_widget.html" %}

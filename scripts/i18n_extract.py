@@ -76,6 +76,8 @@ AREA_RULES = [
     ("static/js/social.js", "chat"), ("templates/qmail.html", "chat"), ("static/js/qmail*.js", "chat"),
     ("static/js/search.js", "explore"), ("templates/explore.html", "explore"), ("static/js/explore.js", "explore"),
     ("templates/qmap.html", "explore"), ("static/js/qmap.js", "explore"),
+    ("templates/elements.html", "explore"), ("static/js/elements-dashboard.js", "explore"),
+    ("templates/kundali_view.html", "dash"), ("templates/kundali_not_found.html", "dash"), ("static/js/kundali-view.js", "dash"),
     ("templates/future.html", "future"), ("static/js/future.js", "future"),
     ("templates/office.html", "office"), ("static/js/office.js", "office"),
     ("templates/agent.html", "office"), ("static/js/agent.js", "office"),
@@ -131,6 +133,21 @@ DYNAMIC_KEYS = {
         "zodiac.lunar_month.ashwin": "Ashwin", "zodiac.lunar_month.kartika": "Kartika",
         "zodiac.lunar_month.margashirsha": "Margashirsha", "zodiac.lunar_month.pausha": "Pausha",
         "zodiac.lunar_month.magha": "Magha", "zodiac.lunar_month.phalguna": "Phalguna",
+        # Nakshatras (zodiac_core.NAKSHATRA_NAMES) and moon phases / eclipses (lunar_core):
+        # "zodiac.nakshatra." / "zodiac.moon_phase." + the lower-case name, spaces as _
+        "zodiac.nakshatra.ashwini": "Ashwini", "zodiac.nakshatra.bharani": "Bharani", "zodiac.nakshatra.krittika": "Krittika",
+        "zodiac.nakshatra.rohini": "Rohini", "zodiac.nakshatra.mrigashira": "Mrigashira", "zodiac.nakshatra.ardra": "Ardra",
+        "zodiac.nakshatra.punarvasu": "Punarvasu", "zodiac.nakshatra.pushya": "Pushya", "zodiac.nakshatra.ashlesha": "Ashlesha",
+        "zodiac.nakshatra.magha": "Magha", "zodiac.nakshatra.purva_phalguni": "Purva Phalguni", "zodiac.nakshatra.uttara_phalguni": "Uttara Phalguni",
+        "zodiac.nakshatra.hasta": "Hasta", "zodiac.nakshatra.chitra": "Chitra", "zodiac.nakshatra.swati": "Swati",
+        "zodiac.nakshatra.vishakha": "Vishakha", "zodiac.nakshatra.anuradha": "Anuradha", "zodiac.nakshatra.jyeshtha": "Jyeshtha",
+        "zodiac.nakshatra.mula": "Mula", "zodiac.nakshatra.purva_ashadha": "Purva Ashadha", "zodiac.nakshatra.uttara_ashadha": "Uttara Ashadha",
+        "zodiac.nakshatra.shravana": "Shravana", "zodiac.nakshatra.dhanishta": "Dhanishta", "zodiac.nakshatra.shatabhisha": "Shatabhisha",
+        "zodiac.nakshatra.purva_bhadrapada": "Purva Bhadrapada", "zodiac.nakshatra.uttara_bhadrapada": "Uttara Bhadrapada", "zodiac.nakshatra.revati": "Revati",
+        "zodiac.moon_phase.new_moon": "New Moon", "zodiac.moon_phase.waxing_crescent": "Waxing Crescent", "zodiac.moon_phase.first_quarter": "First Quarter",
+        "zodiac.moon_phase.waxing_gibbous": "Waxing Gibbous", "zodiac.moon_phase.full_moon": "Full Moon", "zodiac.moon_phase.waning_gibbous": "Waning Gibbous",
+        "zodiac.moon_phase.last_quarter": "Last Quarter", "zodiac.moon_phase.waning_crescent": "Waning Crescent", "zodiac.moon_phase.lunar_eclipse": "Lunar Eclipse",
+        "zodiac.moon_phase.solar_eclipse": "Solar Eclipse",
     },
     "future": {"future.slide_of": "Slide {n} of {total}"},
     "dash": {
@@ -149,6 +166,10 @@ DYNAMIC_KEYS = {
         # dash_extras.js: "dash.house_status." + kundali_analyser's house status
         "dash.house_status.strong": "Strong", "dash.house_status.weak": "Weak",
         "dash.house_status.neutral": "Neutral", "dash.house_status.empty": "Empty",
+        # kundali-view.js: "dash.kundali_page.precision." + the birth location's precision (app._location_lat_lng)
+        "dash.kundali_page.precision.state_centroid": "state centre",
+        "dash.kundali_page.precision.continent_centroid_approx": "continent centre (rough)",
+        "dash.kundali_page.precision.unknown_fallback": "default (unknown)",
         # dash_extras.js election history: "dash.party.<country>.<code>" (India only) and "Not Voted"
         "dash.party.ind.bjp": "BJP / NDA Alliance", "dash.party.ind.inc": "INC / INDIA Alliance",
         "dash.party.ind.oth": "Other", "dash.party.notvoted": "Not Voted / NOTA",

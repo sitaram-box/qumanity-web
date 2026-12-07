@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Qumanity — Not found</title>
+  <title>Qumanity — {{ t("dash.kundali_page.not_found_title", "Not found") }}</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
   <link rel="icon" type="image/svg+xml" href="{{ static_versioned('images/logo-qumanity-icon.svg') }}" />
 </head>
@@ -13,8 +13,8 @@
       <img class="qm-logo" src="{{ static_versioned('images/logo-qumanity-sm.svg') }}" alt="Qumanity" />
     </a>
     <div class="qm-header-text">
-      <h1>No such account</h1>
-      <p>No registered user with id {{ user_id }}.</p>
+      <h1>{{ t("dash.kundali_page.no_account", "No such account") }}</h1>
+      <p>{{ t("dash.kundali_page.no_user", "No registered user with id {id}.", id=user_id) }}</p>
     </div>
   </header>
   <script src="{{ url_for('static', filename='js/logo_nav.js') }}"></script>

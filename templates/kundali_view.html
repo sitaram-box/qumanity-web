@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Qumanity — {{ name }}'s Kundali</title>
+  <title>Qumanity — {{ t("dash.kundali_page.title", "{name}'s Kundali", name=name) }}</title>
+  <link rel="stylesheet" href="{{ static_versioned('css/lang_picker.css') }}" />
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
   <link rel="stylesheet" href="{{ url_for('static', filename='css/register.css') }}" />
   <link rel="icon" type="image/svg+xml" href="{{ static_versioned('images/logo-qumanity-icon.svg') }}" />
@@ -14,28 +15,29 @@
       <img class="qm-logo" src="{{ static_versioned('images/logo-qumanity-sm.svg') }}" alt="Qumanity" />
     </a>
     <div class="qm-header-text">
-      <h1>{{ name }}'s Private Account</h1>
-      <p>Your Vedic birth chart, saved from registration.</p>
+      <h1>{{ t("dash.kundali_page.heading", "{name}'s Private Account", name=name) }}</h1>
+      <p data-i18n="dash.kundali_page.subtitle">Your Vedic birth chart, saved from registration.</p>
     </div>
+    <nav class="qm-header-actions">{% include "partials/_lang_picker.html" %}</nav>
   </header>
 
   <main class="qm-register-main">
     <section class="qm-screen is-active">
       <div class="kundali-container">
-        <h2>Your Vedic Birth Chart</h2>
+        <h2 data-i18n="dash.kundali_page.chart">Your Vedic Birth Chart</h2>
 
         <div class="chart-summary">
-          <p><strong>Sun Sign:</strong> <span id="k-sun-sign"></span> (<span id="k-sun-element"></span>)</p>
-          <p><strong>Moon Sign:</strong> <span id="k-moon-sign"></span> (<span id="k-moon-nakshatra"></span>)</p>
-          <p><strong>Ascendant:</strong> <span id="k-ascendant"></span></p>
+          <p><strong data-i18n="dash.kundali_page.sun_sign">Sun Sign:</strong> <span id="k-sun-sign"></span> (<span id="k-sun-element"></span>)</p>
+          <p><strong data-i18n="dash.kundali_page.moon_sign">Moon Sign:</strong> <span id="k-moon-sign"></span> (<span id="k-moon-nakshatra"></span>)</p>
+          <p><strong data-i18n="dash.kundali_page.ascendant">Ascendant:</strong> <span id="k-ascendant"></span></p>
         </div>
 
-        <h3>Planetary Positions</h3>
+        <h3 data-i18n="dash.kundali_page.planetary_positions">Planetary Positions</h3>
         <div class="planetary-positions">
           <ul id="k-planetary-list"></ul>
         </div>
 
-        <h3>Kundali Summary</h3>
+        <h3 data-i18n="dash.kundali_page.summary">Kundali Summary</h3>
         <div class="kundali-summary">
           <p id="k-summary-text"></p>
         </div>
@@ -46,13 +48,14 @@
   </main>
 
   <footer class="qm-footer">
-    <p><a href="{{ url_for('elements_dashboard') }}" style="color:inherit">See the Elemental Dashboard →</a></p>
-    <p><a href="https://github.com/sitaram-box/qumanity-web" style="color:inherit">Licensed under AGPL-3.0</a></p>
+    <p><a href="{{ url_for('elements_dashboard') }}" style="color:inherit" data-i18n="dash.kundali_page.see_elements">See the Elemental Dashboard →</a></p>
+    <p><a href="https://github.com/sitaram-box/qumanity-web" style="color:inherit" data-i18n="dash.kundali_page.license">Licensed under AGPL-3.0</a></p>
   </footer>
 
   <script>
     window.QM_USER_ID = {{ user_id }};
   </script>
+  {% with i18n_areas="common dash" %}{% include "partials/_i18n.html" %}{% endwith %}
   <script src="{{ url_for('static', filename='js/kundali-view.js') }}"></script>
   <script src="{{ url_for('static', filename='js/logo_nav.js') }}"></script>
 </body>
