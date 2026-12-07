@@ -59,6 +59,7 @@ import location_i18n_core
 import ugc_translate_core
 import post_lang_core
 import board_lock_core
+import board_translate_core
 import lunar_core
 import logout_review_core
 import announcements_core
@@ -1078,6 +1079,9 @@ def api_board(level):
         # own is_admin flag is display-only; the real gate is api_board_post()'s own _is_admin()
         # check, which never trusts anything the client sends.
         view["is_admin"] = _is_admin()
+        # Board translation Step 4: each post's language and, when it differs from the reader's
+        # mother tongue, the language its "Translate to ..." link offers (additive fields).
+        board_translate_core.decorate(view["posts"], user)
     conn.close()
     if view is None:
         return jsonify({"error": "You have no group at this level"}), 404
@@ -1900,6 +1904,30 @@ def api_board_pending():
     conn, user, loc = _board_user()
     try:
         out = board_lock_core.pending(conn, user["id"], loc)
+    finally:
+        conn.close()
+    return jsonify(out)
+
+
+@app.route("/api/board/<int:post_id>/translate", methods=["POST"])
+@login_required
+@_board_error
+def api_board_translate(post_id):
+    """Board translation Step 4. Body {"part": "head" | "body"}: the post in the reader's mother
+    tongue (board_translate_core). Errors carry error_code: translate.limit (429),
+    translate.paused / translate.unavailable (503), translate.failed (502),
+    translate.bad_language / translate.too_long (400), board.open_first (403)."""
+    data = request.get_json(silent=True) or {}
+    is_admin = _is_admin()
+    conn, user, loc = _board_user()
+    try:
+        out = board_translate_core.translate_post(conn, user, loc, post_id, data.get("part"), is_admin=is_admin)
+    except ugc_translate_core.TranslateError as e:
+        status = {"translate.limit": 429, "translate.paused": 503, "translate.unavailable": 503,
+                  "translate.failed": 502}.get(e.error_code, 400)
+        return jsonify({"error": str(e), "error_code": e.error_code}), status
+    except board_translate_core.OpenFirst as e:
+        return jsonify({"error": str(e), "error_code": e.error_code}), 403
     finally:
         conn.close()
     return jsonify(out)

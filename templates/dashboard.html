@@ -1544,10 +1544,14 @@
   <div class="dq-modal" id="bd-read-modal" hidden role="dialog" aria-modal="true" aria-labelledby="bd-read-title">
     <div class="dq-modal-box dq-modal-wide">
       <button data-i18n-attr="aria-label:dash.qm_dash_home.close" type="button" class="dq-modal-close" data-close aria-label="Close">×</button>
+      <!-- Board translation Step 4: "–" keeps a post that waits for this member's vote open in the
+           floating bar (#bd-pending-bar); shown by board.js only while the post is locked. -->
+      <button data-i18n-attr="aria-label:board.minimize|title:board.minimize" type="button" class="bd-read-min" id="bd-read-min" aria-label="Minimise" title="Minimise" hidden>–</button>
       <div class="bd-read-head">
         <div class="bd-read-author" id="bd-read-author"></div>
         <div class="bd-read-meta" id="bd-read-meta"></div>
       </div>
+      <div class="bd-tr" id="bd-read-tr" hidden></div>
       <h3 id="bd-read-title"></h3>
       <div class="bd-read-body" id="bd-read-body"></div>
       <div id="bd-read-voting"></div>
@@ -1565,6 +1569,34 @@
       </div>
       <div id="bd-read-comments"></div>
     </div>
+  </div>
+
+  <!-- Board translation Step 4 (owner decisions B6, B9, B10): the vote popup. Shown instead of
+       closing a post this member still has to vote on (×, Escape, Back, the backdrop, or opening
+       another post). Not a .dq-modal, so the page-wide Escape/backdrop handlers never close it. -->
+  <div class="bd-vp" id="bd-vote-popup" hidden role="alertdialog" aria-modal="true" aria-labelledby="bd-vp-title" aria-describedby="bd-vp-text">
+    <div class="bd-vp-box">
+      <h3 data-i18n="board.vote_to_close" id="bd-vp-title">Vote to close this post</h3>
+      <p class="bd-vp-post" id="bd-vp-post"></p>
+      <p data-i18n="board.vote_to_close_hint" class="bd-vp-text" id="bd-vp-text">Your vote is needed before you can close this post or open another one. You can change it until voting ends.</p>
+      <div class="bd-vp-buttons">
+        <button type="button" class="bd-vp-btn is-support" data-vote="1"><span class="bd-vp-num">+1</span><span data-i18n="board.support">Support</span></button>
+        <button type="button" class="bd-vp-btn is-neutral" data-vote="0"><span class="bd-vp-num">0</span><span data-i18n="board.neutral">Neutral</span></button>
+        <button type="button" class="bd-vp-btn is-oppose" data-vote="-1"><span class="bd-vp-num">−1</span><span data-i18n="board.oppose">Oppose</span></button>
+      </div>
+      <p class="bd-vp-error" id="bd-vp-error" role="alert" hidden></p>
+      <button data-i18n="board.back_to_reading" type="button" class="qm-btn qm-btn-ghost bd-vp-back" id="bd-vp-back">Back to reading</button>
+      <small data-i18n="board.vote_keys" class="bd-vp-keys">Keys: + or 1, 0, −</small>
+    </div>
+  </div>
+
+  <!-- The floating "waiting for your vote" bar: a minimised post, or one left open on another
+       device or before a refresh (GET /api/board/pending). -->
+  <div class="bd-pending-bar" id="bd-pending-bar" hidden role="status">
+    <span class="bd-pending-icon" aria-hidden="true">🗳️</span>
+    <span class="bd-pending-text"><b id="bd-pending-msg"></b><small id="bd-pending-title"></small></span>
+    <button data-i18n="board.open_post" type="button" class="qm-btn qm-btn-primary" id="bd-pending-open">Open</button>
+    <button data-i18n-attr="aria-label:dash.qm_dash_home.close" type="button" class="bd-pending-dismiss" id="bd-pending-dismiss" aria-label="Close" hidden>×</button>
   </div>
 
   <!-- Compose modal (2026-12-01, LinkedIn-style redesign) -- opened by board.js's

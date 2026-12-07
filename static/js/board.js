@@ -20,7 +20,12 @@
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
   function api(url, body) {
     var opt = body ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : {};
-    return fetch(url, opt).then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || T("dash.js.something_went_wrong", "Something went wrong")); return j; }); });
+    return fetch(url, opt).then(function (r) {
+      return r.json().then(function (j) {
+        if (!r.ok) { var err = new Error(j.error || T("dash.js.something_went_wrong", "Something went wrong")); err.code = j.error_code || null; err.data = j; throw err; }
+        return j;
+      });
+    });
   }
   function ago(iso) {
     var s = Math.max(0, (Date.now() - new Date(iso).getTime()) / 1000);
@@ -523,6 +528,82 @@
   }
 
   // ---- one board ----
+  // ---- Board translation, Step 4 (plan artifact MABLaSev3te19ppM6NNy4H, owner decisions B3, B5).
+  // Stage 1 translates a card's heading line (title, author's name in the reader's script); stage
+  // 2 translates the opened post. "Show translated" is remembered per post in this browser (B5).
+  // The server caches every translation, so the same post costs nothing for the next reader.
+  function postHeading(p) {
+    if (p.title) return p.title;
+    if (p.teaser) return p.teaser;
+    var c = p.content || "";
+    return c.length > 90 ? c.slice(0, 90) + "…" : c;
+  }
+  var trCache = {};
+  function trKey(p) { return p.id + "|" + (p.edited_at || ""); }
+  function trWanted(p) { try { return window.localStorage.getItem("qm_bd_tr_" + p.id) === "1"; } catch (e) { return false; } }
+  function setTrWanted(p, on) {
+    try { if (on) window.localStorage.setItem("qm_bd_tr_" + p.id, "1"); else window.localStorage.removeItem("qm_bd_tr_" + p.id); } catch (e) { /* private mode */ }
+  }
+  function trFetch(p, part) {
+    var k = trKey(p);
+    trCache[k] = trCache[k] || {};
+    if (trCache[k][part]) return Promise.resolve(trCache[k][part]);
+    return api("/api/board/" + p.id + "/translate", { part: part }).then(function (d) { trCache[k][part] = d; return d; });
+  }
+  function trErrorText(err) {
+    var c = err && err.code;
+    if (c === "translate.limit") return T("board.tr_limit", "You have translated many posts this hour. Please try again later.");
+    if (c === "translate.paused") return T("board.tr_paused", "Translation is paused until next month.");
+    return T("board.tr_unavailable", "Translation is not available right now.");
+  }
+  // A language's own name (हिन्दी, ಕನ್ನಡ ...); English is named in the page's language instead.
+  function langNative(info) {
+    if (!info) return "";
+    if (info.code === "en") return T("board.lang_english", "English");
+    return info.native || info.name;
+  }
+  // Draws the small line under a heading: the "Translate to ..." link, "Translating…", the error,
+  // or "Machine translation from Hindi · Show original". run() does the work and calls done(ok).
+  function trLine(box, p, run, showOriginal) {
+    function link() {
+      box.innerHTML = "";
+      var a = el("button", "bd-tr-link", T("board.translate_link", "Translate to {lang}", { lang: langNative(p.translate_to) }));
+      a.type = "button";
+      a.addEventListener("click", function (e) { e.stopPropagation(); setTrWanted(p, true); go(); });
+      box.appendChild(a);
+    }
+    function go() {
+      box.innerHTML = "";
+      box.appendChild(el("small", "bd-tr-busy", T("board.translating", "Translating…")));
+      run().then(function () {
+        box.innerHTML = "";
+        box.appendChild(el("small", "bd-tr-label", T("board.machine_translation", "Machine translation from {lang}", { lang: langNative(p.lang_name) })));
+        box.appendChild(document.createTextNode(" · "));
+        var o = el("button", "bd-tr-link", T("board.show_original", "Show original"));
+        o.type = "button";
+        o.addEventListener("click", function (e) { e.stopPropagation(); setTrWanted(p, false); showOriginal(); link(); });
+        box.appendChild(o);
+      }).catch(function (err) {
+        setTrWanted(p, false);
+        showOriginal();
+        link();
+        box.appendChild(el("small", "bd-tr-error", trErrorText(err)));
+      });
+    }
+    if (trWanted(p)) go(); else link();
+  }
+  function translateHead(p, box, apply) {
+    trLine(box, p, function () { return trFetch(p, "head").then(apply); }, function () { apply(null); });
+  }
+  function translateRead(p, box, apply) {
+    trLine(box, p, function () {
+      return trFetch(p, "head").then(function (h) {
+        if (p.content == null) { apply(h, null); return; }
+        return trFetch(p, "body").then(function (b) { apply(h, b); });
+      });
+    }, function () { apply(null, null); });
+  }
+
   function Board(root, opts) {
     // Always the viewer's OWN board. Other places are read on /explore/<Location ID> (2026-12-04,
     // Search plan step 4 removed the old pinned-location dock and /api/admin/board).
@@ -806,14 +887,16 @@
       var head = el("div", "bd-preview-head");
       if (window.QMAvatar) head.appendChild(window.QMAvatar.render({ name: p.author, gender: p.author_gender, profile_picture_url: p.author_profile_picture_url }, 32));
       var who = el("div", "bd-preview-who");
-      who.appendChild(el("b", "", p.author));
+      var whoName = el("b", "", p.author);
+      who.appendChild(whoName);
       if (p.author_public_id) who.appendChild(el("small", "bd-preview-pid", T("board.id_prefix", "ID") + " " + p.author_public_id.replace(/(\d{4})(?=\d)/g, "$1 ")));
       head.appendChild(who);
       head.appendChild(el("small", "bd-preview-time", ago(p.created_at)));
       b.appendChild(head);
       var badge = postBadge(p);
       if (badge) b.appendChild(el("span", "bd-badge bd-badge-" + p.post_kind, badge));
-      b.appendChild(el("h4", "bd-preview-title", p.title || (p.content.length > 90 ? p.content.slice(0, 90) + "…" : p.content)));
+      var titleEl = el("h4", "bd-preview-title", postHeading(p));
+      b.appendChild(titleEl);
       var status = p.status === "active" ? "🗳️ " + left(p.voting_end)
         : p.elevated_to ? "⬆️ " + T("board.elevated_to", "Elevated to {level}", { level: levelName(p.elevated_to) })
         : "❄️ " + T("board.frozen_closed", "Frozen · closed {when}", { when: ago(p.voting_end) });
@@ -822,6 +905,15 @@
       statusLine.appendChild(el("span", "", (p.status === "active" ? T("board.score", "Score") : T("board.final_score", "Final score")) + " " + fmt(p.score)));
       b.appendChild(statusLine);
       if (p.edited_at) b.appendChild(el("small", "bd-preview-edited", T("board.edited", "edited")));
+      // Stage 1 (board translation Step 4): heading line in the reader's mother tongue.
+      if (p.translate_to) {
+        var tr = el("div", "bd-tr bd-tr-card");
+        b.appendChild(tr);
+        translateHead(p, tr, function (d) {
+          if (d) { titleEl.textContent = d.title; whoName.textContent = d.author; }
+          else { titleEl.textContent = postHeading(p); whoName.textContent = p.author; }
+        });
+      }
       b.addEventListener("click", function () { openReadModal(p, v); });
       return b;
     }
@@ -846,6 +938,7 @@
     var readSaveBtn = document.getElementById("bd-read-save-btn");
     var readCancelBtn = document.getElementById("bd-read-cancel-btn");
     var readCommentsEl = document.getElementById("bd-read-comments");
+    var readTrEl = document.getElementById("bd-read-tr");
     var readEditor = null; // one lazily-created Quill instance, reused across every post this modal ever opens
 
     function renderReadView(p) {
@@ -857,14 +950,25 @@
       readAuthorEl.innerHTML = "";
       if (window.QMAvatar) readAuthorEl.appendChild(window.QMAvatar.render({ name: p.author, gender: p.author_gender, profile_picture_url: p.author_profile_picture_url }, 36));
       var who = el("div");
-      who.appendChild(el("b", "", p.author));
+      var readWhoName = el("b", "", p.author);
+      who.appendChild(readWhoName);
       if (p.author_public_id) who.appendChild(el("div", "bd-preview-pid", T("board.id_prefix", "ID") + " " + p.author_public_id.replace(/(\d{4})(?=\d)/g, "$1 ")));
       readAuthorEl.appendChild(who);
       readMetaEl.textContent = ago(p.created_at) + (p.edited_at ? " · " + T("board.edited_ago", "edited {when}", { when: ago(p.edited_at) }) : "");
       readTitleEl.textContent = p.title || "";
       readTitleEl.hidden = !p.title;
       readBodyEl.innerHTML = "";
-      readBodyEl.appendChild(window.qmRenderBlockFormattedText(p.content));
+      readBodyEl.appendChild(window.qmRenderBlockFormattedText(p.content || ""));
+      // Stage 2 (board translation Step 4): heading and body in the reader's mother tongue.
+      readTrEl.innerHTML = "";
+      readTrEl.hidden = !p.translate_to;
+      if (p.translate_to) translateRead(p, readTrEl, function (head, body) {
+        readTitleEl.textContent = head ? head.title : (p.title || "");
+        readTitleEl.hidden = !(head ? head.title : p.title);
+        readWhoName.textContent = head ? head.author : p.author;
+        readBodyEl.innerHTML = "";
+        readBodyEl.appendChild(window.qmRenderBlockFormattedText(body ? body.content : (p.content || "")));
+      });
       readVotingEl.innerHTML = "";
       if (p.origin) readVotingEl.appendChild(el("div", "bd-origin", "⬆️ " + T("board.escalated_from", "Escalated from {from} to {to} · final score {score}", { from: levelName(p.origin.from_level), to: levelName(p.origin.to_level), score: fmt(p.origin.score) })));
       var meta = el("div", "bd-meta");
@@ -884,7 +988,7 @@
         [[1, "👍 +1"], [0, "➖ 0"], [-1, "👎 −1"]].forEach(function (x) {
           var btn = el("button", "bd-vote" + (p.my_vote === x[0] ? " is-on" : ""), x[1]); btn.type = "button";
           btn.addEventListener("click", function () {
-            api("/api/board/vote", { post_id: p.id, value: x[0] }).then(function () { closeReadModal(); load(); }).catch(function (e) { alert(e.message); });
+            api("/api/board/vote", { post_id: p.id, value: x[0] }).then(function () { Lock.voted(p.id); load(); }).catch(function (e) { alert(e.message); });
           });
           votes.appendChild(btn);
         });
@@ -896,7 +1000,9 @@
         readVotingEl.appendChild(el("p", "bd-note", T("board.no_self_vote", "You can't vote on your own post.")));
       }
       readCommentsEl.innerHTML = "";
-      if (!p.can_vote) {
+      // Comments open only once voting has ended and the post is frozen (status 'freeze') --
+      // the same rule board_core.add_comment() enforces. Elevated posts keep their old comments.
+      if (p.status !== "active" && (p.status === "freeze" || p.comments.length)) {
         var cm = el("div", "bd-comments");
         cm.appendChild(el("small", "", p.comments.length ? (p.comments.length === 1 ? T("board.comments_one", "1 comment") : T("board.comments_many", "{n} comments", { n: N(p.comments.length) })) : T("board.no_comments", "No comments yet")));
         p.comments.forEach(function (c) {
@@ -904,7 +1010,8 @@
           if (window.QMAvatar) r.appendChild(window.QMAvatar.render({ name: c.who, gender: c.gender, profile_picture_url: c.profile_picture_url }, 22));
           r.appendChild(el("b", "", c.who)); r.appendChild(el("span", "", " " + c.text)); cm.appendChild(r);
         });
-        var f = el("form", "bd-cform"), i = el("input"); i.type = "text"; i.maxLength = 500; i.placeholder = T("board.comment_placeholder", "Write a comment…"); i.required = true;
+        var f = el("form", "bd-cform"), i = el("input");
+        f.hidden = p.status !== "freeze"; i.type = "text"; i.maxLength = 500; i.placeholder = T("board.comment_placeholder", "Write a comment…"); i.required = true;
         var go = el("button", "", T("board.send", "Send")); go.type = "submit"; f.appendChild(i); f.appendChild(go);
         f.addEventListener("submit", function (e) {
           e.preventDefault();
@@ -914,9 +1021,25 @@
       }
     }
 
+    // Opening is a server call (board translation Step 3): POST /api/board/<id>/open returns the
+    // body and sets the voting lock when this member still has to vote. 409 board.vote_pending
+    // means another post is waiting for their vote: the vote popup for THAT post comes up, and
+    // this one opens after the vote.
     function openReadModal(p) {
+      return api("/api/board/" + p.id + "/open", {}).then(function (d) {
+        var full = {};
+        Object.keys(p).forEach(function (k) { full[k] = p[k]; });
+        full.title = d.post.title; full.content = d.post.content; full.my_vote = d.post.my_vote; full.level = d.post.level;
+        showReadModal(full, d.locked);
+      }).catch(function (err) {
+        if (err.code === "board.vote_pending") { Lock.askVote(err.data.pending, { board: self, post: p }); return; }
+        alert(err.message);
+      });
+    }
+    function showReadModal(p, locked) {
       renderReadView(p);
       readModal.hidden = false;
+      Lock.opened(p, locked, self);
       readEditBtn.onclick = function () {
         readBodyEl.hidden = true;
         readActionsEl.hidden = true;
@@ -937,7 +1060,7 @@
         api("/api/board/" + p.id + "/delete", {}).then(function () { closeReadModal(); load(); }).catch(function (e) { alert(e.message); });
       };
     }
-    function closeReadModal() { readModal.hidden = true; }
+    function closeReadModal() { Lock.close(); }
 
     // ---- Compose modal (2026-12-01, LinkedIn-style redesign) -- shared across every board on the
     // page, same .onsubmit-reassignment pattern as the read-modal's edit/delete buttons above, so
@@ -1058,6 +1181,11 @@
     document.addEventListener("qm-lang", function () { if (lastView) render(lastView); });
     self.setLevel = function (l) { view = "live"; level = l; root.setAttribute("data-level", l); return load(); };
     self.load = load;
+    self.openPost = openReadModal;
+    // The post with this id from the last board this instance drew, or null.
+    self.findPost = function (id) {
+      return lastView ? lastView.posts.filter(function (q) { return q.id === id; })[0] || null : null;
+    };
     return self;
   }
 
@@ -1206,6 +1334,209 @@
   window.qmOpenReportDetail = openReportDetail;
 
   var boardInstances = [];
+  // ---- The voting lock on the page (board translation Step 4; owner decisions B6, B9, B10).
+  // A post this member still has to vote on cannot be closed: ×, Escape, Back, the backdrop and
+  // opening another post all bring up the +1 / 0 / −1 popup. "–" minimises it to the floating bar,
+  // which comes back after a refresh or on another device (GET /api/board/pending). The server
+  // holds the lock (board_lock_core); this only shows it.
+  var Lock = (function () {
+    var modal = document.getElementById("bd-read-modal");
+    var popup = document.getElementById("bd-vote-popup");
+    if (!modal || !popup) {
+      return { opened: function () {}, close: function () { if (modal) modal.hidden = true; }, voted: function () { if (modal) modal.hidden = true; },
+               askVote: function () {}, refresh: function () {} };
+    }
+    var minBtn = document.getElementById("bd-read-min");
+    var vpPost = document.getElementById("bd-vp-post"), vpErr = document.getElementById("bd-vp-error"), vpBack = document.getElementById("bd-vp-back");
+    var vpButtons = Array.prototype.slice.call(popup.querySelectorAll("[data-vote]"));
+    var bar = document.getElementById("bd-pending-bar"), barMsg = document.getElementById("bd-pending-msg"), barTitle = document.getElementById("bd-pending-title");
+    var barOpen = document.getElementById("bd-pending-open"), barDismiss = document.getElementById("bd-pending-dismiss");
+    var cur = null;        // {post, locked, board}: the post open in the read modal
+    var popupFor = null;   // the post the popup asks about: {post_id, title, teaser, level}
+    var next = null;       // {board, post}: the post the member tried to open instead
+    var waiting = null;    // the bar's post (pending payload), or null
+    var released = null;   // the bar's one-time "voting closed before you voted" notice
+    var pushed = false, afterPop = null;
+
+    function heading(x) { return x ? (x.title || x.teaser || "") : ""; }
+    function asPending(p) {
+      // The heading the member is reading: the translated one when they chose it for this post.
+      var tr = trWanted(p) && trCache[trKey(p)] && trCache[trKey(p)].head;
+      var title = tr ? tr.title : p.title;
+      return { post_id: p.id, title: title, teaser: title ? null : postHeading(p), level: p.level || null };
+    }
+
+    function drawBar() {
+      barDismiss.hidden = true; barOpen.hidden = false;
+      if (waiting && !(cur && cur.post.id === waiting.post_id)) {
+        barMsg.textContent = T("board.waiting_one", "1 post is waiting for your vote");
+        barTitle.textContent = heading(waiting);
+        bar.hidden = false;
+      } else if (released) {
+        var why = released.reason === "gone" ? T("board.released_gone", "This post was removed before you voted.")
+          : released.reason === "moved" ? T("board.released_moved", "You moved away from this place, so this post no longer needs your vote.")
+          : T("board.released_closed", "Voting closed on this post before you voted.");
+        barMsg.textContent = why;
+        barTitle.textContent = released.title || "";
+        barOpen.hidden = true; barDismiss.hidden = false;
+        bar.hidden = false;
+      } else {
+        bar.hidden = true;
+      }
+      document.body.classList.toggle("has-bd-pending", !bar.hidden);
+    }
+
+    function pushEntry() { if (!pushed) { history.pushState({ bdRead: true }, ""); pushed = true; } }
+    // Close the read modal for real (no vote needed, or the vote is in). then() runs once the
+    // history entry the modal added is gone, so a following open can add its own.
+    function close(then) {
+      modal.hidden = true;
+      cur = null;
+      minBtn.hidden = true;
+      drawBar();
+      if (pushed) { pushed = false; afterPop = then || function () {}; history.back(); }
+      else if (then) then();
+    }
+    function requestClose() {
+      if (cur && cur.locked) askVote(asPending(cur.post), null);
+      else close();
+    }
+    function askVote(target, nextOpen) {
+      popupFor = target;
+      next = nextOpen;
+      vpPost.textContent = heading(target);
+      vpPost.hidden = !vpPost.textContent;
+      if (target && trWanted({ id: target.post_id })) {
+        trFetch({ id: target.post_id }, "head").then(function (h) { if (popupFor === target) vpPost.textContent = h.title; }).catch(function () {});
+      }
+      vpErr.hidden = true;
+      vpButtons.forEach(function (b) { b.disabled = false; });
+      popup.hidden = false;
+      vpButtons[0].focus();
+    }
+    function backToReading() {
+      var target = popupFor;
+      popup.hidden = true;
+      popupFor = null;
+      next = null;
+      if (!(cur && target && cur.post.id === target.post_id) && target) reopen(target);
+    }
+    function vote(value) {
+      if (!popupFor) return;
+      var id = popupFor.post_id;
+      vpButtons.forEach(function (b) { b.disabled = true; });
+      api("/api/board/vote", { post_id: id, value: value }).then(function () {
+        popup.hidden = true;
+        popupFor = null;
+        voted(id);
+      }).catch(function (err) {
+        vpButtons.forEach(function (b) { b.disabled = false; });
+        vpErr.textContent = err.message;
+        vpErr.hidden = false;
+      });
+    }
+    // The vote is in (from the popup or the modal's own buttons): release, close, redraw boards,
+    // then open the post the member had tried to open, if any.
+    function voted(id) {
+      if (waiting && waiting.post_id === id) waiting = null;
+      var then = next; next = null;
+      var reload = function () {
+        boardInstances.forEach(function (inst) { inst.load(); });
+        if (then) then.board.openPost(then.post);
+      };
+      if (cur && cur.post.id === id) { cur.locked = false; close(reload); }
+      else { drawBar(); reload(); }
+    }
+    function opened(p, locked, board) {
+      cur = { post: p, locked: !!locked, board: board };
+      minBtn.hidden = !locked;
+      if (locked) { waiting = asPending(p); released = null; }
+      drawBar();
+      pushEntry();
+    }
+    function minimize() {
+      if (!cur || !cur.locked) return;
+      var p = cur.post;
+      waiting = asPending(p);
+      api("/api/board/" + p.id + "/minimize", {}).catch(function () { /* the lock stands either way */ });
+      cur.locked = false;
+      close();
+    }
+    // Open a pending post again: from a board already showing it, else from its board's list.
+    function reopen(target) {
+      for (var i = 0; i < boardInstances.length; i++) {
+        var p = boardInstances[i].findPost(target.post_id);
+        if (p) { boardInstances[i].openPost(p); return; }
+      }
+      if (!target.level || !boardInstances.length) return;
+      api("/api/board/" + target.level).then(function (v) {
+        var p = v.posts.filter(function (q) { return q.id === target.post_id; })[0];
+        if (p) boardInstances[0].openPost(p);
+      }).catch(function (err) { alert(err.message); });
+    }
+    function refresh() {
+      api("/api/board/pending").then(function (d) {
+        waiting = d.pending;
+        released = d.released;
+        drawBar();
+        // Read in translation before the refresh: show the bar's heading translated too (the
+        // server has it cached, so this costs nothing).
+        var w = waiting;
+        if (w && trWanted({ id: w.post_id })) {
+          trFetch({ id: w.post_id }, "head").then(function (h) {
+            if (waiting === w) { w.title = h.title; w.teaser = null; drawBar(); }
+          }).catch(function () {});
+        }
+      }).catch(function () { /* the bar simply stays hidden */ });
+    }
+
+    // × / backdrop: in the capture phase, before dash_extras.js's page-wide modal closer.
+    document.addEventListener("click", function (e) {
+      if (modal.hidden || !modal.contains(e.target)) return;
+      var closer = e.target.closest ? e.target.closest("[data-close]") : null;
+      if (e.target === modal || (closer && modal.contains(closer))) {
+        e.stopPropagation();
+        e.preventDefault();
+        requestClose();
+      }
+    }, true);
+    window.addEventListener("keydown", function (e) {
+      if (!popup.hidden) {
+        var k = e.key;
+        if (k === "Escape") { e.stopPropagation(); e.preventDefault(); backToReading(); }
+        else if (k === "+" || k === "=" || k === "1") { e.preventDefault(); vote(1); }
+        else if (k === "0") { e.preventDefault(); vote(0); }
+        else if (k === "-" || k === "−" || k === "_") { e.preventDefault(); vote(-1); }
+        else if (k === "Tab") {
+          // keep focus inside the popup (alertdialog)
+          var f = vpButtons.concat([vpBack]), at = f.indexOf(document.activeElement);
+          e.preventDefault();
+          f[(at + (e.shiftKey ? f.length - 1 : 1)) % f.length].focus();
+        }
+        return;
+      }
+      if (e.key === "Escape" && !modal.hidden) { e.stopPropagation(); e.preventDefault(); requestClose(); }
+    }, true);
+    // Back: the open post added a history entry; Back on a locked post asks for the vote and
+    // puts the entry back, so Back never leaves the post.
+    window.addEventListener("popstate", function () {
+      if (afterPop) { var f = afterPop; afterPop = null; f(); return; }
+      if (!pushed) return;
+      pushed = false;
+      if (modal.hidden) return;
+      if (cur && cur.locked) { pushEntry(); askVote(asPending(cur.post), null); }
+      else close();
+    });
+    vpButtons.forEach(function (b) { b.addEventListener("click", function () { vote(parseInt(b.getAttribute("data-vote"), 10)); }); });
+    vpBack.addEventListener("click", backToReading);
+    minBtn.addEventListener("click", minimize);
+    barOpen.addEventListener("click", function () { if (waiting) reopen(waiting); });
+    barDismiss.addEventListener("click", function () { released = null; drawBar(); });
+    document.addEventListener("qm-lang", drawBar);
+
+    return { opened: opened, close: close, voted: voted, askVote: askVote, refresh: refresh };
+  })();
+
   var boards = [["bd-global", "global-root-tabs", "qm-dash-global"], ["bd-public", "public-root-tabs", "qm-dash-public"]];
   boards.forEach(function (cfg) {
     var root = document.getElementById(cfg[0] + "-board"); if (!root) return;
@@ -1284,6 +1615,10 @@
       api("/api/subgroups", { name: document.getElementById("subgroup-name").value, admin_label: document.getElementById("subgroup-admin-label").value }).then(function () { document.getElementById("subgroup-name").value = ""; document.getElementById("subgroup-admin-label").value = ""; loadSubgroups(); }).catch(function (er) { alert(er.message); });
     });
   });
+
+  // The floating bar: a post left open and unvoted before this page loaded (refresh, sign-out,
+  // another device) or a one-time "voting closed before you voted" notice.
+  Lock.refresh();
 
   // ---- Stats drawer ribbon (2026-12-02, Collective Board layout fixes): replaces the old
   // in-flow "Show/Hide Stats" button + grid-collapsing .stats-collapsed class with a slim fixed

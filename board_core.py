@@ -463,7 +463,7 @@ def cast_vote(conn, user_id, present_location, post_id, value, now=None):
     )
     conn.execute("UPDATE board_posts SET score = score + ? WHERE id = ?", (value - (old["value"] if old else 0), post_id))
     # The vote releases the voting lock on this post (board_lock_core) in the same transaction.
-    board_lock_core.clear_on_vote(conn, user_id, post_id)
+    board_lock_core.clear_on_vote(conn, user_id, post_id, value, now)
     conn.commit()
     return conn.execute("SELECT score FROM board_posts WHERE id=?", (post_id,)).fetchone()["score"]
 

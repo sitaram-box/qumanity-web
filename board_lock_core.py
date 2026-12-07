@@ -39,6 +39,16 @@ CREATE TABLE IF NOT EXISTS board_open_posts (
     minimized_at TEXT
 );
 CREATE INDEX IF NOT EXISTS idx_board_open_posts_post ON board_open_posts(post_id);
+-- One row per vote that released a lock: how long the post was open first (Step 4).
+CREATE TABLE IF NOT EXISTS board_lock_votes (
+    id           INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id      INTEGER NOT NULL,
+    post_id      INTEGER NOT NULL,
+    value        INTEGER,
+    opened_at    TEXT NOT NULL,
+    voted_at     TEXT NOT NULL,
+    open_seconds INTEGER NOT NULL
+);
 """
 
 TEASER_CHARS = 90   # what the list shows of an untitled post whose body is withheld (B8)
@@ -157,6 +167,20 @@ def pending(conn, user_id, present_location, now=None) -> dict:
     return {"pending": pending_payload(conn, row, post), "released": None}
 
 
+def visible_post(conn, user_id, chain, post_id, is_admin=False):
+    """The board_posts row, when this member may read it on one of their own boards; LookupError
+    otherwise. Used by open_post() and by the translate route (board_translate_core)."""
+    import board_core
+    post = conn.execute("SELECT * FROM board_posts WHERE id = ?", (post_id,)).fetchone()
+    if (not post or not board_core._is_resident(chain, post)
+            or (post["status"] == "returned_to_author" and post["author_id"] != user_id)):
+        raise LookupError("Post not found")
+    # Same rule as board_view(): an active test post is shown only to the Admin and demo accounts.
+    if post["is_test"] and post["status"] == "active" and not is_admin and not _is_demo(conn, user_id):
+        raise LookupError("Post not found")
+    return post
+
+
 def open_post(conn, user_id, present_location, post_id, is_admin=False, now=None) -> dict:
     """Open a post on one of the member's own boards and return its full text.
 
@@ -167,13 +191,7 @@ def open_post(conn, user_id, present_location, post_id, is_admin=False, now=None
     now = _now(now)
     state = pending(conn, user_id, present_location, now)          # settles and drops stale rows
     chain = board_core.chain_of(present_location)
-    post = conn.execute("SELECT * FROM board_posts WHERE id = ?", (post_id,)).fetchone()
-    if (not post or not board_core._is_resident(chain, post)
-            or (post["status"] == "returned_to_author" and post["author_id"] != user_id)):
-        raise LookupError("Post not found")
-    # Same rule as board_view(): an active test post is shown only to the Admin and demo accounts.
-    if post["is_test"] and post["status"] == "active" and not is_admin and not _is_demo(conn, user_id):
-        raise LookupError("Post not found")
+    post = visible_post(conn, user_id, chain, post_id, is_admin)
     if state["pending"] and state["pending"]["post_id"] != post_id:
         raise VotePending(state["pending"])
     my_vote = conn.execute("SELECT value FROM board_votes WHERE post_id = ? AND user_id = ?", (post_id, user_id)).fetchone()
@@ -204,9 +222,18 @@ def minimize(conn, user_id, post_id, now=None) -> dict:
     return {"status": "ok"}
 
 
-def clear_on_vote(conn, user_id, post_id) -> None:
+def clear_on_vote(conn, user_id, post_id, value=None, now=None) -> None:
     """Called by board_core.cast_vote() before its own COMMIT, so the vote and the release land
-    together or not at all."""
+    together or not at all. A vote that releases a lock is also logged with how long the post was
+    open (plan, "one honest risk": open-to-vote time and the share of 0 votes after launch)."""
+    row = conn.execute("SELECT opened_at FROM board_open_posts WHERE user_id = ? AND post_id = ?", (user_id, post_id)).fetchone()
+    if not row:
+        return
+    now = _now(now)
+    import board_core
+    seconds = max(0, int((now - board_core._parse(row["opened_at"])).total_seconds()))
+    conn.execute("INSERT INTO board_lock_votes (user_id, post_id, value, opened_at, voted_at, open_seconds) VALUES (?, ?, ?, ?, ?, ?)",
+                 (user_id, post_id, value, row["opened_at"], _iso(now), seconds))
     conn.execute("DELETE FROM board_open_posts WHERE user_id = ? AND post_id = ?", (user_id, post_id))
 
 

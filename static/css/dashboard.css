@@ -2080,3 +2080,53 @@ span.qm-help-trigger { display: inline-flex; flex: 0 0 auto; align-items: center
 .qm-chat-members-row { display: flex; align-items: center; gap: 10px; padding: 8px; border-radius: 10px; }
 .qm-chat-members-row:hover { background: rgba(10, 25, 41, 0.05); }
 .qm-chat-members-name { font-size: 0.88rem; color: var(--qm-text); }
+
+/* ---- Board translation, Step 4: translate line, minimise button, vote popup, waiting bar ---- */
+.bd-tr { margin: 6px 0 2px; font-size: 0.78rem; color: var(--qm-text-muted, #8a93a3); display: flex; flex-wrap: wrap; gap: 4px; align-items: baseline; }
+.bd-tr[hidden] { display: none; }
+.bd-tr-link { padding: 0; border: 0; background: none; color: var(--qm-gold-text, #B8860B); font: 600 0.78rem "Inter", system-ui, sans-serif; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+.bd-tr-link:hover, .bd-tr-link:focus-visible { color: #ffd24a; }
+.bd-tr-busy { font-style: italic; }
+.bd-tr-error { flex-basis: 100%; color: #e07a5f; }
+.bd-read-min { position: absolute; top: 10px; right: 52px; width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--qm-input-border); background: var(--qm-input-bg); color: var(--qm-text); font-size: 1.3rem; line-height: 1; cursor: pointer; }
+.bd-read-min[hidden] { display: none; }
+
+.bd-vp { position: fixed; inset: 0; z-index: 260; display: grid; place-items: center; padding: 16px; background: rgba(10, 17, 28, 0.7); backdrop-filter: blur(4px); }
+.bd-vp[hidden] { display: none; }
+.bd-vp-box { width: min(560px, 100%); padding: 24px 22px 18px; border-radius: 20px; background: var(--qm-panel-bg, #121a28); color: var(--qm-text, #f2f4f8); border: 1px solid rgba(201, 150, 12, 0.5); box-shadow: 0 24px 70px rgba(0, 0, 0, 0.45); text-align: center; }
+.bd-vp-box h3 { margin: 0 0 6px; font-size: 1.25rem; color: var(--qm-gold-text, #e8b923); }
+.bd-vp-post { margin: 0 0 6px; font-weight: 600; }
+.bd-vp-text { margin: 0 0 16px; font-size: 0.88rem; opacity: 0.85; }
+.bd-vp-buttons { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.bd-vp-btn { min-height: 88px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; border-radius: 14px; cursor: pointer; font: 700 1rem "Inter", system-ui, sans-serif; border: 2px solid transparent; transition: transform 0.08s ease, box-shadow 0.12s ease; }
+.bd-vp-btn:hover:not(:disabled), .bd-vp-btn:focus-visible { transform: translateY(-1px); box-shadow: 0 0 0 3px rgba(255, 210, 74, 0.6); outline: none; }
+.bd-vp-btn:disabled { opacity: 0.6; cursor: progress; }
+.bd-vp-num { font-size: 1.7rem; line-height: 1; }
+.bd-vp-btn.is-support { background: #1f9d55; color: #fff; }
+.bd-vp-btn.is-neutral { background: #ffffff; color: #1a1f2b; border-color: #c9ced8; }
+.bd-vp-btn.is-oppose { background: #d64545; color: #fff; }
+.bd-vp-error { margin: 10px 0 0; color: #e07a5f; font-size: 0.85rem; }
+.bd-vp-back { margin-top: 14px; }
+.bd-vp-keys { display: block; margin-top: 8px; font-size: 0.72rem; opacity: 0.7; }
+@media (max-width: 560px) {
+  .bd-vp-buttons { grid-template-columns: 1fr; }
+  .bd-vp-keys { display: none; }
+}
+
+.bd-pending-bar { position: fixed; left: 50%; bottom: 86px; transform: translateX(-50%); z-index: 190; width: min(640px, calc(100% - 24px)); display: flex; align-items: center; gap: 12px; padding: 10px 12px 10px 16px; border-radius: 16px; background: var(--qm-panel-bg, #121a28); color: var(--qm-text, #f2f4f8); border: 1px solid rgba(201, 150, 12, 0.6); box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4); }
+.bd-pending-bar[hidden] { display: none; }
+.bd-pending-icon { font-size: 1.3rem; }
+.bd-pending-text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.bd-pending-text small { opacity: 0.8; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bd-pending-dismiss { width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--qm-input-border); background: var(--qm-input-bg); color: var(--qm-text); cursor: pointer; }
+.bd-pending-dismiss[hidden], #bd-pending-open[hidden] { display: none; }
+/* above the fixed .qm-bottom-nav; room so the bar never hides the end of the page */
+body.has-bd-pending { padding-bottom: 170px; }
+/* the header row leaves room for × and, when shown, "–" */
+#bd-read-modal .bd-read-head { padding-right: 40px; }
+#bd-read-modal .bd-read-min:not([hidden]) ~ .bd-read-head { padding-right: 88px; }
+/* While the waiting bar shows, the board gives up the bar's height, so the bar floats in the free
+   space below the "share something" box instead of covering it. */
+body.has-bd-pending .bd { height: calc(100vh - 340px - 96px); }
+body.has-bd-pending .pt-main .bd { height: calc(100vh - 380px - 96px); }
+@media (max-width: 900px) { body.has-bd-pending .bd { height: calc(100vh - 300px - 96px); } }

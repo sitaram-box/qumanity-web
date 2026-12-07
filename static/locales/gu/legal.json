@@ -3,6 +3,7 @@
   "legal.page.a_pin_which_we_never": "A PIN, which we never store as typed — it is run through a one-way scrambling process (a \"hash\") before it ever touches our database, so even we can't see your actual PIN.",
   "legal.page.a_public_member_directory_shows": "A public member directory shows only your name, gender, and an age band — never your exact birthdate, your address, or your contact details.",
   "legal.page.anything_you_choose_to_post": "Anything you choose to post, message, or upload — board posts, Qmail messages, family tree entries, profile pictures.",
+  "legal.page.board_translation": "When a member asks to read a board post in their mother tongue, the text of that post (never your name or any ID) is sent to a translation service, and the translation is kept so the next reader gets it straight away. Every translated post is labelled, with a link to the original.",
   "legal.page.changes_to_this_policy": "Changes to this policy",
   "legal.page.children": "Children",
   "legal.page.ending_your_use": "Ending your use",
