@@ -2,6 +2,8 @@
 
 **Written 4 December 2026**, against website `main` at `207a752`. Updated the same day for Step 5
 (staff actions, `492caeb`) and Step 6 (inside-a-word search and the search rate limit).
+**Updated 7 December 2026** with §7, board post language, translation and the voting lock
+(`a11cf36`, `54e0fde`, `4093e16`).
 
 This is the list of website API changes the phone app (`Qumanity_App`) needs to catch up with. Every
 route and response field below was checked against `app.py`, and the example responses were taken
@@ -27,6 +29,7 @@ Background for each area is in `docs/HANDOVER.md` §23. The older contract table
 | 4 | Universal search | Same search as the website | Recommended |
 | 5 | Explore (read-only boards) | Lets members open any place's board | Recommended |
 | 6 | Back Office, staff roles, staff actions on boards | Website-first by design | Optional, later |
+| 7 | Board post language, translation and the voting lock | The website already locks posts. The owner turns on the strict B8 rules once the app calls `/open`. | **Must** before the B8 flag is turned on |
 
 ---
 
@@ -309,7 +312,109 @@ Nothing about roles appears in `/api/me` except the existing `is_admin`.
 
 ---
 
-## 7. Smaller changes the app may notice
+## 7. Collective Board: post language, translation and the voting lock (`a11cf36`, `54e0fde`, `4093e16`)
+
+**What changed.** Owner decisions B1 to B12 of the board translation plan (6 December 2026):
+
+- Every board post now has a language, read from its script when it is posted. The author can
+  correct it.
+- A member can read a post from another language in their mother tongue. The heading is translated
+  from the list, and the body once the post is opened.
+- **Voting lock.** Opening a post the member can vote on locks it until they vote +1, 0 or −1. Until
+  then they cannot open any other post, on any board. The lock is stored on the server, so it
+  survives a refresh, signing out, and moving between the website and the app.
+- Comments open only once a post is frozen (`status: "freeze"`). The server already refused comments
+  on other posts; the website now hides the comment box too.
+
+**The B8 flag, and why the current app keeps working.** Two rules need an app that calls
+`/open`. Both are behind the server setting `QM_BOARD_STRICT_OPEN`, which is **off** today:
+
+| | Flag off (today) | Flag on (after the app update is live) |
+|---|---|---|
+| Post bodies in `GET /api/board/<level>` | Every post has its body, as before | A post the member still has to vote on has `content: null` and `locked_body: true`. An untitled one has a 90-character `teaser`. The body comes from `/open`. |
+| `POST /api/board/vote` without `/open` first | Accepted, as before | A member's **first** vote on an active post is refused: 403 `board.open_first`. Changing a vote never needs a new open (B9). |
+
+The lock itself works for every client from the start. An app that never calls `/open` never
+creates a lock, so with the flag off nothing changes for the current app. The owner turns the flag
+on only after confirming the app update is live. Until then, website and app members follow
+different rules, and that is expected.
+
+**New and changed endpoints.** All take the Bearer token. The new errors below carry an `error_code`
+next to the existing English `error`.
+
+| Endpoint | What it does |
+|---|---|
+| `GET /api/board/<level>` | Each post gains `lang_code` (e.g. `"hi"`, or null), `lang_name` (`{code, name, native}` or null), `translate_to` (`{code, name, native}` of the reader's mother tongue, or null when no link should show), `locked_body` and, when the body is withheld, `teaser`. Additive. |
+| `POST /api/board/post`, `POST /api/board/<id>/edit` | Accept an optional `lang_code` (English or one of the 12). Send it only when the author picked a language; leave it out and the server detects it. The response includes `lang_code` and `lang_source` (`author` or `detected`). |
+| `POST /api/board/detect-language` | Body `{title, content}`. Returns `{lang_code, language: {code, name, native}, choices: [...]}` for a "Written in: Hindi · change" chip. Runs locally on the server and stores nothing. |
+| `POST /api/board/<id>/open` | Opens a post: `{post: {id, title, content, lang_code, status, level, score, voting_end, my_vote}, locked, can_vote}`. `locked: true` means the member must vote before opening another post. Opening the same post again is always fine. **409** `board.vote_pending` with `pending: {...}` (below) when a different post is waiting for their vote: show the vote popup for that post instead. 404 for a post they cannot see. |
+| `POST /api/board/<id>/minimize` | The member set the post aside unvoted. Stamps the lock; the lock stays. 404 when that post is not waiting for their vote. |
+| `GET /api/board/pending` | `{pending, released}`. `pending` is the post waiting for a vote, or null: `{post_id, level, group_id, title, teaser, lang_code, voting_end, opened_at, minimized}`. It never includes the body. `released` is a **one-time** notice, `{post_id, reason, title}`, when a lock ended without a vote because voting became impossible. `reason` is `closed` (the window ended), `gone` (deleted, or returned by staff) or `moved` (the member moved away from that place). |
+| `GET /api/me` | Adds `board_pending` and `board_released`, with the same values as above, so the app can show the waiting bar at start-up without a second call. |
+| `POST /api/board/vote` | Unchanged body `{post_id, value}`. The vote also releases the lock, in the same transaction. Flag on: 403 `board.open_first` (see the B8 table). |
+| `POST /api/board/<id>/translate` | Body `{part: "head"}` or `{part: "body"}`. Head: `{title, untitled, author, source, target, cached}`. `title` is the title translated, or the start of an untitled post ending in "…". `author` is the author's name written in the reader's script; it is done on the server and never sent to the translation service. Body: `{content, source, target, cached}`. The body of a post the member still has to vote on is translated only after `/open` (403 `board.open_first`). |
+
+**Translate errors.** Show the original text with a short message:
+
+| `error_code` | Status | Message to show |
+|---|---|---|
+| `translate.unavailable` | 503 | "Translation is not available right now." |
+| `translate.paused` | 503 | "Translation is paused until next month." (the monthly spending cap, B11) |
+| `translate.limit` | 429 | "You have translated many posts this hour. Please try again later." (30 per member per hour, B11) |
+| `translate.failed` | 502 | "Translation is not available right now." |
+| `translate.bad_language`, `translate.too_long` | 400 | Hide the link. |
+
+Translation needs the server's translation key. Until the owner adds one, every translate call
+returns `translate.unavailable`, so the app must handle that from the first release.
+
+**Who is never locked (B7).** `locked` is false, and no popup is needed, for:
+- the member's own post;
+- frozen and elevated posts, and council updates;
+- boards the member does not live in (Explore, birth places);
+- demo accounts.
+
+**App changes.**
+1. **Opening a post.** Call `POST /api/board/<id>/open` and show the body it returns, not the list's
+   `content`. On 409 `board.vote_pending`, show the vote popup for `pending`. After that vote, open
+   the post the member tapped.
+2. **While `locked` is true:**
+   - The Android Back button, swiping the screen away and the close button all show the vote popup
+     instead of closing.
+   - The popup has three large buttons: +1 Support (green), 0 Neutral (white), −1 Oppose (red). Each
+     button carries a word, so colour is never the only signal.
+   - The popup also has "Back to reading", which returns to the post.
+   - A minimise button calls `/minimize` and shows the waiting bar.
+3. **Waiting bar.**
+   - On start-up, read `board_pending` from `/api/me`, or call `GET /api/board/pending`.
+   - When it is set, show a bar reading "1 post is waiting for your vote", with the title and an
+     Open button that calls `/open` again.
+   - When `board_released` is set, show its message once. The message follows `reason`: "Voting
+     closed on this post before you voted", "This post was removed before you voted", or "You
+     moved away from this place, so this post no longer needs your vote".
+4. **Translate link.**
+   - Show "Translate to {translate_to.native}" only when `translate_to` is set.
+   - Tapping it calls `part: "head"` and replaces the title and the author's name.
+   - When the post is opened, call `part: "body"` too.
+   - Label translated text "Machine translation from {lang_name}" with a "Show original" link.
+   - Remember "show translated" per post on the device (B5). Nothing is stored on the server.
+5. **Comments.** Show the comment box only when `status` is `"freeze"`.
+6. **Compose (optional).**
+   - Call `detect-language` as the author types (the website waits 600 ms after typing stops).
+   - Show "Written in: X · change".
+   - Send `lang_code` only if the author changed it.
+7. **Text.** The website's labels are in the catalog under `board.*` (for example
+   `board.translate_link`, `board.vote_to_close`, `board.support`, `board.neutral`,
+   `board.oppose`, `board.waiting_one`), in English and Hindi.
+8. **When the update is live,** tell the owner, so the B8 flag can be turned on.
+
+**Privacy.** The Privacy page now says that the text of a post a member asks to translate (never
+names or IDs) is sent to a translation service, and that the translation is kept for the next
+reader. Every translation is labelled. Use the same wording in the app if it shows its own privacy
+text.
+
+---
+
+## 8. Smaller changes the app may notice
 
 - `/api/explore` and `/api/search` both need the place index, which is built after each deploy.
   Handle 503 `warming_up` the same way in both.
@@ -322,7 +427,7 @@ Nothing about roles appears in `/api/me` except the existing `is_admin`.
 
 ---
 
-## 8. Suggested order of app work
+## 9. Suggested order of app work
 
 1. **Public ID** (§1). Small change, and it has a deadline (2027-01-31).
 2. **Onboarding** (§2): welcome check, checklist card, `seen` reports from the board screens, and
@@ -330,7 +435,8 @@ Nothing about roles appears in `/api/me` except the existing `is_admin`.
 3. **Profile edits** (§3).
 4. **Search** (§4), then **Explore** (§5). Explore makes search results useful.
 5. **Returned-post reasons** (§6).
-6. A mobile Back Office only if the owner asks for one.
+6. **Board lock and translation** (§7). Ship it before the owner turns on `QM_BOARD_STRICT_OPEN`.
+7. A mobile Back Office only if the owner asks for one.
 
 Before starting, re-check each endpoint here against the website's `main`. The website may have
 moved on after 4 December 2026.
