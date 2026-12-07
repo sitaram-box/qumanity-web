@@ -1,11 +1,11 @@
 {
-  "email.id_change.greeting": "Hi {name},",
-  "email.id_change.help": "If you have any issues, use the recovery flow at {link}.",
-  "email.id_change.login": "You can now log in with this ID and your existing PIN.",
-  "email.id_change.new_id": "Your new Private ID is: {id}",
-  "email.id_change.subject": "Your Qumanity Private ID has been updated",
-  "email.id_change.updated": "Your Private ID has been updated as part of our new DOB-based identity system.",
-  "email.ticket_reply.intro": "There's a reply to your Qumanity Support ticket <b>{ref}</b>:",
-  "email.ticket_reply.one_way": "This is a one-way notification — replying to this email won't reach us.",
-  "email.ticket_reply.subject": "Qumanity Support — reply to ticket {ref}"
+  "email.id_change.greeting": "ನಮಸ್ಕಾರ {name},",
+  "email.id_change.help": "ಯಾವುದೇ ತೊಂದರೆಯಿದ್ದರೆ {link} ನಲ್ಲಿರುವ ಮರುಪಡೆಯುವ ವಿಧಾನವನ್ನು ಬಳಸಿ.",
+  "email.id_change.login": "ಈಗ ನೀವು ಈ ID ಮತ್ತು ನಿಮ್ಮ ಹಳೆಯ PIN ಬಳಸಿ ಲಾಗ್ ಇನ್ ಆಗಬಹುದು.",
+  "email.id_change.new_id": "ನಿಮ್ಮ ಹೊಸ Private ID: {id}",
+  "email.id_change.subject": "ನಿಮ್ಮ Qumanity Private ID ಬದಲಾಗಿದೆ",
+  "email.id_change.updated": "ಜನ್ಮ ದಿನಾಂಕ ಆಧಾರಿತ ನಮ್ಮ ಹೊಸ ಗುರುತು ವ್ಯವಸ್ಥೆಯ ಭಾಗವಾಗಿ ನಿಮ್ಮ Private ID ಬದಲಾಗಿದೆ.",
+  "email.ticket_reply.intro": "ನಿಮ್ಮ Qumanity ಸಹಾಯ ಟಿಕೆಟ್ <b>{ref}</b>ಗೆ ಉತ್ತರ ಬಂದಿದೆ:",
+  "email.ticket_reply.one_way": "ಇದು ಏಕಮುಖ ಸೂಚನೆ — ಈ ಇಮೇಲ್‌ಗೆ ಉತ್ತರಿಸಿದರೆ ಅದು ನಮಗೆ ತಲುಪುವುದಿಲ್ಲ.",
+  "email.ticket_reply.subject": "Qumanity ಸಹಾಯ — ಟಿಕೆಟ್ {ref}ಗೆ ಉತ್ತರ"
 }

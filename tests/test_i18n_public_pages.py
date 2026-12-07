@@ -71,6 +71,12 @@ SAMPLE = {
 }
 for key, (odia, urdu) in SAMPLE.items():
     cat["or"][key], cat["ur"][key] = odia, urdu
+# Two keys forced back to English, so the "untranslated text" checks below do
+# not depend on how far the real catalogs have got.
+UNTRANSLATED = ("auth.page.we_ll_send_a_one", "legal.page.what_qumanity_is")
+for key in UNTRANSLATED:
+    for lang in ("or", "ur"):
+        cat[lang][key] = cat["en"][key]
 i18n_core._catalog = cat
 
 print("Odia: tagged text is drawn in Odia before the page is sent")
@@ -95,8 +101,8 @@ home_ur = client.get("/?lang=ur").get_data(as_text=True)
 check("Support widget on the homepage is drawn too (its keys load with 'common')", '<html lang="ur"' in home_ur)
 
 print("Pages without the loader stay wholly English")
-qmap = client.get("/qmap?lang=or").get_data(as_text=True)
-check("/qmap is not drawn in Odia (not translated yet)", "data-i18n-tr" not in qmap)
+plain = client.get("/copyright/religious-texts?lang=or").get_data(as_text=True)
+check("a page without the loader is not drawn in Odia", "data-i18n-tr" not in plain)
 
 i18n_core.reload()
 
