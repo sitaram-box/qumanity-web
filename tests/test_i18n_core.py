@@ -39,7 +39,14 @@ def check(label, cond):
 print("t(): text, fallback, placeholders")
 check("English text from the master", i18n_core.t("en", "tab_global") == "Global")
 check("a translated key in Hindi", i18n_core.t("hi", "tab_global") == "वैश्विक")
-check("a key not translated yet falls back to English", i18n_core.t("or", "reg_assist_banner") == i18n_core.t("en", "reg_assist_banner"))
+# Any key still marked "todo" for Odia (the catalog fills it with the English text). Picked from the
+# status file so the check keeps working as more areas get translated.
+import json as _json  # noqa: E402
+with open(os.path.join(ROOT, "i18n", "status", "or.json"), encoding="utf-8") as _f:
+    _todo_or = sorted(k for k, v in _json.load(_f).items() if v.get("state") == "todo")
+check("an Odia key still marked todo exists", bool(_todo_or))
+check("a key not translated yet falls back to English",
+      bool(_todo_or) and i18n_core.t("or", _todo_or[0]) == i18n_core.t("en", _todo_or[0]))
 check("an unknown language falls back to English", i18n_core.t("fr", "tab_global") == "Global")
 check("an unknown key returns the default, else the key", i18n_core.t("hi", "zz.none", "Hello") == "Hello" and i18n_core.t("hi", "zz.none") == "zz.none")
 check("placeholders are filled", i18n_core.t("en", "future.slide_of", n=2, total=12) == "Slide 2 of 12")
