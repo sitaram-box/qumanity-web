@@ -51,12 +51,13 @@ from pathlib import Path
 BASE_DIR = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(BASE_DIR))
 import i18n_core  # noqa: E402  (inner_end, shared with the server's page translation)
+import api_errors  # noqa: E402  (scan(): error text in the server code, area "errors")
 LOCALES = BASE_DIR / "static" / "locales"
 STATUS_DIR = BASE_DIR / "i18n" / "status"
 
 LANGS = ["hi", "bn", "ur", "mr", "te", "ta", "gu", "kn", "or", "ml", "pa", "as"]
 AREAS = ["common", "home", "about", "auth", "register", "dash", "board", "family", "chat",
-         "explore", "future", "office", "legal", "email"]
+         "explore", "future", "office", "legal", "email", "errors"]
 STATES = ("todo", "machine", "reviewed")
 
 # First match wins. Paths are relative to the repository root.
@@ -194,6 +195,10 @@ DYNAMIC_KEYS = {
 import family_kinship_i18n  # noqa: E402
 DYNAMIC_KEYS["family"] = dict(family_kinship_i18n.KEYS)
 
+# Emails to members and visitors (email_core.KEYS); founder/Admin emails stay English.
+import email_core  # noqa: E402
+DYNAMIC_KEYS["email"] = dict(email_core.KEYS)
+
 # A key split off an older one starts from the older key's translations, so a page that showed a
 # translation before the split still shows it: {new key: old key}.
 SEED_FROM = {"sign_out": "logout", "private_id_label": "private_id"}
@@ -330,6 +335,9 @@ def build() -> tuple[dict, list]:
     code_en, code_areas, warnings = scan_code()
 
     en = {a: _read(LOCALES / "en" / f"{a}.json") for a in AREAS}
+    # Server error text (area "errors", server-only): every literal error message in the .py
+    # files gets a stable key once; api_errors.localize() adds the code and translates at runtime.
+    en["errors"].update(api_errors.scan(BASE_DIR, en["errors"]))
     where = {}
     for a, table in en.items():
         for k in table:

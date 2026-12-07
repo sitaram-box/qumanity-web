@@ -71,7 +71,7 @@ INDIA_LOC = {
 # Birth location now stops at State (2026-11-19) -- present_location (INDIA_LOC, unchanged) still
 # carries the full chain down to Village.
 INDIA_BIRTH = {k: INDIA_LOC[k] for k in ("continent", "country", "zone", "state")}
-GENERIC_401 = {"error": "Please sign in again"}
+GENERIC_401 = {"error": "Please sign in again", "error_code": "common.sign_again"}  # error_code: localization Step 9
 
 _n = [0]
 

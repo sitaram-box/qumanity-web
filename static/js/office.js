@@ -1065,7 +1065,8 @@
     fetch("/api/admin/queries/" + id).then(function (r) { return r.json(); }).then(function (q) {
       apDetail.innerHTML = "";
       apDetail.appendChild(apEl("h3", "ap-detail-title", q.subject));
-      apDetail.appendChild(apEl("p", "ap-detail-meta", "Category: " + q.category + " · status: " + q.status));
+      apDetail.appendChild(apEl("p", "ap-detail-meta", "Category: " + q.category + " · status: " + q.status +
+        (q.language_name ? " · written in " + q.language_name : "")));
       apDetail.appendChild(apEl("p", "ap-detail-body", q.body));
       var repliesBox = apEl("div", "ap-updates");
       (q.replies || []).forEach(function (r) {

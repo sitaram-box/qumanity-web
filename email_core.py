@@ -38,7 +38,43 @@ import os
 import urllib.error
 import urllib.request
 
+import i18n_core
+
 REQUEST_TIMEOUT_SECONDS = 10
+
+# Localization plan Step 9 (2026-12-07): emails to a MEMBER or visitor go out in their language;
+# emails to the founder/Admin (registration notice, new support ticket) stay English. The English
+# master is this table (scripts/i18n_extract.py lists it as DYNAMIC_KEYS["email"]); the words for
+# other languages are in static/locales/<lang>/email.json. {placeholders} are filled after
+# escaping, so a member-typed value can never add markup.
+KEYS = {
+    "email.ticket_reply.subject": "Qumanity Support — reply to ticket {ref}",
+    "email.ticket_reply.intro": "There's a reply to your Qumanity Support ticket <b>{ref}</b>:",
+    "email.ticket_reply.one_way": "This is a one-way notification — replying to this email won't reach us.",
+    "email.id_change.subject": "Your Qumanity Private ID has been updated",
+    "email.id_change.greeting": "Hi {name},",
+    "email.id_change.updated": "Your Private ID has been updated as part of our new DOB-based identity system.",
+    "email.id_change.new_id": "Your new Private ID is: {id}",
+    "email.id_change.login": "You can now log in with this ID and your existing PIN.",
+    "email.id_change.help": "If you have any issues, use the recovery flow at {link}.",
+}
+
+
+def _t(lang, key, **values) -> str:
+    return i18n_core.t(lang, key, KEYS[key], **values)
+
+
+def _lang_attrs(lang) -> str:
+    """lang/dir for the email's outer <div>, so mail apps pick the right font and direction."""
+    code = i18n_core.normalize(lang) or i18n_core.DEFAULT_LANG
+    return f'lang="{code}" dir="{i18n_core.text_dir(code)}"'
+
+
+def language_name(code) -> str | None:
+    """English name of a language code ("hi" -> "Hindi"), for the founder's English emails and the
+    Admin Panel's "Written in ..." line."""
+    info = i18n_core.language_info(code) if code else None
+    return info["name"] if info else None
 SENDGRID_URL = "https://api.sendgrid.com/v3/mail/send"
 LOGIN_URL = "https://qumanity.in/login"
 
@@ -143,27 +179,34 @@ def is_email_like(value: str) -> bool:
     return "@" in value and "." in value.split("@")[-1] and " " not in value
 
 
-def send_ticket_reply(to_addr: str, ticket_id: int, subject: str, reply_message: str) -> bool:
+def send_ticket_reply(to_addr: str, ticket_id: int, subject: str, reply_message: str, lang: str | None = None) -> bool:
     """Sends an AI Support ticket's guest_contact the Admin's reply. Returns False (does nothing)
     if SendGrid isn't configured (SENDGRID_API_KEY unset) OR to_addr isn't email-shaped (a Private ID
     or blank guest_contact has nowhere to send to -- the visitor only ever sees that reply if they
     come back to the ticket lookup, which is the real "channel" for those, not email). Raises on a
-    genuine send failure, same contract as send_registration_notification()."""
+    genuine send failure, same contract as send_registration_notification(). `lang` is the
+    ticket's language (admin_queries.language): the email's own words are in it; the ticket's
+    subject and the Admin's reply are sent exactly as written."""
     if not os.environ.get("SENDGRID_API_KEY", "").strip():
         print("[email_core] EMAIL_SEND_SKIPPED operation=ticket_reply reason=SENDGRID_API_KEY_missing")
         return False
     if not is_email_like(to_addr):
         print(f"[email_core] EMAIL_SEND_SKIPPED operation=ticket_reply reason=guest_contact_not_email_shaped ticket_id={ticket_id}")
         return False
-    safe_subject = html.escape(subject or "Your Qumanity Support ticket")
-    safe_message = html.escape(reply_message or "")
-    html_body = (
-        f"<p>There's a reply to your Qumanity Support ticket <b>{_ticket_ref(ticket_id)}</b>:</p>"
-        f"<blockquote>{safe_message}</blockquote>"
-        "<p>This is a one-way notification — replying to this email won't reach us.</p>"
-    )
-    _send(to_addr, f"Qumanity Support — reply to ticket {_ticket_ref(ticket_id)}", html_body, operation="ticket_reply")
+    html_body = ticket_reply_html(ticket_id, reply_message, lang)
+    _send(to_addr, _t(lang, "email.ticket_reply.subject", ref=_ticket_ref(ticket_id)), html_body, operation="ticket_reply")
     return True
+
+
+def ticket_reply_html(ticket_id: int, reply_message: str, lang: str | None = None) -> str:
+    safe_message = html.escape(reply_message or "")
+    return (
+        f"<div {_lang_attrs(lang)}>"
+        f"<p>{_t(lang, 'email.ticket_reply.intro', ref=_ticket_ref(ticket_id))}</p>"
+        f"<blockquote dir=\"auto\">{safe_message}</blockquote>"
+        f"<p>{_t(lang, 'email.ticket_reply.one_way')}</p>"
+        "</div>"
+    )
 
 
 SUPPORT_NOTIFY_DEFAULT = "founder@qumanity.in"
@@ -179,7 +222,8 @@ def _ticket_ref(ticket_id) -> str:
 
 def send_support_ticket_notification(ticket_id: int, category: str, message: str,
                                      sender_name: str | None = None, contact: str | None = None,
-                                     member_public_id: str | None = None, page: str | None = None) -> bool:
+                                     member_public_id: str | None = None, page: str | None = None,
+                                     language: str | None = None) -> bool:
     """Emails the founder about a NEW support ticket from the floating Qumanity Support chat
     (2026-12-02, homepage redesign Step 1). Sent to SUPPORT_NOTIFY_EMAIL, defaulting to
     founder@qumanity.in -- deliberately its own setting, not QM_ADMIN_EMAIL (registration
@@ -207,6 +251,8 @@ def send_support_ticket_notification(ticket_id: int, category: str, message: str
         rows.append(("Reply to", contact))
     if page:
         rows.append(("Sent from page", page))
+    if language_name(language):
+        rows.append(("Written in", language_name(language)))
     details = "<br>".join(f"<b>{html.escape(k)}:</b> {html.escape(str(v))}" for k, v in rows)
     html_body = (
         f"<p>A new Qumanity Support {html.escape(kind)} has arrived.</p>"
@@ -257,7 +303,7 @@ def send_registration_notification(name: str, location_chain: str, private_id_9d
     return True
 
 
-def send_id_change_notification(to_addr: str, name: str, new_private_id_9digit: str) -> bool:
+def send_id_change_notification(to_addr: str, name: str, new_private_id_9digit: str, lang: str | None = None) -> bool:
     """Sends a MEMBER their own new, real Private ID directly (2026-11-25, DOB-ID migration) --
     a deliberate, one-time exception to this module's own "never a real, usable Private ID in an
     email body" rule stated at the top of this file. That rule exists because a Private ID reveal
@@ -270,19 +316,26 @@ def send_id_change_notification(to_addr: str, name: str, new_private_id_9digit: 
     Unlike send_registration_notification() (always QM_ADMIN_EMAIL, the operator's own inbox),
     this sends to an arbitrary member's own address -- same to_addr contract as
     send_ticket_reply(), not the Admin-only _email_config(). Returns False if SendGrid isn't
-    configured; raises on a genuine send failure, same contract as every other sender here."""
+    configured; raises on a genuine send failure, same contract as every other sender here.
+    `lang` is the member's own language (i18n_core.resolve_lang of their account)."""
     if not os.environ.get("SENDGRID_API_KEY", "").strip():
         print("[email_core] EMAIL_SEND_SKIPPED operation=id_change_notification reason=SENDGRID_API_KEY_missing")
         return False
+    html_body = id_change_html(name, new_private_id_9digit, lang)
+    _send(to_addr, _t(lang, "email.id_change.subject"), html_body, operation="id_change_notification")
+    return True
+
+
+def id_change_html(name: str, new_private_id_9digit: str, lang: str | None = None) -> str:
     safe_name = html.escape(name or "")
     safe_id = html.escape(new_private_id_9digit or "")
-    html_body = (
-        f"<p>Hi {safe_name},</p>"
-        "<p>Your Private ID has been updated as part of our new DOB-based identity system.</p>"
-        f"<p><b>Your new Private ID is: {safe_id}</b></p>"
-        "<p>You can now log in with this ID and your existing PIN.</p>"
-        '<p>If you have any issues, use the recovery flow at '
-        '<a href="https://qumanity.in/recover-id">qumanity.in/recover-id</a>.</p>'
+    link = '<a href="https://qumanity.in/recover-id">qumanity.in/recover-id</a>'
+    return (
+        f"<div {_lang_attrs(lang)}>"
+        f"<p>{_t(lang, 'email.id_change.greeting', name=safe_name)}</p>"
+        f"<p>{_t(lang, 'email.id_change.updated')}</p>"
+        f"<p><b>{_t(lang, 'email.id_change.new_id', id=safe_id)}</b></p>"
+        f"<p>{_t(lang, 'email.id_change.login')}</p>"
+        f"<p>{_t(lang, 'email.id_change.help', link=link)}</p>"
+        "</div>"
     )
-    _send(to_addr, "Your Qumanity Private ID has been updated", html_body, operation="id_change_notification")
-    return True

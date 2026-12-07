@@ -77,7 +77,8 @@ def ticket_ref(query_id: int) -> str:
 def ensure_tables(conn) -> None:
     conn.executescript(SCHEMA)
     cols = {r["name"] for r in conn.execute("PRAGMA table_info(admin_queries)")}
-    for col in ("date_of_birth", "present_location_json", "contact_method", "verification_status", "verification_notes"):
+    for col in ("date_of_birth", "present_location_json", "contact_method", "verification_status", "verification_notes",
+                "language"):
         if col not in cols:
             conn.execute(f"ALTER TABLE admin_queries ADD COLUMN {col} TEXT")
     conn.commit()
@@ -90,7 +91,7 @@ def _now() -> str:
 def create(conn, user_id: int | None, category: str, subject: str, body: str,
            guest_name: str | None = None, guest_contact: str | None = None,
            date_of_birth: str | None = None, present_location: dict | None = None,
-           contact_method: str | None = None) -> int:
+           contact_method: str | None = None, language: str | None = None) -> int:
     """user_id is None for an anonymous AI Support ticket (POST /api/support/ticket) or an
     account_recovery ticket (POST /api/recovery/admin-ticket) -- guest_name is then required
     (something to show the Admin instead of a real account's name) and guest_contact is optional
@@ -103,7 +104,11 @@ def create(conn, user_id: int | None, category: str, subject: str, body: str,
     date_of_birth/present_location/contact_method are account_recovery-only (None for every other
     category's call site, unchanged) -- present_location is stored as JSON, the same
     present_location_json convention users.present_location_json already uses, so every existing
-    location-formatting helper in this codebase reads it back unchanged."""
+    location-formatting helper in this codebase reads it back unchanged.
+
+    language (2026-12-07, localization plan Step 9): the code of the language the ticket is
+    written in (en, hi, ...); NULL for tickets from before then. The Admin Panel shows it and the
+    reply email to a visitor is sent in it."""
     ensure_tables(conn)
     category = category if category in CATEGORIES else "other"
     subject = (subject or "").strip()
@@ -119,10 +124,10 @@ def create(conn, user_id: int | None, category: str, subject: str, body: str,
     cur = conn.execute(
         """INSERT INTO admin_queries
            (user_id, guest_name, guest_contact, category, subject, body, status,
-            date_of_birth, present_location_json, contact_method, verification_status, created_at)
-           VALUES (?, ?, ?, ?, ?, ?, 'open', ?, ?, ?, ?, ?)""",
+            date_of_birth, present_location_json, contact_method, verification_status, language, created_at)
+           VALUES (?, ?, ?, ?, ?, ?, 'open', ?, ?, ?, ?, ?, ?)""",
         (user_id, guest_name, guest_contact, category, subject, body,
-         date_of_birth, present_location_json, contact_method, verification_status, _now()),
+         date_of_birth, present_location_json, contact_method, verification_status, language, _now()),
     )
     conn.commit()
     return cur.lastrowid

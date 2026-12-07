@@ -217,10 +217,10 @@ for i in range(5):
     res = client.post("/api/card-login", json={"token": carol_card["raw_token"], "pin": "00000"})
     results.append((res.status_code, res.get_json()))
 check("the first 5 wrong-PIN attempts all report the standard 'Invalid Private ID or PIN' 401 (same message /login itself uses -- no card-specific wording)",
-      all(sc == 401 and body == {"error": "Invalid Private ID or PIN"} for sc, body in results))
+      all(sc == 401 and body == {"error": "Invalid Private ID or PIN", "error_code": "common.invalid_private_id_pin"} for sc, body in results))
 res = client.post("/api/card-login", json={"token": carol_card["raw_token"], "pin": "00000"})
 check("the 6th attempt is locked out (429), same threshold/message /login's own lockout uses",
-      res.status_code == 429 and res.get_json() == {"error": "Too many wrong PINs. Try again in a few minutes."})
+      res.status_code == 429 and res.get_json() == {"error": "Too many wrong PINs. Try again in a few minutes.", "error_code": "auth.too_many_wrong_pins"})
 res = client.post("/api/card-login", json={"token": carol_card["raw_token"], "pin": "12345"})
 check("...and the lockout blocks even the CORRECT PIN while active, exactly like /login's own lockout", res.status_code == 429)
 logout()

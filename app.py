@@ -49,6 +49,7 @@ import id_generator
 import scripts.migrate_to_dob_ids as migrate_to_dob_ids  # reused by api_admin_run_dob_migration() below
 import scripts.rename_migrated_folders as rename_migrated_folders  # reused by api_admin_rename_migrated_folders() below
 import i18n_core
+import api_errors
 import identity_core
 import profile_edit_core
 import staff_core
@@ -364,6 +365,22 @@ def _draw_page_in_language(response):
     if "js/qm_i18n.js" not in page:
         return response
     response.set_data(i18n_core.translate_html(page, lang))
+    return response
+
+
+@app.after_request
+def _localize_api_error(response):
+    """Every JSON error ({"error": "..."} with a 4xx/5xx status) gets an error_code and its text in
+    the request's language (api_errors.localize, localization plan Step 9). Routes keep writing
+    English; the English master for that text is static/locales/en/errors.json. A route's own
+    error_code is kept. Clients can branch on error_code, and show "error" as it comes."""
+    if response.status_code < 400 or response.direct_passthrough or not response.is_json:
+        return response
+    payload = response.get_json(silent=True)
+    if not isinstance(payload, dict) or "error" not in payload:
+        return response
+    if api_errors.localize(payload, g.get("lang"), response.status_code):
+        response.set_data(json.dumps(payload, ensure_ascii=False))
     return response
 
 
@@ -4430,6 +4447,7 @@ def api_admin_query_detail(query_id):
         query["replies"] = admin_queries_core.replies_for(conn, query_id)
     finally:
         conn.close()
+    query["language_name"] = email_core.language_name(query.get("language"))
     return jsonify(query)
 
 
@@ -4453,7 +4471,8 @@ def api_admin_query_reply(query_id):
         # configured or guest_contact isn't email-shaped -- never raised as this route's own error.
         if query and query["user_id"] is None and query.get("guest_contact"):
             try:
-                email_core.send_ticket_reply(query["guest_contact"], query_id, query["subject"], message)
+                email_core.send_ticket_reply(query["guest_contact"], query_id, query["subject"], message,
+                                             lang=query.get("language"))
             except Exception as e:
                 print(f"[support] ticket #{query_id} reply email failed: {e}")
     except (ValueError, LookupError) as e:
@@ -4512,6 +4531,13 @@ def _client_ip() -> str:
     return (forwarded.split(",")[0].strip() if forwarded else None) or request.remote_addr or "unknown"
 
 
+def _ticket_language(text):
+    """Language code a ticket is written in: post_lang_core.detect on its text, with the page's
+    language deciding the shared-script pairs; the page language when the text has no letters."""
+    page_lang = g.get("lang") or i18n_core.DEFAULT_LANG
+    return post_lang_core.detect(text or "", page_lang) or page_lang
+
+
 @app.route("/api/support/ticket", methods=["POST"])
 def api_support_ticket():
     """The floating Qumanity Support chat's submit call (templates/partials/_support_widget.html,
@@ -4554,11 +4580,15 @@ def api_support_ticket():
         if not (_EMAIL_RE.match(guest_contact) or _PHONE_RE.match(guest_contact)):
             return jsonify({"error": "Enter a valid email address or phone number"}), 400
 
+    # The language the visitor wrote in (from the message's script; Hindi vs Marathi and Bengali
+    # vs Assamese decided by the page language), else the page language: shown to the Admin as
+    # "Written in Hindi", and the language of the reply email (localization plan Step 9).
+    language = _ticket_language(body)
     conn = get_db()
     try:
         ticket_id = admin_queries_core.create(
             conn, user_id, category, subject, body,
-            guest_name=guest_name, guest_contact=guest_contact,
+            guest_name=guest_name, guest_contact=guest_contact, language=language,
         )
         member = None
         if user_id:
@@ -4575,7 +4605,7 @@ def api_support_ticket():
             sender_name=(member["name"] if member else guest_name),
             contact=guest_contact,
             member_public_id=(member["public_id_12"] if member else None),
-            page=page,
+            page=page, language=language,
         )
     except Exception as e:  # noqa: BLE001 -- the ticket is saved; a mail outage must not fail it
         print(f"[support] SUPPORT_TICKET_EMAIL_FAILED ticket={ref} error_class={type(e).__name__}")
@@ -4681,6 +4711,7 @@ def api_recovery_admin_ticket():
             conn, None, "account_recovery", "Account recovery request (no Family Tree)", body,
             guest_name=name, guest_contact=contact_value,
             date_of_birth=dob.isoformat(), present_location=present_location, contact_method=contact_method,
+            language=_ticket_language(body),
         )
     except ValueError as e:
         return jsonify({"error": str(e)}), 400
@@ -8330,7 +8361,8 @@ def api_admin_notify_id_change():
 
     conn = get_db()
     try:
-        query = """SELECT im.id AS migration_id, im.user_id, im.new_private_id_9digit, u.name, u.email
+        query = """SELECT im.id AS migration_id, im.user_id, im.new_private_id_9digit, u.name, u.email,
+                          u.language, u.preferred_language
                    FROM id_migrations im JOIN users u ON u.id = im.user_id
                    WHERE im.notified_at IS NULL"""
         args: tuple = ()
@@ -8346,7 +8378,9 @@ def api_admin_notify_id_change():
                 no_channel += 1
                 continue
             try:
-                sent = email_core.send_id_change_notification(row["email"], row["name"], row["new_private_id_9digit"])
+                # In the member's own language (English, or their mother tongue if they chose it).
+                sent = email_core.send_id_change_notification(row["email"], row["name"], row["new_private_id_9digit"],
+                                                              lang=i18n_core.resolve_lang(row))
             except Exception as e:
                 print(f"[notify_id_change] EMAIL_SEND_FAILED user_id={row['user_id']} error={e}")
                 failed += 1

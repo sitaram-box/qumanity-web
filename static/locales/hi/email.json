@@ -1,1 +1,11 @@
-{}
+{
+  "email.id_change.greeting": "नमस्ते {name},",
+  "email.id_change.help": "कोई दिक़्क़त हो तो {link} पर रिकवरी का तरीका अपनाएँ।",
+  "email.id_change.login": "अब आप इसी ID और अपने मौजूदा PIN से लॉग इन कर सकते हैं।",
+  "email.id_change.new_id": "आपकी नई Private ID है: {id}",
+  "email.id_change.subject": "आपकी Qumanity Private ID बदल गई है",
+  "email.id_change.updated": "हमारी नई जन्म-तिथि आधारित पहचान व्यवस्था के तहत आपकी Private ID बदल दी गई है।",
+  "email.ticket_reply.intro": "आपके Qumanity Support टिकट <b>{ref}</b> का जवाब आया है:",
+  "email.ticket_reply.one_way": "यह सिर्फ़ सूचना है — इस ईमेल का जवाब देने पर वह हम तक नहीं पहुँचेगा।",
+  "email.ticket_reply.subject": "Qumanity Support — टिकट {ref} का जवाब"
+}
