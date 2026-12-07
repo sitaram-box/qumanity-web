@@ -75,6 +75,7 @@ AREA_RULES = [
     ("static/js/family*.js", "family"),
     ("static/js/social.js", "chat"), ("templates/qmail.html", "chat"), ("static/js/qmail*.js", "chat"),
     ("static/js/search.js", "explore"), ("templates/explore.html", "explore"), ("static/js/explore.js", "explore"),
+    ("templates/qmap.html", "explore"), ("static/js/qmap.js", "explore"),
     ("templates/future.html", "future"), ("static/js/future.js", "future"),
     ("templates/office.html", "office"), ("static/js/office.js", "office"),
     ("templates/agent.html", "office"), ("static/js/agent.js", "office"),
@@ -162,6 +163,8 @@ DYNAMIC_KEYS = {
         "search.match.inside": "part of the name", "search.match.variant": "sounds like",
         "search.match.typo": "closest spelling",
         "search.gender.male": "Male", "search.gender.female": "Female", "search.gender.both": "Other",
+        # explore.js: "explore.role." + the staff role /api/explore sends
+        "explore.role.mentor": "Mentor", "explore.role.manager": "Manager", "explore.role.council": "Council",
     },
 }
 

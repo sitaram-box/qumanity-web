@@ -13,6 +13,15 @@
   var mapEl = document.getElementById("qmap-map");
   if (!mapEl) return;
 
+  // Localization (plan Step 8): T(key, English, vars) reads the current language at call time.
+  // Area "explore". Map data (OSM names and tags) stays as OpenStreetMap has it.
+  function T(key, english, vars) {
+    if (window.QM && QM.i18n) return QM.i18n.t(key, english, vars);
+    return vars ? String(english).replace(/\{(\w+)\}/g, function (m, n) { return n in vars ? String(vars[n]) : m; }) : english;
+  }
+  function N(n) { return window.QM && QM.i18n ? QM.i18n.fmtNum(n) : String(n); }
+  var wordsReady = window.QM && QM.i18n && QM.i18n.ready ? QM.i18n.ready.catch(function () {}) : Promise.resolve();
+
   var loadingEl = document.getElementById("qmap-loading");
   var errorEl = document.getElementById("qmap-error");
   var emptyEl = document.getElementById("qmap-empty");
@@ -66,14 +75,14 @@
 
   function roadPopup(props) {
     var kind = (props.tags && props.tags.highway) ? escapeHtml(props.tags.highway) : "road";
-    return "<strong>" + safeName(props, "Unnamed road") + "</strong><br>Type: " + kind;
+    return "<strong>" + safeName(props, escapeHtml(T("explore.qmap.unnamed_road", "Unnamed road"))) + "</strong><br>" + escapeHtml(T("explore.qmap.type", "Type:")) + " " + kind;
   }
   function buildingPopup(props) {
     var kind = (props.tags && props.tags.building && props.tags.building !== "yes") ? escapeHtml(props.tags.building) : "building";
-    return "<strong>" + safeName(props, "Unnamed building") + "</strong><br>Type: " + kind + "<br>OSM: " + osmRef(props);
+    return "<strong>" + safeName(props, escapeHtml(T("explore.qmap.unnamed_building", "Unnamed building"))) + "</strong><br>" + escapeHtml(T("explore.qmap.type", "Type:")) + " " + kind + "<br>OSM: " + osmRef(props);
   }
   function hospitalPopup(props) {
-    return "<strong>🏥 " + safeName(props, "Unnamed hospital") + "</strong><br>OSM: " + osmRef(props);
+    return "<strong>🏥 " + safeName(props, escapeHtml(T("explore.qmap.unnamed_hospital", "Unnamed hospital"))) + "</strong><br>OSM: " + osmRef(props);
   }
 
   // ---- Load the pilot dataset (once, local static file -- never Overpass, never re-fetched) ----
@@ -133,22 +142,23 @@
     // buildingsLayer starts OFF by default: ~14,500 polygons is visually heavy and the slowest of
     // the three to render; a reader turns it on deliberately via the layer control below.
 
-    L.control.layers(null, {
-      "Roads": roadsLayer,
-      "Buildings": buildingsLayer,
-      "Hospitals": hospitalsLayer,
-    }, { collapsed: true, position: "topright" }).addTo(map);
+    var overlays = {};
+    overlays[T("explore.qmap.roads", "Roads")] = roadsLayer;
+    overlays[T("explore.qmap.buildings", "Buildings")] = buildingsLayer;
+    overlays[T("explore.qmap.hospitals", "Hospitals")] = hospitalsLayer;
+    L.control.layers(null, overlays, { collapsed: true, position: "topright" }).addTo(map);
   }
 
   var pilotReady = fetch(QM_GEOJSON_URL)
     .then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.json(); })
+    .then(function (data) { return wordsReady.then(function () { return data; }); })
     .then(function (data) {
       if (!data || data.type !== "FeatureCollection" || !Array.isArray(data.features)) {
         throw new Error("unexpected GeoJSON structure");
       }
       if (data.features.length === 0) {
         hideLoading();
-        showEmpty("The North West Delhi pilot dataset is currently empty.");
+        showEmpty(T("explore.qmap.empty", "The North West Delhi pilot dataset is currently empty."));
         return false;
       }
       buildPilotLayers(data);
@@ -157,7 +167,7 @@
     })
     .catch(function (err) {
       console.error("Q-Map pilot data:", err);
-      showError("The North West Delhi pilot map could not be loaded right now. Please try again later.");
+      showError(T("explore.qmap.load_failed", "The North West Delhi pilot map could not be loaded right now. Please try again later."));
       return false;
     });
 
@@ -187,14 +197,15 @@
     // rule (the marker's position already shows where they are on the map; the popup must not
     // additionally spell out the coordinate as text).
     var parts = [];
-    if (counts.road) parts.push(counts.road + " road" + (counts.road === 1 ? "" : "s"));
-    if (counts.building) parts.push(counts.building + " building" + (counts.building === 1 ? "" : "s"));
-    if (counts.hospital) parts.push(counts.hospital + " hospital" + (counts.hospital === 1 ? "" : "s"));
-    if (counts.other) parts.push(counts.other + " other place" + (counts.other === 1 ? "" : "s"));
-    var summary = parts.length ? parts.join(", ") : "no nearby OSM features linked yet";
-    var html = "<strong>Your current consented map location</strong><br>Linked nearby: " + summary + ".";
+    if (counts.road) parts.push(T("explore.qmap.n_roads", "{n} road(s)", { n: N(counts.road) }));
+    if (counts.building) parts.push(T("explore.qmap.n_buildings", "{n} building(s)", { n: N(counts.building) }));
+    if (counts.hospital) parts.push(T("explore.qmap.n_hospitals", "{n} hospital(s)", { n: N(counts.hospital) }));
+    if (counts.other) parts.push(T("explore.qmap.n_other", "{n} other place(s)", { n: N(counts.other) }));
+    var summary = parts.length ? parts.join(", ") : T("explore.qmap.no_nearby", "no nearby OSM features linked yet");
+    var html = "<strong>" + escapeHtml(T("explore.qmap.your_location", "Your current consented map location")) + "</strong><br>" +
+      escapeHtml(T("explore.qmap.linked_nearby", "Linked nearby: {summary}.", { summary: summary }));
     if (totalCount > matchedCount) {
-      html += "<br><small>" + (totalCount - matchedCount) + " linked feature(s) are outside this pilot area and can't be shown on the map.</small>";
+      html += "<br><small>" + escapeHtml(T("explore.qmap.outside_area", "{n} linked feature(s) are outside this pilot area and can't be shown on the map.", { n: N(totalCount - matchedCount) })) + "</small>";
     }
     return html;
   }
@@ -235,8 +246,8 @@
 
   function showNoLinksMessage() {
     var msg = QM_GPS_CENTER
-      ? "Your OSM proximity data is being prepared. Please check again later."
-      : "Register your present location and share GPS to see your map.";
+      ? T("explore.qmap.preparing", "Your OSM proximity data is being prepared. Please check again later.")
+      : T("explore.qmap.register_gps", "Register your present location and share GPS to see your map.");
     showEmpty(msg);
   }
 

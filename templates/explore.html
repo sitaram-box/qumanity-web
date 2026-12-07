@@ -3,11 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>{{ place_name }} — Qumanity Explore</title>
+  <title>{{ place_name }} — Qumanity {{ t("explore.page.explore", "Explore") }}</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
   <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}" />
   <link rel="stylesheet" href="{{ url_for('static', filename='css/cosmic.css') }}" />
   <link rel="stylesheet" href="{{ static_versioned('css/explore.css') }}" />
+  <link rel="stylesheet" href="{{ static_versioned('css/lang_picker.css') }}" />
   <link rel="icon" type="image/svg+xml" href="{{ static_versioned('images/logo-qumanity-icon.svg') }}" />
 </head>
 <!-- /explore/<Location ID> (2026-12-04, Search plan step 2): any place's Collective Board,
@@ -17,18 +18,19 @@
 <body class="qm-cosmic-dashboard ex-body{% if embed %} ex-embed{% endif %}" data-location-id="{{ location_id }}"{% if embed %} data-embed="1"{% endif %}>
   {% if not embed %}
   <header class="ex-header">
-    <a href="{{ url_for('dashboard') }}" class="ex-brand" title="Back to Dashboard">
+    <a href="{{ url_for('dashboard') }}" class="ex-brand" data-i18n-attr="title:explore.page.back_to_dashboard" title="Back to Dashboard">
       <img src="{{ static_versioned('images/logo-qumanity-icon.svg') }}" alt="" width="32" height="32" />
-      <span>Explore</span>
+      <span data-i18n="explore.page.explore">Explore</span>
     </a>
     <nav class="ex-header-actions">
-      <a href="{{ url_for('dashboard') }}" class="qm-btn qm-btn-ghost">Dashboard</a>
+      {% include "partials/_lang_picker.html" %}
+      <a data-i18n="explore.page.dashboard" href="{{ url_for('dashboard') }}" class="qm-btn qm-btn-ghost">Dashboard</a>
     </nav>
   </header>
   {% endif %}
 
   <main class="ex-shell">
-    <nav class="ex-crumbs" id="ex-crumbs" aria-label="Where this place is"></nav>
+    <nav class="ex-crumbs" id="ex-crumbs" data-i18n-attr="aria-label:explore.page.where_this_place_is" aria-label="Where this place is"></nav>
 
     <section class="ex-place" aria-live="polite">
       <div class="ex-place-head">
@@ -40,20 +42,20 @@
         <div class="ex-place-counts" id="ex-place-counts"></div>
       </div>
 
-      <div class="ex-tabs" role="tablist" aria-label="Public or Global levels">
-        <button type="button" class="ex-tab" role="tab" data-tab="public" id="ex-tab-public">Public</button>
-        <button type="button" class="ex-tab" role="tab" data-tab="global" id="ex-tab-global">Global</button>
+      <div class="ex-tabs" role="tablist" data-i18n-attr="aria-label:explore.page.public_or_global" aria-label="Public or Global levels">
+        <button type="button" class="ex-tab" role="tab" data-tab="public" id="ex-tab-public" data-i18n="explore.page.public">Public</button>
+        <button type="button" class="ex-tab" role="tab" data-tab="global" id="ex-tab-global" data-i18n="explore.page.global">Global</button>
       </div>
       <div class="ex-levels" id="ex-levels" role="tabpanel"></div>
     </section>
 
     <p class="ex-banner" id="ex-banner" hidden></p>
-    <p class="ex-loading" id="ex-loading">Loading…</p>
+    <p class="ex-loading" id="ex-loading" data-i18n="explore.page.loading">Loading…</p>
 
     <div class="ex-grid" id="ex-grid" hidden>
-      <section class="ex-board" aria-label="Collective Board">
+      <section class="ex-board" data-i18n-attr="aria-label:explore.page.collective_board" aria-label="Collective Board">
         <div class="ex-board-head">
-          <h2 class="ex-board-title" id="ex-board-title">Collective Board</h2>
+          <h2 class="ex-board-title" id="ex-board-title" data-i18n="explore.page.collective_board">Collective Board</h2>
           <button type="button" class="qm-btn qm-btn-ghost ex-toggle" id="ex-toggle"></button>
         </div>
         <div class="ex-staff" id="ex-staff" hidden></div>
@@ -61,9 +63,9 @@
         <div class="bd-feed ex-feed" id="ex-feed"></div>
       </section>
 
-      <aside class="ex-stats" aria-label="Statistics">
-        <h2 class="ex-stats-title">Statistics</h2>
-        <p class="ex-stats-note">People who live here now. Counts under 5 show as “&lt;5”.</p>
+      <aside class="ex-stats" data-i18n-attr="aria-label:explore.page.statistics" aria-label="Statistics">
+        <h2 class="ex-stats-title" data-i18n="explore.page.statistics">Statistics</h2>
+        <p class="ex-stats-note" data-i18n="explore.page.stats_note">People who live here now. Counts under 5 show as “&lt;5”.</p>
         <div id="ex-stats-body"></div>
       </aside>
     </div>
@@ -73,7 +75,7 @@
        who may act see a Moderate panel (return to author, hide a comment) in #ex-read-mod. -->
   <div class="ex-modal" id="ex-read-modal" hidden>
     <div class="ex-modal-card" role="dialog" aria-modal="true" aria-labelledby="ex-read-title">
-      <button type="button" class="ex-modal-close" id="ex-read-close" aria-label="Close">×</button>
+      <button type="button" class="ex-modal-close" id="ex-read-close" data-i18n-attr="aria-label:explore.page.close" aria-label="Close">×</button>
       <div class="ex-read-author" id="ex-read-author"></div>
       <h3 class="ex-read-title" id="ex-read-title"></h3>
       <div class="ex-read-body" id="ex-read-body"></div>
@@ -83,6 +85,7 @@
     </div>
   </div>
 
+  {% with i18n_areas="common explore" %}{% include "partials/_i18n.html" %}{% endwith %}
   <script src="{{ url_for('static', filename='js/avatar.js') }}"></script>
   <script src="{{ url_for('static', filename='js/qmail_format.js') }}"></script>
   <script src="{{ static_versioned('js/explore.js') }}"></script>
