@@ -363,3 +363,9 @@ html.qmf-no-js .qmf-progress { display: none; }
   html.qmf-js .qmf-visual, html.qmf-js .qmf-visual *, html.qmf-js .qmf-visual *::after { transition: none !important; animation: none !important; transform: none !important; }
   .qmf-progress-fill { transition: none; }
 }
+
+/* Language button (localization Step 9, 2026-12-07): sits right, beside the slide counter,
+   in the same glass pill style as the back link. */
+.qmf-chrome .qm-lang-pop { margin-left: auto; }
+.qmf-chrome .qm-lang-pop .qmf-lang-btn { cursor: pointer; }
+.qmf-chrome .qm-lang-pop .qm-lang-menu { right: 0; left: auto; max-height: 70vh; overflow-y: auto; }

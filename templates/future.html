@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>The Future Vision — Qumanity</title>
-  <meta name="description" content="A twelve-slide journey from today's fragmented records to one open record for every village on Earth, and an invitation to help build it." />
+  <title>{{ t("future.page_title", "The Future Vision — Qumanity") }}</title>
+  <meta name="description" content="{{ t("future.meta_description", "A twelve-slide journey from today's fragmented records to one open record for every village on Earth, and an invitation to help build it.") }}" />
   <!-- Swapped before first paint so the no-JavaScript layout (plain scrolling sections) never
        flashes for visitors who do have JavaScript. If future.js still hasn't started the deck
        after 6 seconds (blocked or failed to load), fall back to that scrolling layout rather
@@ -23,6 +23,7 @@
   <!-- cosmic.css only for its shared :root design tokens (--qm-bg-deep, --qm-accent-gold, ...);
        this page's own layout lives entirely in future.css. -->
   <link rel="stylesheet" href="{{ url_for('static', filename='css/cosmic.css') }}" />
+  <link rel="stylesheet" href="{{ static_versioned('css/lang_picker.css') }}" />
   <link rel="stylesheet" href="{{ static_versioned('css/future.css') }}" />
   <link rel="icon" type="image/svg+xml" href="{{ static_versioned('images/logo-qumanity-icon.svg') }}" />
 </head>
@@ -39,30 +40,31 @@
 
   <header class="qmf-chrome">
     <a class="qmf-back" id="qmf-back" href="{{ url_for('index') }}" data-i18n="future.back">← Back to homepage</a>
+    {% with picker_btn_class="qmf-back qmf-lang-btn", picker_show_current=true %}{% include "partials/_lang_picker.html" %}{% endwith %}
     <button type="button" class="qmf-counter" id="qmf-counter" aria-controls="qmf-rail" aria-expanded="false"
-            aria-label="Choose a slide">
+            aria-label="Choose a slide" data-i18n-attr="aria-label:future.aria.choose_slide">
       <span class="qmf-counter-cur" id="qmf-counter-cur">01</span><span class="qmf-counter-total"> / 12</span>
     </button>
   </header>
   <div class="qmf-progress" aria-hidden="true"><span class="qmf-progress-fill" id="qmf-progress-fill"></span></div>
 
-  <nav class="qmf-rail" id="qmf-rail" aria-label="Slides">
+  <nav class="qmf-rail" id="qmf-rail" aria-label="Slides" data-i18n-attr="aria-label:future.aria.slides">
     <p class="qmf-rail-act" data-i18n="future.act1">Act 1: The problem</p>
-    <a class="qmf-rail-item" href="#1" data-slide="0"><span>01</span> Now</a>
-    <a class="qmf-rail-item" href="#2" data-slide="1"><span>02</span> Fragmentation</a>
-    <a class="qmf-rail-item" href="#3" data-slide="2"><span>03</span> Opacity</a>
+    <a class="qmf-rail-item" href="#1" data-slide="0"><span>01</span> <span data-i18n="future.rail.now">Now</span></a>
+    <a class="qmf-rail-item" href="#2" data-slide="1"><span>02</span> <span data-i18n="future.rail.fragmentation">Fragmentation</span></a>
+    <a class="qmf-rail-item" href="#3" data-slide="2"><span>03</span> <span data-i18n="future.rail.opacity">Opacity</span></a>
     <p class="qmf-rail-act" data-i18n="future.act2">Act 2: The vision</p>
-    <a class="qmf-rail-item" href="#4" data-slide="3"><span>04</span> Where it begins</a>
-    <a class="qmf-rail-item" href="#5" data-slide="4"><span>05</span> Village to Earth</a>
-    <a class="qmf-rail-item" href="#6" data-slide="5"><span>06</span> One open record</a>
+    <a class="qmf-rail-item" href="#4" data-slide="3"><span>04</span> <span data-i18n="future.rail.begins">Where it begins</span></a>
+    <a class="qmf-rail-item" href="#5" data-slide="4"><span>05</span> <span data-i18n="future.rail.village_to_earth">Village to Earth</span></a>
+    <a class="qmf-rail-item" href="#6" data-slide="5"><span>06</span> <span data-i18n="future.rail.open_record">One open record</span></a>
     <p class="qmf-rail-act" data-i18n="future.act3">Act 3: The solution</p>
-    <a class="qmf-rail-item" href="#7" data-slide="6"><span>07</span> Identity</a>
-    <a class="qmf-rail-item" href="#8" data-slide="7"><span>08</span> Councils</a>
+    <a class="qmf-rail-item" href="#7" data-slide="6"><span>07</span> <span data-i18n="future.rail.identity">Identity</span></a>
+    <a class="qmf-rail-item" href="#8" data-slide="7"><span>08</span> <span data-i18n="future.rail.councils">Councils</span></a>
     <a class="qmf-rail-item" href="#9" data-slide="8"><span>09</span> Karma</a>
     <p class="qmf-rail-act" data-i18n="future.act4">Act 4: Join</p>
     <a class="qmf-rail-item" href="#10" data-slide="9"><span>10</span> 2126</a>
-    <a class="qmf-rail-item" href="#11" data-slide="10"><span>11</span> Today</a>
-    <a class="qmf-rail-item" href="#12" data-slide="11"><span>12</span> Your part</a>
+    <a class="qmf-rail-item" href="#11" data-slide="10"><span>11</span> <span data-i18n="future.rail.today">Today</span></a>
+    <a class="qmf-rail-item" href="#12" data-slide="11"><span>12</span> <span data-i18n="future.rail.your_part">Your part</span></a>
   </nav>
 
   <!-- The twelve slides. With JavaScript, future.js shows one at a time (html.qmf-js); without
@@ -108,7 +110,7 @@
         <h2 class="qmf-title" id="qmf-t5" data-i18n="future.s5.title">Every place sits inside the next, eight levels deep.</h2>
         <p class="qmf-text" data-i18n="future.s5.text">Village, Tehsil, District, State, Zone, Country, Continent, Earth. Each level keeps its own record and has its own voice.</p>
       </div>
-      <ol class="qmf-levels" id="qmf-levels" aria-label="The eight levels, smallest first">
+      <ol class="qmf-levels" id="qmf-levels" aria-label="The eight levels, smallest first" data-i18n-attr="aria-label:future.aria.levels">
         <li data-i18n="future.level.village">Village</li>
         <li data-i18n="future.level.tehsil">Tehsil</li>
         <li data-i18n="future.level.district">District</li>
@@ -135,7 +137,7 @@
         <p class="qmf-text" data-i18n="future.s7.text">Your User-ID comes from your place of birth and never changes. Your Account-ID follows where you live now. Your Q-Card carries a 12-digit Public ID others can find you by.</p>
       </div>
       <!-- Illustration: an example Q-Card. The number is made up and labelled as an example. -->
-      <figure class="qmf-visual qmf-idcard" aria-label="Example Q-Card">
+      <figure class="qmf-visual qmf-idcard" aria-label="Example Q-Card" data-i18n-attr="aria-label:future.aria.qcard">
         <div class="qmf-idcard-head"><span class="qmf-idcard-brand">Q-Card</span><span class="qmf-idcard-tag" data-i18n="future.id.example">Example</span></div>
         <p class="qmf-idcard-label" data-i18n="future.id.public">Public ID</p>
         <p class="qmf-idcard-number" aria-label="4 0 7 1 2 2 0 5 3 9 1 8"><span>4</span><span>0</span><span>7</span><span>1</span> <span>2</span><span>2</span><span>0</span><span>5</span> <span>3</span><span>9</span><span>1</span><span>8</span></p>
@@ -152,7 +154,7 @@
         <h2 class="qmf-title" id="qmf-t8" data-i18n="future.s8.title">A council at every level, elected on schedule.</h2>
         <p class="qmf-text" data-i18n="future.s8.text">Village to Nation, from QPV up to QPN. Elections follow the calendar, votes are counted in the open, and every member's attendance is on record.</p>
       </div>
-      <ol class="qmf-visual qmf-ladder" aria-label="Councils, from village to nation">
+      <ol class="qmf-visual qmf-ladder" aria-label="Councils, from village to nation" data-i18n-attr="aria-label:future.aria.councils">
         <li><b>QPV</b> <span data-i18n="future.level.village">Village</span></li>
         <li><b>QPT</b> <span data-i18n="future.level.tehsil">Tehsil</span></li>
         <li><b>QPD</b> <span data-i18n="future.level.district">District</span></li>
@@ -170,7 +172,7 @@
       </div>
       <!-- Illustration: the three activities are real ways to earn karma (About page, "Earning
            through service"); the bar lengths are not anyone's data. -->
-      <figure class="qmf-visual qmf-ledgers" aria-label="Illustration: one act of service recorded in two ledgers">
+      <figure class="qmf-visual qmf-ledgers" aria-label="Illustration: one act of service recorded in two ledgers" data-i18n-attr="aria-label:future.aria.ledgers">
         <div class="qmf-ledger">
           <p class="qmf-ledger-title" data-i18n="future.karma.mine">Your Karma Ledger</p>
           <ul>
@@ -239,7 +241,7 @@
   </main>
 
   <div class="qmf-controls" id="qmf-controls">
-    <button type="button" class="qmf-prev" id="qmf-prev" aria-label="Previous slide"><span aria-hidden="true">↑</span><span class="qmf-prev-label" data-i18n="future.prev">Back</span></button>
+    <button type="button" class="qmf-prev" id="qmf-prev" aria-label="Previous slide" data-i18n-attr="aria-label:future.aria.prev"><span aria-hidden="true">↑</span><span class="qmf-prev-label" data-i18n="future.prev">Back</span></button>
     <button type="button" class="qmf-next" id="qmf-next"><span data-i18n="future.next">Continue</span> <span aria-hidden="true">↓</span></button>
     <p class="qmf-hint"><kbd>↑</kbd> <kbd>↓</kbd> <span data-i18n="future.hint">keys, scroll or swipe</span> · <kbd>Esc</kbd> <span data-i18n="future.hint.exit">exits</span></p>
   </div>
