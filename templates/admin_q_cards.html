@@ -3,10 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Qumanity — Q-Cards</title>
+  <title>{{ t("office.qc.page_title", "Qumanity — Q-Cards") }}</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  <link rel="stylesheet" href="{{ static_versioned('css/lang_picker.css') }}" />
   <link rel="icon" type="image/svg+xml" href="{{ static_versioned('images/logo-qumanity-icon.svg') }}" />
   <style>
+    .qcv-head-tools { margin-left: auto; display: flex; align-items: center; }
     .qcv-main { padding: 24px; max-width: 1100px; margin: 0 auto; }
     .qcv-tabs { display: flex; gap: 8px; margin-bottom: 16px; }
     .qcv-tab { padding: 6px 14px; border-radius: 999px; border: 1px solid var(--qm-border); background: var(--qm-panel-bg); color: var(--qm-text); font: inherit; cursor: pointer; }
@@ -33,20 +35,21 @@
     </a>
     <div class="qm-header-text">
       <h1>Q-Cards</h1>
-      <p>Admin access only. <a href="{{ url_for('dashboard') }}">← Back to dashboard</a></p>
+      <p>{{ t("office.tools.admin_only", "Admin access only.") }} <a href="{{ url_for('office_page') }}">{{ t("office.tools.back_office", "← Back to Back Office") }}</a></p>
     </div>
+    <div class="qcv-head-tools">{% include "partials/_lang_picker.html" %}</div>
   </header>
 
   <main class="qcv-main">
     <div class="qcv-tabs">
-      <button type="button" class="qcv-tab {{ 'is-active' if user_type == 'real' else '' }}" id="qcv-tab-real" data-type="real">Real Users</button>
-      <button type="button" class="qcv-tab {{ 'is-active' if user_type == 'test' else '' }}" id="qcv-tab-test" data-type="test">Test / Demo Users</button>
+      <button type="button" class="qcv-tab {{ 'is-active' if user_type == 'real' else '' }}" id="qcv-tab-real" data-type="real">{{ t("office.qc.tab_real", "Real Users") }}</button>
+      <button type="button" class="qcv-tab {{ 'is-active' if user_type == 'test' else '' }}" id="qcv-tab-test" data-type="test">{{ t("office.qc.tab_test", "Test / Demo Users") }}</button>
     </div>
 
     <div class="qcv-toolbar">
       <label class="qcv-filter-label">
         <input type="checkbox" id="qcv-filter-missing" />
-        Show Only Users Without Q-Cards
+        {{ t("office.qc.only_missing", "Show Only Users Without Q-Cards") }}
       </label>
       <span id="qcv-combined-wrap"></span>
     </div>
@@ -57,15 +60,16 @@
       <table class="qcv-table">
         <thead>
           <tr>
-            <th>User ID</th><th>Name</th><th>Current Private ID</th><th>Card Status</th><th>Payment</th><th>PDF</th>
+            <th>{{ t("office.qc.col_user_id", "User ID") }}</th><th>{{ t("office.qc.col_name", "Name") }}</th><th>{{ t("office.qc.col_private_id", "Current Private ID") }}</th><th>{{ t("office.qc.col_status", "Card Status") }}</th><th>{{ t("office.qc.col_payment", "Payment") }}</th><th>PDF</th>
           </tr>
         </thead>
         <tbody id="qcv-tbody"></tbody>
       </table>
     </div>
-    <p class="qcv-empty" id="qcv-empty" hidden>No users found in this view.</p>
+    <p class="qcv-empty" id="qcv-empty" hidden>{{ t("office.qc.empty", "No users found in this view.") }}</p>
   </main>
 
+  {% with i18n_areas="common office" %}{% include "partials/_i18n.html" %}{% endwith %}
   <script>
     (function () {
       var DOWNLOAD_URL = {{ (url_for('admin_q_card_download', user_id=0)) | tojson }};
@@ -81,6 +85,12 @@
       var tabs = document.querySelectorAll(".qcv-tab");
       var current = {{ user_type | tojson }};
       var lastData = null;
+
+      // Words go through QM.i18n (area "office"); names, IDs and numbers stay as they are.
+      function T(key, english, vars) {
+        if (window.QM && QM.i18n) return QM.i18n.t(key, english, vars);
+        return vars ? String(english).replace(/\{(\w+)\}/g, function (m, n) { return n in vars ? String(vars[n]) : m; }) : english;
+      }
 
       function el(tag, props) {
         var e = document.createElement(tag);
@@ -101,14 +111,14 @@
       // already has one.
       function issueCard(c, btn, isRegenerate) {
         var msg = isRegenerate
-          ? "Regenerate the Q-Card for " + c.name + "? The previous card's token will stop working immediately and a new one will be created."
-          : "Issue a new Q-Card for " + c.name + "? This creates a real, permanent card token for this user.";
+          ? T("office.qc.confirm_regen", "Regenerate the Q-Card for {name}? The previous card's token will stop working immediately and a new one will be created.", { name: c.name })
+          : T("office.qc.confirm_issue", "Issue a new Q-Card for {name}? This creates a real, permanent card token for this user.", { name: c.name });
         if (!window.confirm(msg)) return;
         btn.disabled = true;
-        btn.textContent = isRegenerate ? "Regenerating…" : "Issuing…";
+        btn.textContent = isRegenerate ? T("office.qc.regenerating", "Regenerating…") : T("office.qc.issuing", "Issuing…");
         fetch(ISSUE_URL.replace("/0/", "/" + c.user_id + "/"), { method: "POST" })
           .then(function (r) {
-            if (!r.ok) return r.json().then(function (j) { throw new Error(j.error || "Failed to issue card"); });
+            if (!r.ok) return r.json().then(function (j) { throw new Error(j.error || T("office.qc.issue_failed", "Failed to issue card")); });
             return r.blob();
           })
           .then(function (blob) {
@@ -123,26 +133,28 @@
           .catch(function (err) {
             alert(err.message);
             btn.disabled = false;
-            btn.textContent = isRegenerate ? "Regenerate" : "Issue Q-Card";
+            btn.textContent = isRegenerate ? T("office.qc.regenerate", "Regenerate") : T("office.qc.issue", "Issue Q-Card");
           });
       }
 
       function renderRow(c) {
         var tr = document.createElement("tr");
-        [c.user_id, c.name, c.current_private_id, c.status || "—", c.payment_status || "—"].forEach(function (val) {
+        [c.user_id, c.name, c.current_private_id,
+         c.status ? T("office.qc.status." + c.status, c.status) : "—",
+         c.payment_status ? T("office.qc.pay." + c.payment_status, c.payment_status) : "—"].forEach(function (val) {
           var td = document.createElement("td");
           td.textContent = val;
           tr.appendChild(td);
         });
         var pdfTd = document.createElement("td");
         if (c.has_pdf) {
-          pdfTd.appendChild(el("span", { className: "qcv-pill has-pdf", textContent: "Found" }));
+          pdfTd.appendChild(el("span", { className: "qcv-pill has-pdf", textContent: T("office.qc.found", "Found") }));
           pdfTd.appendChild(document.createTextNode(" "));
           pdfTd.appendChild(el("a", {
-            href: VIEW_URL.replace("/0/", "/" + c.user_id + "/"), target: "_blank", rel: "noopener", textContent: "View PDF",
+            href: VIEW_URL.replace("/0/", "/" + c.user_id + "/"), target: "_blank", rel: "noopener", textContent: T("office.qc.view_pdf", "View PDF"),
           }));
           pdfTd.appendChild(document.createTextNode(" "));
-          var downloadLink = el("a", { href: DOWNLOAD_URL.replace("/0/", "/" + c.user_id + "/"), textContent: "Download PDF" });
+          var downloadLink = el("a", { href: DOWNLOAD_URL.replace("/0/", "/" + c.user_id + "/"), textContent: T("office.qc.download_pdf", "Download PDF") });
           // Nothing changes server-side on a plain download (the file already exists), so there's
           // no need to re-fetch -- just re-apply the CURRENT filter against the data already in
           // hand. The native download (this is still a real <a href>, not preventDefault()'d)
@@ -150,7 +162,7 @@
           downloadLink.addEventListener("click", function () { setTimeout(applyFilterAndRender, 0); });
           pdfTd.appendChild(downloadLink);
           pdfTd.appendChild(document.createTextNode(" "));
-          var regenBtn = el("button", { type: "button", className: "qm-btn qm-btn-ghost", textContent: "Regenerate" });
+          var regenBtn = el("button", { type: "button", className: "qm-btn qm-btn-ghost", textContent: T("office.qc.regenerate", "Regenerate") });
           regenBtn.addEventListener("click", function () { issueCard(c, regenBtn, true); });
           pdfTd.appendChild(regenBtn);
         } else if (c.card_issued) {
@@ -160,15 +172,15 @@
           // fly from the database" can only mean "mint a fresh one", exactly like Regenerate
           // above). Labeled "Generate PDF" rather than "Regenerate" here since, from the Admin's
           // perspective, there was never a working PDF to regenerate FROM in the first place.
-          pdfTd.appendChild(el("span", { className: "qcv-pill issued-no-pdf", textContent: "Issued, file missing" }));
+          pdfTd.appendChild(el("span", { className: "qcv-pill issued-no-pdf", textContent: T("office.qc.file_missing", "Issued, file missing") }));
           pdfTd.appendChild(document.createTextNode(" "));
-          var genBtn = el("button", { type: "button", className: "qm-btn qm-btn-ghost", textContent: "Generate PDF" });
+          var genBtn = el("button", { type: "button", className: "qm-btn qm-btn-ghost", textContent: T("office.qc.generate_pdf", "Generate PDF") });
           genBtn.addEventListener("click", function () { issueCard(c, genBtn, true); });
           pdfTd.appendChild(genBtn);
         } else {
-          pdfTd.appendChild(el("span", { className: "qcv-pill no-pdf", textContent: "None on disk" }));
+          pdfTd.appendChild(el("span", { className: "qcv-pill no-pdf", textContent: T("office.qc.none_on_disk", "None on disk") }));
           pdfTd.appendChild(document.createTextNode(" "));
-          var btn = el("button", { type: "button", className: "qm-btn qm-btn-ghost", textContent: "Issue Q-Card" });
+          var btn = el("button", { type: "button", className: "qm-btn qm-btn-ghost", textContent: T("office.qc.issue", "Issue Q-Card") });
           btn.addEventListener("click", function () { issueCard(c, btn); });
           pdfTd.appendChild(btn);
         }
@@ -185,11 +197,12 @@
         cards.forEach(function (c) { tbody.appendChild(renderRow(c)); });
         emptyEl.hidden = cards.length > 0;
 
-        var label = lastData.user_type === "real" ? "real user(s)" : "test/demo user(s)";
-        var text = lastData.count + " " + label + " · " + lastData.found + " Q-Card PDF" +
-          (lastData.found === 1 ? "" : "s") + " found on disk.";
-        if (filterMissing.checked) text += " Showing " + cards.length + " without a Q-Card yet.";
-        text += " A card only exists here if it was actually issued and its PDF successfully saved — there is no way to regenerate a lost PDF.";
+        var text = (lastData.user_type === "real"
+          ? T("office.qc.meta_real", "{n} real user(s)", { n: lastData.count })
+          : T("office.qc.meta_test", "{n} test/demo user(s)", { n: lastData.count })) + " · " +
+          T("office.qc.meta_found", "{n} Q-Card PDF(s) found on disk.", { n: lastData.found });
+        if (filterMissing.checked) text += " " + T("office.qc.meta_showing", "Showing {n} without a Q-Card yet.", { n: cards.length });
+        text += " " + T("office.qc.meta_note", "A card only exists here if it was actually issued and its PDF successfully saved — there is no way to regenerate a lost PDF.");
         metaEl.textContent = text;
 
         // Download All (Task 3): always visible on the Real Users tab, not conditional on
@@ -198,8 +211,9 @@
         combinedWrap.innerHTML = "";
         if (lastData.user_type === "real") {
           var missing = lastData.count - lastData.found;
-          var label2 = "⬇️ Download All Q-Cards (" + lastData.found + " found" +
-            (missing > 0 ? ", " + missing + " to generate" : "") + ")";
+          var label2 = missing > 0
+            ? T("office.qc.download_all_gen", "⬇️ Download All Q-Cards ({found} found, {missing} to generate)", { found: lastData.found, missing: missing })
+            : T("office.qc.download_all", "⬇️ Download All Q-Cards ({found} found)", { found: lastData.found });
           var allBtn = el("button", { type: "button", className: "qm-btn qm-btn-primary", textContent: label2 });
           allBtn.addEventListener("click", function () { bulkDownloadAll(missing, allBtn); });
           combinedWrap.appendChild(allBtn);
@@ -213,16 +227,15 @@
       // would actually mint something new; combining an already-complete set needs no warning.
       function bulkDownloadAll(missingCount, btn) {
         if (missingCount > 0) {
-          var msg = "This will generate " + missingCount + " new Q-Card" + (missingCount === 1 ? "" : "s") +
-            " for real users who don't have one yet, then combine everything into one PDF. Continue?";
+          var msg = T("office.qc.confirm_bulk", "This will generate {n} new Q-Card(s) for real users who don't have one yet, then combine everything into one PDF. Continue?", { n: missingCount });
           if (!window.confirm(msg)) return;
         }
         btn.disabled = true;
         var originalLabel = btn.textContent;
-        btn.textContent = "Generating…";
+        btn.textContent = T("office.qc.generating", "Generating…");
         fetch(BULK_ISSUE_URL, { method: "POST" })
           .then(function (r) {
-            if (!r.ok) return r.json().then(function (j) { throw new Error(j.error || "Failed to generate combined PDF"); });
+            if (!r.ok) return r.json().then(function (j) { throw new Error(j.error || T("office.qc.bulk_failed", "Failed to generate combined PDF")); });
             return r.blob();
           })
           .then(function (blob) {
@@ -247,13 +260,14 @@
         fetch(DATA_URL + "?type=" + encodeURIComponent(type))
           .then(function (r) { return r.json(); })
           .then(function (data) { lastData = data; applyFilterAndRender(); })
-          .catch(function (err) { metaEl.textContent = "Failed to load: " + err.message; });
+          .catch(function (err) { metaEl.textContent = T("office.qc.load_failed", "Failed to load: {error}", { error: err.message }); });
       }
 
       tabs.forEach(function (t) {
         t.addEventListener("click", function () { load(t.dataset.type); });
       });
       filterMissing.addEventListener("change", applyFilterAndRender);
+      document.addEventListener("qm-lang", applyFilterAndRender);
 
       load(current);
     })();

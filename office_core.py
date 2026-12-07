@@ -19,6 +19,8 @@ from __future__ import annotations
 import json
 
 import admin_queries_core
+import i18n_core
+import office_i18n
 import case_core
 import local_area_core
 import recovery_core
@@ -38,6 +40,28 @@ PROFILE_CHANGE_LABELS = {
 }
 CASE_OPEN_STATUSES_EXCLUDED = ("resolved", "cancelled")
 
+# Localization plan Step 10 (2026-12-07): the sidebar and list titles this module builds are
+# shown in the reader's language (flask g.lang; English outside a request). The English master
+# for these keys is office_i18n.KEYS.
+KEYS = office_i18n.KEYS
+
+
+def _t(key, **values) -> str:
+    try:
+        from flask import g, has_request_context
+        lang = g.get("lang") if has_request_context() else None
+    except ImportError:  # pragma: no cover
+        lang = None
+    return i18n_core.t(lang, key, KEYS[key], **values)
+
+
+def _field_label(f):
+    return _t("office.field." + f) if "office.field." + f in KEYS else PROFILE_CHANGE_LABELS.get(f, f)
+
+
+def _identity_label(kind):
+    return _t("office.identity." + kind) if "office.identity." + kind in KEYS else IDENTITY_TICKET_LABELS.get(kind, kind)
+
 
 def ref(prefix, n) -> str:
     return f"{prefix}-{int(n):06d}"
@@ -50,7 +74,15 @@ def _table_exists(conn, name) -> bool:
 def _loc(level, location_id):
     if not location_id:
         return None
-    return f"{(level or '').capitalize()} {location_id}".strip()
+    word = (level or "").capitalize()
+    if level in ("village", "tehsil", "district", "state", "zone", "country", "continent"):
+        try:
+            from flask import g, has_request_context
+            lang = g.get("lang") if has_request_context() else None
+        except ImportError:  # pragma: no cover
+            lang = None
+        word = i18n_core.t(lang, "dash.level." + level, word)
+    return f"{word} {location_id}".strip()
 
 
 def viewer_for(conn, user) -> dict:
@@ -100,7 +132,7 @@ def _profile_changes(conn, v):
             changed = []
         out.append({
             "source": "profile_change", "id": pc["id"], "ref": pc["ref"] or ref("PC", pc["id"]),
-            "title": "Profile change: " + (", ".join(PROFILE_CHANGE_LABELS.get(f, f) for f in changed) or "—"),
+            "title": _t("office.row.profile_change", fields=", ".join(_field_label(f) for f in changed) or "—"),
             "requester": pc["name"], "location": None, "status": pc["status"], "created_at": pc["created_at"],
         })
     return out
@@ -112,7 +144,7 @@ def _identity(conn, v):
     ]
     return [{
         "source": "identity", "id": r["id"], "ref": ref("ID", r["id"]),
-        "title": IDENTITY_TICKET_LABELS.get(r["request_type"], r["request_type"]),
+        "title": _identity_label(r["request_type"]),
         "requester": r["name"], "location": _loc(r["location_level"], r["location_id"]),
         "status": r["status"], "created_at": r["created_at"],
     } for r in rows]
@@ -121,7 +153,7 @@ def _identity(conn, v):
 def _report_place(r):
     filed = _loc(r["location_level"], r["location_id"])
     if r.get("current_holder_level") and r["current_holder_level"] != r["location_level"]:
-        return f"{filed} (now with {_loc(r['current_holder_level'], r['current_holder_id'])})"
+        return _t("office.row.now_with", filed=filed, holder=_loc(r["current_holder_level"], r["current_holder_id"]))
     return filed
 
 
@@ -132,7 +164,7 @@ def _reports(conn, v):
         rows = [r for vid in v["village_heads"] for r in reports_core.list_inbox(conn, "village", vid)]
     return [{
         "source": "report", "id": r["id"], "ref": ref("RP", r["id"]),
-        "title": r["body_preview"], "requester": r.get("author_name") or "Anonymous Citizen",
+        "title": r["body_preview"], "requester": r.get("author_name") or _t("office.row.anonymous"),
         # Where it was filed, plus who holds it now once it has been escalated.
         "location": _report_place(r), "status": r["status"],
         "created_at": r["created_at"], "extra": {"sla_deadline": r.get("sla_deadline")},
@@ -150,7 +182,7 @@ def _support(conn, v):
 def _recovery(conn, v):
     out = [{
         "source": "id_recovery", "id": r["id"], "ref": ref("RC", r["id"]),
-        "title": "ID recovery request", "requester": r["name"], "location": None,
+        "title": _t("office.row.id_recovery"), "requester": r["name"], "location": None,
         "status": r["status"], "created_at": r["created_at"],
     } for r in recovery_core.list_requests(conn) if r["status"] not in ("sent", "rejected")]
     for q in admin_queries_core.list_open(conn):
@@ -165,7 +197,7 @@ def _recovery(conn, v):
             loc = None
         out.append({
             "source": "account_recovery", "id": q["id"], "ref": admin_queries_core.ticket_ref(q["id"]),
-            "title": "Account recovery request", "requester": q["author_name"], "location": loc,
+            "title": _t("office.row.account_recovery"), "requester": q["author_name"], "location": loc,
             "status": q["status"], "created_at": q["created_at"],
             "extra": {"date_of_birth": q["date_of_birth"], "contact_method": q["contact_method"],
                       "verification_status": q["verification_status"]},
@@ -183,7 +215,7 @@ def _council_inbox(conn, v):
         rows = [r for vid in v["village_heads"] for r in conn.execute(
             sql + " AND level = 'village' AND location_id = ? ORDER BY created_at DESC", (vid,))]
     return [{
-        "source": "council", "id": r["id"], "ref": ref("CQ", r["id"]), "title": r["subject"] or "(no subject)",
+        "source": "council", "id": r["id"], "ref": ref("CQ", r["id"]), "title": r["subject"] or _t("office.row.no_subject"),
         "requester": None, "location": _loc(r["level"], r["location_id"]), "status": r["status"],
         "created_at": r["created_at"],
     } for r in rows]
@@ -203,7 +235,7 @@ def _local_area_moves(conn, v):
         rows = [r for vid in v["village_heads"] for r in conn.execute(sql + " AND r.village_id = ? ORDER BY r.requested_at", (vid,))]
     return [{
         "source": "local_area", "id": r["id"], "ref": ref("LA", r["id"]),
-        "title": f"Move to {r['to_name']}", "requester": r["user_name"], "location": _loc("village", r["village_id"]),
+        "title": _t("office.row.move_to", place=r["to_name"]), "requester": r["user_name"], "location": _loc("village", r["village_id"]),
         "status": r["status"], "created_at": r["requested_at"],
         "extra": {"from_name": r["from_name"], "to_name": r["to_name"]},
     } for r in rows]
@@ -364,29 +396,29 @@ def sidebar(conn, v) -> dict:
     counts = {k: len(QUEUES[k][3](conn, v)) for k in keys}
     groups = {}
     for k in keys:
-        groups.setdefault(QUEUES[k][1], []).append({"key": k, "label": QUEUES[k][0], "count": counts[k]})
+        groups.setdefault(QUEUES[k][1], []).append({"key": k, "label": _t("office.queue." + k), "count": counts[k]})
     sections = []
     if any(k in ALL_OPEN_KEYS for k in keys):
         total = len(rows_for(conn, v, "all"))
-        sections.append({"title": None, "items": [{"key": "all", "label": "All open", "count": total}]})
+        sections.append({"title": None, "items": [{"key": "all", "label": _t("office.nav.all_open"), "count": total}]})
     for title in ("Queues", "Cases", "Agent"):
         if title in groups:
-            sections.append({"title": title, "items": groups[title]})
+            sections.append({"title": _t("office.section." + title.lower()), "key": title.lower(), "items": groups[title]})
 
     tools = []
     if can_explore(v):
-        tools.append({"key": "explorer", "label": "Location Explorer"})
+        tools.append({"key": "explorer", "label": _t("office.tool.explorer")})
     if v["mentor"] or v["managers"]:
-        tools.append({"key": "agents", "label": "Agents"})
+        tools.append({"key": "agents", "label": _t("office.tool.agents")})
     if v["mentor"]:
         tools += [
-            {"key": "staff", "label": "Staff and roles"},
-            {"key": "audit", "label": "Audit log"},
-            {"key": "q_cards", "label": "Q-Cards", "href": "/admin/q-cards"},
-            {"key": "database", "label": "Database", "href": "/admin/database"},
+            {"key": "staff", "label": _t("office.tool.staff")},
+            {"key": "audit", "label": _t("office.tool.audit")},
+            {"key": "q_cards", "label": _t("office.tool.q_cards"), "href": "/admin/q-cards"},
+            {"key": "database", "label": _t("office.tool.database"), "href": "/admin/database"},
         ]
     if v["agent"]:
-        tools.append({"key": "suppliers", "label": "Supplier directory"})
+        tools.append({"key": "suppliers", "label": _t("office.tool.suppliers")})
     return {"sections": sections, "tools": tools}
 
 

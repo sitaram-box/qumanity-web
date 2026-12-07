@@ -3,11 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Qumanity — Back Office</title>
+  <title>{{ t("office.page.title", "Qumanity — Back Office") }}</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
   <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}" />
   <link rel="stylesheet" href="{{ url_for('static', filename='css/cosmic.css') }}" />
   <link rel="stylesheet" href="{{ url_for('static', filename='css/office.css') }}" />
+  <link rel="stylesheet" href="{{ static_versioned('css/lang_picker.css') }}" />
   <link rel="icon" type="image/svg+xml" href="{{ static_versioned('images/logo-qumanity-icon.svg') }}" />
 </head>
 <!-- Back Office (2026-12-03, plan step 5): one desk for every staff role. The sidebar is built
@@ -15,46 +16,48 @@
      Agent each see only their own queues; a person with two roles sees both groups. -->
 <body class="qm-cosmic-dashboard of-body">
   <header class="of-header">
-    <a href="{{ url_for('dashboard') }}" class="of-brand" title="Back to Dashboard">
+    <a href="{{ url_for('dashboard') }}" class="of-brand" title="Back to Dashboard" data-i18n-attr="title:office.page.back_dashboard">
       <img src="{{ static_versioned('images/logo-qumanity-icon.svg') }}" alt="" width="32" height="32" />
-      <span>Back Office</span>
+      <span data-i18n="office.page.back_office">Back Office</span>
     </a>
     <div class="of-who">
       <span class="of-who-name">{{ user_name }}</span>
       <span class="of-who-roles" id="of-roles"></span>
     </div>
     <nav class="of-header-actions">
-      <a href="{{ url_for('dashboard') }}" class="qm-btn qm-btn-ghost">Dashboard</a>
-      <a href="{{ url_for('logout') }}" class="qm-btn qm-btn-ghost">Logout</a>
+      {% include "partials/_lang_picker.html" %}
+      <a href="{{ url_for('dashboard') }}" class="qm-btn qm-btn-ghost" data-i18n="office.page.dashboard">Dashboard</a>
+      <a href="{{ url_for('logout') }}" class="qm-btn qm-btn-ghost" data-i18n="office.page.logout">Logout</a>
     </nav>
   </header>
 
   <main class="of-shell" id="of-shell">
-    <nav class="of-nav" id="of-nav" aria-label="Back Office">
-      <p class="qm-dash-empty">Loading…</p>
+    <nav class="of-nav" id="of-nav" aria-label="Back Office" data-i18n-attr="aria-label:office.page.back_office">
+      <p class="qm-dash-empty" data-i18n="office.loading">Loading…</p>
     </nav>
 
-    <section class="of-list-pane" aria-label="List">
+    <section class="of-list-pane" aria-label="List" data-i18n-attr="aria-label:office.page.list">
       <div class="of-list-head">
-        <h1 class="of-list-title" id="of-list-title">Back Office</h1>
+        <h1 class="of-list-title" id="of-list-title" data-i18n="office.page.back_office">Back Office</h1>
         <span class="of-list-count" id="of-list-count"></span>
       </div>
       <div class="of-list-tools">
-        <input type="search" class="ap-reply-input of-search" id="of-search" placeholder="Search ref, name, place" aria-label="Search this list" />
-        <button type="button" class="qm-btn qm-btn-ghost of-small-btn" id="of-sort" aria-pressed="false">Newest first</button>
-        <button type="button" class="qm-btn qm-btn-ghost of-small-btn" id="of-refresh" title="Refresh" aria-label="Refresh">↻</button>
+        <input type="search" class="ap-reply-input of-search" id="of-search" placeholder="Search ref, name, place" aria-label="Search this list" data-i18n-attr="placeholder:office.page.search_ph|aria-label:office.page.search_aria" />
+        <button type="button" class="qm-btn qm-btn-ghost of-small-btn" id="of-sort" aria-pressed="false" data-i18n="office.newest_first">Newest first</button>
+        <button type="button" class="qm-btn qm-btn-ghost of-small-btn" id="of-refresh" title="Refresh" aria-label="Refresh" data-i18n-attr="title:office.page.refresh|aria-label:office.page.refresh">↻</button>
       </div>
       <div class="of-list" id="of-list"></div>
     </section>
 
-    <section class="of-detail" aria-label="Detail">
-      <button type="button" class="qm-btn qm-btn-ghost of-back" id="of-back">← Back to list</button>
+    <section class="of-detail" aria-label="Detail" data-i18n-attr="aria-label:office.page.detail">
+      <button type="button" class="qm-btn qm-btn-ghost of-back" id="of-back" data-i18n="office.page.back_to_list">← Back to list</button>
       <div class="ap-detail of-detail-body" id="of-detail-body">
-        <p class="qm-dash-empty">Select an item from the list.</p>
+        <p class="qm-dash-empty" data-i18n="office.select_item">Select an item from the list.</p>
       </div>
     </section>
   </main>
 
+  {% with i18n_areas="common office" %}{% include "partials/_i18n.html" %}{% endwith %}
   <script src="{{ url_for('static', filename='js/avatar.js') }}"></script>
   <script src="{{ url_for('static', filename='js/qmail_format.js') }}"></script>
   <script src="{{ url_for('static', filename='js/office.js') }}"></script>

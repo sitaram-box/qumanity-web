@@ -4448,6 +4448,8 @@ def api_admin_query_detail(query_id):
     finally:
         conn.close()
     query["language_name"] = email_core.language_name(query.get("language"))
+    info = i18n_core.language_info(query.get("language")) if query.get("language") else None
+    query["language_native"] = info["native"] if info else None
     return jsonify(query)
 
 

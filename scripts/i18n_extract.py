@@ -199,6 +199,10 @@ DYNAMIC_KEYS["family"] = dict(family_kinship_i18n.KEYS)
 import email_core  # noqa: E402
 DYNAMIC_KEYS["email"] = dict(email_core.KEYS)
 
+# Back Office words the server builds (sidebar, list titles) and office.js builds from values.
+import office_i18n  # noqa: E402
+DYNAMIC_KEYS["office"] = dict(office_i18n.KEYS)
+
 # A key split off an older one starts from the older key's translations, so a page that showed a
 # translation before the split still shows it: {new key: old key}.
 SEED_FROM = {"sign_out": "logout", "private_id_label": "private_id"}

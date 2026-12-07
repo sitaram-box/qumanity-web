@@ -7,6 +7,10 @@
   if (!input) return;
   var links = Array.prototype.slice.call(document.querySelectorAll(".dbv-tables a[data-table]"));
   var defaultHint = hint ? hint.textContent : "";
+  function T(key, english, vars) {
+    if (window.QM && QM.i18n) return QM.i18n.t(key, english, vars);
+    return vars ? String(english).replace(/\{(\w+)\}/g, function (m, n) { return n in vars ? String(vars[n]) : m; }) : english;
+  }
 
   function isDefault(a) {
     return a.dataset.table === "users" || a.classList.contains("is-active");
@@ -21,7 +25,7 @@
       if (show) shown++;
     });
     if (hint) {
-      hint.textContent = q ? (shown ? shown + " match" + (shown === 1 ? "" : "es") : "No table matches.") : defaultHint;
+      hint.textContent = q ? (shown ? T("office.db.matches", "{n} match(es)", { n: shown }) : T("office.db.no_match", "No table matches.")) : defaultHint;
     }
   }
 

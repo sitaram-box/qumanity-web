@@ -3,10 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Qumanity — Database Viewer</title>
+  <title>{{ t("office.db.page_title", "Qumanity — Database Viewer") }}</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  <link rel="stylesheet" href="{{ static_versioned('css/lang_picker.css') }}" />
   <link rel="icon" type="image/svg+xml" href="{{ static_versioned('images/logo-qumanity-icon.svg') }}" />
   <style>
+    .dbv-head-tools { margin-left: auto; display: flex; align-items: center; }
     .dbv-main { display: flex; gap: 24px; align-items: flex-start; padding: 24px; max-width: 1400px; margin: 0 auto; }
     .dbv-tables { flex: 0 0 220px; background: var(--qm-panel-bg); border: 1px solid var(--qm-border); border-radius: 10px; padding: 8px; }
     .dbv-tables a { display: block; padding: 8px 10px; border-radius: 6px; text-decoration: none; color: var(--qm-text); font-size: 14px; word-break: break-all; }
@@ -38,38 +40,39 @@
       <img class="qm-logo" src="{{ static_versioned('images/logo-qumanity-sm.svg') }}" alt="Qumanity" />
     </a>
     <div class="qm-header-text">
-      <h1>Database Viewer</h1>
-      <p>Read-only. Admin access only. <a href="{{ url_for('dashboard') }}">← Back to dashboard</a></p>
+      <h1>{{ t("office.db.title", "Database Viewer") }}</h1>
+      <p>{{ t("office.db.read_only", "Read-only.") }} {{ t("office.tools.admin_only", "Admin access only.") }} <a href="{{ url_for('office_page') }}">{{ t("office.tools.back_office", "← Back to Back Office") }}</a></p>
     </div>
+    <div class="dbv-head-tools">{% include "partials/_lang_picker.html" %}</div>
   </header>
 
   <main class="dbv-main">
     <nav class="dbv-tables">
-      <input type="search" id="dbv-table-search" class="dbv-table-search" placeholder="Search tables…"
-             aria-label="Search tables" autocomplete="off" />
-      <p class="dbv-table-hint" id="dbv-table-hint">{{ tables|length }} tables. Type to find one.</p>
+      <input type="search" id="dbv-table-search" class="dbv-table-search" placeholder="{{ t('office.db.search_ph', 'Search tables…') }}"
+             aria-label="{{ t('office.db.search_aria', 'Search tables') }}" autocomplete="off" />
+      <p class="dbv-table-hint" id="dbv-table-hint">{{ t("office.db.hint", "{n} tables. Type to find one.", n=tables|length) }}</p>
       {#- Only users (and whichever table is open) show by default; the search box reveals the rest. -#}
       {% for t in tables %}
         <a href="{{ url_for('admin_database', table=t) }}" data-table="{{ t }}"
            class="{{ 'is-active' if t == table else '' }}"
            {{ '' if t == 'users' or t == table else 'hidden' }}>{{ t }}</a>
       {% else %}
-        <p class="dbv-empty">No tables found.</p>
+        <p class="dbv-empty">{{ t("office.db.no_tables", "No tables found.") }}</p>
       {% endfor %}
     </nav>
 
     <section class="dbv-view">
       {% if table %}
         <h2>{{ table }}</h2>
-        <p class="dbv-meta">{{ total_rows }} row{{ '' if total_rows == 1 else 's' }} total — page {{ page }} of {{ total_pages }}
-          {%- if table == 'users' and not show_demo and hidden_demo_rows %} ({{ hidden_demo_rows }} demo/test user{{ '' if hidden_demo_rows == 1 else 's' }} hidden){% endif %}</p>
+        <p class="dbv-meta">{{ t("office.db.rows_total", "{n} row(s) total", n=total_rows) }} — {{ t("office.db.page_of", "page {page} of {pages}", page=page, pages=total_pages) }}
+          {%- if table == 'users' and not show_demo and hidden_demo_rows %} ({{ t("office.db.demo_hidden", "{n} demo/test user(s) hidden", n=hidden_demo_rows) }}){% endif %}</p>
         {% if table == 'users' %}
           <form method="get" action="{{ url_for('admin_database') }}">
             <input type="hidden" name="table" value="users" />
             <label class="dbv-demo-toggle">
               <input type="checkbox" name="show_demo" value="1" {{ 'checked' if show_demo else '' }}
                      onchange="this.form.submit()" />
-              Show Demo/Test Users
+              {{ t("office.db.show_demo", "Show Demo/Test Users") }}
             </label>
           </form>
         {% endif %}
@@ -90,25 +93,26 @@
 
           <div class="dbv-pagination">
             {% if page > 1 %}
-              <a href="{{ url_for('admin_database', table=table, page=page - 1, show_demo=1 if show_demo else None) }}">← Previous</a>
+              <a href="{{ url_for('admin_database', table=table, page=page - 1, show_demo=1 if show_demo else None) }}">{{ t("office.db.prev", "← Previous") }}</a>
             {% else %}
-              <span class="is-disabled">← Previous</span>
+              <span class="is-disabled">{{ t("office.db.prev", "← Previous") }}</span>
             {% endif %}
-            <span>Page {{ page }} of {{ total_pages }}</span>
+            <span>{{ t("office.db.page_of_cap", "Page {page} of {pages}", page=page, pages=total_pages) }}</span>
             {% if page < total_pages %}
-              <a href="{{ url_for('admin_database', table=table, page=page + 1, show_demo=1 if show_demo else None) }}">Next →</a>
+              <a href="{{ url_for('admin_database', table=table, page=page + 1, show_demo=1 if show_demo else None) }}">{{ t("office.db.next", "Next →") }}</a>
             {% else %}
-              <span class="is-disabled">Next →</span>
+              <span class="is-disabled">{{ t("office.db.next", "Next →") }}</span>
             {% endif %}
           </div>
         {% else %}
-          <p class="dbv-empty">This table has no rows.</p>
+          <p class="dbv-empty">{{ t("office.db.no_rows", "This table has no rows.") }}</p>
         {% endif %}
       {% else %}
-        <p class="dbv-empty">No tables found in this database.</p>
+        <p class="dbv-empty">{{ t("office.db.no_tables_db", "No tables found in this database.") }}</p>
       {% endif %}
     </section>
   </main>
+  {% with i18n_areas="common office" %}{% include "partials/_i18n.html" %}{% endwith %}
   <script src="{{ url_for('static', filename='js/logo_nav.js') }}"></script>
   <script src="{{ static_versioned('js/admin_database.js') }}"></script>
 </body>
