@@ -153,7 +153,9 @@ check("every future.* key is in all 12 files", all(future_keys <= set(t) for t i
 check("every search.* key is in all 12 files", all(search_keys <= set(t) for t in tables.values()))
 check("the dynamic search keys are there too (levels, match, gender)",
       all({"search.levels.village", "search.level.tehsil", "search.match.inside", "search.gender.male"} <= set(t) for t in tables.values()))
-check("new keys carry the English text", tables["bn"]["future.s1.title"].startswith("Eight billion people"))  # bn is still English-first; hi is translated (8136eb7)
+en_future = json.load(open(os.path.join(ROOT, "static", "locales", "en", "future.json"), encoding="utf-8"))
+check("new keys carry the English text", en_future["future.s1.title"].startswith("Eight billion people")
+      and all(t.get("future.s1.title") for t in tables.values()))  # all 12 languages are translated now
 check("existing translations are untouched", tables["hi"]["tab_global"] == "वैश्विक" and tables["ta"]["logout"] == "வெளியேறு")
 check("the catalog tool reports nothing missing",
       subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "i18n_extract.py"), "--check"],
