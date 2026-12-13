@@ -27,7 +27,7 @@ _fd, _DB_PATH = tempfile.mkstemp(suffix=".db")
 os.close(_fd)
 os.environ["QM_DB_PATH"] = _DB_PATH
 os.environ["QM_DISABLE_SCHEDULER"] = "1"
-os.environ.pop("QM_BOARD_STRICT_OPEN", None)
+os.environ["QM_BOARD_STRICT_OPEN"] = "0"  # most checks here use the flag-off path; test_strict_flag covers on
 
 import app as appmod  # noqa: E402
 import board_core  # noqa: E402

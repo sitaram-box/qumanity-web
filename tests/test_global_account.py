@@ -40,6 +40,8 @@ _fd, _DB_PATH = tempfile.mkstemp(suffix=".db")
 os.close(_fd)
 os.environ["QM_DB_PATH"] = _DB_PATH
 os.environ["QM_DISABLE_SCHEDULER"] = "1"
+# These checks are about who may vote where, not the open-before-vote rule (tests/test_board_lock.py).
+os.environ["QM_BOARD_STRICT_OPEN"] = "0"
 
 import app as appmod  # noqa: E402
 import board_core  # noqa: E402

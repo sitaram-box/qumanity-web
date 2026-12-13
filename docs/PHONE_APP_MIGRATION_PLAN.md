@@ -327,9 +327,10 @@ Nothing about roles appears in `/api/me` except the existing `is_admin`.
   on other posts; the website now hides the comment box too.
 
 **The B8 flag, and why the current app keeps working.** Two rules need an app that calls
-`/open`. Both are behind the server setting `QM_BOARD_STRICT_OPEN`, which is **off** today:
+`/open`. Both are behind the server setting `QM_BOARD_STRICT_OPEN`, which is **on** by default since
+app 1.0.7 shipped (set it to `0` to switch it off):
 
-| | Flag off (today) | Flag on (after the app update is live) |
+| | Flag off (`QM_BOARD_STRICT_OPEN=0`) | Flag on (default) |
 |---|---|---|
 | Post bodies in `GET /api/board/<level>` | Every post has its body, as before | A post the member still has to vote on has `content: null` and `locked_body: true`. An untitled one has a 90-character `teaser`. The body comes from `/open`. |
 | `POST /api/board/vote` without `/open` first | Accepted, as before | A member's **first** vote on an active post is refused: 403 `board.open_first`. Changing a vote never needs a new open (B9). |

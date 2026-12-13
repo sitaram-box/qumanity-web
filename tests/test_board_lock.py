@@ -8,8 +8,9 @@
     posts and active test posts are not openable from here at all.
   - Released without a vote only when voting became impossible: window closed, post deleted,
     member moved; reported once.
-  - B8 flag (QM_BOARD_STRICT_OPEN): off, the list and voting behave exactly as before; on, the list
-    withholds bodies of posts still to vote on and a first vote needs an open; vote changes don't.
+  - B8 flag (QM_BOARD_STRICT_OPEN): on by default (unset = on); set to 0, the list and voting behave
+    exactly as before; on, the list withholds bodies of posts still to vote on and a first vote needs
+    an open; vote changes don't.
 
 Standalone script like the other tests here. Run with: python3 tests/test_board_lock.py
 """
@@ -28,7 +29,7 @@ _fd, _DB_PATH = tempfile.mkstemp(suffix=".db")
 os.close(_fd)
 os.environ["QM_DB_PATH"] = _DB_PATH
 os.environ["QM_DISABLE_SCHEDULER"] = "1"
-os.environ.pop("QM_BOARD_STRICT_OPEN", None)
+os.environ["QM_BOARD_STRICT_OPEN"] = "0"  # most checks here use the flag-off path; test_strict_flag covers on
 
 import app as appmod  # noqa: E402
 import board_core  # noqa: E402
@@ -206,7 +207,7 @@ def test_strict_flag():
     mine = {p["id"]: p for p in view["posts"]}
     check("flag off: list keeps every body", mine[s1]["content"] and mine[s1]["locked_body"] is False)
     check("flag off: voting without opening still works (current app)", c.post("/api/board/vote", json={"post_id": s2, "value": 1}).status_code == 200)
-    os.environ["QM_BOARD_STRICT_OPEN"] = "1"
+    os.environ.pop("QM_BOARD_STRICT_OPEN", None)  # unset = the default, which is now on
     try:
         view = c.get("/api/board/village").get_json()
         mine = {p["id"]: p for p in view["posts"]}
@@ -228,9 +229,9 @@ def test_strict_flag():
         s3 = make_post(author, "Closed", "closed")
         sql("UPDATE board_posts SET voting_end = ? WHERE id = ?", (past, s3))
         r = c.post("/api/board/vote", json={"post_id": s3, "value": 1})
-        check("a closed post still gives 'voting has closed', not open_first", r.status_code == 403 and "closed" in r.get_json()["error"].lower())
+        check("a closed post still gives 'voting has closed', not open_first", r.status_code == 403 and r.get_json()["error_code"] == "board.voting_closed_post")
     finally:
-        os.environ.pop("QM_BOARD_STRICT_OPEN", None)
+        os.environ["QM_BOARD_STRICT_OPEN"] = "0"
 
 
 if __name__ == "__main__":

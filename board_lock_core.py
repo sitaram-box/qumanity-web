@@ -19,10 +19,11 @@ voting has become impossible -- the window closed, the post was deleted by its a
 by staff, the member moved away -- and pending() reports that once ("released") so the page can
 say "Voting closed on this post before you voted".
 
-B8, the phone app: QM_BOARD_STRICT_OPEN=1 turns on the two rules the current app cannot follow
-yet -- the board list stops sending the body of posts the member still has to vote on, and a vote
-on an active post is accepted only after that post was opened. Off by default; switch it on once
-the app update that calls /open is live. The lock itself works for every client from the start.
+B8, the phone app: QM_BOARD_STRICT_OPEN turns on the two rules that need an app which calls /open
+-- the board list stops sending the body of posts the member still has to vote on, and a vote
+on an active post is accepted only after that post was opened. On by default since app 1.0.7
+(which calls /open) shipped; set QM_BOARD_STRICT_OPEN=0 to switch it off again. The lock itself
+works for every client either way.
 """
 from __future__ import annotations
 
@@ -72,8 +73,10 @@ class OpenFirst(PermissionError):
 
 
 def strict_open() -> bool:
-    """B8: the list withholds unvoted bodies and a vote needs an open first (QM_BOARD_STRICT_OPEN=1)."""
-    return os.environ.get("QM_BOARD_STRICT_OPEN", "").strip().lower() in ("1", "true", "yes", "on")
+    """B8: the list withholds unvoted bodies and a vote needs an open first.
+
+    On unless QM_BOARD_STRICT_OPEN is set to 0/false/no/off (unset or empty means on)."""
+    return os.environ.get("QM_BOARD_STRICT_OPEN", "").strip().lower() not in ("0", "false", "no", "off")
 
 
 def ensure_tables(conn) -> None:
