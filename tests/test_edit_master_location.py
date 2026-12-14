@@ -233,9 +233,9 @@ with tempfile.TemporaryDirectory() as tmp:
     after_rerun_bytes = fixture_path.read_bytes()
     check("the refused re-run did not modify the file further", after_rerun_bytes == fixture_path.read_bytes())
 
-    # -- reparent is never supported ----------------------------------------------------------------
+    # -- reparent: only through the crosswalk (Phase A, tests/test_location_crosswalk.py) ----------------------------------------------------------------
 
-    check("this module exposes no 'reparent' operation", not hasattr(em, "plan_reparent"))
+    check("reparent exists only with its crosswalk guard (Phase A, 2026-12-14)", hasattr(em, "plan_reparent") and hasattr(em, "_crosswalk_row"))
 
 print()
 if FAILS:

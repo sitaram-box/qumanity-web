@@ -138,7 +138,8 @@ _STOP = {"the", "a", "an", "to", "of", "is", "are", "be", "your", "you", "this",
 SKIP_FILES = {"api_errors.py", "demo_data.py", "folder_connector.py", "folder_sync.py", "db.py",
               "id_generator.py", "archive_writer.py", "osm_http_core.py", "osm_proximity_core.py",
               "osm_proximity_worker.py", "pipeline_core.py", "pipeline_scheduler.py", "lunar_calendar.py",
-              "election_test_scheduler.py", "test_cycle_scheduler.py", "cycle_middleware.py"}
+              "election_test_scheduler.py", "test_cycle_scheduler.py", "cycle_middleware.py",
+              "location_history_core.py"}  # crosswalk rule errors go to the operator running a migration script, never to a member
 
 
 def _literal_text(src: str) -> str | None:

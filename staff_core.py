@@ -163,10 +163,11 @@ def has_role(roles, role) -> bool:
 
 def location_covers(scope_id, target_id) -> bool:
     """Does a role scoped at `scope_id` cover `target_id`? 'EARTH' covers everything; otherwise
-    the target is the scope itself, starts with it plus a dot, or (2026-12-03) has the scope
-    anywhere in its chain. The chain check is what makes Zone and Country scopes work: zone
-    'IND/CS' is the parent of state 'CS.DL' and country 'O_AS_IND' the parent of 'IND/CS', but
-    neither is a string prefix of its child. See search_core.covers_id()."""
+    the target is the scope itself or has the scope anywhere in its real chain (2026-12-03 for
+    Zone and Country scopes: zone 'IND/CS' is the parent of state 'CS.DL' but not a string prefix
+    of it). Since 2026-12-14 the chain decides before the ID prefix does, and retired IDs resolve
+    through location_id_history, so a village whose tehsil moved to its real district is covered
+    by the new district's staff and no longer by the old one's. See search_core.covers_id()."""
     import search_core
     return search_core.covers_id(scope_id, target_id)
 

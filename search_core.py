@@ -553,6 +553,7 @@ def index_ready(conn) -> bool:
 
 def _clear_caches():
     _ancestor_ids.cache_clear()
+    _current_id.cache_clear()
     _name_cache.clear()
     _rid_cache.clear()
 
@@ -603,6 +604,16 @@ def place_by_id(conn, location_id: str):
         row = conn.execute("SELECT * FROM place_search WHERE id = ? ORDER BY rid LIMIT 1", (candidate,)).fetchone()
         if row:
             return _place_row(conn, row)
+    # A retired ID (merged or moved place, Phase A crosswalk) still finds the place it became.
+    import location_history_core
+    for candidate in dict.fromkeys((raw, raw.upper())):
+        current = location_history_core.resolve(conn, candidate)
+        if current != candidate:
+            row = conn.execute("SELECT * FROM place_search WHERE id = ? ORDER BY rid LIMIT 1", (current,)).fetchone()
+            if row:
+                place = _place_row(conn, row)
+                place["resolved_from"] = candidate
+                return place
     return None
 
 
@@ -685,14 +696,41 @@ def _ancestor_ids(location_id: str) -> tuple:
     return tuple(sorted(chain_ids(found["chain"]))) if found else ()
 
 
+@functools.lru_cache(maxsize=50_000)
+def _current_id(location_id: str) -> str:
+    """The current ID for a possibly retired one (location_id_history, approved rows only)."""
+    import db as dbmod
+    import location_history_core
+    conn = dbmod.get_db()
+    try:
+        return location_history_core.resolve(conn, location_id) or location_id
+    except Exception:
+        return location_id
+    finally:
+        conn.close()
+
+
 def covers_id(scope_id: str, target_id: str) -> bool:
-    """covers() for a bare target Location ID. Falls back to the prefix rule for an id the index
-    does not hold (a provisional village, or before the first build)."""
+    """covers() for a bare target Location ID.
+
+    The place's real chain from the index decides (India revenue-geography plan, Phase A,
+    2026-12-14). The ID's shape is NOT trusted for a place the index holds: a village keeps its ID
+    when its tehsil moves to the real district (2,052 Haryana villages already carry an ID that
+    starts with their OLD tehsil's ID), so "starts with the scope" would wrongly hand the old
+    district's staff a village that now sits elsewhere. Retired IDs on either side are first
+    resolved through the crosswalk. The prefix rule is only a fallback for an ID the index does
+    not hold (a provisional village, or before the first build)."""
     if not scope_id or not target_id:
         return False
-    if scope_id == "EARTH" or target_id == scope_id or target_id.startswith(scope_id + "."):
+    if scope_id == "EARTH":
         return True
-    return scope_id in _ancestor_ids(target_id)
+    scope_id, target_id = _current_id(scope_id), _current_id(target_id)
+    if target_id == scope_id:
+        return True
+    chain = _ancestor_ids(target_id)
+    if chain:
+        return scope_id in chain
+    return target_id.startswith(scope_id + ".")
 
 
 # ---- members per place (tie-break only; never returned) ----

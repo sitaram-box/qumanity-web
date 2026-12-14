@@ -31,14 +31,32 @@ OPERATIONS:
   remove  -- delete an existing record, ONLY if it has zero children and zero live references
              anywhere in the application database (see --help's own safety-gate description).
 
-Never supports "reparent" (moving a record to a different parent) -- there is no safe, general
-way to validate that as an ordinary edit; a genuine reparent is exactly the kind of thing
-docs/india_dedup_migration_plan.md's own crosswalk process exists for, not this tool.
+  reparent -- (2026-12-14, India revenue-geography plan Phase A) move ONE Tehsil to its real
+             District. The tehsil gets a NEW id under the new district (the dot-suffix convention
+             geography_core relies on), its old id is retired into location_id_history first, and
+             its villages keep their own ids. Every catalogued reference is re-pointed in the same
+             database transaction (members' saved locations get the new tehsil AND district).
+  merge    -- (same date) retire ONE Tehsil or Village into a surviving record of the same level.
+             A merged tehsil's villages move under the survivor with their ids unchanged; a merged
+             village's row is removed and its id resolves to the survivor through the crosswalk.
+
+reparent/merge never pick a survivor or an id for you, need --approved-by and --evidence to apply,
+refuse any id that is (or ever was) in location_id_history, refuse --apply while any column the
+reference catalogue does not know still holds the id (location_history_core.sweep_unlisted), and
+refuse a wallet that holds Qoins on both sides (that needs a ledger transfer, not a relabel).
+District/State moves are not supported here: they come with the per-state Phase D migrations.
 
 Usage:
     python3 scripts/edit_master_location.py add    --category village --id CS.DL.3.4.99 --name "New Village" --parent CS.DL.3.4 [--master PATH] [--apply]
     python3 scripts/edit_master_location.py rename --category tehsil  --id CS.DL.3.4 --name "Bawana (renamed)" [--master PATH] [--apply]
     python3 scripts/edit_master_location.py remove --category village --id CS.DL.3.4.99 [--master PATH] [--apply]
+    python3 scripts/edit_master_location.py reparent --category Tehsil --id NS.HR.8.5 --parent NS.HR.C --new-id NS.HR.C.3 \
+        --evidence "LGD subdistrict 408 (Jhajjar 64)" [--approved-by NAME --apply]
+    python3 scripts/edit_master_location.py merge --category Tehsil --id CS.DL.7.14 --into CS.DL.7.4 \
+        --evidence "same assembly seat imported twice" [--approved-by NAME --apply]
+
+Dry-run for reparent/merge also performs the database re-pointing inside a transaction and rolls
+it back, so the printed row counts are the exact ones --apply would change.
 
 Dry-run by default (prints the full plan and every validation result, writes nothing). Pass
 --apply only once the dry-run output looks correct.
@@ -60,6 +78,8 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 import import_india_villages as iiv  # noqa: E402 -- reuses the established Master-path resolver
 import audit_all_india_duplicates as audit  # noqa: E402 -- reuses normalize_name(), not reinvented
+sys.path.insert(0, str(ROOT))
+import location_history_core as lhc  # noqa: E402 -- crosswalk + reference catalogue (Phase A)
 
 CATEGORY_CHILD_KEY = {"State": "Districts", "District": "tehsils", "Tehsil": "villages", "Village": None}
 CATEGORY_PARENT_OF = {"District": "State", "Tehsil": "District", "Village": "Tehsil"}  # State has no parent category here
@@ -234,10 +254,17 @@ def audit_references(db_path: Path, record_id: str) -> dict:
             count = None  # table/column not present in this environment -- reported, not hidden
         result["plain_columns"][label] = count
     conn.close()
+    conn = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
+    catalogue = lhc.count_references(conn, [record_id])
+    result["catalogue"] = {f"{t}.{c}": v.get(record_id, 0) for (t, c, how), v in catalogue.items()
+                           if how not in ("missing", "keep", "self")}
+    result["unlisted"] = {f"{t}.{c}": v for (t, c), v in lhc.sweep_unlisted(conn, [record_id]).items()}
+    conn.close()
     structured = result["structured"]
     total = (0 if "error" in structured else
               structured["users_eligible"] + structured["account_ids"] + structured["provisional_locations"])
     total += sum(c for c in result["plain_columns"].values() if isinstance(c, int))
+    total += sum(sum(v.values()) for v in result["unlisted"].values())
     result["total_eligible_references"] = total
     result["total_ineligible_references"] = structured.get("users_ineligible", 0) if "error" not in structured else 0
     return result
@@ -247,6 +274,10 @@ def plan_add(master: dict, args) -> dict:
     existing, _, _, _ = find_record(master, args.category, args.id)
     if existing is not None:
         return {"ok": False, "reason": f"id {args.id!r} already exists"}
+    retired = _crosswalk_row(getattr(args, "_db_path", None), args.id)
+    if retired:
+        return {"ok": False, "reason": f"id {args.id!r} is a retired id in location_id_history "
+                                        f"(now {retired['surviving_id']!r}); retired ids are never reused"}
     if args.category == "State":
         return {"ok": False, "reason": "adding a new State/UT is not supported by this tool -- that is a structural change, not a narrow edit"}
     parent_category = CATEGORY_PARENT_OF[args.category]
@@ -296,6 +327,291 @@ def plan_remove(master: dict, args, db_path: Path) -> dict:
             "parent": parent, "siblings": siblings, "reference_detail": refs}
 
 
+def _crosswalk_row(db_path, location_id):
+    """The location_id_history row for an id (any status), or None. Read-only; a database without
+    the table (before migration 064) simply has no retired ids."""
+    if not db_path or not Path(db_path).is_file():
+        return None
+    conn = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
+    try:
+        return lhc.row_for(conn, location_id)
+    finally:
+        conn.close()
+
+
+def _master_ids(master: dict) -> set:
+    ids = set()
+    india = _india_tree(master)
+    for zone in india.get("Zones", []):
+        for state in zone.get("States", []):
+            ids.add(state["id"])
+            for d in state.get("Districts") or []:
+                ids.add(d["id"])
+                for t in d.get("tehsils") or []:
+                    ids.add(t["id"])
+                    for v in t.get("villages") or []:
+                        ids.add(v["id"])
+    return ids
+
+
+def plan_reparent(master: dict, args, db_path: Path) -> dict:
+    if args.category != "Tehsil":
+        return {"ok": False, "reason": "reparent supports Tehsil only (District/State moves come with Phase D)"}
+    record, old_parent, old_siblings, _ = find_record(master, "Tehsil", args.id)
+    if record is None:
+        return {"ok": False, "reason": f"tehsil {args.id!r} not found"}
+    new_parent, _, _, _ = find_record(master, "District", args.parent)
+    if new_parent is None:
+        return {"ok": False, "reason": f"new parent district {args.parent!r} not found"}
+    if old_parent["id"] == new_parent["id"]:
+        return {"ok": False, "reason": f"{args.id!r} is already under {args.parent!r}"}
+    id_err = validate_id_format(args.new_id, args.parent)
+    if id_err:
+        return {"ok": False, "reason": id_err}
+    if args.new_id in _master_ids(master):
+        return {"ok": False, "reason": f"new id {args.new_id!r} already exists in the master"}
+    for cid in (args.id, args.new_id):
+        row = _crosswalk_row(db_path, cid)
+        if row:
+            return {"ok": False, "reason": f"{cid!r} is already in location_id_history "
+                                            f"(-> {row['surviving_id']!r}, {row['approval_status']})"}
+    dup_err = check_duplicate_would_result(new_parent.get("tehsils"), args.name or record["name"])
+    if dup_err:
+        return {"ok": False, "reason": dup_err}
+    moved = {**record, "id": args.new_id}
+    if args.name:
+        moved["name"] = args.name
+    return {"ok": True, "op": "reparent", "category": "Tehsil", "record": record, "old_parent": old_parent,
+            "old_siblings": old_siblings, "new_parent": new_parent, "moved": moved,
+            "crosswalk": [dict(retired_id=args.id, surviving_id=args.new_id, category="Tehsil",
+                               historical_name=record["name"], historical_parent_id=old_parent["id"],
+                               surviving_parent_id=new_parent["id"])],
+            "moves": {args.id: (args.new_id, moved["name"])},
+            "parents": {args.new_id: (new_parent["id"], new_parent["name"])},
+            "village_parent_moves": {args.id: args.new_id},
+            "ids": [args.id]}
+
+
+def plan_merge(master: dict, args, db_path: Path) -> dict:
+    if args.category not in ("Tehsil", "Village"):
+        return {"ok": False, "reason": "merge supports Tehsil and Village"}
+    record, parent, siblings, _ = find_record(master, args.category, args.id)
+    if record is None:
+        return {"ok": False, "reason": f"{args.category} {args.id!r} not found"}
+    survivor, s_parent, _, _ = find_record(master, args.category, args.into)
+    if survivor is None:
+        return {"ok": False, "reason": f"survivor {args.category} {args.into!r} not found"}
+    if args.id == args.into:
+        return {"ok": False, "reason": "an id cannot be merged into itself"}
+    for cid in (args.id, args.into):
+        row = _crosswalk_row(db_path, cid)
+        if row:
+            return {"ok": False, "reason": f"{cid!r} is already in location_id_history "
+                                            f"(-> {row['surviving_id']!r}, {row['approval_status']})"}
+    notes = []
+    if parent["id"] != s_parent["id"]:
+        notes.append(f"parents differ: {parent['id']} vs {s_parent['id']} (evidence required)")
+    moving_children, clashes = [], []
+    if args.category == "Tehsil":
+        moving_children = record.get("villages") or []
+        # spacing/punctuation-blind ("Ganesh Pura Tri Nagar" = "Ganesh Pura, Tri Nagar")
+        loose = lambda n: re.sub(r"[^0-9a-z]", "", audit.normalize_name(n or ""))  # noqa: E731
+        have = {loose(v.get("name", "")): v["id"] for v in survivor.get("villages") or []}
+        for v in moving_children:
+            k = loose(v.get("name", ""))
+            if k in have:
+                clashes.append((v["id"], v["name"], have[k]))
+    return {"ok": True, "op": "merge", "category": args.category, "record": record, "parent": parent,
+            "siblings": siblings, "survivor": survivor, "moving_children": moving_children,
+            "name_clashes": clashes, "notes": notes,
+            "crosswalk": [dict(retired_id=args.id, surviving_id=args.into, category=args.category,
+                               historical_name=record["name"], historical_parent_id=parent["id"],
+                               surviving_parent_id=s_parent["id"])],
+            "moves": {args.id: (args.into, survivor["name"])},
+            "parents": {},
+            "village_parent_moves": {args.id: args.into} if args.category == "Tehsil" else {},
+            "ids": [args.id]}
+
+
+def apply_structural(master: dict, plan: dict) -> None:
+    if plan["op"] == "reparent":
+        plan["old_siblings"].remove(plan["record"])
+        plan["new_parent"].setdefault("tehsils", []).append(plan["moved"])
+    elif plan["op"] == "merge":
+        if plan["category"] == "Tehsil":
+            plan["survivor"].setdefault("villages", []).extend(plan["moving_children"])
+        plan["siblings"].remove(plan["record"])
+
+
+def db_phase(db_path: Path, plan: dict, args, *, apply: bool) -> dict:
+    """Crosswalk rows + re-pointing in ONE transaction. Dry-run: performed then rolled back, so the
+    counts are exact. Apply: committed only by the caller via the returned connection."""
+    conn = sqlite3.connect(str(db_path), isolation_level=None)
+    conn.execute("PRAGMA foreign_keys = ON")
+    report = {"references_before": {}, "unlisted": {}, "repointed": {}, "crosswalk_ids": []}
+    ids = plan["ids"]
+    for (t, c, how), v in lhc.count_references(conn, ids).items():
+        if how == "missing":
+            continue
+        n = sum(v.values())
+        if n:
+            report["references_before"][f"{t}.{c} [{how}]"] = n
+    report["unlisted"] = {f"{t}.{c}": v for (t, c), v in lhc.sweep_unlisted(conn, ids).items()}
+    conn.execute("BEGIN IMMEDIATE")
+    try:
+        lhc.ensure_table(conn)
+        for row in plan["crosswalk"]:
+            rid = lhc.record_retirement(
+                conn, **row, reason=args.reason or plan["op"], evidence_ref=args.evidence,
+                approval_status="approved", approved_by=args.approved_by or "(dry run)",
+                surviving_category=row["category"])
+            report["crosswalk_ids"].append(rid)
+        report["repointed"] = lhc.repoint(conn, plan["moves"], plan["parents"], plan["village_parent_moves"])
+        if plan["op"] == "merge" and plan["category"] == "Village":
+            n = conn.execute("DELETE FROM india_villages WHERE id = ?", (plan["ids"][0],)).rowcount \
+                if conn.execute("SELECT 1 FROM sqlite_master WHERE name = 'india_villages'").fetchone() else 0
+            report["repointed"]["india_villages (merged village row removed)"] = n
+        for row in plan["crosswalk"]:
+            lhc.mark_effective(conn, row["retired_id"])
+        # after: the retired ids must have no catalogued, re-pointable reference left
+        left = {}
+        for (t, c, how), v in lhc.count_references(conn, ids).items():
+            if how in ("missing", "keep", "self"):
+                continue
+            if sum(v.values()):
+                left[f"{t}.{c}"] = sum(v.values())
+        report["left_after"] = left
+    except Exception as exc:
+        conn.execute("ROLLBACK")
+        conn.close()
+        report["error"] = f"{type(exc).__name__}: {exc}"
+        return report
+    if not apply:
+        conn.execute("ROLLBACK")
+        conn.close()
+    else:
+        report["_conn"] = conn
+    return report
+
+
+def _backup_db(db_path: Path) -> Path:
+    dest = db_path.with_name(f"{db_path.stem}.before_edit_master_location_"
+                             f"{datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')}{db_path.suffix}")
+    src = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
+    dst = sqlite3.connect(str(dest))
+    src.backup(dst)
+    dst.close()
+    src.close()
+    return dest
+
+
+def run_structural(master: dict, master_path: Path, before_hash: str, db_path: Path, args) -> int:
+    plan = plan_reparent(master, args, db_path) if args.op == "reparent" else plan_merge(master, args, db_path)
+    print(f"\nOperation: {args.op} {args.category} {args.id!r}")
+    if not plan["ok"]:
+        print(f"BLOCKER: {plan['reason']}\n\nNo file was modified.")
+        return 1
+    if plan["op"] == "reparent":
+        print(f"Master: move tehsil {args.id!r} {plan['record']['name']!r} from district "
+              f"{plan['old_parent']['id']} {plan['old_parent']['name']!r} to {plan['new_parent']['id']} "
+              f"{plan['new_parent']['name']!r} as {args.new_id!r}; its {len(plan['record'].get('villages') or [])} "
+              f"village(s) keep their ids")
+    else:
+        what = (f"{len(plan['moving_children'])} village(s) move under the survivor with ids unchanged"
+                if plan["category"] == "Tehsil" else "the village row is removed")
+        print(f"Master: merge {plan['category']} {args.id!r} {plan['record']['name']!r} into {args.into!r} "
+              f"{plan['survivor']['name']!r}; {what}")
+        for note in plan["notes"]:
+            print(f"  NOTE: {note}")
+        if plan["name_clashes"]:
+            print(f"  {len(plan['name_clashes'])} moving village name(s) already exist under the survivor "
+                  f"(NOT merged here; each needs its own village merge):")
+            for vid, name, other in plan["name_clashes"]:
+                print(f"    {vid} {name!r} = {other}")
+    for row in plan["crosswalk"]:
+        print(f"Crosswalk row: {row['retired_id']} -> {row['surviving_id']} ({row['category']}, "
+              f"parent {row['historical_parent_id']} -> {row['surviving_parent_id']})")
+    if not db_path.is_file():
+        print(f"BLOCKER: database not found at {db_path}")
+        return 2
+    report = db_phase(db_path, plan, args, apply=False)
+    print(f"\nDatabase: {db_path}")
+    print(f"  References to {plan['ids']} before: {report['references_before'] or 'none'}")
+    print(f"  Columns outside the catalogue holding the id: {report['unlisted'] or 'none'}")
+    if "error" in report:
+        print(f"BLOCKER: database step failed and was rolled back: {report['error']}")
+        return 1
+    print(f"  Re-pointed (dry run, rolled back): " +
+          (", ".join(f"{k}={v}" for k, v in report["repointed"].items() if v) or "nothing to re-point"))
+    print(f"  Catalogued references left on the retired id afterwards: {report['left_after'] or 'none'}")
+    blockers = []
+    if report["unlisted"]:
+        blockers.append("the id is held by a column the reference catalogue does not know -- extend "
+                        "location_history_core.REFERENCE_CATALOGUE first")
+    if report["left_after"]:
+        blockers.append("references would be left behind")
+    if plan.get("notes") and not args.evidence:
+        blockers.append("parents differ and no --evidence was given")
+    if args.apply and not args.evidence:
+        blockers.append("--evidence is required to apply")
+    if args.apply and not args.approved_by:
+        blockers.append("--approved-by is required to apply")
+    for b in blockers:
+        print(f"BLOCKER: {b}")
+    if not args.apply:
+        print("\nDry-run complete (no --apply given). No file and no database row was modified.")
+        return 1 if blockers else 0
+    if blockers:
+        print("\nNo file was modified.")
+        return 1
+
+    if sha256_of(master_path) != before_hash:
+        print("BLOCKER: master changed on disk since it was read -- refusing.", file=sys.stderr)
+        return 2
+    backup_path = master_path.with_name(
+        f"{master_path.stem}.before_edit_master_location_{datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')}{master_path.suffix}")
+    shutil.copy2(master_path, backup_path)
+    if sha256_of(backup_path) != before_hash:
+        print("BLOCKER: backup checksum mismatch -- refusing to proceed.", file=sys.stderr)
+        return 2
+    db_backup = _backup_db(db_path)
+    print(f"\nBackups: {backup_path}\n         {db_backup}")
+
+    apply_structural(master, plan)
+    tmp_path = master_path.with_suffix(master_path.suffix + ".tmp")
+    with open(tmp_path, "w", encoding="utf-8") as f:
+        f.write(json.dumps(master, ensure_ascii=False))
+    with open(tmp_path, encoding="utf-8") as f:
+        reparsed = json.load(f)
+    gone, _, _, _ = find_record(reparsed, plan["category"], args.id)
+    target = args.new_id if plan["op"] == "reparent" else args.into
+    there, _, _, _ = find_record(reparsed, plan["category"], target)
+    if gone is not None or there is None:
+        tmp_path.unlink(missing_ok=True)
+        print("BLOCKER: re-parsed master does not show the change -- nothing written.", file=sys.stderr)
+        return 2
+
+    report = db_phase(db_path, plan, args, apply=True)
+    if "error" in report:
+        tmp_path.unlink(missing_ok=True)
+        print(f"BLOCKER: database step failed and was rolled back: {report['error']}")
+        return 2
+    conn = report.pop("_conn")
+    conn.execute("COMMIT")
+    conn.close()
+    try:
+        tmp_path.replace(master_path)
+    except OSError as exc:
+        shutil.copy2(db_backup, db_path)
+        print(f"BLOCKER: could not replace the master ({exc}); database restored from {db_backup}.", file=sys.stderr)
+        return 2
+    print(f"Applied. SHA-256 after: {sha256_of(master_path)}")
+    print("  Re-pointed: " + (", ".join(f"{k}={v}" for k, v in report["repointed"].items() if v) or "nothing"))
+    print("NOTE: regenerate static/data/subcontinent_districts.json and india_districts_tehsils.json "
+          "and rebuild the search index next; this tool does not do that automatically.")
+    return 0
+
+
 def apply_change(master: dict, plan: dict) -> None:
     if plan["op"] == "add":
         plan["parent"].setdefault(plan["parent_child_key"], []).append(plan["new_record"])
@@ -309,15 +625,26 @@ def apply_change(master: dict, plan: dict) -> None:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("op", choices=["add", "rename", "remove"])
+    ap.add_argument("op", choices=["add", "rename", "remove", "reparent", "merge"])
     ap.add_argument("--category", required=True, choices=["State", "District", "Tehsil", "Village"])
     ap.add_argument("--id", required=True, help="The record's own dotted id (for 'add', the NEW id to create)")
     ap.add_argument("--name", help="Required for 'add' and 'rename'")
     ap.add_argument("--parent", help="Required for 'add' -- the immediate parent's own id")
     ap.add_argument("--master", help="Override the Master JSON path (for tests, point at a fixture file)")
     ap.add_argument("--db-path", help="Override the application database path (defaults to db.DB_PATH)")
+    ap.add_argument("--new-id", help="reparent: the tehsil's new id under --parent (you choose it)")
+    ap.add_argument("--into", help="merge: the surviving record's id")
+    ap.add_argument("--evidence", help="reparent/merge: source that justifies it (e.g. an LGD code)")
+    ap.add_argument("--reason", help="reparent/merge: short reason stored in the crosswalk row")
+    ap.add_argument("--approved-by", help="reparent/merge: who approved it (required with --apply)")
     ap.add_argument("--apply", action="store_true", help="Write the change. Without this, dry-run only.")
     args = ap.parse_args()
+    if args.op == "reparent" and not (args.parent and args.new_id):
+        print("BLOCKER: reparent needs --parent and --new-id", file=sys.stderr)
+        return 2
+    if args.op == "merge" and not args.into:
+        print("BLOCKER: merge needs --into", file=sys.stderr)
+        return 2
 
     if args.op in ("add", "rename") and not args.name:
         print("BLOCKER: --name is required for add/rename", file=sys.stderr)
@@ -337,7 +664,11 @@ def main() -> int:
 
     sys.path.insert(0, str(ROOT))
     import db as dbmod
-    db_path = Path(args.db_path) if args.db_path else dbmod.DB_PATH
+    db_path = Path(args.db_path) if args.db_path else Path(dbmod.DB_PATH)
+    args._db_path = db_path
+
+    if args.op in ("reparent", "merge"):
+        return run_structural(master, master_path, before_hash, db_path, args)
 
     if args.op == "add":
         plan = plan_add(master, args)
