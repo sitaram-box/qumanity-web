@@ -1,0 +1,64 @@
+district_id,district,survivor_id,survivor_name,retired_id,retired_name,name_differs,lgd_note
+CS.DL.1,New Delhi,CS.DL.1.2,Patel Nagar,CS.DL.1.C,Patel Nagar,,"Patel Nagar (Central, 3 villages)"
+CS.DL.1,New Delhi,CS.DL.1.3,Moti Nagar,CS.DL.1.F,Moti Nagar,,
+CS.DL.1,New Delhi,CS.DL.1.5,Rajinder Nagar,CS.DL.1.B,Rajinder Nagar,,
+CS.DL.1,New Delhi,CS.DL.1.6,New Delhi,CS.DL.1.D,New Delhi,,"New Delhi (New Delhi, 0 villages)"
+CS.DL.1,New Delhi,CS.DL.1.7,Kasturba Nagar,CS.DL.1.10,Kasturba Nagar,,
+CS.DL.1,New Delhi,CS.DL.1.9,R K Puram,CS.DL.1.E,R.K. Puram,yes,
+CS.DL.1,New Delhi,CS.DL.1.A,Greater Kailash,CS.DL.1.11,Greater Kailash,,
+CS.DL.2,North East Delhi,CS.DL.2.1,Burari,CS.DL.2.B,Burari,,"Burari (North, 11 villages)"
+CS.DL.2,North East Delhi,CS.DL.2.2,Timarpur,CS.DL.2.C,Timarpur,,
+CS.DL.2,North East Delhi,CS.DL.2.4,Rohtas Nagar,CS.DL.2.D,Rohtas Nagar,,
+CS.DL.2,North East Delhi,CS.DL.2.6,Ghonda,CS.DL.2.E,Ghonda,,
+CS.DL.2,North East Delhi,CS.DL.2.7,Babarpur,CS.DL.2.F,Babarpur,,
+CS.DL.2,North East Delhi,CS.DL.2.8,Gokalpur,CS.DL.2.10,Gokalpur,,"Gokalpur (North East, 5 villages)"
+CS.DL.2,North East Delhi,CS.DL.2.9,Mustafabad,CS.DL.2.11,Mustafabad,,
+CS.DL.2,North East Delhi,CS.DL.2.A,Karawal Nagar,CS.DL.2.12,Karawal Nagar,,"Karawal Nagar (North East, 14 villages)"
+CS.DL.3,North West Delhi,CS.DL.3.1,Narela,CS.DL.3.B,Narela,,"Narela (Outer North, 38 villages)"
+CS.DL.3,North West Delhi,CS.DL.3.2,Badli,CS.DL.3.C,Badli,,"Badli (North, 3 villages)"
+CS.DL.3,North West Delhi,CS.DL.3.3,Rithala,CS.DL.3.D,Rithala,,
+CS.DL.3,North West Delhi,CS.DL.3.4,Bawana,CS.DL.3.E,Bawana,,"Bawana (Outer North, 22 villages)"
+CS.DL.3,North West Delhi,CS.DL.3.5,Mundka,CS.DL.3.F,Mundka,,"Mundka (Outer North, 18 villages)"
+CS.DL.3,North West Delhi,CS.DL.3.6,Kirari,CS.DL.3.10,Kirari,,"Kirari (North West, 4 villages)"
+CS.DL.3,North West Delhi,CS.DL.3.7,Sultanpur Majra,CS.DL.3.11,Sultan Pur Majra,yes,
+CS.DL.3,North West Delhi,CS.DL.3.8,Nangloi Jat,CS.DL.3.12,Nangloi Jat,,"Nangloi Jat (North West, 4 villages)"
+CS.DL.3,North West Delhi,CS.DL.3.9,Mangol Puri,CS.DL.3.13,Mangol Puri,,
+CS.DL.3,North West Delhi,CS.DL.3.A,Rohini,CS.DL.3.14,Rohini,,"Rohini (North West, 5 villages)"
+CS.DL.4,West Delhi,CS.DL.4.1,Madipur,CS.DL.4.B,Madipur,,
+CS.DL.4,West Delhi,CS.DL.4.3,Hari Nagar,CS.DL.4.10,Hari Nagar,,
+CS.DL.4,West Delhi,CS.DL.4.4,Tilak Nagar,CS.DL.4.13,Tilak Nagar,,
+CS.DL.4,West Delhi,CS.DL.4.5,Janakpuri,CS.DL.4.C,Janakpuri,,"Janakpuri (West, 7 villages)"
+CS.DL.4,West Delhi,CS.DL.4.6,Vikaspuri,CS.DL.4.E,Vikaspuri,,"Vikaspuri (West, 7 villages)"
+CS.DL.4,West Delhi,CS.DL.4.7,Uttam Nagar,CS.DL.4.11,Uttam Nagar,,
+CS.DL.4,West Delhi,CS.DL.4.8,Dwarka,CS.DL.4.D,Dwarka,,"Dwarka (South West, 4 villages)"
+CS.DL.4,West Delhi,CS.DL.4.9,Matiala,CS.DL.4.F,Matiala,,"Matiala (South West, 38 villages)"
+CS.DL.4,West Delhi,CS.DL.4.A,Najafgarh,CS.DL.4.12,Najafgarh,,"Najafgarh (South West, 21 villages)"
+CS.DL.5,East Delhi,CS.DL.5.1,Jangpura,CS.DL.5.B,Jangpura,,"Jangpura (South East, 5 villages)"
+CS.DL.5,East Delhi,CS.DL.5.2,Okhla,CS.DL.5.E,Okhla,,
+CS.DL.5,East Delhi,CS.DL.5.3,Trilokpuri,CS.DL.5.11,Trilokpuri,,
+CS.DL.5,East Delhi,CS.DL.5.4,Kondli,CS.DL.5.14,Kondli,,
+CS.DL.5,East Delhi,CS.DL.5.5,Patparganj,CS.DL.5.C,Patparganj,,"Patparganj (East, 10 villages)"
+CS.DL.5,East Delhi,CS.DL.5.6,Laxmi Nagar,CS.DL.5.F,Laxmi Nagar,,
+CS.DL.5,East Delhi,CS.DL.5.7,Vishwas Nagar,CS.DL.5.12,Vishwas Nagar,,"Vishwas Nagar (East, 4 villages)"
+CS.DL.5,East Delhi,CS.DL.5.8,Krishna Nagar,CS.DL.5.D,Krishna Nagar,,
+CS.DL.5,East Delhi,CS.DL.5.9,Gandhi Nagar,CS.DL.5.10,Gandhi Nagar,,"Gandhi Nagar (East, 6 villages)"
+CS.DL.5,East Delhi,CS.DL.5.A,Shahdara,CS.DL.5.13,Shahdara,,"Shahdara (North East, 6 villages)"
+CS.DL.6,South Delhi,CS.DL.6.1,Bijwasan,CS.DL.6.B,Bijwasan,,"Bijwasan (South West, 13 villages)"
+CS.DL.6,South Delhi,CS.DL.6.2,Palam,CS.DL.6.E,Palam,,
+CS.DL.6,South Delhi,CS.DL.6.3,Mehrauli,CS.DL.6.11,Mehrauli,,"Mehrauli (South, 2 villages)"
+CS.DL.6,South Delhi,CS.DL.6.4,Chhatarpur,CS.DL.6.13,Chhatarpur,,"Chhatarpur (South, 18 villages)"
+CS.DL.6,South Delhi,CS.DL.6.5,Deoli,CS.DL.6.C,Deoli,,"Deoli (South, 5 villages)"
+CS.DL.6,South Delhi,CS.DL.6.6,Ambedkar Nagar,CS.DL.6.F,Ambedkar Nagar,,
+CS.DL.6,South Delhi,CS.DL.6.8,Kalkaji,CS.DL.6.D,Kalkaji,,"Kalkaji (South East, 11 villages)"
+CS.DL.6,South Delhi,CS.DL.6.9,Tughlakabad,CS.DL.6.10,Tughlakabad,,
+CS.DL.6,South Delhi,CS.DL.6.A,Badarpur,CS.DL.6.12,Badarpur,,"Badarpur (South East, 8 villages)"
+CS.DL.7,Chandni Chowk,CS.DL.7.1,Adarsh Nagar,CS.DL.7.B,Adarsh Nagar,,"Adarsh Nagar (North, 10 villages)"
+CS.DL.7,Chandni Chowk,CS.DL.7.2,Shalimar Bagh,CS.DL.7.E,Shalimar Bagh,,"Shalimar Bagh (Central North, 5 villages)"
+CS.DL.7,Chandni Chowk,CS.DL.7.3,Shakur Basti,CS.DL.7.11,Shakur Basti,,"Shakur Basti (Central North, 4 villages)"
+CS.DL.7,Chandni Chowk,CS.DL.7.4,Tri Nagar,CS.DL.7.14,Tri Nagar,,
+CS.DL.7,Chandni Chowk,CS.DL.7.5,Wazirpur,CS.DL.7.C,Wazirpur,,
+CS.DL.7,Chandni Chowk,CS.DL.7.6,Model Town,CS.DL.7.F,Model Town,,"Model Town (Central North, 5 villages)"
+CS.DL.7,Chandni Chowk,CS.DL.7.7,Sadar Bazar,CS.DL.7.12,Sadar Bazar,,"Sadar Bazar (Old Delhi, 0 villages)"
+CS.DL.7,Chandni Chowk,CS.DL.7.8,Chandni Chowk,CS.DL.7.D,Chandni Chowk,,"Chandni Chowk (Old Delhi, 1 villages)"
+CS.DL.7,Chandni Chowk,CS.DL.7.9,Matia Mahal,CS.DL.7.10,Matia Mahal,,
+CS.DL.7,Chandni Chowk,CS.DL.7.A,Ballimaran,CS.DL.7.13,Ballimaran,,
