@@ -6,12 +6,13 @@
 # Output: /tmp/qm_phaseB/dryrun.txt (paste it back).
 set -u
 M="$1"; DB="$2"; CSV="$3"
+source "$(dirname "$0")/qm_env.sh" --lib
+PRE=$(mktemp); qm_preflight "$M" "$DB" > "$PRE"; rc=$?; cat "$PRE"; [ $rc -eq 0 ] || exit 2
 W=/tmp/qm_phaseB; rm -rf "$W"; mkdir -p "$W"
-"${PYTHON:-python3}" -c "import sqlite3,sys; s=sqlite3.connect(sys.argv[1]); d=sqlite3.connect(sys.argv[2]); s.backup(d); d.close()" "$DB" "$W/copy.db"  # consistent copy even while the app runs
+"$PY" -c "import sqlite3,sys; s=sqlite3.connect(sys.argv[1]); d=sqlite3.connect(sys.argv[2]); s.backup(d); d.close()" "$DB" "$W/copy.db"  # consistent copy even while the app runs
 OUT="$W/dryrun.txt"
 sha() { if command -v shasum >/dev/null; then shasum -a 256 "$1"; else sha256sum "$1"; fi; }
-PY="${PYTHON:-python3}"
-{ echo "master: $M"; sha "$M"; echo "repo: $(git log --oneline -1 2>/dev/null || echo deployed image)"; echo; } > "$OUT"
+{ cat "$PRE"; echo "master: $M"; sha "$M"; echo "repo: $(git log --oneline -1 2>/dev/null || echo deployed image)"; echo; } > "$OUT"
 tail -n +2 "$CSV" | while IFS=, read -r did dname sid sname rid rname differs rest; do
   echo "== $rid '$rname' -> $sid '$sname' ($dname)" >> "$OUT"
   "$PY" scripts/edit_master_location.py merge --category Tehsil --id "$rid" --into "$sid" \

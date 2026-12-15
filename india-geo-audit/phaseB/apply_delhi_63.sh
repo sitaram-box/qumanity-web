@@ -10,16 +10,17 @@
 # Writes <output dir>/apply.txt and colony_clashes.txt (default /tmp/qm_phaseB_apply, or $OUT_DIR).
 set -u
 M="$1"; DB="$2"; WHO="$3"
+source "$(dirname "$0")/qm_env.sh" --lib
+PRE=$(mktemp); qm_preflight "$M" "$DB" > "$PRE"; rc=$?; cat "$PRE"; [ $rc -eq 0 ] || exit 2
 CSV="india-geo-audit/phaseB/delhi_tehsil_merges_63.csv"
 W="${OUT_DIR:-/tmp/qm_phaseB_apply}"; mkdir -p "$W"
 OUT="$W/apply.txt"; CL="$W/colony_clashes.txt"
-PY="${PYTHON:-python3}"
 sha() { if command -v shasum >/dev/null; then shasum -a 256 "$1"; else sha256sum "$1"; fi; }
 size_kb=$(du -k "$M" | cut -f1); free_kb=$(df -k "$(dirname "$M")" | awk 'NR==2{print $4}')
 echo "master $(du -h "$M" | cut -f1); 63 backups need ~$((size_kb*63/1024)) MB; free $((free_kb/1024)) MB"
 need=$((size_kb*64)); [ "${PRUNE_BACKUPS:-0}" = "1" ] && need=$((size_kb*3))
 if [ "$need" -gt "$free_kb" ]; then echo "STOP: not enough disk for the master backups"; exit 2; fi
-{ echo "master: $M"; sha "$M"; echo "db: $DB"; echo "repo: $(git log --oneline -1 2>/dev/null || echo deployed image)"; echo "approved by: $WHO"; echo; } > "$OUT"
+{ cat "$PRE"; echo "master: $M"; sha "$M"; echo "db: $DB"; echo "repo: $(git log --oneline -1 2>/dev/null || echo deployed image)"; echo "approved by: $WHO"; echo; } > "$OUT"
 : > "$CL"
 applied=0; skipped=0
 while IFS=, read -r did dname sid sname rid rname differs rest; do
