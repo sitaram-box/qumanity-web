@@ -7,16 +7,18 @@
 set -u
 M="$1"; DB="$2"; CSV="$3"
 W=/tmp/qm_phaseB; rm -rf "$W"; mkdir -p "$W"
-cp "$DB" "$W/copy.db"
+"${PYTHON:-python3}" -c "import sqlite3,sys; s=sqlite3.connect(sys.argv[1]); d=sqlite3.connect(sys.argv[2]); s.backup(d); d.close()" "$DB" "$W/copy.db"  # consistent copy even while the app runs
 OUT="$W/dryrun.txt"
-{ echo "master: $M"; shasum -a 256 "$M"; echo "repo: $(git log --oneline -1)"; echo; } > "$OUT"
+sha() { if command -v shasum >/dev/null; then shasum -a 256 "$1"; else sha256sum "$1"; fi; }
+PY="${PYTHON:-python3}"
+{ echo "master: $M"; sha "$M"; echo "repo: $(git log --oneline -1 2>/dev/null || echo deployed image)"; echo; } > "$OUT"
 tail -n +2 "$CSV" | while IFS=, read -r did dname sid sname rid rname differs rest; do
   echo "== $rid '$rname' -> $sid '$sname' ($dname)" >> "$OUT"
-  python3 scripts/edit_master_location.py merge --category Tehsil --id "$rid" --into "$sid" \
+  "$PY" scripts/edit_master_location.py merge --category Tehsil --id "$rid" --into "$sid" \
     --evidence "Delhi assembly seat imported twice (Step 1 dup group, district $did)" \
     --master "$M" --db-path "$W/copy.db" 2>&1 \
     | grep -E "^(Master:|Crosswalk|BLOCKER)|NOTE:|already exist|^    [A-Z]{2}\.|References .* before|outside the catalogue|left on the retired|Dry-run complete" >> "$OUT"
   echo "exit=${PIPESTATUS[0]}" >> "$OUT"
 done
-echo >> "$OUT"; shasum -a 256 "$M" >> "$OUT"   # must equal the first hash: master unchanged
+echo >> "$OUT"; sha "$M" >> "$OUT"   # must equal the first hash: master unchanged
 echo "blocked: $(grep -c '^BLOCKER' "$OUT")  clashes: $(grep -c 'already exist' "$OUT")  ok: $(grep -c '^exit=0' "$OUT")" | tee -a "$OUT"

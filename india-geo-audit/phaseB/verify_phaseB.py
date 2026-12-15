@@ -1,5 +1,5 @@
 """Read-only checks after the Phase B apply (2026-12-15). Usage, from the repo folder:
-  python3 india-geo-audit/phaseB/verify_phaseB.py <master.json> <database.db>
+  python3 india-geo-audit/phaseB/verify_phaseB.py <master.json> <database.db> [before.json]
 Prints: the crosswalk rows, that every retired id is gone from the master and resolves to its
 survivor, Tri Nagar's village count, and (when the search index exists) that the old id
 CS.DL.7.14 lands on CS.DL.7.4 with resolved_from, as /api/search and /explore use it.
@@ -49,5 +49,24 @@ try:
         print("Search index not built for this database yet (start the app once after the derived files are regenerated)")
 except Exception as e:  # report, never fail the read-only check on this
     print(f"Search lookup skipped: {e}")
+if len(sys.argv) > 3:  # --before snapshot from snapshot_phaseB_refs.py
+    snap = json.loads(Path(sys.argv[3]).read_text(encoding="utf-8"))
+    moved = wrong = 0
+    shown = 0
+    for rid, v in snap.items():
+        for uid, kind in v["users"]:
+            col = "present_location_json" if kind == "present" else "birth_location_json"
+            raw = conn.execute(f"SELECT {col} FROM users WHERE id = ?", (uid,)).fetchone()
+            now = (json.loads(raw[0]).get("tehsil") or {}).get("id") if raw and raw[0] else None
+            if now == v["survivor"]:
+                moved += 1
+                if shown < 10:
+                    print(f"  member {uid} {kind}: {rid} -> {now}")
+                    shown += 1
+            else:
+                wrong += 1
+                print(f"  NOT MOVED member {uid} {kind}: was {rid}, now {now}")
+    print(f"Member locations re-pointed: {moved} of {moved + wrong} recorded before the apply")
+    bad += wrong
 print(f"\n{len(pairs) - bad} of {len(pairs)} pairs verified" + ("" if not bad else f"; {bad} NOT OK"))
 sys.exit(1 if bad else 0)

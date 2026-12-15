@@ -17,8 +17,9 @@ PY="${PYTHON:-python3}"
 sha() { if command -v shasum >/dev/null; then shasum -a 256 "$1"; else sha256sum "$1"; fi; }
 size_kb=$(du -k "$M" | cut -f1); free_kb=$(df -k "$(dirname "$M")" | awk 'NR==2{print $4}')
 echo "master $(du -h "$M" | cut -f1); 63 backups need ~$((size_kb*63/1024)) MB; free $((free_kb/1024)) MB"
-if [ $((size_kb*64)) -gt "$free_kb" ]; then echo "STOP: not enough disk for 63 master backups"; exit 2; fi
-{ echo "master: $M"; sha "$M"; echo "db: $DB"; echo "repo: $(git log --oneline -1)"; echo "approved by: $WHO"; echo; } > "$OUT"
+need=$((size_kb*64)); [ "${PRUNE_BACKUPS:-0}" = "1" ] && need=$((size_kb*3))
+if [ "$need" -gt "$free_kb" ]; then echo "STOP: not enough disk for the master backups"; exit 2; fi
+{ echo "master: $M"; sha "$M"; echo "db: $DB"; echo "repo: $(git log --oneline -1 2>/dev/null || echo deployed image)"; echo "approved by: $WHO"; echo; } > "$OUT"
 : > "$CL"
 applied=0; skipped=0
 while IFS=, read -r did dname sid sname rid rname differs rest; do
@@ -34,6 +35,11 @@ while IFS=, read -r did dname sid sname rid rname differs rest; do
   echo "$res" >> "$OUT"; echo "exit=$code" >> "$OUT"
   echo "$res" | awk -v r="$rid" -v s="$sid" '/already exist under the survivor/{on=1;next} on && /^    [A-Z]/{print r" -> "s": "$0; next} {on=0}' >> "$CL"
   if [ $code -ne 0 ]; then echo "STOPPED at $rid (exit $code); see $OUT"; break; fi
+  if [ "${PRUNE_BACKUPS:-0}" = "1" ]; then
+    # production: one full backup is taken by hand before the run; drop the per-merge copies so 63
+    # copies of a ~120 MB master (and of the database) do not fill the volume
+    echo "$res" | awk '/^Backups: /{print $2} /^         \//{print $1}' | while read -r f; do rm -f -- "$f"; done
+  fi
   applied=$((applied+1))
 done < "$CSV"
 echo >> "$OUT"; sha "$M" >> "$OUT"
