@@ -497,8 +497,116 @@ def repoint(conn, moves: dict, parents: dict | None = None, village_parent_moves
                         n += conn.execute(f'UPDATE "{table}" SET "{col}" = ? WHERE id = ?', (new, wid)).rowcount
             done[key] = n
         else:
-            n = 0
-            for old, (new, _name) in moves.items():
-                n += conn.execute(f'UPDATE "{table}" SET "{col}" = ? WHERE "{col}" = ?', (new, old)).rowcount
-            done[key] = n
+            keys = _unique_keys(conn, table, col)
+            if not keys:
+                n = 0
+                for old, (new, _name) in moves.items():
+                    n += conn.execute(f'UPDATE "{table}" SET "{col}" = ? WHERE "{col}" = ?', (new, old)).rowcount
+                done[key] = n
+            else:
+                done[key] = _repoint_with_collisions(conn, table, col, keys, moves)
     return done
+
+
+# What to do when a retired place's row would collide with the survivor's row on a UNIQUE key
+# (owner-approved 2026-12-15, after production's Phase B dry run hit location_translations and
+# location_elements). A table with a unique key on the place column but no rule here stops the run.
+#   rank_source   location_translations: the better source wins (manual > curated > official >
+#                 machine > NULL/unknown, which ranks lowest); on a tie the survivor's row wins.
+#   sum:<cols>    counters: add the retired row's values into the survivor's row, then delete the
+#                 retired row; updated_at (if the table has it) is set to now, since the counts changed.
+#   drop_retired  the same person already holds the same role/access at the survivor: drop the copy.
+SOURCE_RANK = {"manual": 4, "curated": 3, "official": 2, "machine": 1}
+COLLISION_RULES = {
+    "location_translations": "rank_source",
+    "location_elements": "sum:fire_count,earth_count,air_count,water_count,space_count,total_users,birth_users",
+    "collective_karma": "sum:points",
+    "staff_roles": "drop_retired",
+    "temporary_location_access": "drop_retired",
+}
+
+
+def _unique_keys(conn, table: str, col: str) -> list:
+    """Every UNIQUE index / primary key of `table` that includes `col`: [(other columns, partial
+    WHERE clause or None)]. Read from the database itself, so a new unique key is never missed."""
+    out = []
+    for idx in conn.execute(f'PRAGMA index_list("{table}")').fetchall():
+        name, unique, partial = idx[1], idx[2], idx[4] if len(idx) > 4 else 0
+        if not unique:
+            continue
+        cols = [r[2] for r in conn.execute(f'PRAGMA index_info("{name}")').fetchall()]
+        if col not in cols or None in cols:
+            continue
+        where = None
+        if partial:
+            sql = conn.execute("SELECT sql FROM sqlite_master WHERE type = 'index' AND name = ?", (name,)).fetchone()[0]
+            upper = sql.upper()
+            where = sql[upper.rindex(" WHERE ") + 7:].strip()
+        out.append(([c for c in cols if c != col], where))
+    return out
+
+
+def _repoint_with_collisions(conn, table: str, col: str, keys: list, moves: dict):
+    """Re-point row by row; a row that would clash with the survivor's row follows COLLISION_RULES.
+    Returns an int (rows re-pointed) when nothing clashed, else a one-line summary."""
+    tcols = {c for c, _ in _columns(conn, table)}
+    rule = COLLISION_RULES.get(table)
+    moved = clashed = surv_kept = ret_kept = deleted = 0
+    for old, (new, _name) in moves.items():
+        for (rowid,) in conn.execute(f'SELECT rowid FROM "{table}" WHERE "{col}" = ?', (old,)).fetchall():
+            hit = None
+            for others, where in keys:
+                pred = f" AND ({where})" if where else ""
+                if where and not conn.execute(f'SELECT 1 FROM "{table}" WHERE rowid = ?{pred}', (rowid,)).fetchone():
+                    continue
+                vals = ()
+                if others:
+                    sel = ", ".join(f'"{c}"' for c in others)
+                    vals = tuple(conn.execute(f'SELECT {sel} FROM "{table}" WHERE rowid = ?', (rowid,)).fetchone())
+                cond = "".join(f' AND "{c}" IS ?' for c in others)
+                hit = conn.execute(f'SELECT rowid FROM "{table}" WHERE "{col}" = ?{cond}{pred}',
+                                   (new, *vals)).fetchone()
+                if hit:
+                    break
+            if not hit:
+                conn.execute(f'UPDATE "{table}" SET "{col}" = ? WHERE rowid = ?', (new, rowid))
+                moved += 1
+                continue
+            surv = hit[0]
+            clashed += 1
+            if rule is None:
+                raise sqlite3.IntegrityError(
+                    f"{table}: a row for {old} clashes with {new}'s row on a unique key and this table has no "
+                    "merge rule (location_history_core.COLLISION_RULES); a person must decide")
+            if rule == "rank_source":
+                r_src, s_src = conn.execute(f'SELECT (SELECT source FROM "{table}" WHERE rowid = ?), '
+                                            f'(SELECT source FROM "{table}" WHERE rowid = ?)', (rowid, surv)).fetchone()
+                if SOURCE_RANK.get(r_src, 0) > SOURCE_RANK.get(s_src, 0):
+                    conn.execute(f'DELETE FROM "{table}" WHERE rowid = ?', (surv,))
+                    conn.execute(f'UPDATE "{table}" SET "{col}" = ? WHERE rowid = ?', (new, rowid))
+                    ret_kept += 1
+                else:
+                    conn.execute(f'DELETE FROM "{table}" WHERE rowid = ?', (rowid,))
+                    surv_kept += 1
+                deleted += 1
+            elif rule.startswith("sum:"):
+                cols = [c for c in rule[4:].split(",") if c in tcols]
+                sets = ", ".join(f'"{c}" = COALESCE("{c}", 0) + COALESCE((SELECT "{c}" FROM "{table}" WHERE rowid = ?), 0)'
+                                 for c in cols)
+                if "updated_at" in tcols:
+                    sets += ", updated_at = CURRENT_TIMESTAMP"
+                conn.execute(f'UPDATE "{table}" SET {sets} WHERE rowid = ?', (*([rowid] * len(cols)), surv))
+                conn.execute(f'DELETE FROM "{table}" WHERE rowid = ?', (rowid,))
+                surv_kept += 1
+                deleted += 1
+            elif rule == "drop_retired":
+                conn.execute(f'DELETE FROM "{table}" WHERE rowid = ?', (rowid,))
+                surv_kept += 1
+                deleted += 1
+            else:
+                raise sqlite3.IntegrityError(f"{table}: unknown merge rule {rule!r}")
+    if not clashed:
+        return moved
+    how = " (counters summed into the survivor)" if rule.startswith("sum:") else ""
+    return (f"{moved} re-pointed, {clashed} clashed (survivor kept {surv_kept}, retired kept {ret_kept}, "
+            f"deleted {deleted}){how}")
