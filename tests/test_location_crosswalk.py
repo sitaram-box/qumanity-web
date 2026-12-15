@@ -340,6 +340,100 @@ code, out = run_tool("merge", "--category", "Tehsil", "--id", "NS.HR.8.3", "--in
 check("Qoins on both sides block a merge (needs a ledger transfer)", code != 0 and "ledger transfer" in out)
 check("... and both balances are untouched",
       [r[0] for r in conn.execute("SELECT balance_qoins FROM wallets WHERE owner_id IN ('NS.HR.8.3', 'NS.HR.C.1') ORDER BY owner_id")] == [5, 9])
+# ------------------------------------------------------------------ Part 5
+print("\nPart 5: village reparent (id unchanged), e.g. Panipat Rural -> Matlauda")
+pm = {"name": "Earth", "id": "O", "Continents": [{"name": "Asia", "id": "O_AS", "Countries": [{
+    "name": "India", "id": "O_AS_IND", "Zones": [{"name": "Northern Subcontinent", "id": "IND/NS", "States": [{
+        "name": "Haryana", "id": "NS.HR", "Districts": [
+            {"name": "Panipat", "id": "NS.HR.I", "tehsils": [
+                {"name": "Panipat", "id": "NS.HR.I.1", "villages": [{"id": "NS.HR.I.1.1", "name": "Jatol"}]},
+                {"name": "Panipat Rural", "id": "NS.HR.I.2", "villages": [
+                    {"id": "NS.HR.3.6.2", "name": "Ahmadpur Majra"}, {"id": "NS.HR.3.6.3", "name": "Ali Asgharpur"},
+                    {"id": "NS.HR.3.6.22", "name": "Jatol"}]},
+                {"name": "Matlauda", "id": "NS.HR.I.5", "villages": []}]},
+            {"name": "Karnal", "id": "NS.HR.3", "tehsils": [{"name": "Karnal", "id": "NS.HR.3.1", "villages": []}]},
+        ]}]}]}]}]}
+pm_path = tmpdir / "panipat_master.json"
+pm_path.write_text(json.dumps(pm), encoding="utf-8")
+for vid, t, n in (("NS.HR.3.6.2", "NS.HR.I.2", "Ahmadpur Majra"), ("NS.HR.3.6.3", "NS.HR.I.2", "Ali Asgharpur"),
+                  ("NS.HR.3.6.22", "NS.HR.I.2", "Jatol")):
+    conn.execute("INSERT OR REPLACE INTO india_villages (id, tehsil_id, name) VALUES (?, ?, ?)", (vid, t, n))
+PCHAIN = {"continent": {"id": "O_AS", "name": "Asia"}, "country": {"id": "O_AS_IND", "name": "India"},
+          "zone": {"id": "IND/NS", "name": "Northern Subcontinent"}, "state": {"id": "NS.HR", "name": "Haryana"},
+          "district": {"id": "NS.HR.I", "name": "Panipat"}, "tehsil": {"id": "NS.HR.I.2", "name": "Panipat Rural"},
+          "village": {"id": "NS.HR.3.6.2", "name": "Ahmadpur Majra"}}
+NEIGHBOUR = {**PCHAIN, "village": {"id": "NS.HR.3.6.3", "name": "Ali Asgharpur"}}
+pu = conn.execute("INSERT INTO users (name, gender, dob, tob, present_location_json, birth_location_json, is_demo, is_removed) "
+                  "VALUES ('Panipat Member', 'male', '1990-01-01', '06:00', ?, '{}', 0, 0)", (json.dumps(PCHAIN),)).lastrowid
+nu = conn.execute("INSERT INTO users (name, gender, dob, tob, present_location_json, birth_location_json, is_demo, is_removed) "
+                  "VALUES ('Neighbour', 'male', '1990-01-01', '06:00', ?, '{}', 0, 0)", (json.dumps(NEIGHBOUR),)).lastrowid
+conn.commit()
+VARGS = ("reparent", "--category", "Village", "--id", "NS.HR.3.6.2", "--parent", "NS.HR.I.5",
+         "--evidence", "LGD village 59425, subdistrict Matlauda 6412", "--master", str(pm_path), "--db-path", _DB_PATH)
+code, out = run_tool(*VARGS)
+print("    --- dry run output ---\n    " + out.strip().replace("\n", "\n    "))
+check("village dry run exits 0, says id unchanged and no crosswalk row",
+      code == 0 and "village id unchanged" in out and "Crosswalk row: none" in out)
+check("village dry run reports the member and the india_villages row it would change",
+      "users.present_location_json=1" in out and "india_villages.tehsil_id=1" in out)
+check("village dry run changes nothing", json.loads(pm_path.read_text()) == pm and
+      conn.execute("SELECT tehsil_id FROM india_villages WHERE id = 'NS.HR.3.6.2'").fetchone()[0] == "NS.HR.I.2")
+code, out = run_tool(*VARGS, "--new-id", "NS.HR.I.5.1")
+check("a new id for a village is refused", code != 0 and "keeps its id" in out)
+code, out = run_tool("reparent", "--category", "Village", "--id", "NS.HR.3.6.22", "--parent", "NS.HR.I.1",
+                     "--evidence", "test", "--master", str(pm_path), "--db-path", _DB_PATH)
+check("same-name village already under the target tehsil is refused (merge or separate first)",
+      code != 0 and "already exists under" in out)
+code, out = run_tool(*VARGS, "--approved-by", "owner (test)", "--apply")
+print("    --- apply output ---\n    " + out.strip().replace("\n", "\n    "))
+check("village apply exits 0", code == 0)
+pm2 = json.loads(pm_path.read_text())
+pt = {t["id"]: t for t in pm2["Continents"][0]["Countries"][0]["Zones"][0]["States"][0]["Districts"][0]["tehsils"]}
+check("master: NS.HR.3.6.2 now under Matlauda NS.HR.I.5, same id and name",
+      pt["NS.HR.I.5"]["villages"] == [{"id": "NS.HR.3.6.2", "name": "Ahmadpur Majra"}])
+check("master: Panipat Rural keeps its other villages",
+      [v["id"] for v in pt["NS.HR.I.2"]["villages"]] == ["NS.HR.3.6.3", "NS.HR.3.6.22"])
+check("india_villages: parent changed, id unchanged",
+      conn.execute("SELECT tehsil_id FROM india_villages WHERE id = 'NS.HR.3.6.2'").fetchone()[0] == "NS.HR.I.5")
+pres = json.loads(conn.execute("SELECT present_location_json FROM users WHERE id = ?", (pu,)).fetchone()[0])
+check("member's location: tehsil Matlauda NS.HR.I.5, district Panipat, village id unchanged",
+      pres["tehsil"] == {"id": "NS.HR.I.5", "name": "Matlauda"} and pres["district"]["id"] == "NS.HR.I"
+      and pres["village"]["id"] == "NS.HR.3.6.2")
+check("neighbour in another village of the same tehsil untouched",
+      json.loads(conn.execute("SELECT present_location_json FROM users WHERE id = ?", (nu,)).fetchone()[0]) == NEIGHBOUR)
+check("no crosswalk row for a moved village", not lhc.is_retired(conn, "NS.HR.3.6.2"))
+code, out = run_tool("reparent", "--category", "Village", "--id", "NS.HR.3.6.2", "--parent", "NS.HR.3.1",
+                     "--evidence", "test (cross-district)", "--approved-by", "owner (test)",
+                     "--master", str(pm_path), "--db-path", _DB_PATH, "--apply")
+pres = json.loads(conn.execute("SELECT present_location_json FROM users WHERE id = ?", (pu,)).fetchone()[0])
+check("cross-district village move also updates the member's district",
+      code == 0 and pres["tehsil"]["id"] == "NS.HR.3.1" and pres["district"] == {"id": "NS.HR.3", "name": "Karnal"})
+# The owner's case: Ali Asgharpur NS.HR.3.6.3 -> Panipat NS.HR.I.1, then search and coverage must
+# show it under Panipat, not Panipat Rural (the tool rebuilds the index itself after --apply).
+rebuild_index(ROOT / "static" / "data" / "subcontinent_districts.json")
+c4 = dbmod.get_db(); search_core.attach(c4)
+before_chain = search_core.chain_for(c4, "NS.HR.3.6.3"); c4.close()
+check("before: the index puts Ali Asgharpur under Panipat Rural NS.HR.I.2",
+      before_chain and before_chain["chain"]["tehsil"]["id"] == "NS.HR.I.2")
+code, out = run_tool("reparent", "--category", "Village", "--id", "NS.HR.3.6.3", "--parent", "NS.HR.I.1",
+                     "--evidence", "LGD village 59450, subdistrict Panipat 375", "--approved-by", "owner (test)",
+                     "--master", str(pm_path), "--db-path", _DB_PATH, "--apply")
+print("    --- apply output ---\n    " + out.strip().replace("\n", "\n    "))
+check("apply rebuilt the search index", code == 0 and "search index rebuilt" in out)
+search_core._clear_caches()
+c4 = dbmod.get_db(); search_core.attach(c4)
+after_chain = search_core.chain_for(c4, "NS.HR.3.6.3"); c4.close()
+check("index: Ali Asgharpur NS.HR.3.6.3 now under Panipat NS.HR.I.1",
+      after_chain and after_chain["chain"]["tehsil"]["id"] == "NS.HR.I.1")
+appmod._RATE_LIMIT_HITS.clear()
+res = client.get("/api/search", query_string={"q": "Ali Asgharpur", "level": "village"})
+items = [i for g in (res.get_json() or {}).get("groups", []) for i in g.get("items", [])]
+hit = next((i for i in items if i.get("id") == "NS.HR.3.6.3"), None)
+print(f"    /api/search hit: {hit and hit.get('context')!r}")
+check("/api/search finds NS.HR.3.6.3 with Panipat (not Panipat Rural) in its context",
+      hit is not None and "Panipat Rural" not in (hit.get("context") or "") and "Panipat" in (hit.get("context") or ""))
+check("staff coverage: tehsil NS.HR.I.1 covers it, NS.HR.I.2 no longer does",
+      staff_core.location_covers("NS.HR.I.1", "NS.HR.3.6.3") and not staff_core.location_covers("NS.HR.I.2", "NS.HR.3.6.3"))
 conn.close()
 
 print()

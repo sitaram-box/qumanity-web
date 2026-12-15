@@ -380,6 +380,64 @@ def _repoint_chain(loc, moves: dict, parents: dict):
     return loc, changed
 
 
+def _reparent_village_chain(loc, village_id: str, tehsil: tuple, district: tuple):
+    """Village keeps its id; only the tehsil/district nodes above it change. tehsil/district are
+    (id, name). Returns (loc, changed)."""
+    changed = False
+    if isinstance(loc, list):
+        if not any(isinstance(n, dict) and n.get("level") == "village" and n.get("id") == village_id for n in loc):
+            return loc, False
+        for n in loc:
+            if isinstance(n, dict) and n.get("level") in ("tehsil", "district"):
+                want = tehsil if n["level"] == "tehsil" else district
+                if (n.get("id"), n.get("name")) != want:
+                    n["id"], n["name"] = want
+                    changed = True
+        return loc, changed
+    if not isinstance(loc, dict):
+        return loc, False
+    village = loc.get("village")
+    if not (isinstance(village, dict) and village.get("id") == village_id):
+        return loc, False
+    for level, want in (("tehsil", tehsil), ("district", district)):
+        node = loc.get(level) if isinstance(loc.get(level), dict) else {}
+        if (node.get("id"), node.get("name")) != want:
+            loc[level] = {**node, "id": want[0], "name": want[1]}
+            changed = True
+    return loc, changed
+
+
+def repoint_village_parent(conn, village_id: str, tehsil: tuple, district: tuple) -> dict:
+    """A village moves to another tehsil with its id UNCHANGED (no crosswalk row: nothing is
+    retired). Inside the caller's transaction, never commits: india_villages.tehsil_id follows,
+    and every catalogued chain whose village node is this village gets the new tehsil/district
+    nodes. Plain id columns hold the village id, which does not change, so they are untouched."""
+    done = {}
+    tables = set(_tables(conn))
+    for table, col, how in REFERENCE_CATALOGUE:
+        if table not in tables or col not in {c for c, _ in _columns(conn, table)}:
+            continue
+        key = f"{table}.{col}"
+        if how == "parent":
+            done[key] = conn.execute(f'UPDATE "{table}" SET "{col}" = ? WHERE id = ? AND "{col}" != ?',
+                                     (tehsil[0], village_id, tehsil[0])).rowcount
+        elif how == "chain":
+            n = 0
+            for rowid, raw in conn.execute(f'SELECT rowid, "{col}" FROM "{table}" WHERE "{col}" LIKE ?',
+                                           ("%" + village_id + "%",)).fetchall():
+                try:
+                    loc = json.loads(raw)
+                except (TypeError, ValueError):
+                    continue
+                loc, changed = _reparent_village_chain(loc, village_id, tehsil, district)
+                if changed:
+                    conn.execute(f'UPDATE "{table}" SET "{col}" = ? WHERE rowid = ?',
+                                 (json.dumps(loc, ensure_ascii=False), rowid))
+                    n += 1
+            done[key] = n
+    return done
+
+
 def repoint(conn, moves: dict, parents: dict | None = None, village_parent_moves: dict | None = None) -> dict:
     """Re-point every catalogued reference inside the caller's transaction. Never commits.
     moves: old_id -> (new_id, new_name); parents: new tehsil id -> (district id, name) for moved

@@ -36,6 +36,10 @@ OPERATIONS:
              geography_core relies on), its old id is retired into location_id_history first, and
              its villages keep their own ids. Every catalogued reference is re-pointed in the same
              database transaction (members' saved locations get the new tehsil AND district).
+             (2026-12-15) reparent --category Village moves ONE village to another tehsil with its
+             id UNCHANGED (no --new-id, no crosswalk row: nothing is retired). The master record,
+             india_villages.tehsil_id and every saved location whose village is this one follow;
+             refused if a village of the same name already sits under the new tehsil.
   merge    -- (same date) retire ONE Tehsil or Village into a surviving record of the same level.
              A merged tehsil's villages move under the survivor with their ids unchanged; a merged
              village's row is removed and its id resolves to the survivor through the crosswalk.
@@ -52,6 +56,8 @@ Usage:
     python3 scripts/edit_master_location.py remove --category village --id CS.DL.3.4.99 [--master PATH] [--apply]
     python3 scripts/edit_master_location.py reparent --category Tehsil --id NS.HR.8.5 --parent NS.HR.C --new-id NS.HR.C.3 \
         --evidence "LGD subdistrict 408 (Jhajjar 64)" [--approved-by NAME --apply]
+    python3 scripts/edit_master_location.py reparent --category Village --id NS.HR.3.6.3 --parent NS.HR.I.1 \
+        --evidence "LGD village 59450, subdistrict Panipat 375" [--approved-by NAME --apply]
     python3 scripts/edit_master_location.py merge --category Tehsil --id CS.DL.7.14 --into CS.DL.7.4 \
         --evidence "same assembly seat imported twice" [--approved-by NAME --apply]
 
@@ -66,6 +72,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import re
 import shutil
 import sqlite3
@@ -354,9 +361,41 @@ def _master_ids(master: dict) -> set:
     return ids
 
 
+def plan_reparent_village(master: dict, args, db_path: Path) -> dict:
+    """A village moves to another tehsil with its id UNCHANGED (village ids do not encode their
+    parent: india_villages.tehsil_id is the link). Nothing is retired, so no crosswalk row."""
+    record, old_parent, old_siblings, _ = find_record(master, "Village", args.id)
+    if record is None:
+        return {"ok": False, "reason": f"village {args.id!r} not found"}
+    if args.new_id and args.new_id != args.id:
+        return {"ok": False, "reason": "a village keeps its id when it moves; leave out --new-id"}
+    new_parent, new_district, _, _ = find_record(master, "Tehsil", args.parent)
+    if new_parent is None:
+        return {"ok": False, "reason": f"new parent tehsil {args.parent!r} not found"}
+    if old_parent["id"] == new_parent["id"]:
+        return {"ok": False, "reason": f"{args.id!r} is already under {args.parent!r}"}
+    row = _crosswalk_row(db_path, args.id)
+    if row:
+        return {"ok": False, "reason": f"{args.id!r} is in location_id_history "
+                                        f"(-> {row['surviving_id']!r}, {row['approval_status']})"}
+    loose = lambda n: re.sub(r"[^0-9a-z]", "", audit.normalize_name(n or ""))  # noqa: E731
+    same = [v["id"] for v in new_parent.get("villages") or [] if loose(v.get("name")) == loose(record.get("name"))]
+    if same:
+        return {"ok": False, "reason": f"a village named {record['name']!r} already exists under {args.parent!r} "
+                                        f"({', '.join(same)}); decide merge or separate first"}
+    _, old_district, _, _ = find_record(master, "Tehsil", old_parent["id"])
+    return {"ok": True, "op": "reparent", "category": "Village", "record": record, "old_parent": old_parent,
+            "old_district": old_district, "old_siblings": old_siblings, "new_parent": new_parent,
+            "new_district": new_district, "moved": record, "crosswalk": [], "ids": [args.id],
+            "tehsil": (new_parent["id"], new_parent["name"]),
+            "district": (new_district["id"], new_district["name"])}
+
+
 def plan_reparent(master: dict, args, db_path: Path) -> dict:
+    if args.category == "Village":
+        return plan_reparent_village(master, args, db_path)
     if args.category != "Tehsil":
-        return {"ok": False, "reason": "reparent supports Tehsil only (District/State moves come with Phase D)"}
+        return {"ok": False, "reason": "reparent supports Tehsil and Village (District/State moves come with Phase D)"}
     record, old_parent, old_siblings, _ = find_record(master, "Tehsil", args.id)
     if record is None:
         return {"ok": False, "reason": f"tehsil {args.id!r} not found"}
@@ -436,7 +475,8 @@ def plan_merge(master: dict, args, db_path: Path) -> dict:
 def apply_structural(master: dict, plan: dict) -> None:
     if plan["op"] == "reparent":
         plan["old_siblings"].remove(plan["record"])
-        plan["new_parent"].setdefault("tehsils", []).append(plan["moved"])
+        key = "villages" if plan["category"] == "Village" else "tehsils"
+        plan["new_parent"].setdefault(key, []).append(plan["moved"])
     elif plan["op"] == "merge":
         if plan["category"] == "Tehsil":
             plan["survivor"].setdefault("villages", []).extend(plan["moving_children"])
@@ -466,7 +506,10 @@ def db_phase(db_path: Path, plan: dict, args, *, apply: bool) -> dict:
                 approval_status="approved", approved_by=args.approved_by or "(dry run)",
                 surviving_category=row["category"])
             report["crosswalk_ids"].append(rid)
-        report["repointed"] = lhc.repoint(conn, plan["moves"], plan["parents"], plan["village_parent_moves"])
+        if plan["op"] == "reparent" and plan["category"] == "Village":
+            report["repointed"] = lhc.repoint_village_parent(conn, plan["ids"][0], plan["tehsil"], plan["district"])
+        else:
+            report["repointed"] = lhc.repoint(conn, plan["moves"], plan["parents"], plan["village_parent_moves"])
         if plan["op"] == "merge" and plan["category"] == "Village":
             n = conn.execute("DELETE FROM india_villages WHERE id = ?", (plan["ids"][0],)).rowcount \
                 if conn.execute("SELECT 1 FROM sqlite_master WHERE name = 'india_villages'").fetchone() else 0
@@ -476,8 +519,8 @@ def db_phase(db_path: Path, plan: dict, args, *, apply: bool) -> dict:
         # after: the retired ids must have no catalogued, re-pointable reference left
         left = {}
         for (t, c, how), v in lhc.count_references(conn, ids).items():
-            if how in ("missing", "keep", "self"):
-                continue
+            if how in ("missing", "keep", "self") or plan["category"] == "Village" and plan["op"] == "reparent":
+                continue  # a moved village keeps its id: its references stay on purpose
             if sum(v.values()):
                 left[f"{t}.{c}"] = sum(v.values())
         report["left_after"] = left
@@ -492,6 +535,33 @@ def db_phase(db_path: Path, plan: dict, args, *, apply: bool) -> dict:
     else:
         report["_conn"] = conn
     return report
+
+
+def _rebuild_search_index(db_path: Path) -> str:
+    """After a village moves, the search index (and staff coverage, which reads the chain from it)
+    must show the new parent. Its staleness signature only notices india_villages rows being added
+    or removed, not a parent change, so the tool rebuilds the index file next to this database
+    itself. Tehsil moves are different: their parent comes from the derived JSON files, which
+    must be regenerated first (the index then rebuilds on its own when their digest changes)."""
+    index_file = db_path.with_name(db_path.stem + ".search.db")
+    if not index_file.exists():
+        return f"no search index at {index_file}; the app builds one on its next start"
+    old = os.environ.get("QM_SEARCH_INDEX_PATH")
+    os.environ["QM_SEARCH_INDEX_PATH"] = str(index_file)
+    try:
+        import search_core
+        conn = sqlite3.connect(str(db_path))
+        conn.row_factory = sqlite3.Row
+        try:
+            n = search_core.build_index(conn)
+        finally:
+            conn.close()
+    finally:
+        if old is None:
+            os.environ.pop("QM_SEARCH_INDEX_PATH", None)
+        else:
+            os.environ["QM_SEARCH_INDEX_PATH"] = old
+    return f"search index rebuilt ({n} places) at {index_file}"
 
 
 def _backup_db(db_path: Path) -> Path:
@@ -511,7 +581,13 @@ def run_structural(master: dict, master_path: Path, before_hash: str, db_path: P
     if not plan["ok"]:
         print(f"BLOCKER: {plan['reason']}\n\nNo file was modified.")
         return 1
-    if plan["op"] == "reparent":
+    if plan["op"] == "reparent" and plan["category"] == "Village":
+        print(f"Master: move village {args.id!r} {plan['record']['name']!r} from tehsil {plan['old_parent']['id']} "
+              f"{plan['old_parent']['name']!r} (district {plan['old_district']['id']}) to {plan['new_parent']['id']} "
+              f"{plan['new_parent']['name']!r} (district {plan['new_district']['id']}); village id unchanged")
+        print("Crosswalk row: none (no id is retired)")
+        print("Search index: rebuilt by the tool right after --apply (not in a dry run)")
+    elif plan["op"] == "reparent":
         print(f"Master: move tehsil {args.id!r} {plan['record']['name']!r} from district "
               f"{plan['old_parent']['id']} {plan['old_parent']['name']!r} to {plan['new_parent']['id']} "
               f"{plan['new_parent']['name']!r} as {args.new_id!r}; its {len(plan['record'].get('villages') or [])} "
@@ -583,10 +659,15 @@ def run_structural(master: dict, master_path: Path, before_hash: str, db_path: P
         f.write(json.dumps(master, ensure_ascii=False))
     with open(tmp_path, encoding="utf-8") as f:
         reparsed = json.load(f)
-    gone, _, _, _ = find_record(reparsed, plan["category"], args.id)
-    target = args.new_id if plan["op"] == "reparent" else args.into
-    there, _, _, _ = find_record(reparsed, plan["category"], target)
-    if gone is not None or there is None:
+    if plan["op"] == "reparent" and plan["category"] == "Village":
+        rec, par, _, _ = find_record(reparsed, "Village", args.id)
+        bad = rec is None or par["id"] != plan["new_parent"]["id"]
+    else:
+        gone, _, _, _ = find_record(reparsed, plan["category"], args.id)
+        target = args.new_id if plan["op"] == "reparent" else args.into
+        there, _, _, _ = find_record(reparsed, plan["category"], target)
+        bad = gone is not None or there is None
+    if bad:
         tmp_path.unlink(missing_ok=True)
         print("BLOCKER: re-parsed master does not show the change -- nothing written.", file=sys.stderr)
         return 2
@@ -607,6 +688,13 @@ def run_structural(master: dict, master_path: Path, before_hash: str, db_path: P
         return 2
     print(f"Applied. SHA-256 after: {sha256_of(master_path)}")
     print("  Re-pointed: " + (", ".join(f"{k}={v}" for k, v in report["repointed"].items() if v) or "nothing"))
+    if plan["op"] == "reparent" and plan["category"] == "Village":
+        try:
+            print("  " + _rebuild_search_index(db_path))
+        except Exception as exc:  # the move itself is done; say so plainly
+            print(f"WARNING: the village moved, but the search index rebuild failed ({exc}); "
+                  "restart the app or run search_core.build_index() before relying on search/coverage")
+        return 0
     print("NOTE: regenerate static/data/subcontinent_districts.json and india_districts_tehsils.json "
           "and rebuild the search index next; this tool does not do that automatically.")
     return 0
@@ -639,8 +727,8 @@ def main() -> int:
     ap.add_argument("--approved-by", help="reparent/merge: who approved it (required with --apply)")
     ap.add_argument("--apply", action="store_true", help="Write the change. Without this, dry-run only.")
     args = ap.parse_args()
-    if args.op == "reparent" and not (args.parent and args.new_id):
-        print("BLOCKER: reparent needs --parent and --new-id", file=sys.stderr)
+    if args.op == "reparent" and not (args.parent and (args.new_id or args.category == "Village")):
+        print("BLOCKER: reparent needs --parent, and --new-id for a Tehsil", file=sys.stderr)
         return 2
     if args.op == "merge" and not args.into:
         print("BLOCKER: merge needs --into", file=sys.stderr)
