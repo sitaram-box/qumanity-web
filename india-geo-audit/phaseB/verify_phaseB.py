@@ -1,0 +1,53 @@
+"""Read-only checks after the Phase B apply (2026-12-15). Usage, from the repo folder:
+  python3 india-geo-audit/phaseB/verify_phaseB.py <master.json> <database.db>
+Prints: the crosswalk rows, that every retired id is gone from the master and resolves to its
+survivor, Tri Nagar's village count, and (when the search index exists) that the old id
+CS.DL.7.14 lands on CS.DL.7.4 with resolved_from, as /api/search and /explore use it.
+"""
+import csv
+import json
+import os
+import sqlite3
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+master_path, db_path = Path(sys.argv[1]).expanduser(), Path(sys.argv[2]).expanduser()
+os.environ.setdefault("QM_DB_PATH", str(db_path))
+import location_history_core as lhc  # noqa: E402
+
+pairs = list(csv.DictReader(open(ROOT / "india-geo-audit/phaseB/delhi_tehsil_merges_63.csv", encoding="utf-8")))
+m = json.loads(master_path.read_text(encoding="utf-8"))
+india = next(c for a in m["Continents"] if a["name"] == "Asia" for c in a["Countries"] if c["name"] == "India")
+teh = {t["id"]: t for z in india["Zones"] for s in z["States"] for d in s.get("Districts") or [] for t in d.get("tehsils") or []}
+conn = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
+conn.row_factory = sqlite3.Row
+rows = {r["retired_id"]: r for r in conn.execute(
+    "SELECT retired_id, surviving_id, historical_name, approval_status, reference_update_status, approved_by "
+    "FROM location_id_history WHERE retired_id LIKE 'CS.DL.%' ORDER BY id")}
+print(f"Crosswalk rows for Delhi: {len(rows)}")
+bad = 0
+for p in pairs:
+    r = rows.get(p["retired_id"])
+    ok = (r is not None and r["surviving_id"] == p["survivor_id"] and r["approval_status"] == "approved"
+          and r["reference_update_status"] == "complete" and p["retired_id"] not in teh and p["survivor_id"] in teh
+          and lhc.resolve(conn, p["retired_id"]) == p["survivor_id"])
+    bad += not ok
+    print(f"  {'OK ' if ok else 'BAD'} {p['retired_id']} -> {r['surviving_id'] if r else '(no row)'} "
+          f"{p['retired_name']!r} [{r['approval_status'] if r else '-'}/{r['reference_update_status'] if r else '-'}] "
+          f"gone from master: {p['retired_id'] not in teh}")
+t = teh.get("CS.DL.7.4")
+print(f"CS.DL.7.4 Tri Nagar villages: {len(t.get('villages') or []) if t else 'NOT FOUND'}; CS.DL.7.14 in master: {'CS.DL.7.14' in teh}")
+try:
+    import search_core
+    c2 = sqlite3.connect(str(db_path)); c2.row_factory = sqlite3.Row
+    if search_core.attach(c2):
+        p = search_core.place_by_id(c2, "CS.DL.7.14")
+        print(f"Search/Explore lookup of CS.DL.7.14: id={p and p.get('id')} resolved_from={p and p.get('resolved_from')} name={p and p.get('name')}")
+    else:
+        print("Search index not built for this database yet (start the app once after the derived files are regenerated)")
+except Exception as e:  # report, never fail the read-only check on this
+    print(f"Search lookup skipped: {e}")
+print(f"\n{len(pairs) - bad} of {len(pairs)} pairs verified" + ("" if not bad else f"; {bad} NOT OK"))
+sys.exit(1 if bad else 0)
