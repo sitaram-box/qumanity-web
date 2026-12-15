@@ -37,6 +37,24 @@ for p in pairs:
     print(f"  {'OK ' if ok else 'BAD'} {p['retired_id']} -> {r['surviving_id'] if r else '(no row)'} "
           f"{p['retired_name']!r} [{r['approval_status'] if r else '-'}/{r['reference_update_status'] if r else '-'}] "
           f"gone from master: {p['retired_id'] not in teh}")
+# Live-DB sweep, run AFTER the apply on the real database (not the snapshot): nothing re-pointable
+# may still name a retired id, e.g. a sign-up that picked a retired tehsil after its pair ran.
+retired = [p["retired_id"] for p in pairs if p["retired_id"] in rows]
+left, kept = {}, {}
+for (tb, col, how), v in lhc.count_references(conn, retired).items():
+    if how in ("missing", "self"):
+        continue
+    for i, n in v.items():
+        if n:
+            (kept if how == "keep" else left).setdefault(f"{tb}.{col}", {})[i] = n
+unlisted = {f"{tb}.{col}": v for (tb, col), v in lhc.sweep_unlisted(conn, retired).items()}
+print(f"\nLive DB sweep over {len(retired)} retired ids:")
+print(f"  catalogued references left on a retired id: {left or 0}")
+print(f"  columns outside the catalogue holding a retired id: {unlisted or 'none'}")
+print(f"  kept on purpose (history/permanent addresses, resolved through the crosswalk): {kept or 'none'}")
+if left or unlisted:
+    bad += 1
+    print("  NOT CLEAN: run india-geo-audit/phaseB/repoint_leftovers.py (dry run, then --apply) and verify again")
 t = teh.get("CS.DL.7.4")
 print(f"CS.DL.7.4 Tri Nagar villages: {len(t.get('villages') or []) if t else 'NOT FOUND'}; CS.DL.7.14 in master: {'CS.DL.7.14' in teh}")
 try:
