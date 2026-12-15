@@ -1,0 +1,152 @@
+step,op,category,id,name,parent,new_id,into,evidence,reason
+1,add,District,NS.HR.10,Hansi,NS.HR,,,"LGD district Hansi (sub-districts Hansi 396, Narnaund 395, Bass 6408, Kheri Jalab St 6419)",real revenue district missing from master
+1,add,Tehsil,NS.HR.I.5,Matlauda,NS.HR.I,,,LGD sub-district Matlauda 6412 (Panipat),real sub-district missing; receives 26 villages in this phase
+2,reparent,Tehsil,NS.HR.5.9,Bawani Khera,NS.HR.L,NS.HR.L.6,,LGD sub-district Bawani Khera 397 in district Bhiwani 59 (Census 2011 397),tehsil filed under the wrong district; real district Bhiwani
+2,reparent,Tehsil,NS.HR.6.4,Ratia,NS.HR.B,NS.HR.B.6,,LGD sub-district Ratia 386 in district Fatehabad 61 (Census 2011 386),tehsil filed under the wrong district; real district Fatehabad
+2,reparent,Tehsil,NS.HR.6.2,Tohana,NS.HR.B,NS.HR.B.7,,LGD sub-district Tohana 387 in district Fatehabad 61 (Census 2011 387),tehsil filed under the wrong district; real district Fatehabad
+2,reparent,Tehsil,NS.HR.5.5,Hansi,NS.HR.10,NS.HR.10.2,,LGD sub-district Hansi 396 in district Hansi 792 (Census 2011 396),tehsil filed under the wrong district; real district Hansi
+2,reparent,Tehsil,NS.HR.5.4,Narnaund,NS.HR.10,NS.HR.10.4,,LGD sub-district Narnaund 395 in district Hansi 792 (Census 2011 395),tehsil filed under the wrong district; real district Hansi
+2,reparent,Tehsil,NS.HR.8.6,Badli,NS.HR.C,NS.HR.C.2,,LGD sub-district Badli 6444 in district Jhajjar 64 (Census 2011 0),tehsil filed under the wrong district; real district Jhajjar
+2,reparent,Tehsil,NS.HR.8.5,Bahadurgarh,NS.HR.C,NS.HR.C.3,,LGD sub-district Bahadurgarh 408 in district Jhajjar 64 (Census 2011 408),tehsil filed under the wrong district; real district Jhajjar
+2,reparent,Tehsil,NS.HR.8.8,Beri,NS.HR.C,NS.HR.C.4,,LGD sub-district Beri 407 in district Jhajjar 64 (Census 2011 407),tehsil filed under the wrong district; real district Jhajjar
+2,reparent,Tehsil,NS.HR.8.A,Matenhail,NS.HR.C,NS.HR.C.5,,LGD sub-district Matenhail 410 in district Jhajjar 64 (Census 2011 410),tehsil filed under the wrong district; real district Jhajjar
+2,reparent,Tehsil,NS.HR.4.7,Julana,NS.HR.D,NS.HR.D.3,,LGD sub-district Julana 384 in district Jind 65 (Census 2011 384),tehsil filed under the wrong district; real district Jind
+2,reparent,Tehsil,NS.HR.6.1,Narwana,NS.HR.D,NS.HR.D.4,,LGD sub-district Narwana 382 in district Jind 65 (Census 2011 382),tehsil filed under the wrong district; real district Jind
+2,reparent,Tehsil,NS.HR.4.8,Safidon,NS.HR.D,NS.HR.D.6,,LGD sub-district Safidon 385 in district Jind 65 (Census 2011 385),tehsil filed under the wrong district; real district Jind
+2,reparent,Tehsil,NS.HR.5.1,Uchana Kalan,NS.HR.D,NS.HR.D.7,,LGD sub-district Uchana 6413 in district Jind 65 (Census 2011 0),tehsil filed under the wrong district; real district Jind
+2,reparent,Tehsil,NS.HR.2.6,Guhla,NS.HR.E,NS.HR.E.4,,LGD sub-district Guhla 367 in district Kaithal 66 (Census 2011 367),tehsil filed under the wrong district; real district Kaithal
+2,reparent,Tehsil,NS.HR.2.7,Kalayat,NS.HR.E,NS.HR.E.5,,LGD sub-district Kalayat 6446 in district Kaithal 66 (Census 2011 0),tehsil filed under the wrong district; real district Kaithal
+2,reparent,Tehsil,NS.HR.2.9,Pundri,NS.HR.E,NS.HR.E.3,,LGD sub-district Fatehpur Pundri 369 in district Kaithal 66 (Census 2011 369),tehsil filed under the wrong district; real district Kaithal
+2,reparent,Tehsil,NS.HR.9.8,Ferozepur Jhirka,NS.HR.F,NS.HR.F.2,,LGD sub-district Ferozepur Jhirka 423 in district Nuh 604 (Census 2011 423),tehsil filed under the wrong district; real district Nuh
+2,reparent,Tehsil,NS.HR.9.9,Punahana,NS.HR.F,NS.HR.F.5,,LGD sub-district Punahana 424 in district Nuh 604 (Census 2011 424),tehsil filed under the wrong district; real district Nuh
+2,reparent,Tehsil,NS.HR.9.C,Taoru,NS.HR.F,NS.HR.F.6,,LGD sub-district Taoru 421 in district Nuh 604 (Census 2011 421),tehsil filed under the wrong district; real district Nuh
+2,reparent,Tehsil,NS.HR.A.1,Hathin,NS.HR.G,NS.HR.G.4,,LGD sub-district Hathin 428 in district Palwal 619 (Census 2011 428),tehsil filed under the wrong district; real district Palwal
+2,reparent,Tehsil,NS.HR.A.2,Hodal,NS.HR.G,NS.HR.G.5,,LGD sub-district Hodal 429 in district Palwal 619 (Census 2011 429),tehsil filed under the wrong district; real district Palwal
+2,reparent,Tehsil,NS.HR.1.1,Kalka,NS.HR.H,NS.HR.H.3,,LGD sub-district Kalka 356 in district Panchkula 70 (Census 2011 356),tehsil filed under the wrong district; real district Panchkula
+2,reparent,Tehsil,NS.HR.3.8,Israna,NS.HR.I,NS.HR.I.4,,LGD sub-district Israna 376 in district Panipat 71 (Census 2011 376),tehsil filed under the wrong district; real district Panipat
+2,reparent,Tehsil,NS.HR.3.9,Samalkha,NS.HR.I,NS.HR.I.6,,LGD sub-district Samalkha 377 in district Panipat 71 (Census 2011 377),tehsil filed under the wrong district; real district Panipat
+2,reparent,Tehsil,NS.HR.9.1,Bawal,NS.HR.J,NS.HR.J.2,,LGD sub-district Bawal 415 in district Rewari 72 (Census 2011 415),tehsil filed under the wrong district; real district Rewari
+2,reparent,Tehsil,NS.HR.8.9,Kosli,NS.HR.J,NS.HR.J.5,,LGD sub-district Kosli 413 in district Rewari 72 (Census 2011 413),tehsil filed under the wrong district; real district Rewari
+2,reparent,Tehsil,NS.HR.1.B,Bilaspur,NS.HR.K,NS.HR.K.2,,LGD sub-district Bilaspur 362 in district Yamunanagar 76 (Census 2011 362),tehsil filed under the wrong district; real district Yamunanagar
+2,reparent,Tehsil,NS.HR.1.C,Chhachhrauli,NS.HR.K,NS.HR.K.3,,LGD sub-district Chhachhrauli 363 in district Yamunanagar 76 (Census 2011 363),tehsil filed under the wrong district; real district Yamunanagar
+2,reparent,Tehsil,NS.HR.1.8,Jagadhri,NS.HR.K,NS.HR.K.4,,LGD sub-district Jagadhri 361 in district Yamunanagar 76 (Census 2011 361),tehsil filed under the wrong district; real district Yamunanagar
+2,reparent,Tehsil,NS.HR.2.1,Radaur,NS.HR.K,NS.HR.K.6,,LGD sub-district Radaur 6474 in district Yamunanagar 76 (Census 2011 0),tehsil filed under the wrong district; real district Yamunanagar
+2,reparent,Tehsil,NS.HR.1.7,Sadhaura,NS.HR.K,NS.HR.K.7,,LGD sub-district Sadhaura St 6475 in district Yamunanagar 76 (Census 2011 0),tehsil filed under the wrong district; real district Yamunanagar
+3,merge,Village,NS.HR.3.6.1,Adiyana,,,NS.HR.3.7.1,"same LGD village 59428 (Adiyana, Matlauda) as NS.HR.3.7.1",village listed twice (Panipat Rural seat copy of a Panipat City village)
+3,merge,Village,NS.HR.3.6.2,Ahmadpur Majra,,,NS.HR.3.7.2,"same LGD village 59425 (Ahamadpur Majra, Matlauda) as NS.HR.3.7.2",village listed twice (Panipat Rural seat copy of a Panipat City village)
+3,merge,Village,NS.HR.3.6.3,Ali Asgharpur,,,NS.HR.3.7.3,"same LGD village 59450 (Ali Asgarpur, Panipat) as NS.HR.3.7.3",village listed twice (Panipat Rural seat copy of a Panipat City village)
+3,merge,Village,NS.HR.3.6.4,Alupur,,,NS.HR.3.7.4,"same LGD village 59489 (Alupur, Matlauda) as NS.HR.3.7.4",village listed twice (Panipat Rural seat copy of a Panipat City village)
+3,merge,Village,NS.HR.3.6.5,Asan Kalan,,,NS.HR.3.7.5,"same LGD village 59470 (Assan Kalan, Matlauda) as NS.HR.3.7.5",village listed twice (Panipat Rural seat copy of a Panipat City village)
+3,merge,Village,NS.HR.3.6.6,Asan Khurd,,,NS.HR.3.7.6,"same LGD village 59499 (Aasan Khurd, Panipat) as NS.HR.3.7.6",village listed twice (Panipat Rural seat copy of a Panipat City village)
+3,merge,Village,NS.HR.3.6.8,Azizullapur,,,NS.HR.3.7.8,"same LGD village 59466 (Azizulapur, Panipat) as NS.HR.3.7.8",village listed twice (Panipat Rural seat copy of a Panipat City village)
+3,merge,Village,NS.HR.3.6.9,Babail,,,NS.HR.3.7.9,"same LGD village 59464 (Babail, Panipat) as NS.HR.3.7.9",village listed twice (Panipat Rural seat copy of a Panipat City village)
+3,merge,Village,NS.HR.3.6.A,Babarpur,,,NS.HR.3.7.A,"same LGD village 59454 (Babarpur, Panipat) as NS.HR.3.7.A",village listed twice (Panipat Rural seat copy of a Panipat City village)
+3,merge,Village,NS.HR.3.6.B,Badauli,,,NS.HR.3.7.B,"same LGD village 59452 (Badoli, Panipat) as NS.HR.3.7.B",village listed twice (Panipat Rural seat copy of a Panipat City village)
+3,merge,Village,NS.HR.3.6.D,Bal Jattan,,,NS.HR.3.7.D,"same LGD village 59445 (Bal Jatan, Matlauda) as NS.HR.3.7.D",village listed twice (Panipat Rural seat copy of a Panipat City village)
+3,merge,Village,NS.HR.3.6.E,Barana,,,NS.HR.3.7.E,"same LGD village 59463 (Barana, Panipat) as NS.HR.3.7.E",village listed twice (Panipat Rural seat copy of a Panipat City village)
+3,merge,Village,NS.HR.3.6.11,Bhainswal,,,NS.HR.3.7.11,"same LGD village 59465 (Bhainswal, Panipat) as NS.HR.3.7.11",village listed twice (Panipat Rural seat copy of a Panipat City village)
+3,merge,Village,NS.HR.3.6.12,Bhalsi,,,NS.HR.3.7.12,"same LGD village 59431 (Bhalasi, Matlauda) as NS.HR.3.7.12",village listed twice (Panipat Rural seat copy of a Panipat City village)
+3,merge,Village,NS.HR.3.6.13,Bhandari,,,NS.HR.3.7.13,"same LGD village 59491 (Bhandari, Matlauda) as NS.HR.3.7.13",village listed twice (Panipat Rural seat copy of a Panipat City village)
+3,merge,Village,NS.HR.3.6.14,Binjhol,,,NS.HR.3.7.14,"same LGD village 59473 (Bhinjol, Panipat) as NS.HR.3.7.14",village listed twice (Panipat Rural seat copy of a Panipat City village)
+3,merge,Village,NS.HR.3.6.15,Brahman Majra,,,NS.HR.3.7.15,"same LGD village 59436 (Brahaman Majra, Panipat) as NS.HR.3.7.15",village listed twice (Panipat Rural seat copy of a Panipat City village)
+3,merge,Village,NS.HR.3.6.16,Bursham,,,NS.HR.3.7.16,"same LGD village 59484 (Bursham, Panipat) as NS.HR.3.7.16",village listed twice (Panipat Rural seat copy of a Panipat City village)
+3,merge,Village,NS.HR.3.6.17,Chandoli,,,NS.HR.3.7.17,"same LGD village 59459 (Chandoli, Panipat) as NS.HR.3.7.17",village listed twice (Panipat Rural seat copy of a Panipat City village)
+3,merge,Village,NS.HR.3.6.18,Dadlana,,,NS.HR.3.7.18,"same LGD village 59448 (Dadlana, Panipat) as NS.HR.3.7.18",village listed twice (Panipat Rural seat copy of a Panipat City village)
+3,merge,Village,NS.HR.3.6.19,Dahar,,,NS.HR.3.7.19,"same LGD village 59487 (Dahar, Panipat) as NS.HR.3.7.19",village listed twice (Panipat Rural seat copy of a Panipat City village)
+3,merge,Village,NS.HR.3.6.1A,Daryapur,,,NS.HR.3.7.1A,"same LGD village 59493 (Dariyapur, Matlauda) as NS.HR.3.7.1A",village listed twice (Panipat Rural seat copy of a Panipat City village)
+3,merge,Village,NS.HR.3.6.1B,Dharamgarh,,,NS.HR.3.7.1B,"same LGD village 59421 (Dharmgarh, Matlauda) as NS.HR.3.7.1B",village listed twice (Panipat Rural seat copy of a Panipat City village)
+3,merge,Village,NS.HR.3.6.1C,Diwana,,,NS.HR.3.7.1C,"same LGD village 59482 (Diwana, Panipat) as NS.HR.3.7.1C",village listed twice (Panipat Rural seat copy of a Panipat City village)
+3,merge,Village,NS.HR.3.6.1D,Dumyana,,,NS.HR.3.7.1D,"same LGD village 59488 (Dumiyana, Matlauda) as NS.HR.3.7.1D",village listed twice (Panipat Rural seat copy of a Panipat City village)
+3,merge,Village,NS.HR.3.6.1E,Faridpur,,,NS.HR.3.7.1E,"same LGD village 59469 (Farid Pur, Panipat) as NS.HR.3.7.1E",village listed twice (Panipat Rural seat copy of a Panipat City village)
+3,merge,Village,NS.HR.3.6.20,Garh Sanrai,,,NS.HR.3.7.20,"same LGD village 59461 (Garh Sanrai, Panipat) as NS.HR.3.7.20",village listed twice (Panipat Rural seat copy of a Panipat City village)
+3,merge,Village,NS.HR.3.6.21,Hartari,,,NS.HR.3.7.21,"same LGD village 59485 (Hartari, Panipat) as NS.HR.3.7.21",village listed twice (Panipat Rural seat copy of a Panipat City village)
+3,merge,Village,NS.HR.3.6.22,Jatol,,,NS.HR.3.7.22,"same LGD village 59472 (Jattol, Panipat) as NS.HR.3.7.22",village listed twice (Panipat Rural seat copy of a Panipat City village)
+3,merge,Village,NS.HR.3.6.24,Kabri,,,NS.HR.3.7.24,"same LGD village 59497 (Kabri, Panipat) as NS.HR.3.7.24",village listed twice (Panipat Rural seat copy of a Panipat City village)
+3,merge,Village,NS.HR.3.6.25,Kabulbag,,,NS.HR.3.7.25,"same LGD village 59506 (Kabul Bagh, Panipat) as NS.HR.3.7.25",village listed twice (Panipat Rural seat copy of a Panipat City village)
+3,merge,Village,NS.HR.3.6.27,Kalkha,,,NS.HR.3.7.27,"same LGD village 59435 (Kalkha, Matlauda) as NS.HR.3.7.27",village listed twice (Panipat Rural seat copy of a Panipat City village)
+3,merge,Village,NS.HR.3.6.28,Khandra,,,NS.HR.3.7.28,"same LGD village 59444 (Khandra, Matlauda) as NS.HR.3.7.28",village listed twice (Panipat Rural seat copy of a Panipat City village)
+3,merge,Village,NS.HR.3.6.29,Kheri Nangal,,,NS.HR.3.7.29,"same LGD village 59505 (Kheri Nangal, Panipat) as NS.HR.3.7.29",village listed twice (Panipat Rural seat copy of a Panipat City village)
+3,merge,Village,NS.HR.3.6.2A,Khotpura,,,NS.HR.3.7.2A,"same LGD village 59460 (Khotpura, Panipat) as NS.HR.3.7.2A",village listed twice (Panipat Rural seat copy of a Panipat City village)
+3,merge,Village,NS.HR.3.6.2B,Khukhrana,,,NS.HR.3.7.2B,"same LGD village 59439 (Khukhrana, Matlauda) as NS.HR.3.7.2B",village listed twice (Panipat Rural seat copy of a Panipat City village)
+3,merge,Village,NS.HR.3.6.2C,Kotani,,,NS.HR.3.7.2C,"same LGD village 59467 (Kotani( 8), Panipat) as NS.HR.3.7.2C",village listed twice (Panipat Rural seat copy of a Panipat City village)
+3,merge,Village,NS.HR.3.6.2E,Madlauda,,,NS.HR.3.7.2E,"same LGD village 59430 (Matlauda, Matlauda) as NS.HR.3.7.2E",village listed twice (Panipat Rural seat copy of a Panipat City village)
+3,merge,Village,NS.HR.3.6.2F,Mahayudinpur Thirana,,,NS.HR.3.7.2F,"same LGD village 59443 (Mehydinpur Thirana, Matlauda) as NS.HR.3.7.2F",village listed twice (Panipat Rural seat copy of a Panipat City village)
+3,merge,Village,NS.HR.3.6.30,Mahmadpur,,,NS.HR.3.7.30,"same LGD village 59455 (Mehmad Pur, Panipat) as NS.HR.3.7.30",village listed twice (Panipat Rural seat copy of a Panipat City village)
+3,merge,Village,NS.HR.3.6.31,Mahrana,,,NS.HR.3.7.31,"same LGD village 59486 (Mehrana, Panipat) as NS.HR.3.7.31",village listed twice (Panipat Rural seat copy of a Panipat City village)
+3,merge,Village,NS.HR.3.6.32,Milk Ugra Kheri,,,NS.HR.3.7.32,"same LGD village 59476 (Malik Ugra Kheri, Panipat) as NS.HR.3.7.32",village listed twice (Panipat Rural seat copy of a Panipat City village)
+3,merge,Village,NS.HR.3.6.33,Nain,,,NS.HR.3.7.33,"same LGD village 59490 (Nain, Matlauda) as NS.HR.3.7.33",village listed twice (Panipat Rural seat copy of a Panipat City village)
+3,merge,Village,NS.HR.3.6.34,Nara,,,NS.HR.3.7.34,"same LGD village 59427 (Nara, Matlauda) as NS.HR.3.7.34",village listed twice (Panipat Rural seat copy of a Panipat City village)
+3,merge,Village,NS.HR.3.6.35,Nauhra,,,NS.HR.3.7.35,"same LGD village 59441 (Nauhra, Matlauda) as NS.HR.3.7.35",village listed twice (Panipat Rural seat copy of a Panipat City village)
+3,merge,Village,NS.HR.3.6.36,Nimbri,,,NS.HR.3.7.36,"same LGD village 59479 (Nimbri, Panipat) as NS.HR.3.7.36",village listed twice (Panipat Rural seat copy of a Panipat City village)
+3,merge,Village,NS.HR.3.6.37,Nizampur,,,NS.HR.3.7.37,"same LGD village 59457 (Nizampur, Panipat) as NS.HR.3.7.37",village listed twice (Panipat Rural seat copy of a Panipat City village)
+3,merge,Village,NS.HR.3.6.38,Pahladpur Khalila,,,NS.HR.3.7.38,"same LGD village 59483 (Phelad Pur Khalila, Panipat) as NS.HR.3.7.38",village listed twice (Panipat Rural seat copy of a Panipat City village)
+3,merge,Village,NS.HR.3.6.39,Palheri,,,NS.HR.3.7.39,"same LGD village 59462 (Palheri, Panipat) as NS.HR.3.7.39",village listed twice (Panipat Rural seat copy of a Panipat City village)
+3,merge,Village,NS.HR.3.6.3F,Rair Kalan,,,NS.HR.3.7.3F,"same LGD village 59420 (Rairkalan, Matlauda) as NS.HR.3.7.3F",village listed twice (Panipat Rural seat copy of a Panipat City village)
+3,merge,Village,NS.HR.3.6.40,Raja Kheri,,,NS.HR.3.7.40,"same LGD village 59477 (Raja Kheri, Panipat) as NS.HR.3.7.40",village listed twice (Panipat Rural seat copy of a Panipat City village)
+3,merge,Village,NS.HR.3.6.41,Ratipur,,,NS.HR.3.7.41,"same LGD village 59456 (Rattipur, Panipat) as NS.HR.3.7.41",village listed twice (Panipat Rural seat copy of a Panipat City village)
+3,merge,Village,NS.HR.3.6.42,Razapur,,,NS.HR.3.7.42,"same LGD village 59453 (Raja Pur, Panipat) as NS.HR.3.7.42",village listed twice (Panipat Rural seat copy of a Panipat City village)
+3,merge,Village,NS.HR.3.6.43,Risalu,,,NS.HR.3.7.43,"same LGD village 59480 (Risalu, Panipat) as NS.HR.3.7.43",village listed twice (Panipat Rural seat copy of a Panipat City village)
+3,merge,Village,NS.HR.3.6.44,Sarai Bachhra,,,NS.HR.3.7.44,"same LGD village 59468 (Sarai Bachra, Panipat) as NS.HR.3.7.44",village listed twice (Panipat Rural seat copy of a Panipat City village)
+3,merge,Village,NS.HR.3.6.46,Sarai Pilghan,,,NS.HR.3.7.46,"same LGD village 59474 (Sarai Pilkhan, Panipat) as NS.HR.3.7.46",village listed twice (Panipat Rural seat copy of a Panipat City village)
+3,merge,Village,NS.HR.3.6.48,Sewah,,,NS.HR.3.7.48,"same LGD village 59481 (Sewah, Panipat) as NS.HR.3.7.48",village listed twice (Panipat Rural seat copy of a Panipat City village)
+3,merge,Village,NS.HR.3.6.49,Sewah Kheri,,,NS.HR.3.7.49,"same LGD village 59478 (Sewah Kheri, Panipat) as NS.HR.3.7.49",village listed twice (Panipat Rural seat copy of a Panipat City village)
+3,merge,Village,NS.HR.3.6.4A,Shadipur,,,NS.HR.3.7.4A,"same LGD village 59423 (Shadipur, Matlauda) as NS.HR.3.7.4A",village listed twice (Panipat Rural seat copy of a Panipat City village)
+3,merge,Village,NS.HR.3.6.4B,Sherah,,,NS.HR.3.7.4B,"same LGD village 59422 (Shera, Matlauda) as NS.HR.3.7.4B",village listed twice (Panipat Rural seat copy of a Panipat City village)
+3,merge,Village,NS.HR.3.6.4E,Simla Molana,,,NS.HR.3.7.4E,"same LGD village 59458 (Shimla Molana, Panipat) as NS.HR.3.7.4E",village listed twice (Panipat Rural seat copy of a Panipat City village)
+3,merge,Village,NS.HR.3.6.4F,Sithana,,,NS.HR.3.7.4F,"same LGD village 59446 (Sithana, Matlauda) as NS.HR.3.7.4F",village listed twice (Panipat Rural seat copy of a Panipat City village)
+3,merge,Village,NS.HR.3.6.50,Sondhapur,,,NS.HR.3.7.50,"same LGD village 59471 (Sondhapur, Panipat) as NS.HR.3.7.50",village listed twice (Panipat Rural seat copy of a Panipat City village)
+3,merge,Village,NS.HR.3.6.51,Sutana,,,NS.HR.3.7.51,"same LGD village 59438 (Sutana, Matlauda) as NS.HR.3.7.51",village listed twice (Panipat Rural seat copy of a Panipat City village)
+3,merge,Village,NS.HR.3.6.52,Ugra Kheri,,,NS.HR.3.7.52,"same LGD village 59502 (Ugra Kheri, Panipat) as NS.HR.3.7.52",village listed twice (Panipat Rural seat copy of a Panipat City village)
+3,merge,Village,NS.HR.3.6.54,Urlana Kalan,,,NS.HR.3.7.54,"same LGD village 59495 (Urlana Kalan, Matlauda) as NS.HR.3.7.54",village listed twice (Panipat Rural seat copy of a Panipat City village)
+3,merge,Village,NS.HR.3.6.55,Urlana Khurd,,,NS.HR.3.7.55,"same LGD village 59494 (Urlana Khurd, Matlauda) as NS.HR.3.7.55",village listed twice (Panipat Rural seat copy of a Panipat City village)
+3,merge,Village,NS.HR.3.6.57,Waisari,,,NS.HR.3.7.57,"same LGD village 59432 (Vaisari, Matlauda) as NS.HR.3.7.57",village listed twice (Panipat Rural seat copy of a Panipat City village)
+3b,merge,Village,NS.HR.3.7.10,Bhadaur,,,NS.HR.3.6.10,"NS.HR.I.1 and NS.HR.I.2 are complete copies of one list (87 = 87, same suffix and name; 68 of them LGD-confirmed identical); this village is held in NS.HR.I.2 until LGD places it",village listed twice (Panipat City copy of a held Panipat Rural village)
+3b,merge,Village,NS.HR.3.7.1F,Ganjbar,,,NS.HR.3.6.1F,"NS.HR.I.1 and NS.HR.I.2 are complete copies of one list (87 = 87, same suffix and name; 68 of them LGD-confirmed identical); this village is held in NS.HR.I.2 until LGD places it",village listed twice (Panipat City copy of a held Panipat Rural village)
+3b,merge,Village,NS.HR.3.7.23,Joshi,,,NS.HR.3.6.23,"NS.HR.I.1 and NS.HR.I.2 are complete copies of one list (87 = 87, same suffix and name; 68 of them LGD-confirmed identical); this village is held in NS.HR.I.2 until LGD places it",village listed twice (Panipat City copy of a held Panipat Rural village)
+3b,merge,Village,NS.HR.3.7.26,Kachrauli,,,NS.HR.3.6.26,"NS.HR.I.1 and NS.HR.I.2 are complete copies of one list (87 = 87, same suffix and name; 68 of them LGD-confirmed identical); this village is held in NS.HR.I.2 until LGD places it",village listed twice (Panipat City copy of a held Panipat Rural village)
+3b,merge,Village,NS.HR.3.7.2D,Luhari,,,NS.HR.3.6.2D,"NS.HR.I.1 and NS.HR.I.2 are complete copies of one list (87 = 87, same suffix and name; 68 of them LGD-confirmed identical); this village is held in NS.HR.I.2 until LGD places it",village listed twice (Panipat City copy of a held Panipat Rural village)
+3b,merge,Village,NS.HR.3.7.3A,Panipat Taraf Afghan,,,NS.HR.3.6.3A,"NS.HR.I.1 and NS.HR.I.2 are complete copies of one list (87 = 87, same suffix and name; 68 of them LGD-confirmed identical); this village is held in NS.HR.I.2 until LGD places it",village listed twice (Panipat City copy of a held Panipat Rural village)
+3b,merge,Village,NS.HR.3.7.3B,Panipat Taraf Ansar,,,NS.HR.3.6.3B,"NS.HR.I.1 and NS.HR.I.2 are complete copies of one list (87 = 87, same suffix and name; 68 of them LGD-confirmed identical); this village is held in NS.HR.I.2 until LGD places it",village listed twice (Panipat City copy of a held Panipat Rural village)
+3b,merge,Village,NS.HR.3.7.3C,Panipat Taraf Makhdum Zadgan,,,NS.HR.3.6.3C,"NS.HR.I.1 and NS.HR.I.2 are complete copies of one list (87 = 87, same suffix and name; 68 of them LGD-confirmed identical); this village is held in NS.HR.I.2 until LGD places it",village listed twice (Panipat City copy of a held Panipat Rural village)
+3b,merge,Village,NS.HR.3.7.3D,Panipat Taraf Rajputan,,,NS.HR.3.6.3D,"NS.HR.I.1 and NS.HR.I.2 are complete copies of one list (87 = 87, same suffix and name; 68 of them LGD-confirmed identical); this village is held in NS.HR.I.2 until LGD places it",village listed twice (Panipat City copy of a held Panipat Rural village)
+3b,merge,Village,NS.HR.3.7.3E,Qawi,,,NS.HR.3.6.3E,"NS.HR.I.1 and NS.HR.I.2 are complete copies of one list (87 = 87, same suffix and name; 68 of them LGD-confirmed identical); this village is held in NS.HR.I.2 until LGD places it",village listed twice (Panipat City copy of a held Panipat Rural village)
+3b,merge,Village,NS.HR.3.7.45,Sarai Kohand,,,NS.HR.3.6.45,"NS.HR.I.1 and NS.HR.I.2 are complete copies of one list (87 = 87, same suffix and name; 68 of them LGD-confirmed identical); this village is held in NS.HR.I.2 until LGD places it",village listed twice (Panipat City copy of a held Panipat Rural village)
+3b,merge,Village,NS.HR.3.7.47,Sec 11 12 Part Ii,,,NS.HR.3.6.47,"NS.HR.I.1 and NS.HR.I.2 are complete copies of one list (87 = 87, same suffix and name; 68 of them LGD-confirmed identical); this village is held in NS.HR.I.2 until LGD places it",village listed twice (Panipat City copy of a held Panipat Rural village)
+3b,merge,Village,NS.HR.3.7.4C,Shohdapur,,,NS.HR.3.6.4C,"NS.HR.I.1 and NS.HR.I.2 are complete copies of one list (87 = 87, same suffix and name; 68 of them LGD-confirmed identical); this village is held in NS.HR.I.2 until LGD places it",village listed twice (Panipat City copy of a held Panipat Rural village)
+3b,merge,Village,NS.HR.3.7.4D,Sikanderpur,,,NS.HR.3.6.4D,"NS.HR.I.1 and NS.HR.I.2 are complete copies of one list (87 = 87, same suffix and name; 68 of them LGD-confirmed identical); this village is held in NS.HR.I.2 until LGD places it",village listed twice (Panipat City copy of a held Panipat Rural village)
+3b,merge,Village,NS.HR.3.7.53,Untiliya,,,NS.HR.3.6.53,"NS.HR.I.1 and NS.HR.I.2 are complete copies of one list (87 = 87, same suffix and name; 68 of them LGD-confirmed identical); this village is held in NS.HR.I.2 until LGD places it",village listed twice (Panipat City copy of a held Panipat Rural village)
+3b,merge,Village,NS.HR.3.7.56,Waisar,,,NS.HR.3.6.56,"NS.HR.I.1 and NS.HR.I.2 are complete copies of one list (87 = 87, same suffix and name; 68 of them LGD-confirmed identical); this village is held in NS.HR.I.2 until LGD places it",village listed twice (Panipat City copy of a held Panipat Rural village)
+3b,merge,Village,NS.HR.3.7.7,Ataula,,,NS.HR.3.6.7,"NS.HR.I.1 and NS.HR.I.2 are complete copies of one list (87 = 87, same suffix and name; 68 of them LGD-confirmed identical); this village is held in NS.HR.I.2 until LGD places it",village listed twice (Panipat City copy of a held Panipat Rural village)
+3b,merge,Village,NS.HR.3.7.C,Baholi,,,NS.HR.3.6.C,"NS.HR.I.1 and NS.HR.I.2 are complete copies of one list (87 = 87, same suffix and name; 68 of them LGD-confirmed identical); this village is held in NS.HR.I.2 until LGD places it",village listed twice (Panipat City copy of a held Panipat Rural village)
+3b,merge,Village,NS.HR.3.7.F,Begumpur Bapnot,,,NS.HR.3.6.F,"NS.HR.I.1 and NS.HR.I.2 are complete copies of one list (87 = 87, same suffix and name; 68 of them LGD-confirmed identical); this village is held in NS.HR.I.2 until LGD places it",village listed twice (Panipat City copy of a held Panipat Rural village)
+4,reparent,Village,NS.HR.3.7.1,Adiyana,NS.HR.I.5,,,LGD village 59428 (Adiyana) is in sub-district Matlauda 6412,village filed under the wrong sub-district
+4,reparent,Village,NS.HR.3.7.2,Ahmadpur Majra,NS.HR.I.5,,,LGD village 59425 (Ahamadpur Majra) is in sub-district Matlauda 6412,village filed under the wrong sub-district
+4,reparent,Village,NS.HR.3.7.4,Alupur,NS.HR.I.5,,,LGD village 59489 (Alupur) is in sub-district Matlauda 6412,village filed under the wrong sub-district
+4,reparent,Village,NS.HR.3.7.5,Asan Kalan,NS.HR.I.5,,,LGD village 59470 (Assan Kalan) is in sub-district Matlauda 6412,village filed under the wrong sub-district
+4,reparent,Village,NS.HR.3.7.D,Bal Jattan,NS.HR.I.5,,,LGD village 59445 (Bal Jatan) is in sub-district Matlauda 6412,village filed under the wrong sub-district
+4,reparent,Village,NS.HR.3.7.12,Bhalsi,NS.HR.I.5,,,LGD village 59431 (Bhalasi) is in sub-district Matlauda 6412,village filed under the wrong sub-district
+4,reparent,Village,NS.HR.3.7.13,Bhandari,NS.HR.I.5,,,LGD village 59491 (Bhandari) is in sub-district Matlauda 6412,village filed under the wrong sub-district
+4,reparent,Village,NS.HR.3.7.1A,Daryapur,NS.HR.I.5,,,LGD village 59493 (Dariyapur) is in sub-district Matlauda 6412,village filed under the wrong sub-district
+4,reparent,Village,NS.HR.3.7.1B,Dharamgarh,NS.HR.I.5,,,LGD village 59421 (Dharmgarh) is in sub-district Matlauda 6412,village filed under the wrong sub-district
+4,reparent,Village,NS.HR.3.7.1D,Dumyana,NS.HR.I.5,,,LGD village 59488 (Dumiyana) is in sub-district Matlauda 6412,village filed under the wrong sub-district
+4,reparent,Village,NS.HR.3.7.27,Kalkha,NS.HR.I.5,,,LGD village 59435 (Kalkha) is in sub-district Matlauda 6412,village filed under the wrong sub-district
+4,reparent,Village,NS.HR.3.7.28,Khandra,NS.HR.I.5,,,LGD village 59444 (Khandra) is in sub-district Matlauda 6412,village filed under the wrong sub-district
+4,reparent,Village,NS.HR.3.7.2B,Khukhrana,NS.HR.I.5,,,LGD village 59439 (Khukhrana) is in sub-district Matlauda 6412,village filed under the wrong sub-district
+4,reparent,Village,NS.HR.3.7.2E,Madlauda,NS.HR.I.5,,,LGD village 59430 (Matlauda) is in sub-district Matlauda 6412,village filed under the wrong sub-district
+4,reparent,Village,NS.HR.3.7.2F,Mahayudinpur Thirana,NS.HR.I.5,,,LGD village 59443 (Mehydinpur Thirana) is in sub-district Matlauda 6412,village filed under the wrong sub-district
+4,reparent,Village,NS.HR.3.7.33,Nain,NS.HR.I.5,,,LGD village 59490 (Nain) is in sub-district Matlauda 6412,village filed under the wrong sub-district
+4,reparent,Village,NS.HR.3.7.34,Nara,NS.HR.I.5,,,LGD village 59427 (Nara) is in sub-district Matlauda 6412,village filed under the wrong sub-district
+4,reparent,Village,NS.HR.3.7.35,Nauhra,NS.HR.I.5,,,LGD village 59441 (Nauhra) is in sub-district Matlauda 6412,village filed under the wrong sub-district
+4,reparent,Village,NS.HR.3.7.3F,Rair Kalan,NS.HR.I.5,,,LGD village 59420 (Rairkalan) is in sub-district Matlauda 6412,village filed under the wrong sub-district
+4,reparent,Village,NS.HR.3.7.4A,Shadipur,NS.HR.I.5,,,LGD village 59423 (Shadipur) is in sub-district Matlauda 6412,village filed under the wrong sub-district
+4,reparent,Village,NS.HR.3.7.4B,Sherah,NS.HR.I.5,,,LGD village 59422 (Shera) is in sub-district Matlauda 6412,village filed under the wrong sub-district
+4,reparent,Village,NS.HR.3.7.4F,Sithana,NS.HR.I.5,,,LGD village 59446 (Sithana) is in sub-district Matlauda 6412,village filed under the wrong sub-district
+4,reparent,Village,NS.HR.3.7.51,Sutana,NS.HR.I.5,,,LGD village 59438 (Sutana) is in sub-district Matlauda 6412,village filed under the wrong sub-district
+4,reparent,Village,NS.HR.3.7.54,Urlana Kalan,NS.HR.I.5,,,LGD village 59495 (Urlana Kalan) is in sub-district Matlauda 6412,village filed under the wrong sub-district
+4,reparent,Village,NS.HR.3.7.55,Urlana Khurd,NS.HR.I.5,,,LGD village 59494 (Urlana Khurd) is in sub-district Matlauda 6412,village filed under the wrong sub-district
+4,reparent,Village,NS.HR.3.7.57,Waisari,NS.HR.I.5,,,LGD village 59432 (Vaisari) is in sub-district Matlauda 6412,village filed under the wrong sub-district
+5,merge,Tehsil,NS.HR.4.6,Baroda,,,NS.HR.4.5,"assembly seat Baroda, not a revenue sub-district in LGD; owner-approved crosswalk target Gohana (2026-12-15)","assembly seat, not a sub-district (no villages)"
+5,merge,Tehsil,NS.HR.5.8,Nalwa,,,NS.HR.5.7,"assembly seat Nalwa, not a revenue sub-district in LGD; owner-approved crosswalk target Hisar (2026-12-15)","assembly seat, not a sub-district (no villages)"
+5,merge,Tehsil,NS.HR.A.4,Prithla,,,NS.HR.A.7,"assembly seat Prithla, not a revenue sub-district in LGD; owner-approved crosswalk target Ballabgarh (2026-12-15)","assembly seat, not a sub-district (no villages)"
+5,merge,Tehsil,NS.HR.A.5,Faridabad NIT,,,NS.HR.A.8,"assembly seat Faridabad NIT, not a revenue sub-district in LGD; owner-approved crosswalk target Faridabad (2026-12-15)","assembly seat, not a sub-district (no villages)"
+5,merge,Tehsil,NS.HR.K.1,Yamunanagar,,,NS.HR.K.4,"assembly seat Yamunanagar, not a revenue sub-district in LGD; owner-approved crosswalk target Jagadhri (2026-12-15)","assembly seat, not a sub-district (no villages)"
