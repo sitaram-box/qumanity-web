@@ -1,0 +1,47 @@
+id,name,lgd_code,lgd_name,verdict,crosswalk_to,note
+SS.TN.1,Tiruvallur,589,Thiruvallur,KEEP,,
+SS.TN.2,Arakkonam,,,RETIRE (Lok Sabha seat),SS.TN.2C Ranipet,Ranipet 174; Thiruvallur 80; Vellore 65 (LGD villages of its tehsils)
+SS.TN.3,Sriperumbudur,,,RETIRE (Lok Sabha seat),SS.TN.7 Kancheepuram,Kancheepuram 103; Chengalpattu 45; Chennai 31 (LGD villages of its tehsils)
+SS.TN.4,Chennai North,,,RETIRE (Lok Sabha seat),SS.TN.2A Chennai,Chennai 27 (LGD villages of its tehsils)
+SS.TN.5,Chennai Central,,,RETIRE (Lok Sabha seat),SS.TN.2A Chennai,Chennai 4 (LGD villages of its tehsils)
+SS.TN.6,Chennai South,,,RETIRE (Lok Sabha seat),SS.TN.2A Chennai,Chennai 30 (LGD villages of its tehsils)
+SS.TN.7,Kanchipuram,574,Kancheepuram,KEEP,,
+SS.TN.8,Vellore,595,Vellore,KEEP,,
+SS.TN.9,Tiruvannamalai,593,Tiruvannamalai,KEEP,,
+SS.TN.A,Krishnagiri,577,Krishnagiri,KEEP,,
+SS.TN.B,Dharamapuri,571,Dharmapuri,KEEP,,
+SS.TN.C,Arani,,,RETIRE (Lok Sabha seat),SS.TN.9 Tiruvannamalai,Tiruvannamalai 529; Viluppuram 180 (LGD villages of its tehsils)
+SS.TN.D,Viluppuram,596,Viluppuram,KEEP,,
+SS.TN.E,Kallakurichi,729,Kallakurichi,KEEP,,
+SS.TN.F,Salem,584,Salem,KEEP,,
+SS.TN.10,Namakkal,580,Namakkal,KEEP,,
+SS.TN.11,Erode,573,Erode,KEEP,,
+SS.TN.12,Tiruppur,634,Tiruppur,KEEP,,
+SS.TN.13,Nilgiris,587,The Nilgiris,KEEP,,
+SS.TN.14,Coimbatore,569,Coimbatore,KEEP,,
+SS.TN.15,Pollachi,,,RETIRE (Lok Sabha seat),SS.TN.12 Tiruppur,Tiruppur 180; Coimbatore 104 (LGD villages of its tehsils)
+SS.TN.16,Dindigul,572,Dindigul,KEEP,,
+SS.TN.17,Karur,576,Karur,KEEP,,
+SS.TN.18,Perambalur,581,Perambalur,KEEP,,
+SS.TN.19,Tiruchirappalli,591,Tiruchirappalli,KEEP,,
+SS.TN.1A,Chidambaram,,,RETIRE (Lok Sabha seat),SS.TN.1B Cuddalore,Cuddalore 319; Ariyalur 182; Perambalur 91 (LGD villages of its tehsils)
+SS.TN.1B,Cuddalore,570,Cuddalore,KEEP,,
+SS.TN.1C,Mayiladuthurai,735,Mayiladuthurai,KEEP,,
+SS.TN.1D,Nagapattinam,579,Nagapattinam,KEEP,,
+SS.TN.1E,Thanjavur,586,Thanjavur,KEEP,,
+SS.TN.1F,Sivaganga,585,Sivaganga,KEEP,,
+SS.TN.20,Ramanathapuram,583,Ramanathapuram,KEEP,,
+SS.TN.21,Madurai,578,Madurai,KEEP,,
+SS.TN.22,Theni,588,Theni,KEEP,,
+SS.TN.23,Virudhunagar,597,Virudhunagar,KEEP,,
+SS.TN.24,Tenkasi,733,Tenkasi,KEEP,,
+SS.TN.25,Thoothukkudi,594,Thoothukkudi,KEEP,,
+SS.TN.26,Tirunelveli,592,Tirunelveli,KEEP,,
+SS.TN.27,Kanniyakumari,575,Kanniyakumari,KEEP,,
+SS.TN.28,Ariyalur,610,Ariyalur,ADD,,
+SS.TN.29,Chengalpattu,730,Chengalpattu,ADD,,
+SS.TN.2A,Chennai,568,Chennai,ADD,,
+SS.TN.2B,Pudukkottai,582,Pudukkottai,ADD,,
+SS.TN.2C,Ranipet,731,Ranipet,ADD,,
+SS.TN.2D,Thiruvarur,590,Thiruvarur,ADD,,
+SS.TN.2E,Tirupathur,732,Tirupathur,ADD,,
