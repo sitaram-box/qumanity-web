@@ -432,11 +432,16 @@ def plan_reparent(master: dict, args, db_path: Path) -> dict:
 
 
 def plan_merge(master: dict, args, db_path: Path) -> dict:
-    if args.category not in ("Tehsil", "Village"):
-        return {"ok": False, "reason": "merge supports Tehsil and Village"}
+    if args.category not in ("District", "Tehsil", "Village"):
+        return {"ok": False, "reason": "merge supports District, Tehsil and Village"}
     record, parent, siblings, _ = find_record(master, args.category, args.id)
     if record is None:
         return {"ok": False, "reason": f"{args.category} {args.id!r} not found"}
+    if args.category == "District" and record.get("tehsils"):
+        # Phase D (2026-12-15): a district retires only once every tehsil has moved out (each move
+        # has its own crosswalk row); the district's own row then only redirects old links
+        return {"ok": False, "reason": f"district {args.id!r} still holds {len(record['tehsils'])} tehsil(s); "
+                                        "move or retire them first"}
     survivor, s_parent, _, _ = find_record(master, args.category, args.into)
     if survivor is None:
         return {"ok": False, "reason": f"survivor {args.category} {args.into!r} not found"}
@@ -594,7 +599,8 @@ def run_structural(master: dict, master_path: Path, before_hash: str, db_path: P
               f"village(s) keep their ids")
     else:
         what = (f"{len(plan['moving_children'])} village(s) move under the survivor with ids unchanged"
-                if plan["category"] == "Tehsil" else "the village row is removed")
+                if plan["category"] == "Tehsil" else "the village row is removed" if plan["category"] == "Village"
+                else "the empty district is removed")
         print(f"Master: merge {plan['category']} {args.id!r} {plan['record']['name']!r} into {args.into!r} "
               f"{plan['survivor']['name']!r}; {what}")
         for note in plan["notes"]:

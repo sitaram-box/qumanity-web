@@ -61,15 +61,20 @@ def india_index(master_path):
     return idx
 
 
-def state_of(row, idx):
-    """'todo', 'done' or 'conflict: ...' for one op, read from the master."""
+def state_of(row, idx, renamed=None):
+    """'todo', 'done' or 'conflict: ...' for one op, read from the master. `renamed` = {old id: new id}
+    of the tehsil reparents in the ops file: a merge whose survivor later moved (Phase D twins) is
+    still recognised as done on a re-run."""
     op, cat, i = row["op"], row["category"], row["id"]
     has = lambda x: x in idx and idx[x][0] == cat  # noqa: E731
     if op == "add":
         return "done" if has(i) else "todo"
     if op == "merge":
-        if not has(row["into"]):
-            return f"conflict: survivor {row['into']} not in master"
+        into = row["into"]
+        if not has(into):
+            if not has(i) and (renamed or {}).get(into) and has(renamed[into]):
+                return "done"
+            return f"conflict: survivor {into} not in master"
         return "done" if not has(i) else "todo"
     if op == "reparent" and cat == "Tehsil":
         if has(i) and not has(row["new_id"]):
@@ -152,8 +157,9 @@ def main():
     if not a.apply:
         say(f"copies: {M}, {D} (the real files are only read)")
     count, rc = Counter(), 0
+    renamed = {r["id"]: r["new_id"] for r in rows if r["op"] == "reparent" and r["category"] == "Tehsil"}
     for n, row in enumerate(rows, 1):
-        st = state_of(row, india_index(M))
+        st = state_of(row, india_index(M), renamed)
         label = f"[{n}/{len(rows)}] step {row['step']} {row['op']} {row['category']} {row['id']}" + \
                 (f" -> {row['into']}" if row["into"] else "") + (f" -> {row['new_id'] or row['parent']}" if row["op"] in ("reparent", "add") else "")
         if st == "done":
@@ -170,7 +176,7 @@ def main():
         for line in out.splitlines():
             if any(k in line for k in KEEP) or line.startswith("    ") and line.strip()[:5].isupper():
                 say("    " + line.strip())
-        if res.returncode != 0 or state_of(row, india_index(M)) != "done":
+        if res.returncode != 0 or state_of(row, india_index(M), renamed) != "done":
             say(f"STOPPED at op {n}; full tool output follows")
             say(out)
             rc = 1
