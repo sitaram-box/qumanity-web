@@ -20,6 +20,8 @@ import os
 import re
 import sqlite3
 
+import location_history_core as lhc
+
 QMAIL_USERNAME_RE = re.compile(r"^[a-z0-9._-]{8,15}$")
 FORWARD_WINDOW_DAYS = 30
 DOMAIN = "qumanity.in"
@@ -294,11 +296,21 @@ def resolve_address(conn, full_address: str):
     if qpunch_row:
         if qpunch_row["level"] not in QPUNCH_REACHABLE_LEVELS:
             return None
+        # India revenue-geography plan, Phase B prerequisite (2026-12-14): a council address is
+        # permanent, but its place can be retired by a merge or a move (location_id_history).
+        # The address row is never rewritten (location_history_core catalogues it as "keep");
+        # instead the message follows the crosswalk to the place that replaced it, so mail to an
+        # old council address lands in the surviving council's queue. A merge never changes the
+        # category, so the level, and with it the reachability gate above, stays the same.
+        addressed_id = qpunch_row["location_id"]
+        location_id = lhc.resolve(conn, addressed_id)
         return {
             "kind": "council",
             "level": qpunch_row["level"],
-            "location_id": qpunch_row["location_id"],
-            "user_ids": _current_council_recipients(conn, qpunch_row["location_id"]),
+            "location_id": location_id,
+            "addressed_location_id": addressed_id,
+            "forwarded": location_id != addressed_id,
+            "user_ids": _current_council_recipients(conn, location_id),
         }
 
     row = conn.execute(
@@ -387,6 +399,10 @@ def sync_qpunch_addresses(conn, totals: dict) -> list:
     for (location_id, location_type), total in totals.items():
         threshold = QPUNCH_THRESHOLDS.get(location_type)
         if threshold is None or total < threshold:
+            continue
+        if lhc.resolve(conn, location_id) != location_id:
+            # A retired place never gets a NEW address (2026-12-14); its old one, if any, stays
+            # and forwards through the crosswalk (resolve_address).
             continue
         if conn.execute(
             "SELECT 1 FROM qpunch_addresses WHERE level = ? AND location_id = ?",

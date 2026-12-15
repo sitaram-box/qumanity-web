@@ -2526,10 +2526,13 @@ def api_qmail_compose():
             # docs/QMAIL.md's Q-Punch section. The heads (or admin fallback) that
             # resolved["user_ids"] names are who currently handles it, read from the Admin
             # Panel, not delivered to via qmail_messages.
+            # addressed_to keeps the exact address the member wrote to: if that place was
+            # retired and the message followed the crosswalk to the surviving council, the
+            # member's Sent copy still shows the address they typed (2026-12-14).
             cur = conn.execute(
-                "INSERT INTO qpunch_queue_messages (level, location_id, sender_id, subject, body, status, created_at) "
-                "VALUES (?, ?, ?, ?, ?, 'open', ?)",
-                (resolved["level"], resolved["location_id"], session["user_id"], subject, body, now),
+                "INSERT INTO qpunch_queue_messages (level, location_id, sender_id, subject, body, status, created_at, addressed_to) "
+                "VALUES (?, ?, ?, ?, ?, 'open', ?, ?)",
+                (resolved["level"], resolved["location_id"], session["user_id"], subject, body, now, to_address),
             )
             attachment_kind = "council"
         else:
@@ -2761,7 +2764,7 @@ def api_qmail_sent():
         # council's reply or qpunch_queue_actions log, which live only in the Admin Panel. Same
         # sender_id scoping as a regular sent message, just against the other table.
         council_rows = conn.execute(
-            """SELECT q.id, q.subject, q.body, q.created_at, q.level, qp.full_address AS to_address
+            """SELECT q.id, q.subject, q.body, q.created_at, q.level, COALESCE(q.addressed_to, qp.full_address) AS to_address
                FROM qpunch_queue_messages q
                LEFT JOIN qpunch_addresses qp ON qp.level = q.level AND qp.location_id = q.location_id
                WHERE q.sender_id = ?""",
@@ -2799,7 +2802,7 @@ def api_qmail_sent_council_thread(message_id):
     conn = get_db()
     try:
         row = conn.execute(
-            """SELECT q.id, q.subject, q.body, q.created_at, q.level, qp.full_address AS to_address
+            """SELECT q.id, q.subject, q.body, q.created_at, q.level, COALESCE(q.addressed_to, qp.full_address) AS to_address
                FROM qpunch_queue_messages q
                LEFT JOIN qpunch_addresses qp ON qp.level = q.level AND qp.location_id = q.location_id
                WHERE q.id = ? AND q.sender_id = ?""",
