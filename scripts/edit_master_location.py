@@ -632,6 +632,8 @@ def run_structural(master: dict, master_path: Path, before_hash: str, db_path: P
         blockers.append("--evidence is required to apply")
     if args.apply and not args.approved_by:
         blockers.append("--approved-by is required to apply")
+    if args.apply and not getattr(args, "_format_safe", True):
+        blockers.append("this master's formatting would change on write (not compact JSON); use splice_india.py")
     for b in blockers:
         print(f"BLOCKER: {b}")
     if not args.apply:
@@ -749,6 +751,15 @@ def main() -> int:
     before_hash = sha256_of(master_path)
     print(f"SHA-256 before: {before_hash}")
     master = load_master(master_path)
+    # 2026-12-15: the tool rewrites the WHOLE file as compact JSON. That is only safe when the file
+    # is already exactly that (the Mac India master): then every byte outside the edited record is
+    # unchanged. A pretty-printed master (production's India+global file) would be reformatted
+    # end to end, global data included, so --apply is refused for it (dry runs still work); use
+    # india-geo-audit/phaseB/splice_india.py to carry an edited India into such a file instead.
+    args._format_safe = json.dumps(master, ensure_ascii=False).encode("utf-8") == master_path.read_bytes()
+    if not args._format_safe:
+        print("NOTE: this master is not stored as compact JSON; writing it would reformat the whole file "
+              "(global data included). Dry run only: --apply is refused for this file.")
 
     sys.path.insert(0, str(ROOT))
     import db as dbmod
@@ -784,6 +795,10 @@ def main() -> int:
     if not args.apply:
         print("\nDry-run complete (no --apply given). No file was modified.")
         return 0
+    if not args._format_safe:
+        print("BLOCKER: this master's formatting would change on write (not compact JSON); use splice_india.py."
+              "\n\nNo file was modified.")
+        return 1
 
     # Re-read and re-hash immediately before writing -- refuses if the file changed since we
     # first read it (optimistic concurrency control against a concurrent editor).

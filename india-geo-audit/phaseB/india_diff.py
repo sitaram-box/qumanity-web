@@ -35,36 +35,41 @@ def india_places(path):
     return out, hashlib.sha256(raw).hexdigest(), len(raw)
 
 
-a_path, b_path = sys.argv[1], sys.argv[2]
-A, a_sha, a_len = india_places(a_path)
-B, b_sha, b_len = india_places(b_path)
-for label, p, sha, n, P in (("A", a_path, a_sha, a_len, A), ("B", b_path, b_sha, b_len, B)):
-    c = defaultdict(int)
-    for lvl, *_ in P.values():
-        c[lvl] += 1
-    print(f"{label}: {p}  {n} bytes  sha256 {sha}")
-    print(f"   India: {c['district']} districts, {c['tehsil']} tehsils, {c['village']} villages")
+def main():
+    a_path, b_path = sys.argv[1], sys.argv[2]
+    A, a_sha, a_len = india_places(a_path)
+    B, b_sha, b_len = india_places(b_path)
+    for label, p, sha, n, P in (("A", a_path, a_sha, a_len, A), ("B", b_path, b_sha, b_len, B)):
+        c = defaultdict(int)
+        for lvl, *_ in P.values():
+            c[lvl] += 1
+        print(f"{label}: {p}  {n} bytes  sha256 {sha}")
+        print(f"   India: {c['district']} districts, {c['tehsil']} tehsils, {c['village']} villages")
 
-rows = defaultdict(list)
-for i in sorted(set(A) | set(B)):
-    a, b = A.get(i), B.get(i)
-    st = (a or b)[3]
-    if a and not b:
-        rows[st].append(f"  only in A: {a[0]:8} {i} {a[1]!r} under {a[2]}")
-    elif b and not a:
-        rows[st].append(f"  only in B: {b[0]:8} {i} {b[1]!r} under {b[2]}")
-    elif a[:3] != b[:3]:
-        rows[st].append(f"  differs:   {a[0]:8} {i}  A: {a[1]!r} under {a[2]}  |  B: {b[1]!r} under {b[2]}"
-                        + ("  (level differs)" if a[0] != b[0] else ""))
-total = sum(len(v) for v in rows.values())
-print(f"\n{total} India difference(s) in {len(rows)} state(s): " + ", ".join(f"{s} {len(v)}" for s, v in sorted(rows.items())))
-for st in sorted(rows):
-    print(f"\n== {st} ({len(rows[st])})")
-    lines = rows[st]
-    for ln in (lines if st == "CS.DL" or len(lines) <= 200 else lines[:200] + [f"  ... {len(lines) - 200} more"]):
-        print(ln)
-if "CS.DL" not in rows:
-    print("\n== CS.DL: no difference (Delhi is identical in both files)")
-t4a = sum(1 for v in A.values() if v[2] == "CS.DL.7.4")
-t4b = sum(1 for v in B.values() if v[2] == "CS.DL.7.4")
-print(f"\nTri Nagar CS.DL.7.4 villages: A {t4a}, B {t4b}")
+    rows = defaultdict(list)
+    for i in sorted(set(A) | set(B)):
+        a, b = A.get(i), B.get(i)
+        st = (a or b)[3]
+        if a and not b:
+            rows[st].append(f"  only in A: {a[0]:8} {i} {a[1]!r} under {a[2]}")
+        elif b and not a:
+            rows[st].append(f"  only in B: {b[0]:8} {i} {b[1]!r} under {b[2]}")
+        elif a[:3] != b[:3]:
+            rows[st].append(f"  differs:   {a[0]:8} {i}  A: {a[1]!r} under {a[2]}  |  B: {b[1]!r} under {b[2]}"
+                            + ("  (level differs)" if a[0] != b[0] else ""))
+    total = sum(len(v) for v in rows.values())
+    print(f"\n{total} India difference(s) in {len(rows)} state(s): " + ", ".join(f"{s} {len(v)}" for s, v in sorted(rows.items())))
+    for st in sorted(rows):
+        print(f"\n== {st} ({len(rows[st])})")
+        lines = rows[st]
+        for ln in (lines if st == "CS.DL" or len(lines) <= 200 else lines[:200] + [f"  ... {len(lines) - 200} more"]):
+            print(ln)
+    if "CS.DL" not in rows:
+        print("\n== CS.DL: no difference (Delhi is identical in both files)")
+    t4a = sum(1 for v in A.values() if v[2] == "CS.DL.7.4")
+    t4b = sum(1 for v in B.values() if v[2] == "CS.DL.7.4")
+    print(f"\nTri Nagar CS.DL.7.4 villages: A {t4a}, B {t4b}")
+
+
+if __name__ == "__main__":
+    main()
