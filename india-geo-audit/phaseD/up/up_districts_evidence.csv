@@ -1,0 +1,93 @@
+id,name,lgd_code,lgd_name,verdict,crosswalk_to,note
+NS.UP.1,Saharanpur,177,Saharanpur,KEEP,,
+NS.UP.2,Kairana,,,RETIRE (Lok Sabha seat),NS.UP.1 Saharanpur,Saharanpur 413; Shamli 224 (LGD villages of its tehsils)
+NS.UP.3,Muzaffarnagar,172,Muzaffarnagar,KEEP,,
+NS.UP.4,Bijnor,132,Bijnor,KEEP,,
+NS.UP.5,Nagina,,,RETIRE (Lok Sabha seat),NS.UP.4 Bijnor,Bijnor 1972 (LGD villages of its tehsils)
+NS.UP.6,Moradabad,171,Moradabad,KEEP,,
+NS.UP.7,Sambhal,659,Sambhal,KEEP,,
+NS.UP.8,Rampur,176,Rampur,KEEP,,
+NS.UP.9,Amroha,154,Amroha,KEEP,,
+NS.UP.A,Meerut,169,Meerut,KEEP,,
+NS.UP.B,Baghpat,124,Baghpat,KEEP,,
+NS.UP.C,Ghaziabad,145,Ghaziabad,KEEP,,
+NS.UP.D,Gautam Buddha Nagar,144,Gautam Buddha Nagar,KEEP,,
+NS.UP.E,Bulandshahr,134,Bulandshahr,KEEP,,
+NS.UP.F,Aligarh,119,Aligarh,KEEP,,
+NS.UP.10,Hathras,163,Hathras,KEEP,,
+NS.UP.11,Mathura,167,Mathura,KEEP,,
+NS.UP.12,Agra,118,Agra,KEEP,,
+NS.UP.13,Fatehpur Sikri,,,RETIRE (Lok Sabha seat),NS.UP.12 Agra,Agra 873 (LGD villages of its tehsils)
+NS.UP.14,Firozabad,143,Firozabad,KEEP,,
+NS.UP.15,Mainpuri,166,Mainpuri,KEEP,,
+NS.UP.16,Etah,138,Etah,KEEP,,
+NS.UP.17,Badaun,133,Budaun,KEEP,,
+NS.UP.18,Bareilly,130,Bareilly,KEEP,,
+NS.UP.19,Pilibhit,173,Pilibhit,KEEP,,
+NS.UP.1A,Shahjahanpur,180,Shahjahanpur,KEEP,,
+NS.UP.1B,Kheri,159,Kheri,KEEP,,
+NS.UP.1C,Dhaurahra,,,RETIRE (Lok Sabha seat),NS.UP.1B Kheri,Kheri 551; Sitapur 322 (LGD villages of its tehsils)
+NS.UP.1D,Sitapur,183,Sitapur,KEEP,,
+NS.UP.1E,Hardoi,150,Hardoi,KEEP,,
+NS.UP.1F,Misrikh,,,RETIRE (Lok Sabha seat),NS.UP.1E Hardoi,Hardoi 1166; Kanpur Nagar 414; Sitapur 352 (LGD villages of its tehsils)
+NS.UP.20,Unnao,186,Unnao,KEEP,,
+NS.UP.21,Mohanlalganj,,,RETIRE (Lok Sabha seat),NS.UP.22 Lucknow,Lucknow 1185; Sitapur 324 (LGD villages of its tehsils)
+NS.UP.22,Lucknow,162,Lucknow,KEEP,,
+NS.UP.23,Rae Bareli,175,Rae Bareli,KEEP,,
+NS.UP.24,Amethi,640,Amethi,KEEP,,
+NS.UP.25,Farrukhabad,141,Farrukhabad,KEEP,,
+NS.UP.26,Etawah,139,Etawah,KEEP,,
+NS.UP.27,Kannauj,155,Kannauj,KEEP,,
+NS.UP.28,Akbarpur,,,RETIRE (Lok Sabha seat),NS.UP.4F Kanpur Nagar,Kanpur Nagar 242 (LGD villages of its tehsils)
+NS.UP.29,Jalaun,151,Jalaun,KEEP,,
+NS.UP.2A,Jhansi,153,Jhansi,KEEP,,
+NS.UP.2B,Hamirpur,149,Hamirpur,KEEP,,
+NS.UP.2C,Banda,128,Banda,KEEP,,
+NS.UP.2D,Fatehpur,142,Fatehpur,KEEP,,
+NS.UP.2E,Kaushambi,158,Kaushambi,KEEP,,
+NS.UP.2F,Phulpur,,,RETIRE (Lok Sabha seat),NS.UP.30 Prayagraj,Prayagraj 1009 (LGD villages of its tehsils)
+NS.UP.30,Allahabad,120,Prayagraj,KEEP,,
+NS.UP.31,Barabanki,129,Bara Banki,KEEP,,
+NS.UP.32,Faizabad,140,Ayodhya,KEEP,,
+NS.UP.33,Bahraich,125,Bahraich,KEEP,,
+NS.UP.34,Kaisarganj,,,RETIRE (Lok Sabha seat),NS.UP.36 Gonda,Gonda 754; Bahraich 554 (LGD villages of its tehsils)
+NS.UP.35,Shrawasti,181,Shrawasti,KEEP,,
+NS.UP.36,Gonda,147,Gonda,KEEP,,
+NS.UP.37,Domariyaganj,,,RETIRE (Lok Sabha seat),NS.UP.5B Siddharthnagar,Siddharthnagar 2096 (LGD villages of its tehsils)
+NS.UP.38,Basti,131,Basti,KEEP,,
+NS.UP.39,Sant Kabir Nagar,178,Sant Kabir Nagar,KEEP,,
+NS.UP.3A,Maharajganj,164,Mahrajganj,KEEP,,
+NS.UP.3B,Gorakhpur,148,Gorakhpur,KEEP,,
+NS.UP.3C,Bansgaon,,,RETIRE (Lok Sabha seat),NS.UP.3B Gorakhpur,Gorakhpur 3135; Deoria 591 (LGD villages of its tehsils)
+NS.UP.3D,Kushinagar,160,Kushinagar,KEEP,,
+NS.UP.3E,Deoria,137,Deoria,KEEP,,
+NS.UP.3F,Lalganj,,,RETIRE (Lok Sabha seat),NS.UP.40 Azamgarh,Azamgarh 1450 (LGD villages of its tehsils)
+NS.UP.40,Azamgarh,123,Azamgarh,KEEP,,
+NS.UP.41,Ghosi,,,RETIRE (Lok Sabha seat),NS.UP.59 Mau,Mau 2191; Ballia 408; Chitrakoot 373 (LGD villages of its tehsils)
+NS.UP.42,Salempur,,,RETIRE (Lok Sabha seat),NS.UP.43 Ballia,Ballia 1869; Deoria 891 (LGD villages of its tehsils)
+NS.UP.43,Ballia,126,Ballia,KEEP,,
+NS.UP.44,Jaunpur,152,Jaunpur,KEEP,,
+NS.UP.45,Machhlishahr,,,RETIRE (Lok Sabha seat),NS.UP.44 Jaunpur,Jaunpur 1622; Varanasi 1011 (LGD villages of its tehsils)
+NS.UP.46,Ghazipur,146,Ghazipur,KEEP,,
+NS.UP.47,Chandauli,135,Chandauli,KEEP,,
+NS.UP.48,Varanasi,187,Varanasi,KEEP,,
+NS.UP.49,Bhadohi,179,Bhadohi,KEEP,,
+NS.UP.4A,Mirzapur,170,Mirzapur,KEEP,,
+NS.UP.4B,Robertsganj,,,RETIRE (Lok Sabha seat),NS.UP.5C Sonbhadra,Sonbhadra 1769; Chandauli 878 (LGD villages of its tehsils)
+NS.UP.4C,Aonla,,,RETIRE (Lok Sabha seat),NS.UP.18 Bareilly,Bareilly 806; Budaun 499 (LGD villages of its tehsils)
+NS.UP.4D,Sultanpur,185,Sultanpur,KEEP,,
+NS.UP.4E,Pratapgarh,174,Pratapgarh,KEEP,,
+NS.UP.4F,Kanpur,157,Kanpur Nagar,KEEP,,
+NS.UP.50,Ambedkar Nagar,121,Ambedkar Nagar,KEEP,,
+NS.UP.51,Auraiya,122,Auraiya,ADD,,
+NS.UP.52,Balrampur,127,Balrampur,ADD,,
+NS.UP.53,Chitrakoot,136,Chitrakoot,ADD,,
+NS.UP.54,Hapur,661,Hapur,ADD,,
+NS.UP.55,Kanpur Dehat,156,Kanpur Dehat,ADD,,
+NS.UP.56,Kasganj,633,Kasganj,ADD,,
+NS.UP.57,Lalitpur,161,Lalitpur,ADD,,
+NS.UP.58,Mahoba,165,Mahoba,ADD,,
+NS.UP.59,Mau,168,Mau,ADD,,
+NS.UP.5A,Shamli,660,Shamli,ADD,,
+NS.UP.5B,Siddharthnagar,182,Siddharthnagar,ADD,,
+NS.UP.5C,Sonbhadra,184,Sonbhadra,ADD,,

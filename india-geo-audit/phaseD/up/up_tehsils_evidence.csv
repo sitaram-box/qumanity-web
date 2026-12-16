@@ -1,0 +1,491 @@
+tehsil_id,tehsil,our_district,kind,villages_in_master,lgd_subdistrict,lgd_code,lgd_district,lgd_villages,verdict,target,target_district,note
+NS.UP.1.1,Behat,NS.UP.1 Saharanpur,subdistrict+AC name,>0,Behat,701,Saharanpur,330,KEEP,,NS.UP.1 Saharanpur,
+NS.UP.1.2,Saharanpur Nagar,NS.UP.1 Saharanpur,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.1.3 Saharanpur,NS.UP.1 Saharanpur,"AC's largest sub-district present in master: Saharanpur (Saharanpur, 70 AC villages)"
+NS.UP.1.3,Saharanpur,NS.UP.1 Saharanpur,subdistrict+AC name,>0,Saharanpur,702,Saharanpur,463,KEEP,,NS.UP.1 Saharanpur,
+NS.UP.1.4,Deoband,NS.UP.1 Saharanpur,subdistrict+AC name,>0,Deoband,704,Saharanpur,237,KEEP,,NS.UP.1 Saharanpur,
+NS.UP.1.5,Rampur Maniharan,NS.UP.1 Saharanpur,subdistrict+AC name,>0,Rampur Maniharan,705,Saharanpur,187,KEEP,,NS.UP.1 Saharanpur,
+NS.UP.2.1,Nakur,NS.UP.2 Kairana,subdistrict+AC name,>0,Nakur,703,Saharanpur,413,MOVE,,NS.UP.1 Saharanpur,
+NS.UP.2.2,Gangoh,NS.UP.2 Kairana,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.2.1 Nakur,NS.UP.1 Saharanpur,"AC's largest sub-district present in master: Nakur (Saharanpur, 190 AC villages)"
+NS.UP.2.3,Kairana,NS.UP.2 Kairana,subdistrict+AC name,>0,Kairana,706,Shamli,101,MOVE,,NS.UP.5A Shamli (NEW),
+NS.UP.2.4,Thana Bhawan,NS.UP.2 Kairana,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.2.5 Shamli,NS.UP.5A Shamli,"AC's largest sub-district present in master: Shamli (Shamli, 103 AC villages)"
+NS.UP.2.5,Shamli,NS.UP.2 Kairana,subdistrict+AC name,>0,Shamli,707,Shamli,123,MOVE,,NS.UP.5A Shamli (NEW),
+NS.UP.3.1,Budhana,NS.UP.3 Muzaffarnagar,subdistrict+AC name,>0,Budhana,709,Muzaffarnagar,106,KEEP,,NS.UP.3 Muzaffarnagar,
+NS.UP.3.2,Charthawal,NS.UP.3 Muzaffarnagar,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.3.3 Muzaffarnagar,NS.UP.3 Muzaffarnagar,"AC's largest sub-district present in master: Muzaffarnagar (Muzaffarnagar, 127 AC villages)"
+NS.UP.3.3,Muzaffarnagar,NS.UP.3 Muzaffarnagar,subdistrict+AC name,>0,Muzaffarnagar,708,Muzaffarnagar,275,KEEP,,NS.UP.3 Muzaffarnagar,
+NS.UP.3.4,Khatauli,NS.UP.3 Muzaffarnagar,subdistrict+AC name,>0,Khatauli,710,Muzaffarnagar,120,KEEP,,NS.UP.3 Muzaffarnagar,
+NS.UP.3.5,Sardhana,NS.UP.3 Muzaffarnagar,subdistrict+AC name,>0,Sardhana,732,Meerut,141,MOVE,,NS.UP.A Meerut,
+NS.UP.3.6,Jansath,NS.UP.3 Muzaffarnagar,revenue subdistrict,>0,Jansath,711,Muzaffarnagar,213,KEEP,,NS.UP.3 Muzaffarnagar,
+NS.UP.4.1,Purqazi,NS.UP.4 Bijnor,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.3.3 Muzaffarnagar,NS.UP.3 Muzaffarnagar,"AC's largest sub-district present in master: Muzaffarnagar (Muzaffarnagar, 162 AC villages)"
+NS.UP.4.2,Meerapur,NS.UP.4 Bijnor,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.3.6 Jansath,NS.UP.3 Muzaffarnagar,"AC's largest sub-district present in master: Jansath (Muzaffarnagar, 209 AC villages)"
+NS.UP.4.3,Bijnor,NS.UP.4 Bijnor,subdistrict+AC name,>0,Bijnor,713,Bijnor,553,KEEP,,NS.UP.4 Bijnor,
+NS.UP.4.4,Chandpur,NS.UP.4 Bijnor,subdistrict+AC name,>0,Chandpur,716,Bijnor,491,KEEP,,NS.UP.4 Bijnor,
+NS.UP.4.5,Hastinapur,NS.UP.4 Bijnor,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.A.6 Mawana,NS.UP.A Meerut,"AC's largest sub-district present in master: Mawana (Meerut, 283 AC villages)"
+NS.UP.5.1,Najibabad,NS.UP.5 Nagina,subdistrict+AC name,>0,Najibabad,712,Bijnor,524,MOVE,,NS.UP.4 Bijnor,
+NS.UP.5.2,Nagina,NS.UP.5 Nagina,subdistrict+AC name,>0,Nagina,714,Bijnor,542,MOVE,,NS.UP.4 Bijnor,
+NS.UP.5.3,Dhampur,NS.UP.5 Nagina,subdistrict+AC name,>0,Dhampur,715,Bijnor,906,MOVE,,NS.UP.4 Bijnor,
+NS.UP.5.4,Nehtaur,NS.UP.5 Nagina,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.5.3 Dhampur,NS.UP.4 Bijnor,"AC's largest sub-district present in master: Dhampur (Bijnor, 300 AC villages)"
+NS.UP.5.5,Noorpur,NS.UP.5 Nagina,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.5.3 Dhampur,NS.UP.4 Bijnor,"AC's largest sub-district present in master: Dhampur (Bijnor, 221 AC villages)"
+NS.UP.6.1,Kanth,NS.UP.6 Moradabad,subdistrict+AC name,>0,Kanth,718,Moradabad,214,KEEP,,NS.UP.6 Moradabad,
+NS.UP.6.2,Thakurdwara,NS.UP.6 Moradabad,subdistrict+AC name,>0,Thakurdwara,717,Moradabad,313,KEEP,,NS.UP.6 Moradabad,
+NS.UP.6.3,Moradabad Rural,NS.UP.6 Moradabad,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.7.6 Moradabad,NS.UP.6 Moradabad,"AC's largest sub-district present in master: Moradabad (Moradabad, 120 AC villages)"
+NS.UP.6.4,Moradabad Nagar,NS.UP.6 Moradabad,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.7.6 Moradabad,NS.UP.6 Moradabad,"AC's largest sub-district present in master: Moradabad (Moradabad, 81 AC villages)"
+NS.UP.6.5,Barhapur,NS.UP.6 Moradabad,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.5.2 Nagina,NS.UP.4 Bijnor,"AC's largest sub-district present in master: Nagina (Bijnor, 338 AC villages)"
+NS.UP.7.1,Kundarki,NS.UP.7 Sambhal,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.7.2 Bilari,NS.UP.6 Moradabad,"AC's largest sub-district present in master: Bilari (Moradabad, 145 AC villages)"
+NS.UP.7.2,Bilari,NS.UP.7 Sambhal,subdistrict+AC name,>0,Bilari,720,Moradabad,341,MOVE,,NS.UP.6 Moradabad,
+NS.UP.7.3,Chandausi,NS.UP.7 Sambhal,subdistrict+AC name,>0,Chandausi,722,Sambhal,250,KEEP,,NS.UP.7 Sambhal,
+NS.UP.7.4,Asmoli,NS.UP.7 Sambhal,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.7.5 Sambhal,NS.UP.7 Sambhal,"AC's largest sub-district present in master: Sambhal (Sambhal, 268 AC villages)"
+NS.UP.7.5,Sambhal,NS.UP.7 Sambhal,subdistrict+AC name,>0,Sambhal,721,Sambhal,401,KEEP,,NS.UP.7 Sambhal,
+NS.UP.7.6,Moradabad,NS.UP.7 Sambhal,revenue subdistrict,>0,Moradabad,719,Moradabad,355,MOVE,,NS.UP.6 Moradabad,
+NS.UP.8.1,Suar,NS.UP.8 Rampur,subdistrict+AC name,>0,Suar,723,Rampur,194,KEEP,,NS.UP.8 Rampur,
+NS.UP.8.2,Chamraua,NS.UP.8 Rampur,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.8.4 Rampur,NS.UP.8 Rampur,"AC's largest sub-district present in master: Rampur (Rampur, 110 AC villages)"
+NS.UP.8.3,Bilaspur (Rampur),NS.UP.8 Rampur,subdistrict+AC name,0,Bilaspur,725,Rampur,219,KEEP (empty: villages in Phase E),,NS.UP.8 Rampur,
+NS.UP.8.4,Rampur,NS.UP.8 Rampur,subdistrict+AC name,>0,Rampur,726,Rampur,211,KEEP,,NS.UP.8 Rampur,
+NS.UP.8.5,Milak,NS.UP.8 Rampur,subdistrict+AC name,>0,Milak,728,Rampur,208,KEEP,,NS.UP.8 Rampur,
+NS.UP.8.6,Bilaspur,NS.UP.8 Rampur,subdistrict+AC name,>0,Bilaspur,725,Rampur,219,"MERGE (twin, lower id survives unless members say otherwise)",NS.UP.8.3,NS.UP.8 Rampur,
+NS.UP.8.7,Shahabad,NS.UP.8 Rampur,subdistrict+AC name,>0,Shahabad,727,Rampur,211,KEEP,,NS.UP.8 Rampur,
+NS.UP.8.8,Tanda,NS.UP.8 Rampur,subdistrict+AC name,>0,Tanda,724,Rampur,159,KEEP,,NS.UP.8 Rampur,
+NS.UP.9.1,Dhanaura,NS.UP.9 Amroha,subdistrict+AC name,>0,Dhanaura,729,Amroha,319,KEEP,,NS.UP.9 Amroha,
+NS.UP.9.2,Naugawan Sadat,NS.UP.9 Amroha,subdistrict+AC name,0,Naugawan Sadat,6831,Amroha,164,KEEP (empty: villages in Phase E),,NS.UP.9 Amroha,
+NS.UP.9.3,Amroha,NS.UP.9 Amroha,subdistrict+AC name,>0,Amroha,730,Amroha,273,KEEP,,NS.UP.9 Amroha,
+NS.UP.9.4,Hasanpur,NS.UP.9 Amroha,subdistrict+AC name,>0,Hasanpur,731,Amroha,378,KEEP,,NS.UP.9 Amroha,
+NS.UP.9.5,Garhmukteshwar,NS.UP.9 Amroha,subdistrict+AC name,>0,Garhmukteshwar,741,Hapur,147,MOVE,,NS.UP.54 Hapur (NEW),
+NS.UP.A.1,Kithore,NS.UP.A Meerut,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.A.3 Meerut,NS.UP.A Meerut,"AC's largest sub-district present in master: Meerut (Meerut, 144 AC villages)"
+NS.UP.A.2,Meerut Cantt,NS.UP.A Meerut,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.A.6 Mawana,NS.UP.A Meerut,"AC's largest sub-district present in master: Mawana (Meerut, 20 AC villages)"
+NS.UP.A.3,Meerut,NS.UP.A Meerut,subdistrict+AC name,>0,Meerut,734,Meerut,266,KEEP,,NS.UP.A Meerut,
+NS.UP.A.4,Meerut South,NS.UP.A Meerut,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.A.3 Meerut,NS.UP.A Meerut,"AC's largest sub-district present in master: Meerut (Meerut, 45 AC villages)"
+NS.UP.A.5,Hapur,NS.UP.A Meerut,subdistrict+AC name,>0,Hapur,740,Hapur,128,MOVE,,NS.UP.54 Hapur (NEW),
+NS.UP.A.6,Mawana,NS.UP.A Meerut,revenue subdistrict,>0,Mawana,733,Meerut,305,KEEP,,NS.UP.A Meerut,
+NS.UP.B.1,Siwalkhas,NS.UP.B Baghpat,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.A.3 Meerut,NS.UP.A Meerut,"AC's largest sub-district present in master: Meerut (Meerut, 119 AC villages)"
+NS.UP.B.2,Chhaprauli,NS.UP.B Baghpat,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.B.3 Baraut,NS.UP.B Baghpat,"AC's largest sub-district present in master: Baraut (Baghpat, 147 AC villages)"
+NS.UP.B.3,Baraut,NS.UP.B Baghpat,subdistrict+AC name,>0,Baraut,735,Baghpat,150,KEEP,,NS.UP.B Baghpat,
+NS.UP.B.4,Baghpat,NS.UP.B Baghpat,subdistrict+AC name,>0,Baghpat,736,Baghpat,113,KEEP,,NS.UP.B Baghpat,
+NS.UP.B.5,Modinagar,NS.UP.B Baghpat,revenue subdistrict,>0,Modinagar,738,Ghaziabad,131,MOVE,,NS.UP.C Ghaziabad,
+NS.UP.B.6,Khekada,NS.UP.B Baghpat,revenue subdistrict,>0,Khekada,737,Baghpat,52,KEEP,,NS.UP.B Baghpat,
+NS.UP.C.1,Loni,NS.UP.C Ghaziabad,subdistrict+AC name,0,Loni,6089,Ghaziabad,49,KEEP (empty: villages in Phase E),,NS.UP.C Ghaziabad,
+NS.UP.C.2,Muradnagar,NS.UP.C Ghaziabad,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.B.5 Modinagar,NS.UP.C Ghaziabad,"AC's largest sub-district present in master: Modinagar (Ghaziabad, 71 AC villages)"
+NS.UP.C.3,Sahibabad,NS.UP.C Ghaziabad,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.C.4 Ghaziabad,NS.UP.C Ghaziabad,"AC's largest sub-district present in master: Ghaziabad (Ghaziabad, 52 AC villages)"
+NS.UP.C.4,Ghaziabad,NS.UP.C Ghaziabad,subdistrict+AC name,>0,Ghaziabad,739,Ghaziabad,85,KEEP,,NS.UP.C Ghaziabad,
+NS.UP.C.5,Dhaulana,NS.UP.C Ghaziabad,revenue subdistrict,0,Dhaulana,6032,Hapur,92,MOVE (empty: villages in Phase E),,NS.UP.54 Hapur (NEW),
+NS.UP.D.1,Noida,NS.UP.D Gautam Buddha Nagar,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.D.2 Dadri,NS.UP.D Gautam Buddha Nagar,"AC's largest sub-district present in master: Dadri (Gautam Buddha Nagar, 46 AC villages)"
+NS.UP.D.2,Dadri,NS.UP.D Gautam Buddha Nagar,subdistrict+AC name,>0,Dadri,742,Gautam Buddha Nagar,154,KEEP,,NS.UP.D Gautam Buddha Nagar,
+NS.UP.D.3,Jewar,NS.UP.D Gautam Buddha Nagar,subdistrict+AC name,>0,Jewar,744,Gautam Buddha Nagar,92,KEEP,,NS.UP.D Gautam Buddha Nagar,
+NS.UP.D.4,Sikandrabad,NS.UP.D Gautam Buddha Nagar,subdistrict+AC name,>0,Sikandrabad,745,Bulandshahr,140,MOVE,,NS.UP.E Bulandshahr,
+NS.UP.D.5,Khurja,NS.UP.D Gautam Buddha Nagar,subdistrict+AC name,>0,Khurja,751,Bulandshahr,195,MOVE,,NS.UP.E Bulandshahr,
+NS.UP.D.6,Gautam Buddha Nagar,NS.UP.D Gautam Buddha Nagar,revenue subdistrict,>0,Gautam Buddha Nagar,743,Gautam Buddha Nagar,159,KEEP,,NS.UP.D Gautam Buddha Nagar,
+NS.UP.E.1,Bulandshahr,NS.UP.E Bulandshahr,subdistrict+AC name,>0,Bulandshahr,746,Bulandshahr,255,KEEP,,NS.UP.E Bulandshahr,
+NS.UP.E.2,Syana,NS.UP.E Bulandshahr,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.E.6 Siana,NS.UP.E Bulandshahr,"AC's largest sub-district present in master: Siana (Bulandshahr, 241 AC villages)"
+NS.UP.E.3,Anupshahr,NS.UP.E Bulandshahr,subdistrict+AC name,>0,Anupshahr,748,Bulandshahr,140,KEEP,,NS.UP.E Bulandshahr,
+NS.UP.E.4,Debai,NS.UP.E Bulandshahr,subdistrict+AC name,>0,Debai,749,Bulandshahr,167,KEEP,,NS.UP.E Bulandshahr,
+NS.UP.E.5,Shikarpur,NS.UP.E Bulandshahr,subdistrict+AC name,>0,Shikarpur,750,Bulandshahr,182,KEEP,,NS.UP.E Bulandshahr,
+NS.UP.E.6,Siana,NS.UP.E Bulandshahr,revenue subdistrict,>0,Siana,747,Bulandshahr,184,KEEP,,NS.UP.E Bulandshahr,
+NS.UP.F.1,Khair,NS.UP.F Aligarh,subdistrict+AC name,>0,Khair,752,Aligarh,182,KEEP,,NS.UP.F Aligarh,
+NS.UP.F.2,Barauli,NS.UP.F Aligarh,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.F.6 Gabhana,NS.UP.F Aligarh,"AC's largest sub-district present in master: Gabhana (Aligarh, 158 AC villages)"
+NS.UP.F.3,Atrauli,NS.UP.F Aligarh,subdistrict+AC name,>0,Atrauli,754,Aligarh,309,KEEP,,NS.UP.F Aligarh,
+NS.UP.F.4,Koil,NS.UP.F Aligarh,subdistrict+AC name,>0,Koil,755,Aligarh,394,KEEP,,NS.UP.F Aligarh,
+NS.UP.F.5,Aligarh,NS.UP.F Aligarh,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.F.4 Koil,NS.UP.F Aligarh,"AC's largest sub-district present in master: Koil (Aligarh, 39 AC villages)"
+NS.UP.F.6,Gabhana,NS.UP.F Aligarh,revenue subdistrict,>0,Gabhana,753,Aligarh,159,KEEP,,NS.UP.F Aligarh,
+NS.UP.10.1,Chharra,NS.UP.10 Hathras,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.F.4 Koil,NS.UP.F Aligarh,"AC's largest sub-district present in master: Koil (Aligarh, 180 AC villages)"
+NS.UP.10.2,Iglas,NS.UP.10 Hathras,subdistrict+AC name,>0,Iglas,756,Aligarh,188,MOVE,,NS.UP.F Aligarh,
+NS.UP.10.3,Hathras,NS.UP.10 Hathras,subdistrict+AC name,>0,Hathras,759,Hathras,272,KEEP,,NS.UP.10 Hathras,
+NS.UP.10.4,Sadabad,NS.UP.10 Hathras,subdistrict+AC name,>0,Sadabad,760,Hathras,134,KEEP,,NS.UP.10 Hathras,
+NS.UP.10.5,Sikandra Rao,NS.UP.10 Hathras,subdistrict+AC name,>0,Sikandra Rao,758,Hathras,165,KEEP,,NS.UP.10 Hathras,
+NS.UP.10.6,Sasni,NS.UP.10 Hathras,revenue subdistrict,>0,Sasni,757,Hathras,115,KEEP,,NS.UP.10 Hathras,
+NS.UP.11.1,Chhata,NS.UP.11 Mathura,subdistrict+AC name,>0,Chhata,761,Mathura,179,KEEP,,NS.UP.11 Mathura,
+NS.UP.11.2,Mant,NS.UP.11 Mathura,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.11.7 Mat,NS.UP.11 Mathura,"AC's largest sub-district present in master: Mat (Mathura, 258 AC villages)"
+NS.UP.11.3,Goverdhan,NS.UP.11 Mathura,subdistrict+AC name,0,Govardhan,6832,Mathura,87,KEEP (empty: villages in Phase E),,NS.UP.11 Mathura,
+NS.UP.11.4,Mathura,NS.UP.11 Mathura,subdistrict+AC name,>0,Mathura,764,Mathura,197,KEEP,,NS.UP.11 Mathura,
+NS.UP.11.5,Baldev,NS.UP.11 Mathura,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.11.6 Mahavan,NS.UP.11 Mathura,"AC's largest sub-district present in master: Mahavan (Mathura, 193 AC villages)"
+NS.UP.11.6,Mahavan,NS.UP.11 Mathura,revenue subdistrict,>0,Mahavan,763,Mathura,163,KEEP,,NS.UP.11 Mathura,
+NS.UP.11.7,Mat,NS.UP.11 Mathura,revenue subdistrict,>0,Mat,762,Mathura,267,KEEP,,NS.UP.11 Mathura,
+NS.UP.12.1,Etmadpur,NS.UP.12 Agra,subdistrict+AC name,>0,Etmadpur,765,Agra,120,KEEP,,NS.UP.12 Agra,
+NS.UP.12.2,Agra Cantt,NS.UP.12 Agra,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.13.6 Agra,NS.UP.12 Agra,"AC's largest sub-district present in master: Agra (Agra, 24 AC villages)"
+NS.UP.12.3,Agra South,NS.UP.12 Agra,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.13.6 Agra,NS.UP.12 Agra,"AC's largest sub-district present in master: Agra (Agra, 38 AC villages)"
+NS.UP.12.4,Agra North,NS.UP.12 Agra,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.13.6 Agra,NS.UP.12 Agra,"AC's largest sub-district present in master: Agra (Agra, 57 AC villages)"
+NS.UP.12.5,Jalesar,NS.UP.12 Agra,subdistrict+AC name,>0,Jalesar,1009,Etah,152,MOVE,,NS.UP.16 Etah,
+NS.UP.13.1,Agra Rural,NS.UP.13 Fatehpur Sikri,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.13.6 Agra,NS.UP.12 Agra,"AC's largest sub-district present in master: Agra (Agra, 162 AC villages)"
+NS.UP.13.2,Fatehpur Sikri,NS.UP.13 Fatehpur Sikri,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.13.7 Kiraoli,NS.UP.12 Agra,"AC's largest sub-district present in master: Kiraoli (Agra, 233 AC villages)"
+NS.UP.13.3,Kheragarh,NS.UP.13 Fatehpur Sikri,subdistrict+AC name,>0,Kheragarh,768,Agra,156,MOVE,,NS.UP.12 Agra,
+NS.UP.13.4,Fatehabad,NS.UP.13 Fatehpur Sikri,subdistrict+AC name,>0,Fatehabad,769,Agra,166,MOVE,,NS.UP.12 Agra,
+NS.UP.13.5,Bah,NS.UP.13 Fatehpur Sikri,subdistrict+AC name,>0,Bah,770,Agra,215,MOVE,,NS.UP.12 Agra,
+NS.UP.13.6,Agra,NS.UP.13 Fatehpur Sikri,revenue subdistrict,>0,Agra,766,Agra,162,MOVE,,NS.UP.12 Agra,
+NS.UP.13.7,Kiraoli,NS.UP.13 Fatehpur Sikri,revenue subdistrict,>0,Kiraoli,767,Agra,174,MOVE,,NS.UP.12 Agra,
+NS.UP.14.1,Tundla,NS.UP.14 Firozabad,subdistrict+AC name,>0,Tundla,771,Firozabad,100,KEEP,,NS.UP.14 Firozabad,
+NS.UP.14.2,Jasrana,NS.UP.14 Firozabad,subdistrict+AC name,>0,Jasrana,773,Firozabad,203,KEEP,,NS.UP.14 Firozabad,
+NS.UP.14.3,Firozabad,NS.UP.14 Firozabad,subdistrict+AC name,>0,Firozabad,772,Firozabad,166,KEEP,,NS.UP.14 Firozabad,
+NS.UP.14.4,Shikohabad,NS.UP.14 Firozabad,subdistrict+AC name,>0,Shikohabad,774,Firozabad,192,KEEP,,NS.UP.14 Firozabad,
+NS.UP.14.5,Sirsaganj,NS.UP.14 Firozabad,subdistrict+AC name,0,Sirsaganj,6161,Firozabad,167,KEEP (empty: villages in Phase E),,NS.UP.14 Firozabad,
+NS.UP.15.1,Mainpuri,NS.UP.15 Mainpuri,subdistrict+AC name,>0,Mainpuri,775,Mainpuri,97,KEEP,,NS.UP.15 Mainpuri,
+NS.UP.15.2,Bhongaon,NS.UP.15 Mainpuri,subdistrict+AC name,0,Bhogaon,777,Mainpuri,285,KEEP (empty: villages in Phase E),,NS.UP.15 Mainpuri,
+NS.UP.15.3,Kishni,NS.UP.15 Mainpuri,subdistrict+AC name,0,Kishni,6872,Mainpuri,130,KEEP (empty: villages in Phase E),,NS.UP.15 Mainpuri,
+NS.UP.15.4,Karhal,NS.UP.15 Mainpuri,subdistrict+AC name,>0,Karhal,776,Mainpuri,169,KEEP,,NS.UP.15 Mainpuri,
+NS.UP.15.5,Jaswantnagar,NS.UP.15 Mainpuri,subdistrict+AC name,>0,Jaswantnagar,836,Etawah,91,MOVE,,NS.UP.26 Etawah,
+NS.UP.15.6,Bhogaon,NS.UP.15 Mainpuri,subdistrict+AC name,>0,Bhogaon,777,Mainpuri,285,"MERGE (twin, lower id survives unless members say otherwise)",NS.UP.15.2,NS.UP.15 Mainpuri,
+NS.UP.16.1,Kasganj,NS.UP.16 Etah,subdistrict+AC name,>0,Kasganj,1010,Kasganj,245,MOVE,,NS.UP.56 Kasganj (NEW),
+NS.UP.16.2,Amanpur,NS.UP.16 Etah,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.16.6 Sahawar,NS.UP.56 Kasganj,"AC's largest sub-district present in master: Sahawar (Kasganj, 204 AC villages)"
+NS.UP.16.3,Patiyali,NS.UP.16 Etah,subdistrict+AC name,>0,Patiyali,1012,Kasganj,294,MOVE,,NS.UP.56 Kasganj (NEW),
+NS.UP.16.4,Etah,NS.UP.16 Etah,subdistrict+AC name,>0,Etah,1008,Etah,490,KEEP,,NS.UP.16 Etah,
+NS.UP.16.5,Marhara,NS.UP.16 Etah,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.16.4 Etah,NS.UP.16 Etah,"AC's largest sub-district present in master: Etah (Etah, 238 AC villages)"
+NS.UP.16.6,Sahawar,NS.UP.16 Etah,revenue subdistrict,>0,Sahawar,1011,Kasganj,180,MOVE,,NS.UP.56 Kasganj (NEW),
+NS.UP.17.1,Gunnaur,NS.UP.17 Badaun,subdistrict+AC name,>0,Gunnaur,778,Sambhal,390,MOVE,,NS.UP.7 Sambhal,
+NS.UP.17.2,Bisauli,NS.UP.17 Badaun,subdistrict+AC name,>0,Bisauli,779,Budaun,311,KEEP,,NS.UP.17 Budaun,
+NS.UP.17.3,Sahaswan,NS.UP.17 Badaun,subdistrict+AC name,>0,Sahaswan,781,Budaun,283,KEEP,,NS.UP.17 Budaun,
+NS.UP.17.4,Bilsi,NS.UP.17 Badaun,subdistrict+AC name,>0,Bilsi,780,Budaun,211,KEEP,,NS.UP.17 Budaun,
+NS.UP.17.5,Badaun,NS.UP.17 Badaun,neither,0,Budaun,782,Budaun,411,KEEP (empty: villages in Phase E),,NS.UP.17 Budaun,
+NS.UP.17.6,Budaun,NS.UP.17 Badaun,subdistrict+AC name,>0,Budaun,782,Budaun,411,"MERGE (twin, lower id survives unless members say otherwise)",NS.UP.17.5,NS.UP.17 Budaun,
+NS.UP.18.1,Meerganj,NS.UP.18 Bareilly,subdistrict+AC name,>0,Meerganj,785,Bareilly,249,KEEP,,NS.UP.18 Bareilly,
+NS.UP.18.2,Bhojipura,NS.UP.18 Bareilly,neither,0,,,,,HAND CHECK,,,no LGD sub-district by name
+NS.UP.18.3,Nawabganj (Bareilly),NS.UP.18 Bareilly,subdistrict+AC name,0,Nawabganj,788,Bareilly,331,KEEP (empty: villages in Phase E),,NS.UP.18 Bareilly,
+NS.UP.18.4,Bareilly,NS.UP.18 Bareilly,subdistrict+AC name,>0,Bareilly,787,Bareilly,408,KEEP,,NS.UP.18 Bareilly,
+NS.UP.18.5,Bareilly Cantt,NS.UP.18 Bareilly,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.18.4 Bareilly,NS.UP.18 Bareilly,"AC's largest sub-district present in master: Bareilly (Bareilly, 90 AC villages)"
+NS.UP.19.1,Baheri,NS.UP.19 Pilibhit,subdistrict+AC name,>0,Baheri,784,Bareilly,408,MOVE,,NS.UP.18 Bareilly,
+NS.UP.19.2,Pilibhit,NS.UP.19 Pilibhit,subdistrict+AC name,>0,Pilibhit,790,Pilibhit,274,KEEP,,NS.UP.19 Pilibhit,
+NS.UP.19.3,Barkhera,NS.UP.19 Pilibhit,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.19.2 Pilibhit,NS.UP.19 Pilibhit,"AC's largest sub-district present in master: Pilibhit (Pilibhit, 170 AC villages)"
+NS.UP.19.4,Puranpur,NS.UP.19 Pilibhit,subdistrict+AC name,>0,Puranpur,792,Pilibhit,327,KEEP,,NS.UP.19 Pilibhit,
+NS.UP.19.5,Bisalpur,NS.UP.19 Pilibhit,subdistrict+AC name,>0,Bisalpur,791,Pilibhit,472,KEEP,,NS.UP.19 Pilibhit,
+NS.UP.1A.1,Katra,NS.UP.1A Shahjahanpur,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.1A.3 Tilhar,NS.UP.1A Shahjahanpur,"AC's largest sub-district present in master: Tilhar (Shahjahanpur, 392 AC villages)"
+NS.UP.1A.2,Jalalabad (Shahjahanpur),NS.UP.1A Shahjahanpur,subdistrict+AC name,0,Jalalabad,796,Shahjahanpur,237,KEEP (empty: villages in Phase E),,NS.UP.1A Shahjahanpur,
+NS.UP.1A.3,Tilhar,NS.UP.1A Shahjahanpur,subdistrict+AC name,>0,Tilhar,794,Shahjahanpur,632,KEEP,,NS.UP.1A Shahjahanpur,
+NS.UP.1A.4,Powayan,NS.UP.1A Shahjahanpur,subdistrict+AC name,>0,Powayan,793,Shahjahanpur,716,KEEP,,NS.UP.1A Shahjahanpur,
+NS.UP.1A.5,Shahjahanpur,NS.UP.1A Shahjahanpur,subdistrict+AC name,>0,Shahjahanpur,795,Shahjahanpur,540,KEEP,,NS.UP.1A Shahjahanpur,
+NS.UP.1A.6,Dadraul,NS.UP.1A Shahjahanpur,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.1A.5 Shahjahanpur,NS.UP.1A Shahjahanpur,"AC's largest sub-district present in master: Shahjahanpur (Shahjahanpur, 473 AC villages)"
+NS.UP.1A.7,Jalalabad,NS.UP.1A Shahjahanpur,subdistrict+AC name,>0,Jalalabad,796,Shahjahanpur,237,"MERGE (twin, lower id survives unless members say otherwise)",NS.UP.1A.2,NS.UP.1A Shahjahanpur,
+NS.UP.1B.1,Palia,NS.UP.1B Kheri,subdistrict+AC name,>0,Palia,798,Kheri,154,KEEP,,NS.UP.1B Kheri,
+NS.UP.1B.2,Nighasan,NS.UP.1B Kheri,subdistrict+AC name,>0,Nighasan,797,Kheri,123,KEEP,,NS.UP.1B Kheri,
+NS.UP.1B.3,Gola Gokrannath,NS.UP.1B Kheri,subdistrict+AC name,0,Gola Gokaran Nath,799,Kheri,315,KEEP (empty: villages in Phase E),,NS.UP.1B Kheri,
+NS.UP.1B.4,Sri Nagar (Kheri),NS.UP.1B Kheri,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.1B.5 Lakhimpur,NS.UP.1B Kheri,"AC's largest sub-district present in master: Lakhimpur (Kheri, 224 AC villages)"
+NS.UP.1B.5,Lakhimpur,NS.UP.1B Kheri,subdistrict+AC name,>0,Lakhimpur,801,Kheri,405,KEEP,,NS.UP.1B Kheri,
+NS.UP.1B.6,Dhaurahara,NS.UP.1B Kheri,subdistrict+AC name,>0,Dhaurahara,802,Kheri,211,KEEP,,NS.UP.1B Kheri,
+NS.UP.1B.7,Gola Gokaran Nath,NS.UP.1B Kheri,subdistrict+AC name,>0,Gola Gokaran Nath,799,Kheri,315,"MERGE (twin, lower id survives unless members say otherwise)",NS.UP.1B.3,NS.UP.1B Kheri,
+NS.UP.1C.1,Dhaurahra,NS.UP.1C Dhaurahra,subdistrict+AC name,0,Dhaurahara,802,Kheri,211,"MERGE (twin, lower id survives unless members say otherwise) (empty: villages in Phase E)",NS.UP.1B.6,NS.UP.1B Kheri,
+NS.UP.1C.2,Kasta,NS.UP.1C Dhaurahra,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.1C.3 Mohammdi,NS.UP.1B Kheri,"AC's largest sub-district present in master: Mohammdi (Kheri, 13 AC villages)"
+NS.UP.1C.3,Mohammdi,NS.UP.1C Dhaurahra,subdistrict+AC name,>0,Mohammdi,800,Kheri,340,MOVE,,NS.UP.1B Kheri,
+NS.UP.1C.4,Maholi,NS.UP.1C Dhaurahra,subdistrict+AC name,0,Maholi,6880,Sitapur,322,MOVE (empty: villages in Phase E),,NS.UP.1D Sitapur,
+NS.UP.1C.5,Hargaon,NS.UP.1C Dhaurahra,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.1D.1 Sitapur,NS.UP.1D Sitapur,"AC's largest sub-district present in master: Sitapur (Sitapur, 153 AC villages)"
+NS.UP.1D.1,Sitapur,NS.UP.1D Sitapur,subdistrict+AC name,>0,Sitapur,804,Sitapur,380,KEEP,,NS.UP.1D Sitapur,
+NS.UP.1D.2,Laharpur,NS.UP.1D Sitapur,subdistrict+AC name,>0,Laharpur,805,Sitapur,330,KEEP,,NS.UP.1D Sitapur,
+NS.UP.1D.3,Biswan,NS.UP.1D Sitapur,subdistrict+AC name,>0,Biswan,806,Sitapur,354,KEEP,,NS.UP.1D Sitapur,
+NS.UP.1D.4,Sevata,NS.UP.1D Sitapur,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.1D.3 Biswan,NS.UP.1D Sitapur,"AC's largest sub-district present in master: Biswan (Sitapur, 163 AC villages)"
+NS.UP.1D.5,Mahmoodabad,NS.UP.1D Sitapur,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.1D.6 Mahmudabad,NS.UP.1D Sitapur,"AC's largest sub-district present in master: Mahmudabad (Sitapur, 331 AC villages)"
+NS.UP.1D.6,Mahmudabad,NS.UP.1D Sitapur,revenue subdistrict,>0,Mahmudabad,807,Sitapur,363,KEEP,,NS.UP.1D Sitapur,
+NS.UP.1E.1,Sawayazpur,NS.UP.1E Hardoi,revenue subdistrict,0,Sawayajpur,810,Hardoi,385,KEEP (empty: villages in Phase E),,NS.UP.1E Hardoi,
+NS.UP.1E.2,Shahabad (Hardoi),NS.UP.1E Hardoi,subdistrict+AC name,0,Shahabad,809,Hardoi,459,KEEP (empty: villages in Phase E),,NS.UP.1E Hardoi,
+NS.UP.1E.3,Hardoi,NS.UP.1E Hardoi,subdistrict+AC name,>0,Hardoi,811,Hardoi,476,KEEP,,NS.UP.1E Hardoi,
+NS.UP.1E.4,Gopamau,NS.UP.1E Hardoi,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.1E.3 Hardoi,NS.UP.1E Hardoi,"AC's largest sub-district present in master: Hardoi (Hardoi, 228 AC villages)"
+NS.UP.1E.5,Sandi,NS.UP.1E Hardoi,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.1E.3 Hardoi,NS.UP.1E Hardoi,"AC's largest sub-district present in master: Hardoi (Hardoi, 71 AC villages)"
+NS.UP.1F.1,Misrikh,NS.UP.1F Misrikh,subdistrict+AC name,>0,Misrikh,803,Sitapur,352,MOVE,,NS.UP.1D Sitapur,
+NS.UP.1F.2,Bilgram-Mallanwan,NS.UP.1F Misrikh,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.1F.6 Bilgram,NS.UP.1E Hardoi,"AC's largest sub-district present in master: Bilgram (Hardoi, 396 AC villages)"
+NS.UP.1F.3,Balamau,NS.UP.1F Misrikh,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.1F.4 Sandila,NS.UP.1E Hardoi,"AC's largest sub-district present in master: Sandila (Hardoi, 226 AC villages)"
+NS.UP.1F.4,Sandila,NS.UP.1F Misrikh,subdistrict+AC name,>0,Sandila,813,Hardoi,420,MOVE,,NS.UP.1E Hardoi,
+NS.UP.1F.5,Bilhaur,NS.UP.1F Misrikh,subdistrict+AC name,>0,Bilhaur,848,Kanpur Nagar,414,MOVE,,NS.UP.4F Kanpur Nagar,
+NS.UP.1F.6,Bilgram,NS.UP.1F Misrikh,revenue subdistrict,>0,Bilgram,812,Hardoi,361,MOVE,,NS.UP.1E Hardoi,
+NS.UP.1F.7,Sawayajpur,NS.UP.1F Misrikh,revenue subdistrict,>0,Sawayajpur,810,Hardoi,385,"MERGE (twin, lower id survives unless members say otherwise)",NS.UP.1E.1,NS.UP.1E Hardoi,
+NS.UP.1F.8,Shahabad,NS.UP.1F Misrikh,subdistrict+AC name,>0,,,,,VILLAGE CHECK,,,"AMBIGUOUS: Shahabad (Rampur, 211 villages) / Shahabad (Hardoi, 459 villages)"
+NS.UP.20.1,Bangarmau,NS.UP.20 Unnao,subdistrict+AC name,0,Bangarmau,6160,Unnao,220,KEEP (empty: villages in Phase E),,NS.UP.20 Unnao,
+NS.UP.20.2,Safipur,NS.UP.20 Unnao,subdistrict+AC name,>0,Safipur,814,Unnao,180,KEEP,,NS.UP.20 Unnao,
+NS.UP.20.3,Mohan,NS.UP.20 Unnao,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.20.8 Hasanganj,NS.UP.20 Unnao,"AC's largest sub-district present in master: Hasanganj (Unnao, 364 AC villages)"
+NS.UP.20.4,Unnao,NS.UP.20 Unnao,subdistrict+AC name,>0,Unnao,816,Unnao,302,KEEP,,NS.UP.20 Unnao,
+NS.UP.20.5,Bhagwantnagar,NS.UP.20 Unnao,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.20.7 Bighapur,NS.UP.20 Unnao,"AC's largest sub-district present in master: Bighapur (Unnao, 205 AC villages)"
+NS.UP.20.6,Purwa,NS.UP.20 Unnao,subdistrict+AC name,>0,Purwa,817,Unnao,270,KEEP,,NS.UP.20 Unnao,
+NS.UP.20.7,Bighapur,NS.UP.20 Unnao,revenue subdistrict,>0,Bighapur,818,Unnao,315,KEEP,,NS.UP.20 Unnao,
+NS.UP.20.8,Hasanganj,NS.UP.20 Unnao,revenue subdistrict,>0,Hasanganj,815,Unnao,514,KEEP,,NS.UP.20 Unnao,
+NS.UP.21.1,Sidhauli,NS.UP.21 Mohanlalganj,subdistrict+AC name,>0,Sidhauli,808,Sitapur,324,MOVE,,NS.UP.1D Sitapur,
+NS.UP.21.2,Malihabad,NS.UP.21 Mohanlalganj,subdistrict+AC name,>0,Malihabad,819,Lucknow,188,MOVE,,NS.UP.22 Lucknow,
+NS.UP.21.3,Bakshi Kaa Talab,NS.UP.21 Mohanlalganj,subdistrict+AC name,0,Bakshi Ka Talab,820,Lucknow,221,MOVE (empty: villages in Phase E),,NS.UP.22 Lucknow,
+NS.UP.21.4,Sarojini Nagar,NS.UP.21 Mohanlalganj,subdistrict+AC name,0,Sarojani Nagar,6094,Lucknow,134,MOVE (empty: villages in Phase E),,NS.UP.22 Lucknow,
+NS.UP.21.5,Mohanlalganj,NS.UP.21 Mohanlalganj,subdistrict+AC name,>0,Mohanlalganj,822,Lucknow,231,MOVE,,NS.UP.22 Lucknow,
+NS.UP.21.6,Bakshi Ka Talab,NS.UP.21 Mohanlalganj,subdistrict+AC name,>0,Bakshi Ka Talab,820,Lucknow,221,"MERGE (twin, lower id survives unless members say otherwise)",NS.UP.21.3,NS.UP.22 Lucknow,
+NS.UP.21.7,Lucknow,NS.UP.21 Mohanlalganj,neither,>0,Sadar,821,Lucknow,190,MOVE,,NS.UP.22 Lucknow,
+NS.UP.22.1,Lucknow West,NS.UP.22 Lucknow,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.21.3 Bakshi Ka Talab,NS.UP.22 Lucknow,"AC's largest sub-district present in master: Bakshi Ka Talab (Lucknow, 18 AC villages)"
+NS.UP.22.2,Lucknow North,NS.UP.22 Lucknow,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.21.3 Bakshi Ka Talab,NS.UP.22 Lucknow,"AC's largest sub-district present in master: Bakshi Ka Talab (Lucknow, 18 AC villages)"
+NS.UP.22.3,Lucknow East,NS.UP.22 Lucknow,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.21.3 Bakshi Ka Talab,NS.UP.22 Lucknow,"AC's largest sub-district present in master: Bakshi Ka Talab (Lucknow, 17 AC villages)"
+NS.UP.22.4,Lucknow Central,NS.UP.22 Lucknow,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.21.3 Bakshi Ka Talab,NS.UP.22 Lucknow,"AC's largest sub-district present in master: Bakshi Ka Talab (Lucknow, 28 AC villages)"
+NS.UP.22.5,Lucknow Cantonment,NS.UP.22 Lucknow,neither,0,Sadar,821,Lucknow,190,"MERGE (twin, lower id survives unless members say otherwise) (empty: villages in Phase E)",NS.UP.21.7,NS.UP.22 Lucknow,
+NS.UP.23.1,Bachhrawan,NS.UP.23 Rae Bareli,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.23.3 Rae Bareli,NS.UP.23 Rae Bareli,"AC's largest sub-district present in master: Rae Bareli (Rae Bareli, 15 AC villages)"
+NS.UP.23.2,Harchandpur,NS.UP.23 Rae Bareli,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.23.3 Rae Bareli,NS.UP.23 Rae Bareli,"AC's largest sub-district present in master: Rae Bareli (Rae Bareli, 134 AC villages)"
+NS.UP.23.3,Rae Bareli,NS.UP.23 Rae Bareli,subdistrict+AC name,>0,Rae Bareli,825,Rae Bareli,363,KEEP,,NS.UP.23 Rae Bareli,
+NS.UP.23.4,Sareni,NS.UP.23 Rae Bareli,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.23.7 Lalganj,NS.UP.23 Rae Bareli,"AC's largest sub-district present in master: Lalganj (Rae Bareli, 259 AC villages)"
+NS.UP.23.5,Unchahar,NS.UP.23 Rae Bareli,subdistrict+AC name,>0,Unchahar,828,Rae Bareli,223,KEEP,,NS.UP.23 Rae Bareli,
+NS.UP.23.6,Dalmau,NS.UP.23 Rae Bareli,revenue subdistrict,>0,Dalmau,827,Rae Bareli,197,KEEP,,NS.UP.23 Rae Bareli,
+NS.UP.23.7,Lalganj,NS.UP.23 Rae Bareli,subdistrict+AC name,>0,Lalganj,826,Rae Bareli,347,KEEP,,NS.UP.23 Rae Bareli,
+NS.UP.24.1,Tiloi,NS.UP.24 Amethi,subdistrict+AC name,>0,Tiloi,824,Amethi,199,KEEP,,NS.UP.24 Amethi,
+NS.UP.24.2,Jagdishpur,NS.UP.24 Amethi,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.4D.7 Musafirkhana,NS.UP.24 Amethi,"AC's largest sub-district present in master: Musafirkhana (Amethi, 164 AC villages)"
+NS.UP.24.3,Gauriganj,NS.UP.24 Amethi,subdistrict+AC name,>0,Gauriganj,913,Amethi,259,KEEP,,NS.UP.24 Amethi,
+NS.UP.24.4,Amethi,NS.UP.24 Amethi,subdistrict+AC name,>0,Amethi,914,Amethi,293,KEEP,,NS.UP.24 Amethi,
+NS.UP.24.5,Salon,NS.UP.24 Amethi,subdistrict+AC name,>0,Salon,829,Rae Bareli,265,MOVE,,NS.UP.23 Rae Bareli,
+NS.UP.25.1,Aliganj,NS.UP.25 Farrukhabad,subdistrict+AC name,>0,Aliganj,1007,Etah,241,MOVE,,NS.UP.16 Etah,
+NS.UP.25.2,Kaimganj,NS.UP.25 Farrukhabad,subdistrict+AC name,>0,Kaimganj,830,Farrukhabad,443,KEEP,,NS.UP.25 Farrukhabad,
+NS.UP.25.3,Amritpur,NS.UP.25 Farrukhabad,subdistrict+AC name,>0,Amritpur,831,Farrukhabad,172,KEEP,,NS.UP.25 Farrukhabad,
+NS.UP.25.4,Farrukhabad,NS.UP.25 Farrukhabad,subdistrict+AC name,>0,Farrukhabad,832,Farrukhabad,407,KEEP,,NS.UP.25 Farrukhabad,
+NS.UP.25.5,Bhojpur (Farrukhabad),NS.UP.25 Farrukhabad,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.25.4 Farrukhabad,NS.UP.25 Farrukhabad,"AC's largest sub-district present in master: Farrukhabad (Farrukhabad, 245 AC villages)"
+NS.UP.26.1,Etawah,NS.UP.26 Etawah,subdistrict+AC name,>0,Etawah,838,Etawah,208,KEEP,,NS.UP.26 Etawah,
+NS.UP.26.2,Bharthana,NS.UP.26 Etawah,subdistrict+AC name,>0,Bharthana,839,Etawah,168,KEEP,,NS.UP.26 Etawah,
+NS.UP.26.3,Dibiyapur,NS.UP.26 Etawah,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.26.4 Auraiya,NS.UP.51 Auraiya,"AC's largest sub-district present in master: Auraiya (Auraiya, 141 AC villages)"
+NS.UP.26.4,Auraiya,NS.UP.26 Etawah,subdistrict+AC name,>0,Auraiya,842,Auraiya,258,MOVE,,NS.UP.51 Auraiya (NEW),
+NS.UP.26.5,Sikandra (Etawah),NS.UP.26 Etawah,subdistrict+AC name,0,Sikandra,847,Kanpur Dehat,211,MOVE (empty: villages in Phase E),,NS.UP.55 Kanpur Dehat (NEW),
+NS.UP.26.6,Chakarnagar,NS.UP.26 Etawah,revenue subdistrict,>0,Chakarnagar,840,Etawah,107,KEEP,,NS.UP.26 Etawah,
+NS.UP.26.7,Saifai,NS.UP.26 Etawah,revenue subdistrict,>0,Saifai,837,Etawah,69,KEEP,,NS.UP.26 Etawah,
+NS.UP.27.1,Chhibramau,NS.UP.27 Kannauj,subdistrict+AC name,>0,Chhibramau,833,Kannauj,337,KEEP,,NS.UP.27 Kannauj,
+NS.UP.27.2,Tirwa,NS.UP.27 Kannauj,subdistrict+AC name,>0,Tirwa,835,Kannauj,166,KEEP,,NS.UP.27 Kannauj,
+NS.UP.27.3,Kannauj,NS.UP.27 Kannauj,subdistrict+AC name,>0,Kannauj,834,Kannauj,269,KEEP,,NS.UP.27 Kannauj,
+NS.UP.27.4,Bidhuna,NS.UP.27 Kannauj,subdistrict+AC name,>0,Bidhuna,841,Auraiya,433,MOVE,,NS.UP.51 Auraiya (NEW),
+NS.UP.27.5,Rasulabad,NS.UP.27 Kannauj,subdistrict+AC name,>0,Rasulabad,843,Kanpur Dehat,158,MOVE,,NS.UP.55 Kanpur Dehat (NEW),
+NS.UP.28.1,Akbarpur-Raniya,NS.UP.28 Akbarpur,assembly seat,0,,,,,RETIRE-SEAT (target needs hand check),,,Akbarpur (Kanpur Dehat)=185; Maitha (Kanpur Dehat)=102
+NS.UP.28.2,Bithoor,NS.UP.28 Akbarpur,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.4F.5 Kanpur,NS.UP.4F Kanpur Nagar,"AC's largest sub-district present in master: Kanpur (Kanpur Nagar, 175 AC villages)"
+NS.UP.28.3,Kalyanpur,NS.UP.28 Akbarpur,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.4F.5 Kanpur,NS.UP.4F Kanpur Nagar,"AC's largest sub-district present in master: Kanpur (Kanpur Nagar, 17 AC villages)"
+NS.UP.28.4,Maharajpur,NS.UP.28 Akbarpur,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.4F.5 Kanpur,NS.UP.4F Kanpur Nagar,"AC's largest sub-district present in master: Kanpur (Kanpur Nagar, 9 AC villages)"
+NS.UP.28.5,Ghatampur,NS.UP.28 Akbarpur,subdistrict+AC name,>0,Ghatampur,850,Kanpur Nagar,242,MOVE,,NS.UP.4F Kanpur Nagar,
+NS.UP.29.1,Bhognipur,NS.UP.29 Jalaun,subdistrict+AC name,>0,Bhognipur,846,Kanpur Dehat,221,MOVE,,NS.UP.55 Kanpur Dehat (NEW),
+NS.UP.29.2,Madhogarh,NS.UP.29 Jalaun,revenue subdistrict,>0,Madhogarh,851,Jalaun,257,KEEP,,NS.UP.29 Jalaun,
+NS.UP.29.3,Kalpi,NS.UP.29 Jalaun,subdistrict+AC name,>0,Kalpi,853,Jalaun,243,KEEP,,NS.UP.29 Jalaun,
+NS.UP.29.4,Orai,NS.UP.29 Jalaun,subdistrict+AC name,>0,Orai,854,Jalaun,161,KEEP,,NS.UP.29 Jalaun,
+NS.UP.29.5,Garautha,NS.UP.29 Jalaun,subdistrict+AC name,>0,Garautha,857,Jhansi,153,MOVE,,NS.UP.2A Jhansi,
+NS.UP.29.6,Jalaun,NS.UP.29 Jalaun,revenue subdistrict,>0,Jalaun,852,Jalaun,222,KEEP,,NS.UP.29 Jalaun,
+NS.UP.29.7,Konch,NS.UP.29 Jalaun,revenue subdistrict,>0,Konch,855,Jalaun,278,KEEP,,NS.UP.29 Jalaun,
+NS.UP.29.8,Jhansi,NS.UP.29 Jalaun,revenue subdistrict,>0,Jhansi,860,Jhansi,183,MOVE,,NS.UP.2A Jhansi,
+NS.UP.29.9,Moth,NS.UP.29 Jalaun,revenue subdistrict,>0,Moth,856,Jhansi,219,MOVE,,NS.UP.2A Jhansi,
+NS.UP.29.A,Tahrauli,NS.UP.29 Jalaun,revenue subdistrict,>0,Tahrauli,858,Jhansi,152,MOVE,,NS.UP.2A Jhansi,
+NS.UP.29.B,Akbarpur,NS.UP.29 Jalaun,subdistrict+AC name,>0,,,,,VILLAGE CHECK,,,"AMBIGUOUS: Akbarpur (Kanpur Dehat, 174 villages) / Akbarpur (Ambedkar Nagar, 365 villages)"
+NS.UP.29.C,Derapur,NS.UP.29 Jalaun,revenue subdistrict,>0,Derapur,844,Kanpur Dehat,150,MOVE,,NS.UP.55 Kanpur Dehat (NEW),
+NS.UP.29.D,Sikandra,NS.UP.29 Jalaun,subdistrict+AC name,>0,Sikandra,847,Kanpur Dehat,211,"MERGE (twin, lower id survives unless members say otherwise)",NS.UP.26.5,NS.UP.55 Kanpur Dehat (NEW),
+NS.UP.2A.1,Babina,NS.UP.2A Jhansi,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.29.8 Jhansi,NS.UP.2A Jhansi,"AC's largest sub-district present in master: Jhansi (Jhansi, 197 AC villages)"
+NS.UP.2A.2,Jhansi Nagar,NS.UP.2A Jhansi,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.29.8 Jhansi,NS.UP.2A Jhansi,"AC's largest sub-district present in master: Jhansi (Jhansi, 82 AC villages)"
+NS.UP.2A.3,Mauranipur,NS.UP.2A Jhansi,subdistrict+AC name,>0,Mauranipur,859,Jhansi,155,KEEP,,NS.UP.2A Jhansi,
+NS.UP.2A.4,Lalitpur,NS.UP.2A Jhansi,subdistrict+AC name,>0,Lalitpur,862,Lalitpur,215,MOVE,,NS.UP.57 Lalitpur (NEW),
+NS.UP.2A.5,Mehroni,NS.UP.2A Jhansi,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.2A.6 Mahroni,NS.UP.57 Lalitpur,"AC's largest sub-district present in master: Mahroni (Lalitpur, 143 AC villages)"
+NS.UP.2A.6,Mahroni,NS.UP.2A Jhansi,revenue subdistrict,>0,Mahroni,863,Lalitpur,134,MOVE,,NS.UP.57 Lalitpur (NEW),
+NS.UP.2A.7,Talbehat,NS.UP.2A Jhansi,revenue subdistrict,>0,Talbehat,861,Lalitpur,169,MOVE,,NS.UP.57 Lalitpur (NEW),
+NS.UP.2B.1,Hamirpur (UP),NS.UP.2B Hamirpur,subdistrict+AC name,0,Hamirpur,864,Hamirpur,195,KEEP (empty: villages in Phase E),,NS.UP.2B Hamirpur,
+NS.UP.2B.2,Rath,NS.UP.2B Hamirpur,subdistrict+AC name,>0,Rath,865,Hamirpur,138,KEEP,,NS.UP.2B Hamirpur,
+NS.UP.2B.3,Mahoba,NS.UP.2B Hamirpur,subdistrict+AC name,>0,Mahoba,870,Mahoba,133,MOVE,,NS.UP.58 Mahoba (NEW),
+NS.UP.2B.4,Charkhari,NS.UP.2B Hamirpur,subdistrict+AC name,>0,Charkhari,869,Mahoba,116,MOVE,,NS.UP.58 Mahoba (NEW),
+NS.UP.2B.5,Tindwari,NS.UP.2B Hamirpur,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.2C.3 Banda,NS.UP.2C Banda,"AC's largest sub-district present in master: Banda (Banda, 127 AC villages)"
+NS.UP.2B.6,Hamirpur,NS.UP.2B Hamirpur,subdistrict+AC name,>0,Hamirpur,864,Hamirpur,195,"MERGE (twin, lower id survives unless members say otherwise)",NS.UP.2B.1,NS.UP.2B Hamirpur,
+NS.UP.2B.7,Maudaha,NS.UP.2B Hamirpur,revenue subdistrict,>0,Maudaha,867,Hamirpur,179,KEEP,,NS.UP.2B Hamirpur,
+NS.UP.2B.8,Sarila,NS.UP.2B Hamirpur,revenue subdistrict,>0,Sarila,866,Hamirpur,120,KEEP,,NS.UP.2B Hamirpur,
+NS.UP.2B.9,Kulpahar,NS.UP.2B Hamirpur,revenue subdistrict,>0,Kulpahar,868,Mahoba,272,MOVE,,NS.UP.58 Mahoba (NEW),
+NS.UP.2C.1,Baberu,NS.UP.2C Banda,subdistrict+AC name,>0,Baberu,872,Banda,208,KEEP,,NS.UP.2C Banda,
+NS.UP.2C.2,Naraini,NS.UP.2C Banda,subdistrict+AC name,>0,Naraini,874,Banda,189,KEEP,,NS.UP.2C Banda,
+NS.UP.2C.3,Banda,NS.UP.2C Banda,subdistrict+AC name,>0,Banda,871,Banda,141,KEEP,,NS.UP.2C Banda,
+NS.UP.2C.4,Chitrakoot,NS.UP.2C Banda,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.41.6 Karwi,NS.UP.53 Chitrakoot,"AC's largest sub-district present in master: Karwi (Chitrakoot, 217 AC villages)"
+NS.UP.2C.5,Manikpur,NS.UP.2C Banda,subdistrict+AC name,0,Manikpur,5930,Chitrakoot,123,MOVE (empty: villages in Phase E),,NS.UP.53 Chitrakoot (NEW),
+NS.UP.2C.6,Atarra,NS.UP.2C Banda,revenue subdistrict,>0,Atarra,873,Banda,109,KEEP,,NS.UP.2C Banda,
+NS.UP.2D.1,Jahanabad,NS.UP.2D Fatehpur,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.2D.2 Bindki,NS.UP.2D Fatehpur,"AC's largest sub-district present in master: Bindki (Fatehpur, 295 AC villages)"
+NS.UP.2D.2,Bindki,NS.UP.2D Fatehpur,revenue subdistrict,>0,Bindki,877,Fatehpur,426,KEEP,,NS.UP.2D Fatehpur,
+NS.UP.2D.3,Fatehpur,NS.UP.2D Fatehpur,subdistrict+AC name,>0,Fatehpur,878,Fatehpur,571,KEEP,,NS.UP.2D Fatehpur,
+NS.UP.2D.4,Ayah Shah,NS.UP.2D Fatehpur,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.2D.3 Fatehpur,NS.UP.2D Fatehpur,"AC's largest sub-district present in master: Fatehpur (Fatehpur, 190 AC villages)"
+NS.UP.2D.5,Husainganj,NS.UP.2D Fatehpur,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.2D.6 Khaga,NS.UP.2D Fatehpur,"AC's largest sub-district present in master: Khaga (Fatehpur, 334 AC villages)"
+NS.UP.2D.6,Khaga,NS.UP.2D Fatehpur,subdistrict+AC name,>0,Khaga,879,Fatehpur,572,KEEP,,NS.UP.2D Fatehpur,
+NS.UP.2D.7,Nawabganj,NS.UP.2D Fatehpur,subdistrict+AC name,>0,,,,,VILLAGE CHECK,,,"AMBIGUOUS: Nawabganj (Bareilly, 331 villages) / Nawabganj (Bara Banki, 393 villages)"
+NS.UP.2D.8,Ramnagar,NS.UP.2D Fatehpur,subdistrict+AC name,>0,Ramnagar,897,Bara Banki,241,MOVE,,NS.UP.31 Bara Banki,
+NS.UP.2D.9,Ramsanehighat,NS.UP.2D Fatehpur,revenue subdistrict,>0,Ramsanehighat,900,Bara Banki,249,MOVE,,NS.UP.31 Bara Banki,
+NS.UP.2D.A,Sirauli Gauspur,NS.UP.2D Fatehpur,revenue subdistrict,>0,Sirauli Gauspur,899,Bara Banki,189,MOVE,,NS.UP.31 Bara Banki,
+NS.UP.2E.1,Babaganj,NS.UP.2E Kaushambi,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.2E.2 Kunda,NS.UP.4E Pratapgarh,"AC's largest sub-district present in master: Kunda (Pratapgarh, 275 AC villages)"
+NS.UP.2E.2,Kunda,NS.UP.2E Kaushambi,subdistrict+AC name,>0,Kunda,881,Pratapgarh,525,MOVE,,NS.UP.4E Pratapgarh,
+NS.UP.2E.3,Sirathu,NS.UP.2E Kaushambi,subdistrict+AC name,>0,Sirathu,885,Kaushambi,298,KEEP,,NS.UP.2E Kaushambi,
+NS.UP.2E.4,Manjhanpur,NS.UP.2E Kaushambi,subdistrict+AC name,>0,Manjhanpur,886,Kaushambi,315,KEEP,,NS.UP.2E Kaushambi,
+NS.UP.2E.5,Chail,NS.UP.2E Kaushambi,subdistrict+AC name,>0,Chail,887,Kaushambi,270,KEEP,,NS.UP.2E Kaushambi,
+NS.UP.2F.1,Phaphamau,NS.UP.2F Phulpur,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.2F.2 Soraon,NS.UP.30 Prayagraj,"AC's largest sub-district present in master: Soraon (Prayagraj, 308 AC villages)"
+NS.UP.2F.2,Soraon,NS.UP.2F Phulpur,subdistrict+AC name,>0,Soraon,888,Prayagraj,456,MOVE,,NS.UP.30 Prayagraj,
+NS.UP.2F.3,Phulpur,NS.UP.2F Phulpur,subdistrict+AC name,>0,,,,,VILLAGE CHECK,,,"AMBIGUOUS: Phulpur (Prayagraj, 567 villages) / Phulpur (Azamgarh, 397 villages)"
+NS.UP.2F.4,Allahabad West,NS.UP.2F Phulpur,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.2F.6 Allahabad,NS.UP.30 Prayagraj,"AC's largest sub-district present in master: Allahabad (Prayagraj, 211 AC villages)"
+NS.UP.2F.5,Allahabad North,NS.UP.2F Phulpur,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.2F.6 Allahabad,NS.UP.30 Prayagraj,"AC's largest sub-district present in master: Allahabad (Prayagraj, 23 AC villages)"
+NS.UP.2F.6,Allahabad,NS.UP.2F Phulpur,revenue subdistrict,>0,Allahabad,890,Prayagraj,193,MOVE,,NS.UP.30 Prayagraj,
+NS.UP.2F.7,Karchhana,NS.UP.2F Phulpur,subdistrict+AC name,>0,Karchhana,892,Prayagraj,360,MOVE,,NS.UP.30 Prayagraj,
+NS.UP.30.1,Meja,NS.UP.30 Allahabad,subdistrict+AC name,>0,Meja,894,Prayagraj,395,KEEP,,NS.UP.30 Prayagraj,
+NS.UP.30.2,Karachhana,NS.UP.30 Allahabad,subdistrict+AC name,0,Karchhana,892,Prayagraj,360,"MERGE (twin, lower id survives unless members say otherwise) (empty: villages in Phase E)",NS.UP.2F.7,NS.UP.30 Prayagraj,
+NS.UP.30.3,Allahabad South,NS.UP.30 Allahabad,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.2F.6 Allahabad,NS.UP.30 Prayagraj,"AC's largest sub-district present in master: Allahabad (Prayagraj, 36 AC villages)"
+NS.UP.30.4,Bara,NS.UP.30 Allahabad,subdistrict+AC name,>0,Bara,891,Prayagraj,327,KEEP,,NS.UP.30 Prayagraj,
+NS.UP.30.5,Koraon,NS.UP.30 Allahabad,subdistrict+AC name,>0,Koraon,895,Prayagraj,278,KEEP,,NS.UP.30 Prayagraj,
+NS.UP.31.1,Kursi,NS.UP.31 Barabanki,assembly seat,0,,,,,RETIRE-SEAT (target needs hand check),,,Fatehpur (Bara Banki)=434; Nawabganj (Bara Banki)=16
+NS.UP.31.2,Ram Nagar (Barabanki),NS.UP.31 Barabanki,subdistrict+AC name,0,Ramnagar,897,Bara Banki,241,"MERGE (twin, lower id survives unless members say otherwise) (empty: villages in Phase E)",NS.UP.2D.8,NS.UP.31 Bara Banki,
+NS.UP.31.3,Barabanki,NS.UP.31 Barabanki,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.2D.9 Ramsanehighat,NS.UP.31 Bara Banki,"AC's largest sub-district present in master: Ramsanehighat (Bara Banki, 12 AC villages)"
+NS.UP.31.4,Zaidpur,NS.UP.31 Barabanki,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.31.5 Haidergarh,NS.UP.31 Bara Banki,"AC's largest sub-district present in master: Haidergarh (Bara Banki, 22 AC villages)"
+NS.UP.31.5,Haidergarh,NS.UP.31 Barabanki,subdistrict+AC name,>0,Haidergarh,901,Bara Banki,373,KEEP,,NS.UP.31 Bara Banki,
+NS.UP.32.1,Dariyabad,NS.UP.32 Faizabad,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.2D.9 Ramsanehighat,NS.UP.31 Bara Banki,"AC's largest sub-district present in master: Ramsanehighat (Bara Banki, 248 AC villages)"
+NS.UP.32.2,Rudauli,NS.UP.32 Faizabad,subdistrict+AC name,>0,Rudauli,902,Ayodhya,246,KEEP,,NS.UP.32 Ayodhya,
+NS.UP.32.3,Milkipur,NS.UP.32 Faizabad,subdistrict+AC name,>0,Milkipur,903,Ayodhya,280,KEEP,,NS.UP.32 Ayodhya,
+NS.UP.32.4,Bikapur,NS.UP.32 Faizabad,subdistrict+AC name,>0,Bikapur,906,Ayodhya,351,KEEP,,NS.UP.32 Ayodhya,
+NS.UP.32.5,Ayodhya,NS.UP.32 Faizabad,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.32.6 Faizabad,NS.UP.32 Ayodhya,"AC's largest sub-district present in master: Faizabad (Ayodhya, 169 AC villages)"
+NS.UP.32.6,Faizabad,NS.UP.32 Faizabad,revenue subdistrict,>0,Faizabad,905,Ayodhya,265,KEEP,,NS.UP.32 Ayodhya,
+NS.UP.32.7,Sohawal,NS.UP.32 Faizabad,revenue subdistrict,>0,Sohawal,904,Ayodhya,159,KEEP,,NS.UP.32 Ayodhya,
+NS.UP.33.1,Balha,NS.UP.33 Bahraich,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.33.2 Nanpara,NS.UP.33 Bahraich,"AC's largest sub-district present in master: Nanpara (Bahraich, 30 AC villages)"
+NS.UP.33.2,Nanpara,NS.UP.33 Bahraich,subdistrict+AC name,>0,Nanpara,919,Bahraich,256,KEEP,,NS.UP.33 Bahraich,
+NS.UP.33.3,Matera,NS.UP.33 Bahraich,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.33.2 Nanpara,NS.UP.33 Bahraich,"AC's largest sub-district present in master: Nanpara (Bahraich, 106 AC villages)"
+NS.UP.33.4,Mahasi,NS.UP.33 Bahraich,subdistrict+AC name,>0,Mahasi,920,Bahraich,226,KEEP,,NS.UP.33 Bahraich,
+NS.UP.33.5,Bahraich,NS.UP.33 Bahraich,subdistrict+AC name,>0,Bahraich,921,Bahraich,238,KEEP,,NS.UP.33 Bahraich,
+NS.UP.34.1,Payagpur,NS.UP.34 Kaisarganj,subdistrict+AC name,0,Payagpur,6861,Bahraich,196,MOVE (empty: villages in Phase E),,NS.UP.33 Bahraich,
+NS.UP.34.2,Kaiserganj,NS.UP.34 Kaisarganj,subdistrict+AC name,>0,Kaiserganj,922,Bahraich,358,MOVE,,NS.UP.33 Bahraich,
+NS.UP.34.3,Katra Bazar,NS.UP.34 Kaisarganj,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.34.4 Colonelganj,NS.UP.36 Gonda,"AC's largest sub-district present in master: Colonelganj (Gonda, 198 AC villages)"
+NS.UP.34.4,Colonelganj,NS.UP.34 Kaisarganj,subdistrict+AC name,>0,Colonelganj,929,Gonda,388,MOVE,,NS.UP.36 Gonda,
+NS.UP.34.5,Tarabganj,NS.UP.34 Kaisarganj,subdistrict+AC name,>0,Tarabganj,930,Gonda,366,MOVE,,NS.UP.36 Gonda,
+NS.UP.35.1,Bhinga,NS.UP.35 Shrawasti,subdistrict+AC name,>0,Bhinga,923,Shrawasti,197,KEEP,,NS.UP.35 Shrawasti,
+NS.UP.35.2,Shrawasti,NS.UP.35 Shrawasti,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.35.6 Ikauna,NS.UP.35 Shrawasti,"AC's largest sub-district present in master: Ikauna (Shrawasti, 204 AC villages)"
+NS.UP.35.3,Tulsipur,NS.UP.35 Shrawasti,subdistrict+AC name,>0,Tulsipur,926,Balrampur,390,MOVE,,NS.UP.52 Balrampur (NEW),
+NS.UP.35.4,Gainsari,NS.UP.35 Shrawasti,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.35.3 Tulsipur,NS.UP.52 Balrampur,"AC's largest sub-district present in master: Tulsipur (Balrampur, 313 AC villages)"
+NS.UP.35.5,Balrampur,NS.UP.35 Shrawasti,subdistrict+AC name,>0,Balrampur,925,Balrampur,270,MOVE,,NS.UP.52 Balrampur (NEW),
+NS.UP.35.6,Ikauna,NS.UP.35 Shrawasti,revenue subdistrict,>0,Ikauna,924,Shrawasti,193,KEEP,,NS.UP.35 Shrawasti,
+NS.UP.36.1,Utraula,NS.UP.36 Gonda,subdistrict+AC name,>0,Utraula,927,Balrampur,365,MOVE,,NS.UP.52 Balrampur (NEW),
+NS.UP.36.2,Mehnaun,NS.UP.36 Gonda,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.36.3 Gonda,NS.UP.36 Gonda,"AC's largest sub-district present in master: Gonda (Gonda, 301 AC villages)"
+NS.UP.36.3,Gonda,NS.UP.36 Gonda,subdistrict+AC name,>0,Gonda,928,Gonda,620,KEEP,,NS.UP.36 Gonda,
+NS.UP.36.4,Mankapur,NS.UP.36 Gonda,subdistrict+AC name,>0,Mankapur,931,Gonda,502,KEEP,,NS.UP.36 Gonda,
+NS.UP.36.5,Gaura,NS.UP.36 Gonda,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.36.4 Mankapur,NS.UP.36 Gonda,"AC's largest sub-district present in master: Mankapur (Gonda, 399 AC villages)"
+NS.UP.37.1,Shohratgarh,NS.UP.37 Domariyaganj,subdistrict+AC name,>0,Shohratgarh,932,Siddharthnagar,383,MOVE,,NS.UP.5B Siddharthnagar (NEW),
+NS.UP.37.2,Kapilvastu,NS.UP.37 Domariyaganj,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.37.1 Shohratgarh,NS.UP.5B Siddharthnagar,"AC's largest sub-district present in master: Shohratgarh (Siddharthnagar, 30 AC villages)"
+NS.UP.37.3,Bansi,NS.UP.37 Domariyaganj,subdistrict+AC name,>0,Bansi,934,Siddharthnagar,802,MOVE,,NS.UP.5B Siddharthnagar (NEW),
+NS.UP.37.4,Itwa,NS.UP.37 Domariyaganj,subdistrict+AC name,>0,Itwa,935,Siddharthnagar,461,MOVE,,NS.UP.5B Siddharthnagar (NEW),
+NS.UP.37.5,Domariyaganj,NS.UP.37 Domariyaganj,subdistrict+AC name,>0,Domariyaganj,936,Siddharthnagar,450,MOVE,,NS.UP.5B Siddharthnagar (NEW),
+NS.UP.37.6,Naugarh,NS.UP.37 Domariyaganj,revenue subdistrict,>0,,,,,VILLAGE CHECK,,,"AMBIGUOUS: Naugarh (Chandauli, 143 villages) / Naugarh (Siddharthnagar, 496 villages)"
+NS.UP.38.1,Harraiya,NS.UP.38 Basti,subdistrict+AC name,>0,Harraiya,938,Basti,1560,KEEP,,NS.UP.38 Basti,
+NS.UP.38.2,Kaptanganj,NS.UP.38 Basti,subdistrict+AC name,0,Kaptanganj,6879,Kushinagar,182,MOVE (empty: villages in Phase E),,NS.UP.3D Kushinagar,
+NS.UP.38.3,Rudhauli,NS.UP.38 Basti,subdistrict+AC name,>0,Rudhauli,940,Basti,284,KEEP,,NS.UP.38 Basti,
+NS.UP.38.4,Basti Sadar,NS.UP.38 Basti,subdistrict+AC name,0,Basti,939,Basti,1181,KEEP (empty: villages in Phase E),,NS.UP.38 Basti,
+NS.UP.38.5,Mahadewa,NS.UP.38 Basti,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.38.4 Basti,NS.UP.38 Basti,"AC's largest sub-district present in master: Basti (Basti, 798 AC villages)"
+NS.UP.38.6,Basti,NS.UP.38 Basti,subdistrict+AC name,>0,Basti,939,Basti,1181,"MERGE (twin, lower id survives unless members say otherwise)",NS.UP.38.4,NS.UP.38 Basti,
+NS.UP.38.7,Bhanpur,NS.UP.38 Basti,revenue subdistrict,>0,Bhanpur,937,Basti,438,KEEP,,NS.UP.38 Basti,
+NS.UP.39.1,Alapur,NS.UP.39 Sant Kabir Nagar,subdistrict+AC name,0,Allapur,908,Ambedkar Nagar,509,MOVE (empty: villages in Phase E),,NS.UP.50 Ambedkar Nagar,
+NS.UP.39.2,Menhdawal,NS.UP.39 Sant Kabir Nagar,subdistrict+AC name,0,Mehdawal,941,Sant Kabir Nagar,530,KEEP (empty: villages in Phase E),,NS.UP.39 Sant Kabir Nagar,
+NS.UP.39.3,Khalilabad,NS.UP.39 Sant Kabir Nagar,subdistrict+AC name,>0,Khalilabad,942,Sant Kabir Nagar,636,KEEP,,NS.UP.39 Sant Kabir Nagar,
+NS.UP.39.4,Dhanghata,NS.UP.39 Sant Kabir Nagar,subdistrict+AC name,0,Ghanghata,943,Sant Kabir Nagar,583,KEEP (empty: villages in Phase E),,NS.UP.39 Sant Kabir Nagar,
+NS.UP.39.5,Khajani,NS.UP.39 Sant Kabir Nagar,subdistrict+AC name,0,Khajni,953,Gorakhpur,769,MOVE (empty: villages in Phase E),,NS.UP.3B Gorakhpur,
+NS.UP.39.6,Ghanghata,NS.UP.39 Sant Kabir Nagar,revenue subdistrict,>0,Ghanghata,943,Sant Kabir Nagar,583,"MERGE (twin, lower id survives unless members say otherwise)",NS.UP.39.4,NS.UP.39 Sant Kabir Nagar,
+NS.UP.39.7,Mehdawal,NS.UP.39 Sant Kabir Nagar,subdistrict+AC name,>0,Mehdawal,941,Sant Kabir Nagar,530,"MERGE (twin, lower id survives unless members say otherwise)",NS.UP.39.2,NS.UP.39 Sant Kabir Nagar,
+NS.UP.3A.1,Pharenda,NS.UP.3A Maharajganj,subdistrict+AC name,>0,Pharenda,946,Mahrajganj,234,KEEP,,NS.UP.3A Mahrajganj,
+NS.UP.3A.2,Nautanwa,NS.UP.3A Maharajganj,subdistrict+AC name,>0,Nautanwa,944,Mahrajganj,268,KEEP,,NS.UP.3A Mahrajganj,
+NS.UP.3A.3,Siswa,NS.UP.3A Maharajganj,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.3A.6 Nichlaul,NS.UP.3A Mahrajganj,"AC's largest sub-district present in master: Nichlaul (Mahrajganj, 347 AC villages)"
+NS.UP.3A.4,Maharajganj,NS.UP.3A Maharajganj,subdistrict+AC name,>0,Maharajganj,947,Mahrajganj,454,KEEP,,NS.UP.3A Mahrajganj,
+NS.UP.3A.5,Paniyara,NS.UP.3A Maharajganj,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.3A.4 Maharajganj,NS.UP.3A Mahrajganj,"AC's largest sub-district present in master: Maharajganj (Mahrajganj, 257 AC villages)"
+NS.UP.3A.6,Nichlaul,NS.UP.3A Maharajganj,revenue subdistrict,>0,Nichlaul,945,Mahrajganj,322,KEEP,,NS.UP.3A Mahrajganj,
+NS.UP.3B.1,Campierganj,NS.UP.3B Gorakhpur,revenue subdistrict,>0,Campierganj,948,Gorakhpur,217,KEEP,,NS.UP.3B Gorakhpur,
+NS.UP.3B.2,Pipraich,NS.UP.3B Gorakhpur,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.3C.8 Gorakhpur,NS.UP.3B Gorakhpur,"AC's largest sub-district present in master: Gorakhpur (Gorakhpur, 242 AC villages)"
+NS.UP.3B.3,Gorakhpur Urban,NS.UP.3B Gorakhpur,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.3C.8 Gorakhpur,NS.UP.3B Gorakhpur,"AC's largest sub-district present in master: Gorakhpur (Gorakhpur, 49 AC villages)"
+NS.UP.3B.4,Gorakhpur Rural,NS.UP.3B Gorakhpur,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.3C.8 Gorakhpur,NS.UP.3B Gorakhpur,"AC's largest sub-district present in master: Gorakhpur (Gorakhpur, 345 AC villages)"
+NS.UP.3B.5,Sahjanwa,NS.UP.3B Gorakhpur,subdistrict+AC name,>0,Sahjanwa,949,Gorakhpur,359,KEEP,,NS.UP.3B Gorakhpur,
+NS.UP.3C.1,Chauri-Chaura,NS.UP.3C Bansgaon,subdistrict+AC name,0,Chauri Chaura,951,Gorakhpur,218,MOVE (empty: villages in Phase E),,NS.UP.3B Gorakhpur,
+NS.UP.3C.2,Bansgaon,NS.UP.3C Bansgaon,subdistrict+AC name,>0,Bansgaon,952,Gorakhpur,557,MOVE,,NS.UP.3B Gorakhpur,
+NS.UP.3C.3,Chillupar,NS.UP.3C Bansgaon,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.3C.7 Gola,NS.UP.3B Gorakhpur,"AC's largest sub-district present in master: Gola (Gorakhpur, 759 AC villages)"
+NS.UP.3C.4,Rudrapur,NS.UP.3C Bansgaon,subdistrict+AC name,>0,Rudrapur,960,Deoria,295,MOVE,,NS.UP.3E Deoria,
+NS.UP.3C.5,Barhaj,NS.UP.3C Bansgaon,subdistrict+AC name,>0,Barhaj,961,Deoria,296,MOVE,,NS.UP.3E Deoria,
+NS.UP.3C.6,Chauri Chaura,NS.UP.3C Bansgaon,subdistrict+AC name,>0,Chauri Chaura,951,Gorakhpur,218,"MERGE (twin, lower id survives unless members say otherwise)",NS.UP.3C.1,NS.UP.3B Gorakhpur,
+NS.UP.3C.7,Gola,NS.UP.3C Bansgaon,revenue subdistrict,>0,Gola,954,Gorakhpur,721,MOVE,,NS.UP.3B Gorakhpur,
+NS.UP.3C.8,Gorakhpur,NS.UP.3C Bansgaon,revenue subdistrict,>0,Gorakhpur,950,Gorakhpur,652,MOVE,,NS.UP.3B Gorakhpur,
+NS.UP.3C.9,Khajni,NS.UP.3C Bansgaon,subdistrict+AC name,>0,Khajni,953,Gorakhpur,769,"MERGE (twin, lower id survives unless members say otherwise)",NS.UP.39.5,NS.UP.3B Gorakhpur,
+NS.UP.3D.1,Khadda,NS.UP.3D Kushinagar,subdistrict+AC name,0,Khadda,6878,Kushinagar,181,KEEP (empty: villages in Phase E),,NS.UP.3D Kushinagar,
+NS.UP.3D.2,Padrauna,NS.UP.3D Kushinagar,subdistrict+AC name,>0,Padrauna,955,Kushinagar,380,KEEP,,NS.UP.3D Kushinagar,
+NS.UP.3D.3,Kushinagar,NS.UP.3D Kushinagar,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.3D.6 Kasya,NS.UP.3D Kushinagar,"AC's largest sub-district present in master: Kasya (Kushinagar, 189 AC villages)"
+NS.UP.3D.4,Hata,NS.UP.3D Kushinagar,subdistrict+AC name,>0,Hata,956,Kushinagar,227,KEEP,,NS.UP.3D Kushinagar,
+NS.UP.3D.5,Ramkola,NS.UP.3D Kushinagar,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.38.2 Kaptanganj,NS.UP.3D Kushinagar,"AC's largest sub-district present in master: Kaptanganj (Kushinagar, 166 AC villages)"
+NS.UP.3D.6,Kasya,NS.UP.3D Kushinagar,revenue subdistrict,>0,Kasya,957,Kushinagar,298,KEEP,,NS.UP.3D Kushinagar,
+NS.UP.3E.1,Tamkuhi Raj,NS.UP.3E Deoria,subdistrict+AC name,>0,Tamkuhi Raj,958,Kushinagar,389,MOVE,,NS.UP.3D Kushinagar,
+NS.UP.3E.2,Fazilnagar,NS.UP.3E Deoria,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.3E.1 Tamkuhi Raj,NS.UP.3D Kushinagar,"AC's largest sub-district present in master: Tamkuhi Raj (Kushinagar, 174 AC villages)"
+NS.UP.3E.3,Deoria,NS.UP.3E Deoria,subdistrict+AC name,>0,Deoria,959,Deoria,716,KEEP,,NS.UP.3E Deoria,
+NS.UP.3E.4,Pathardeva,NS.UP.3E Deoria,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.3E.3 Deoria,NS.UP.3E Deoria,"AC's largest sub-district present in master: Deoria (Deoria, 302 AC villages)"
+NS.UP.3E.5,Rampur Karkhana,NS.UP.3E Deoria,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.3E.3 Deoria,NS.UP.3E Deoria,"AC's largest sub-district present in master: Deoria (Deoria, 221 AC villages)"
+NS.UP.3F.1,Atrauliya,NS.UP.3F Lalganj,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.40.6 Burhanpur,NS.UP.40 Azamgarh,"AC's largest sub-district present in master: Burhanpur (Azamgarh, 518 AC villages)"
+NS.UP.3F.2,Nizamabad,NS.UP.3F Lalganj,subdistrict+AC name,>0,Nizamabad,967,Azamgarh,555,MOVE,,NS.UP.40 Azamgarh,
+NS.UP.3F.3,Phulpur-Pawai,NS.UP.3F Lalganj,neither,0,Phulpur,968,Azamgarh,397,MOVE (empty: villages in Phase E),,NS.UP.40 Azamgarh,
+NS.UP.3F.4,Didarganj,NS.UP.3F Lalganj,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.3F.2 Nizamabad,NS.UP.40 Azamgarh,"AC's largest sub-district present in master: Nizamabad (Azamgarh, 112 AC villages)"
+NS.UP.3F.5,Lalganj (Azamgarh),NS.UP.3F Lalganj,subdistrict+AC name,0,Lalganj,969,Azamgarh,498,MOVE (empty: villages in Phase E),,NS.UP.40 Azamgarh,
+NS.UP.40.1,Gopalpur,NS.UP.40 Azamgarh,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.40.2 Sagri,NS.UP.40 Azamgarh,"AC's largest sub-district present in master: Sagri (Azamgarh, 551 AC villages)"
+NS.UP.40.2,Sagri,NS.UP.40 Azamgarh,subdistrict+AC name,>0,Sagri,965,Azamgarh,1042,KEEP,,NS.UP.40 Azamgarh,
+NS.UP.40.3,Mubarakpur,NS.UP.40 Azamgarh,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.40.4 Azamgarh,NS.UP.40 Azamgarh,"AC's largest sub-district present in master: Azamgarh (Azamgarh, 388 AC villages)"
+NS.UP.40.4,Azamgarh,NS.UP.40 Azamgarh,subdistrict+AC name,>0,Azamgarh,966,Azamgarh,716,KEEP,,NS.UP.40 Azamgarh,
+NS.UP.40.5,Mehnagar,NS.UP.40 Azamgarh,subdistrict+AC name,>0,Mehnagar,970,Azamgarh,330,KEEP,,NS.UP.40 Azamgarh,
+NS.UP.40.6,Burhanpur,NS.UP.40 Azamgarh,revenue subdistrict,>0,Burhanpur,964,Azamgarh,493,KEEP,,NS.UP.40 Azamgarh,
+NS.UP.40.7,Lalganj,NS.UP.40 Azamgarh,subdistrict+AC name,>0,Lalganj,969,Azamgarh,498,"MERGE (twin, lower id survives unless members say otherwise)",NS.UP.3F.5,NS.UP.40 Azamgarh,
+NS.UP.41.1,Madhuban,NS.UP.41 Ghosi,subdistrict+AC name,>0,Madhuban,972,Mau,361,MOVE,,NS.UP.59 Mau (NEW),
+NS.UP.41.2,Ghosi,NS.UP.41 Ghosi,subdistrict+AC name,>0,Ghosi,971,Mau,349,MOVE,,NS.UP.59 Mau (NEW),
+NS.UP.41.3,Muhammadabad-Gohna,NS.UP.41 Ghosi,subdistrict+AC name,0,Muhammadabad Gohna,974,Mau,514,MOVE (empty: villages in Phase E),,NS.UP.59 Mau (NEW),
+NS.UP.41.4,Mau,NS.UP.41 Ghosi,subdistrict+AC name,>0,Mau,876,Chitrakoot,176,MOVE,,NS.UP.53 Chitrakoot (NEW),
+NS.UP.41.5,Rasra,NS.UP.41 Ghosi,subdistrict+AC name,>0,Rasra,977,Ballia,408,MOVE,,NS.UP.43 Ballia,
+NS.UP.41.6,Karwi,NS.UP.41 Ghosi,revenue subdistrict,>0,Karwi,875,Chitrakoot,197,MOVE,,NS.UP.53 Chitrakoot (NEW),
+NS.UP.41.7,Maunath Bhanjan,NS.UP.41 Ghosi,revenue subdistrict,>0,Maunath Bhanjan,973,Mau,453,MOVE,,NS.UP.59 Mau (NEW),
+NS.UP.41.8,Muhammadabad Gohna,NS.UP.41 Ghosi,subdistrict+AC name,>0,Muhammadabad Gohna,974,Mau,514,"MERGE (twin, lower id survives unless members say otherwise)",NS.UP.41.3,NS.UP.59 Mau (NEW),
+NS.UP.42.1,Bhatpar Rani,NS.UP.42 Salempur,subdistrict+AC name,>0,Bhatpar Rani,963,Deoria,356,MOVE,,NS.UP.3E Deoria,
+NS.UP.42.2,Salempur,NS.UP.42 Salempur,subdistrict+AC name,>0,Salempur,962,Deoria,535,MOVE,,NS.UP.3E Deoria,
+NS.UP.42.3,Belthara Road,NS.UP.42 Salempur,subdistrict+AC name,>0,Belthara Road,975,Ballia,286,MOVE,,NS.UP.43 Ballia,
+NS.UP.42.4,Sikanderpur,NS.UP.42 Salempur,subdistrict+AC name,>0,Sikanderpur,976,Ballia,253,MOVE,,NS.UP.43 Ballia,
+NS.UP.42.5,Bansdih,NS.UP.42 Salempur,revenue subdistrict,>0,Bansdih,979,Ballia,508,MOVE,,NS.UP.43 Ballia,
+NS.UP.42.6,Ballia,NS.UP.42 Salempur,revenue subdistrict,>0,Ballia,978,Ballia,822,MOVE,,NS.UP.43 Ballia,
+NS.UP.43.1,Phephana,NS.UP.43 Ballia,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.42.6 Ballia,NS.UP.43 Ballia,"AC's largest sub-district present in master: Ballia (Ballia, 516 AC villages)"
+NS.UP.43.2,Ballia Nagar,NS.UP.43 Ballia,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.42.6 Ballia,NS.UP.43 Ballia,"AC's largest sub-district present in master: Ballia (Ballia, 357 AC villages)"
+NS.UP.43.3,Bairia,NS.UP.43 Ballia,subdistrict+AC name,>0,Bairia,980,Ballia,166,KEEP,,NS.UP.43 Ballia,
+NS.UP.43.4,Zahoorabad,NS.UP.43 Ballia,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.43.5 Mohammadabad,NS.UP.46 Ghazipur,"AC's largest sub-district present in master: Mohammadabad (Ghazipur, 165 AC villages)"
+NS.UP.43.5,Mohammadabad (Ghazipur),NS.UP.43 Ballia,subdistrict+AC name,0,Mohammadabad,990,Ghazipur,725,MOVE (empty: villages in Phase E),,NS.UP.46 Ghazipur,
+NS.UP.44.1,Badlapur,NS.UP.44 Jaunpur,subdistrict+AC name,>0,Badlapur,982,Jaunpur,407,KEEP,,NS.UP.44 Jaunpur,
+NS.UP.44.2,Shahganj,NS.UP.44 Jaunpur,subdistrict+AC name,>0,Shahganj,981,Jaunpur,545,KEEP,,NS.UP.44 Jaunpur,
+NS.UP.44.3,Jaunpur,NS.UP.44 Jaunpur,subdistrict+AC name,>0,Jaunpur,984,Jaunpur,870,KEEP,,NS.UP.44 Jaunpur,
+NS.UP.44.4,Malhani,NS.UP.44 Jaunpur,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.44.3 Jaunpur,NS.UP.44 Jaunpur,"AC's largest sub-district present in master: Jaunpur (Jaunpur, 426 AC villages)"
+NS.UP.44.5,Mungra Badshahpur,NS.UP.44 Jaunpur,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.45.1 Machhlishahr,NS.UP.44 Jaunpur,"AC's largest sub-district present in master: Machhlishahr (Jaunpur, 370 AC villages)"
+NS.UP.44.6,Mariahu,NS.UP.44 Jaunpur,subdistrict+AC name,>0,Mariahu,985,Jaunpur,683,KEEP,,NS.UP.44 Jaunpur,
+NS.UP.45.1,Machhlishahr,NS.UP.45 Machhlishahr,subdistrict+AC name,>0,Machhlishahr,983,Jaunpur,514,MOVE,,NS.UP.44 Jaunpur,
+NS.UP.45.2,Mariyahu,NS.UP.45 Machhlishahr,subdistrict+AC name,0,Mariahu,985,Jaunpur,683,"MERGE (twin, lower id survives unless members say otherwise) (empty: villages in Phase E)",NS.UP.44.6,NS.UP.44 Jaunpur,
+NS.UP.45.3,Zafrabad,NS.UP.45 Machhlishahr,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.44.3 Jaunpur,NS.UP.44 Jaunpur,"AC's largest sub-district present in master: Jaunpur (Jaunpur, 299 AC villages)"
+NS.UP.45.4,Kerakat,NS.UP.45 Machhlishahr,subdistrict+AC name,>0,Kerakat,986,Jaunpur,425,MOVE,,NS.UP.44 Jaunpur,
+NS.UP.45.5,Pindra,NS.UP.45 Machhlishahr,subdistrict+AC name,>0,Pindra,995,Varanasi,425,MOVE,,NS.UP.48 Varanasi,
+NS.UP.45.6,Varanasi,NS.UP.45 Machhlishahr,revenue subdistrict,>0,Varanasi Sadar,996,Varanasi,586,MOVE,,NS.UP.48 Varanasi,
+NS.UP.46.1,Jakhanian,NS.UP.46 Ghazipur,subdistrict+AC name,0,Jakhania,987,Ghazipur,581,KEEP (empty: villages in Phase E),,NS.UP.46 Ghazipur,
+NS.UP.46.2,Saidpur,NS.UP.46 Ghazipur,subdistrict+AC name,>0,Saidpur,988,Ghazipur,660,KEEP,,NS.UP.46 Ghazipur,
+NS.UP.46.3,Ghazipur Sadar,NS.UP.46 Ghazipur,subdistrict+AC name,0,Ghazipur,989,Ghazipur,588,KEEP (empty: villages in Phase E),,NS.UP.46 Ghazipur,
+NS.UP.46.4,Jangipur,NS.UP.46 Ghazipur,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.46.3 Ghazipur,NS.UP.46 Ghazipur,"AC's largest sub-district present in master: Ghazipur (Ghazipur, 384 AC villages)"
+NS.UP.46.5,Zamania,NS.UP.46 Ghazipur,subdistrict+AC name,>0,Zamania,991,Ghazipur,266,KEEP,,NS.UP.46 Ghazipur,
+NS.UP.46.6,Ghazipur,NS.UP.46 Ghazipur,subdistrict+AC name,>0,Ghazipur,989,Ghazipur,588,"MERGE (twin, lower id survives unless members say otherwise)",NS.UP.46.3,NS.UP.46 Ghazipur,
+NS.UP.46.7,Jakhania,NS.UP.46 Ghazipur,subdistrict+AC name,>0,Jakhania,987,Ghazipur,581,"MERGE (twin, lower id survives unless members say otherwise)",NS.UP.46.1,NS.UP.46 Ghazipur,
+NS.UP.46.8,Mohammadabad,NS.UP.46 Ghazipur,subdistrict+AC name,>0,Mohammadabad,990,Ghazipur,725,"MERGE (twin, lower id survives unless members say otherwise)",NS.UP.43.5,NS.UP.46 Ghazipur,
+NS.UP.47.1,Mughalsarai,NS.UP.47 Chandauli,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.4B.6 Chandauli,NS.UP.47 Chandauli,"AC's largest sub-district present in master: Chandauli (Chandauli, 99 AC villages)"
+NS.UP.47.2,Sakaldiha,NS.UP.47 Chandauli,subdistrict+AC name,>0,Sakaldiha,992,Chandauli,450,KEEP,,NS.UP.47 Chandauli,
+NS.UP.47.3,Saiyadraja,NS.UP.47 Chandauli,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.4B.6 Chandauli,NS.UP.47 Chandauli,"AC's largest sub-district present in master: Chandauli (Chandauli, 221 AC villages)"
+NS.UP.47.4,Ajagara,NS.UP.47 Chandauli,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.45.6 Varanasi Sadar,NS.UP.48 Varanasi,"AC's largest sub-district present in master: Varanasi Sadar (Varanasi, 246 AC villages)"
+NS.UP.47.5,Shivpur,NS.UP.47 Chandauli,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.45.6 Varanasi Sadar,NS.UP.48 Varanasi,"AC's largest sub-district present in master: Varanasi Sadar (Varanasi, 205 AC villages)"
+NS.UP.48.1,Rohaniya,NS.UP.48 Varanasi,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.45.6 Varanasi Sadar,NS.UP.48 Varanasi,"AC's largest sub-district present in master: Varanasi Sadar (Varanasi, 86 AC villages)"
+NS.UP.48.2,Varanasi North,NS.UP.48 Varanasi,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.45.6 Varanasi Sadar,NS.UP.48 Varanasi,"AC's largest sub-district present in master: Varanasi Sadar (Varanasi, 56 AC villages)"
+NS.UP.48.3,Varanasi South,NS.UP.48 Varanasi,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.45.5 Pindra,NS.UP.48 Varanasi,"AC's largest sub-district present in master: Pindra (Varanasi, 34 AC villages)"
+NS.UP.48.4,Varanasi Cantonment,NS.UP.48 Varanasi,neither,0,Varanasi Sadar,996,Varanasi,586,"MERGE (twin, lower id survives unless members say otherwise) (empty: villages in Phase E)",NS.UP.45.6,NS.UP.48 Varanasi,
+NS.UP.48.5,Sevapuri,NS.UP.48 Varanasi,assembly seat,0,,,,,RETIRE-SEAT (target needs hand check),,,Rajatalab (Varanasi)=318
+NS.UP.49.1,Pratappur,NS.UP.49 Bhadohi,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.49.2 Handia,NS.UP.30 Prayagraj,"AC's largest sub-district present in master: Handia (Prayagraj, 289 AC villages)"
+NS.UP.49.2,Handia,NS.UP.49 Bhadohi,subdistrict+AC name,>0,Handia,893,Prayagraj,636,MOVE,,NS.UP.30 Prayagraj,
+NS.UP.49.3,Bhadohi,NS.UP.49 Bhadohi,subdistrict+AC name,>0,Bhadohi,997,Bhadohi,446,KEEP,,NS.UP.49 Bhadohi,
+NS.UP.49.4,Gyanpur,NS.UP.49 Bhadohi,subdistrict+AC name,>0,Gyanpur,998,Bhadohi,471,KEEP,,NS.UP.49 Bhadohi,
+NS.UP.49.5,Aurai,NS.UP.49 Bhadohi,subdistrict+AC name,>0,Aurai,999,Bhadohi,378,KEEP,,NS.UP.49 Bhadohi,
+NS.UP.4A.1,Chhanbey,NS.UP.4A Mirzapur,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.4A.6 Lalganj,NS.UP.4A Mirzapur,"AC's largest sub-district present in master: Lalganj (Mirzapur, 431 AC villages)"
+NS.UP.4A.2,Mirzapur,NS.UP.4A Mirzapur,subdistrict+AC name,>0,Mirzapur,1000,Mirzapur,723,KEEP,,NS.UP.4A Mirzapur,
+NS.UP.4A.3,Majhawan,NS.UP.4A Mirzapur,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.4A.2 Mirzapur,NS.UP.4A Mirzapur,"AC's largest sub-district present in master: Mirzapur (Mirzapur, 379 AC villages)"
+NS.UP.4A.4,Chunar,NS.UP.4A Mirzapur,subdistrict+AC name,>0,Chunar,1003,Mirzapur,640,KEEP,,NS.UP.4A Mirzapur,
+NS.UP.4A.5,Marihan,NS.UP.4A Mirzapur,subdistrict+AC name,>0,Marihan,1002,Mirzapur,222,KEEP,,NS.UP.4A Mirzapur,
+NS.UP.4A.6,Lalganj,NS.UP.4A Mirzapur,subdistrict+AC name,>0,Lalganj,1001,Mirzapur,431,KEEP,,NS.UP.4A Mirzapur,
+NS.UP.4B.1,Chakia,NS.UP.4B Robertsganj,subdistrict+AC name,>0,Chakia,994,Chandauli,484,MOVE,,NS.UP.47 Chandauli,
+NS.UP.4B.2,Ghorawal,NS.UP.4B Robertsganj,subdistrict+AC name,>0,Ghorawal,1004,Sonbhadra,336,MOVE,,NS.UP.5C Sonbhadra (NEW),
+NS.UP.4B.3,Robertsganj,NS.UP.4B Robertsganj,subdistrict+AC name,>0,Robertsganj,1005,Sonbhadra,700,MOVE,,NS.UP.5C Sonbhadra (NEW),
+NS.UP.4B.4,Obra,NS.UP.4B Robertsganj,subdistrict+AC name,0,Obra,7127,Sonbhadra,115,MOVE (empty: villages in Phase E),,NS.UP.5C Sonbhadra (NEW),
+NS.UP.4B.5,Duddhi,NS.UP.4B Robertsganj,subdistrict+AC name,0,Dudhi,1006,Sonbhadra,309,MOVE (empty: villages in Phase E),,NS.UP.5C Sonbhadra (NEW),
+NS.UP.4B.6,Chandauli,NS.UP.4B Robertsganj,revenue subdistrict,>0,Chandauli,993,Chandauli,394,MOVE,,NS.UP.47 Chandauli,
+NS.UP.4B.7,Dudhi,NS.UP.4B Robertsganj,subdistrict+AC name,>0,Dudhi,1006,Sonbhadra,309,"MERGE (twin, lower id survives unless members say otherwise)",NS.UP.4B.5,NS.UP.5C Sonbhadra (NEW),
+NS.UP.4C.1,Shekhupur,NS.UP.4C Aonla,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.17.5 Budaun,NS.UP.17 Budaun,"AC's largest sub-district present in master: Budaun (Budaun, 219 AC villages)"
+NS.UP.4C.2,Dataganj,NS.UP.4C Aonla,subdistrict+AC name,>0,Dataganj,783,Budaun,499,MOVE,,NS.UP.17 Budaun,
+NS.UP.4C.3,Faridpur,NS.UP.4C Aonla,subdistrict+AC name,>0,Faridpur,789,Bareilly,427,MOVE,,NS.UP.18 Bareilly,
+NS.UP.4C.4,Bithari Chainpur,NS.UP.4C Aonla,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.4C.5 Aonla,NS.UP.18 Bareilly,"AC's largest sub-district present in master: Aonla (Bareilly, 178 AC villages)"
+NS.UP.4C.5,Aonla,NS.UP.4C Aonla,subdistrict+AC name,>0,Aonla,786,Bareilly,379,MOVE,,NS.UP.18 Bareilly,
+NS.UP.4C.6,Nawabganj,NS.UP.4C Aonla,subdistrict+AC name,>0,,,,,VILLAGE CHECK,,,"AMBIGUOUS: Nawabganj (Bareilly, 331 villages) / Nawabganj (Bara Banki, 393 villages)"
+NS.UP.4D.1,Isauli,NS.UP.4D Sultanpur,subdistrict+AC name,0,,,,,HAND CHECK,,,no LGD sub-district by name
+NS.UP.4D.2,Sultanpur,NS.UP.4D Sultanpur,subdistrict+AC name,>0,Sultanpur,915,Sultanpur,321,KEEP,,NS.UP.4D Sultanpur,
+NS.UP.4D.3,Sadar,NS.UP.4D Sultanpur,subdistrict+AC name,>0,Sultanpur,915,Sultanpur,321,"MERGE (twin, lower id survives unless members say otherwise)",NS.UP.4D.2,NS.UP.4D Sultanpur,
+NS.UP.4D.4,Lambhua,NS.UP.4D Sultanpur,subdistrict+AC name,>0,Lambhua,917,Sultanpur,463,KEEP,,NS.UP.4D Sultanpur,
+NS.UP.4D.5,Kadipur,NS.UP.4D Sultanpur,subdistrict+AC name,>0,Kadipur,918,Sultanpur,366,KEEP,,NS.UP.4D Sultanpur,
+NS.UP.4D.6,Jaisinghpur,NS.UP.4D Sultanpur,revenue subdistrict,>0,Jaisinghpur,916,Sultanpur,397,KEEP,,NS.UP.4D Sultanpur,
+NS.UP.4D.7,Musafirkhana,NS.UP.4D Sultanpur,revenue subdistrict,>0,Musafirkhana,912,Amethi,250,MOVE,,NS.UP.24 Amethi,
+NS.UP.4E.1,Rampur Khas,NS.UP.4E Pratapgarh,assembly seat,>0,,,,,VILLAGE CHECK,NS.UP.2E.2 Kunda,NS.UP.4E Pratapgarh,assembly seat WITH villages: where they belong decides (village check); AC: Lalganj (Pratapgarh)=277; Kunda (Pratapgarh)=16
+NS.UP.4E.2,Vishwanathganj,NS.UP.4E Pratapgarh,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+NS.UP.4E.3,Pratapgarh,NS.UP.4E Pratapgarh,subdistrict+AC name,>0,Pratapgarh,882,Pratapgarh,427,KEEP,,NS.UP.4E Pratapgarh,
+NS.UP.4E.4,Patti,NS.UP.4E Pratapgarh,subdistrict+AC name,>0,Patti,883,Pratapgarh,569,KEEP,,NS.UP.4E Pratapgarh,
+NS.UP.4E.5,Raniganj,NS.UP.4E Pratapgarh,subdistrict+AC name,>0,Raniganj,884,Pratapgarh,314,KEEP,,NS.UP.4E Pratapgarh,
+NS.UP.4F.1,Govind Nagar,NS.UP.4F Kanpur,assembly seat,>0,,,,,VILLAGE CHECK,NS.UP.4F.5 Kanpur,NS.UP.4F Kanpur Nagar,assembly seat WITH villages: where they belong decides (village check); AC: Kanpur (Kanpur Nagar)=16; Narwal (Kanpur Nagar)=16
+NS.UP.4F.2,Sishamau,NS.UP.4F Kanpur,assembly seat,>0,,,,,VILLAGE CHECK,NS.UP.4F.5 Kanpur,NS.UP.4F Kanpur Nagar,assembly seat WITH villages: where they belong decides (village check); AC: Kanpur (Kanpur Nagar)=21; Narwal (Kanpur Nagar)=21
+NS.UP.4F.3,Arya Nagar,NS.UP.4F Kanpur,assembly seat,>0,,,,,VILLAGE CHECK,NS.UP.4F.5 Kanpur,NS.UP.4F Kanpur Nagar,assembly seat WITH villages: where they belong decides (village check); AC: Kanpur (Kanpur Nagar)=22; Narwal (Kanpur Nagar)=22
+NS.UP.4F.4,Kidwai Nagar,NS.UP.4F Kanpur,assembly seat,>0,,,,,VILLAGE CHECK,NS.UP.4F.5 Kanpur,NS.UP.4F Kanpur Nagar,assembly seat WITH villages: where they belong decides (village check); AC: Kanpur (Kanpur Nagar)=16; Narwal (Kanpur Nagar)=16
+NS.UP.4F.5,Kanpur Cantonment,NS.UP.4F Kanpur,neither,>0,Kanpur,849,Kanpur Nagar,254,KEEP,,NS.UP.4F Kanpur Nagar,
+NS.UP.50.1,Goshainganj,NS.UP.50 Ambedkar Nagar,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.32.4 Bikapur,NS.UP.32 Ayodhya,"AC's largest sub-district present in master: Bikapur (Ayodhya, 239 AC villages)"
+NS.UP.50.2,Katehari,NS.UP.50 Ambedkar Nagar,assembly seat,0,,,,,RETIRE-SEAT,NS.UP.50.7 Bhiti,NS.UP.50 Ambedkar Nagar,"AC's largest sub-district present in master: Bhiti (Ambedkar Nagar, 268 AC villages)"
+NS.UP.50.3,Tanda,NS.UP.50 Ambedkar Nagar,subdistrict+AC name,>0,Tanda,907,Ambedkar Nagar,419,KEEP,,NS.UP.50 Ambedkar Nagar,
+NS.UP.50.4,Jalalpur,NS.UP.50 Ambedkar Nagar,subdistrict+AC name,>0,Jalalpur,909,Ambedkar Nagar,314,KEEP,,NS.UP.50 Ambedkar Nagar,
+NS.UP.50.5,Akbarpur,NS.UP.50 Ambedkar Nagar,subdistrict+AC name,>0,Akbarpur,910,Ambedkar Nagar,365,KEEP,,NS.UP.50 Ambedkar Nagar,
+NS.UP.50.6,Allapur,NS.UP.50 Ambedkar Nagar,subdistrict+AC name,>0,Allapur,908,Ambedkar Nagar,509,"MERGE (twin, lower id survives unless members say otherwise)",NS.UP.39.1,NS.UP.50 Ambedkar Nagar,
+NS.UP.50.7,Bhiti,NS.UP.50 Ambedkar Nagar,revenue subdistrict,>0,Bhiti,911,Ambedkar Nagar,268,KEEP,,NS.UP.50 Ambedkar Nagar,
