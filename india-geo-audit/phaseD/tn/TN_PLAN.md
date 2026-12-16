@@ -40,7 +40,7 @@ tehsil CSV's lgd_subdistrict column.
 | MERGE (twin) | 12 | spelling twin of another tehsil (same LGD sub-district) |
 | HAND CHECK | 2 | empty, with no LGD sub-district of that name |
 
-**Spelling twins (13 pairs; populated side survives as in Rajasthan):**
+**Spelling twins (12 pairs, Erode included; the populated side survives as in Rajasthan):**
 - Tirukkoyilur D.5/D.7.
 - Avanashi 13.6/15.7.
 - Athoor 16.3 / Attur 16.7. This is Dindigul's Athoor, not Salem's Attur.
@@ -91,3 +91,16 @@ Build the TN ops list with the Rajasthan builder pattern, in this order:
 5. Lok Sabha district retirements.
 
 Then the same gated flow as Rajasthan: prod dry run, review, apply, verify, splice, derived rebuild.
+
+## Owner decisions (2026-12-16, after the village check)
+- Pollachi tehsil SS.TN.15.3 moves to Coimbatore. The Pollachi Lok Sabha district SS.TN.15 retires into Tiruppur
+  (village majority 209 vs 121).
+- The 15 seats with villages are HELD for Phase E and are not retired. The 11 Chennai seats sit inside retiring Lok
+  Sabha districts, so they move to Chennai SS.TN.2A with their villages (new id plus a crosswalk row, village ids
+  unchanged). The other 4 stay where they are.
+- Erode (West) 11.3 retires into Erode (East) 11.2. Of the same-name pairs, 14 that LGD shows as one village merge,
+  with the members side surviving (otherwise the lower id). 3 that LGD shows as 2+ villages are kept. 40 that are
+  not in LGD are held for Phase E. The builder stops on any other split.
+- Colachal goes to Kalkulam and Singanallur goes to Coimbatore South. Together with the 22, that makes 24 seat
+  retirements.
+- Builder: build_tn_ops.py (needs --twins from tn_village_check.py run on the same master).
