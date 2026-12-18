@@ -1,0 +1,49 @@
+id,name,lgd_code,lgd_name,verdict,crosswalk_to,note
+ES.BH.1,Valmiki Nagar,,,RETIRE (Lok Sabha seat),ES.BH.2 Pashchim Champaran,Pashchim Champaran 1482 (LGD villages of its tehsils)
+ES.BH.2,Paschim Champaran,211,Pashchim Champaran,KEEP,,
+ES.BH.3,Purvi Champaran,213,Purbi Champaran,KEEP,,
+ES.BH.4,Sheohar,220,Sheohar,KEEP,,
+ES.BH.5,Sitamarhi,221,Sitamarhi,KEEP,,
+ES.BH.6,Madhubani,206,Madhubani,KEEP,,
+ES.BH.7,Jhanjharpur,,,RETIRE (Lok Sabha seat),ES.BH.6 Madhubani,Madhubani 865 (LGD villages of its tehsils)
+ES.BH.8,Supaul,223,Supaul,KEEP,,
+ES.BH.9,Araria,188,Araria,KEEP,,
+ES.BH.A,Kishanganj,203,Kishanganj,KEEP,,
+ES.BH.B,Purnia,214,Purnia,KEEP,,
+ES.BH.C,Katihar,201,Katihar,KEEP,,
+ES.BH.D,Madhepura,205,Madhepura,KEEP,,
+ES.BH.E,Khagaria,202,Khagaria,KEEP,,
+ES.BH.F,Samastipur,217,Samastipur,KEEP,,
+ES.BH.10,Darbhanga,195,Darbhanga,KEEP,,
+ES.BH.11,Muzaffarpur,208,Muzaffarpur,KEEP,,
+ES.BH.12,Vaishali,224,Vaishali,KEEP,,
+ES.BH.13,Gopalganj,197,Gopalganj,KEEP,,
+ES.BH.14,Siwan,222,Siwan,KEEP,,
+ES.BH.15,Maharajganj,,,RETIRE (Lok Sabha seat),ES.BH.16 Saran,Saran 441; Siwan 163 (LGD villages of its tehsils)
+ES.BH.16,Saran,218,Saran,KEEP,,
+ES.BH.17,Hajipur,,,RETIRE (Lok Sabha seat),ES.BH.12 Vaishali,Vaishali 1457 (LGD villages of its tehsils)
+ES.BH.18,Ujiarpur,,,RETIRE (Lok Sabha seat),ES.BH.F Samastipur,Samastipur 292; Vaishali 161 (LGD villages of its tehsils)
+ES.BH.19,Begusarai,191,Begusarai,KEEP,,
+ES.BH.1A,Bhagalpur,192,Bhagalpur,KEEP,,
+ES.BH.1B,Banka,190,Banka,KEEP,,
+ES.BH.1C,Jamui,198,Jamui,KEEP,,
+ES.BH.1D,Munger,207,Munger,KEEP,,
+ES.BH.1E,Nawada,210,Nawada,KEEP,,
+ES.BH.1F,Nalanda,209,Nalanda,KEEP,,
+ES.BH.20,Patna Sahib,,,RETIRE (Lok Sabha seat),ES.BH.2D Patna,Patna 157 (LGD villages of its tehsils)
+ES.BH.21,Pataliputra,,,RETIRE (Lok Sabha seat),ES.BH.2D Patna,Patna 1300 (LGD villages of its tehsils)
+ES.BH.22,Arrah,,,RETIRE (Lok Sabha seat),ES.BH.2A Bhojpur,Bhojpur 1283 (LGD villages of its tehsils)
+ES.BH.23,Buxar,194,Buxar,KEEP,,
+ES.BH.24,Sasaram,,,RETIRE (Lok Sabha seat),ES.BH.2E Rohtas,Rohtas 1649; Kaimur (Bhabua) 1598 (LGD villages of its tehsils)
+ES.BH.25,Karakat,,,RETIRE (Lok Sabha seat),ES.BH.27 Aurangabad,Aurangabad 1298; Rohtas 321 (LGD villages of its tehsils)
+ES.BH.26,Jahanabad,199,Jehanabad,KEEP,,
+ES.BH.27,Aurangabad,189,Aurangabad,KEEP,,
+ES.BH.28,Gaya,196,Gaya,KEEP,,
+ES.BH.29,Arwal,611,Arwal,ADD,,
+ES.BH.2A,Bhojpur,193,Bhojpur,ADD,,
+ES.BH.2B,Kaimur (Bhabua),200,Kaimur (Bhabua),ADD,,
+ES.BH.2C,Lakhisarai,204,Lakhisarai,ADD,,
+ES.BH.2D,Patna,212,Patna,ADD,,
+ES.BH.2E,Rohtas,215,Rohtas,ADD,,
+ES.BH.2F,Saharsa,216,Saharsa,ADD,,
+ES.BH.30,Sheikhpura,219,Sheikhpura,ADD,,
