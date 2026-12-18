@@ -1,0 +1,55 @@
+id,name,lgd_code,lgd_name,verdict,crosswalk_to,note
+ES.WB.1,Jalpaiguri,314,Jalpaiguri,KEEP,,
+ES.WB.2,Cooch Behar,308,Cooch Behar,KEEP,,
+ES.WB.3,Alipurduars,664,Alipurduar,KEEP,,
+ES.WB.4,Darjeeling,309,Darjeeling,KEEP,,
+ES.WB.5,Raiganj,,,RETIRE (Lok Sabha seat),ES.WB.36 Uttar Dinajpur,Uttar Dinajpur 836 (LGD villages of its tehsils)
+ES.WB.6,Balurghat,,,RETIRE (Lok Sabha seat),ES.WB.2B Dakshin Dinajpur,Dakshin Dinajpur 1871; Uttar Dinajpur 218 (LGD villages of its tehsils)
+ES.WB.7,Maldaha Uttar,,,RETIRE (Lok Sabha seat),ES.WB.2E Malda,Malda 1229 (LGD villages of its tehsils)
+ES.WB.8,Maldaha Dakshin,,,RETIRE (Lok Sabha seat),ES.WB.2E Malda,Malda 224; Murshidabad 118 (LGD villages of its tehsils)
+ES.WB.9,Jangipur,,,RETIRE (Lok Sabha seat),ES.WB.A Murshidabad,Murshidabad 880 (LGD villages of its tehsils)
+ES.WB.A,Murshidabad,319,Murshidabad,KEEP,,
+ES.WB.B,Berhampore,,,RETIRE (Lok Sabha seat),ES.WB.A Murshidabad,Murshidabad 400 (LGD villages of its tehsils)
+ES.WB.C,Krishnanagar,,,RETIRE (Lok Sabha seat),ES.WB.2F Nadia,Nadia 472 (LGD villages of its tehsils)
+ES.WB.D,Ranaghat,,,RETIRE (Lok Sabha seat),ES.WB.2F Nadia,Nadia 257 (LGD villages of its tehsils)
+ES.WB.E,Bangaon,,,RETIRE (Lok Sabha seat),ES.WB.30 North 24 Parganas,North 24 Parganas 281; Nadia 141 (LGD villages of its tehsils)
+ES.WB.F,Basirhat,,,RETIRE (Lok Sabha seat),ES.WB.30 North 24 Parganas,North 24 Parganas 380 (LGD villages of its tehsils)
+ES.WB.10,Barasat,,,RETIRE (Lok Sabha seat),ES.WB.30 North 24 Parganas,North 24 Parganas 108 (LGD villages of its tehsils)
+ES.WB.11,Barrackpore,,,RETIRE (Lok Sabha seat),ES.WB.30 North 24 Parganas,North 24 Parganas 81 (LGD villages of its tehsils)
+ES.WB.12,Dum Dum,,,RETIRE (Lok Sabha seat),ES.WB.30 North 24 Parganas,Dum Dum LS: all urban seats in North 24 Parganas (no AC villages)
+ES.WB.13,Jaynagar,,,RETIRE (Lok Sabha seat),ES.WB.35 South 24 Parganas,South 24 Parganas 164 (LGD villages of its tehsils)
+ES.WB.14,Mathurapur,,,RETIRE (Lok Sabha seat),ES.WB.35 South 24 Parganas,South 24 Parganas 665 (LGD villages of its tehsils)
+ES.WB.15,Jadavpur,,,RETIRE (Lok Sabha seat),ES.WB.35 South 24 Parganas,Jadavpur LS: South 24 Parganas + Kolkata wards (no AC villages); by hand
+ES.WB.16,Diamond Harbour,,,RETIRE (Lok Sabha seat),ES.WB.35 South 24 Parganas,South 24 Parganas 133 (LGD villages of its tehsils)
+ES.WB.17,Kolkata Dakshin,,,RETIRE (Lok Sabha seat),ES.WB.2D Kolkata,Kolkata Dakshin LS: Kolkata wards (LGD Kolkata has no sub-districts)
+ES.WB.18,Kolkata Uttar,,,RETIRE (Lok Sabha seat),ES.WB.2D Kolkata,Kolkata Uttar LS: Kolkata wards (LGD Kolkata has no sub-districts)
+ES.WB.19,Howrah,313,Howrah,KEEP,,
+ES.WB.1A,Uluberia,,,RETIRE (Lok Sabha seat),ES.WB.19 Howrah,Howrah 182 (LGD villages of its tehsils)
+ES.WB.1B,Srerampur,,,RETIRE (Lok Sabha seat),ES.WB.19 Howrah,Howrah 132; Hooghly 129 (LGD villages of its tehsils)
+ES.WB.1C,Hooghly,312,Hooghly,KEEP,,
+ES.WB.1D,Arambagh,,,RETIRE (Lok Sabha seat),ES.WB.1C Hooghly,Hooghly 952 (LGD villages of its tehsils)
+ES.WB.1E,Tamluk,,,RETIRE (Lok Sabha seat),ES.WB.34 Purba Medinipur,Purba Medinipur 386 (LGD villages of its tehsils)
+ES.WB.1F,Ghatal,,,RETIRE (Lok Sabha seat),ES.WB.32 Paschim Medinipur,Paschim Medinipur 1671 (LGD villages of its tehsils)
+ES.WB.20,Kanthi,,,RETIRE (Lok Sabha seat),ES.WB.34 Purba Medinipur,Purba Medinipur 1810 (LGD villages of its tehsils)
+ES.WB.21,Medinipur,,,RETIRE (Lok Sabha seat),ES.WB.32 Paschim Medinipur,Paschim Medinipur 1008 (LGD villages of its tehsils)
+ES.WB.22,Jhargram,703,Jhargram,KEEP,,
+ES.WB.23,Purulia,321,Purulia,KEEP,,
+ES.WB.24,Bankura,305,Bankura,KEEP,,
+ES.WB.25,Bishnupur,,,RETIRE (Lok Sabha seat),ES.WB.24 Bankura,Bankura 1140; Purba Bardhaman 111 (LGD villages of its tehsils)
+ES.WB.26,Bardhaman-Durgapur,,,RETIRE (Lok Sabha seat),ES.WB.33 Purba Bardhaman,Purba Bardhaman 251 (LGD villages of its tehsils)
+ES.WB.27,Bardhaman Purba,,,RETIRE (Lok Sabha seat),ES.WB.33 Purba Bardhaman,Purba Bardhaman 614; Paschim Bardhaman 275 (LGD villages of its tehsils)
+ES.WB.28,Bolpur,,,RETIRE (Lok Sabha seat),ES.WB.2A Birbhum,Birbhum 317; Purba Bardhaman 132 (LGD villages of its tehsils)
+ES.WB.29,Asansol,,,RETIRE (Lok Sabha seat),ES.WB.31 Paschim Bardhaman,Paschim Bardhaman 154 (LGD villages of its tehsils)
+ES.WB.2A,Birbhum,307,Birbhum,KEEP,,
+ES.WB.2B,Dakshin Dinajpur,310,Dakshin Dinajpur,ADD,,
+ES.WB.2C,Kalimpong,702,Kalimpong,ADD,,
+ES.WB.2D,Kolkata,315,Kolkata,ADD,,
+ES.WB.2E,Malda,316,Malda,ADD,,
+ES.WB.2F,Nadia,320,Nadia,ADD,,
+ES.WB.30,North 24 Parganas,303,North 24 Parganas,ADD,,
+ES.WB.31,Paschim Bardhaman,704,Paschim Bardhaman,ADD,,
+ES.WB.32,Paschim Medinipur,318,Paschim Medinipur,ADD,,
+ES.WB.33,Purba Bardhaman,306,Purba Bardhaman,ADD,,
+ES.WB.34,Purba Medinipur,317,Purba Medinipur,ADD,,
+ES.WB.35,South 24 Parganas,304,South 24 Parganas,ADD,,
+ES.WB.36,Uttar Dinajpur,311,Uttar Dinajpur,ADD,,

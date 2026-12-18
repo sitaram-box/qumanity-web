@@ -1,0 +1,384 @@
+tehsil_id,tehsil,our_district,kind,villages_in_master,lgd_subdistrict,lgd_code,lgd_district,lgd_villages,verdict,target,target_district,note
+ES.WB.1.1,Mekliganj,ES.WB.1 Jalpaiguri,subdistrict+AC name,>0,Mekliganj,2180,Cooch Behar,187,MOVE,,ES.WB.2 Cooch Behar,
+ES.WB.1.2,Dhupguri,ES.WB.1 Jalpaiguri,subdistrict+AC name,>0,Dhupguri,2176,Jalpaiguri,59,KEEP,,ES.WB.1 Jalpaiguri,
+ES.WB.1.3,Maynaguri,ES.WB.1 Jalpaiguri,subdistrict+AC name,>0,Maynaguri,2177,Jalpaiguri,87,KEEP,,ES.WB.1 Jalpaiguri,
+ES.WB.1.4,Jalpaiguri,ES.WB.1 Jalpaiguri,subdistrict+AC name,>0,Jalpaiguri,2178,Jalpaiguri,29,KEEP,,ES.WB.1 Jalpaiguri,
+ES.WB.1.5,Rajganj,ES.WB.1 Jalpaiguri,subdistrict+AC name,>0,Rajganj,2166,Jalpaiguri,29,KEEP,,ES.WB.1 Jalpaiguri,
+ES.WB.1.6,Dabgram-Phulbari,ES.WB.1 Jalpaiguri,assembly seat,0,,,,,RETIRE-SEAT,ES.WB.1.5 Rajganj,ES.WB.1 Jalpaiguri,"AC's largest sub-district present in master: Rajganj (Jalpaiguri, 3 AC villages)"
+ES.WB.1.7,Mal,ES.WB.1 Jalpaiguri,subdistrict+AC name,>0,Mal,2167,Jalpaiguri,66,KEEP,,ES.WB.1 Jalpaiguri,
+ES.WB.2.1,Mathabhanga,ES.WB.2 Cooch Behar,subdistrict+AC name,>0,,,,,VILLAGE CHECK,,ES.WB.2 Cooch Behar,SPLIT BLOCK: LGD has Mathabhanga - I (102 villages) / Mathabhanga-II (93 villages) in Cooch Behar; our one tehsil covers them
+ES.WB.2.2,Cooch Behar Uttar,ES.WB.2 Cooch Behar,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Cooch Behar - II (Cooch Behar)=119
+ES.WB.2.3,Cooch Behar Dakshin,ES.WB.2 Cooch Behar,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Cooch Behar - I (Cooch Behar)=102;  (Cooch Behar)=20
+ES.WB.2.4,Sitalkuchi,ES.WB.2 Cooch Behar,subdistrict+AC name,>0,Sitalkuchi,2190,Cooch Behar,70,KEEP,,ES.WB.2 Cooch Behar,
+ES.WB.2.5,Sitai,ES.WB.2 Cooch Behar,subdistrict+AC name,>0,Sitai,2189,Cooch Behar,53,KEEP,,ES.WB.2 Cooch Behar,
+ES.WB.2.6,Dinhata,ES.WB.2 Cooch Behar,subdistrict+AC name,>0,,,,,VILLAGE CHECK,,ES.WB.2 Cooch Behar,SPLIT BLOCK: LGD has Dinhata - I (131 villages) / Dinhata - II (124 villages) in Cooch Behar; our one tehsil covers them
+ES.WB.2.7,Natabari,ES.WB.2 Cooch Behar,assembly seat,0,,,,,RETIRE-SEAT (target needs hand check),,,Tufanganj - I (Cooch Behar)=60; Cooch Behar - I (Cooch Behar)=46; Dinhata - I (C
+ES.WB.2.8,Haldibari,ES.WB.2 Cooch Behar,revenue subdistrict,>0,Haldibari,2179,Cooch Behar,62,KEEP,,ES.WB.2 Cooch Behar,
+ES.WB.3.1,Tufanganj,ES.WB.3 Alipurduars,subdistrict+AC name,>0,,,,,VILLAGE CHECK,,ES.WB.2 Cooch Behar,SPLIT BLOCK: LGD has Tufanganj - I (73 villages) / Tufanganj - II (54 villages) in Cooch Behar; our one tehsil covers them
+ES.WB.3.2,Kumargram,ES.WB.3 Alipurduars,subdistrict+AC name,>0,Kumargram,2172,Alipurduar,57,KEEP,,ES.WB.3 Alipurduar,
+ES.WB.3.3,Kalchini,ES.WB.3 Alipurduars,subdistrict+AC name,>0,Kalchini,2171,Alipurduar,46,KEEP,,ES.WB.3 Alipurduar,
+ES.WB.3.4,Alipurduars,ES.WB.3 Alipurduars,subdistrict+AC name,>0,,,,,VILLAGE CHECK,,ES.WB.3 Alipurduar,SPLIT BLOCK: LGD has Alipurduar - I (61 villages) / Alipurduar - II (80 villages) in Alipurduar; our one tehsil covers them
+ES.WB.3.5,Falakata,ES.WB.3 Alipurduars,subdistrict+AC name,>0,Falakata,2175,Alipurduar,65,KEEP,,ES.WB.3 Alipurduar,
+ES.WB.3.6,Madarihat,ES.WB.3 Alipurduars,subdistrict+AC name,>0,Madarihat,2170,Alipurduar,50,KEEP,,ES.WB.3 Alipurduar,
+ES.WB.3.7,Nagrakata,ES.WB.3 Alipurduars,subdistrict+AC name,>0,Nagrakata,2169,Jalpaiguri,34,MOVE,,ES.WB.1 Jalpaiguri,
+ES.WB.3.8,Matiali,ES.WB.3 Alipurduars,revenue subdistrict,>0,Matiali,2168,Jalpaiguri,31,MOVE,,ES.WB.1 Jalpaiguri,
+ES.WB.4.1,Kalimpong,ES.WB.4 Darjeeling,subdistrict+AC name,>0,Kalimpong -I,2156,Kalimpong,51,MOVE,,ES.WB.2C Kalimpong (NEW),LOOSE spelling match: Kalimpong ~ Kalimpong -I
+ES.WB.4.2,Darjeeling,ES.WB.4 Darjeeling,assembly seat,>0,,,,,VILLAGE CHECK,ES.WB.4.9 Jorebunglow Sukiapokhri,ES.WB.4 Darjeeling,assembly seat WITH villages: where they belong decides (village check); AC: Jorebunglow Sukiapokhri (Darjeeling)=49; Darjeeling Pulbazar (Darjeeling)=47;  (Darjeeling)=32
+ES.WB.4.3,Kurseong,ES.WB.4 Darjeeling,subdistrict+AC name,>0,Kurseong,2161,Darjeeling,73,KEEP,,ES.WB.4 Darjeeling,
+ES.WB.4.4,Matigara-Naxalbari,ES.WB.4 Darjeeling,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Naxalbari (Darjeeling)=96; Matigara (Darjeeling)=76
+ES.WB.4.5,Siliguri,ES.WB.4 Darjeeling,assembly seat,0,,,,,RETIRE-SEAT (target needs hand check),,, (Darjeeling)=47;  (Jalpaiguri)=47
+ES.WB.4.6,Phansidewa,ES.WB.4 Darjeeling,subdistrict+AC name,>0,Phansidewa,2164,Darjeeling,113,KEEP,,ES.WB.4 Darjeeling,
+ES.WB.4.7,Chopra,ES.WB.4 Darjeeling,subdistrict+AC name,>0,Chopra,2191,Uttar Dinajpur,119,MOVE,,ES.WB.36 Uttar Dinajpur (NEW),
+ES.WB.4.8,Gorubathan,ES.WB.4 Darjeeling,revenue subdistrict,>0,Gorubathan,2158,Kalimpong,38,MOVE,,ES.WB.2C Kalimpong (NEW),
+ES.WB.4.9,Jorebunglow Sukiapokhri,ES.WB.4 Darjeeling,revenue subdistrict,>0,Jorebunglow Sukiapokhri,2159,Darjeeling,49,KEEP,,ES.WB.4 Darjeeling,
+ES.WB.4.A,Kharibari,ES.WB.4 Darjeeling,revenue subdistrict,>0,Kharibari,2165,Darjeeling,76,KEEP,,ES.WB.4 Darjeeling,
+ES.WB.4.B,Mirik,ES.WB.4 Darjeeling,revenue subdistrict,>0,Mirik,2160,Darjeeling,26,KEEP,,ES.WB.4 Darjeeling,
+ES.WB.4.C,Rangli Rangliot,ES.WB.4 Darjeeling,revenue subdistrict,>0,Rangli Rangliot,2155,Darjeeling,29,KEEP,,ES.WB.4 Darjeeling,
+ES.WB.5.1,Islampur,ES.WB.5 Raiganj,subdistrict+AC name,>0,Islampur,2192,Uttar Dinajpur,101,MOVE,,ES.WB.36 Uttar Dinajpur (NEW),
+ES.WB.5.2,Goalpokhar,ES.WB.5 Raiganj,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Goalpokher - I (Uttar Dinajpur)=159;  (Uttar Dinajpur)=27
+ES.WB.5.3,Chakulia,ES.WB.5 Raiganj,assembly seat,0,,,,,RETIRE-SEAT,ES.WB.5.4 Karandighi,ES.WB.36 Uttar Dinajpur,"AC's largest sub-district present in master: Karandighi (Uttar Dinajpur, 29 AC villages)"
+ES.WB.5.4,Karandighi,ES.WB.5 Raiganj,subdistrict+AC name,>0,Karandighi,2195,Uttar Dinajpur,203,MOVE,,ES.WB.36 Uttar Dinajpur (NEW),
+ES.WB.5.5,Hemtabad,ES.WB.5 Raiganj,subdistrict+AC name,>0,Hemtabad,2197,Uttar Dinajpur,116,MOVE,,ES.WB.36 Uttar Dinajpur (NEW),
+ES.WB.5.6,Kaliaganj,ES.WB.5 Raiganj,subdistrict+AC name,>0,Kaliaganj,2198,Uttar Dinajpur,192,MOVE,,ES.WB.36 Uttar Dinajpur (NEW),
+ES.WB.5.7,Raiganj,ES.WB.5 Raiganj,subdistrict+AC name,>0,Raiganj,2196,Uttar Dinajpur,224,MOVE,,ES.WB.36 Uttar Dinajpur (NEW),
+ES.WB.5.8,Kolkata,ES.WB.5 Raiganj,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.WB.6.1,Itahar,ES.WB.6 Balurghat,subdistrict+AC name,>0,Itahar,2199,Uttar Dinajpur,218,MOVE,,ES.WB.36 Uttar Dinajpur (NEW),
+ES.WB.6.2,Kushmandi,ES.WB.6 Balurghat,subdistrict+AC name,0,Kushmundi,2200,Dakshin Dinajpur,231,MOVE (empty: villages in Phase E),,ES.WB.2B Dakshin Dinajpur (NEW),LOOSE spelling match: Kushmandi ~ Kushmundi
+ES.WB.6.3,Kumarganj,ES.WB.6 Balurghat,subdistrict+AC name,>0,Kumarganj,2202,Dakshin Dinajpur,218,MOVE,,ES.WB.2B Dakshin Dinajpur (NEW),
+ES.WB.6.4,Balurghat,ES.WB.6 Balurghat,subdistrict+AC name,>0,Balurghat,2204,Dakshin Dinajpur,311,MOVE,,ES.WB.2B Dakshin Dinajpur (NEW),
+ES.WB.6.5,Tapan,ES.WB.6 Balurghat,subdistrict+AC name,>0,Tapan,2205,Dakshin Dinajpur,279,MOVE,,ES.WB.2B Dakshin Dinajpur (NEW),
+ES.WB.6.6,Gangarampur,ES.WB.6 Balurghat,subdistrict+AC name,>0,Gangarampur,2201,Dakshin Dinajpur,203,MOVE,,ES.WB.2B Dakshin Dinajpur (NEW),
+ES.WB.6.7,Harirampur,ES.WB.6 Balurghat,subdistrict+AC name,>0,Harirampur,2207,Dakshin Dinajpur,155,MOVE,,ES.WB.2B Dakshin Dinajpur (NEW),
+ES.WB.6.8,Bansihari,ES.WB.6 Balurghat,revenue subdistrict,>0,Bansihari,2206,Dakshin Dinajpur,161,MOVE,,ES.WB.2B Dakshin Dinajpur (NEW),
+ES.WB.6.9,Hilli,ES.WB.6 Balurghat,revenue subdistrict,>0,Hilli,2203,Dakshin Dinajpur,82,MOVE,,ES.WB.2B Dakshin Dinajpur (NEW),
+ES.WB.6.A,Kushmundi,ES.WB.6 Balurghat,revenue subdistrict,>0,Kushmundi,2200,Dakshin Dinajpur,231,"MERGE (twin, lower id survives unless members say otherwise)",ES.WB.6.2,ES.WB.2B Dakshin Dinajpur (NEW),
+ES.WB.7.1,Habibpur,ES.WB.7 Maldaha Uttar,subdistrict+AC name,>0,Habibpur,2216,Malda,291,MOVE,,ES.WB.2E Malda (NEW),
+ES.WB.7.2,Gazole,ES.WB.7 Maldaha Uttar,subdistrict+AC name,>0,Gazole,2214,Malda,293,MOVE,,ES.WB.2E Malda (NEW),
+ES.WB.7.3,Chanchal,ES.WB.7 Maldaha Uttar,subdistrict+AC name,>0,,,,,VILLAGE CHECK,,ES.WB.2E Malda (NEW),SPLIT BLOCK: LGD has Chanchal - I (101 villages) / Chanchal - II (92 villages) in Malda; our one tehsil covers them
+ES.WB.7.4,Harishchandrapur,ES.WB.7 Maldaha Uttar,subdistrict+AC name,0,,,,,VILLAGE CHECK,,ES.WB.2E Malda (NEW),SPLIT BLOCK: LGD has Harischandrapur - I (105 villages) / Harischandrapur - II (74 villages) in Malda; our one tehsil covers them
+ES.WB.7.5,Malatipur,ES.WB.7 Maldaha Uttar,assembly seat,0,,,,,RETIRE-SEAT (target needs hand check),,,Chanchal - II (Malda)=93; Ratua - II (Malda)=21
+ES.WB.7.6,Ratua,ES.WB.7 Maldaha Uttar,subdistrict+AC name,>0,,,,,VILLAGE CHECK,,ES.WB.2E Malda (NEW),SPLIT BLOCK: LGD has Ratua - I (101 villages) / Ratua - II (51 villages) in Malda; our one tehsil covers them
+ES.WB.7.7,Maldaha,ES.WB.7 Maldaha Uttar,subdistrict+AC name,>0,Maldah (Old),2217,Malda,118,MOVE,,ES.WB.2E Malda (NEW),
+ES.WB.7.8,Bamangola,ES.WB.7 Maldaha Uttar,revenue subdistrict,>0,Bamangola,2215,Malda,142,MOVE,,ES.WB.2E Malda (NEW),
+ES.WB.7.9,Harischandrapur I,ES.WB.7 Maldaha Uttar,subdistrict+AC name,>0,Harischandrapur - I,2208,Malda,105,MOVE,,ES.WB.2E Malda (NEW),
+ES.WB.7.A,Harischandrapur Ii,ES.WB.7 Maldaha Uttar,subdistrict+AC name,>0,Harischandrapur - II,2209,Malda,74,MOVE,,ES.WB.2E Malda (NEW),
+ES.WB.7.B,Kaliachak I,ES.WB.7 Maldaha Uttar,revenue subdistrict,>0,Kaliachak - I,2220,Malda,66,MOVE,,ES.WB.2E Malda (NEW),
+ES.WB.7.C,Kaliachak Ii,ES.WB.7 Maldaha Uttar,revenue subdistrict,>0,Kaliachak - II,2221,Malda,66,MOVE,,ES.WB.2E Malda (NEW),
+ES.WB.7.D,Kaliachak Iii,ES.WB.7 Maldaha Uttar,revenue subdistrict,>0,Kaliachak - III,2222,Malda,74,MOVE,,ES.WB.2E Malda (NEW),
+ES.WB.8.1,Manikchak,ES.WB.8 Maldaha Dakshin,subdistrict+AC name,>0,Manikchak,2219,Malda,89,MOVE,,ES.WB.2E Malda (NEW),
+ES.WB.8.2,English Bazar,ES.WB.8 Maldaha Dakshin,subdistrict+AC name,>0,English Bazar,2218,Malda,135,MOVE,,ES.WB.2E Malda (NEW),
+ES.WB.8.3,Mothabari,ES.WB.8 Maldaha Dakshin,assembly seat,0,,,,,RETIRE-SEAT,ES.WB.7.C Kaliachak - II,ES.WB.2E Malda,"AC's largest sub-district present in master: Kaliachak - II (Malda, 74 AC villages)"
+ES.WB.8.4,Sujapur,ES.WB.8 Maldaha Dakshin,assembly seat,0,,,,,RETIRE-SEAT,ES.WB.7.B Kaliachak - I,ES.WB.2E Malda,"AC's largest sub-district present in master: Kaliachak - I (Malda, 63 AC villages)"
+ES.WB.8.5,Baisnabnagar,ES.WB.8 Maldaha Dakshin,assembly seat,0,,,,,RETIRE-SEAT,ES.WB.7.D Kaliachak - III,ES.WB.2E Malda,"AC's largest sub-district present in master: Kaliachak - III (Malda, 79 AC villages)"
+ES.WB.8.6,Farakka,ES.WB.8 Maldaha Dakshin,subdistrict+AC name,>0,Farakka,2223,Murshidabad,74,MOVE,,ES.WB.A Murshidabad,
+ES.WB.8.7,Samserganj,ES.WB.8 Maldaha Dakshin,subdistrict+AC name,>0,Samserganj,2224,Murshidabad,44,MOVE,,ES.WB.A Murshidabad,
+ES.WB.9.1,Suti,ES.WB.9 Jangipur,subdistrict+AC name,>0,,,,,VILLAGE CHECK,,ES.WB.A Murshidabad,SPLIT BLOCK: LGD has Suti - I (62 villages) / Suti - II (48 villages) in Murshidabad; our one tehsil covers them
+ES.WB.9.2,Jangipur,ES.WB.9 Jangipur,assembly seat,0,,,,,RETIRE-SEAT,ES.WB.9.7 Khargram,ES.WB.A Murshidabad,"AC's largest sub-district present in master: Khargram (Murshidabad, 157 AC villages)"
+ES.WB.9.3,Raghunathganj,ES.WB.9 Jangipur,subdistrict+AC name,>0,,,,,VILLAGE CHECK,,ES.WB.A Murshidabad,SPLIT BLOCK: LGD has Raghunathganj - I (66 villages) / Raghunathganj - II (87 villages) in Murshidabad; our one tehsil covers them
+ES.WB.9.4,Sagardighi,ES.WB.9 Jangipur,subdistrict+AC name,>0,Sagardighi,2230,Murshidabad,197,MOVE,,ES.WB.A Murshidabad,
+ES.WB.9.5,Lalgola,ES.WB.9 Jangipur,subdistrict+AC name,>0,Lalgola,2229,Murshidabad,94,MOVE,,ES.WB.A Murshidabad,
+ES.WB.9.6,Nabagram,ES.WB.9 Jangipur,subdistrict+AC name,>0,Nabagram,2238,Murshidabad,118,MOVE,,ES.WB.A Murshidabad,
+ES.WB.9.7,Khargram,ES.WB.9 Jangipur,subdistrict+AC name,>0,Khargram,2239,Murshidabad,155,MOVE,,ES.WB.A Murshidabad,
+ES.WB.9.8,Berhampore,ES.WB.9 Jangipur,revenue subdistrict,>0,Berhampore,2241,Murshidabad,147,MOVE,,ES.WB.A Murshidabad,
+ES.WB.9.9,Bhagawangola I,ES.WB.9 Jangipur,revenue subdistrict,>0,Bhagawangola - I,2231,Murshidabad,60,MOVE,,ES.WB.A Murshidabad,
+ES.WB.9.A,Bhagawangola Ii,ES.WB.9 Jangipur,revenue subdistrict,>0,Bhagawangola - II,2232,Murshidabad,70,MOVE,,ES.WB.A Murshidabad,
+ES.WB.9.B,Nawda,ES.WB.9 Jangipur,revenue subdistrict,>0,Nawda,2243,Murshidabad,39,MOVE,,ES.WB.A Murshidabad,
+ES.WB.A.1,Bhagabangola,ES.WB.A Murshidabad,subdistrict+AC name,0,,,,,VILLAGE CHECK,,ES.WB.A Murshidabad,SPLIT BLOCK: LGD has Bhagawangola - I (60 villages) / Bhagawangola - II (70 villages) in Murshidabad; our one tehsil covers them
+ES.WB.A.2,Raninagar,ES.WB.A Murshidabad,subdistrict+AC name,>0,,,,,VILLAGE CHECK,,ES.WB.A Murshidabad,SPLIT BLOCK: LGD has Raninagar - I (65 villages) / Raninagar - II (36 villages) in Murshidabad; our one tehsil covers them
+ES.WB.A.3,Murshidabad,ES.WB.A Murshidabad,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Murshidabad Jiaganj (Murshidabad)=132;  (Murshidabad)=33
+ES.WB.A.4,Hariharpara,ES.WB.A Murshidabad,subdistrict+AC name,>0,Hariharpara,2242,Murshidabad,63,KEEP,,ES.WB.A Murshidabad,
+ES.WB.A.5,Domkal,ES.WB.A Murshidabad,subdistrict+AC name,>0,Domkal,2235,Murshidabad,87,KEEP,,ES.WB.A Murshidabad,
+ES.WB.A.6,Jalangi,ES.WB.A Murshidabad,subdistrict+AC name,>0,Jalangi,2234,Murshidabad,53,KEEP,,ES.WB.A Murshidabad,
+ES.WB.A.7,Karimpur,ES.WB.A Murshidabad,subdistrict+AC name,>0,,,,,VILLAGE CHECK,,ES.WB.2F Nadia (NEW),SPLIT BLOCK: LGD has Karimpur - I (74 villages) / Karimpur - II (71 villages) in Nadia; our one tehsil covers them
+ES.WB.B.1,Burwan,ES.WB.B Berhampore,subdistrict+AC name,>0,Burwan,2248,Murshidabad,160,MOVE,,ES.WB.A Murshidabad,
+ES.WB.B.2,Kandi,ES.WB.B Berhampore,subdistrict+AC name,>0,Kandi,2240,Murshidabad,93,MOVE,,ES.WB.A Murshidabad,
+ES.WB.B.3,Bharatpur,ES.WB.B Berhampore,subdistrict+AC name,>0,,,,,VILLAGE CHECK,,ES.WB.A Murshidabad,SPLIT BLOCK: LGD has Bharatpur - I (92 villages) / Bharatpur - II (52 villages) in Murshidabad; our one tehsil covers them
+ES.WB.B.4,Rejinagar,ES.WB.B Berhampore,assembly seat,0,,,,,RETIRE-SEAT (target needs hand check),,,Beldanga - I (Murshidabad)=7
+ES.WB.B.5,Beldanga,ES.WB.B Berhampore,subdistrict+AC name,>0,,,,,VILLAGE CHECK,,ES.WB.A Murshidabad,SPLIT BLOCK: LGD has Beldanga - I (66 villages) / Beldanga - II (71 villages) in Murshidabad; our one tehsil covers them
+ES.WB.B.6,Baharampur,ES.WB.B Berhampore,subdistrict+AC name,0,Berhampore,2241,Murshidabad,147,"MERGE (twin, lower id survives unless members say otherwise) (empty: villages in Phase E)",ES.WB.9.8,ES.WB.A Murshidabad,
+ES.WB.B.7,Naoda,ES.WB.B Berhampore,assembly seat,0,,,,,RETIRE-SEAT,ES.WB.9.B Nawda,ES.WB.A Murshidabad,"AC's largest sub-district present in master: Nawda (Murshidabad, 40 AC villages)"
+ES.WB.C.1,Tehatta,ES.WB.C Krishnanagar,subdistrict+AC name,>0,,,,,VILLAGE CHECK,,ES.WB.2F Nadia (NEW),SPLIT BLOCK: LGD has Tehatta - I (62 villages) / Tehatta - II (34 villages) in Nadia; our one tehsil covers them
+ES.WB.C.2,Palashipara,ES.WB.C Krishnanagar,assembly seat,0,,,,,RETIRE-SEAT,ES.WB.C.4 Nakashipara,ES.WB.2F Nadia,"AC's largest sub-district present in master: Nakashipara (Nadia, 34 AC villages)"
+ES.WB.C.3,Kaliganj,ES.WB.C Krishnanagar,subdistrict+AC name,>0,Kaliganj,2303,Nadia,127,MOVE,,ES.WB.2F Nadia (NEW),
+ES.WB.C.4,Nakashipara,ES.WB.C Krishnanagar,subdistrict+AC name,>0,Nakashipara,2304,Nadia,109,MOVE,,ES.WB.2F Nadia (NEW),
+ES.WB.C.5,Chapra,ES.WB.C Krishnanagar,subdistrict+AC name,>0,Chapra,2305,Nadia,84,MOVE,,ES.WB.2F Nadia (NEW),
+ES.WB.C.6,Krishnanagar Uttar,ES.WB.C Krishnanagar,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Krishnagar - I (Nadia)=43;  (Nadia)=25
+ES.WB.C.7,Krishnanagar Dakshin,ES.WB.C Krishnanagar,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Krishnagar - II (Nadia)=47; Krishnagar - I (Nadia)=32
+ES.WB.C.8,Hanskhali,ES.WB.C Krishnanagar,revenue subdistrict,>0,Hanskhali,2310,Nadia,81,MOVE,,ES.WB.2F Nadia (NEW),
+ES.WB.C.9,Karimur Ii,ES.WB.C Krishnanagar,revenue subdistrict,>0,Karimpur - II,2300,Nadia,71,MOVE,,ES.WB.2F Nadia (NEW),
+ES.WB.D.1,Nabadwip,ES.WB.D Ranaghat,subdistrict+AC name,>0,Nabadwip,2307,Nadia,28,MOVE,,ES.WB.2F Nadia (NEW),
+ES.WB.D.2,Santipur,ES.WB.D Ranaghat,subdistrict+AC name,>0,Santipur,2311,Nadia,70,MOVE,,ES.WB.2F Nadia (NEW),
+ES.WB.D.3,Ranaghat Uttar Paschim,ES.WB.D Ranaghat,assembly seat,>0,,,,,VILLAGE CHECK,ES.WB.D.2 Santipur,ES.WB.2F Nadia,assembly seat WITH villages: where they belong decides (village check); AC:  (Nadia)=53; Santipur (Nadia)=28; Ranaghat - I (Nadia)=26
+ES.WB.D.4,Krishnaganj,ES.WB.D Ranaghat,subdistrict+AC name,>0,Krishnaganj,2309,Nadia,54,MOVE,,ES.WB.2F Nadia (NEW),
+ES.WB.D.5,Ranaghat Uttar Purba,ES.WB.D Ranaghat,assembly seat,>0,,,,,VILLAGE CHECK,ES.WB.C.8 Hanskhali,ES.WB.2F Nadia,assembly seat WITH villages: where they belong decides (village check); AC: Ranaghat - II (Nadia)=58; Hanskhali (Nadia)=31
+ES.WB.D.6,Ranaghat Dakshin,ES.WB.D Ranaghat,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Ranaghat - II (Nadia)=61; Ranaghat - I (Nadia)=49;  (Nadia)=13
+ES.WB.D.7,Chakdaha,ES.WB.D Ranaghat,subdistrict+AC name,>0,Chakdah,2314,Nadia,105,MOVE,,ES.WB.2F Nadia (NEW),LOOSE spelling match: Chakdaha ~ Chakdah
+ES.WB.E.1,Kalyani,ES.WB.E Bangaon,subdistrict+AC name,0,Kalyani,6966,Nadia,54,MOVE (empty: villages in Phase E),,ES.WB.2F Nadia (NEW),
+ES.WB.E.2,Haringhata,ES.WB.E Bangaon,subdistrict+AC name,>0,Haringhata,2315,Nadia,87,MOVE,,ES.WB.2F Nadia (NEW),
+ES.WB.E.3,Bagda,ES.WB.E Bangaon,subdistrict+AC name,>0,Bagda,2316,North 24 Parganas,108,MOVE,,ES.WB.30 North 24 Parganas (NEW),
+ES.WB.E.4,Bangaon Uttar,ES.WB.E Bangaon,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Bongaon (North 24 Parganas)=72;  (North 24 Parganas)=22
+ES.WB.E.5,Bangaon Dakshin,ES.WB.E Bangaon,assembly seat,>0,,,,,VILLAGE CHECK,ES.WB.E.6 Gaighata,ES.WB.30 North 24 Parganas,assembly seat WITH villages: where they belong decides (village check); AC: Gaighata (North 24 Parganas)=54; Bongaon (North 24 Parganas)=53
+ES.WB.E.6,Gaighata,ES.WB.E Bangaon,subdistrict+AC name,>0,Gaighata,2318,North 24 Parganas,107,MOVE,,ES.WB.30 North 24 Parganas (NEW),
+ES.WB.E.7,Swarupnagar,ES.WB.E Bangaon,subdistrict+AC name,>0,Swarupnagar,2319,North 24 Parganas,66,MOVE,,ES.WB.30 North 24 Parganas (NEW),
+ES.WB.F.1,Baduria,ES.WB.F Basirhat,subdistrict+AC name,>0,Baduria,2328,North 24 Parganas,97,MOVE,,ES.WB.30 North 24 Parganas (NEW),
+ES.WB.F.2,Haroa,ES.WB.F Basirhat,subdistrict+AC name,>0,Haroa,2331,North 24 Parganas,90,MOVE,,ES.WB.30 North 24 Parganas (NEW),
+ES.WB.F.3,Minakhan,ES.WB.F Basirhat,subdistrict+AC name,>0,Minakhan,2333,North 24 Parganas,74,MOVE,,ES.WB.30 North 24 Parganas (NEW),
+ES.WB.F.4,Sandeshkhali,ES.WB.F Basirhat,subdistrict+AC name,>0,,,,,VILLAGE CHECK,,ES.WB.30 North 24 Parganas (NEW),SPLIT BLOCK: LGD has Sandeshkhali - I (30 villages) / Sandeshkhali - II (24 villages) in North 24 Parganas; our one tehsil covers them
+ES.WB.F.5,Basirhat Dakshin,ES.WB.F Basirhat,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Basirhat - I (North 24 Parganas)=63;  (North 24 Parganas)=39
+ES.WB.F.6,Basirhat Uttar,ES.WB.F Basirhat,assembly seat,>0,,,,,VILLAGE CHECK,ES.WB.F.8 Hasnabad,ES.WB.30 North 24 Parganas,assembly seat WITH villages: where they belong decides (village check); AC: Basirhat - II (North 24 Parganas)=70; Hasnabad (North 24 Parganas)=33
+ES.WB.F.7,Hingalganj,ES.WB.F Basirhat,subdistrict+AC name,>0,Hingalganj,2337,North 24 Parganas,44,MOVE,,ES.WB.30 North 24 Parganas (NEW),
+ES.WB.F.8,Hasnabad,ES.WB.F Basirhat,revenue subdistrict,>0,Hasnabad,2336,North 24 Parganas,75,MOVE,,ES.WB.30 North 24 Parganas (NEW),
+ES.WB.10.1,Habra,ES.WB.10 Barasat,subdistrict+AC name,>0,,,,,VILLAGE CHECK,,ES.WB.30 North 24 Parganas (NEW),SPLIT BLOCK: LGD has Habra - I (61 villages) / Habra - II (80 villages) in North 24 Parganas; our one tehsil covers them
+ES.WB.10.2,Ashoknagar,ES.WB.10 Barasat,assembly seat,0,,,,,RETIRE-SEAT (target needs hand check),,,Habra - II (North 24 Parganas)=80;  (North 24 Parganas)=23
+ES.WB.10.3,Rajarhat New Town,ES.WB.10 Barasat,assembly seat,0,,,,,RETIRE-SEAT (target needs hand check),,,Rajarhat (North 24 Parganas)=41
+ES.WB.10.4,Bidhannagar,ES.WB.10 Barasat,assembly seat,0,,,,,RETIRE-SEAT (target needs hand check),,,Rajarhat (North 24 Parganas)=16
+ES.WB.10.5,Madhyamgram,ES.WB.10 Barasat,assembly seat,0,,,,,RETIRE-SEAT (target needs hand check),,, (North 24 Parganas)=28; Barasat - I (North 24 Parganas)=27; Barasat - II (North
+ES.WB.10.6,Barasat,ES.WB.10 Barasat,subdistrict+AC name,>0,,,,,VILLAGE CHECK,,ES.WB.30 North 24 Parganas (NEW),SPLIT BLOCK: LGD has Barasat - I (82 villages) / Barasat - II (78 villages) in North 24 Parganas; our one tehsil covers them
+ES.WB.10.7,Deganga,ES.WB.10 Barasat,subdistrict+AC name,>0,Deganga,2327,North 24 Parganas,108,MOVE,,ES.WB.30 North 24 Parganas (NEW),
+ES.WB.11.1,Amdanga,ES.WB.11 Barrackpore,subdistrict+AC name,>0,Amdanga,2322,North 24 Parganas,81,MOVE,,ES.WB.30 North 24 Parganas (NEW),
+ES.WB.11.2,Bijpur,ES.WB.11 Barrackpore,assembly seat,0,,,,,RETIRE-SEAT (target needs hand check),,, (North 24 Parganas)=51
+ES.WB.11.3,Naihati,ES.WB.11 Barrackpore,assembly seat,0,,,,,RETIRE-SEAT (target needs hand check),,, (North 24 Parganas)=31; Barrackpur - I (North 24 Parganas)=30
+ES.WB.11.4,Bhatpara,ES.WB.11 Barrackpore,assembly seat,0,,,,,RETIRE-SEAT (target needs hand check),,, (North 24 Parganas)=37
+ES.WB.11.5,Jagatdal,ES.WB.11 Barrackpore,assembly seat,0,,,,,RETIRE-SEAT (target needs hand check),,,Barrackpur - I (North 24 Parganas)=23
+ES.WB.11.6,Noapara,ES.WB.11 Barrackpore,assembly seat,0,,,,,RETIRE-SEAT (target needs hand check),,, (North 24 Parganas)=44; Barrackpur - II (North 24 Parganas)=11
+ES.WB.11.7,Barrackpur,ES.WB.11 Barrackpore,subdistrict+AC name,>0,,,,,VILLAGE CHECK,,ES.WB.30 North 24 Parganas (NEW),SPLIT BLOCK: LGD has Barrackpur - I (53 villages) / Barrackpur - II (28 villages) in North 24 Parganas; our one tehsil covers them
+ES.WB.12.1,Khardaha,ES.WB.12 Dum Dum,assembly seat,0,,,,,RETIRE-SEAT (target needs hand check),,, (North 24 Parganas)=22; Barrackpur - II (North 24 Parganas)=20
+ES.WB.12.2,Dum Dum Uttar,ES.WB.12 Dum Dum,assembly seat,0,,,,,RETIRE-SEAT (target needs hand check),,, (North 24 Parganas)=54
+ES.WB.12.3,Panihati,ES.WB.12 Dum Dum,assembly seat,0,,,,,RETIRE-SEAT (target needs hand check),,, (North 24 Parganas)=35
+ES.WB.12.4,Kamarhati,ES.WB.12 Dum Dum,assembly seat,0,,,,,RETIRE-SEAT (target needs hand check),,, (North 24 Parganas)=35
+ES.WB.12.5,Baranagar,ES.WB.12 Dum Dum,assembly seat,0,,,,,RETIRE-SEAT (target needs hand check),,, (North 24 Parganas)=34
+ES.WB.12.6,Dum Dum,ES.WB.12 Dum Dum,assembly seat,0,,,,,RETIRE-SEAT (target needs hand check),,, (North 24 Parganas)=57
+ES.WB.12.7,Rajarhat Gopalpur,ES.WB.12 Dum Dum,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Rajarhat (North 24 Parganas)=25
+ES.WB.13.1,Gosaba,ES.WB.13 Jaynagar,subdistrict+AC name,>0,Gosaba,2435,South 24 Parganas,51,MOVE,,ES.WB.35 South 24 Parganas (NEW),
+ES.WB.13.2,Basanti,ES.WB.13 Jaynagar,subdistrict+AC name,>0,Basanti,2434,South 24 Parganas,67,MOVE,,ES.WB.35 South 24 Parganas (NEW),
+ES.WB.13.3,Kultali,ES.WB.13 Jaynagar,subdistrict+AC name,>0,Kultali,2433,South 24 Parganas,46,MOVE,,ES.WB.35 South 24 Parganas (NEW),
+ES.WB.13.4,Jaynagar,ES.WB.13 Jaynagar,revenue subdistrict,>0,,,,,VILLAGE CHECK,,ES.WB.35 South 24 Parganas (NEW),SPLIT BLOCK: LGD has Jaynagar - I (73 villages) / Jaynagar - II (49 villages) in South 24 Parganas; our one tehsil covers them
+ES.WB.13.5,Canning Paschim,ES.WB.13 Jaynagar,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Canning - I (South 24 Parganas)=64; Canning - II (South 24 Parganas)=4
+ES.WB.13.6,Canning Purba,ES.WB.13 Jaynagar,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Bhangar - I (South 24 Parganas)=58; Canning - II (South 24 Parganas)=55
+ES.WB.13.7,Magrahat Purba,ES.WB.13 Jaynagar,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Magrahat - II (South 24 Parganas)=89;  (South 24 Parganas)=14
+ES.WB.14.1,Patharpratima,ES.WB.14 Mathurapur,subdistrict+AC name,>0,Patharpratima,2440,South 24 Parganas,92,MOVE,,ES.WB.35 South 24 Parganas (NEW),
+ES.WB.14.2,Kakdwip,ES.WB.14 Mathurapur,subdistrict+AC name,>0,Kakdwip,2437,South 24 Parganas,39,MOVE,,ES.WB.35 South 24 Parganas (NEW),
+ES.WB.14.3,Sagar,ES.WB.14 Mathurapur,subdistrict+AC name,>0,Sagar,2438,South 24 Parganas,47,MOVE,,ES.WB.35 South 24 Parganas (NEW),
+ES.WB.14.4,Kulpi,ES.WB.14 Mathurapur,subdistrict+AC name,>0,Kulpi,2428,South 24 Parganas,182,MOVE,,ES.WB.35 South 24 Parganas (NEW),
+ES.WB.14.5,Raidighi,ES.WB.14 Mathurapur,assembly seat,0,,,,,RETIRE-SEAT,ES.WB.14.8 Mathurapur - I,ES.WB.35 South 24 Parganas,"AC's largest sub-district present in master: Mathurapur - I (South 24 Parganas, 60 AC villages)"
+ES.WB.14.6,Mandirbazar,ES.WB.14 Mathurapur,subdistrict+AC name,>0,Mandirbazar,2429,South 24 Parganas,113,MOVE,,ES.WB.35 South 24 Parganas (NEW),
+ES.WB.14.7,Magrahat Paschim,ES.WB.14 Mathurapur,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Magrahat - I (South 24 Parganas)=89; Diamond Harbour - I (South 24 Parganas)=14
+ES.WB.14.8,Mathurapur I,ES.WB.14 Mathurapur,revenue subdistrict,>0,Mathurapur - I,2430,South 24 Parganas,99,MOVE,,ES.WB.35 South 24 Parganas (NEW),
+ES.WB.14.9,Mathurapur Ii,ES.WB.14 Mathurapur,revenue subdistrict,>0,Mathurapur - II,2436,South 24 Parganas,27,MOVE,,ES.WB.35 South 24 Parganas (NEW),
+ES.WB.14.A,Namkhana,ES.WB.14 Mathurapur,revenue subdistrict,>0,Namkhana,2439,South 24 Parganas,39,MOVE,,ES.WB.35 South 24 Parganas (NEW),
+ES.WB.14.B,Thakurpukur Mahestola,ES.WB.14 Mathurapur,revenue subdistrict,>0,Thakurpukur Mahestola,2412,South 24 Parganas,27,MOVE,,ES.WB.35 South 24 Parganas (NEW),
+ES.WB.15.1,Baruipur Purba,ES.WB.15 Jadavpur,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Baruipur (South 24 Parganas)=55; Jaynagar - I (South 24 Parganas)=37
+ES.WB.15.2,Baruipur Paschim,ES.WB.15 Jadavpur,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Baruipur (South 24 Parganas)=87;  (South 24 Parganas)=17
+ES.WB.15.3,Sonarpur Dakshin,ES.WB.15 Jadavpur,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Sonarpur (South 24 Parganas)=42;  (South 24 Parganas)=35
+ES.WB.15.4,Bhangar,ES.WB.15 Jadavpur,subdistrict+AC name,>0,,,,,VILLAGE CHECK,,ES.WB.35 South 24 Parganas (NEW),SPLIT BLOCK: LGD has Bhangar - I (84 villages) / Bhangar - II (60 villages) in South 24 Parganas; our one tehsil covers them
+ES.WB.15.5,Jadavpur,ES.WB.15 Jadavpur,assembly seat,0,,,,,RETIRE-SEAT (target needs hand check),,, (Kolkata)=10;  (South 24 Parganas)=10
+ES.WB.15.6,Sonarpur Uttar,ES.WB.15 Jadavpur,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Sonarpur (South 24 Parganas)=31
+ES.WB.15.7,Tollyganj,ES.WB.15 Jadavpur,assembly seat,0,,,,,RETIRE-SEAT (target needs hand check),,, (Kolkata)=9;  (South 24 Parganas)=9
+ES.WB.16.1,Diamond Harbour,ES.WB.16 Diamond Harbour,subdistrict+AC name,>0,,,,,VILLAGE CHECK,,ES.WB.35 South 24 Parganas (NEW),SPLIT BLOCK: LGD has Diamond Harbour - I (71 villages) / Diamond Harbour - II (92 villages) in South 24 Parganas; our one tehsil covers them
+ES.WB.16.2,Falta,ES.WB.16 Diamond Harbour,subdistrict+AC name,>0,Falta,2425,South 24 Parganas,133,MOVE,,ES.WB.35 South 24 Parganas (NEW),
+ES.WB.16.3,Satgachhia,ES.WB.16 Diamond Harbour,assembly seat,0,,,,,RETIRE-SEAT (target needs hand check),,,Bishnupur - II (South 24 Parganas)=64; Budge Budge - II (South 24 Parganas)=54
+ES.WB.16.4,Bishnupur,ES.WB.16 Diamond Harbour,subdistrict+AC name,>0,,,,,VILLAGE CHECK,,ES.WB.35 South 24 Parganas (NEW),SPLIT BLOCK: LGD has Bishnupur - I (89 villages) / Bishnupur - II (64 villages) in South 24 Parganas; our one tehsil covers them
+ES.WB.16.5,Maheshtala,ES.WB.16 Diamond Harbour,assembly seat,0,,,,,RETIRE-SEAT (target needs hand check),,, (South 24 Parganas)=28
+ES.WB.16.6,Budge Budge,ES.WB.16 Diamond Harbour,subdistrict+AC name,>0,,,,,VILLAGE CHECK,,ES.WB.35 South 24 Parganas (NEW),SPLIT BLOCK: LGD has Budge Budge - I (22 villages) / Budge Budge - II (66 villages) in South 24 Parganas; our one tehsil covers them
+ES.WB.16.7,Metiaburuz,ES.WB.16 Diamond Harbour,assembly seat,0,,,,,RETIRE-SEAT (target needs hand check),,, (South 24 Parganas)=13;  (Kolkata)=5
+ES.WB.17.1,Kasba,ES.WB.17 Kolkata Dakshin,assembly seat,0,,,,,RETIRE-SEAT (target needs hand check),,, (Kolkata)=10;  (South 24 Parganas)=10
+ES.WB.17.2,Behala Purba,ES.WB.17 Kolkata Dakshin,assembly seat,0,,,,,RETIRE-SEAT (target needs hand check),,, (Kolkata)=8;  (South 24 Parganas)=8
+ES.WB.17.3,Behala Paschim,ES.WB.17 Kolkata Dakshin,assembly seat,0,,,,,RETIRE-SEAT (target needs hand check),,, (Kolkata)=10;  (South 24 Parganas)=10
+ES.WB.17.4,Kolkata Port,ES.WB.17 Kolkata Dakshin,assembly seat,0,,,,,RETIRE-SEAT (target needs hand check),,, (Kolkata)=8;  (South 24 Parganas)=8
+ES.WB.17.5,Bhabanipur,ES.WB.17 Kolkata Dakshin,assembly seat,0,,,,,RETIRE-SEAT (target needs hand check),,, (Kolkata)=8;  (South 24 Parganas)=8
+ES.WB.17.6,Rashbehari,ES.WB.17 Kolkata Dakshin,assembly seat,0,,,,,RETIRE-SEAT (target needs hand check),,, (Kolkata)=9;  (South 24 Parganas)=9
+ES.WB.17.7,Ballygunge,ES.WB.17 Kolkata Dakshin,assembly seat,0,,,,,RETIRE-SEAT (target needs hand check),,, (Kolkata)=7;  (South 24 Parganas)=7
+ES.WB.18.1,Chowranghee,ES.WB.18 Kolkata Uttar,assembly seat,0,,,,,RETIRE-SEAT (target needs hand check),,, (Kolkata)=11;  (South 24 Parganas)=11
+ES.WB.18.2,Entally,ES.WB.18 Kolkata Uttar,assembly seat,0,,,,,RETIRE-SEAT (target needs hand check),,, (Kolkata)=5;  (South 24 Parganas)=5
+ES.WB.18.3,Beleghata,ES.WB.18 Kolkata Uttar,assembly seat,0,,,,,RETIRE-SEAT (target needs hand check),,, (Kolkata)=8;  (South 24 Parganas)=8
+ES.WB.18.4,Jorasanko,ES.WB.18 Kolkata Uttar,assembly seat,0,,,,,RETIRE-SEAT (target needs hand check),,, (Kolkata)=11;  (South 24 Parganas)=11
+ES.WB.18.5,Shyampukur,ES.WB.18 Kolkata Uttar,assembly seat,0,,,,,RETIRE-SEAT (target needs hand check),,, (Kolkata)=11;  (South 24 Parganas)=11
+ES.WB.18.6,Maniktola,ES.WB.18 Kolkata Uttar,assembly seat,0,,,,,RETIRE-SEAT (target needs hand check),,, (Kolkata)=8;  (South 24 Parganas)=8
+ES.WB.18.7,Kashipur Belgachhia,ES.WB.18 Kolkata Uttar,assembly seat,0,,,,,RETIRE-SEAT (target needs hand check),,, (Kolkata)=6;  (South 24 Parganas)=6
+ES.WB.19.1,Bally,ES.WB.19 Howrah,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC:  (Howrah)=35
+ES.WB.19.2,Howrah Uttar,ES.WB.19 Howrah,assembly seat,0,,,,,RETIRE-SEAT (target needs hand check),,, (Howrah)=30
+ES.WB.19.3,Howrah Madhya,ES.WB.19 Howrah,assembly seat,0,,,,,RETIRE-SEAT (target needs hand check),,, (Howrah)=18
+ES.WB.19.4,Shibpur,ES.WB.19 Howrah,assembly seat,0,,,,,RETIRE-SEAT (target needs hand check),,, (Howrah)=10
+ES.WB.19.5,Howrah Dakshin,ES.WB.19 Howrah,assembly seat,0,,,,,RETIRE-SEAT,ES.WB.19.6 Sankrail,ES.WB.19 Howrah,"AC's largest sub-district present in master: Sankrail (Howrah, 7 AC villages)"
+ES.WB.19.6,Sankrail,ES.WB.19 Howrah,subdistrict+AC name,>0,Sankrail,2404,Howrah,38,KEEP,,ES.WB.19 Howrah,
+ES.WB.19.7,Panchla,ES.WB.19 Howrah,subdistrict+AC name,>0,Panchla,2405,Howrah,33,KEEP,,ES.WB.19 Howrah,
+ES.WB.1A.1,Uluberia Purba,ES.WB.1A Uluberia,assembly seat,0,,,,,RETIRE-SEAT,ES.WB.1A.9 Uluberia - II,ES.WB.19 Howrah,"AC's largest sub-district present in master: Uluberia - II (Howrah, 7 AC villages)"
+ES.WB.1A.2,Uluberia Uttar,ES.WB.1A Uluberia,assembly seat,0,,,,,RETIRE-SEAT,ES.WB.1A.9 Uluberia - II,ES.WB.19 Howrah,"AC's largest sub-district present in master: Uluberia - II (Howrah, 29 AC villages)"
+ES.WB.1A.3,Uluberia Dakshin,ES.WB.1A Uluberia,assembly seat,0,,,,,RETIRE-SEAT,ES.WB.1A.8 Uluberia - I,ES.WB.19 Howrah,"AC's largest sub-district present in master: Uluberia - I (Howrah, 71 AC villages)"
+ES.WB.1A.4,Shyampur,ES.WB.1A Uluberia,subdistrict+AC name,>0,,,,,VILLAGE CHECK,,ES.WB.19 Howrah,SPLIT BLOCK: LGD has Shyampur - I (67 villages) / Shyampur - II (76 villages) in Howrah; our one tehsil covers them
+ES.WB.1A.5,Bagnan,ES.WB.1A Uluberia,subdistrict+AC name,>0,,,,,VILLAGE CHECK,,ES.WB.19 Howrah,SPLIT BLOCK: LGD has Bagnan - I (51 villages) / Bagnan - II (49 villages) in Howrah; our one tehsil covers them
+ES.WB.1A.6,Amta,ES.WB.1A Uluberia,subdistrict+AC name,>0,,,,,VILLAGE CHECK,,ES.WB.19 Howrah,SPLIT BLOCK: LGD has Amta - I (80 villages) / Amta - II (69 villages) in Howrah; our one tehsil covers them
+ES.WB.1A.7,Udaynarayanpur,ES.WB.1A Uluberia,subdistrict+AC name,>0,Udaynarayanpur,2398,Howrah,75,MOVE,,ES.WB.19 Howrah,
+ES.WB.1A.8,Uluberia I,ES.WB.1A Uluberia,revenue subdistrict,>0,Uluberia - I,2407,Howrah,71,MOVE,,ES.WB.19 Howrah,
+ES.WB.1A.9,Uluberia Ii,ES.WB.1A Uluberia,revenue subdistrict,>0,Uluberia - II,2406,Howrah,36,MOVE,,ES.WB.19 Howrah,
+ES.WB.1B.1,Jagatballavpur,ES.WB.1B Srerampur,subdistrict+AC name,>0,Jagatballavpur,2401,Howrah,77,MOVE,,ES.WB.19 Howrah,
+ES.WB.1B.2,Domjur,ES.WB.1B Srerampur,subdistrict+AC name,>0,Domjur,2402,Howrah,55,MOVE,,ES.WB.19 Howrah,
+ES.WB.1B.3,Uttarpara,ES.WB.1B Srerampur,assembly seat,0,,,,,RETIRE-SEAT,ES.WB.1D.B Serampur Uttarpara,ES.WB.1C Hooghly,"AC's largest sub-district present in master: Serampur Uttarpara (Hooghly, 6 AC villages)"
+ES.WB.1B.4,Sreerampur,ES.WB.1B Srerampur,assembly seat,0,,,,,RETIRE-SEAT,ES.WB.1D.B Serampur Uttarpara,ES.WB.1C Hooghly,"AC's largest sub-district present in master: Serampur Uttarpara (Hooghly, 12 AC villages)"
+ES.WB.1B.5,Champdani,ES.WB.1B Srerampur,assembly seat,0,,,,,RETIRE-SEAT,ES.WB.1D.B Serampur Uttarpara,ES.WB.1C Hooghly,"AC's largest sub-district present in master: Serampur Uttarpara (Hooghly, 6 AC villages)"
+ES.WB.1B.6,Chanditala,ES.WB.1B Srerampur,subdistrict+AC name,>0,,,,,VILLAGE CHECK,,ES.WB.1C Hooghly,SPLIT BLOCK: LGD has Chanditala - I (56 villages) / Chanditala - II (35 villages) in Hooghly; our one tehsil covers them
+ES.WB.1B.7,Jangipara,ES.WB.1B Srerampur,subdistrict+AC name,>0,Jangipara,2353,Hooghly,129,MOVE,,ES.WB.1C Hooghly,
+ES.WB.1C.1,Singur,ES.WB.1C Hooghly,subdistrict+AC name,>0,Singur,2349,Hooghly,106,KEEP,,ES.WB.1C Hooghly,
+ES.WB.1C.2,Chandannagar,ES.WB.1C Hooghly,assembly seat,0,,,,,RETIRE-SEAT (target needs hand check),,, (Hooghly)=55
+ES.WB.1C.3,Chunchura,ES.WB.1C Hooghly,assembly seat,0,,,,,RETIRE-SEAT,ES.WB.1D.A Polba - Dadpur,ES.WB.1C Hooghly,"AC's largest sub-district present in master: Polba - Dadpur (Hooghly, 54 AC villages)"
+ES.WB.1C.4,Balagarh,ES.WB.1C Hooghly,subdistrict+AC name,>0,Balagarh,2345,Hooghly,136,KEEP,,ES.WB.1C Hooghly,
+ES.WB.1C.5,Pandua,ES.WB.1C Hooghly,subdistrict+AC name,>0,Pandua,2344,Hooghly,158,KEEP,,ES.WB.1C Hooghly,
+ES.WB.1C.6,Saptagram,ES.WB.1C Hooghly,assembly seat,0,,,,,RETIRE-SEAT,ES.WB.1D.A Polba - Dadpur,ES.WB.1C Hooghly,"AC's largest sub-district present in master: Polba - Dadpur (Hooghly, 77 AC villages)"
+ES.WB.1C.7,Dhanekhali,ES.WB.1C Hooghly,"assembly seat, name = LGD sub-district",0,Dhaniakhali,2343,Hooghly,214,KEEP (empty: villages in Phase E),,ES.WB.1C Hooghly,LOOSE spelling match: Dhanekhali ~ Dhaniakhali
+ES.WB.1D.1,Haripal,ES.WB.1D Arambagh,subdistrict+AC name,>0,Haripal,2348,Hooghly,154,MOVE,,ES.WB.1C Hooghly,
+ES.WB.1D.2,Tarakeswar,ES.WB.1D Arambagh,subdistrict+AC name,>0,Tarakeswar,2342,Hooghly,90,MOVE,,ES.WB.1C Hooghly,
+ES.WB.1D.3,Pursurah,ES.WB.1D Arambagh,subdistrict+AC name,>0,Pursura,2341,Hooghly,50,MOVE,,ES.WB.1C Hooghly,
+ES.WB.1D.4,Arambag,ES.WB.1D Arambagh,subdistrict+AC name,>0,Arambag,2340,Hooghly,159,MOVE,,ES.WB.1C Hooghly,
+ES.WB.1D.5,Goghat,ES.WB.1D Arambagh,subdistrict+AC name,>0,,,,,VILLAGE CHECK,,ES.WB.1C Hooghly,SPLIT BLOCK: LGD has Goghat - I (99 villages) / Goghat - II (112 villages) in Hooghly; our one tehsil covers them
+ES.WB.1D.6,Khanakul,ES.WB.1D Arambagh,subdistrict+AC name,>0,,,,,VILLAGE CHECK,,ES.WB.1C Hooghly,SPLIT BLOCK: LGD has Khanakul - I (94 villages) / Khanakul - II (53 villages) in Hooghly; our one tehsil covers them
+ES.WB.1D.7,Chandrakona,ES.WB.1D Arambagh,subdistrict+AC name,>0,,,,,VILLAGE CHECK,,ES.WB.32 Paschim Medinipur (NEW),SPLIT BLOCK: LGD has Chandrakona - I (132 villages) / Chandrakona - II (131 villages) in Paschim Medinipur; our one tehsil covers them
+ES.WB.1D.8,Chinsurah Magra,ES.WB.1D Arambagh,revenue subdistrict,>0,Chinsurah - Magra,2346,Hooghly,67,MOVE,,ES.WB.1C Hooghly,
+ES.WB.1D.9,Dhaniakhali,ES.WB.1D Arambagh,revenue subdistrict,>0,Dhaniakhali,2343,Hooghly,214,"MERGE (twin, lower id survives unless members say otherwise)",ES.WB.1C.7,ES.WB.1C Hooghly,
+ES.WB.1D.A,Polba Dadpur,ES.WB.1D Arambagh,revenue subdistrict,>0,Polba - Dadpur,2347,Hooghly,194,MOVE,,ES.WB.1C Hooghly,
+ES.WB.1D.B,Serampur Uttarpara,ES.WB.1D Arambagh,revenue subdistrict,>0,Serampur Uttarpara,2350,Hooghly,24,MOVE,,ES.WB.1C Hooghly,
+ES.WB.1E.1,Tamluk,ES.WB.1E Tamluk,subdistrict+AC name,>0,Tamluk,2472,Purba Medinipur,101,MOVE,,ES.WB.34 Purba Medinipur (NEW),
+ES.WB.1E.2,Panskura Purba,ES.WB.1E Tamluk,assembly seat,0,,,,,RETIRE-SEAT,ES.WB.20.E Panskura,ES.WB.34 Purba Medinipur,"AC's largest sub-district present in master: Panskura (Purba Medinipur, 232 AC villages)"
+ES.WB.1E.3,Moyna,ES.WB.1E Tamluk,subdistrict+AC name,>0,Moyna,2476,Purba Medinipur,85,MOVE,,ES.WB.34 Purba Medinipur (NEW),
+ES.WB.1E.4,Nandakumar,ES.WB.1E Tamluk,subdistrict+AC name,>0,Nanda Kumar,2474,Purba Medinipur,101,MOVE,,ES.WB.34 Purba Medinipur (NEW),
+ES.WB.1E.5,Mahisadal,ES.WB.1E Tamluk,subdistrict+AC name,>0,Mahisadal,2475,Purba Medinipur,75,MOVE,,ES.WB.34 Purba Medinipur (NEW),
+ES.WB.1E.6,Haldia,ES.WB.1E Tamluk,subdistrict+AC name,>0,Haldia,2483,Purba Medinipur,24,MOVE,,ES.WB.34 Purba Medinipur (NEW),
+ES.WB.1E.7,Nandigram,ES.WB.1E Tamluk,subdistrict+AC name,>0,,,,,VILLAGE CHECK,,ES.WB.34 Purba Medinipur (NEW),SPLIT BLOCK: LGD has Nandigram - I (99 villages) / Nandigram - II (41 villages) in Purba Medinipur; our one tehsil covers them
+ES.WB.1F.1,Panskura Paschim,ES.WB.1F Ghatal,assembly seat,0,,,,,RETIRE-SEAT (target needs hand check),,, (Purba Medinipur)=18
+ES.WB.1F.2,Sabang,ES.WB.1F Ghatal,subdistrict+AC name,>0,Sabang,2464,Paschim Medinipur,232,MOVE,,ES.WB.32 Paschim Medinipur (NEW),
+ES.WB.1F.3,Pingla,ES.WB.1F Ghatal,subdistrict+AC name,>0,Pingla,2463,Paschim Medinipur,182,MOVE,,ES.WB.32 Paschim Medinipur (NEW),
+ES.WB.1F.4,Debra,ES.WB.1F Ghatal,subdistrict+AC name,>0,Debra,2462,Paschim Medinipur,478,MOVE,,ES.WB.32 Paschim Medinipur (NEW),
+ES.WB.1F.5,Daspur,ES.WB.1F Ghatal,subdistrict+AC name,>0,,,,,VILLAGE CHECK,,ES.WB.32 Paschim Medinipur (NEW),SPLIT BLOCK: LGD has Daspur - I (162 villages) / Daspur - II (86 villages) in Paschim Medinipur; our one tehsil covers them
+ES.WB.1F.6,Ghatal,ES.WB.1F Ghatal,subdistrict+AC name,>0,Ghatal,2448,Paschim Medinipur,145,MOVE,,ES.WB.32 Paschim Medinipur (NEW),
+ES.WB.1F.7,Keshpur,ES.WB.1F Ghatal,subdistrict+AC name,>0,Keshpur,2451,Paschim Medinipur,634,MOVE,,ES.WB.32 Paschim Medinipur (NEW),
+ES.WB.20.1,Chandipur,ES.WB.20 Kanthi,subdistrict+AC name,>0,Chandipur,2481,Purba Medinipur,114,MOVE,,ES.WB.34 Purba Medinipur (NEW),
+ES.WB.20.2,Patashpur,ES.WB.20 Kanthi,assembly seat,0,,,,,RETIRE-SEAT,ES.WB.20.F Potashpur - I,ES.WB.34 Purba Medinipur,"AC's largest sub-district present in master: Potashpur - I (Purba Medinipur, 140 AC villages)"
+ES.WB.20.3,Kanthi Uttar,ES.WB.20 Kanthi,assembly seat,0,,,,,RETIRE-SEAT,ES.WB.20.C Deshopran,ES.WB.34 Purba Medinipur,"AC's largest sub-district present in master: Deshopran (Purba Medinipur, 171 AC villages)"
+ES.WB.20.4,Bhagabanpur,ES.WB.20 Kanthi,assembly seat,0,,,,,RETIRE-SEAT,ES.WB.20.9 Bhagawanpur - II,ES.WB.34 Purba Medinipur,"AC's largest sub-district present in master: Bhagawanpur - II (Purba Medinipur, 155 AC villages)"
+ES.WB.20.5,Khejuri,ES.WB.20 Kanthi,subdistrict+AC name,>0,,,,,VILLAGE CHECK,,ES.WB.34 Purba Medinipur (NEW),SPLIT BLOCK: LGD has Khejuri - I (42 villages) / Khejuri - II (99 villages) in Purba Medinipur; our one tehsil covers them
+ES.WB.20.6,Kanthi Dakshin,ES.WB.20 Kanthi,assembly seat,0,,,,,RETIRE-SEAT,ES.WB.20.A Contai - I,ES.WB.34 Purba Medinipur,"AC's largest sub-district present in master: Contai - I (Purba Medinipur, 225 AC villages)"
+ES.WB.20.7,Ramnagar,ES.WB.20 Kanthi,subdistrict+AC name,>0,,,,,VILLAGE CHECK,,ES.WB.34 Purba Medinipur (NEW),SPLIT BLOCK: LGD has Ramnagar - I (150 villages) / Ramnagar - II (137 villages) in Purba Medinipur; our one tehsil covers them
+ES.WB.20.8,Bhagawanpur I,ES.WB.20 Kanthi,revenue subdistrict,>0,Bhagawanpur - I,2480,Purba Medinipur,167,MOVE,,ES.WB.34 Purba Medinipur (NEW),
+ES.WB.20.9,Bhagawanpur Ii,ES.WB.20 Kanthi,revenue subdistrict,>0,Bhagawanpur - II,2479,Purba Medinipur,168,MOVE,,ES.WB.34 Purba Medinipur (NEW),
+ES.WB.20.A,Contai I,ES.WB.20 Kanthi,revenue subdistrict,>0,Contai - I,2488,Purba Medinipur,225,MOVE,,ES.WB.34 Purba Medinipur (NEW),
+ES.WB.20.B,Contai Iii,ES.WB.20 Kanthi,revenue subdistrict,>0,Contai - III,2490,Purba Medinipur,165,MOVE,,ES.WB.34 Purba Medinipur (NEW),
+ES.WB.20.C,Deshopran,ES.WB.20 Kanthi,revenue subdistrict,>0,Deshopran,2489,Purba Medinipur,169,MOVE,,ES.WB.34 Purba Medinipur (NEW),
+ES.WB.20.D,Kolaghat,ES.WB.20 Kanthi,revenue subdistrict,>0,Kolaghat,2471,Purba Medinipur,113,MOVE,,ES.WB.34 Purba Medinipur (NEW),
+ES.WB.20.E,Panskura,ES.WB.20 Kanthi,revenue subdistrict,>0,Panskura,2470,Purba Medinipur,229,MOVE,,ES.WB.34 Purba Medinipur (NEW),
+ES.WB.20.F,Potashpur I,ES.WB.20 Kanthi,revenue subdistrict,>0,Potashpur - I,2477,Purba Medinipur,140,MOVE,,ES.WB.34 Purba Medinipur (NEW),
+ES.WB.20.10,Potashpur Ii,ES.WB.20 Kanthi,revenue subdistrict,>0,Potashpur - II,2478,Purba Medinipur,151,MOVE,,ES.WB.34 Purba Medinipur (NEW),
+ES.WB.20.11,Sahid Matangini,ES.WB.20 Kanthi,revenue subdistrict,>0,Sahid Matangini,2473,Purba Medinipur,88,MOVE,,ES.WB.34 Purba Medinipur (NEW),
+ES.WB.20.12,Sutahata,ES.WB.20 Kanthi,revenue subdistrict,>0,Sutahata,2482,Purba Medinipur,81,MOVE,,ES.WB.34 Purba Medinipur (NEW),
+ES.WB.21.1,Egra,ES.WB.21 Medinipur,subdistrict+AC name,>0,,,,,VILLAGE CHECK,,ES.WB.34 Purba Medinipur (NEW),SPLIT BLOCK: LGD has Egra - I (133 villages) / Egra - II (117 villages) in Purba Medinipur; our one tehsil covers them
+ES.WB.21.2,Dantan,ES.WB.21 Medinipur,subdistrict+AC name,>0,,,,,VILLAGE CHECK,,ES.WB.32 Paschim Medinipur (NEW),SPLIT BLOCK: LGD has Dantan - I (199 villages) / Dantan - II (128 villages) in Paschim Medinipur; our one tehsil covers them
+ES.WB.21.3,Keshiary,ES.WB.21 Medinipur,subdistrict+AC name,>0,Keshiary,2466,Paschim Medinipur,220,MOVE,,ES.WB.32 Paschim Medinipur (NEW),
+ES.WB.21.4,Kharagpur Sadar,ES.WB.21 Medinipur,subdistrict+AC name,0,,,,,VILLAGE CHECK,,ES.WB.32 Paschim Medinipur (NEW),SPLIT BLOCK: LGD has Kharagpur - I (270 villages) / Kharagpur - II (353 villages) in Paschim Medinipur; our one tehsil covers them
+ES.WB.21.5,Narayangarh,ES.WB.21 Medinipur,subdistrict+AC name,>0,Narayangarh,2465,Paschim Medinipur,517,MOVE,,ES.WB.32 Paschim Medinipur (NEW),
+ES.WB.21.6,Kharagpur,ES.WB.21 Medinipur,subdistrict+AC name,>0,,,,,VILLAGE CHECK,,ES.WB.32 Paschim Medinipur (NEW),SPLIT BLOCK: LGD has Kharagpur - I (270 villages) / Kharagpur - II (353 villages) in Paschim Medinipur; our one tehsil covers them
+ES.WB.21.7,Medinipur,ES.WB.21 Medinipur,"assembly seat, name = LGD sub-district",0,Midnapore,2453,Paschim Medinipur,271,MOVE (empty: villages in Phase E),,ES.WB.32 Paschim Medinipur (NEW),LOOSE spelling match: Medinipur ~ Midnapore
+ES.WB.22.1,Nayagram,ES.WB.22 Jhargram,subdistrict+AC name,>0,Nayagram,2458,Jhargram,336,KEEP,,ES.WB.22 Jhargram,
+ES.WB.22.2,Gopiballavpur,ES.WB.22 Jhargram,subdistrict+AC name,>0,,,,,VILLAGE CHECK,,ES.WB.22 Jhargram,SPLIT BLOCK: LGD has Gopiballavpur - I (216 villages) / Gopiballavpur - II (192 villages) in Jhargram; our one tehsil covers them
+ES.WB.22.3,Jhargram,ES.WB.22 Jhargram,subdistrict+AC name,>0,Jhargram,2454,Jhargram,604,KEEP,,ES.WB.22 Jhargram,
+ES.WB.22.4,Garbeta,ES.WB.22 Jhargram,subdistrict+AC name,>0,,,,,VILLAGE CHECK,,ES.WB.32 Paschim Medinipur (NEW),SPLIT BLOCK: LGD has Garbeta - I (371 villages) / Garbeta - II (334 villages) / Garbeta - III (233 villages) in Paschim Medinipur; our one tehsil covers them
+ES.WB.22.5,Salboni,ES.WB.22 Jhargram,"assembly seat, name = LGD sub-district",0,Salbani,2452,Paschim Medinipur,528,MOVE (empty: villages in Phase E),,ES.WB.32 Paschim Medinipur (NEW),LOOSE spelling match: Salboni ~ Salbani
+ES.WB.22.6,Binpur,ES.WB.22 Jhargram,subdistrict+AC name,>0,,,,,VILLAGE CHECK,,ES.WB.22 Jhargram,SPLIT BLOCK: LGD has Binpur - I (553 villages) / Binpur - II (470 villages) in Jhargram; our one tehsil covers them
+ES.WB.22.7,Bandwan,ES.WB.22 Jhargram,assembly seat,0,,,,,RETIRE-SEAT,ES.WB.23.A Barabazar,ES.WB.23 Purulia,"AC's largest sub-district present in master: Barabazar (Purulia, 216 AC villages)"
+ES.WB.22.8,Jamboni,ES.WB.22 Jhargram,revenue subdistrict,>0,Jamboni,2455,Jhargram,338,KEEP,,ES.WB.22 Jhargram,
+ES.WB.22.9,Midnapore,ES.WB.22 Jhargram,revenue subdistrict,>0,Midnapore,2453,Paschim Medinipur,271,"MERGE (twin, lower id survives unless members say otherwise)",ES.WB.21.7,ES.WB.32 Paschim Medinipur (NEW),
+ES.WB.22.A,Mohanpur,ES.WB.22 Jhargram,revenue subdistrict,>0,Mohanpur,2469,Paschim Medinipur,103,MOVE,,ES.WB.32 Paschim Medinipur (NEW),
+ES.WB.22.B,Salbani,ES.WB.22 Jhargram,revenue subdistrict,>0,Salbani,2452,Paschim Medinipur,528,"MERGE (twin, lower id survives unless members say otherwise)",ES.WB.22.5,ES.WB.32 Paschim Medinipur (NEW),
+ES.WB.22.C,Sankrail,ES.WB.22 Jhargram,subdistrict+AC name,>0,Sankrail,2459,Jhargram,287,KEEP,,ES.WB.22 Jhargram,
+ES.WB.23.1,Balarampur,ES.WB.23 Purulia,subdistrict+AC name,>0,Balarampur,2393,Purulia,95,KEEP,,ES.WB.23 Purulia,
+ES.WB.23.2,Baghmundi,ES.WB.23 Purulia,subdistrict+AC name,0,Bagmundi,2392,Purulia,142,KEEP (empty: villages in Phase E),,ES.WB.23 Purulia,LOOSE spelling match: Baghmundi ~ Bagmundi
+ES.WB.23.3,Joypur,ES.WB.23 Purulia,"assembly seat, name = LGD sub-district",0,Jaipur,2378,Purulia,113,KEEP (empty: villages in Phase E),,ES.WB.23 Purulia,LOOSE spelling match: Joypur ~ Jaipur
+ES.WB.23.4,Purulia,ES.WB.23 Purulia,subdistrict+AC name,>0,,,,,VILLAGE CHECK,,ES.WB.23 Purulia,SPLIT BLOCK: LGD has Purulia - I (115 villages) / Purulia - II (116 villages) in Purulia; our one tehsil covers them
+ES.WB.23.5,Manbazar,ES.WB.23 Purulia,subdistrict+AC name,>0,,,,,VILLAGE CHECK,,ES.WB.23 Purulia,SPLIT BLOCK: LGD has Manbazar - I (244 villages) / Manbazar - II (136 villages) in Purulia; our one tehsil covers them
+ES.WB.23.6,Kashipur,ES.WB.23 Purulia,subdistrict+AC name,>0,Kashipur,2385,Purulia,212,KEEP,,ES.WB.23 Purulia,
+ES.WB.23.7,Para,ES.WB.23 Purulia,subdistrict+AC name,>0,Para,2380,Purulia,137,KEEP,,ES.WB.23 Purulia,
+ES.WB.23.8,Arsha,ES.WB.23 Purulia,revenue subdistrict,>0,Arsha,2389,Purulia,96,KEEP,,ES.WB.23 Purulia,
+ES.WB.23.9,Bagmundi,ES.WB.23 Purulia,subdistrict+AC name,>0,Bagmundi,2392,Purulia,142,"MERGE (twin, lower id survives unless members say otherwise)",ES.WB.23.2,ES.WB.23 Purulia,
+ES.WB.23.A,Barabazar,ES.WB.23 Purulia,revenue subdistrict,>0,Barabazar,2394,Purulia,216,KEEP,,ES.WB.23 Purulia,
+ES.WB.23.B,Bundwan,ES.WB.23 Purulia,revenue subdistrict,>0,Bundwan,2397,Purulia,135,KEEP,,ES.WB.23 Purulia,
+ES.WB.23.C,Hura,ES.WB.23 Purulia,revenue subdistrict,>0,Hura,2386,Purulia,116,KEEP,,ES.WB.23 Purulia,
+ES.WB.23.D,Jaipur,ES.WB.23 Purulia,revenue subdistrict,>0,Jaipur,2378,Purulia,113,"MERGE (twin, lower id survives unless members say otherwise)",ES.WB.23.3,ES.WB.23 Purulia,
+ES.WB.23.E,Jhalda I,ES.WB.23 Purulia,revenue subdistrict,>0,Jhalda - I,2390,Purulia,143,KEEP,,ES.WB.23 Purulia,
+ES.WB.23.F,Jhalda Ii,ES.WB.23 Purulia,revenue subdistrict,>0,Jhalda - II,2391,Purulia,131,KEEP,,ES.WB.23 Purulia,
+ES.WB.23.10,Neturia,ES.WB.23 Purulia,revenue subdistrict,>0,Neturia,2383,Purulia,126,KEEP,,ES.WB.23 Purulia,
+ES.WB.23.11,Puncha,ES.WB.23 Purulia,revenue subdistrict,>0,Puncha,2388,Purulia,109,KEEP,,ES.WB.23 Purulia,
+ES.WB.23.12,Santuri,ES.WB.23 Purulia,revenue subdistrict,>0,Santuri,2384,Purulia,104,KEEP,,ES.WB.23 Purulia,
+ES.WB.24.1,Raghunathpur,ES.WB.24 Bankura,subdistrict+AC name,>0,,,,,VILLAGE CHECK,,ES.WB.23 Purulia,SPLIT BLOCK: LGD has Raghunathpur - I (103 villages) / Raghunathpur - II (107 villages) in Purulia; our one tehsil covers them
+ES.WB.24.2,Saltora,ES.WB.24 Bankura,subdistrict+AC name,>0,Saltora,2356,Bankura,157,KEEP,,ES.WB.24 Bankura,
+ES.WB.24.3,Chhatna,ES.WB.24 Bankura,subdistrict+AC name,>0,Chhatna,2359,Bankura,288,KEEP,,ES.WB.24 Bankura,
+ES.WB.24.4,Ranibandh,ES.WB.24 Bankura,subdistrict+AC name,0,Ranibandh,2375,Bankura,186,KEEP (empty: villages in Phase E),,ES.WB.24 Bankura,
+ES.WB.24.5,Raipur,ES.WB.24 Bankura,subdistrict+AC name,>0,Raipur,2376,Bankura,206,KEEP,,ES.WB.24 Bankura,
+ES.WB.24.6,Taldangra,ES.WB.24 Bankura,subdistrict+AC name,>0,Taldangra,2371,Bankura,145,KEEP,,ES.WB.24 Bankura,
+ES.WB.24.7,Bankura,ES.WB.24 Bankura,subdistrict+AC name,>0,,,,,VILLAGE CHECK,,ES.WB.24 Bankura,SPLIT BLOCK: LGD has Bankura - I (150 villages) / Bankura - II (154 villages) in Bankura; our one tehsil covers them
+ES.WB.24.8,Gangajalghati,ES.WB.24 Bankura,revenue subdistrict,>0,Gangajalghati,2358,Bankura,165,KEEP,,ES.WB.24 Bankura,
+ES.WB.24.9,Hirbandh,ES.WB.24 Bankura,revenue subdistrict,>0,Hirbandh,2374,Bankura,121,KEEP,,ES.WB.24 Bankura,
+ES.WB.24.A,Indpur,ES.WB.24 Bankura,revenue subdistrict,>0,Indpur,2360,Bankura,222,KEEP,,ES.WB.24 Bankura,
+ES.WB.24.B,Indus,ES.WB.24 Bankura,subdistrict+AC name,>0,Indus,2366,Bankura,131,KEEP,,ES.WB.24 Bankura,
+ES.WB.24.C,Jaypur,ES.WB.24 Bankura,revenue subdistrict,>0,Jaypur,2368,Bankura,139,KEEP,,ES.WB.24 Bankura,
+ES.WB.24.D,Khatra,ES.WB.24 Bankura,revenue subdistrict,>0,Khatra,2373,Bankura,155,KEEP,,ES.WB.24 Bankura,
+ES.WB.24.E,Kotulpur,ES.WB.24 Bankura,revenue subdistrict,>0,Kotulpur,2367,Bankura,170,KEEP,,ES.WB.24 Bankura,
+ES.WB.24.F,Mejhia,ES.WB.24 Bankura,revenue subdistrict,>0,Mejhia,2357,Bankura,75,KEEP,,ES.WB.24 Bankura,
+ES.WB.24.10,Patrasayer,ES.WB.24 Bankura,revenue subdistrict,>0,Patrasayer,2365,Bankura,160,KEEP,,ES.WB.24 Bankura,
+ES.WB.24.11,Ranibundh,ES.WB.24 Bankura,revenue subdistrict,>0,Ranibandh,2375,Bankura,186,"MERGE (twin, lower id survives unless members say otherwise)",ES.WB.24.4,ES.WB.24 Bankura,LOOSE spelling match: Ranibundh ~ Ranibandh
+ES.WB.24.12,Sarenga,ES.WB.24 Bankura,revenue subdistrict,>0,Sarenga,2377,Bankura,166,KEEP,,ES.WB.24 Bankura,
+ES.WB.24.13,Simlapal,ES.WB.24 Bankura,revenue subdistrict,>0,Simlapal,2372,Bankura,203,KEEP,,ES.WB.24 Bankura,
+ES.WB.24.14,Vishnupur,ES.WB.24 Bankura,revenue subdistrict,>0,Vishnupur,2369,Bankura,161,KEEP,,ES.WB.24 Bankura,
+ES.WB.25.1,Barjora,ES.WB.25 Bishnupur,subdistrict+AC name,>0,Barjora,2363,Bankura,201,MOVE,,ES.WB.24 Bankura,
+ES.WB.25.2,Onda,ES.WB.25 Bishnupur,subdistrict+AC name,>0,Onda,2370,Bankura,291,MOVE,,ES.WB.24 Bankura,
+ES.WB.25.3,Bishnupur,ES.WB.25 Bishnupur,subdistrict+AC name,0,Vishnupur,2369,Bankura,161,"MERGE (twin, lower id survives unless members say otherwise) (empty: villages in Phase E)",ES.WB.24.14,ES.WB.24 Bankura,LOOSE spelling match: Bishnupur ~ Vishnupur / Bishnupur - I / Bishnupur - II
+ES.WB.25.4,Katulpur,ES.WB.25 Bishnupur,"assembly seat, name = LGD sub-district",0,Kotulpur,2367,Bankura,170,"MERGE (twin, lower id survives unless members say otherwise) (empty: villages in Phase E)",ES.WB.24.E,ES.WB.24 Bankura,LOOSE spelling match: Katulpur ~ Kotulpur
+ES.WB.25.5,Indas,ES.WB.25 Bishnupur,neither,0,Indus,2366,Bankura,131,"MERGE (twin, lower id survives unless members say otherwise) (empty: villages in Phase E)",ES.WB.24.B,ES.WB.24 Bankura,LOOSE spelling match: Indas ~ Indus
+ES.WB.25.6,Sonamukhi,ES.WB.25 Bishnupur,subdistrict+AC name,>0,Sonamukhi,2364,Bankura,186,MOVE,,ES.WB.24 Bankura,
+ES.WB.25.7,Khandaghosh,ES.WB.25 Bishnupur,subdistrict+AC name,>0,Khandaghosh,2297,Purba Bardhaman,111,MOVE,,ES.WB.33 Purba Bardhaman (NEW),
+ES.WB.26.1,Burdwan Dakshin,ES.WB.26 Bardhaman-Durgapur,assembly seat,0,,,,,RETIRE-SEAT (target needs hand check),,, (Purba Bardhaman)=35
+ES.WB.26.2,Manteswar,ES.WB.26 Bardhaman-Durgapur,revenue subdistrict,>0,Manteswar,2285,Purba Bardhaman,144,MOVE,,ES.WB.33 Purba Bardhaman (NEW),
+ES.WB.26.3,Burdwan Uttar,ES.WB.26 Bardhaman-Durgapur,assembly seat,0,,,,,RETIRE-SEAT,ES.WB.27.9 Burdwan - II,ES.WB.33 Purba Bardhaman,"AC's largest sub-district present in master: Burdwan - II (Purba Bardhaman, 90 AC villages)"
+ES.WB.26.4,Bhatar,ES.WB.26 Bardhaman-Durgapur,subdistrict+AC name,>0,Bhatar,2286,Purba Bardhaman,107,MOVE,,ES.WB.33 Purba Bardhaman (NEW),
+ES.WB.26.5,Galsi,ES.WB.26 Bardhaman-Durgapur,subdistrict+AC name,>0,,,,,VILLAGE CHECK,,ES.WB.33 Purba Bardhaman (NEW),SPLIT BLOCK: LGD has Galsi - I (88 villages) / Galsi - II (73 villages) in Purba Bardhaman; our one tehsil covers them
+ES.WB.26.6,Durgapur Purba,ES.WB.26 Bardhaman-Durgapur,assembly seat,0,,,,,RETIRE-SEAT,ES.WB.27.B Kanksa,ES.WB.31 Paschim Bardhaman,"AC's largest sub-district present in master: Kanksa (Paschim Bardhaman, 33 AC villages)"
+ES.WB.26.7,Durgapur Paschim,ES.WB.26 Bardhaman-Durgapur,assembly seat,0,,,,,RETIRE-SEAT (target needs hand check),,, (Paschim Bardhaman)=43
+ES.WB.27.1,Raina,ES.WB.27 Bardhaman Purba,subdistrict+AC name,>0,,,,,VILLAGE CHECK,,ES.WB.33 Purba Bardhaman (NEW),SPLIT BLOCK: LGD has Raina - I (113 villages) / Raina - II (94 villages) in Purba Bardhaman; our one tehsil covers them
+ES.WB.27.2,Jamalpur,ES.WB.27 Bardhaman Purba,subdistrict+AC name,>0,Jamalpur,2295,Purba Bardhaman,123,MOVE,,ES.WB.33 Purba Bardhaman (NEW),
+ES.WB.27.3,Kalna,ES.WB.27 Bardhaman Purba,subdistrict+AC name,>0,,,,,VILLAGE CHECK,,ES.WB.33 Purba Bardhaman (NEW),SPLIT BLOCK: LGD has Kalna - I (102 villages) / Kalna - II (113 villages) in Purba Bardhaman; our one tehsil covers them
+ES.WB.27.4,Memari,ES.WB.27 Bardhaman Purba,subdistrict+AC name,>0,,,,,VILLAGE CHECK,,ES.WB.33 Purba Bardhaman (NEW),SPLIT BLOCK: LGD has Memari - I (113 villages) / Memari - II (89 villages) in Purba Bardhaman; our one tehsil covers them
+ES.WB.27.5,Purbasthali Dakshin,ES.WB.27 Bardhaman Purba,assembly seat,0,,,,,RETIRE-SEAT,ES.WB.27.F Purbasthali - I,ES.WB.33 Purba Bardhaman,"AC's largest sub-district present in master: Purbasthali - I (Purba Bardhaman, 69 AC villages)"
+ES.WB.27.6,Purbasthali Uttar,ES.WB.27 Bardhaman Purba,assembly seat,0,,,,,RETIRE-SEAT,ES.WB.27.10 Purbasthali - II,ES.WB.33 Purba Bardhaman,"AC's largest sub-district present in master: Purbasthali - II (Purba Bardhaman, 90 AC villages)"
+ES.WB.27.7,Katwa,ES.WB.27 Bardhaman Purba,subdistrict+AC name,>0,,,,,VILLAGE CHECK,,ES.WB.33 Purba Bardhaman (NEW),SPLIT BLOCK: LGD has Katwa - I (67 villages) / Katwa - II (68 villages) in Purba Bardhaman; our one tehsil covers them
+ES.WB.27.8,Burdwan I,ES.WB.27 Bardhaman Purba,revenue subdistrict,>0,Burdwan - I,2289,Purba Bardhaman,80,MOVE,,ES.WB.33 Purba Bardhaman (NEW),
+ES.WB.27.9,Burdwan Ii,ES.WB.27 Bardhaman Purba,revenue subdistrict,>0,Burdwan - II,2290,Purba Bardhaman,89,MOVE,,ES.WB.33 Purba Bardhaman (NEW),
+ES.WB.27.A,Faridpur Durgapur,ES.WB.27 Bardhaman Purba,neither,>0,Durgapur Faridpur,2274,Paschim Bardhaman,57,MOVE,,ES.WB.31 Paschim Bardhaman (NEW),
+ES.WB.27.B,Kanksa,ES.WB.27 Bardhaman Purba,revenue subdistrict,>0,Kanksa,2275,Paschim Bardhaman,89,MOVE,,ES.WB.31 Paschim Bardhaman (NEW),
+ES.WB.27.C,Mangolkote,ES.WB.27 Bardhaman Purba,revenue subdistrict,>0,Mangolkote,2278,Purba Bardhaman,132,MOVE,,ES.WB.33 Purba Bardhaman (NEW),
+ES.WB.27.D,Ondal,ES.WB.27 Bardhaman Purba,revenue subdistrict,>0,Andal,2272,Paschim Bardhaman,26,MOVE,,ES.WB.31 Paschim Bardhaman (NEW),
+ES.WB.27.E,Pandabeswar,ES.WB.27 Bardhaman Purba,subdistrict+AC name,>0,Pandabeswar,2273,Paschim Bardhaman,27,MOVE,,ES.WB.31 Paschim Bardhaman (NEW),
+ES.WB.27.F,Purbasthali I,ES.WB.27 Bardhaman Purba,revenue subdistrict,>0,Purbasthali - I,2283,Purba Bardhaman,100,MOVE,,ES.WB.33 Purba Bardhaman (NEW),
+ES.WB.27.10,Purbasthali Ii,ES.WB.27 Bardhaman Purba,revenue subdistrict,>0,Purbasthali - II,2284,Purba Bardhaman,90,MOVE,,ES.WB.33 Purba Bardhaman (NEW),
+ES.WB.27.11,Salanpur,ES.WB.27 Bardhaman Purba,revenue subdistrict,>0,Salanpur,2268,Paschim Bardhaman,76,MOVE,,ES.WB.31 Paschim Bardhaman (NEW),
+ES.WB.28.1,Ketugram,ES.WB.28 Bolpur,subdistrict+AC name,>0,,,,,VILLAGE CHECK,,ES.WB.33 Purba Bardhaman (NEW),SPLIT BLOCK: LGD has Ketugram - I (66 villages) / Ketugram - II (56 villages) in Purba Bardhaman; our one tehsil covers them
+ES.WB.28.2,Mangalkot,ES.WB.28 Bolpur,"assembly seat, name = LGD sub-district",0,Mangolkote,2278,Purba Bardhaman,132,"MERGE (twin, lower id survives unless members say otherwise) (empty: villages in Phase E)",ES.WB.27.C,ES.WB.33 Purba Bardhaman (NEW),LOOSE spelling match: Mangalkot ~ Mangolkote
+ES.WB.28.3,Ausgram,ES.WB.28 Bolpur,subdistrict+AC name,>0,,,,,VILLAGE CHECK,,ES.WB.33 Purba Bardhaman (NEW),SPLIT BLOCK: LGD has Ausgram - I (61 villages) / Ausgram - II (106 villages) in Purba Bardhaman; our one tehsil covers them
+ES.WB.28.4,Bolpur,ES.WB.28 Bolpur,assembly seat,>0,,,,,VILLAGE CHECK,ES.WB.2A.8 Illambazar,ES.WB.2A Birbhum,assembly seat WITH villages: where they belong decides (village check); AC: Illambazar (Birbhum)=134; Bolpur Sriniketan (Birbhum)=62;  (Birbhum)=22
+ES.WB.28.5,Nanoor,ES.WB.28 Bolpur,subdistrict+AC name,>0,Nanoor,2263,Birbhum,137,MOVE,,ES.WB.2A Birbhum,
+ES.WB.28.6,Labhpur,ES.WB.28 Bolpur,subdistrict+AC name,0,Labpur,2262,Birbhum,180,MOVE (empty: villages in Phase E),,ES.WB.2A Birbhum,LOOSE spelling match: Labhpur ~ Labpur
+ES.WB.28.7,Mayureswar,ES.WB.28 Bolpur,subdistrict+AC name,>0,,,,,VILLAGE CHECK,,ES.WB.2A Birbhum,SPLIT BLOCK: LGD has Mayureswar - I (114 villages) / Mayureswar - II (131 villages) in Birbhum; our one tehsil covers them
+ES.WB.29.1,Pandaveswar,ES.WB.29 Asansol,subdistrict+AC name,0,Pandabeswar,2273,Paschim Bardhaman,27,"MERGE (twin, lower id survives unless members say otherwise) (empty: villages in Phase E)",ES.WB.27.E,ES.WB.31 Paschim Bardhaman (NEW),LOOSE spelling match: Pandaveswar ~ Pandabeswar
+ES.WB.29.2,Raniganj,ES.WB.29 Asansol,subdistrict+AC name,>0,Raniganj,2271,Paschim Bardhaman,25,MOVE,,ES.WB.31 Paschim Bardhaman (NEW),
+ES.WB.29.3,Jamuria,ES.WB.29 Asansol,subdistrict+AC name,>0,Jamuria,2270,Paschim Bardhaman,50,MOVE,,ES.WB.31 Paschim Bardhaman (NEW),
+ES.WB.29.4,Asansol Dakshin,ES.WB.29 Asansol,assembly seat,0,,,,,RETIRE-SEAT,ES.WB.29.2 Raniganj,ES.WB.31 Paschim Bardhaman,"AC's largest sub-district present in master: Raniganj (Paschim Bardhaman, 21 AC villages)"
+ES.WB.29.5,Asansol Uttar,ES.WB.29 Asansol,assembly seat,0,,,,,RETIRE-SEAT,ES.WB.27.11 Salanpur,ES.WB.31 Paschim Bardhaman,"AC's largest sub-district present in master: Salanpur (Paschim Bardhaman, 78 AC villages)"
+ES.WB.29.6,Kulti,ES.WB.29 Asansol,assembly seat,0,,,,,RETIRE-SEAT,ES.WB.27.11 Salanpur,ES.WB.31 Paschim Bardhaman,"AC's largest sub-district present in master: Salanpur (Paschim Bardhaman, 28 AC villages)"
+ES.WB.29.7,Barabani,ES.WB.29 Asansol,subdistrict+AC name,>0,Barabani,2269,Paschim Bardhaman,52,MOVE,,ES.WB.31 Paschim Bardhaman (NEW),
+ES.WB.2A.1,Dubrajpur,ES.WB.2A Birbhum,subdistrict+AC name,>0,Dubrajpur,2266,Birbhum,226,KEEP,,ES.WB.2A Birbhum,
+ES.WB.2A.2,Suri,ES.WB.2A Birbhum,subdistrict+AC name,>0,,,,,VILLAGE CHECK,,ES.WB.2A Birbhum,SPLIT BLOCK: LGD has Suri - I (114 villages) / Suri - II (95 villages) in Birbhum; our one tehsil covers them
+ES.WB.2A.3,Sainthia,ES.WB.2A Birbhum,subdistrict+AC name,>0,Sainthia,2261,Birbhum,231,KEEP,,ES.WB.2A Birbhum,
+ES.WB.2A.4,Rampurhat,ES.WB.2A Birbhum,subdistrict+AC name,>0,,,,,VILLAGE CHECK,,ES.WB.2A Birbhum,SPLIT BLOCK: LGD has Rampurhat - I (119 villages) / Rampurhat - II (94 villages) in Birbhum; our one tehsil covers them
+ES.WB.2A.5,Hansan,ES.WB.2A Birbhum,assembly seat,0,,,,,RETIRE-SEAT (target needs hand check),,,Rampurhat - II (Birbhum)=96; Nalhati - II (Birbhum)=48
+ES.WB.2A.6,Nalhati,ES.WB.2A Birbhum,subdistrict+AC name,>0,,,,,VILLAGE CHECK,,ES.WB.2A Birbhum,SPLIT BLOCK: LGD has Nalhati - I (94 villages) / Nalhati - II (48 villages) in Birbhum; our one tehsil covers them
+ES.WB.2A.7,Murarai,ES.WB.2A Birbhum,subdistrict+AC name,>0,,,,,VILLAGE CHECK,,ES.WB.2A Birbhum,SPLIT BLOCK: LGD has Murarai - I (83 villages) / Murarai - II (72 villages) in Birbhum; our one tehsil covers them
+ES.WB.2A.8,Illambazar,ES.WB.2A Birbhum,revenue subdistrict,>0,Illambazar,2265,Birbhum,134,KEEP,,ES.WB.2A Birbhum,
+ES.WB.2A.9,Khoyrasol,ES.WB.2A Birbhum,revenue subdistrict,>0,Khoyrasol,2267,Birbhum,170,KEEP,,ES.WB.2A Birbhum,
+ES.WB.2A.A,Labpur,ES.WB.2A Birbhum,subdistrict+AC name,>0,Labpur,2262,Birbhum,180,"MERGE (twin, lower id survives unless members say otherwise)",ES.WB.28.6,ES.WB.2A Birbhum,
+ES.WB.2A.B,Mohammad Bazar,ES.WB.2A Birbhum,revenue subdistrict,>0,Mohammad Bazar,2257,Birbhum,158,KEEP,,ES.WB.2A Birbhum,
+ES.WB.2A.C,Rajnagar,ES.WB.2A Birbhum,revenue subdistrict,>0,Rajnagar,2258,Birbhum,99,KEEP,,ES.WB.2A Birbhum,

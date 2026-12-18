@@ -1,0 +1,140 @@
+lgd_code,subdistrict,lgd_district,our_district_id,lgd_villages
+2173,Alipurduar - I,Alipurduar,ES.WB.3,61
+2174,Alipurduar - II,Alipurduar,ES.WB.3,80
+2361,Bankura - I,Bankura,ES.WB.24,150
+2362,Bankura - II,Bankura,ES.WB.24,154
+2264,Bolpur Sriniketan,Birbhum,ES.WB.2A,170
+2255,Mayureswar - I,Birbhum,ES.WB.2A,114
+2256,Mayureswar - II,Birbhum,ES.WB.2A,131
+2249,Murarai - I,Birbhum,ES.WB.2A,83
+2250,Murarai - II,Birbhum,ES.WB.2A,72
+2251,Nalhati - I,Birbhum,ES.WB.2A,94
+2252,Nalhati - II,Birbhum,ES.WB.2A,48
+2253,Rampurhat - I,Birbhum,ES.WB.2A,119
+2254,Rampurhat - II,Birbhum,ES.WB.2A,94
+2259,Suri - I,Birbhum,ES.WB.2A,114
+2260,Suri - II,Birbhum,ES.WB.2A,95
+2183,Cooch Behar - I,Cooch Behar,ES.WB.2,146
+2184,Cooch Behar - II,Cooch Behar,ES.WB.2,116
+2187,Dinhata - I,Cooch Behar,ES.WB.2,131
+2188,Dinhata - II,Cooch Behar,ES.WB.2,124
+2181,Mathabhanga - I,Cooch Behar,ES.WB.2,102
+2182,Mathabhanga-II,Cooch Behar,ES.WB.2,93
+2185,Tufanganj - I,Cooch Behar,ES.WB.2,73
+2186,Tufanganj - II,Cooch Behar,ES.WB.2,54
+2154,Darjeeling Pulbazar,Darjeeling,ES.WB.4,47
+2162,Matigara,Darjeeling,ES.WB.4,74
+2163,Naxalbari,Darjeeling,ES.WB.4,96
+2351,Chanditala - I,Hooghly,ES.WB.1C,56
+2352,Chanditala - II,Hooghly,ES.WB.1C,35
+2338,Goghat - I,Hooghly,ES.WB.1C,99
+2339,Goghat - II,Hooghly,ES.WB.1C,112
+2354,Khanakul - I,Hooghly,ES.WB.1C,94
+2355,Khanakul - II,Hooghly,ES.WB.1C,53
+2400,Amta - I,Howrah,ES.WB.19,80
+2399,Amta - II,Howrah,ES.WB.19,69
+2408,Bagnan - I,Howrah,ES.WB.19,51
+2409,Bagnan - II,Howrah,ES.WB.19,49
+2403,Bally Jagachha,Howrah,ES.WB.19,9
+2410,Shyampur - I,Howrah,ES.WB.19,67
+2411,Shyampur - II,Howrah,ES.WB.19,76
+7118,Banarhat,Jalpaiguri,ES.WB.1,48
+7119,Kranti,Jalpaiguri,ES.WB.1,40
+2442,Binpur - I,Jhargram,ES.WB.22,553
+2441,Binpur - II,Jhargram,ES.WB.22,470
+2457,Gopiballavpur - I,Jhargram,ES.WB.22,216
+2456,Gopiballavpur - II,Jhargram,ES.WB.22,192
+2157,Lava,Kalimpong,ES.WB.2C,28
+7050,Lavaold,Kalimpong,ES.WB.2C,0
+7051,Pedong,Kalimpong,ES.WB.2C,11
+2210,Chanchal - I,Malda,ES.WB.2E,101
+2211,Chanchal - II,Malda,ES.WB.2E,92
+2212,Ratua - I,Malda,ES.WB.2E,101
+2213,Ratua - II,Malda,ES.WB.2E,51
+2244,Beldanga - I,Murshidabad,ES.WB.A,66
+2245,Beldanga - II,Murshidabad,ES.WB.A,71
+2247,Bharatpur - I,Murshidabad,ES.WB.A,92
+2246,Bharatpur - II,Murshidabad,ES.WB.A,52
+2237,Murshidabad Jiaganj,Murshidabad,ES.WB.A,132
+2227,Raghunathganj - I,Murshidabad,ES.WB.A,66
+2228,Raghunathganj - II,Murshidabad,ES.WB.A,87
+2236,Raninagar - I,Murshidabad,ES.WB.A,65
+2233,Raninagar - II,Murshidabad,ES.WB.A,36
+2225,Suti - I,Murshidabad,ES.WB.A,62
+2226,Suti - II,Murshidabad,ES.WB.A,48
+2299,Karimpur - I,Nadia,ES.WB.2F,74
+2308,Krishnagar - I,Nadia,ES.WB.2F,93
+2306,Krishnagar - II,Nadia,ES.WB.2F,45
+2312,Ranaghat - I,Nadia,ES.WB.2F,73
+2313,Ranaghat - II,Nadia,ES.WB.2F,117
+2301,Tehatta - I,Nadia,ES.WB.2F,62
+2302,Tehatta - II,Nadia,ES.WB.2F,34
+2325,Barasat - I,North 24 Parganas,ES.WB.30,82
+2326,Barasat - II,North 24 Parganas,ES.WB.30,78
+2323,Barrackpur - I,North 24 Parganas,ES.WB.30,53
+2324,Barrackpur - II,North 24 Parganas,ES.WB.30,28
+2329,Basirhat - I,North 24 Parganas,ES.WB.30,63
+2330,Basirhat - II,North 24 Parganas,ES.WB.30,70
+2317,Bongaon,North 24 Parganas,ES.WB.30,150
+2320,Habra - I,North 24 Parganas,ES.WB.30,61
+2321,Habra - II,North 24 Parganas,ES.WB.30,80
+2332,Rajarhat,North 24 Parganas,ES.WB.30,40
+2334,Sandeshkhali - I,North 24 Parganas,ES.WB.30,30
+2335,Sandeshkhali - II,North 24 Parganas,ES.WB.30,24
+2446,Chandrakona - I,Paschim Medinipur,ES.WB.32,132
+2447,Chandrakona - II,Paschim Medinipur,ES.WB.32,131
+2467,Dantan - I,Paschim Medinipur,ES.WB.32,199
+2468,Dantan - II,Paschim Medinipur,ES.WB.32,128
+2449,Daspur - I,Paschim Medinipur,ES.WB.32,162
+2450,Daspur - II,Paschim Medinipur,ES.WB.32,86
+2444,Garbeta - I,Paschim Medinipur,ES.WB.32,371
+2443,Garbeta - II,Paschim Medinipur,ES.WB.32,334
+2445,Garbeta - III,Paschim Medinipur,ES.WB.32,233
+2460,Kharagpur - I,Paschim Medinipur,ES.WB.32,270
+2461,Kharagpur - II,Paschim Medinipur,ES.WB.32,353
+2277,Ausgram - I,Purba Bardhaman,ES.WB.33,61
+2276,Ausgram - II,Purba Bardhaman,ES.WB.33,106
+2287,Galsi - I,Purba Bardhaman,ES.WB.33,88
+2288,Galsi - II,Purba Bardhaman,ES.WB.33,73
+2293,Kalna - I,Purba Bardhaman,ES.WB.33,102
+2294,Kalna - II,Purba Bardhaman,ES.WB.33,113
+2281,Katwa - I,Purba Bardhaman,ES.WB.33,67
+2282,Katwa - II,Purba Bardhaman,ES.WB.33,68
+2279,Ketugram - I,Purba Bardhaman,ES.WB.33,66
+2280,Ketugram - II,Purba Bardhaman,ES.WB.33,56
+2291,Memari - I,Purba Bardhaman,ES.WB.33,113
+2292,Memari - II,Purba Bardhaman,ES.WB.33,89
+2296,Raina - I,Purba Bardhaman,ES.WB.33,113
+2298,Raina - II,Purba Bardhaman,ES.WB.33,94
+2491,Egra - I,Purba Medinipur,ES.WB.34,133
+2492,Egra - II,Purba Medinipur,ES.WB.34,117
+2486,Khejuri - I,Purba Medinipur,ES.WB.34,42
+2487,Khejuri - II,Purba Medinipur,ES.WB.34,99
+2484,Nandigram - I,Purba Medinipur,ES.WB.34,99
+2485,Nandigram - II,Purba Medinipur,ES.WB.34,41
+2493,Ramnagar - I,Purba Medinipur,ES.WB.34,150
+2494,Ramnagar - II,Purba Medinipur,ES.WB.34,137
+2395,Manbazar - I,Purulia,ES.WB.23,244
+2396,Manbazar - II,Purulia,ES.WB.23,136
+2387,Purulia - I,Purulia,ES.WB.23,115
+2379,Purulia - II,Purulia,ES.WB.23,116
+2382,Raghunathpur - I,Purulia,ES.WB.23,103
+2381,Raghunathpur - II,Purulia,ES.WB.23,107
+2422,Baruipur,South 24 Parganas,ES.WB.35,138
+2418,Bhangar - I,South 24 Parganas,ES.WB.35,84
+2419,Bhangar - II,South 24 Parganas,ES.WB.35,60
+2415,Bishnupur - I,South 24 Parganas,ES.WB.35,89
+2416,Bishnupur - II,South 24 Parganas,ES.WB.35,64
+2413,Budge Budge - I,South 24 Parganas,ES.WB.35,22
+2414,Budge Budge - II,South 24 Parganas,ES.WB.35,66
+2420,Canning - I,South 24 Parganas,ES.WB.35,61
+2421,Canning - II,South 24 Parganas,ES.WB.35,62
+2426,Diamond Harbour - I,South 24 Parganas,ES.WB.35,71
+2427,Diamond Harbour - II,South 24 Parganas,ES.WB.35,92
+2431,Jaynagar - I,South 24 Parganas,ES.WB.35,73
+2432,Jaynagar - II,South 24 Parganas,ES.WB.35,49
+2424,Magrahat - I,South 24 Parganas,ES.WB.35,89
+2423,Magrahat - II,South 24 Parganas,ES.WB.35,86
+2417,Sonarpur,South 24 Parganas,ES.WB.35,72
+2193,Goalpokher - I,Uttar Dinajpur,ES.WB.36,153
+2194,Goalpokher - II,Uttar Dinajpur,ES.WB.36,170
