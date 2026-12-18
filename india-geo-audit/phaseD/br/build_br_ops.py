@@ -14,7 +14,7 @@ Owner decisions applied (2026-12-18):
     (Patna City / Patliputra are not in the master yet); their Lok Sabha district retires, so they move to Patna 2D;
   - Darbhanga Rural ES.BH.10.4 (a seat that copies Darbhanga 10.5) retires into 10.5; its villages move with ids
     unchanged, then each same-name pair: LGD sub-district has ONE village of that name -> merge (members side
-    survives, else lower id), 2+ -> keep both, not in LGD -> hold. Expected split 128 merge / 0 keep / 3 hold,
+    survives, else lower id), 2+ -> keep both, not in LGD -> hold. Expected split 123 merge / 5 keep / 3 hold (owner 2026-12-18, prod dry run),
     every one of its villages paired; anything else stops.
 No twins, no HAND CHECK; no other village moves (Phase E).
 
@@ -43,7 +43,7 @@ KEEP_HAND = set()
 HAND_SEATS = {}
 HELD = set(HELD_FIXED)
 SEAT_TARGET = {"ES.BH.D.5": "ES.BH.D.11"}            # Saharsa seat -> Kahara (owner: the city tehsil)
-DUP_MERGE = {"ES.BH.10.4": ("ES.BH.10.5", {"merge": 128, "hold": 3})}   # Darbhanga Rural -> Darbhanga
+DUP_MERGE = {"ES.BH.10.4": ("ES.BH.10.5", {"merge": 123, "keep": 5, "hold": 3})}   # Darbhanga Rural -> Darbhanga
 
 
 def norm(s):
