@@ -1,0 +1,485 @@
+tehsil_id,tehsil,our_district,kind,villages_in_master,lgd_subdistrict,lgd_code,lgd_district,lgd_villages,verdict,target,target_district,note
+ES.OR.1.1,Padampur,ES.OR.1 Bargarh,subdistrict+AC name,>0,Padampur,2757,Baragada,176,KEEP,,ES.OR.1 Baragada,
+ES.OR.1.2,Bijepur,ES.OR.1 Bargarh,subdistrict+AC name,>0,Bijepur,2762,Baragada,110,KEEP,,ES.OR.1 Baragada,
+ES.OR.1.3,Bargarh,ES.OR.1 Bargarh,"assembly seat, name = LGD sub-district",>0,Baragada,2765,Baragada,65,KEEP,,ES.OR.1 Baragada,LOOSE spelling match: Bargarh ~ Baragada
+ES.OR.1.4,Attabira,ES.OR.1 Bargarh,subdistrict+AC name,>0,Attabira,2769,Baragada,80,KEEP,,ES.OR.1 Baragada,
+ES.OR.1.5,Bhatli,ES.OR.1 Bargarh,subdistrict+AC name,>0,Bhatli,2767,Baragada,83,KEEP,,ES.OR.1 Baragada,
+ES.OR.1.6,Brajarajnagar,ES.OR.1 Bargarh,assembly seat,>0,,,,,VILLAGE CHECK,ES.OR.1.17 Lakhanpur,ES.OR.1B Jharsuguda,assembly seat WITH villages: where they belong decides (village check); AC: Lakhanpur (Jharsuguda)=172; Jharsuguda (Jharsuguda)=57
+ES.OR.1.7,Jharsuguda,ES.OR.1 Bargarh,subdistrict+AC name,>0,Jharsuguda,2776,Jharsuguda,85,MOVE,,ES.OR.1B Jharsuguda (NEW),
+ES.OR.1.8,Ambabhona,ES.OR.1 Bargarh,revenue subdistrict,>0,Ambabhona,2768,Baragada,90,KEEP,,ES.OR.1 Baragada,
+ES.OR.1.9,Barapali,ES.OR.1 Bargarh,revenue subdistrict,>0,Barpali,2763,Baragada,77,KEEP,,ES.OR.1 Baragada,LOOSE spelling match: Barapali ~ Barpali
+ES.OR.1.A,Bargarh Sadar,ES.OR.1 Bargarh,"assembly seat, name = LGD sub-district",>0,Baragada,2765,Baragada,65,"MERGE (twin, lower id survives unless members say otherwise)",ES.OR.1.3,ES.OR.1 Baragada,LOOSE spelling match: Bargarh Sadar ~ Baragada
+ES.OR.1.B,Bheden,ES.OR.1 Bargarh,revenue subdistrict,>0,Bheden,2764,Baragada,96,KEEP,,ES.OR.1 Baragada,
+ES.OR.1.C,BurdenP S,ES.OR.1 Bargarh,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.1.D,Gaisilet,ES.OR.1 Bargarh,revenue subdistrict,>0,Gaisilet,2759,Baragada,103,KEEP,,ES.OR.1 Baragada,
+ES.OR.1.E,Jharbandha,ES.OR.1 Bargarh,revenue subdistrict,>0,Jharbandh,2756,Baragada,83,KEEP,,ES.OR.1 Baragada,LOOSE spelling match: Jharbandha ~ Jharbandh
+ES.OR.1.F,Melchhamunda,ES.OR.1 Bargarh,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.1.10,Paikamal,ES.OR.1 Bargarh,revenue subdistrict,>0,Paikmal,2755,Baragada,103,KEEP,,ES.OR.1 Baragada,LOOSE spelling match: Paikamal ~ Paikmal
+ES.OR.1.11,Sohela,ES.OR.1 Bargarh,revenue subdistrict,>0,Sohela,2761,Baragada,129,KEEP,,ES.OR.1 Baragada,
+ES.OR.1.12,Badmat,ES.OR.1 Bargarh,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.1.13,Banaharapali,ES.OR.1 Bargarh,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.1.14,Belpahar,ES.OR.1 Bargarh,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.1.15,Kolabira,ES.OR.1 Bargarh,revenue subdistrict,>0,Kolabira,2779,Jharsuguda,47,MOVE,,ES.OR.1B Jharsuguda (NEW),
+ES.OR.1.16,Laikera,ES.OR.1 Bargarh,revenue subdistrict,>0,Laikera,2778,Jharsuguda,45,MOVE,,ES.OR.1B Jharsuguda (NEW),
+ES.OR.1.17,Lakhanpur,ES.OR.1 Bargarh,revenue subdistrict,>0,Lakhanpur,2771,Jharsuguda,153,MOVE,,ES.OR.1B Jharsuguda (NEW),
+ES.OR.1.18,Orient,ES.OR.1 Bargarh,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.1.19,Rengali,ES.OR.1 Bargarh,subdistrict+AC name,>0,Rengali,2785,Sambalpur,67,MOVE,,ES.OR.3 Sambalpur,
+ES.OR.2.1,Talsara,ES.OR.2 Sundargarh,assembly seat,>0,,,,,VILLAGE CHECK,ES.OR.2.18 Lephripara,ES.OR.2 Sundaragada,assembly seat WITH villages: where they belong decides (village check); AC: Balisankara (Sundaragada)=86; Lephripara (Sundaragada)=84; Baragaon (Sundaragada)=69
+ES.OR.2.2,Sundargarh,ES.OR.2 Sundargarh,subdistrict+AC name,>0,Sundargarh,2809,Sundaragada,91,KEEP,,ES.OR.2 Sundaragada,
+ES.OR.2.3,Biramitrapur,ES.OR.2 Sundargarh,subdistrict+AC name,>0,Biramitrapur,2816,Sundaragada,176,KEEP,,ES.OR.2 Sundaragada,
+ES.OR.2.4,Raghunathpali,ES.OR.2 Sundargarh,assembly seat,>0,,,,,VILLAGE CHECK,ES.OR.2.17 Lathikata,ES.OR.2 Sundaragada,assembly seat WITH villages: where they belong decides (village check); AC: Lathikata (Sundaragada)=54
+ES.OR.2.5,Rourkela,ES.OR.2 Sundargarh,subdistrict+AC name,>0,Rourkela,7462,Sundaragada,48,KEEP,,ES.OR.2 Sundaragada,
+ES.OR.2.6,Rajgangpur,ES.OR.2 Sundargarh,subdistrict+AC name,>0,Rajagangapur,2814,Sundaragada,81,KEEP,,ES.OR.2 Sundaragada,LOOSE spelling match: Rajgangpur ~ Rajagangapur
+ES.OR.2.7,Bonai,ES.OR.2 Sundargarh,assembly seat,>0,,,,,VILLAGE CHECK,ES.OR.2.16 Lahunipara,ES.OR.2 Sundaragada,assembly seat WITH villages: where they belong decides (village check); AC: Lahunipara (Sundaragada)=221; Gurundia (Sundaragada)=145; Banei (Sundaragada)=118
+ES.OR.2.8,Baragaon,ES.OR.2 Sundargarh,revenue subdistrict,>0,Baragaon,2812,Sundaragada,69,KEEP,,ES.OR.2 Sundaragada,
+ES.OR.2.9,Bhasma,ES.OR.2 Sundargarh,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.2.A,Bisra,ES.OR.2 Sundargarh,revenue subdistrict,>0,Bisra,2818,Sundaragada,71,KEEP,,ES.OR.2 Sundaragada,
+ES.OR.2.B,Bondamunda,ES.OR.2 Sundargarh,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.2.C,Brahmani Tarang,ES.OR.2 Sundargarh,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.2.D,Chandiposh,ES.OR.2 Sundargarh,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.2.E,Dharuadihi,ES.OR.2 Sundargarh,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.2.F,Gurundia,ES.OR.2 Sundargarh,revenue subdistrict,>0,Gurundia,2828,Sundaragada,145,KEEP,,ES.OR.2 Sundaragada,
+ES.OR.2.10,Hatibari,ES.OR.2 Sundargarh,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.2.11,Hemgir,ES.OR.2 Sundargarh,revenue subdistrict,>0,Hemgir,2804,Sundaragada,139,KEEP,,ES.OR.2 Sundaragada,
+ES.OR.2.12,Kamarposh Balang,ES.OR.2 Sundargarh,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.2.13,Kinjirkela,ES.OR.2 Sundargarh,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.2.14,Koida,ES.OR.2 Sundargarh,revenue subdistrict,>0,Koida,2826,Sundaragada,112,KEEP,,ES.OR.2 Sundaragada,
+ES.OR.2.15,Kutra,ES.OR.2 Sundargarh,revenue subdistrict,>0,Kutra,2813,Sundaragada,54,KEEP,,ES.OR.2 Sundaragada,
+ES.OR.2.16,Lahunipara,ES.OR.2 Sundargarh,revenue subdistrict,>0,Lahunipara,2827,Sundaragada,221,KEEP,,ES.OR.2 Sundaragada,
+ES.OR.2.17,Lathikata,ES.OR.2 Sundargarh,revenue subdistrict,>0,Lathikata,2823,Sundaragada,92,KEEP,,ES.OR.2 Sundaragada,
+ES.OR.2.18,Lephripara,ES.OR.2 Sundargarh,revenue subdistrict,>0,Lephripara,2805,Sundaragada,102,KEEP,,ES.OR.2 Sundaragada,
+ES.OR.2.19,Mahulapada,ES.OR.2 Sundargarh,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.2.1A,Raiboga,ES.OR.2 Sundargarh,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.2.1B,Raurkela P S,ES.OR.2 Sundargarh,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.2.1C,Sundargarh Town,ES.OR.2 Sundargarh,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.2.1D,Tangarapali,ES.OR.2 Sundargarh,revenue subdistrict,>0,Tangarpali,7459,Sundaragada,71,KEEP,,ES.OR.2 Sundaragada,LOOSE spelling match: Tangarapali ~ Tangarpali
+ES.OR.2.1E,Tikaetpali,ES.OR.2 Sundargarh,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.3.1,Kuchinda,ES.OR.3 Sambalpur,"assembly seat, name = LGD sub-district",>0,Kochinda,2782,Sambalpur,139,KEEP,,ES.OR.3 Sambalpur,LOOSE spelling match: Kuchinda ~ Kochinda
+ES.OR.3.2,Rengali,ES.OR.3 Sambalpur,subdistrict+AC name,>0,Rengali,2785,Sambalpur,67,"MERGE (twin, lower id survives unless members say otherwise)",ES.OR.1.19,ES.OR.3 Sambalpur,
+ES.OR.3.3,Sambalpur,ES.OR.3 Sambalpur,subdistrict+AC name,>0,Sambalpur,7464,Sambalpur,115,KEEP,,ES.OR.3 Sambalpur,
+ES.OR.3.4,Rairakhol,ES.OR.3 Sambalpur,subdistrict+AC name,>0,Rairakhol,2797,Sambalpur,228,KEEP,,ES.OR.3 Sambalpur,
+ES.OR.3.5,Deogarh,ES.OR.3 Sambalpur,assembly seat,>0,,,,,VILLAGE CHECK,ES.OR.3.A Reamal,ES.OR.18 Debagada,assembly seat WITH villages: where they belong decides (village check); AC: Reamal (Debagada)=312; Debagarh (Debagada)=244; Barkot (Debagada)=228
+ES.OR.3.6,Chhendipada,ES.OR.3 Sambalpur,subdistrict+AC name,>0,Chhendipada,3014,Anugola,184,MOVE,,ES.OR.16 Anugola (NEW),
+ES.OR.3.7,Athmallik,ES.OR.3 Sambalpur,subdistrict+AC name,>0,Athmallik,3017,Anugola,351,MOVE,,ES.OR.16 Anugola (NEW),
+ES.OR.3.8,Barkot,ES.OR.3 Sambalpur,revenue subdistrict,>0,Barkot,2801,Debagada,228,MOVE,,ES.OR.18 Debagada (NEW),
+ES.OR.3.9,Kundheigola,ES.OR.3 Sambalpur,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.3.A,Reamal,ES.OR.3 Sambalpur,revenue subdistrict,>0,Reamal,2803,Debagada,312,MOVE,,ES.OR.18 Debagada (NEW),
+ES.OR.3.B,Ainthapali,ES.OR.3 Sambalpur,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.3.C,Burla,ES.OR.3 Sambalpur,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.3.D,Charamal,ES.OR.3 Sambalpur,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.3.E,Dhama,ES.OR.3 Sambalpur,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.3.F,Govindpur,ES.OR.3 Sambalpur,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.3.10,Hirakud,ES.OR.3 Sambalpur,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.3.11,Jamankira,ES.OR.3 Sambalpur,revenue subdistrict,>0,Jamankira,2792,Sambalpur,242,KEEP,,ES.OR.3 Sambalpur,
+ES.OR.3.12,Jujomura,ES.OR.3 Sambalpur,revenue subdistrict,>0,Jujomura,2794,Sambalpur,125,KEEP,,ES.OR.3 Sambalpur,
+ES.OR.3.13,Katarbaga,ES.OR.3 Sambalpur,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.3.14,Kisinda,ES.OR.3 Sambalpur,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.3.15,Mahulpalli,ES.OR.3 Sambalpur,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.3.16,Naktideul,ES.OR.3 Sambalpur,revenue subdistrict,>0,Naktideul,2798,Sambalpur,195,KEEP,,ES.OR.3 Sambalpur,
+ES.OR.3.17,Sadar,ES.OR.3 Sambalpur,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.3.18,Sasan,ES.OR.3 Sambalpur,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.3.19,Thelkoloi,ES.OR.3 Sambalpur,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.4.1,Telkoi,ES.OR.4 Keonjhar,subdistrict+AC name,>0,Telkoi,2848,Kendujhar,148,KEEP,,ES.OR.4 Kendujhar,
+ES.OR.4.2,Ghasipura,ES.OR.4 Keonjhar,subdistrict+AC name,>0,Ghasipura,2853,Kendujhar,173,KEEP,,ES.OR.4 Kendujhar,
+ES.OR.4.3,Anandapur,ES.OR.4 Keonjhar,subdistrict+AC name,>0,Anandapur,2854,Kendujhar,122,KEEP,,ES.OR.4 Kendujhar,
+ES.OR.4.4,Patna,ES.OR.4 Keonjhar,subdistrict+AC name,>0,Patana,2843,Kendujhar,154,KEEP,,ES.OR.4 Kendujhar,LOOSE spelling match: Patna ~ Patana
+ES.OR.4.5,Keonjhar,ES.OR.4 Keonjhar,subdistrict+AC name,>0,Keonjhar,7492,Kendujhar,253,KEEP,,ES.OR.4 Kendujhar,
+ES.OR.4.6,Champua,ES.OR.4 Keonjhar,subdistrict+AC name,>0,Champua,2839,Kendujhar,151,KEEP,,ES.OR.4 Kendujhar,
+ES.OR.4.7,Karanjia,ES.OR.4 Keonjhar,subdistrict+AC name,>0,Karanjia,2870,Mayurbhanj,165,MOVE,,ES.OR.5 Mayurbhanj,
+ES.OR.4.8,Bamebari,ES.OR.4 Keonjhar,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.4.9,Barbil,ES.OR.4 Keonjhar,revenue subdistrict,>0,Barbil,2834,Kendujhar,127,KEEP,,ES.OR.4 Kendujhar,
+ES.OR.4.A,Baria,ES.OR.4 Keonjhar,revenue subdistrict,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.4.B,Bolani,ES.OR.4 Keonjhar,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.4.C,Daitari,ES.OR.4 Keonjhar,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.4.D,Ghatgaon,ES.OR.4 Keonjhar,revenue subdistrict,>0,Ghatgaon,2850,Kendujhar,142,KEEP,,ES.OR.4 Kendujhar,
+ES.OR.4.E,Harichandanpur,ES.OR.4 Keonjhar,revenue subdistrict,>0,Harichandanpur,2851,Kendujhar,194,KEEP,,ES.OR.4 Kendujhar,
+ES.OR.4.F,Jhumpura,ES.OR.4 Keonjhar,revenue subdistrict,>0,Jhumpura,2840,Kendujhar,152,KEEP,,ES.OR.4 Kendujhar,
+ES.OR.4.10,Joda,ES.OR.4 Keonjhar,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.4.11,Kanjipani,ES.OR.4 Keonjhar,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.4.12,Kendujhar Town,ES.OR.4 Keonjhar,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.4.13,Nandipada,ES.OR.4 Keonjhar,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.4.14,Nayakote,ES.OR.4 Keonjhar,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.4.15,Pandapara,ES.OR.4 Keonjhar,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.4.16,Rugudi,ES.OR.4 Keonjhar,neither,>0,,,,,VILLAGE CHECK,,,"AMBIGUOUS: Rayagada (Gajapati, 211 villages) / Rayagada (Rayagada, 308 villages)"
+ES.OR.4.17,Sainkul,ES.OR.4 Keonjhar,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.4.18,Soso,ES.OR.4 Keonjhar,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.4.19,Turumunga,ES.OR.4 Keonjhar,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.5.1,Jashipur,ES.OR.5 Mayurbhanj,subdistrict+AC name,>0,Jashipur,2867,Mayurbhanj,220,KEEP,,ES.OR.5 Mayurbhanj,
+ES.OR.5.2,Saraskana,ES.OR.5 Mayurbhanj,subdistrict+AC name,0,Saraskana,7479,Mayurbhanj,201,KEEP (empty: villages in Phase E),,ES.OR.5 Mayurbhanj,
+ES.OR.5.3,Rairangpur,ES.OR.5 Mayurbhanj,subdistrict+AC name,>0,Rairangpur,2865,Mayurbhanj,127,KEEP,,ES.OR.5 Mayurbhanj,
+ES.OR.5.4,Bangriposi,ES.OR.5 Mayurbhanj,subdistrict+AC name,>0,Bangiriposi,2875,Mayurbhanj,221,KEEP,,ES.OR.5 Mayurbhanj,LOOSE spelling match: Bangriposi ~ Bangiriposi
+ES.OR.5.5,Udala,ES.OR.5 Mayurbhanj,subdistrict+AC name,>0,Udala,2884,Mayurbhanj,101,KEEP,,ES.OR.5 Mayurbhanj,
+ES.OR.5.6,Baripada,ES.OR.5 Mayurbhanj,subdistrict+AC name,>0,Baripada,2872,Mayurbhanj,134,KEEP,,ES.OR.5 Mayurbhanj,
+ES.OR.5.7,Morada,ES.OR.5 Mayurbhanj,subdistrict+AC name,>0,Morada,2878,Mayurbhanj,168,KEEP,,ES.OR.5 Mayurbhanj,
+ES.OR.5.8,Badampahar,ES.OR.5 Mayurbhanj,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.5.9,Bahalda,ES.OR.5 Mayurbhanj,revenue subdistrict,>0,Bahalda,2859,Mayurbhanj,104,KEEP,,ES.OR.5 Mayurbhanj,
+ES.OR.5.A,Baisinga,ES.OR.5 Mayurbhanj,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.5.B,Baripada Sadar,ES.OR.5 Mayurbhanj,subdistrict+AC name,>0,Baripada,2872,Mayurbhanj,134,"MERGE (twin, lower id survives unless members say otherwise)",ES.OR.5.6,ES.OR.5 Mayurbhanj,LOOSE spelling match: Baripada Sadar ~ Baripada
+ES.OR.5.C,Baripada Town,ES.OR.5 Mayurbhanj,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.5.D,Barsahi,ES.OR.5 Mayurbhanj,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.5.E,Betanati,ES.OR.5 Mayurbhanj,neither,>0,Betnoti,2881,Mayurbhanj,227,KEEP,,ES.OR.5 Mayurbhanj,LOOSE spelling match: Betanati ~ Betnoti
+ES.OR.5.F,Bisoi,ES.OR.5 Mayurbhanj,revenue subdistrict,>0,Bisoi,2864,Mayurbhanj,156,KEEP,,ES.OR.5 Mayurbhanj,
+ES.OR.5.10,Chandua,ES.OR.5 Mayurbhanj,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.5.11,Ghagarbeda,ES.OR.5 Mayurbhanj,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.5.12,Gorumahisani,ES.OR.5 Mayurbhanj,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.5.13,Jamda,ES.OR.5 Mayurbhanj,revenue subdistrict,>0,Jamda,2860,Mayurbhanj,79,KEEP,,ES.OR.5 Mayurbhanj,
+ES.OR.5.14,Jharpokharia,ES.OR.5 Mayurbhanj,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.5.15,Kaptipada,ES.OR.5 Mayurbhanj,revenue subdistrict,>0,Kaptipada,2885,Mayurbhanj,178,KEEP,,ES.OR.5 Mayurbhanj,
+ES.OR.5.16,Khunta,ES.OR.5 Mayurbhanj,revenue subdistrict,>0,Khunta,2883,Mayurbhanj,132,KEEP,,ES.OR.5 Mayurbhanj,
+ES.OR.5.17,Koliana,ES.OR.5 Mayurbhanj,neither,>0,Kuliana,7458,Mayurbhanj,232,KEEP,,ES.OR.5 Mayurbhanj,LOOSE spelling match: Koliana ~ Kuliana
+ES.OR.5.18,Mahuldiha,ES.OR.5 Mayurbhanj,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.5.19,Rairangpur Town,ES.OR.5 Mayurbhanj,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.5.1A,Raruan,ES.OR.5 Mayurbhanj,revenue subdistrict,>0,Raruan,2868,Mayurbhanj,110,KEEP,,ES.OR.5 Mayurbhanj,
+ES.OR.5.1B,Rasagobindapur,ES.OR.5 Mayurbhanj,revenue subdistrict,>0,Rasgobindpur,2879,Mayurbhanj,172,KEEP,,ES.OR.5 Mayurbhanj,LOOSE spelling match: Rasagobindapur ~ Rasgobindpur
+ES.OR.5.1C,Sharata,ES.OR.5 Mayurbhanj,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.5.1D,Suliapada,ES.OR.5 Mayurbhanj,revenue subdistrict,>0,Suliapada,2877,Mayurbhanj,188,KEEP,,ES.OR.5 Mayurbhanj,
+ES.OR.5.1E,Thakurmunda,ES.OR.5 Mayurbhanj,revenue subdistrict,>0,Thakurmunda,2871,Mayurbhanj,159,KEEP,,ES.OR.5 Mayurbhanj,
+ES.OR.5.1F,Tiring,ES.OR.5 Mayurbhanj,revenue subdistrict,>0,Tiring,2858,Mayurbhanj,80,KEEP,,ES.OR.5 Mayurbhanj,
+ES.OR.6.1,Badasahi,ES.OR.6 Balasore,subdistrict+AC name,0,Badasahi,2882,Mayurbhanj,224,MOVE (empty: villages in Phase E),,ES.OR.5 Mayurbhanj,
+ES.OR.6.2,Jaleswar,ES.OR.6 Balasore,subdistrict+AC name,>0,Jaleswar,2890,Baleshwar,277,KEEP,,ES.OR.6 Baleshwar,
+ES.OR.6.3,Bhograi,ES.OR.6 Balasore,subdistrict+AC name,>0,Bhograi,2891,Baleshwar,340,KEEP,,ES.OR.6 Baleshwar,
+ES.OR.6.4,Basta,ES.OR.6 Balasore,subdistrict+AC name,>0,Basta,2895,Baleshwar,282,KEEP,,ES.OR.6 Baleshwar,
+ES.OR.6.5,Balasore,ES.OR.6 Balasore,assembly seat,>0,,,,,VILLAGE CHECK,ES.OR.6.9 Baleshwar,ES.OR.6 Baleshwar,assembly seat WITH villages: where they belong decides (village check); AC: Baleshwar (Baleshwar)=226; Remuna (Baleshwar)=13; Baliapal (Baleshwar)=9
+ES.OR.6.6,Remuna,ES.OR.6 Balasore,subdistrict+AC name,>0,Remuna,2902,Baleshwar,329,KEEP,,ES.OR.6 Baleshwar,
+ES.OR.6.7,Nilgiri,ES.OR.6 Balasore,subdistrict+AC name,>0,Nilagiri,2903,Baleshwar,252,KEEP,,ES.OR.6 Baleshwar,LOOSE spelling match: Nilgiri ~ Nilagiri
+ES.OR.6.8,Balaramgadi Marine,ES.OR.6 Balasore,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.6.9,Baleshwar,ES.OR.6 Balasore,revenue subdistrict,>0,Baleshwar,7510,Baleshwar,299,KEEP,,ES.OR.6 Baleshwar,
+ES.OR.6.A,Baliapal,ES.OR.6 Balasore,revenue subdistrict,>0,Baliapal,2893,Baleshwar,245,KEEP,,ES.OR.6 Baleshwar,
+ES.OR.6.B,Bampada,ES.OR.6 Balasore,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.6.C,Berhampur,ES.OR.6 Balasore,subdistrict+AC name,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.6.D,Chandipur,ES.OR.6 Balasore,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.6.E,Kamarda,ES.OR.6 Balasore,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.6.F,Khaira,ES.OR.6 Balasore,revenue subdistrict,>0,Khaira,2906,Baleshwar,361,KEEP,,ES.OR.6 Baleshwar,
+ES.OR.6.10,Oupada,ES.OR.6 Balasore,revenue subdistrict,>0,Oupada,2905,Baleshwar,81,KEEP,,ES.OR.6 Baleshwar,
+ES.OR.6.11,Raibania,ES.OR.6 Balasore,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.6.12,Rupsa,ES.OR.6 Balasore,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.6.13,Sahadevkhunta,ES.OR.6 Balasore,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.6.14,Singla,ES.OR.6 Balasore,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.7.1,Soro,ES.OR.7 Bhadrak,assembly seat,>0,,,,,VILLAGE CHECK,ES.OR.6.9 Baleshwar,ES.OR.6 Baleshwar,assembly seat WITH villages: where they belong decides (village check); AC: Sora (Baleshwar)=216; Bahanaga (Baleshwar)=115; Baleshwar (Baleshwar)=1
+ES.OR.7.2,Simulia,ES.OR.7 Bhadrak,subdistrict+AC name,>0,Simulia,2908,Baleshwar,154,MOVE,,ES.OR.6 Baleshwar,
+ES.OR.7.3,Bhandaripokhari,ES.OR.7 Bhadrak,subdistrict+AC name,>0,Bhandari Pokhari,2912,Bhadrak,175,KEEP,,ES.OR.7 Bhadrak,
+ES.OR.7.4,Bhadrak,ES.OR.7 Bhadrak,subdistrict+AC name,>0,Bhadrak,2914,Bhadrak,172,KEEP,,ES.OR.7 Bhadrak,
+ES.OR.7.5,Basudevpur,ES.OR.7 Bhadrak,subdistrict+AC name,>0,Basudevpur,2915,Bhadrak,203,KEEP,,ES.OR.7 Bhadrak,
+ES.OR.7.6,Dhamnagar,ES.OR.7 Bhadrak,subdistrict+AC name,>0,Dhamnagar,2913,Bhadrak,162,KEEP,,ES.OR.7 Bhadrak,
+ES.OR.7.7,Chandabali,ES.OR.7 Bhadrak,subdistrict+AC name,>0,Chandbali,2919,Bhadrak,297,KEEP,,ES.OR.7 Bhadrak,LOOSE spelling match: Chandabali ~ Chandbali
+ES.OR.7.8,Agarpada,ES.OR.7 Bhadrak,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.7.9,Bansada,ES.OR.7 Bhadrak,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.7.A,Bant,ES.OR.7 Bhadrak,revenue subdistrict,>0,Banta,2911,Bhadrak,206,KEEP,,ES.OR.7 Bhadrak,LOOSE spelling match: Bant ~ Banta
+ES.OR.7.B,Dhamara Marine,ES.OR.7 Bhadrak,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.7.C,Dhusuri,ES.OR.7 Bhadrak,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.7.D,Naikanidihi,ES.OR.7 Bhadrak,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.7.E,Tihidi,ES.OR.7 Bhadrak,revenue subdistrict,>0,Tihidi,2917,Bhadrak,160,KEEP,,ES.OR.7 Bhadrak,
+ES.OR.8.1,Binjharpur,ES.OR.8 Jajpur,subdistrict+AC name,>0,Binjharpur,2984,Jajpur,115,KEEP,,ES.OR.8 Jajpur,
+ES.OR.8.2,Bari,ES.OR.8 Jajpur,subdistrict+AC name,>0,Bari,2985,Jajpur,111,KEEP,,ES.OR.8 Jajpur,
+ES.OR.8.3,Barchana,ES.OR.8 Jajpur,assembly seat,>0,,,,,VILLAGE CHECK,ES.OR.8.4 Dharmasala,ES.OR.8 Jajpur,assembly seat WITH villages: where they belong decides (village check); AC: Darpan (Jajpur)=265; Dharmasala (Jajpur)=7; Binjharpur (Jajpur)=1
+ES.OR.8.4,Dharmasala,ES.OR.8 Jajpur,subdistrict+AC name,>0,Dharmasala,2979,Jajpur,320,KEEP,,ES.OR.8 Jajpur,
+ES.OR.8.5,Jajpur,ES.OR.8 Jajpur,subdistrict+AC name,>0,Jajpur,2977,Jajpur,212,KEEP,,ES.OR.8 Jajpur,
+ES.OR.8.6,Korei,ES.OR.8 Jajpur,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Vyasanagar (Jajpur)=248; Rasulpur (Jajpur)=52;  (Jajpur)=26
+ES.OR.8.7,Sukinda,ES.OR.8 Jajpur,subdistrict+AC name,>0,Sukinda,2969,Jajpur,138,KEEP,,ES.OR.8 Jajpur,
+ES.OR.8.8,Balichandrapur,ES.OR.8 Jajpur,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.8.9,Jajapur,ES.OR.8 Jajpur,subdistrict+AC name,>0,Jajpur,2977,Jajpur,212,"MERGE (twin, lower id survives unless members say otherwise)",ES.OR.8.5,ES.OR.8 Jajpur,LOOSE spelling match: Jajapur ~ Jajpur
+ES.OR.8.A,Jajapur Road,ES.OR.8 Jajpur,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.8.B,Jakhapura,ES.OR.8 Jajpur,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.8.C,Jenapur,ES.OR.8 Jajpur,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.8.D,Kaliapani,ES.OR.8 Jajpur,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.8.E,Kalinganagar,ES.OR.8 Jajpur,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.8.F,Kuakhia,ES.OR.8 Jajpur,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.8.10,Mangalpur,ES.OR.8 Jajpur,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.8.11,Panikoili,ES.OR.8 Jajpur,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.8.12,Tomka,ES.OR.8 Jajpur,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.9.1,Dhenkanal,ES.OR.9 Dhenkanal,subdistrict+AC name,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.9.2,Hindol,ES.OR.9 Dhenkanal,subdistrict+AC name,>0,Hindol,2997,Dhenkanal,189,KEEP,,ES.OR.9 Dhenkanal,
+ES.OR.9.3,Kamakshyanagar,ES.OR.9 Dhenkanal,subdistrict+AC name,>0,Kamakshyanagar,2988,Dhenkanal,176,KEEP,,ES.OR.9 Dhenkanal,
+ES.OR.9.4,Parjanga,ES.OR.9 Dhenkanal,"assembly seat, name = LGD sub-district",>0,Parajang,2987,Dhenkanal,97,KEEP,,ES.OR.9 Dhenkanal,LOOSE spelling match: Parjanga ~ Parajang
+ES.OR.9.5,Pallahara,ES.OR.9 Dhenkanal,assembly seat,>0,,,,,VILLAGE CHECK,ES.OR.9.F Kaniha,ES.OR.16 Anugola,assembly seat WITH villages: where they belong decides (village check); AC: Palalahada (Anugola)=327; Kaniha (Anugola)=150; Banarpal (Anugola)=7
+ES.OR.9.6,Talcher,ES.OR.9 Dhenkanal,subdistrict+AC name,>0,Talacher,3006,Anugola,205,MOVE,,ES.OR.16 Anugola (NEW),LOOSE spelling match: Talcher ~ Talacher
+ES.OR.9.7,Angul,ES.OR.9 Dhenkanal,"assembly seat, name = LGD sub-district",>0,Anugola,3011,Anugola,230,MOVE,,ES.OR.16 Anugola (NEW),LOOSE spelling match: Angul ~ Anugola
+ES.OR.9.8,Banarpal,ES.OR.9 Dhenkanal,revenue subdistrict,>0,Banarpal,3010,Anugola,156,MOVE,,ES.OR.16 Anugola (NEW),
+ES.OR.9.9,Bantala,ES.OR.9 Dhenkanal,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.9.A,Bikrampur,ES.OR.9 Dhenkanal,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.9.B,Colliery,ES.OR.9 Dhenkanal,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.9.C,Handapa,ES.OR.9 Dhenkanal,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.9.D,Industrial,ES.OR.9 Dhenkanal,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.9.E,Jarapada,ES.OR.9 Dhenkanal,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.9.F,Kaniha,ES.OR.9 Dhenkanal,revenue subdistrict,>0,Kaniha,3003,Anugola,234,MOVE,,ES.OR.16 Anugola (NEW),
+ES.OR.9.10,Khamar,ES.OR.9 Dhenkanal,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.9.11,Kiakata,ES.OR.9 Dhenkanal,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.9.12,Kishorenagar,ES.OR.9 Dhenkanal,revenue subdistrict,>0,Kishorenagar,3016,Anugola,251,MOVE,,ES.OR.16 Anugola (NEW),
+ES.OR.9.13,N T P C,ES.OR.9 Dhenkanal,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.9.14,Nalco,ES.OR.9 Dhenkanal,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.9.15,Purunakot,ES.OR.9 Dhenkanal,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.9.16,Rengali Damsite,ES.OR.9 Dhenkanal,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.9.17,Samal Barrage,ES.OR.9 Dhenkanal,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.9.18,Thakurgarh,ES.OR.9 Dhenkanal,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.9.19,Balimi,ES.OR.9 Dhenkanal,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.9.1A,Bhuban,ES.OR.9 Dhenkanal,revenue subdistrict,>0,Bhuban,2990,Dhenkanal,132,KEEP,,ES.OR.9 Dhenkanal,
+ES.OR.9.1B,Bhusan Steel Limited,ES.OR.9 Dhenkanal,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.9.1C,Gandia,ES.OR.9 Dhenkanal,revenue subdistrict,>0,Gandia,2991,Dhenkanal,193,KEEP,,ES.OR.9 Dhenkanal,
+ES.OR.9.1D,Kankadahad,ES.OR.9 Dhenkanal,revenue subdistrict,>0,Kankadahad,2989,Dhenkanal,126,KEEP,,ES.OR.9 Dhenkanal,
+ES.OR.9.1E,Motunga,ES.OR.9 Dhenkanal,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.9.1F,Nihalprasad,ES.OR.9 Dhenkanal,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.9.20,Rasol,ES.OR.9 Dhenkanal,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.9.21,Tumusingha,ES.OR.9 Dhenkanal,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.A.1,Baramba,ES.OR.A Cuttack,assembly seat,>0,,,,,VILLAGE CHECK,ES.OR.A.13 Narsinghpur,ES.OR.A Kataka,assembly seat WITH villages: where they belong decides (village check); AC: Narsinghpur (Kataka)=264; Badamba (Kataka)=154; Athagada (Kataka)=61
+ES.OR.A.2,Banki,ES.OR.A Cuttack,subdistrict+AC name,>0,Banki,2948,Kataka,139,KEEP,,ES.OR.A Kataka,
+ES.OR.A.3,Athgarh,ES.OR.A Cuttack,"assembly seat, name = LGD sub-district",>0,Athagada,2950,Kataka,211,KEEP,,ES.OR.A Kataka,LOOSE spelling match: Athgarh ~ Athagada
+ES.OR.A.4,Barabati-Cuttack,ES.OR.A Cuttack,assembly seat,0,,,,,RETIRE-SEAT,ES.OR.A.3 Athagada,ES.OR.A Kataka,"AC's largest sub-district present in master: Athagada (Kataka, 113 AC villages)"
+ES.OR.A.5,Choudwar-Cuttack,ES.OR.A Cuttack,assembly seat,>0,,,,,VILLAGE CHECK,ES.OR.A.17 Tangi-Choudwar,ES.OR.A Kataka,assembly seat WITH villages: where they belong decides (village check); AC: Tangi-Choudwar (Kataka)=119; Cuttack (Kataka)=47; Salepur (Kataka)=25
+ES.OR.A.6,Cuttack Sadar,ES.OR.A Cuttack,subdistrict+AC name,>0,Cuttack,2962,Kataka,137,KEEP,,ES.OR.A Kataka,LOOSE spelling match: Cuttack Sadar ~ Cuttack
+ES.OR.A.7,Khandapada,ES.OR.A Cuttack,subdistrict+AC name,>0,Khandapada,3026,Nayagada,201,MOVE,,ES.OR.1E Nayagada (NEW),
+ES.OR.A.8,Baidyeswar,ES.OR.A Cuttack,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.A.9,Barang,ES.OR.A Cuttack,revenue subdistrict,>0,Barang,2951,Kataka,81,KEEP,,ES.OR.A Kataka,
+ES.OR.A.A,C R R I,ES.OR.A Cuttack,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.A.B,Cuttack P S,ES.OR.A Cuttack,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.A.C,Gobindpur,ES.OR.A Cuttack,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.A.D,Gurudijhatia,ES.OR.A Cuttack,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.A.E,Jagatpur,ES.OR.A Cuttack,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.A.F,Kandarpur,ES.OR.A Cuttack,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.A.10,Kanpur,ES.OR.A Cuttack,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.A.11,Khuntuni,ES.OR.A Cuttack,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.A.12,Kishannagar,ES.OR.A Cuttack,revenue subdistrict,>0,Kishannagar,2960,Kataka,113,KEEP,,ES.OR.A Kataka,
+ES.OR.A.13,Narasinghpur,ES.OR.A Cuttack,revenue subdistrict,>0,Narsinghpur,2944,Kataka,252,KEEP,,ES.OR.A Kataka,LOOSE spelling match: Narasinghpur ~ Narsinghpur
+ES.OR.A.14,Nemalo,ES.OR.A Cuttack,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.A.15,Nischintakoili,ES.OR.A Cuttack,revenue subdistrict,>0,Nischintakoili,2958,Kataka,180,KEEP,,ES.OR.A Kataka,
+ES.OR.A.16,Olatapur,ES.OR.A Cuttack,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.A.17,Tangi,ES.OR.A Cuttack,revenue subdistrict,>0,Tangi-Choudwar,2955,Kataka,191,KEEP,,ES.OR.A Kataka,
+ES.OR.A.18,Tigiria,ES.OR.A Cuttack,revenue subdistrict,>0,Tigiria,2949,Kataka,50,KEEP,,ES.OR.A Kataka,
+ES.OR.B.1,Salepur,ES.OR.B Kendrapara,revenue subdistrict,>0,Salepur,2957,Kataka,138,MOVE,,ES.OR.A Kataka,
+ES.OR.B.2,Mahanga,ES.OR.B Kendrapara,subdistrict+AC name,>0,Mahanga,2956,Kataka,199,MOVE,,ES.OR.A Kataka,
+ES.OR.B.3,Patkura,ES.OR.B Kendrapara,assembly seat,>0,,,,,VILLAGE CHECK,ES.OR.B.9 Derabish,ES.OR.B Kendrapada,assembly seat WITH villages: where they belong decides (village check); AC: Derabish (Kendrapada)=181; Garadpur (Kendrapada)=140; Marsaghai (Kendrapada)=28
+ES.OR.B.4,Kendrapara,ES.OR.B Kendrapara,subdistrict+AC name,>0,Kendrapara,2927,Kendrapada,166,KEEP,,ES.OR.B Kendrapada,
+ES.OR.B.5,Aul,ES.OR.B Kendrapara,assembly seat,0,,,,,RETIRE-SEAT,ES.OR.B.F Rajkanika,ES.OR.B Kendrapada,"AC's largest sub-district present in master: Rajkanika (Kendrapada, 168 AC villages)"
+ES.OR.B.6,Rajanagar,ES.OR.B Kendrapara,subdistrict+AC name,>0,Rajnagar,2923,Kendrapada,304,KEEP,,ES.OR.B Kendrapada,LOOSE spelling match: Rajanagar ~ Rajnagar
+ES.OR.B.7,Mahakalapada,ES.OR.B Kendrapara,subdistrict+AC name,>0,Mahakalapada,2933,Kendrapada,226,KEEP,,ES.OR.B Kendrapada,
+ES.OR.B.8,Aali,ES.OR.B Kendrapara,revenue subdistrict,>0,Aali,2925,Kendrapada,133,KEEP,,ES.OR.B Kendrapada,
+ES.OR.B.9,Derabish,ES.OR.B Kendrapara,revenue subdistrict,>0,Derabish,2930,Kendrapada,182,KEEP,,ES.OR.B Kendrapada,
+ES.OR.B.A,Jamboo Marine,ES.OR.B Kendrapara,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.B.B,Kendrapara Sadar,ES.OR.B Kendrapara,subdistrict+AC name,>0,Kendrapara,2927,Kendrapada,166,"MERGE (twin, lower id survives unless members say otherwise)",ES.OR.B.4,ES.OR.B Kendrapada,LOOSE spelling match: Kendrapara Sadar ~ Kendrapara
+ES.OR.B.C,Marsaghai,ES.OR.B Kendrapara,revenue subdistrict,>0,Marsaghai,2932,Kendrapada,110,KEEP,,ES.OR.B Kendrapada,
+ES.OR.B.D,Nikirai,ES.OR.B Kendrapara,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.B.E,Pattamundai,ES.OR.B Kendrapara,revenue subdistrict,>0,Pattamundai,2926,Kendrapada,165,KEEP,,ES.OR.B Kendrapada,
+ES.OR.B.F,Rajkanika,ES.OR.B Kendrapara,revenue subdistrict,>0,Rajkanika,2922,Kendrapada,168,KEEP,,ES.OR.B Kendrapada,
+ES.OR.C.1,Niali,ES.OR.C Jagatsinghpur,subdistrict+AC name,>0,Niali,2967,Kataka,131,MOVE,,ES.OR.A Kataka,
+ES.OR.C.2,Paradeep,ES.OR.C Jagatsinghpur,assembly seat,>0,,,,,VILLAGE CHECK,ES.OR.C.A Kujang,ES.OR.C Jagatsinghapur,assembly seat WITH villages: where they belong decides (village check); AC: Kujang (Jagatsinghapur)=194; Tirtol (Jagatsinghapur)=55
+ES.OR.C.3,Tirtol,ES.OR.C Jagatsinghpur,subdistrict+AC name,>0,Tirtol,2939,Jagatsinghapur,251,KEEP,,ES.OR.C Jagatsinghapur,
+ES.OR.C.4,Balikuda-Erasama,ES.OR.C Jagatsinghpur,assembly seat,>0,,,,,VILLAGE CHECK,ES.OR.C.A Kujang,ES.OR.C Jagatsinghapur,assembly seat WITH villages: where they belong decides (village check); AC: Balikuda (Jagatsinghapur)=237; Ersama (Jagatsinghapur)=213; Kujang (Jagatsinghapur)=1
+ES.OR.C.5,Jagatsinghpur,ES.OR.C Jagatsinghpur,subdistrict+AC name,>0,Jagatsinghapur,2940,Jagatsinghapur,187,KEEP,,ES.OR.C Jagatsinghapur,LOOSE spelling match: Jagatsinghpur ~ Jagatsinghapur
+ES.OR.C.6,Kakatpur,ES.OR.C Jagatsinghpur,subdistrict+AC name,>0,Kakatpur,3059,Puri,115,MOVE,,ES.OR.D Puri,
+ES.OR.C.7,Nimapara,ES.OR.C Jagatsinghpur,assembly seat,>0,,,,,VILLAGE CHECK,ES.OR.D.C Gop,ES.OR.D Puri,assembly seat WITH villages: where they belong decides (village check); AC: Nimapada (Puri)=252; Gop (Puri)=86; Kakatpur (Puri)=1
+ES.OR.C.8,Abhyachandpur,ES.OR.C Jagatsinghpur,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.C.9,Biridi,ES.OR.C Jagatsinghpur,revenue subdistrict,>0,Biridi,2941,Jagatsinghapur,81,KEEP,,ES.OR.C Jagatsinghapur,
+ES.OR.C.A,Kujang,ES.OR.C Jagatsinghpur,revenue subdistrict,>0,Kujang,2936,Jagatsinghapur,179,KEEP,,ES.OR.C Jagatsinghapur,
+ES.OR.C.B,Naugaon,ES.OR.C Jagatsinghpur,revenue subdistrict,>0,Naugaon,2942,Jagatsinghapur,91,KEEP,,ES.OR.C Jagatsinghapur,
+ES.OR.C.C,Paradeep Lock,ES.OR.C Jagatsinghpur,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.D.1,Puri,ES.OR.D Puri,subdistrict+AC name,>0,Puri,7467,Puri,191,KEEP,,ES.OR.D Puri,
+ES.OR.D.2,Brahmagiri,ES.OR.D Puri,subdistrict+AC name,>0,Brahmagiri,3067,Puri,198,KEEP,,ES.OR.D Puri,
+ES.OR.D.3,Satyabadi,ES.OR.D Puri,subdistrict+AC name,>0,Satyabadi,3064,Puri,96,KEEP,,ES.OR.D Puri,
+ES.OR.D.4,Pipili,ES.OR.D Puri,subdistrict+AC name,>0,Pipili,3057,Puri,221,KEEP,,ES.OR.D Puri,
+ES.OR.D.5,Chilika,ES.OR.D Puri,subdistrict+AC name,0,Chilika,7497,Khordha,145,MOVE (empty: villages in Phase E),,ES.OR.1C Khordha (NEW),
+ES.OR.D.6,Ranpur,ES.OR.D Puri,subdistrict+AC name,>0,Ranapur,3033,Nayagada,251,MOVE,,ES.OR.1E Nayagada (NEW),LOOSE spelling match: Ranpur ~ Ranapur
+ES.OR.D.7,Nayagarh,ES.OR.D Puri,subdistrict+AC name,>0,Nayagarh,3028,Nayagada,150,MOVE,,ES.OR.1E Nayagada (NEW),
+ES.OR.D.8,Astaranga,ES.OR.D Puri,revenue subdistrict,>0,Astaranga,3060,Puri,103,KEEP,,ES.OR.D Puri,
+ES.OR.D.9,Chandanpur,ES.OR.D Puri,revenue subdistrict,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.D.A,Delanga,ES.OR.D Puri,revenue subdistrict,>0,Delanga,3056,Puri,136,KEEP,,ES.OR.D Puri,
+ES.OR.D.B,Gadisagada,ES.OR.D Puri,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.D.C,Gop,ES.OR.D Puri,revenue subdistrict,>0,Gop,3062,Puri,231,KEEP,,ES.OR.D Puri,
+ES.OR.D.D,Konark,ES.OR.D Puri,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.D.E,Krushna Prasad,ES.OR.D Puri,revenue subdistrict,>0,Krushna Prasad,3069,Puri,96,KEEP,,ES.OR.D Puri,
+ES.OR.D.F,Ramachandi,ES.OR.D Puri,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.D.10,Sadar,ES.OR.D Puri,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.E.1,Jayadev,ES.OR.E Bhubaneswar,assembly seat,0,,,,,RETIRE-SEAT,ES.OR.E.9 Balianta,ES.OR.1C Khordha,"AC's largest sub-district present in master: Balianta (Khordha, 98 AC villages)"
+ES.OR.E.2,Bhubaneswar Central,ES.OR.E Bhubaneswar,assembly seat,0,,,,,RETIRE-SEAT,ES.OR.E.D Bhubaneswar,ES.OR.1C Khordha,"AC's largest sub-district present in master: Bhubaneswar (Khordha, 38 AC villages)"
+ES.OR.E.3,Bhubaneswar North,ES.OR.E Bhubaneswar,assembly seat,0,,,,,RETIRE-SEAT,ES.OR.E.D Bhubaneswar,ES.OR.1C Khordha,"AC's largest sub-district present in master: Bhubaneswar (Khordha, 65 AC villages)"
+ES.OR.E.4,Ekamra Bhubaneswar,ES.OR.E Bhubaneswar,assembly seat,0,,,,,RETIRE-SEAT,ES.OR.E.D Bhubaneswar,ES.OR.1C Khordha,"AC's largest sub-district present in master: Bhubaneswar (Khordha, 81 AC villages)"
+ES.OR.E.5,Jatani,ES.OR.E Bhubaneswar,subdistrict+AC name,>0,Jatani,3049,Khordha,121,MOVE,,ES.OR.1C Khordha (NEW),
+ES.OR.E.6,Begunia,ES.OR.E Bhubaneswar,subdistrict+AC name,>0,Begunia,3035,Khordha,173,MOVE,,ES.OR.1C Khordha (NEW),
+ES.OR.E.7,Khurda,ES.OR.E Bhubaneswar,"assembly seat, name = LGD sub-district",>0,Khordha,3036,Khordha,141,MOVE,,ES.OR.1C Khordha (NEW),LOOSE spelling match: Khurda ~ Khordha
+ES.OR.E.8,Airfield,ES.OR.E Bhubaneswar,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.E.9,Balianta,ES.OR.E Bhubaneswar,revenue subdistrict,>0,Balianta,3042,Khordha,98,MOVE,,ES.OR.1C Khordha (NEW),
+ES.OR.E.A,Balipatna,ES.OR.E Bhubaneswar,revenue subdistrict,>0,Balipatna,3043,Khordha,88,MOVE,,ES.OR.1C Khordha (NEW),
+ES.OR.E.B,Balugaon,ES.OR.E Bhubaneswar,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.E.C,Banapur,ES.OR.E Bhubaneswar,revenue subdistrict,>0,Banapur,3054,Khordha,276,MOVE,,ES.OR.1C Khordha (NEW),
+ES.OR.E.D,Bhubaneswar,ES.OR.E Bhubaneswar,revenue subdistrict,>0,Bhubaneswar,7498,Khordha,184,MOVE,,ES.OR.1C Khordha (NEW),
+ES.OR.E.E,Bolagad,ES.OR.E Bhubaneswar,revenue subdistrict,>0,Bolagad,3034,Khordha,235,MOVE,,ES.OR.1C Khordha (NEW),
+ES.OR.E.F,Chandaka,ES.OR.E Bhubaneswar,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.E.10,Jankia,ES.OR.E Bhubaneswar,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.E.11,Khandagiri,ES.OR.E Bhubaneswar,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.E.12,Khordha Sadar,ES.OR.E Bhubaneswar,revenue subdistrict,>0,Khordha,3036,Khordha,141,"MERGE (twin, lower id survives unless members say otherwise)",ES.OR.E.7,ES.OR.1C Khordha (NEW),LOOSE spelling match: Khordha Sadar ~ Khordha
+ES.OR.E.13,Lingaraj,ES.OR.E Bhubaneswar,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.E.14,Mancheswar,ES.OR.E Bhubaneswar,revenue subdistrict,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.E.15,Nandankanan,ES.OR.E Bhubaneswar,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.E.16,Nirakarpur,ES.OR.E Bhubaneswar,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.E.17,Saheednagar,ES.OR.E Bhubaneswar,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.E.18,Tamando,ES.OR.E Bhubaneswar,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.E.19,Tangi,ES.OR.E Bhubaneswar,revenue subdistrict,>0,Tangi,3052,Khordha,208,MOVE,,ES.OR.1C Khordha (NEW),
+ES.OR.E.1A,Uttara P S,ES.OR.E Bhubaneswar,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.F.1,Polasara,ES.OR.F Aska,subdistrict+AC name,>0,Polasara,3081,Ganjam,126,MOVE,,ES.OR.1A Ganjam (NEW),
+ES.OR.F.2,Kabisuryanagar,ES.OR.F Aska,subdistrict+AC name,>0,Kabisuryanagar,3080,Ganjam,81,MOVE,,ES.OR.1A Ganjam (NEW),
+ES.OR.F.3,Khalikote,ES.OR.F Aska,subdistrict+AC name,>0,Khallikote,7485,Ganjam,238,MOVE,,ES.OR.1A Ganjam (NEW),LOOSE spelling match: Khalikote ~ Khallikote
+ES.OR.F.4,Aska,ES.OR.F Aska,subdistrict+AC name,>0,Asika,3078,Ganjam,114,MOVE,,ES.OR.1A Ganjam (NEW),LOOSE spelling match: Aska ~ Asika
+ES.OR.F.5,Surada,ES.OR.F Aska,subdistrict+AC name,>0,Surada,3076,Ganjam,270,MOVE,,ES.OR.1A Ganjam (NEW),
+ES.OR.F.6,Sanakhemundi,ES.OR.F Aska,subdistrict+AC name,0,Sanakhemundi,7488,Ganjam,164,MOVE (empty: villages in Phase E),,ES.OR.1A Ganjam (NEW),
+ES.OR.F.7,Hinjili,ES.OR.F Aska,subdistrict+AC name,>0,Hinjili,3090,Ganjam,56,MOVE,,ES.OR.1A Ganjam (NEW),
+ES.OR.F.8,Arjyapalli Marine,ES.OR.F Aska,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.F.9,Badagada,ES.OR.F Aska,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.F.A,Buguda,ES.OR.F Aska,revenue subdistrict,>0,Buguda,3072,Ganjam,102,MOVE,,ES.OR.1A Ganjam (NEW),
+ES.OR.F.B,Chamakhandi,ES.OR.F Aska,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.F.C,Dharakote,ES.OR.F Aska,revenue subdistrict,>0,Dharakote,3079,Ganjam,181,MOVE,,ES.OR.1A Ganjam (NEW),
+ES.OR.F.D,Gangapur,ES.OR.F Aska,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.F.E,Ganjam,ES.OR.F Aska,revenue subdistrict,>0,Ganjam,3086,Ganjam,114,MOVE,,ES.OR.1A Ganjam (NEW),
+ES.OR.F.F,Golanthara,ES.OR.F Aska,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.F.10,Jagannath Prasad,ES.OR.F Aska,revenue subdistrict,>0,Jagannath Prasad,3073,Ganjam,148,MOVE,,ES.OR.1A Ganjam (NEW),
+ES.OR.F.11,Jarada,ES.OR.F Aska,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.F.12,Kodala,ES.OR.F Aska,revenue subdistrict,>0,Kodala,3082,Ganjam,175,MOVE,,ES.OR.1A Ganjam (NEW),
+ES.OR.F.13,Nuagaon,ES.OR.F Aska,revenue subdistrict,>0,Nuagaon,3025,Nayagada,232,MOVE,,ES.OR.1E Nayagada (NEW),
+ES.OR.F.14,Patapur,ES.OR.F Aska,revenue subdistrict,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.F.15,Purusottampur,ES.OR.F Aska,revenue subdistrict,>0,Purushottampur,3089,Ganjam,100,MOVE,,ES.OR.1A Ganjam (NEW),LOOSE spelling match: Purusottampur ~ Purushottampur
+ES.OR.F.16,Ramagiri,ES.OR.F Aska,revenue subdistrict,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.F.17,Rambha,ES.OR.F Aska,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.F.18,Seragad,ES.OR.F Aska,neither,>0,Sheragada,3092,Ganjam,114,MOVE,,ES.OR.1A Ganjam (NEW),LOOSE spelling match: Seragad ~ Sheragada
+ES.OR.F.19,Tarasingi,ES.OR.F Aska,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.10.1,Chhatrapur,ES.OR.10 Berhampur,subdistrict+AC name,>0,Chhatrapur,3085,Ganjam,88,MOVE,,ES.OR.1A Ganjam (NEW),
+ES.OR.10.2,Gopalpur,ES.OR.10 Berhampur,assembly seat,>0,,,,,VILLAGE CHECK,ES.OR.10.3 Berhampur,ES.OR.1A Ganjam,assembly seat WITH villages: where they belong decides (village check); AC: Kanisi (Ganjam)=98; Kukudakhandi (Ganjam)=12; Berhampur (Ganjam)=7
+ES.OR.10.3,Berhampur,ES.OR.10 Berhampur,subdistrict+AC name,>0,Berhampur,3093,Ganjam,34,MOVE,,ES.OR.1A Ganjam (NEW),
+ES.OR.10.4,Digapahandi,ES.OR.10 Berhampur,subdistrict+AC name,>0,Digapahandi,3096,Ganjam,239,MOVE,,ES.OR.1A Ganjam (NEW),
+ES.OR.10.5,Chikiti,ES.OR.10 Berhampur,subdistrict+AC name,0,Chikiti,7487,Ganjam,141,MOVE (empty: villages in Phase E),,ES.OR.1A Ganjam (NEW),
+ES.OR.10.6,Mohana,ES.OR.10 Berhampur,subdistrict+AC name,>0,Mohana,3101,Gajapati,478,MOVE,,ES.OR.19 Gajapati (NEW),
+ES.OR.10.7,Paralakhemundi,ES.OR.10 Berhampur,subdistrict+AC name,>0,Paralakhemundi,3105,Gajapati,150,MOVE,,ES.OR.19 Gajapati (NEW),
+ES.OR.10.8,Adva,ES.OR.10 Berhampur,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.10.9,Garabandha,ES.OR.10 Berhampur,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.10.A,Gurandi,ES.OR.10 Berhampur,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.10.B,Kashinagara,ES.OR.10 Berhampur,revenue subdistrict,>0,,,,,VILLAGE CHECK,,,"AMBIGUOUS: Kishannagar (Kataka, 113 villages) / Kasinagar (Gajapati, 99 villages)"
+ES.OR.10.C,R Udaygiri,ES.OR.10 Berhampur,revenue subdistrict,>0,R.Udayagiri,3102,Gajapati,212,MOVE,,ES.OR.19 Gajapati (NEW),LOOSE spelling match: R Udaygiri ~ R.Udayagiri
+ES.OR.10.D,Ramagiri,ES.OR.10 Berhampur,revenue subdistrict,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.10.E,Rayagada,ES.OR.10 Berhampur,subdistrict+AC name,>0,,,,,VILLAGE CHECK,,,"AMBIGUOUS: Rayagada (Gajapati, 211 villages) / Rayagada (Rayagada, 308 villages)"
+ES.OR.10.F,Serango,ES.OR.10 Berhampur,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.11.1,Gunupur,ES.OR.11 Koraput,subdistrict+AC name,>0,Gunupur,3183,Rayagada,138,MOVE,,ES.OR.20 Rayagada (NEW),
+ES.OR.11.2,Bissam Cuttack,ES.OR.11 Koraput,assembly seat,>0,,,,,VILLAGE CHECK,ES.OR.11.1F Muniguda,ES.OR.20 Rayagada,assembly seat WITH villages: where they belong decides (village check); AC: Muniguda (Rayagada)=409; Bishamakatak (Rayagada)=316; Kalyanasingpur (Rayagada)=254
+ES.OR.11.3,Rayagada,ES.OR.11 Koraput,subdistrict+AC name,>0,,,,,VILLAGE CHECK,,,"AMBIGUOUS: Rayagada (Gajapati, 211 villages) / Rayagada (Rayagada, 308 villages)"
+ES.OR.11.4,Laxmipur,ES.OR.11 Koraput,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.11.5,Jeypore,ES.OR.11 Koraput,subdistrict+AC name,>0,Jeypore,3209,Koraput,128,KEEP,,ES.OR.11 Koraput,
+ES.OR.11.6,Koraput,ES.OR.11 Koraput,subdistrict+AC name,>0,Koraput,3207,Koraput,112,KEEP,,ES.OR.11 Koraput,
+ES.OR.11.7,Pottangi,ES.OR.11 Koraput,subdistrict+AC name,>0,Pottangi,3218,Koraput,81,KEEP,,ES.OR.11 Koraput,
+ES.OR.11.8,Bandhugaon,ES.OR.11 Koraput,revenue subdistrict,>0,Bandhugaon,3205,Koraput,154,KEEP,,ES.OR.11 Koraput,
+ES.OR.11.9,Bhairabsingipur,ES.OR.11 Koraput,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.11.A,Boipariguda,ES.OR.11 Koraput,revenue subdistrict,>0,Boipariguda,3211,Koraput,234,KEEP,,ES.OR.11 Koraput,
+ES.OR.11.B,Boriguma,ES.OR.11 Koraput,revenue subdistrict,>0,Boriguma,3200,Koraput,148,KEEP,,ES.OR.11 Koraput,
+ES.OR.11.C,Damonjodi,ES.OR.11 Koraput,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.11.D,Dasamantapur,ES.OR.11 Koraput,revenue subdistrict,>0,Dasamantapur,3202,Koraput,178,KEEP,,ES.OR.11 Koraput,
+ES.OR.11.E,Kakiriguma,ES.OR.11 Koraput,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.11.F,Koraput Town,ES.OR.11 Koraput,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.11.10,Kotiya,ES.OR.11 Koraput,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.11.11,Kundura,ES.OR.11 Koraput,revenue subdistrict,>0,Kundura,3210,Koraput,84,KEEP,,ES.OR.11 Koraput,
+ES.OR.11.12,Machh Kund,ES.OR.11 Koraput,revenue subdistrict,>0,Machh Kund,3212,Koraput,186,KEEP,,ES.OR.11 Koraput,
+ES.OR.11.13,Nandapur,ES.OR.11 Koraput,subdistrict+AC name,>0,Nandapur,3214,Koraput,225,KEEP,,ES.OR.11 Koraput,
+ES.OR.11.14,Narayanpatana,ES.OR.11 Koraput,revenue subdistrict,>0,Narayanpatana,3204,Koraput,128,KEEP,,ES.OR.11 Koraput,
+ES.OR.11.15,Padua,ES.OR.11 Koraput,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.11.16,Similiguda,ES.OR.11 Koraput,revenue subdistrict,>0,Similiguda,3215,Koraput,103,KEEP,,ES.OR.11 Koraput,
+ES.OR.11.17,Sunabeda,ES.OR.11 Koraput,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.11.18,Ambadala,ES.OR.11 Koraput,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.11.19,Andirakanch,ES.OR.11 Koraput,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.11.1A,Chandrapur,ES.OR.11 Koraput,revenue subdistrict,>0,Chandrapur,3174,Rayagada,217,MOVE,,ES.OR.20 Rayagada (NEW),
+ES.OR.11.1B,Doraguda,ES.OR.11 Koraput,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.11.1C,Gudari,ES.OR.11 Koraput,revenue subdistrict,>0,Gudari,3184,Rayagada,161,MOVE,,ES.OR.20 Rayagada (NEW),
+ES.OR.11.1D,Kalyanasingpur,ES.OR.11 Koraput,revenue subdistrict,>0,Kalyanasingpur,3176,Rayagada,253,MOVE,,ES.OR.20 Rayagada (NEW),
+ES.OR.11.1E,Kashipur,ES.OR.11 Koraput,revenue subdistrict,>0,Kashipur,3177,Rayagada,417,MOVE,,ES.OR.20 Rayagada (NEW),
+ES.OR.11.1F,Muniguda,ES.OR.11 Koraput,revenue subdistrict,>0,Muniguda,3173,Rayagada,412,MOVE,,ES.OR.20 Rayagada (NEW),
+ES.OR.11.20,Padmapur,ES.OR.11 Koraput,revenue subdistrict,>0,Padmapur,3185,Rayagada,124,MOVE,,ES.OR.20 Rayagada (NEW),
+ES.OR.11.21,Puttasing,ES.OR.11 Koraput,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.11.22,Seskhal,ES.OR.11 Koraput,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.11.23,Tikiri,ES.OR.11 Koraput,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.12.1,Umerkote,ES.OR.12 Nabarangpur,neither,>0,Umarkote,3189,Nabarangpur,113,KEEP,,ES.OR.12 Nabarangpur,LOOSE spelling match: Umerkote ~ Umarkote
+ES.OR.12.2,Jharigam,ES.OR.12 Nabarangpur,assembly seat,>0,,,,,VILLAGE CHECK,ES.OR.12.10 Chandahandi,ES.OR.12 Nabarangpur,assembly seat WITH villages: where they belong decides (village check); AC: Jharigan (Nabarangpur)=109; Chandahandi (Nabarangpur)=88; Umarkote (Nabarangpur)=52
+ES.OR.12.3,Nabarangpur,ES.OR.12 Nabarangpur,subdistrict+AC name,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.12.4,Dabugam,ES.OR.12 Nabarangpur,assembly seat,>0,,,,,VILLAGE CHECK,ES.OR.12.15 Paparahandi,ES.OR.12 Nabarangpur,assembly seat WITH villages: where they belong decides (village check); AC: Paparahandi (Nabarangpur)=89; Dabugan (Nabarangpur)=67; Kodinga (Nabarangpur)=58
+ES.OR.12.5,Kotpad,ES.OR.12 Nabarangpur,subdistrict+AC name,>0,Kotpad,3199,Koraput,102,MOVE,,ES.OR.11 Koraput,
+ES.OR.12.6,Malkangiri,ES.OR.12 Nabarangpur,subdistrict+AC name,>0,Malkangiri,3220,Malkangiri,170,MOVE,,ES.OR.1D Malkangiri (NEW),
+ES.OR.12.7,Chitrakonda,ES.OR.12 Nabarangpur,subdistrict+AC name,>0,Chitrakonda,3223,Malkangiri,267,MOVE,,ES.OR.1D Malkangiri (NEW),
+ES.OR.12.8,Jodamba,ES.OR.12 Nabarangpur,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.12.9,Kalimela,ES.OR.12 Nabarangpur,revenue subdistrict,>0,Kalimela,3227,Malkangiri,105,MOVE,,ES.OR.1D Malkangiri (NEW),
+ES.OR.12.A,Mathili,ES.OR.12 Nabarangpur,revenue subdistrict,>0,Mathili,3221,Malkangiri,145,MOVE,,ES.OR.1D Malkangiri (NEW),
+ES.OR.12.B,Motu,ES.OR.12 Nabarangpur,revenue subdistrict,>0,Motu,3230,Malkangiri,63,MOVE,,ES.OR.1D Malkangiri (NEW),
+ES.OR.12.C,Mudulipada,ES.OR.12 Nabarangpur,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.12.D,Orkel,ES.OR.12 Nabarangpur,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.12.E,Paparmetla,ES.OR.12 Nabarangpur,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.12.F,Podia,ES.OR.12 Nabarangpur,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.12.10,Chandahandi,ES.OR.12 Nabarangpur,revenue subdistrict,>0,Chandahandi,3190,Nabarangpur,88,KEEP,,ES.OR.12 Nabarangpur,
+ES.OR.12.11,Khatiguda,ES.OR.12 Nabarangpur,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.12.12,Kodinga,ES.OR.12 Nabarangpur,revenue subdistrict,>0,Kodinga,3194,Nabarangpur,120,KEEP,,ES.OR.12 Nabarangpur,
+ES.OR.12.13,Kosagumuda,ES.OR.12 Nabarangpur,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.12.14,Kundei,ES.OR.12 Nabarangpur,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.12.15,Paparahandi,ES.OR.12 Nabarangpur,revenue subdistrict,>0,Paparahandi,3193,Nabarangpur,89,KEEP,,ES.OR.12 Nabarangpur,
+ES.OR.12.16,Raighar,ES.OR.12 Nabarangpur,revenue subdistrict,>0,Raighar,3187,Nabarangpur,117,KEEP,,ES.OR.12 Nabarangpur,
+ES.OR.12.17,Tentulikhunti,ES.OR.12 Nabarangpur,revenue subdistrict,>0,Tentulikhunti,3197,Nabarangpur,69,KEEP,,ES.OR.12 Nabarangpur,
+ES.OR.13.1,Nuapada,ES.OR.13 Kalahandi,subdistrict+AC name,>0,Nuapada,3154,Nuapada,182,MOVE,,ES.OR.1F Nuapada (NEW),
+ES.OR.13.2,Khariar,ES.OR.13 Kalahandi,subdistrict+AC name,>0,Khariar,3156,Nuapada,115,MOVE,,ES.OR.1F Nuapada (NEW),
+ES.OR.13.3,Lanjigarh,ES.OR.13 Kalahandi,subdistrict+AC name,>0,Lanjigarh,3162,Kalahandi,483,KEEP,,ES.OR.13 Kalahandi,
+ES.OR.13.4,Junagarh,ES.OR.13 Kalahandi,subdistrict+AC name,>0,Junagarh,3166,Kalahandi,179,KEEP,,ES.OR.13 Kalahandi,
+ES.OR.13.5,Dharmagarh,ES.OR.13 Kalahandi,subdistrict+AC name,>0,Dharamgarh,3168,Kalahandi,85,KEEP,,ES.OR.13 Kalahandi,LOOSE spelling match: Dharmagarh ~ Dharamgarh
+ES.OR.13.6,Bhawanipatna,ES.OR.13 Kalahandi,assembly seat,>0,,,,,VILLAGE CHECK,ES.OR.13.C Kesinga,ES.OR.13 Kalahandi,assembly seat WITH villages: where they belong decides (village check); AC: Kalahandi (Kalahandi)=186; Kesinga (Kalahandi)=86; Lanjigarh (Kalahandi)=5
+ES.OR.13.7,Narla,ES.OR.13 Kalahandi,subdistrict+AC name,>0,Narala,3161,Kalahandi,173,KEEP,,ES.OR.13 Kalahandi,LOOSE spelling match: Narla ~ Narala
+ES.OR.13.8,Biswanathpur,ES.OR.13 Kalahandi,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.13.9,Golamunda,ES.OR.13 Kalahandi,revenue subdistrict,>0,Golamunda,3167,Kalahandi,129,KEEP,,ES.OR.13 Kalahandi,
+ES.OR.13.A,Jayapatna,ES.OR.13 Kalahandi,revenue subdistrict,>0,Jayapatna,3170,Kalahandi,94,KEEP,,ES.OR.13 Kalahandi,
+ES.OR.13.B,Kegaon,ES.OR.13 Kalahandi,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.13.C,Kesinga,ES.OR.13 Kalahandi,revenue subdistrict,>0,Kesinga,3159,Kalahandi,113,KEEP,,ES.OR.13 Kalahandi,
+ES.OR.13.D,Kokasara,ES.OR.13 Kalahandi,revenue subdistrict,>0,Kokasara,3169,Kalahandi,75,KEEP,,ES.OR.13 Kalahandi,
+ES.OR.13.E,Madanpur Rampur,ES.OR.13 Kalahandi,revenue subdistrict,>0,Madanpur Rampur,3160,Kalahandi,248,KEEP,,ES.OR.13 Kalahandi,
+ES.OR.13.F,Thuamul Rampur,ES.OR.13 Kalahandi,revenue subdistrict,>0,Thuamul Rampur,3171,Kalahandi,267,KEEP,,ES.OR.13 Kalahandi,
+ES.OR.13.10,Boden,ES.OR.13 Kalahandi,revenue subdistrict,>0,Boden,3157,Nuapada,88,MOVE,,ES.OR.1F Nuapada (NEW),
+ES.OR.13.11,Jonk,ES.OR.13 Kalahandi,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.13.12,Komna,ES.OR.13 Kalahandi,revenue subdistrict,>0,Komna,3155,Nuapada,160,MOVE,,ES.OR.1F Nuapada (NEW),
+ES.OR.13.13,Sinapali,ES.OR.13 Kalahandi,revenue subdistrict,>0,Sinapali,3158,Nuapada,125,MOVE,,ES.OR.1F Nuapada (NEW),
+ES.OR.14.1,Birmaharajpur,ES.OR.14 Bolangir,subdistrict+AC name,>0,Biramaharajpur,3137,Subarnapur,185,MOVE,,ES.OR.21 Subarnapur (NEW),LOOSE spelling match: Birmaharajpur ~ Biramaharajpur
+ES.OR.14.2,Sonepur,ES.OR.14 Bolangir,"assembly seat, name = LGD sub-district",>0,Sonapur,3139,Subarnapur,164,MOVE,,ES.OR.21 Subarnapur (NEW),LOOSE spelling match: Sonepur ~ Sonapur
+ES.OR.14.3,Loisingha,ES.OR.14 Bolangir,subdistrict+AC name,>0,Loisinga,3141,Balangir,108,KEEP,,ES.OR.14 Balangir,LOOSE spelling match: Loisingha ~ Loisinga
+ES.OR.14.4,Patnagarh,ES.OR.14 Bolangir,subdistrict+AC name,>0,Patnagarh,3144,Balangir,166,KEEP,,ES.OR.14 Balangir,
+ES.OR.14.5,Bolangir,ES.OR.14 Bolangir,"assembly seat, name = LGD sub-district",>0,Balangir,3142,Balangir,132,KEEP,,ES.OR.14 Balangir,LOOSE spelling match: Bolangir ~ Balangir
+ES.OR.14.6,Titlagarh,ES.OR.14 Bolangir,subdistrict+AC name,>0,Titlagarh,3152,Balangir,135,KEEP,,ES.OR.14 Balangir,
+ES.OR.14.7,Kantabanji,ES.OR.14 Bolangir,subdistrict+AC name,>0,Kantabanji,3149,Balangir,104,KEEP,,ES.OR.14 Balangir,
+ES.OR.14.8,Bangomunda,ES.OR.14 Bolangir,revenue subdistrict,>0,Bangomunda,3150,Balangir,133,KEEP,,ES.OR.14 Balangir,
+ES.OR.14.9,Belpara,ES.OR.14 Bolangir,revenue subdistrict,>0,Belpara,3147,Balangir,120,KEEP,,ES.OR.14 Balangir,
+ES.OR.14.A,Khaprakhol,ES.OR.14 Bolangir,revenue subdistrict,>0,Khaprakhol,3145,Balangir,133,KEEP,,ES.OR.14 Balangir,
+ES.OR.14.B,Saintala,ES.OR.14 Bolangir,revenue subdistrict,>0,Saintala,3148,Balangir,142,KEEP,,ES.OR.14 Balangir,
+ES.OR.14.C,Sindhekela,ES.OR.14 Bolangir,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.14.D,Turekela,ES.OR.14 Bolangir,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.14.E,Tushura,ES.OR.14 Bolangir,revenue subdistrict,>0,Tusura,3143,Balangir,92,KEEP,,ES.OR.14 Balangir,LOOSE spelling match: Tushura ~ Tusura
+ES.OR.14.F,Binika,ES.OR.14 Bolangir,revenue subdistrict,>0,Binika,3135,Subarnapur,117,MOVE,,ES.OR.21 Subarnapur (NEW),
+ES.OR.14.10,Dunguripali,ES.OR.14 Bolangir,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.14.11,Rampur,ES.OR.14 Bolangir,revenue subdistrict,>0,Rampur,3134,Subarnapur,110,MOVE,,ES.OR.21 Subarnapur (NEW),
+ES.OR.14.12,Subalaya,ES.OR.14 Bolangir,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.14.13,Tarbha,ES.OR.14 Bolangir,revenue subdistrict,>0,Tarbha,3140,Subarnapur,189,MOVE,,ES.OR.21 Subarnapur (NEW),
+ES.OR.14.14,Ulunda,ES.OR.14 Bolangir,revenue subdistrict,>0,Ulunda,3136,Subarnapur,223,MOVE,,ES.OR.21 Subarnapur (NEW),
+ES.OR.15.1,Baliguda,ES.OR.15 Kandhamal,subdistrict+AC name,>0,Baliguda,3119,Kandhamala,249,KEEP,,ES.OR.15 Kandhamala,
+ES.OR.15.2,G. Udayagiri,ES.OR.15 Kandhamal,subdistrict+AC name,>0,G.Udayagiri,3114,Kandhamala,91,KEEP,,ES.OR.15 Kandhamala,
+ES.OR.15.3,Phulbani,ES.OR.15 Kandhamal,assembly seat,>0,,,,,VILLAGE CHECK,ES.OR.15.14 Phiringia,ES.OR.15 Kandhamala,assembly seat WITH villages: where they belong decides (village check); AC: Phiringia (Kandhamala)=413; Khajuripada (Kandhamala)=248; Kandhamal (Kandhamala)=231
+ES.OR.15.4,Kantamal,ES.OR.15 Kandhamal,subdistrict+AC name,>0,Kantamal,3127,Boudh,408,MOVE,,ES.OR.17 Boudh (NEW),
+ES.OR.15.5,Boudh,ES.OR.15 Kandhamal,subdistrict+AC name,>0,Boudh,3130,Boudh,420,MOVE,,ES.OR.17 Boudh (NEW),
+ES.OR.15.6,Daspalla,ES.OR.15 Kandhamal,subdistrict+AC name,>0,Dasapalla,3023,Nayagada,416,MOVE,,ES.OR.1E Nayagada (NEW),LOOSE spelling match: Daspalla ~ Dasapalla
+ES.OR.15.7,Bhanjanagar,ES.OR.15 Kandhamal,assembly seat,>0,,,,,VILLAGE CHECK,ES.OR.F.10 Jagannath Prasad,ES.OR.1A Ganjam,assembly seat WITH villages: where they belong decides (village check); AC: Ghumusar (Ganjam)=172; Jagannath Prasad (Ganjam)=160; Bellaguntha (Ganjam)=2
+ES.OR.15.8,Baunsuni,ES.OR.15 Kandhamal,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.15.9,Harbhanga,ES.OR.15 Kandhamal,revenue subdistrict,>0,Harabhanga,3132,Boudh,354,MOVE,,ES.OR.17 Boudh (NEW),LOOSE spelling match: Harbhanga ~ Harabhanga
+ES.OR.15.A,Manamunda,ES.OR.15 Kandhamal,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.15.B,Puruna Katak,ES.OR.15 Kandhamal,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.15.C,Belaghar,ES.OR.15 Kandhamal,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.15.D,Brahmanigaon,ES.OR.15 Kandhamal,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.15.E,Chakapada,ES.OR.15 Kandhamal,revenue subdistrict,>0,Chakapada,3116,Kandhamala,162,KEEP,,ES.OR.15 Kandhamala,
+ES.OR.15.F,Daringbadi,ES.OR.15 Kandhamal,revenue subdistrict,>0,Daringbadi,3125,Kandhamala,269,KEEP,,ES.OR.15 Kandhamala,
+ES.OR.15.10,Gochhapada,ES.OR.15 Kandhamal,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.15.11,Khajuripada,ES.OR.15 Kandhamal,revenue subdistrict,>0,Khajuripada,3113,Kandhamala,248,KEEP,,ES.OR.15 Kandhamala,
+ES.OR.15.12,Kotagarh,ES.OR.15 Kandhamal,revenue subdistrict,>0,Kotagarh,3123,Kandhamala,139,KEEP,,ES.OR.15 Kandhamala,
+ES.OR.15.13,Nuagaon,ES.OR.15 Kandhamal,revenue subdistrict,>0,K. Nuagaon,7496,Kandhamala,211,HAND CHECK,,ES.OR.15 Kandhamala,owner 2026-12-14: Nuagaon (Kandhamal) is checked by hand and never merged; both match LGD K. Nuagaon
+ES.OR.15.14,Phiringia,ES.OR.15 Kandhamal,revenue subdistrict,>0,Phiringia,3118,Kandhamala,413,KEEP,,ES.OR.15 Kandhamala,
+ES.OR.15.15,Phulabani Town,ES.OR.15 Kandhamal,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.15.16,Raikia,ES.OR.15 Kandhamal,revenue subdistrict,>0,Raikia,3126,Kandhamala,151,KEEP,,ES.OR.15 Kandhamala,
+ES.OR.15.17,Sarangagarh,ES.OR.15 Kandhamal,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.15.18,Tikabali,ES.OR.15 Kandhamal,revenue subdistrict,>0,Tikabali,3115,Kandhamala,123,KEEP,,ES.OR.15 Kandhamala,
+ES.OR.15.19,Tumudibandha,ES.OR.15 Kandhamal,revenue subdistrict,>0,Tumudibandha,3121,Kandhamala,217,KEEP,,ES.OR.15 Kandhamala,
+ES.OR.15.1A,Banigochha,ES.OR.15 Kandhamal,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.15.1B,Fategarh,ES.OR.15 Kandhamal,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.15.1C,Gania,ES.OR.15 Kandhamal,revenue subdistrict,>0,Gania,3022,Nayagada,115,MOVE,,ES.OR.1E Nayagada (NEW),
+ES.OR.15.1D,Itamati,ES.OR.15 Kandhamal,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.OR.15.1E,Nayagarh Sadar,ES.OR.15 Kandhamal,subdistrict+AC name,>0,,,,,VILLAGE CHECK,,,"AMBIGUOUS: Nayagarh (Nayagada, 150 villages) / Nuagad (Gajapati, 174 villages)"
+ES.OR.15.1F,Nuagaon,ES.OR.15 Kandhamal,revenue subdistrict,>0,K. Nuagaon,7496,Kandhamala,211,HAND CHECK,,ES.OR.15 Kandhamala,owner 2026-12-14: Nuagaon (Kandhamal) is checked by hand and never merged; both match LGD K. Nuagaon
+ES.OR.15.20,Odagaon,ES.OR.15 Kandhamal,revenue subdistrict,>0,Odagaon,3031,Nayagada,220,MOVE,,ES.OR.1E Nayagada (NEW),
+ES.OR.15.21,Sarankul,ES.OR.15 Kandhamal,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
