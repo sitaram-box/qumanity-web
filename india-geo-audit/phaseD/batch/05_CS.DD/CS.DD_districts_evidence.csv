@@ -1,0 +1,4 @@
+id,name,lgd_code,lgd_name,verdict,crosswalk_to,note
+CS.DD.1,Daman and Diu,,,RETIRE (no LGD district by name; check),CS.DD.2 Daman,Daman 27; Diu 4 (LGD villages of its tehsils)
+CS.DD.2,Daman,463,Daman,ADD,,proposed id (next free in master structure)
+CS.DD.3,Diu,464,Diu,ADD,,proposed id (next free in master structure)

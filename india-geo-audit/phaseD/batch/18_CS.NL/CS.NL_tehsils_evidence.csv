@@ -1,0 +1,144 @@
+tehsil_id,tehsil,our_district,kind,villages_in_master,lgd_subdistrict,lgd_code,lgd_district,lgd_villages,verdict,target,target_district,note
+CS.NL.1.1,Dimapur I,CS.NL.1 Nagaland,subdistrict+AC name,0,,,,,HAND CHECK,,,no LGD sub-district by name
+CS.NL.1.2,Dimapur II,CS.NL.1 Nagaland,assembly seat,0,,,,,RETIRE-SEAT,CS.NL.2.4 Dimapur Sadar,CS.NL.2 Dimapur,"AC's largest sub-district present in master: Dimapur Sadar (Dimapur, 16 AC villages)"
+CS.NL.1.3,Dimapur III,CS.NL.1 Nagaland,assembly seat,0,,,,,RETIRE-SEAT,CS.NL.2.3 Dhansiripar,CS.NL.4 Chumoukedima,"AC's largest sub-district present in master: Dhansiripar (Chumoukedima, 14 AC villages)"
+CS.NL.1.4,Ghaspani I,CS.NL.1 Nagaland,assembly seat,0,,,,,RETIRE-SEAT,CS.NL.2.1 Aquqhnaqua,CS.NL.A Niuland,"AC's largest sub-district present in master: Aquqhnaqua (Niuland, 39 AC villages)"
+CS.NL.1.5,Ghaspani II,CS.NL.1 Nagaland,assembly seat,0,,,,,RETIRE-SEAT,CS.NL.2.6 Medziphema,CS.NL.4 Chumoukedima,"AC's largest sub-district present in master: Medziphema (Chumoukedima, 32 AC villages)"
+CS.NL.1.6,Tening,CS.NL.1 Nagaland,subdistrict+AC name,>0,Tening,1856,Peren,24,MOVE,,CS.NL.C Peren (NEW),
+CS.NL.1.7,Peren,CS.NL.1 Nagaland,subdistrict+AC name,>0,Peren,1857,Peren,15,MOVE,,CS.NL.C Peren (NEW),
+CS.NL.1.8,Western Angami,CS.NL.1 Nagaland,assembly seat,0,,,,,RETIRE-SEAT,CS.NL.1.42 Sechu-Zubza,CS.NL.5 Kohima,"AC's largest sub-district present in master: Sechu-Zubza (Kohima, 14 AC villages)"
+CS.NL.1.9,Kohima Town,CS.NL.1 Nagaland,assembly seat,0,,,,,RETIRE-SEAT,CS.NL.1.41 Kohima Sadar,CS.NL.5 Kohima,"AC's largest sub-district present in master: Kohima Sadar (Kohima, 13 AC villages)"
+CS.NL.1.A,Northern Angami I,CS.NL.1 Nagaland,assembly seat,0,,,,,RETIRE-SEAT,CS.NL.1.41 Kohima Sadar,CS.NL.5 Kohima,"AC's largest sub-district present in master: Kohima Sadar (Kohima, 3 AC villages)"
+CS.NL.1.B,Northern Angami II,CS.NL.1 Nagaland,assembly seat,0,,,,,RETIRE-SEAT,CS.NL.1.3E Chiephobozou,CS.NL.5 Kohima,"AC's largest sub-district present in master: Chiephobozou (Kohima, 27 AC villages)"
+CS.NL.1.C,Tseminyu,CS.NL.1 Nagaland,subdistrict+AC name,>0,Tseminyu,1843,Tseminyu,36,MOVE,,CS.NL.F Tseminyu (NEW),
+CS.NL.1.D,Pughoboto,CS.NL.1 Nagaland,subdistrict+AC name,>0,Pughoboto,1775,Zunheboto,11,MOVE,,CS.NL.12 Zunheboto (NEW),
+CS.NL.1.E,Southern Angami I,CS.NL.1 Nagaland,assembly seat,0,,,,,RETIRE-SEAT,CS.NL.1.3D Botsa,CS.NL.5 Kohima,"AC's largest sub-district present in master: Botsa (Kohima, 7 AC villages)"
+CS.NL.1.F,Southern Angami II,CS.NL.1 Nagaland,assembly seat,0,,,,,RETIRE-SEAT,CS.NL.1.40 Kezocha,CS.NL.5 Kohima,"AC's largest sub-district present in master: Kezocha (Kohima, 6 AC villages)"
+CS.NL.1.10,Pfutsero,CS.NL.1 Nagaland,subdistrict+AC name,>0,Pfutsero,1809,Phek,9,MOVE,,CS.NL.D Phek (NEW),
+CS.NL.1.11,Chizami,CS.NL.1 Nagaland,subdistrict+AC name,>0,Chizami,1812,Phek,8,MOVE,,CS.NL.D Phek (NEW),
+CS.NL.1.12,Chozuba,CS.NL.1 Nagaland,revenue subdistrict,>0,Chozuba,1806,Phek,7,MOVE,,CS.NL.D Phek (NEW),
+CS.NL.1.13,Phek,CS.NL.1 Nagaland,subdistrict+AC name,0,Phek Sadar,1801,Phek,19,MOVE (empty: villages in Phase E),,CS.NL.D Phek (NEW),step 1 audit match: Phek = Phek Sadar
+CS.NL.1.14,Meluri,CS.NL.1 Nagaland,subdistrict+AC name,>0,Meluri,1803,Meluri,14,MOVE,,CS.NL.7 Meluri (NEW),
+CS.NL.1.15,Tuli,CS.NL.1 Nagaland,subdistrict+AC name,>0,Tuli,1760,Mokokchung,14,MOVE,,CS.NL.8 Mokokchung (NEW),
+CS.NL.1.16,Arkakong,CS.NL.1 Nagaland,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Changtongya (Mokokchung)=20; Chuchuyimlang (Mokokchung)=2
+CS.NL.1.17,Impur,CS.NL.1 Nagaland,assembly seat,>0,,,,,VILLAGE CHECK,CS.NL.1.47 Kubolong,CS.NL.8 Mokokchung,assembly seat WITH villages: where they belong decides (village check); AC: Kubolong (Mokokchung)=8
+CS.NL.1.18,Angetyongpang,CS.NL.1 Nagaland,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Chuchuyimlang (Mokokchung)=6; Ongpangkong (Mokokchung)=4
+CS.NL.1.19,Mongoya,CS.NL.1 Nagaland,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Ongpangkong (Mokokchung)=11
+CS.NL.1.1A,Aonglenden,CS.NL.1 Nagaland,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Ongpangkong (Mokokchung)=7; Ongpangkong (N) (Mokokchung)=1
+CS.NL.1.1B,Mokokchung Town,CS.NL.1 Nagaland,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Ongpangkong (Mokokchung)=5
+CS.NL.1.1C,Koridang,CS.NL.1 Nagaland,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Ongpangkong (Mokokchung)=11
+CS.NL.1.1D,Jangpetkong,CS.NL.1 Nagaland,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Mangkolemba (Mokokchung)=15; Alongkima (Mokokchung)=4
+CS.NL.1.1E,Alongtaki,CS.NL.1 Nagaland,assembly seat,>0,,,,,VILLAGE CHECK,CS.NL.1.48 Longchem,CS.NL.8 Mokokchung,assembly seat WITH villages: where they belong decides (village check); AC: Longchem (Mokokchung)=14; Merangmen (Mokokchung)=10; Mangkolemba (Mokokchung)=8
+CS.NL.1.1F,Akuluto,CS.NL.1 Nagaland,subdistrict+AC name,>0,Akuluto,1768,Zunheboto,11,MOVE,,CS.NL.12 Zunheboto (NEW),
+CS.NL.1.20,Atoizu,CS.NL.1 Nagaland,subdistrict+AC name,>0,Atoizu,1773,Zunheboto,13,MOVE,,CS.NL.12 Zunheboto (NEW),
+CS.NL.1.21,Suruhoto,CS.NL.1 Nagaland,"assembly seat, name = LGD sub-district",0,Suruhuto,1769,Zunheboto,20,MOVE (empty: villages in Phase E),,CS.NL.12 Zunheboto (NEW),LOOSE spelling match: Suruhoto ~ Suruhuto
+CS.NL.1.22,Aghunato,CS.NL.1 Nagaland,subdistrict+AC name,>0,Aghunato,1771,Zunheboto,18,MOVE,,CS.NL.12 Zunheboto (NEW),
+CS.NL.1.23,Zunheboto,CS.NL.1 Nagaland,subdistrict+AC name,0,Zunheboto Sadar,1772,Zunheboto,23,MOVE (empty: villages in Phase E),,CS.NL.12 Zunheboto (NEW),step 1 audit match: Zunheboto = Zunheboto Sadar
+CS.NL.1.24,Satakha,CS.NL.1 Nagaland,subdistrict+AC name,>0,Satakha,1777,Zunheboto,21,MOVE,,CS.NL.12 Zunheboto (NEW),
+CS.NL.1.25,Tyui,CS.NL.1 Nagaland,assembly seat,0,,,,,RETIRE-SEAT,CS.NL.1.71 Chukitong,CS.NL.11 Wokha,"AC's largest sub-district present in master: Chukitong (Wokha, 10 AC villages)"
+CS.NL.1.26,Wokha,CS.NL.1 Nagaland,subdistrict+AC name,0,Wokha Sadar,1789,Wokha,21,MOVE (empty: villages in Phase E),,CS.NL.11 Wokha (NEW),step 1 audit match: Wokha = Wokha Sadar
+CS.NL.1.27,Sanis,CS.NL.1 Nagaland,subdistrict+AC name,>0,Sanis,1785,Wokha,10,MOVE,,CS.NL.11 Wokha (NEW),
+CS.NL.1.28,Bhandari,CS.NL.1 Nagaland,subdistrict+AC name,>0,Bhandari,1782,Wokha,38,MOVE,,CS.NL.11 Wokha (NEW),
+CS.NL.1.29,Tizit,CS.NL.1 Nagaland,subdistrict+AC name,>0,Tizit,1745,Mon,23,MOVE,,CS.NL.9 Mon (NEW),
+CS.NL.1.2A,Wakching,CS.NL.1 Nagaland,subdistrict+AC name,>0,Wakching,1749,Mon,14,MOVE,,CS.NL.9 Mon (NEW),
+CS.NL.1.2B,Tapi,CS.NL.1 Nagaland,assembly seat,0,,,,,RETIRE-SEAT,CS.NL.1.4D Mon Sadar,CS.NL.9 Mon,"AC's largest sub-district present in master: Mon Sadar (Mon, 12 AC villages)"
+CS.NL.1.2C,Phomching,CS.NL.1 Nagaland,subdistrict+AC name,>0,Phomching,1752,Mon,12,MOVE,,CS.NL.9 Mon (NEW),
+CS.NL.1.2D,Tehok,CS.NL.1 Nagaland,assembly seat,0,,,,,RETIRE-SEAT,CS.NL.1.4A Chen,CS.NL.9 Mon,"AC's largest sub-district present in master: Chen (Mon, 12 AC villages)"
+CS.NL.1.2E,Mon Town,CS.NL.1 Nagaland,assembly seat,0,,,,,RETIRE-SEAT,CS.NL.1.4D Mon Sadar,CS.NL.9 Mon,"AC's largest sub-district present in master: Mon Sadar (Mon, 21 AC villages)"
+CS.NL.1.2F,Aboi,CS.NL.1 Nagaland,subdistrict+AC name,>0,Aboi,1750,Mon,14,MOVE,,CS.NL.9 Mon (NEW),
+CS.NL.1.30,Moka,CS.NL.1 Nagaland,assembly seat,0,,,,,RETIRE-SEAT,CS.NL.1.4F Mopong,CS.NL.9 Mon,"AC's largest sub-district present in master: Mopong (Mon, 8 AC villages)"
+CS.NL.1.31,Tamlu,CS.NL.1 Nagaland,subdistrict+AC name,>0,Tamlu,1830,Longleng,16,MOVE,,CS.NL.6 Longleng (NEW),
+CS.NL.1.32,Longleng,CS.NL.1 Nagaland,subdistrict+AC name,>0,Longleng,1833,Longleng,23,MOVE,,CS.NL.6 Longleng (NEW),
+CS.NL.1.33,Noksen,CS.NL.1 Nagaland,subdistrict+AC name,>0,Noksen,1814,Tuensang,20,MOVE,,CS.NL.10 Tuensang (NEW),
+CS.NL.1.34,Longkhim Chare,CS.NL.1 Nagaland,assembly seat,0,,,,,RETIRE-SEAT,CS.NL.1.64 Longkhim,CS.NL.10 Tuensang,"AC's largest sub-district present in master: Longkhim (Tuensang, 13 AC villages)"
+CS.NL.1.35,Tuensang Sadar I,CS.NL.1 Nagaland,subdistrict+AC name,0,,,,,HAND CHECK,,,no LGD sub-district by name
+CS.NL.1.36,Tuensang Sadar II,CS.NL.1 Nagaland,subdistrict+AC name,0,,,,,HAND CHECK,,,no LGD sub-district by name
+CS.NL.1.37,Tobu,CS.NL.1 Nagaland,subdistrict+AC name,>0,Tobu,1756,Mon,18,MOVE,,CS.NL.9 Mon (NEW),
+CS.NL.1.38,Noklak,CS.NL.1 Nagaland,subdistrict+AC name,>0,Noklak,1821,Noklak,20,MOVE,,CS.NL.B Noklak (NEW),
+CS.NL.1.39,Thonoknyu,CS.NL.1 Nagaland,subdistrict+AC name,>0,Thonoknyu,1829,Noklak,19,MOVE,,CS.NL.B Noklak (NEW),
+CS.NL.1.3A,Shamator-Chessore,CS.NL.1 Nagaland,assembly seat,0,,,,,RETIRE-SEAT,CS.NL.1.6A Shamator,CS.NL.E Shamator,"AC's largest sub-district present in master: Shamator (Shamator, 23 AC villages)"
+CS.NL.1.3B,Seyochung-Sitimi,CS.NL.1 Nagaland,assembly seat,0,,,,,RETIRE-SEAT,CS.NL.3.8 Sitimi,CS.NL.3 Kiphire,"AC's largest sub-district present in master: Sitimi (Kiphire, 18 AC villages)"
+CS.NL.1.3C,Pungro-Kiphire,CS.NL.1 Nagaland,assembly seat,0,,,,,RETIRE-SEAT,CS.NL.3.6 Pungro,CS.NL.3 Kiphire,"AC's largest sub-district present in master: Pungro (Kiphire, 39 AC villages)"
+CS.NL.1.3D,Botsa,CS.NL.1 Nagaland,revenue subdistrict,>0,Botsa,1846,Kohima,12,MOVE,,CS.NL.5 Kohima (NEW),
+CS.NL.1.3E,Chiephobozou,CS.NL.1 Nagaland,revenue subdistrict,>0,Chiephobozou,1845,Kohima,18,MOVE,,CS.NL.5 Kohima (NEW),
+CS.NL.1.3F,Jakhama,CS.NL.1 Nagaland,revenue subdistrict,>0,Jakhama,1848,Kohima,8,MOVE,,CS.NL.5 Kohima (NEW),
+CS.NL.1.40,Kezocha,CS.NL.1 Nagaland,revenue subdistrict,>0,Kezocha,1847,Kohima,8,MOVE,,CS.NL.5 Kohima (NEW),
+CS.NL.1.41,Kohima Sadar,CS.NL.1 Nagaland,revenue subdistrict,>0,Kohima Sadar,1849,Kohima,3,MOVE,,CS.NL.5 Kohima (NEW),
+CS.NL.1.42,Sechu Zubza,CS.NL.1 Nagaland,revenue subdistrict,>0,Sechu-Zubza,1850,Kohima,15,MOVE,,CS.NL.5 Kohima (NEW),
+CS.NL.1.43,Tsogin,CS.NL.1 Nagaland,revenue subdistrict,>0,Tsogin,1844,Tseminyu,6,MOVE,,CS.NL.F Tseminyu (NEW),
+CS.NL.1.44,Namsang,CS.NL.1 Nagaland,revenue subdistrict,>0,Namsang,1831,Longleng,6,MOVE,,CS.NL.6 Longleng (NEW),
+CS.NL.1.45,Sakshi,CS.NL.1 Nagaland,revenue subdistrict,>0,Sakshi,1834,Longleng,10,MOVE,,CS.NL.6 Longleng (NEW),
+CS.NL.1.46,Yongnyah,CS.NL.1 Nagaland,revenue subdistrict,>0,Yongnyah,1832,Longleng,14,MOVE,,CS.NL.6 Longleng (NEW),
+CS.NL.1.47,Kubolong,CS.NL.1 Nagaland,revenue subdistrict,>0,Kubolong,1763,Mokokchung,8,MOVE,,CS.NL.8 Mokokchung (NEW),
+CS.NL.1.48,Longchem,CS.NL.1 Nagaland,revenue subdistrict,>0,Longchem,1758,Mokokchung,14,MOVE,,CS.NL.8 Mokokchung (NEW),
+CS.NL.1.49,Angjangyang,CS.NL.1 Nagaland,revenue subdistrict,>0,Angjangyang,1754,Mon,9,MOVE,,CS.NL.9 Mon (NEW),
+CS.NL.1.4A,Chen,CS.NL.1 Nagaland,revenue subdistrict,>0,Chen,1753,Mon,14,MOVE,,CS.NL.9 Mon (NEW),
+CS.NL.1.4B,Hunta,CS.NL.1 Nagaland,revenue subdistrict,>0,Hunta,1746,Mon,7,MOVE,,CS.NL.9 Mon (NEW),
+CS.NL.1.4C,Longshen,CS.NL.1 Nagaland,revenue subdistrict,>0,Longshen,1751,Mon,4,MOVE,,CS.NL.9 Mon (NEW),
+CS.NL.1.4D,Mon Sadar,CS.NL.1 Nagaland,revenue subdistrict,>0,Mon Sadar,1748,Mon,24,MOVE,,CS.NL.9 Mon (NEW),
+CS.NL.1.4E,Monyakshu,CS.NL.1 Nagaland,revenue subdistrict,>0,Monyakshu,1757,Mon,11,MOVE,,CS.NL.9 Mon (NEW),
+CS.NL.1.4F,Mopong,CS.NL.1 Nagaland,revenue subdistrict,>0,Mopong,1755,Mon,8,MOVE,,CS.NL.9 Mon (NEW),
+CS.NL.1.50,Naginimora,CS.NL.1 Nagaland,revenue subdistrict,>0,Naginimora,1744,Mon,6,MOVE,,CS.NL.9 Mon (NEW),
+CS.NL.1.51,Shangnyu,CS.NL.1 Nagaland,revenue subdistrict,>0,Shangnyu,1747,Mon,4,MOVE,,CS.NL.9 Mon (NEW),
+CS.NL.1.52,Athibung,CS.NL.1 Nagaland,revenue subdistrict,>0,Athibung,1853,Peren,30,MOVE,,CS.NL.C Peren (NEW),
+CS.NL.1.53,Jalukie,CS.NL.1 Nagaland,revenue subdistrict,>0,Jalukie,1852,Peren,25,MOVE,,CS.NL.C Peren (NEW),
+CS.NL.1.54,Kebai Khelma,CS.NL.1 Nagaland,revenue subdistrict,>0,Kebai Khelma,1854,Peren,10,MOVE,,CS.NL.C Peren (NEW),
+CS.NL.1.55,Nsong,CS.NL.1 Nagaland,revenue subdistrict,>0,Nsong,1855,Peren,6,MOVE,,CS.NL.C Peren (NEW),
+CS.NL.1.56,Pedi,CS.NL.1 Nagaland,revenue subdistrict,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+CS.NL.1.57,Chetheba,CS.NL.1 Nagaland,revenue subdistrict,>0,Chetheba,1807,Phek,8,MOVE,,CS.NL.D Phek (NEW),
+CS.NL.1.58,Khezhakeno,CS.NL.1 Nagaland,revenue subdistrict,>0,Khezhakeno,1811,Phek,1,MOVE,,CS.NL.D Phek (NEW),
+CS.NL.1.59,Khuza,CS.NL.1 Nagaland,revenue subdistrict,>0,Khuza,1802,Phek,3,MOVE,,CS.NL.D Phek (NEW),
+CS.NL.1.5A,Phek Sadar,CS.NL.1 Nagaland,subdistrict+AC name,>0,Phek Sadar,1801,Phek,19,MERGE (twin),CS.NL.1.13,CS.NL.D Phek (NEW),
+CS.NL.1.5B,Phokhungri,CS.NL.1 Nagaland,revenue subdistrict,>0,Phokhungri,1805,Meluri,8,MOVE,,CS.NL.7 Meluri (NEW),
+CS.NL.1.5C,Phor,CS.NL.1 Nagaland,revenue subdistrict,>0,Phor,1804,Meluri,6,MOVE,,CS.NL.7 Meluri (NEW),
+CS.NL.1.5D,Razieba,CS.NL.1 Nagaland,revenue subdistrict,>0,Razieba,1813,Phek,3,MOVE,,CS.NL.D Phek (NEW),
+CS.NL.1.5E,Sakraba,CS.NL.1 Nagaland,revenue subdistrict,>0,Sakraba,1808,Phek,8,MOVE,,CS.NL.D Phek (NEW),
+CS.NL.1.5F,Sekruzu,CS.NL.1 Nagaland,revenue subdistrict,>0,Sekruzu,1800,Phek,15,MOVE,,CS.NL.D Phek (NEW),
+CS.NL.1.60,Zuketsa,CS.NL.1 Nagaland,revenue subdistrict,>0,Zuketsa,1810,Phek,5,MOVE,,CS.NL.D Phek (NEW),
+CS.NL.1.61,Chare,CS.NL.1 Nagaland,revenue subdistrict,>0,Chare,1815,Tuensang,11,MOVE,,CS.NL.10 Tuensang (NEW),
+CS.NL.1.62,Chessore,CS.NL.1 Nagaland,revenue subdistrict,>0,Chessore,1827,Shamator,16,MOVE,,CS.NL.E Shamator (NEW),
+CS.NL.1.63,Chingmei,CS.NL.1 Nagaland,revenue subdistrict,>0,Chingmei,1822,Tuensang,5,MOVE,,CS.NL.10 Tuensang (NEW),
+CS.NL.1.64,Longkhim,CS.NL.1 Nagaland,revenue subdistrict,>0,Longkhim,1816,Tuensang,13,MOVE,,CS.NL.10 Tuensang (NEW),
+CS.NL.1.65,Mangko,CS.NL.1 Nagaland,revenue subdistrict,>0,Mangko,1828,Shamator,4,MOVE,,CS.NL.E Shamator (NEW),
+CS.NL.1.66,Ngoungchung,CS.NL.1 Nagaland,revenue subdistrict,>0,Ngoungchung,1818,Tuensang,5,MOVE,,CS.NL.10 Tuensang (NEW),
+CS.NL.1.67,Nokhu,CS.NL.1 Nagaland,revenue subdistrict,>0,Nokhu,1823,Noklak,5,MOVE,,CS.NL.B Noklak (NEW),
+CS.NL.1.68,Panso,CS.NL.1 Nagaland,revenue subdistrict,>0,Panso,1824,Noklak,9,MOVE,,CS.NL.B Noklak (NEW),
+CS.NL.1.69,Sangsangnyu,CS.NL.1 Nagaland,revenue subdistrict,>0,Sangsangnyu,1819,Tuensang,12,MOVE,,CS.NL.10 Tuensang (NEW),
+CS.NL.1.6A,Shamator,CS.NL.1 Nagaland,revenue subdistrict,>0,Shamator,1825,Shamator,14,MOVE,,CS.NL.E Shamator (NEW),
+CS.NL.1.6B,Sotokur,CS.NL.1 Nagaland,revenue subdistrict,>0,Sotokur,1820,Shamator,3,MOVE,,CS.NL.E Shamator (NEW),
+CS.NL.1.6C,Tsurungto,CS.NL.1 Nagaland,revenue subdistrict,>0,Tsurungto,1826,Shamator,8,MOVE,,CS.NL.E Shamator (NEW),
+CS.NL.1.6D,Tuensang Sadar,CS.NL.1 Nagaland,subdistrict+AC name,>0,Tuensang Sadar,1817,Tuensang,9,MOVE,,CS.NL.10 Tuensang (NEW),
+CS.NL.1.6E,Aitepyong,CS.NL.1 Nagaland,revenue subdistrict,>0,Aitepyong,1781,Wokha,8,MOVE,,CS.NL.11 Wokha (NEW),
+CS.NL.1.6F,Baghty,CS.NL.1 Nagaland,revenue subdistrict,>0,Baghty,1783,Wokha,3,MOVE,,CS.NL.11 Wokha (NEW),
+CS.NL.1.70,Changpang,CS.NL.1 Nagaland,revenue subdistrict,>0,Changpang,1780,Wokha,21,MOVE,,CS.NL.11 Wokha (NEW),
+CS.NL.1.71,Chukitong,CS.NL.1 Nagaland,revenue subdistrict,>0,Chukitong,1791,Wokha,10,MOVE,,CS.NL.11 Wokha (NEW),
+CS.NL.1.72,Englan,CS.NL.1 Nagaland,revenue subdistrict,>0,Englan,1790,Wokha,9,MOVE,,CS.NL.11 Wokha (NEW),
+CS.NL.1.73,Lotsu,CS.NL.1 Nagaland,revenue subdistrict,>0,Lotsu,1786,Wokha,6,MOVE,,CS.NL.11 Wokha (NEW),
+CS.NL.1.74,Ralan,CS.NL.1 Nagaland,revenue subdistrict,>0,Ralan,1787,Wokha,17,MOVE,,CS.NL.11 Wokha (NEW),
+CS.NL.1.75,Sungro,CS.NL.1 Nagaland,revenue subdistrict,>0,Sungro,1784,Wokha,10,MOVE,,CS.NL.11 Wokha (NEW),
+CS.NL.1.76,Wokha Sadar,CS.NL.1 Nagaland,subdistrict+AC name,>0,Wokha Sadar,1789,Wokha,21,MERGE (twin),CS.NL.1.26,CS.NL.11 Wokha (NEW),
+CS.NL.1.77,Wozhuro,CS.NL.1 Nagaland,revenue subdistrict,>0,Wozhuro,1788,Wokha,13,MOVE,,CS.NL.11 Wokha (NEW),
+CS.NL.1.78,Akuhaito,CS.NL.1 Nagaland,revenue subdistrict,>0,Akuhaito,1774,Zunheboto,6,MOVE,,CS.NL.12 Zunheboto (NEW),
+CS.NL.1.79,Asuto,CS.NL.1 Nagaland,revenue subdistrict,>0,Asuto,1770,Zunheboto,19,MOVE,,CS.NL.12 Zunheboto (NEW),
+CS.NL.1.7A,Ghathashi,CS.NL.1 Nagaland,revenue subdistrict,>0,Ghathashi,1776,Zunheboto,15,MOVE,,CS.NL.12 Zunheboto (NEW),
+CS.NL.1.7B,Saptiqa,CS.NL.1 Nagaland,revenue subdistrict,>0,Saptiqa,1778,Zunheboto,2,MOVE,,CS.NL.12 Zunheboto (NEW),
+CS.NL.1.7C,Satoi,CS.NL.1 Nagaland,revenue subdistrict,>0,Satoi,1779,Zunheboto,11,MOVE,,CS.NL.12 Zunheboto (NEW),
+CS.NL.1.7D,Suruhuto,CS.NL.1 Nagaland,revenue subdistrict,>0,Suruhuto,1769,Zunheboto,20,MERGE (twin),CS.NL.1.21,CS.NL.12 Zunheboto (NEW),
+CS.NL.1.7E,V K,CS.NL.1 Nagaland,revenue subdistrict,>0,V.K.,1767,Zunheboto,8,MOVE,,CS.NL.12 Zunheboto (NEW),
+CS.NL.1.7F,Zunheboto Sadar,CS.NL.1 Nagaland,subdistrict+AC name,>0,Zunheboto Sadar,1772,Zunheboto,23,MERGE (twin),CS.NL.1.23,CS.NL.12 Zunheboto (NEW),
+CS.NL.2.1,Aquqhnaqua,CS.NL.2 Dimapur,revenue subdistrict,>0,Aquqhnaqua,1793,Niuland,39,MOVE,,CS.NL.A Niuland (NEW),
+CS.NL.2.2,Chumukedima,CS.NL.2 Dimapur,revenue subdistrict,>0,Chumukedima,1797,Chumoukedima,30,MOVE,,CS.NL.4 Chumoukedima (NEW),
+CS.NL.2.3,Dhansiripar,CS.NL.2 Dimapur,revenue subdistrict,>0,Dhansiripar,1798,Chumoukedima,30,MOVE,,CS.NL.4 Chumoukedima (NEW),
+CS.NL.2.4,Dimapur Sadar,CS.NL.2 Dimapur,subdistrict+AC name,>0,Dimapur Sadar,1796,Dimapur,33,KEEP,,CS.NL.2 Dimapur,
+CS.NL.2.5,Kuhoboto,CS.NL.2 Dimapur,revenue subdistrict,>0,Kuhoboto,1794,Niuland,28,MOVE,,CS.NL.A Niuland (NEW),
+CS.NL.2.6,Medziphema,CS.NL.2 Dimapur,revenue subdistrict,>0,Medziphema,1799,Chumoukedima,29,MOVE,,CS.NL.4 Chumoukedima (NEW),
+CS.NL.2.7,Nihokhu,CS.NL.2 Dimapur,revenue subdistrict,>0,Nihokhu,1795,Niuland,10,MOVE,,CS.NL.A Niuland (NEW),
+CS.NL.2.8,Niuland,CS.NL.2 Dimapur,revenue subdistrict,>0,Niuland,1792,Niuland,37,MOVE,,CS.NL.A Niuland (NEW),
+CS.NL.3.1,Amahator,CS.NL.3 Kiphire,revenue subdistrict,>0,Amahator,1836,Kiphire,8,KEEP,,CS.NL.3 Kiphire,
+CS.NL.3.2,Khongsa,CS.NL.3 Kiphire,revenue subdistrict,>0,Khongsa,1842,Kiphire,13,KEEP,,CS.NL.3 Kiphire,
+CS.NL.3.3,Kiphire Sadar,CS.NL.3 Kiphire,revenue subdistrict,>0,Kiphire Sadar,1837,Kiphire,11,KEEP,,CS.NL.3 Kiphire,
+CS.NL.3.4,Kiusam,CS.NL.3 Kiphire,revenue subdistrict,>0,Kiusam,1838,Kiphire,7,KEEP,,CS.NL.3 Kiphire,
+CS.NL.3.5,Longmatra,CS.NL.3 Kiphire,revenue subdistrict,>0,Longmatra,1840,Kiphire,12,KEEP,,CS.NL.3 Kiphire,
+CS.NL.3.6,Pungro,CS.NL.3 Kiphire,revenue subdistrict,>0,Pungro,1841,Kiphire,33,KEEP,,CS.NL.3 Kiphire,
+CS.NL.3.7,Seyochung,CS.NL.3 Kiphire,revenue subdistrict,>0,Seyochung,1835,Kiphire,8,KEEP,,CS.NL.3 Kiphire,
+CS.NL.3.8,Sitimi,CS.NL.3 Kiphire,revenue subdistrict,>0,Sitimi,1839,Kiphire,18,KEEP,,CS.NL.3 Kiphire,

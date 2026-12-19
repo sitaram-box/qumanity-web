@@ -1,0 +1,229 @@
+tehsil_id,tehsil,our_district,kind,villages_in_master,lgd_subdistrict,lgd_code,lgd_district,lgd_villages,verdict,target,target_district,note
+ES.JH.1.1,Rajmahal,ES.JH.1 Rajmahal,subdistrict+AC name,>0,Rajmahal,2569,Sahebganj,147,MOVE,,ES.JH.19 Sahebganj (NEW),
+ES.JH.1.2,Borio,ES.JH.1 Rajmahal,subdistrict+AC name,>0,Borio,2566,Sahebganj,344,MOVE,,ES.JH.19 Sahebganj (NEW),
+ES.JH.1.3,Barhait,ES.JH.1 Rajmahal,subdistrict+AC name,>0,Barhait,2567,Sahebganj,276,MOVE,,ES.JH.19 Sahebganj (NEW),
+ES.JH.1.4,Litipara,ES.JH.1 Rajmahal,subdistrict+AC name,>0,Litipara,2573,Pakur,304,MOVE,,ES.JH.17 Pakur (NEW),
+ES.JH.1.5,Pakur,ES.JH.1 Rajmahal,subdistrict+AC name,>0,,,,,VILLAGE CHECK,,,"AMBIGUOUS: Pakaur (Pakur, 189 villages) / Pakuria (Pakur, 156 villages)"
+ES.JH.1.6,Maheshpur,ES.JH.1 Rajmahal,subdistrict+AC name,>0,Maheshpur,2577,Pakur,345,MOVE,,ES.JH.17 Pakur (NEW),
+ES.JH.1.7,Barharwa,ES.JH.1 Rajmahal,revenue subdistrict,>0,Barharwa,2572,Sahebganj,241,MOVE,,ES.JH.19 Sahebganj (NEW),
+ES.JH.1.8,Mandro,ES.JH.1 Rajmahal,revenue subdistrict,>0,Mandro,2565,Sahebganj,228,MOVE,,ES.JH.19 Sahebganj (NEW),
+ES.JH.1.9,Pathna,ES.JH.1 Rajmahal,revenue subdistrict,>0,Pathna,2571,Sahebganj,150,MOVE,,ES.JH.19 Sahebganj (NEW),
+ES.JH.1.A,Sahibganj,ES.JH.1 Rajmahal,revenue subdistrict,>0,Sahibganj,2564,Sahebganj,32,MOVE,,ES.JH.19 Sahebganj (NEW),
+ES.JH.1.B,Taljhari,ES.JH.1 Rajmahal,revenue subdistrict,>0,Taljhari,2568,Sahebganj,273,MOVE,,ES.JH.19 Sahebganj (NEW),
+ES.JH.1.C,Udhwa,ES.JH.1 Rajmahal,revenue subdistrict,>0,Udhwa,2570,Sahebganj,129,MOVE,,ES.JH.19 Sahebganj (NEW),
+ES.JH.2.1,Sikaripara,ES.JH.2 Dumka,subdistrict+AC name,>0,Shikaripara,2671,Dumka,261,KEEP,,ES.JH.2 Dumka,LOOSE spelling match: Sikaripara ~ Shikaripara
+ES.JH.2.2,Nala,ES.JH.2 Dumka,subdistrict+AC name,>0,Nala,2679,Jamtara,275,MOVE,,ES.JH.14 Jamtara (NEW),
+ES.JH.2.3,Jamtara,ES.JH.2 Dumka,subdistrict+AC name,>0,Jamtara,2678,Jamtara,143,MOVE,,ES.JH.14 Jamtara (NEW),
+ES.JH.2.4,Dumka,ES.JH.2 Dumka,subdistrict+AC name,>0,Dumka,2673,Dumka,276,KEEP,,ES.JH.2 Dumka,
+ES.JH.2.5,Jama,ES.JH.2 Dumka,subdistrict+AC name,>0,Jama,2674,Dumka,320,KEEP,,ES.JH.2 Dumka,
+ES.JH.2.6,Sarath,ES.JH.2 Dumka,subdistrict+AC name,>0,Sarath,2553,Deoghar,390,MOVE,,ES.JH.10 Deoghar (NEW),
+ES.JH.2.7,GopikandarNoamundi,ES.JH.2 Dumka,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.JH.2.8,KathikundTonto,ES.JH.2 Dumka,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.JH.2.9,MasaliaBaharagora,ES.JH.2 Dumka,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.JH.2.A,RamgarhBoram,ES.JH.2 Dumka,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.JH.2.B,RanishwarChakulia,ES.JH.2 Dumka,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.JH.2.C,SaraiyahatDhalbhumgarh,ES.JH.2 Dumka,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.JH.2.D,Fatehpur,ES.JH.2 Dumka,revenue subdistrict,>0,Fatehpur,2680,Jamtara,185,MOVE,,ES.JH.14 Jamtara (NEW),
+ES.JH.2.E,Karma Tanr Vidyasagar,ES.JH.2 Dumka,revenue subdistrict,>0,Karma Tanr Vidyasagar*,2677,Jamtara,155,MOVE,,ES.JH.14 Jamtara (NEW),
+ES.JH.2.F,Kundhit,ES.JH.2 Dumka,revenue subdistrict,>0,Kundhit,2681,Jamtara,180,MOVE,,ES.JH.14 Jamtara (NEW),
+ES.JH.2.10,Narayanpur,ES.JH.2 Dumka,revenue subdistrict,>0,Narayanpur,2676,Jamtara,265,MOVE,,ES.JH.14 Jamtara (NEW),
+ES.JH.3.1,Jarmundi,ES.JH.3 Godda,subdistrict+AC name,>0,Jarmundi,2667,Dumka,512,MOVE,,ES.JH.2 Dumka,
+ES.JH.3.2,Madhupur,ES.JH.3 Godda,subdistrict+AC name,>0,Madhupur,2550,Deoghar,221,MOVE,,ES.JH.10 Deoghar (NEW),
+ES.JH.3.3,Deoghar,ES.JH.3 Godda,subdistrict+AC name,>0,Deoghar,2545,Deoghar,313,MOVE,,ES.JH.10 Deoghar (NEW),
+ES.JH.3.4,Poreyahat,ES.JH.3 Godda,subdistrict+AC name,>0,Poreyahat,2562,Godda,211,KEEP,,ES.JH.3 Godda,
+ES.JH.3.5,Godda,ES.JH.3 Godda,subdistrict+AC name,>0,Godda,2561,Godda,253,KEEP,,ES.JH.3 Godda,
+ES.JH.3.6,Mahagama,ES.JH.3 Godda,subdistrict+AC name,>0,Mahagama,2558,Godda,351,KEEP,,ES.JH.3 Godda,
+ES.JH.3.7,DevipurPatan,ES.JH.3 Godda,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.JH.3.8,KaronPipra,ES.JH.3 Godda,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.JH.3.9,Margo MundaTarhasi,ES.JH.3 Godda,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.JH.3.A,MohanpurUntari Road,ES.JH.3 Godda,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.JH.3.B,PalojoriAnandpur,ES.JH.3 Godda,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.JH.3.C,SarwanChaibasa,ES.JH.3 Godda,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.JH.3.D,Sona Rai TharhiChakradharpur,ES.JH.3 Godda,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.JH.3.E,Bashant RaiBorio,ES.JH.3 Godda,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.JH.3.F,BoarijorMandro,ES.JH.3 Godda,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.JH.3.10,MehermaSahibganj,ES.JH.3 Godda,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.JH.3.11,PathargamaTaljhari,ES.JH.3 Godda,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.JH.3.12,SundarpahariAdityapur,ES.JH.3 Godda,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.JH.3.13,ThakurgangtiChandil,ES.JH.3 Godda,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.JH.4.1,Kodarma,ES.JH.4 Kodarma,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Domchanch (Koderma)=160; Satgawan (Koderma)=145; Koderma (Koderma)=126
+ES.JH.4.2,Barkatha,ES.JH.4 Kodarma,subdistrict+AC name,>0,Barkatha,2650,Hazaribagh,83,MOVE,,ES.JH.C Hazaribagh,
+ES.JH.4.3,Dhanwar,ES.JH.4 Kodarma,subdistrict+AC name,>0,Dhanwar,2535,Giridih,304,MOVE,,ES.JH.5 Giridih,
+ES.JH.4.4,Bagodar,ES.JH.4 Kodarma,subdistrict+AC name,>0,Bagodar,2541,Giridih,76,MOVE,,ES.JH.5 Giridih,
+ES.JH.4.5,Jamua,ES.JH.4 Kodarma,subdistrict+AC name,>0,Jamua,2536,Giridih,315,MOVE,,ES.JH.5 Giridih,
+ES.JH.4.6,Gandey,ES.JH.4 Kodarma,subdistrict+AC name,>0,Gandey,2538,Giridih,275,MOVE,,ES.JH.5 Giridih,
+ES.JH.4.7,BengabadLapung,ES.JH.4 Kodarma,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.JH.4.8,BirniMandar,ES.JH.4 Kodarma,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.JH.4.9,DeoriNagri,ES.JH.4 Kodarma,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.JH.4.A,GawanRatu,ES.JH.4 Kodarma,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.JH.4.B,PirtanrTamar I,ES.JH.4 Kodarma,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.JH.4.C,SariyaBarhait,ES.JH.4 Kodarma,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.JH.4.D,TisriBarharwa,ES.JH.4 Kodarma,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.JH.5.1,Giridih,ES.JH.5 Giridih,subdistrict+AC name,>0,Giridih,2539,Giridih,228,KEEP,,ES.JH.5 Giridih,
+ES.JH.5.2,Dumri,ES.JH.5 Giridih,subdistrict+AC name,>0,Dumri,2543,Giridih,195,KEEP,,ES.JH.5 Giridih,
+ES.JH.5.3,Gomia,ES.JH.5 Giridih,subdistrict+AC name,>0,Gomia,2591,Bokaro,142,MOVE,,ES.JH.F Bokaro (NEW),
+ES.JH.5.4,Bermo,ES.JH.5 Giridih,subdistrict+AC name,>0,Bermo,2590,Bokaro,21,MOVE,,ES.JH.F Bokaro (NEW),
+ES.JH.5.5,Tundi,ES.JH.5 Giridih,subdistrict+AC name,>0,Tundi,2579,Dhanbad,211,MOVE,,ES.JH.6 Dhanbad,
+ES.JH.5.6,Baghmara,ES.JH.5 Giridih,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Baghmara-Cum-Katras (Dhanbad)=216
+ES.JH.5.7,ChandrapuraHiranpur,ES.JH.5 Giridih,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.JH.5.8,ChasLitipara,ES.JH.5 Giridih,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.JH.5.9,JaridihPakaur,ES.JH.5 Giridih,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.JH.5.A,KasmarPakuria,ES.JH.5 Giridih,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.JH.5.B,NawadihBishrampur,ES.JH.5 Giridih,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.JH.5.C,PeterwarChainpur,ES.JH.5 Giridih,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.JH.5.D,BaliapurGudri,ES.JH.5 Giridih,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.JH.5.E,GobindpurJagannathpur,ES.JH.5 Giridih,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.JH.5.F,Purbi TundiKumardungi,ES.JH.5 Giridih,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.JH.5.10,TopchanchiMajhgaon,ES.JH.5 Giridih,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.JH.6.1,Bokaro,ES.JH.6 Dhanbad,assembly seat,0,,,,,RETIRE-SEAT (target needs hand check),,,Chas (Bokaro)=125
+ES.JH.6.2,Chandankiyari,ES.JH.6 Dhanbad,subdistrict+AC name,>0,Chandankiyari,2596,Bokaro,129,MOVE,,ES.JH.F Bokaro (NEW),
+ES.JH.6.3,Sindri,ES.JH.6 Dhanbad,assembly seat,>0,,,,,VILLAGE CHECK,ES.JH.8.16 Gobindpur,ES.JH.6 Dhanbad,assembly seat WITH villages: where they belong decides (village check); AC: Gobindpur (Dhanbad)=224; Baliapur (Dhanbad)=69; Dhanbad-Cum-Kenduadih-Cum-Jagata (Dhanbad)=3
+ES.JH.6.4,Nirsa,ES.JH.6 Dhanbad,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Nirsa-Cum-Chirkunda (Dhanbad)=151; Kariasol (Dhanbad)=97; Egarkund (Dhanbad)=38
+ES.JH.6.5,Dhanbad,ES.JH.6 Dhanbad,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Dhanbad-Cum-Kenduadih-Cum-Jagata (Dhanbad)=86; Jharia-Cum-Jorapokhar-Cum-Sindri (Dhanbad)=55
+ES.JH.6.6,Jharia,ES.JH.6 Dhanbad,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: no AC data
+ES.JH.7.1,Baharagora,ES.JH.7 Jamshedpur,subdistrict+AC name,>0,Baharagora,2614,East Singhbum,451,MOVE,,ES.JH.11 East Singhbum (NEW),
+ES.JH.7.2,Ghatsila,ES.JH.7 Jamshedpur,subdistrict+AC name,>0,Ghatshila,2607,East Singhbum,166,MOVE,,ES.JH.11 East Singhbum (NEW),LOOSE spelling match: Ghatsila ~ Ghatshila
+ES.JH.7.3,Potka,ES.JH.7 Jamshedpur,subdistrict+AC name,>0,Potka,2608,East Singhbum,293,MOVE,,ES.JH.11 East Singhbum (NEW),
+ES.JH.7.4,Jugsalai,ES.JH.7 Jamshedpur,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.JH.7.5,Jamshedpur East,ES.JH.7 Jamshedpur,assembly seat,0,,,,,RETIRE-SEAT (target needs hand check),,,Golmuri-Cum-Jugsalai (East Singhbum)=123
+ES.JH.7.6,Jamshedpur West,ES.JH.7 Jamshedpur,assembly seat,0,,,,,RETIRE-SEAT (target needs hand check),,,Golmuri-Cum-Jugsalai (East Singhbum)=16
+ES.JH.7.7,Boram,ES.JH.7 Jamshedpur,revenue subdistrict,>0,Boram,2605,East Singhbum,73,MOVE,,ES.JH.11 East Singhbum (NEW),
+ES.JH.7.8,Chakulia,ES.JH.7 Jamshedpur,revenue subdistrict,>0,Chakulia,2613,East Singhbum,269,MOVE,,ES.JH.11 East Singhbum (NEW),
+ES.JH.7.9,Dhalbhumgarh,ES.JH.7 Jamshedpur,revenue subdistrict,>0,Dhalbhumgarh,2611,East Singhbum,109,MOVE,,ES.JH.11 East Singhbum (NEW),
+ES.JH.7.A,Dumaria,ES.JH.7 Jamshedpur,revenue subdistrict,>0,Dumaria,2610,East Singhbum,90,MOVE,,ES.JH.11 East Singhbum (NEW),
+ES.JH.7.B,Gurbandha,ES.JH.7 Jamshedpur,revenue subdistrict,>0,Gurbandha,2612,East Singhbum,93,MOVE,,ES.JH.11 East Singhbum (NEW),
+ES.JH.7.C,Musabani,ES.JH.7 Jamshedpur,revenue subdistrict,>0,Musabani,2609,East Singhbum,52,MOVE,,ES.JH.11 East Singhbum (NEW),
+ES.JH.7.D,Patamda,ES.JH.7 Jamshedpur,revenue subdistrict,>0,Patamda,2604,East Singhbum,89,MOVE,,ES.JH.11 East Singhbum (NEW),
+ES.JH.8.1,Seraikella,ES.JH.8 Singhbhum,"assembly seat, name = LGD sub-district",>0,Saraikela,2753,Saraikela Kharsawan,176,MOVE,,ES.JH.1A Saraikela Kharsawan (NEW),LOOSE spelling match: Seraikella ~ Saraikela
+ES.JH.8.2,Chaibasa,ES.JH.8 Singhbhum,subdistrict+AC name,>0,Chaibasa,2739,West Singhbhum,101,MOVE,,ES.JH.1C West Singhbhum (NEW),
+ES.JH.8.3,Majhgaon,ES.JH.8 Singhbhum,subdistrict+AC name,>0,Majhgaon,2745,West Singhbhum,88,MOVE,,ES.JH.1C West Singhbhum (NEW),
+ES.JH.8.4,Jaganathpur,ES.JH.8 Singhbhum,subdistrict+AC name,>0,Jagannathpur,2743,West Singhbhum,89,MOVE,,ES.JH.1C West Singhbhum (NEW),LOOSE spelling match: Jaganathpur ~ Jagannathpur
+ES.JH.8.5,Manoharpur,ES.JH.8 Singhbhum,subdistrict+AC name,>0,Manoharpur,2735,West Singhbhum,101,MOVE,,ES.JH.1C West Singhbhum (NEW),
+ES.JH.8.6,Chakradharpur,ES.JH.8 Singhbhum,subdistrict+AC name,>0,Chakradharpur,2731,West Singhbhum,181,MOVE,,ES.JH.1C West Singhbhum (NEW),
+ES.JH.8.7,Anandpur,ES.JH.8 Singhbhum,revenue subdistrict,>0,Anandpur,2734,West Singhbhum,87,MOVE,,ES.JH.1C West Singhbhum (NEW),
+ES.JH.8.8,Bandgaon,ES.JH.8 Singhbhum,revenue subdistrict,>0,Bandgaon,2730,West Singhbhum,216,MOVE,,ES.JH.1C West Singhbhum (NEW),
+ES.JH.8.9,Goilkera,ES.JH.8 Singhbhum,revenue subdistrict,>0,Goilkera,2733,West Singhbhum,114,MOVE,,ES.JH.1C West Singhbhum (NEW),
+ES.JH.8.A,Gudri,ES.JH.8 Singhbhum,revenue subdistrict,>0,Gudri,2729,West Singhbhum,81,MOVE,,ES.JH.1C West Singhbhum (NEW),
+ES.JH.8.B,Hat Gamharia,ES.JH.8 Singhbhum,revenue subdistrict,>0,Hat Gamharia,2738,West Singhbhum,54,MOVE,,ES.JH.1C West Singhbhum (NEW),
+ES.JH.8.C,Jhinkpani,ES.JH.8 Singhbhum,revenue subdistrict,>0,Jhinkpani,2742,West Singhbhum,29,MOVE,,ES.JH.1C West Singhbhum (NEW),
+ES.JH.8.D,Khuntpani,ES.JH.8 Singhbhum,revenue subdistrict,>0,Khuntpani,2732,West Singhbhum,91,MOVE,,ES.JH.1C West Singhbhum (NEW),
+ES.JH.8.E,Kumardungi,ES.JH.8 Singhbhum,revenue subdistrict,>0,Kumardungi,2744,West Singhbhum,60,MOVE,,ES.JH.1C West Singhbhum (NEW),
+ES.JH.8.F,Manjhari,ES.JH.8 Singhbhum,revenue subdistrict,>0,Manjhari,2741,West Singhbhum,64,MOVE,,ES.JH.1C West Singhbhum (NEW),
+ES.JH.8.10,Noamundi,ES.JH.8 Singhbhum,revenue subdistrict,>0,Noamundi,2736,West Singhbhum,71,MOVE,,ES.JH.1C West Singhbhum (NEW),
+ES.JH.8.11,Sonua,ES.JH.8 Singhbhum,revenue subdistrict,>0,Sonua,2728,West Singhbhum,107,MOVE,,ES.JH.1C West Singhbhum (NEW),
+ES.JH.8.12,Tantnagar,ES.JH.8 Singhbhum,revenue subdistrict,>0,Tantnagar,2740,West Singhbhum,76,MOVE,,ES.JH.1C West Singhbhum (NEW),
+ES.JH.8.13,Tonto,ES.JH.8 Singhbhum,revenue subdistrict,>0,Tonto,2737,West Singhbhum,75,MOVE,,ES.JH.1C West Singhbhum (NEW),
+ES.JH.8.14,Adityapur,ES.JH.8 Singhbhum,revenue subdistrict,>0,Adityapur(Gamharia),2752,Saraikela Kharsawan,205,MOVE,,ES.JH.1A Saraikela Kharsawan (NEW),step 1 audit match: Adityapur = Adityapur(Gamharia)
+ES.JH.8.15,Chandil,ES.JH.8 Singhbhum,revenue subdistrict,>0,Chandil,2748,Saraikela Kharsawan,108,MOVE,,ES.JH.1A Saraikela Kharsawan (NEW),
+ES.JH.8.16,Gobindpur,ES.JH.8 Singhbhum,revenue subdistrict,>0,Gobindpur,2583,Dhanbad,224,MOVE,,ES.JH.6 Dhanbad,
+ES.JH.8.17,Kuchai,ES.JH.8 Singhbhum,revenue subdistrict,>0,Kuchai,2746,Saraikela Kharsawan,100,MOVE,,ES.JH.1A Saraikela Kharsawan (NEW),
+ES.JH.8.18,Kukru,ES.JH.8 Singhbhum,revenue subdistrict,>0,Kukru,2750,Saraikela Kharsawan,46,MOVE,,ES.JH.1A Saraikela Kharsawan (NEW),
+ES.JH.8.19,Nimdih,ES.JH.8 Singhbhum,revenue subdistrict,>0,Nimdih,2751,Saraikela Kharsawan,65,MOVE,,ES.JH.1A Saraikela Kharsawan (NEW),
+ES.JH.9.1,Kharsawan,ES.JH.9 Khunti,subdistrict+AC name,>0,Kharsawan,2747,Saraikela Kharsawan,134,MOVE,,ES.JH.1A Saraikela Kharsawan (NEW),
+ES.JH.9.2,Tamar,ES.JH.9 Khunti,subdistrict+AC name,>0,,,,,VILLAGE CHECK,,ES.JH.A Ranchi,SPLIT BLOCK: LGD has Tamar I (129 villages) in Ranchi; our one tehsil covers them
+ES.JH.9.3,Torpa,ES.JH.9 Khunti,subdistrict+AC name,>0,Torpa,2701,Khunti,95,KEEP,,ES.JH.9 Khunti,
+ES.JH.9.4,Khunti,ES.JH.9 Khunti,subdistrict+AC name,>0,Khunti,2704,Khunti,148,KEEP,,ES.JH.9 Khunti,
+ES.JH.9.5,Simdega,ES.JH.9 Khunti,subdistrict+AC name,>0,Simdega,2718,Simdega,61,MOVE,,ES.JH.1B Simdega (NEW),
+ES.JH.9.6,Kolebira,ES.JH.9 Khunti,subdistrict+AC name,>0,Kolebira,2724,Simdega,53,MOVE,,ES.JH.1B Simdega (NEW),
+ES.JH.9.7,Bano,ES.JH.9 Khunti,revenue subdistrict,>0,Bano,2727,Simdega,93,MOVE,,ES.JH.1B Simdega (NEW),
+ES.JH.9.8,Bansjor,ES.JH.9 Khunti,revenue subdistrict,>0,Bansjor,2726,Simdega,19,MOVE,,ES.JH.1B Simdega (NEW),
+ES.JH.9.9,Bolba,ES.JH.9 Khunti,revenue subdistrict,>0,Bolba,2722,Simdega,26,MOVE,,ES.JH.1B Simdega (NEW),
+ES.JH.9.A,Jaldega,ES.JH.9 Khunti,revenue subdistrict,>0,Jaldega,2725,Simdega,60,MOVE,,ES.JH.1B Simdega (NEW),
+ES.JH.9.B,Kersai,ES.JH.9 Khunti,revenue subdistrict,>0,Kersai,2721,Simdega,21,MOVE,,ES.JH.1B Simdega (NEW),
+ES.JH.9.C,Kurdeg,ES.JH.9 Khunti,revenue subdistrict,>0,Kurdeg,2720,Simdega,25,MOVE,,ES.JH.1B Simdega (NEW),
+ES.JH.9.D,Pakar Tanr,ES.JH.9 Khunti,revenue subdistrict,>0,Pakar Tanr,2719,Simdega,31,MOVE,,ES.JH.1B Simdega (NEW),
+ES.JH.9.E,Thethaitangar,ES.JH.9 Khunti,revenue subdistrict,>0,Thethaitangar,2723,Simdega,61,MOVE,,ES.JH.1B Simdega (NEW),
+ES.JH.A.1,Ichagarh,ES.JH.A Ranchi,subdistrict+AC name,>0,Ichagarh,2749,Saraikela Kharsawan,111,MOVE,,ES.JH.1A Saraikela Kharsawan (NEW),
+ES.JH.A.2,Silli,ES.JH.A Ranchi,subdistrict+AC name,>0,Silli,2688,Ranchi,98,KEEP,,ES.JH.A Ranchi,
+ES.JH.A.3,Khijri,ES.JH.A Ranchi,assembly seat,0,,,,,RETIRE-SEAT,ES.JH.A.10 Namkum,ES.JH.A Ranchi,"AC's largest sub-district present in master: Namkum (Ranchi, 93 AC villages)"
+ES.JH.A.4,Ranchi,ES.JH.A Ranchi,assembly seat,0,,,,,RETIRE-SEAT,ES.JH.A.6 Kanke,ES.JH.A Ranchi,"AC's largest sub-district present in master: Kanke (Ranchi, 54 AC villages)"
+ES.JH.A.5,Hatia,ES.JH.A Ranchi,assembly seat,0,,,,,RETIRE-SEAT,ES.JH.A.13 Ratu,ES.JH.A Ranchi,"AC's largest sub-district present in master: Ratu (Ranchi, 55 AC villages)"
+ES.JH.A.6,Kanke,ES.JH.A Ranchi,subdistrict+AC name,>0,Kanke,2684,Ranchi,91,KEEP,,ES.JH.A Ranchi,
+ES.JH.A.7,Angara,ES.JH.A Ranchi,revenue subdistrict,>0,Angara,2686,Ranchi,83,KEEP,,ES.JH.A Ranchi,
+ES.JH.A.8,Bero,ES.JH.A Ranchi,revenue subdistrict,>0,Bero,2695,Ranchi,84,KEEP,,ES.JH.A Ranchi,
+ES.JH.A.9,Bundu,ES.JH.A Ranchi,revenue subdistrict,>0,Bundu,2698,Ranchi,88,KEEP,,ES.JH.A Ranchi,
+ES.JH.A.A,Burmu,ES.JH.A Ranchi,revenue subdistrict,>0,Burmu,2682,Ranchi,77,KEEP,,ES.JH.A Ranchi,
+ES.JH.A.B,Chanho,ES.JH.A Ranchi,revenue subdistrict,>0,Chanho,2694,Ranchi,67,KEEP,,ES.JH.A Ranchi,
+ES.JH.A.C,Itki,ES.JH.A Ranchi,revenue subdistrict,>0,Itki,2696,Ranchi,30,KEEP,,ES.JH.A Ranchi,
+ES.JH.A.D,Khelari,ES.JH.A Ranchi,revenue subdistrict,>0,Khelari,2683,Ranchi,21,KEEP,,ES.JH.A Ranchi,
+ES.JH.A.E,Lapung,ES.JH.A Ranchi,revenue subdistrict,>0,Lapung,2697,Ranchi,79,KEEP,,ES.JH.A Ranchi,
+ES.JH.A.F,Nagri,ES.JH.A Ranchi,revenue subdistrict,>0,Nagri,2692,Ranchi,46,KEEP,,ES.JH.A Ranchi,
+ES.JH.A.10,Namkum,ES.JH.A Ranchi,revenue subdistrict,>0,Namkum,2690,Ranchi,101,KEEP,,ES.JH.A Ranchi,
+ES.JH.A.11,Ormanjhi,ES.JH.A Ranchi,revenue subdistrict,>0,Ormanjhi,2685,Ranchi,91,KEEP,,ES.JH.A Ranchi,
+ES.JH.A.12,Rahe,ES.JH.A Ranchi,revenue subdistrict,>0,Rahe,2687,Ranchi,59,KEEP,,ES.JH.A Ranchi,
+ES.JH.A.13,Ratu,ES.JH.A Ranchi,revenue subdistrict,>0,Ratu,2691,Ranchi,52,KEEP,,ES.JH.A Ranchi,
+ES.JH.A.14,Sonahatu,ES.JH.A Ranchi,revenue subdistrict,>0,Sonahatu,2689,Ranchi,64,KEEP,,ES.JH.A Ranchi,
+ES.JH.B.1,Mandar,ES.JH.B Lohardaga,subdistrict+AC name,>0,Mandar,2693,Ranchi,69,MOVE,,ES.JH.A Ranchi,
+ES.JH.B.2,Sisai,ES.JH.B Lohardaga,subdistrict+AC name,>0,Sisai,2708,Gumla,88,MOVE,,ES.JH.13 Gumla (NEW),
+ES.JH.B.3,Gumla,ES.JH.B Lohardaga,subdistrict+AC name,>0,Gumla,2712,Gumla,108,MOVE,,ES.JH.13 Gumla (NEW),
+ES.JH.B.4,Bishunpur,ES.JH.B Lohardaga,subdistrict+AC name,>0,Bishunpur,2706,Gumla,68,MOVE,,ES.JH.13 Gumla (NEW),
+ES.JH.B.5,Lohardaga,ES.JH.B Lohardaga,subdistrict+AC name,>0,Lohardaga,2601,Lohardaga,38,KEEP,,ES.JH.B Lohardaga,
+ES.JH.B.6,Albert EkkaGobindpur,ES.JH.B Lohardaga,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.JH.B.7,BasiaIchagarh,ES.JH.B Lohardaga,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.JH.B.8,ChainpurKuchai,ES.JH.B Lohardaga,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.JH.B.9,DumriKukru,ES.JH.B Lohardaga,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.JH.B.A,GhaghraNimdih,ES.JH.B Lohardaga,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.JH.B.B,KamdaraBano,ES.JH.B Lohardaga,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.JH.B.C,PalkotBansjor,ES.JH.B Lohardaga,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.JH.B.D,RaidihBolba,ES.JH.B Lohardaga,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.JH.B.E,VernoKersai,ES.JH.B Lohardaga,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.JH.C.1,Barhi,ES.JH.C Hazaribagh,subdistrict+AC name,>0,Barhi,2645,Hazaribagh,124,KEEP,,ES.JH.C Hazaribagh,
+ES.JH.C.2,Barkagaon,ES.JH.C Hazaribagh,subdistrict+AC name,>0,Barkagaon,2657,Hazaribagh,84,KEEP,,ES.JH.C Hazaribagh,
+ES.JH.C.3,Ramgarh,ES.JH.C Hazaribagh,subdistrict+AC name,>0,Ramgarh,2662,Ramgarh,22,MOVE,,ES.JH.18 Ramgarh (NEW),
+ES.JH.C.4,Mandu,ES.JH.C Hazaribagh,subdistrict+AC name,>0,Mandu,2661,Ramgarh,95,MOVE,,ES.JH.18 Ramgarh (NEW),
+ES.JH.C.5,Hazaribagh,ES.JH.C Hazaribagh,subdistrict+AC name,>0,Hazaribag,2653,Hazaribagh,96,KEEP,,ES.JH.C Hazaribagh,LOOSE spelling match: Hazaribagh ~ Hazaribag
+ES.JH.C.6,BishungarhSimdega,ES.JH.C Hazaribagh,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.JH.C.7,ChalkusaThethaitangar,ES.JH.C Hazaribagh,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.JH.C.8,Chauparan,ES.JH.C Hazaribagh,revenue subdistrict,>0,Chauparan,2644,Hazaribagh,267,KEEP,,ES.JH.C Hazaribagh,
+ES.JH.C.9,Churchu,ES.JH.C Hazaribagh,revenue subdistrict,>0,Churchu,2658,Hazaribagh,41,KEEP,,ES.JH.C Hazaribagh,
+ES.JH.C.A,Dadi,ES.JH.C Hazaribagh,revenue subdistrict,>0,Dadi,2659,Hazaribagh,27,KEEP,,ES.JH.C Hazaribagh,
+ES.JH.C.B,Daru,ES.JH.C Hazaribagh,revenue subdistrict,>0,Daru,2649,Hazaribagh,53,KEEP,,ES.JH.C Hazaribagh,
+ES.JH.C.C,Ichak,ES.JH.C Hazaribagh,revenue subdistrict,>0,Ichak,2647,Hazaribagh,98,KEEP,,ES.JH.C Hazaribagh,
+ES.JH.C.D,Katamdag,ES.JH.C Hazaribagh,revenue subdistrict,>0,Katamdag,2655,Hazaribagh,48,KEEP,,ES.JH.C Hazaribagh,
+ES.JH.C.E,Katkamsandi,ES.JH.C Hazaribagh,revenue subdistrict,>0,Katkamsandi,2654,Hazaribagh,82,KEEP,,ES.JH.C Hazaribagh,
+ES.JH.C.F,Keredari,ES.JH.C Hazaribagh,revenue subdistrict,>0,Keredari,2656,Hazaribagh,76,KEEP,,ES.JH.C Hazaribagh,
+ES.JH.C.10,Padma,ES.JH.C Hazaribagh,revenue subdistrict,>0,Padma,2646,Hazaribagh,43,KEEP,,ES.JH.C Hazaribagh,
+ES.JH.C.11,Tati Jhariya,ES.JH.C Hazaribagh,revenue subdistrict,>0,Tati Jhariya,2648,Hazaribagh,60,KEEP,,ES.JH.C Hazaribagh,
+ES.JH.C.12,Chitarpur,ES.JH.C Hazaribagh,revenue subdistrict,>0,Chitarpur,2664,Ramgarh,23,MOVE,,ES.JH.18 Ramgarh (NEW),
+ES.JH.C.13,Dulmi,ES.JH.C Hazaribagh,revenue subdistrict,>0,Dulmi,2663,Ramgarh,40,MOVE,,ES.JH.18 Ramgarh (NEW),
+ES.JH.C.14,Gola,ES.JH.C Hazaribagh,revenue subdistrict,>0,Gola,2665,Ramgarh,91,MOVE,,ES.JH.18 Ramgarh (NEW),
+ES.JH.C.15,Patratu,ES.JH.C Hazaribagh,revenue subdistrict,>0,Patratu,2660,Ramgarh,97,MOVE,,ES.JH.18 Ramgarh (NEW),
+ES.JH.D.1,Simaria,ES.JH.D Chatra,subdistrict+AC name,>0,Simaria,2524,Chatra,100,KEEP,,ES.JH.D Chatra,
+ES.JH.D.2,Chatra,ES.JH.D Chatra,subdistrict+AC name,>0,Chatra,2518,Chatra,182,KEEP,,ES.JH.D Chatra,
+ES.JH.D.3,Manika,ES.JH.D Chatra,subdistrict+AC name,>0,Manika,2635,Latehar,84,MOVE,,ES.JH.16 Latehar (NEW),
+ES.JH.D.4,Latehar,ES.JH.D Chatra,subdistrict+AC name,>0,Latehar,2639,Latehar,166,MOVE,,ES.JH.16 Latehar (NEW),
+ES.JH.D.5,Panki,ES.JH.D Chatra,subdistrict+AC name,>0,Panki,2630,Palamu,200,MOVE,,ES.JH.E Palamu,
+ES.JH.D.6,GidhaurHaidernagar,ES.JH.D Chatra,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.JH.D.7,ItkhoriHariharganj,ES.JH.D Chatra,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.JH.D.8,Kanha ChattiHussainabad,ES.JH.D Chatra,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.JH.D.9,KundaManatu,ES.JH.D Chatra,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.JH.D.A,LawalaungMedininagar,ES.JH.D Chatra,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.JH.D.B,Mayur HandMohammad Ganj,ES.JH.D Chatra,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.JH.D.C,PathalgoraNawa Bazar,ES.JH.D Chatra,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.JH.D.D,PratappurNawadiha Bazar Nawadiha,ES.JH.D Chatra,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.JH.D.E,Shaligram Ram NarayanpurNilambar Pitambarpur,ES.JH.D Chatra,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.JH.D.F,TandwaPandu,ES.JH.D Chatra,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.JH.D.10,Erki,ES.JH.D Chatra,revenue subdistrict,>0,Erki(Tamar Ii),2705,Khunti,128,MOVE,,ES.JH.9 Khunti,step 1 audit match: Erki = Erki(Tamar Ii)
+ES.JH.E.1,Daltonganj,ES.JH.E Palamu,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Chainpur (Palamu)=216; Medininagar(Daltonganj) (Palamu)=91; Bhandaria (Garhwa)=77
+ES.JH.E.2,Bishrampur,ES.JH.E Palamu,subdistrict+AC name,>0,Bishrampur,2624,Palamu,65,KEEP,,ES.JH.E Palamu,
+ES.JH.E.3,Chhatarpur,ES.JH.E Palamu,subdistrict+AC name,>0,Chhatarpur,2620,Palamu,142,KEEP,,ES.JH.E Palamu,
+ES.JH.E.4,Hussainabad,ES.JH.E Palamu,subdistrict+AC name,>0,Hussainabad,2615,Palamu,175,KEEP,,ES.JH.E Palamu,
+ES.JH.E.5,Garhwa,ES.JH.E Palamu,subdistrict+AC name,>0,Garhwa,2509,Garhwa,122,MOVE,,ES.JH.12 Garhwa (NEW),
+ES.JH.E.6,Bhawanathpur,ES.JH.E Palamu,subdistrict+AC name,>0,Bhawnathpur,2496,Garhwa,20,MOVE,,ES.JH.12 Garhwa (NEW),LOOSE spelling match: Bhawanathpur ~ Bhawnathpur
+ES.JH.E.7,BardihaGhatshila,ES.JH.E Palamu,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.JH.E.8,BhandariaGolmuri Cum Jugsalai,ES.JH.E Palamu,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.JH.E.9,BishunpuraMusabani,ES.JH.E Palamu,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.JH.E.A,ChiniaPatamda,ES.JH.E Palamu,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.JH.E.B,DandaPotka,ES.JH.E Palamu,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.JH.E.C,DandaiChitarpur,ES.JH.E Palamu,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.JH.E.D,DhurkiDulmi,ES.JH.E Palamu,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.JH.E.E,KandiMandu,ES.JH.E Palamu,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.JH.E.F,KetarPatratu,ES.JH.E Palamu,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.JH.E.10,KharaundhiRamgarh,ES.JH.E Palamu,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.JH.E.11,MajhiaonAngara,ES.JH.E Palamu,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.JH.E.12,MeralBero,ES.JH.E Palamu,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.JH.E.13,NagaruntariBundu,ES.JH.E Palamu,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.JH.E.14,RamkandaBurmu,ES.JH.E Palamu,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.JH.E.15,RamnaChanho,ES.JH.E Palamu,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.JH.E.16,RankaItki,ES.JH.E Palamu,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+ES.JH.E.17,SagmaKanke,ES.JH.E Palamu,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name

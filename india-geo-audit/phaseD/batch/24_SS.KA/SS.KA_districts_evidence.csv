@@ -1,0 +1,36 @@
+id,name,lgd_code,lgd_name,verdict,crosswalk_to,note
+SS.KA.1,Chikkodi,,,RETIRE (Lok Sabha seat),SS.KA.2 Belagavi,Belagavi 362 (LGD villages of its tehsils)
+SS.KA.2,Belgaum,527,Belagavi,KEEP,,name differs from LGD
+SS.KA.3,Uttara Kannada,550,Uttara Kannada,KEEP,,
+SS.KA.4,Bagalkot,524,Bagalkote,KEEP,,name differs from LGD
+SS.KA.5,Bijapur,530,Vijayapura,KEEP,,name differs from LGD
+SS.KA.6,Gulbarga,538,Kalaburagi,KEEP,,name differs from LGD
+SS.KA.7,Raichur,546,Raichur,KEEP,,
+SS.KA.8,Bidar,529,Bidar,KEEP,,
+SS.KA.9,Koppal,543,Koppal,KEEP,,
+SS.KA.A,Haveri,540,Haveri,KEEP,,
+SS.KA.B,Dharwad,536,Dharwad,KEEP,,
+SS.KA.C,Bellary,528,Ballari,KEEP,,name differs from LGD
+SS.KA.D,Chitradurga,533,Chitradurga,KEEP,,
+SS.KA.E,Davanagere,535,Davanagere,KEEP,,
+SS.KA.F,Shimoga,547,Shivamogga,KEEP,,name differs from LGD
+SS.KA.10,Udupi Chikmagalur,549,Udupi,KEEP,,name differs from LGD
+SS.KA.11,Hassan,539,Hassan,KEEP,,
+SS.KA.12,Tumkur,548,Tumakuru,KEEP,,name differs from LGD
+SS.KA.13,Bangalore Rural,526,Bengaluru Rural,KEEP,,name differs from LGD
+SS.KA.14,Chikballapur,630,Chikkaballapura,KEEP,,name differs from LGD
+SS.KA.15,Kolar,542,Kolar,KEEP,,
+SS.KA.16,Bangalore North,,,RETIRE (no LGD district by name; check),SS.KA.1E Bengaluru Urban,Bangalore North LS: Bengaluru city seats (by hand; LGD Bengaluru Urban)
+SS.KA.17,Bangalore Central,,,RETIRE (no LGD district by name; check),SS.KA.1E Bengaluru Urban,Bangalore Central LS: Bengaluru city seats (by hand)
+SS.KA.18,Bangalore South,,,RETIRE (no LGD district by name; check),SS.KA.1E Bengaluru Urban,"Bangalore South LS: Bengaluru city seats (by hand; LGD also has a new Bengaluru South district, check)"
+SS.KA.19,Mandya,544,Mandya,KEEP,,
+SS.KA.1A,Dakshina Kannada,534,Dakshina Kannada,KEEP,,
+SS.KA.1B,Mysore,545,Mysuru,KEEP,,name differs from LGD
+SS.KA.1C,Chamarajanagar,531,Chamarajanagar,KEEP,,
+SS.KA.1D,Bengaluru South,631,Bengaluru South,ADD,,proposed id (next free in master structure)
+SS.KA.1E,Bengaluru Urban,525,Bengaluru Urban,ADD,,proposed id (next free in master structure)
+SS.KA.1F,Chikkamagaluru,532,Chikkamagaluru,ADD,,proposed id (next free in master structure)
+SS.KA.20,Gadag,537,Gadag,ADD,,proposed id (next free in master structure)
+SS.KA.21,Kodagu,541,Kodagu,ADD,,proposed id (next free in master structure)
+SS.KA.22,Vijayanagara,738,Vijayanagara,ADD,,proposed id (next free in master structure)
+SS.KA.23,Yadgir,635,Yadgir,ADD,,proposed id (next free in master structure)

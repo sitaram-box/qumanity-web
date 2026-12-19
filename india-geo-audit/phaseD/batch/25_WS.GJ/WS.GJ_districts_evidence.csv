@@ -1,0 +1,38 @@
+id,name,lgd_code,lgd_name,verdict,crosswalk_to,note
+WS.GJ.1,Kachchh,449,Kachchh,KEEP,,
+WS.GJ.2,Banaskantha,441,Banas Kantha,KEEP,,name differs from LGD
+WS.GJ.3,Patan,455,Patan,KEEP,,
+WS.GJ.4,Mahesana,451,Mahesana,KEEP,,
+WS.GJ.5,Sabarkantha,458,Sabar Kantha,KEEP,,name differs from LGD
+WS.GJ.6,Gandhinagar,446,Gandhinagar,KEEP,,
+WS.GJ.7,Ahmedabad East,,,RETIRE (Lok Sabha seat),WS.GJ.1B Ahmedabad,Ahmedabad 13 (LGD villages of its tehsils)
+WS.GJ.8,Ahmedabad West,,,RETIRE (Lok Sabha seat),WS.GJ.1B Ahmedabad,Ahmedabad 21 (LGD villages of its tehsils)
+WS.GJ.9,Kheda,450,Kheda,KEEP,,
+WS.GJ.A,Surendranagar,460,Surendranagar,KEEP,,
+WS.GJ.B,Rajkot,457,Rajkot,KEEP,,
+WS.GJ.C,Porbandar,456,Porbandar,KEEP,,
+WS.GJ.D,Jamnagar,447,Jamnagar,KEEP,,
+WS.GJ.E,Junagadh,448,Junagadh,KEEP,,
+WS.GJ.F,Amreli,439,Amreli,KEEP,,
+WS.GJ.10,Bhavnagar,443,Bhavnagar,KEEP,,
+WS.GJ.11,Anand,440,Anand,KEEP,,
+WS.GJ.12,Panchmahal,454,Panch Mahals,KEEP,,name differs from LGD
+WS.GJ.13,Dahod,445,Dahod,KEEP,,
+WS.GJ.14,Vadodara,461,Vadodara,KEEP,,
+WS.GJ.15,Chhota Udaipur,668,Chhotaudepur,KEEP,,name differs from LGD
+WS.GJ.16,Bharuch,442,Bharuch,KEEP,,
+WS.GJ.17,Surat,459,Surat,KEEP,,
+WS.GJ.18,Bardoli,,,RETIRE (Lok Sabha seat),WS.GJ.17 Surat,Surat 786; Tapi 346 (LGD villages of its tehsils)
+WS.GJ.19,Navsari,453,Navsari,KEEP,,
+WS.GJ.1A,Valsad,462,Valsad,KEEP,,
+WS.GJ.1B,Ahmedabad,438,Ahmedabad,ADD,,proposed id (next free in master structure)
+WS.GJ.1C,Arvalli,672,Arvalli,ADD,,proposed id (next free in master structure)
+WS.GJ.1D,Botad,676,Botad,ADD,,proposed id (next free in master structure)
+WS.GJ.1E,Dangs,444,Dangs,ADD,,proposed id (next free in master structure)
+WS.GJ.1F,Devbhumi Dwarka,674,Devbhumi Dwarka,ADD,,proposed id (next free in master structure)
+WS.GJ.20,Gir Somnath,675,Gir Somnath,ADD,,proposed id (next free in master structure)
+WS.GJ.21,Mahisagar,669,Mahisagar,ADD,,proposed id (next free in master structure)
+WS.GJ.22,Morbi,673,Morbi,ADD,,proposed id (next free in master structure)
+WS.GJ.23,Narmada,452,Narmada,ADD,,proposed id (next free in master structure)
+WS.GJ.24,Tapi,641,Tapi,ADD,,proposed id (next free in master structure)
+WS.GJ.25,Vav-Tharad,789,Vav-Tharad,ADD,,proposed id (next free in master structure)

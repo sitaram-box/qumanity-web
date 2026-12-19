@@ -1,0 +1,22 @@
+id,name,lgd_code,lgd_name,verdict,crosswalk_to,note
+CS.JK.1,Baramulla,3,Baramulla,KEEP,,
+CS.JK.2,Srinagar,13,Srinagar,KEEP,,
+CS.JK.3,Anantnag-Rajouri,,,RETIRE (no LGD district by name; check),CS.JK.6 Anantnag,Anantnag 196; Kulgam 184; Rajouri 180; Poonch 63; Shopian 18 (LGD villages of its tehsils)
+CS.JK.4,Udhampur,14,Udhampur,KEEP,,
+CS.JK.5,Jammu,5,Jammu,KEEP,,
+CS.JK.6,Anantnag,1,Anantnag,ADD,,proposed id (next free in master structure)
+CS.JK.7,Bandipora,623,Bandipora,ADD,,proposed id (next free in master structure)
+CS.JK.8,Budgam,2,Budgam,ADD,,proposed id (next free in master structure)
+CS.JK.9,Doda,4,Doda,ADD,,proposed id (next free in master structure)
+CS.JK.A,Ganderbal,626,Ganderbal,ADD,,proposed id (next free in master structure)
+CS.JK.B,Kathua,7,Kathua,ADD,,proposed id (next free in master structure)
+CS.JK.C,Kishtwar,620,Kishtwar,ADD,,proposed id (next free in master structure)
+CS.JK.D,Kulgam,622,Kulgam,ADD,,proposed id (next free in master structure)
+CS.JK.E,Kupwara,8,Kupwara,ADD,,proposed id (next free in master structure)
+CS.JK.F,Poonch,10,Poonch,ADD,,proposed id (next free in master structure)
+CS.JK.10,Pulwama,11,Pulwama,ADD,,proposed id (next free in master structure)
+CS.JK.11,Rajouri,12,Rajouri,ADD,,proposed id (next free in master structure)
+CS.JK.12,Ramban,621,Ramban,ADD,,proposed id (next free in master structure)
+CS.JK.13,Reasi,627,Reasi,ADD,,proposed id (next free in master structure)
+CS.JK.14,Samba,624,Samba,ADD,,proposed id (next free in master structure)
+CS.JK.15,Shopian,625,Shopian,ADD,,proposed id (next free in master structure)

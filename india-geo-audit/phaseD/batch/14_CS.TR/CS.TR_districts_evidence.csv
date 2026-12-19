@@ -1,0 +1,11 @@
+id,name,lgd_code,lgd_name,verdict,crosswalk_to,note
+CS.TR.1,Tripura West,,,RETIRE (Lok Sabha seat),CS.TR.7 Sepahijala,Sepahijala 93; South Tripura 87; West Tripura 67 (LGD villages of its tehsils)
+CS.TR.2,Tripura East,,,RETIRE (Lok Sabha seat),CS.TR.6 North Tripura,North Tripura 88; Dhalai 83; Khowai 79; Unakoti 78; Gomati 68; South Tripura 51 (LGD villages of its tehsils)
+CS.TR.3,Dhalai,269,Dhalai,ADD,,proposed id (next free in master structure)
+CS.TR.4,Gomati,654,Gomati,ADD,,proposed id (next free in master structure)
+CS.TR.5,Khowai,652,Khowai,ADD,,proposed id (next free in master structure)
+CS.TR.6,North Tripura,270,North Tripura,ADD,,proposed id (next free in master structure)
+CS.TR.7,Sepahijala,653,Sepahijala,ADD,,proposed id (next free in master structure)
+CS.TR.8,South Tripura,271,South Tripura,ADD,,proposed id (next free in master structure)
+CS.TR.9,Unakoti,655,Unakoti,ADD,,proposed id (next free in master structure)
+CS.TR.A,West Tripura,272,West Tripura,ADD,,proposed id (next free in master structure)

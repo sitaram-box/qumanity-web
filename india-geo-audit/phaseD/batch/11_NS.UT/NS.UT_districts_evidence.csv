@@ -1,0 +1,16 @@
+id,name,lgd_code,lgd_name,verdict,crosswalk_to,note
+NS.UT.1,Tehri Garhwal,55,Tehri Garhwal,KEEP,,
+NS.UT.2,Garhwal,,,RETIRE (Lok Sabha seat),NS.UT.B Pauri Garhwal,Pauri Garhwal 2885; Chamoli 813; Rudraprayag 635; Uttarkashi 560; Tehri Garhwal 337; Nainital 152 (LGD villages of its tehsils)
+NS.UT.3,Almora,45,Almora,KEEP,,
+NS.UT.4,Nainital-Udham Singh Nagar,,,RETIRE (Lok Sabha seat),NS.UT.A Nainital,Nainital 904; Udham Singh Nagar 711 (LGD villages of its tehsils)
+NS.UT.5,Haridwar,50,Haridwar,KEEP,,
+NS.UT.6,Bageshwar,46,Bageshwar,ADD,,proposed id (next free in master structure)
+NS.UT.7,Chamoli,47,Chamoli,ADD,,proposed id (next free in master structure)
+NS.UT.8,Champawat,48,Champawat,ADD,,proposed id (next free in master structure)
+NS.UT.9,Dehradun,49,Dehradun,ADD,,proposed id (next free in master structure)
+NS.UT.A,Nainital,51,Nainital,ADD,,proposed id (next free in master structure)
+NS.UT.B,Pauri Garhwal,52,Pauri Garhwal,ADD,,proposed id (next free in master structure)
+NS.UT.C,Pithoragarh,53,Pithoragarh,ADD,,proposed id (next free in master structure)
+NS.UT.D,Rudraprayag,54,Rudraprayag,ADD,,proposed id (next free in master structure)
+NS.UT.E,Udham Singh Nagar,56,Udham Singh Nagar,ADD,,proposed id (next free in master structure)
+NS.UT.F,Uttarkashi,57,Uttarkashi,ADD,,proposed id (next free in master structure)

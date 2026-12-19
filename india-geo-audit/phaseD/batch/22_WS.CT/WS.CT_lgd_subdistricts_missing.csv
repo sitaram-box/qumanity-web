@@ -1,0 +1,103 @@
+lgd_code,subdistrict,lgd_district,our_district_id,lgd_villages
+7253,Arjunda,Balod,WS.CT.C,62
+7297,Marri Bangla(Deori),Balod,WS.CT.C,96
+7246,Lavan,Balodabazar-Bhatapara,WS.CT.D,75
+7296,Sonakhan,Balodabazar-Bhatapara,WS.CT.D,90
+7249,Suhela,Balodabazar-Bhatapara,WS.CT.D,50
+7295,Tundara,Balodabazar-Bhatapara,WS.CT.D,35
+7340,Chalgali,Balrampur-Ramanujganj,WS.CT.E,33
+7254,Chando,Balrampur-Ramanujganj,WS.CT.E,22
+7251,Daura-Kochali,Balrampur-Ramanujganj,WS.CT.E,48
+3240,Kusmi(Samri),Balrampur-Ramanujganj,WS.CT.E,60
+7257,Raghunathnagar,Balrampur-Ramanujganj,WS.CT.E,48
+7238,Ramchandrapur,Balrampur-Ramanujganj,WS.CT.E,61
+7312,Bhanpuri,Bastar,WS.CT.1,62
+7344,Karpawand,Bastar,WS.CT.1,46
+7313,Nangur,Bastar,WS.CT.1,55
+7299,Bhimbhauri,Bemetara,WS.CT.F,39
+7357,Darhi,Bemetara,WS.CT.F,74
+7298,Devkar,Bemetara,WS.CT.F,46
+7248,Nandghat,Bemetara,WS.CT.F,83
+7263,Gangaloor,Bijapur,WS.CT.10,47
+7260,Kutru,Bijapur,WS.CT.10,123
+7243,Belgahna,Bilaspur,WS.CT.7,64
+7250,Bodri,Bilaspur,WS.CT.7,33
+7349,Pachpedi,Bilaspur,WS.CT.7,68
+7239,Ratanpur,Bilaspur,WS.CT.7,49
+7235,Sankari,Bilaspur,WS.CT.7,74
+7247,Seepat,Bilaspur,WS.CT.7,55
+6509,Bade Bacheli,Dakshin Bastar Dantewada,WS.CT.11,46
+7232,Barsur,Dakshin Bastar Dantewada,WS.CT.11,31
+7316,Belargaon,Dhamtari,WS.CT.12,89
+7315,Bhakhara,Dhamtari,WS.CT.12,73
+7314,Kukrel,Dhamtari,WS.CT.12,52
+7329,Bhilai-3,Durg,WS.CT.4,22
+7330,Bori,Durg,WS.CT.4,32
+7307,Amlipadar,Gariyaband,WS.CT.13,81
+7343,Fingeshwar,Gariyaband,WS.CT.13,56
+3335,Gariyaband,Gariyaband,WS.CT.13,172
+3287,Pendra Road,Gaurela-Pendra-Marwahi,WS.CT.14,88
+7252,Sakola,Gaurela-Pendra-Marwahi,WS.CT.14,34
+7265,Bamhnidih,Janjgir-Champa,WS.CT.8,39
+7274,Saragaon,Janjgir-Champa,WS.CT.8,44
+7256,Shivrinarayan,Janjgir-Champa,WS.CT.8,34
+7347,Bagbahar,Jashpur,WS.CT.15,53
+7234,Sanna,Jashpur,WS.CT.15,64
+7603,Tapkara,Jashpur,WS.CT.15,33
+7351,Kukdur,Kabeerdham,WS.CT.16,96
+7323,Kunda,Kabeerdham,WS.CT.16,88
+7324,Pipariya,Kabeerdham,WS.CT.16,100
+7272,Rengakharkala,Kabeerdham,WS.CT.16,97
+7264,Gandai,Khairagarh-Chhuikhadan-Gandai,WS.CT.17,78
+7294,Salhewara,Khairagarh-Chhuikhadan-Gandai,WS.CT.17,78
+7320,Dhanora,Kondagaon,WS.CT.18,56
+7319,Mardapal,Kondagaon,WS.CT.18,78
+3359,Pharasgaon,Kondagaon,WS.CT.18,85
+7241,Ajgarbahar,Korba,WS.CT.9,37
+7233,Barpali,Korba,WS.CT.9,85
+7328,Bhaisma,Korba,WS.CT.9,67
+7266,Darri,Korba,WS.CT.9,48
+7293,Dipka,Korba,WS.CT.9,55
+7271,Hardibazar,Korba,WS.CT.9,47
+7237,Pasan,Korba,WS.CT.9,82
+7309,Patna,Korea,WS.CT.19,48
+7270,Pondi(Bachra),Korea,WS.CT.19,36
+7322,Komakhan,Mahasamund,WS.CT.6,119
+7268,Chirmiri,Manendragarh-Chirmiri-Bharatpur(M C B),WS.CT.1A,17
+7269,Kelhari,Manendragarh-Chirmiri-Bharatpur(M C B),WS.CT.1A,74
+7275,Kotadol,Manendragarh-Chirmiri-Bharatpur(M C B),WS.CT.1A,75
+3310,Ambagarh Chouki,Mohla-Manpur-Ambagarh Chouki,WS.CT.1B,158
+7278,Aundhi,Mohla-Manpur-Ambagarh Chouki,WS.CT.1B,50
+7277,Khadgaon,Mohla-Manpur-Ambagarh Chouki,WS.CT.1B,35
+7311,Jarhagaon,Mungeli,WS.CT.1C,45
+7258,Lalpur Thana,Mungeli,WS.CT.1C,93
+7326,Sargaon,Mungeli,WS.CT.1C,52
+7318,Chhotedongar,Narayanpur,WS.CT.1D,55
+7321,Kohkameta,Narayanpur,WS.CT.1D,163
+7240,Chhal,Raigarh,WS.CT.B,48
+7348,Kapu,Raigarh,WS.CT.B,60
+7300,Mukdega,Raigarh,WS.CT.B,30
+7259,Gobra Nawapara,Raipur,WS.CT.3,54
+7262,Kharora,Raipur,WS.CT.3,70
+7308,Mandir Hasoud,Raipur,WS.CT.3,72
+7352,Ghumka,Rajnandgaon,WS.CT.5,62
+7350,Kumarda,Rajnandgaon,WS.CT.5,100
+7301,Lal Bahadur Nagar,Rajnandgaon,WS.CT.5,70
+7255,Adbhar,Sakti,WS.CT.1E,50
+7400,Bhothiya,Sakti,WS.CT.1E,36
+7327,Hasoud,Sakti,WS.CT.1E,42
+7267,Naya Baradwar,Sakti,WS.CT.1E,35
+7276,Bhatgaon,Sarangarh-Bilaigarh,WS.CT.1F,74
+7244,Sariya,Sarangarh-Bilaigarh,WS.CT.1F,73
+7401,Sarsiwa,Sarangarh-Bilaigarh,WS.CT.1F,75
+7355,Dornapal,Sukma,WS.CT.20,58
+7273,Gadiras,Sukma,WS.CT.20,22
+7356,Jagargunda,Sukma,WS.CT.20,79
+7317,Tongpal,Sukma,WS.CT.20,40
+7245,Biharpur,Surajpur,WS.CT.21,36
+7236,Latori,Surajpur,WS.CT.21,64
+7261,Darima,Surguja,WS.CT.22,51
+7346,Aamabeda,Uttar Bastar Kanker,WS.CT.23,71
+7353,Bande,Uttar Bastar Kanker,WS.CT.23,95
+7345,Koylibeda,Uttar Bastar Kanker,WS.CT.23,56
+7325,Sarona,Uttar Bastar Kanker,WS.CT.23,62

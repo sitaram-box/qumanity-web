@@ -1,0 +1,29 @@
+id,name,lgd_code,lgd_name,verdict,crosswalk_to,note
+ES.JH.1,Rajmahal,,,RETIRE (Lok Sabha seat),ES.JH.19 Sahebganj,Sahebganj 1820; Pakur 649 (LGD villages of its tehsils)
+ES.JH.2,Dumka,326,Dumka,KEEP,,
+ES.JH.3,Godda,330,Godda,KEEP,,
+ES.JH.4,Kodarma,,,RETIRE (Lok Sabha seat),ES.JH.5 Giridih,Giridih 970; Hazaribagh 83 (LGD villages of its tehsils)
+ES.JH.5,Giridih,329,Giridih,KEEP,,
+ES.JH.6,Dhanbad,325,Dhanbad,KEEP,,
+ES.JH.7,Jamshedpur,,,RETIRE (Lok Sabha seat),ES.JH.11 East Singhbum,East Singhbum 1685 (LGD villages of its tehsils)
+ES.JH.8,Singhbhum,,,RETIRE (Lok Sabha seat),ES.JH.1C West Singhbhum,West Singhbhum 1685; Saraikela Kharsawan 700; Dhanbad 224 (LGD villages of its tehsils)
+ES.JH.9,Khunti,606,Khunti,KEEP,,
+ES.JH.A,Ranchi,339,Ranchi,KEEP,,
+ES.JH.B,Lohardaga,336,Lohardaga,KEEP,,
+ES.JH.C,Hazaribagh,332,Hazaribagh,KEEP,,
+ES.JH.D,Chatra,323,Chatra,KEEP,,
+ES.JH.E,Palamu,338,Palamu,KEEP,,
+ES.JH.F,Bokaro,322,Bokaro,ADD,,proposed id (next free in master structure)
+ES.JH.10,Deoghar,324,Deoghar,ADD,,proposed id (next free in master structure)
+ES.JH.11,East Singhbum,327,East Singhbum,ADD,,proposed id (next free in master structure)
+ES.JH.12,Garhwa,328,Garhwa,ADD,,proposed id (next free in master structure)
+ES.JH.13,Gumla,331,Gumla,ADD,,proposed id (next free in master structure)
+ES.JH.14,Jamtara,333,Jamtara,ADD,,proposed id (next free in master structure)
+ES.JH.15,Koderma,334,Koderma,ADD,,proposed id (next free in master structure)
+ES.JH.16,Latehar,335,Latehar,ADD,,proposed id (next free in master structure)
+ES.JH.17,Pakur,337,Pakur,ADD,,proposed id (next free in master structure)
+ES.JH.18,Ramgarh,607,Ramgarh,ADD,,proposed id (next free in master structure)
+ES.JH.19,Sahebganj,340,Sahebganj,ADD,,proposed id (next free in master structure)
+ES.JH.1A,Saraikela Kharsawan,341,Saraikela Kharsawan,ADD,,proposed id (next free in master structure)
+ES.JH.1B,Simdega,342,Simdega,ADD,,proposed id (next free in master structure)
+ES.JH.1C,West Singhbhum,343,West Singhbhum,ADD,,proposed id (next free in master structure)

@@ -1,0 +1,128 @@
+tehsil_id,tehsil,our_district,kind,villages_in_master,lgd_subdistrict,lgd_code,lgd_district,lgd_villages,verdict,target,target_district,note
+NS.PB.1.1,Sujanpur,NS.PB.1 Gurdaspur,assembly seat,0,,,,,RETIRE-SEAT,NS.PB.1.A Dhar Kalan,NS.PB.15 Pathankot,"AC's largest sub-district present in master: Dhar Kalan (Pathankot, 36 AC villages)"
+NS.PB.1.2,Bhoa,NS.PB.1 Gurdaspur,assembly seat,0,,,,,RETIRE-SEAT,NS.PB.1.3 Pathankot,NS.PB.15 Pathankot,"AC's largest sub-district present in master: Pathankot (Pathankot, 506 AC villages)"
+NS.PB.1.3,Pathankot,NS.PB.1 Gurdaspur,subdistrict+AC name,>0,Pathankot,201,Pathankot,397,MOVE,,NS.PB.15 Pathankot (NEW),
+NS.PB.1.4,Gurdaspur,NS.PB.1 Gurdaspur,subdistrict+AC name,>0,Gurdaspur,202,Gurdaspur,375,KEEP,,NS.PB.1 Gurdaspur,
+NS.PB.1.5,Dina Nagar,NS.PB.1 Gurdaspur,subdistrict+AC name,0,Dinanagar,6860,Gurdaspur,240,KEEP (empty: villages in Phase E),,NS.PB.1 Gurdaspur,
+NS.PB.1.6,Qadian,NS.PB.1 Gurdaspur,assembly seat,0,,,,,RETIRE-SEAT,NS.PB.1.4 Gurdaspur,NS.PB.1 Gurdaspur,"AC's largest sub-district present in master: Gurdaspur (Gurdaspur, 260 AC villages)"
+NS.PB.1.7,Batala,NS.PB.1 Gurdaspur,subdistrict+AC name,>0,Batala,203,Gurdaspur,309,KEEP,,NS.PB.1 Gurdaspur,
+NS.PB.1.8,Fatehgarh Churian,NS.PB.1 Gurdaspur,subdistrict+AC name,0,Fatehgarh Churian,7191,Gurdaspur,62,KEEP (empty: villages in Phase E),,NS.PB.1 Gurdaspur,
+NS.PB.1.9,Dera Baba Nanak,NS.PB.1 Gurdaspur,subdistrict+AC name,>0,Dera Baba Nanak,204,Gurdaspur,123,KEEP,,NS.PB.1 Gurdaspur,
+NS.PB.1.A,Dhar Kalan,NS.PB.1 Gurdaspur,revenue subdistrict,>0,Dhar Kalan,200,Pathankot,28,MOVE,,NS.PB.15 Pathankot (NEW),
+NS.PB.2.1,Ajnala,NS.PB.2 Amritsar,subdistrict+AC name,>0,Ajnala,255,Amritsar,186,KEEP,,NS.PB.2 Amritsar,
+NS.PB.2.2,Raja Sansi,NS.PB.2 Amritsar,assembly seat,0,,,,,RETIRE-SEAT,NS.PB.2.1 Ajnala,NS.PB.2 Amritsar,"AC's largest sub-district present in master: Ajnala (Amritsar, 291 AC villages)"
+NS.PB.2.3,Majitha,NS.PB.2 Amritsar,subdistrict+AC name,0,Majitha,6854,Amritsar,92,KEEP (empty: villages in Phase E),,NS.PB.2 Amritsar,
+NS.PB.2.4,Amritsar North,NS.PB.2 Amritsar,assembly seat,0,,,,,RETIRE-SEAT,NS.PB.3.2 Baba Bakala,NS.PB.2 Amritsar,"AC's largest sub-district present in master: Baba Bakala (Amritsar, 90 AC villages)"
+NS.PB.2.5,Amritsar West,NS.PB.2 Amritsar,assembly seat,0,,,,,RETIRE-SEAT (target needs hand check),,,Amritsar- II (Amritsar)=53
+NS.PB.2.6,Amritsar Central,NS.PB.2 Amritsar,assembly seat,0,,,,,RETIRE-SEAT,NS.PB.3.2 Baba Bakala,NS.PB.2 Amritsar,"AC's largest sub-district present in master: Baba Bakala (Amritsar, 11 AC villages)"
+NS.PB.2.7,Amritsar East,NS.PB.2 Amritsar,assembly seat,0,,,,,RETIRE-SEAT (target needs hand check),,,Amritsar -I (Amritsar)=6; Amritsar- II (Amritsar)=1
+NS.PB.2.8,Amritsar South,NS.PB.2 Amritsar,assembly seat,0,,,,,RETIRE-SEAT,NS.PB.3.2 Baba Bakala,NS.PB.2 Amritsar,"AC's largest sub-district present in master: Baba Bakala (Amritsar, 3 AC villages)"
+NS.PB.2.9,Attari,NS.PB.2 Amritsar,assembly seat,0,,,,,RETIRE-SEAT,NS.PB.2.3 Majitha,NS.PB.2 Amritsar,"AC's largest sub-district present in master: Majitha (Amritsar, 2 AC villages)"
+NS.PB.2.A,Amritsar 1,NS.PB.2 Amritsar,revenue subdistrict,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+NS.PB.2.B,Amritsar 2,NS.PB.2 Amritsar,revenue subdistrict,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+NS.PB.3.1,Jandiala,NS.PB.3 Khadoor Sahib,assembly seat,0,,,,,RETIRE-SEAT,NS.PB.3.2 Baba Bakala,NS.PB.2 Amritsar,"AC's largest sub-district present in master: Baba Bakala (Amritsar, 37 AC villages)"
+NS.PB.3.2,Baba Bakala,NS.PB.3 Khadoor Sahib,subdistrict+AC name,>0,Baba Bakala,258,Amritsar,158,MOVE,,NS.PB.2 Amritsar,
+NS.PB.3.3,Tarn Taran,NS.PB.3 Khadoor Sahib,subdistrict+AC name,>0,Tarn Taran,259,Tarn Taran,191,MOVE,,NS.PB.1A Tarn Taran (NEW),
+NS.PB.3.4,Khem Karan,NS.PB.3 Khadoor Sahib,assembly seat,0,,,,,RETIRE-SEAT,NS.PB.3.5 Patti,NS.PB.1A Tarn Taran,"AC's largest sub-district present in master: Patti (Tarn Taran, 42 AC villages)"
+NS.PB.3.5,Patti,NS.PB.3 Khadoor Sahib,subdistrict+AC name,>0,Patti,260,Tarn Taran,112,MOVE,,NS.PB.1A Tarn Taran (NEW),
+NS.PB.3.6,Khadoor Sahib,NS.PB.3 Khadoor Sahib,"assembly seat, name = LGD sub-district",>0,Khadur Sahib,261,Tarn Taran,97,MOVE,,NS.PB.1A Tarn Taran (NEW),LOOSE spelling match: Khadoor Sahib ~ Khadur Sahib
+NS.PB.3.7,Kapurthala,NS.PB.3 Khadoor Sahib,subdistrict+AC name,>0,Kapurthala,206,Kapurthala,266,MOVE,,NS.PB.11 Kapurthala (NEW),
+NS.PB.3.8,Sultanpur Lodhi,NS.PB.3 Khadoor Sahib,subdistrict+AC name,>0,Sultanpur Lodhi,207,Kapurthala,215,MOVE,,NS.PB.11 Kapurthala (NEW),
+NS.PB.3.9,Zira,NS.PB.3 Khadoor Sahib,subdistrict+AC name,>0,Zira,234,Ferozepur,220,MOVE,,NS.PB.10 Ferozepur (NEW),
+NS.PB.4.1,Phillaur,NS.PB.4 Jalandhar,subdistrict+AC name,>0,Phillaur,211,Jalandhar,238,KEEP,,NS.PB.4 Jalandhar,
+NS.PB.4.2,Nakodar,NS.PB.4 Jalandhar,subdistrict+AC name,>0,Nakodar,210,Jalandhar,147,KEEP,,NS.PB.4 Jalandhar,
+NS.PB.4.3,Shahkot,NS.PB.4 Jalandhar,subdistrict+AC name,>0,Shahkot,209,Jalandhar,183,KEEP,,NS.PB.4 Jalandhar,
+NS.PB.4.4,Kartarpur,NS.PB.4 Jalandhar,assembly seat,0,,,,,RETIRE-SEAT,NS.PB.3.8 Sultanpur Lodhi,NS.PB.11 Kapurthala,"AC's largest sub-district present in master: Sultanpur Lodhi (Kapurthala, 251 AC villages)"
+NS.PB.4.5,Jalandhar West,NS.PB.4 Jalandhar,assembly seat,0,,,,,RETIRE-SEAT,NS.PB.4.9 Adampur,NS.PB.4 Jalandhar,"AC's largest sub-district present in master: Adampur (Jalandhar, 40 AC villages)"
+NS.PB.4.6,Jalandhar Central,NS.PB.4 Jalandhar,assembly seat,0,,,,,RETIRE-SEAT,NS.PB.4.9 Adampur,NS.PB.4 Jalandhar,"AC's largest sub-district present in master: Adampur (Jalandhar, 34 AC villages)"
+NS.PB.4.7,Jalandhar North,NS.PB.4 Jalandhar,assembly seat,0,,,,,RETIRE-SEAT,NS.PB.4.9 Adampur,NS.PB.4 Jalandhar,"AC's largest sub-district present in master: Adampur (Jalandhar, 55 AC villages)"
+NS.PB.4.8,Jalandhar Cantt,NS.PB.4 Jalandhar,assembly seat,0,,,,,RETIRE-SEAT,NS.PB.4.1 Phillaur,NS.PB.4 Jalandhar,"AC's largest sub-district present in master: Phillaur (Jalandhar, 10 AC villages)"
+NS.PB.4.9,Adampur,NS.PB.4 Jalandhar,subdistrict+AC name,0,Adampur,7192,Jalandhar,161,KEEP (empty: villages in Phase E),,NS.PB.4 Jalandhar,
+NS.PB.4.A,Jalandhar 1,NS.PB.4 Jalandhar,revenue subdistrict,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+NS.PB.4.B,Jalandhar 2,NS.PB.4 Jalandhar,revenue subdistrict,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+NS.PB.5.1,Sri Hargobindpur,NS.PB.5 Hoshiarpur,assembly seat,0,,,,,RETIRE-SEAT,NS.PB.1.7 Batala,NS.PB.1 Gurdaspur,"AC's largest sub-district present in master: Batala (Gurdaspur, 293 AC villages)"
+NS.PB.5.2,Bholath,NS.PB.5 Hoshiarpur,"assembly seat, name = LGD sub-district",>0,Bhulath,205,Kapurthala,108,MOVE,,NS.PB.11 Kapurthala (NEW),LOOSE spelling match: Bholath ~ Bhulath
+NS.PB.5.3,Phagwara,NS.PB.5 Hoshiarpur,subdistrict+AC name,>0,Phagwara,208,Kapurthala,132,MOVE,,NS.PB.11 Kapurthala (NEW),
+NS.PB.5.4,Mukerian,NS.PB.5 Hoshiarpur,subdistrict+AC name,>0,Mukerian,215,Hoshiarpur,313,KEEP,,NS.PB.5 Hoshiarpur,
+NS.PB.5.5,Dasuya,NS.PB.5 Hoshiarpur,subdistrict+AC name,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+NS.PB.5.6,Urmar,NS.PB.5 Hoshiarpur,assembly seat,0,,,,,RETIRE-SEAT (target needs hand check),,,Dasua (Hoshiarpur)=277; Tanda (Hoshiarpur)=159
+NS.PB.5.7,Sham Chaurasi,NS.PB.5 Hoshiarpur,assembly seat,0,,,,,RETIRE-SEAT,NS.PB.5.8 Hoshiarpur,NS.PB.5 Hoshiarpur,"AC's largest sub-district present in master: Hoshiarpur (Hoshiarpur, 84 AC villages)"
+NS.PB.5.8,Hoshiarpur,NS.PB.5 Hoshiarpur,subdistrict+AC name,>0,Hoshiarpur,216,Hoshiarpur,415,KEEP,,NS.PB.5 Hoshiarpur,
+NS.PB.5.9,Chabbewal,NS.PB.5 Hoshiarpur,assembly seat,0,,,,,RETIRE-SEAT,NS.PB.6.1 Garhshankar,NS.PB.5 Hoshiarpur,"AC's largest sub-district present in master: Garhshankar (Hoshiarpur, 320 AC villages)"
+NS.PB.6.1,Garhshankar,NS.PB.6 Anandpur Sahib,subdistrict+AC name,>0,Garhshankar,217,Hoshiarpur,300,MOVE,,NS.PB.5 Hoshiarpur,
+NS.PB.6.2,Banga,NS.PB.6 Anandpur Sahib,subdistrict+AC name,0,Banga,5993,Shahid Bhagat Singh Nagar,110,MOVE (empty: villages in Phase E),,NS.PB.18 Shahid Bhagat Singh Nagar (NEW),
+NS.PB.6.3,Nawan Shahr,NS.PB.6 Anandpur Sahib,subdistrict+AC name,>0,Nawanshahr,218,Shahid Bhagat Singh Nagar,177,MOVE,,NS.PB.18 Shahid Bhagat Singh Nagar (NEW),
+NS.PB.6.4,Balachaur,NS.PB.6 Anandpur Sahib,subdistrict+AC name,>0,Balachaur,219,Shahid Bhagat Singh Nagar,185,MOVE,,NS.PB.18 Shahid Bhagat Singh Nagar (NEW),
+NS.PB.6.5,Anandpur Sahib,NS.PB.6 Anandpur Sahib,subdistrict+AC name,>0,Anandpur Sahib,262,Rupnagar,190,MOVE,,NS.PB.16 Rupnagar (NEW),
+NS.PB.6.6,Rupnagar,NS.PB.6 Anandpur Sahib,subdistrict+AC name,>0,Rup Nagar,264,Rupnagar,176,MOVE,,NS.PB.16 Rupnagar (NEW),
+NS.PB.6.7,Chamkaur Sahib,NS.PB.6 Anandpur Sahib,subdistrict+AC name,>0,Chamkaur Sahib,265,Rupnagar,122,MOVE,,NS.PB.16 Rupnagar (NEW),
+NS.PB.6.8,Kharar,NS.PB.6 Anandpur Sahib,subdistrict+AC name,>0,Kharar,266,S.A.S Nagar,207,MOVE,,NS.PB.17 S.A.S Nagar (NEW),
+NS.PB.6.9,S.A.S. Nagar,NS.PB.6 Anandpur Sahib,subdistrict+AC name,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+NS.PB.6.A,Nangal,NS.PB.6 Anandpur Sahib,revenue subdistrict,>0,Nangal,263,Rupnagar,72,MOVE,,NS.PB.16 Rupnagar (NEW),
+NS.PB.7.1,Bassi Pathana,NS.PB.7 Fatehgarh Sahib,subdistrict+AC name,>0,Bassi Pathana,220,Fatehgarh Sahib,100,KEEP,,NS.PB.7 Fatehgarh Sahib,
+NS.PB.7.2,Fatehgarh Sahib,NS.PB.7 Fatehgarh Sahib,subdistrict+AC name,>0,Fatehgarh Sahib,221,Fatehgarh Sahib,175,KEEP,,NS.PB.7 Fatehgarh Sahib,
+NS.PB.7.3,Amloh,NS.PB.7 Fatehgarh Sahib,subdistrict+AC name,>0,Amloh,222,Fatehgarh Sahib,106,KEEP,,NS.PB.7 Fatehgarh Sahib,
+NS.PB.7.4,Khanna,NS.PB.7 Fatehgarh Sahib,subdistrict+AC name,>0,Khanna,225,Ludhiana,72,MOVE,,NS.PB.8 Ludhiana,
+NS.PB.7.5,Samrala,NS.PB.7 Fatehgarh Sahib,subdistrict+AC name,>0,Samrala,224,Ludhiana,200,MOVE,,NS.PB.8 Ludhiana,
+NS.PB.7.6,Sahnewal,NS.PB.7 Fatehgarh Sahib,assembly seat,0,,,,,RETIRE-SEAT (target needs hand check),,,Ludhiana (East) (Ludhiana)=171
+NS.PB.7.7,Payal,NS.PB.7 Fatehgarh Sahib,subdistrict+AC name,>0,Payal,226,Ludhiana,114,MOVE,,NS.PB.8 Ludhiana,
+NS.PB.7.8,Raikot,NS.PB.7 Fatehgarh Sahib,subdistrict+AC name,>0,Raikot,229,Ludhiana,77,MOVE,,NS.PB.8 Ludhiana,
+NS.PB.7.9,Amargarh,NS.PB.7 Fatehgarh Sahib,subdistrict+AC name,0,Amargarh,7122,Malerkotla,49,MOVE (empty: villages in Phase E),,NS.PB.12 Malerkotla (NEW),
+NS.PB.7.A,Khamanon,NS.PB.7 Fatehgarh Sahib,revenue subdistrict,>0,Khamanon,223,Fatehgarh Sahib,76,KEEP,,NS.PB.7 Fatehgarh Sahib,
+NS.PB.7.B,Ludhiana,NS.PB.7 Fatehgarh Sahib,revenue subdistrict,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+NS.PB.8.1,Ludhiana East,NS.PB.8 Ludhiana,"assembly seat, name = LGD sub-district",0,Ludhiana (East),227,Ludhiana,204,KEEP (empty: villages in Phase E),,NS.PB.8 Ludhiana,
+NS.PB.8.2,Ludhiana South,NS.PB.8 Ludhiana,"assembly seat, name = LGD sub-district",0,Ludhiana (East),227,Ludhiana,204,MERGE (twin),NS.PB.8.1,NS.PB.8 Ludhiana,LOOSE spelling match: Ludhiana South ~ Ludhiana (East)
+NS.PB.8.3,Atam Nagar,NS.PB.8 Ludhiana,assembly seat,0,,,,,RETIRE-SEAT,NS.PB.7.7 Payal,NS.PB.8 Ludhiana,"AC's largest sub-district present in master: Payal (Ludhiana, 15 AC villages)"
+NS.PB.8.4,Ludhiana Central,NS.PB.8 Ludhiana,assembly seat,0,,,,,RETIRE-SEAT,NS.PB.7.7 Payal,NS.PB.8 Ludhiana,"AC's largest sub-district present in master: Payal (Ludhiana, 1 AC villages)"
+NS.PB.8.5,Ludhiana West,NS.PB.8 Ludhiana,"assembly seat, name = LGD sub-district",0,Ludhiana (West),228,Ludhiana,151,KEEP (empty: villages in Phase E),,NS.PB.8 Ludhiana,
+NS.PB.8.6,Ludhiana North,NS.PB.8 Ludhiana,assembly seat,0,,,,,RETIRE-SEAT,NS.PB.7.5 Samrala,NS.PB.8 Ludhiana,"AC's largest sub-district present in master: Samrala (Ludhiana, 15 AC villages)"
+NS.PB.8.7,Gill,NS.PB.8 Ludhiana,assembly seat,0,,,,,RETIRE-SEAT (target needs hand check),,,Ludhiana (West) (Ludhiana)=122; Ludhiana (East) (Ludhiana)=39
+NS.PB.8.8,Dakha,NS.PB.8 Ludhiana,assembly seat,0,,,,,RETIRE-SEAT,NS.PB.8.9 Jagraon,NS.PB.8 Ludhiana,"AC's largest sub-district present in master: Jagraon (Ludhiana, 69 AC villages)"
+NS.PB.8.9,Jagraon,NS.PB.8 Ludhiana,subdistrict+AC name,>0,Jagraon,230,Ludhiana,139,KEEP,,NS.PB.8 Ludhiana,
+NS.PB.9.1,Nihal Singhwala,NS.PB.9 Faridkot,subdistrict+AC name,>0,Nihal Singhwala,231,Moga,40,MOVE,,NS.PB.14 Moga (NEW),
+NS.PB.9.2,Bhagha Purana,NS.PB.9 Faridkot,subdistrict+AC name,>0,Bagha Purana,232,Moga,56,MOVE,,NS.PB.14 Moga (NEW),LOOSE spelling match: Bhagha Purana ~ Bagha Purana
+NS.PB.9.3,Moga,NS.PB.9 Faridkot,subdistrict+AC name,>0,Moga,233,Moga,83,MOVE,,NS.PB.14 Moga (NEW),
+NS.PB.9.4,Dharamkot,NS.PB.9 Faridkot,subdistrict+AC name,0,Dharamkot,5996,Moga,151,MOVE (empty: villages in Phase E),,NS.PB.14 Moga (NEW),
+NS.PB.9.5,Gidderbaha,NS.PB.9 Faridkot,subdistrict+AC name,>0,Gidderbaha,240,Sri Muktsar Sahib,48,MOVE,,NS.PB.19 Sri Muktsar Sahib (NEW),
+NS.PB.9.6,Faridkot,NS.PB.9 Faridkot,subdistrict+AC name,>0,Faridkot,242,Faridkot,97,KEEP,,NS.PB.9 Faridkot,
+NS.PB.9.7,Kotkapura,NS.PB.9 Faridkot,revenue subdistrict,0,Kotkapura,5984,Faridkot,34,KEEP (empty: villages in Phase E),,NS.PB.9 Faridkot,
+NS.PB.9.8,Jaitu,NS.PB.9 Faridkot,subdistrict+AC name,>0,Jaitu,243,Faridkot,42,KEEP,,NS.PB.9 Faridkot,
+NS.PB.9.9,Rampura Phul,NS.PB.9 Faridkot,subdistrict+AC name,>0,Rampura Phul,244,Bathinda,57,MOVE,,NS.PB.B Bathinda,
+NS.PB.A.1,Firozpur City,NS.PB.A Firozpur,assembly seat,>0,,,,,VILLAGE CHECK,NS.PB.A.2 Firozpur,NS.PB.10 Ferozepur,assembly seat WITH villages: where they belong decides (village check); AC: Firozpur (Ferozepur)=97; Guruharsahai (Ferozepur)=2
+NS.PB.A.2,Firozpur Rural,NS.PB.A Firozpur,"assembly seat, name = LGD sub-district",>0,Firozpur,235,Ferozepur,308,MOVE,,NS.PB.10 Ferozepur (NEW),admin-suffix match: Firozpur Rural = Firozpur
+NS.PB.A.3,Guru Har Sahai,NS.PB.A Firozpur,subdistrict+AC name,0,Guruharsahai,6011,Ferozepur,119,MOVE (empty: villages in Phase E),,NS.PB.10 Ferozepur (NEW),
+NS.PB.A.4,Jalalabad,NS.PB.A Firozpur,subdistrict+AC name,>0,Jalalabad,236,Fazilka,135,MOVE,,NS.PB.F Fazilka (NEW),
+NS.PB.A.5,Fazilka,NS.PB.A Firozpur,subdistrict+AC name,>0,Fazilka,237,Fazilka,145,MOVE,,NS.PB.F Fazilka (NEW),
+NS.PB.A.6,Abohar,NS.PB.A Firozpur,subdistrict+AC name,>0,Abohar,238,Fazilka,80,MOVE,,NS.PB.F Fazilka (NEW),
+NS.PB.A.7,Balluana,NS.PB.A Firozpur,assembly seat,0,,,,,RETIRE-SEAT,NS.PB.A.6 Abohar,NS.PB.F Fazilka,"AC's largest sub-district present in master: Abohar (Fazilka, 22 AC villages)"
+NS.PB.A.8,Malout,NS.PB.A Firozpur,subdistrict+AC name,>0,Malout,239,Sri Muktsar Sahib,91,MOVE,,NS.PB.19 Sri Muktsar Sahib (NEW),
+NS.PB.A.9,Muktsar,NS.PB.A Firozpur,assembly seat,>0,,,,,VILLAGE CHECK,NS.PB.9.5 Gidderbaha,NS.PB.19 Sri Muktsar Sahib,assembly seat WITH villages: where they belong decides (village check); AC: Sri Muktsar Sahib (Sri Muktsar Sahib)=120; Gidderbaha (Sri Muktsar Sahib)=1
+NS.PB.B.1,Lambi,NS.PB.B Bathinda,assembly seat,0,,,,,RETIRE-SEAT,NS.PB.A.8 Malout,NS.PB.19 Sri Muktsar Sahib,"AC's largest sub-district present in master: Malout (Sri Muktsar Sahib, 77 AC villages)"
+NS.PB.B.2,Bhucho Mandi,NS.PB.B Bathinda,assembly seat,0,,,,,RETIRE-SEAT,NS.PB.B.3 Bathinda,NS.PB.B Bathinda,"AC's largest sub-district present in master: Bathinda (Bathinda, 109 AC villages)"
+NS.PB.B.3,Bathinda Urban,NS.PB.B Bathinda,"assembly seat, name = LGD sub-district",>0,Bathinda,245,Bathinda,121,KEEP,,NS.PB.B Bathinda,admin-suffix match: Bathinda Urban = Bathinda
+NS.PB.B.4,Bathinda Rural,NS.PB.B Bathinda,"assembly seat, name = LGD sub-district",>0,Bathinda,245,Bathinda,121,MERGE (twin),NS.PB.B.3,NS.PB.B Bathinda,admin-suffix match: Bathinda Rural = Bathinda
+NS.PB.B.5,Talwandi Sabo,NS.PB.B Bathinda,subdistrict+AC name,>0,Talwandi Sabo,246,Bathinda,59,KEEP,,NS.PB.B Bathinda,
+NS.PB.B.6,Maur,NS.PB.B Bathinda,subdistrict+AC name,0,Maur,6858,Bathinda,55,KEEP (empty: villages in Phase E),,NS.PB.B Bathinda,
+NS.PB.B.7,Mansa,NS.PB.B Bathinda,subdistrict+AC name,>0,Mansa,249,Mansa,86,MOVE,,NS.PB.13 Mansa (NEW),
+NS.PB.B.8,Sardulgarh,NS.PB.B Bathinda,subdistrict+AC name,>0,Sardulgarh,247,Mansa,70,MOVE,,NS.PB.13 Mansa (NEW),
+NS.PB.B.9,Budhlada,NS.PB.B Bathinda,subdistrict+AC name,>0,Budhlada,248,Mansa,88,MOVE,,NS.PB.13 Mansa (NEW),
+NS.PB.C.1,Lehra,NS.PB.C Sangrur,subdistrict+AC name,>0,Lehra,273,Sangrur,40,KEEP,,NS.PB.C Sangrur,
+NS.PB.C.2,Dirba,NS.PB.C Sangrur,subdistrict+AC name,0,Dirba,6852,Sangrur,36,KEEP (empty: villages in Phase E),,NS.PB.C Sangrur,
+NS.PB.C.3,Sunam,NS.PB.C Sangrur,subdistrict+AC name,>0,Sunam,272,Sangrur,48,KEEP,,NS.PB.C Sangrur,
+NS.PB.C.4,Bhadaur,NS.PB.C Sangrur,assembly seat,>0,,,,,VILLAGE CHECK,NS.PB.C.5 Barnala,NS.PB.E Barnala,assembly seat WITH villages: where they belong decides (village check); AC: Tapa (Barnala)=77; Barnala (Barnala)=9
+NS.PB.C.5,Barnala,NS.PB.C Sangrur,subdistrict+AC name,>0,Barnala,275,Barnala,54,MOVE,,NS.PB.E Barnala (NEW),
+NS.PB.C.6,Mehal Kalan,NS.PB.C Sangrur,subdistrict+AC name,0,Mehal Kalan,7409,Barnala,27,MOVE (empty: villages in Phase E),,NS.PB.E Barnala (NEW),
+NS.PB.C.7,Malerkotla,NS.PB.C Sangrur,subdistrict+AC name,>0,Malerkotla,269,Malerkotla,90,MOVE,,NS.PB.12 Malerkotla (NEW),
+NS.PB.C.8,Dhuri,NS.PB.C Sangrur,subdistrict+AC name,>0,Dhuri,270,Sangrur,97,KEEP,,NS.PB.C Sangrur,
+NS.PB.C.9,Sangrur,NS.PB.C Sangrur,subdistrict+AC name,>0,Sangrur,271,Sangrur,59,KEEP,,NS.PB.C Sangrur,
+NS.PB.C.A,Moonak,NS.PB.C Sangrur,revenue subdistrict,>0,Moonak,274,Sangrur,48,KEEP,,NS.PB.C Sangrur,
+NS.PB.D.1,Nabha,NS.PB.D Patiala,subdistrict+AC name,>0,Nabha,252,Patiala,174,KEEP,,NS.PB.D Patiala,
+NS.PB.D.2,Patiala Rural,NS.PB.D Patiala,"assembly seat, name = LGD sub-district",0,Patiala,253,Patiala,269,KEEP (empty: villages in Phase E),,NS.PB.D Patiala,admin-suffix match: Patiala Rural = Patiala
+NS.PB.D.3,Rajpura,NS.PB.D Patiala,subdistrict+AC name,>0,Rajpura,254,Patiala,237,KEEP,,NS.PB.D Patiala,
+NS.PB.D.4,Dera Bassi,NS.PB.D Patiala,subdistrict+AC name,>0,Dera Bassi,268,S.A.S Nagar,152,MOVE,,NS.PB.17 S.A.S Nagar (NEW),
+NS.PB.D.5,Ghanaur,NS.PB.D Patiala,assembly seat,0,,,,,RETIRE-SEAT,NS.PB.D.3 Rajpura,NS.PB.D Patiala,"AC's largest sub-district present in master: Rajpura (Patiala, 268 AC villages)"
+NS.PB.D.6,Sanour,NS.PB.D Patiala,assembly seat,0,,,,,RETIRE-SEAT,NS.PB.D.2 Patiala,NS.PB.D Patiala,"AC's largest sub-district present in master: Patiala (Patiala, 50 AC villages)"
+NS.PB.D.7,Patiala,NS.PB.D Patiala,subdistrict+AC name,>0,Patiala,253,Patiala,269,MERGE (twin),NS.PB.D.2,NS.PB.D Patiala,
+NS.PB.D.8,Samana,NS.PB.D Patiala,subdistrict+AC name,>0,Samana,250,Patiala,73,KEEP,,NS.PB.D Patiala,
+NS.PB.D.9,Shutrana,NS.PB.D Patiala,assembly seat,0,,,,,RETIRE-SEAT,NS.PB.D.A Patran,NS.PB.D Patiala,"AC's largest sub-district present in master: Patran (Patiala, 120 AC villages)"
+NS.PB.D.A,Patran,NS.PB.D Patiala,revenue subdistrict,>0,Patran,251,Patiala,69,KEEP,,NS.PB.D Patiala,

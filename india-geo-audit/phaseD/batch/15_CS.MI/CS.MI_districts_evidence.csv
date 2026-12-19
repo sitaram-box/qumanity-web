@@ -1,0 +1,13 @@
+id,name,lgd_code,lgd_name,verdict,crosswalk_to,note
+CS.MI.1,Mizoram,,,RETIRE (Lok Sabha seat),CS.MI.2 Aizawl,Aizawl 66; Lunglei 57; Serchhip 44; Lawngtlai 44; Kolasib 39; Champhai 37; Saitual 31; Mamit 21 (LGD villages of its tehsils)
+CS.MI.2,Aizawl,261,Aizawl,ADD,,proposed id (next free in master structure)
+CS.MI.3,Champhai,262,Champhai,ADD,,proposed id (next free in master structure)
+CS.MI.4,Hnahthial,726,Hnahthial,ADD,,proposed id (next free in master structure)
+CS.MI.5,Khawzawl,728,Khawzawl,ADD,,proposed id (next free in master structure)
+CS.MI.6,Kolasib,263,Kolasib,ADD,,proposed id (next free in master structure)
+CS.MI.7,Lawngtlai,264,Lawngtlai,ADD,,proposed id (next free in master structure)
+CS.MI.8,Lunglei,265,Lunglei,ADD,,proposed id (next free in master structure)
+CS.MI.9,Mamit,266,Mamit,ADD,,proposed id (next free in master structure)
+CS.MI.A,Saitual,727,Saitual,ADD,,proposed id (next free in master structure)
+CS.MI.B,Serchhip,268,Serchhip,ADD,,proposed id (next free in master structure)
+CS.MI.C,Siaha,267,Siaha,ADD,,proposed id (next free in master structure)

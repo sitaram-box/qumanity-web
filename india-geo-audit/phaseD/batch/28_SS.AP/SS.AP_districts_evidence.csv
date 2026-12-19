@@ -1,0 +1,42 @@
+id,name,lgd_code,lgd_name,verdict,crosswalk_to,note
+SS.AP.1,Srikakulam,519,Srikakulam,KEEP,,
+SS.AP.2,Vizianagaram,521,Vizianagaram,KEEP,,
+SS.AP.3,Araku,,,RETIRE (Lok Sabha seat),SS.AP.1A Alluri Sitharama Raju,Alluri Sitharama Raju 2477; Parvathipuram Manyam 742; Vizianagaram 605; Anakapalli 529; Polavaram 77; Visakhapatnam 66; East Godavari 13 (LGD villages of its tehsils)
+SS.AP.4,Visakhapatnam,520,Visakhapatnam,KEEP,,
+SS.AP.5,Anakapalli,744,Anakapalli,KEEP,,
+SS.AP.6,Kakinada,746,Kakinada,KEEP,,
+SS.AP.7,Rajahmundry,,,RETIRE (Lok Sabha seat),SS.AP.1E East Godavari,East Godavari 90 (LGD villages of its tehsils)
+SS.AP.8,Amalapuram,,,RETIRE (Lok Sabha seat),SS.AP.1D Dr. B.R. Ambedkar Konaseema,Dr. B.R. Ambedkar Konaseema 77; Krishna 25; East Godavari 14 (LGD villages of its tehsils)
+SS.AP.9,Narasapuram,,,RETIRE (no LGD district by name; check),SS.AP.28 West Godavari,West Godavari 97 (LGD villages of its tehsils)
+SS.AP.A,Eluru,748,Eluru,KEEP,,
+SS.AP.B,Vijayawada,,,RETIRE (Lok Sabha seat),SS.AP.21 Ntr,Ntr 73 (LGD villages of its tehsils)
+SS.AP.C,Machilipatnam,,,RETIRE (Lok Sabha seat),SS.AP.1F Krishna,Krishna 447; Ntr 164; Eluru 133 (LGD villages of its tehsils)
+SS.AP.D,Narasaraopet,,,RETIRE (Lok Sabha seat),SS.AP.22 Palnadu,Palnadu 334; Guntur 142; Bapatla 81; Chittoor 7 (LGD villages of its tehsils)
+SS.AP.E,Guntur,506,Guntur,KEEP,,
+SS.AP.F,Bapatla,750,Bapatla,KEEP,,
+SS.AP.10,Ongole,,,RETIRE (Lok Sabha seat),SS.AP.20 Markapuram,Markapuram 510; Prakasam 430; Bapatla 50 (LGD villages of its tehsils)
+SS.AP.11,Nellore,,,RETIRE (Lok Sabha seat),SS.AP.26 Sri Potti Sriramulu Nellore,Sri Potti Sriramulu Nellore 96 (LGD villages of its tehsils)
+SS.AP.12,Tirupati,752,Tirupati,KEEP,,
+SS.AP.13,Kadapa,,,RETIRE (Lok Sabha seat),SS.AP.29 Y.S.R. Kadapa,Y.S.R. Kadapa 763; Tirupati 87; Annamayya 58 (LGD villages of its tehsils)
+SS.AP.14,Rajampet,,,RETIRE (Lok Sabha seat),SS.AP.1C Annamayya,Annamayya 91; Y.S.R. Kadapa 23; Tirupati 14 (LGD villages of its tehsils)
+SS.AP.15,Nandyal,755,Nandyal,KEEP,,
+SS.AP.16,Kurnool,511,Kurnool,KEEP,,
+SS.AP.17,Anantapur,,,RETIRE (Lok Sabha seat),SS.AP.1B Ananthapuramu,Ananthapuramu 477; Sri Sathya Sai 364 (LGD villages of its tehsils)
+SS.AP.18,Hindupur,,,RETIRE (Lok Sabha seat),SS.AP.27 Sri Sathya Sai,Sri Sathya Sai 97 (LGD villages of its tehsils)
+SS.AP.19,Chittoor,503,Chittoor,KEEP,,
+SS.AP.1A,Alluri Sitharama Raju,745,Alluri Sitharama Raju,ADD,,proposed id (next free in master structure)
+SS.AP.1B,Ananthapuramu,502,Ananthapuramu,ADD,,proposed id (next free in master structure)
+SS.AP.1C,Annamayya,753,Annamayya,ADD,,proposed id (next free in master structure)
+SS.AP.1D,Dr. B.R. Ambedkar Konaseema,747,Dr. B.R. Ambedkar Konaseema,ADD,,proposed id (next free in master structure)
+SS.AP.1E,East Godavari,505,East Godavari,ADD,,proposed id (next free in master structure)
+SS.AP.1F,Krishna,510,Krishna,ADD,,proposed id (next free in master structure)
+SS.AP.20,Markapuram,790,Markapuram,ADD,,proposed id (next free in master structure)
+SS.AP.21,Ntr,749,Ntr,ADD,,proposed id (next free in master structure)
+SS.AP.22,Palnadu,751,Palnadu,ADD,,proposed id (next free in master structure)
+SS.AP.23,Parvathipuram Manyam,743,Parvathipuram Manyam,ADD,,proposed id (next free in master structure)
+SS.AP.24,Polavaram,791,Polavaram,ADD,,proposed id (next free in master structure)
+SS.AP.25,Prakasam,517,Prakasam,ADD,,proposed id (next free in master structure)
+SS.AP.26,Sri Potti Sriramulu Nellore,515,Sri Potti Sriramulu Nellore,ADD,,proposed id (next free in master structure)
+SS.AP.27,Sri Sathya Sai,754,Sri Sathya Sai,ADD,,proposed id (next free in master structure)
+SS.AP.28,West Godavari,523,West Godavari,ADD,,proposed id (next free in master structure)
+SS.AP.29,Y.S.R. Kadapa,504,Y.S.R. Kadapa,ADD,,proposed id (next free in master structure)

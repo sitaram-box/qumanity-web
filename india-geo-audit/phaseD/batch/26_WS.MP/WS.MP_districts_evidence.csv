@@ -1,0 +1,57 @@
+id,name,lgd_code,lgd_name,verdict,crosswalk_to,note
+WS.MP.1,Morena,417,Morena,KEEP,,
+WS.MP.2,Bhind,395,Bhind,KEEP,,
+WS.MP.3,Gwalior,407,Gwalior,KEEP,,
+WS.MP.4,Guna,406,Guna,KEEP,,
+WS.MP.5,Rajgarh,422,Rajgarh,KEEP,,
+WS.MP.6,Sagar,425,Sagar,KEEP,,
+WS.MP.7,Damoh,400,Damoh,KEEP,,
+WS.MP.8,Khajuraho,,,RETIRE (Lok Sabha seat),WS.MP.30 Panna,Panna 1170; Katni 756; Chhatarpur 218 (LGD villages of its tehsils)
+WS.MP.9,Satna,426,Satna,KEEP,,
+WS.MP.A,Rewa,424,Rewa,KEEP,,
+WS.MP.B,Sidhi,433,Sidhi,KEEP,,
+WS.MP.C,Shahdol,429,Shahdol,KEEP,,
+WS.MP.D,Jabalpur,411,Jabalpur,KEEP,,
+WS.MP.E,Mandla,415,Mandla,KEEP,,
+WS.MP.F,Balaghat,392,Balaghat,KEEP,,
+WS.MP.10,Chhindwara,399,Chhindwara,KEEP,,
+WS.MP.11,Betul,394,Betul,KEEP,,
+WS.MP.12,Hoshangabad,409,Narmadapuram,KEEP,,name differs from LGD
+WS.MP.13,Vidisha,437,Vidisha,KEEP,,
+WS.MP.14,Bhopal,396,Bhopal,KEEP,,
+WS.MP.15,Dewas,402,Dewas,KEEP,,
+WS.MP.16,Khandwa,405,Khandwa (East Nimar),KEEP,,name differs from LGD
+WS.MP.17,Khargone,414,Khargone (West Nimar),KEEP,,name differs from LGD
+WS.MP.18,Ratlam,423,Ratlam,KEEP,,
+WS.MP.19,Dhar,403,Dhar,KEEP,,
+WS.MP.1A,Indore,410,Indore,KEEP,,
+WS.MP.1B,Ujjain,435,Ujjain,KEEP,,
+WS.MP.1C,Mandsaur,416,Mandsaur,KEEP,,
+WS.MP.1D,Tikamgarh,434,Tikamgarh,KEEP,,
+WS.MP.1E,Agar-Malwa,667,Agar-Malwa,ADD,,proposed id (next free in master structure)
+WS.MP.1F,Alirajpur,639,Alirajpur,ADD,,proposed id (next free in master structure)
+WS.MP.20,Anuppur,390,Anuppur,ADD,,proposed id (next free in master structure)
+WS.MP.21,Ashoknagar,391,Ashoknagar,ADD,,proposed id (next free in master structure)
+WS.MP.22,Barwani,393,Barwani,ADD,,proposed id (next free in master structure)
+WS.MP.23,Burhanpur,397,Burhanpur,ADD,,proposed id (next free in master structure)
+WS.MP.24,Chhatarpur,398,Chhatarpur,ADD,,proposed id (next free in master structure)
+WS.MP.25,Datia,401,Datia,ADD,,proposed id (next free in master structure)
+WS.MP.26,Dindori,404,Dindori,ADD,,proposed id (next free in master structure)
+WS.MP.27,Harda,408,Harda,ADD,,proposed id (next free in master structure)
+WS.MP.28,Jhabua,412,Jhabua,ADD,,proposed id (next free in master structure)
+WS.MP.29,Katni,413,Katni,ADD,,proposed id (next free in master structure)
+WS.MP.2A,MAUGANJ,766,MAUGANJ,ADD,,proposed id (next free in master structure)
+WS.MP.2B,Maihar,784,Maihar,ADD,,proposed id (next free in master structure)
+WS.MP.2C,Narsimhapur,418,Narsimhapur,ADD,,proposed id (next free in master structure)
+WS.MP.2D,Neemuch,419,Neemuch,ADD,,proposed id (next free in master structure)
+WS.MP.2E,Niwari,722,Niwari,ADD,,proposed id (next free in master structure)
+WS.MP.2F,Pandhurna,785,Pandhurna,ADD,,proposed id (next free in master structure)
+WS.MP.30,Panna,420,Panna,ADD,,proposed id (next free in master structure)
+WS.MP.31,Raisen,421,Raisen,ADD,,proposed id (next free in master structure)
+WS.MP.32,Sehore,427,Sehore,ADD,,proposed id (next free in master structure)
+WS.MP.33,Seoni,428,Seoni,ADD,,proposed id (next free in master structure)
+WS.MP.34,Shajapur,430,Shajapur,ADD,,proposed id (next free in master structure)
+WS.MP.35,Sheopur,431,Sheopur,ADD,,proposed id (next free in master structure)
+WS.MP.36,Shivpuri,432,Shivpuri,ADD,,proposed id (next free in master structure)
+WS.MP.37,Singrauli,638,Singrauli,ADD,,proposed id (next free in master structure)
+WS.MP.38,Umaria,436,Umaria,ADD,,proposed id (next free in master structure)

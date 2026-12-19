@@ -1,0 +1,290 @@
+tehsil_id,tehsil,our_district,kind,villages_in_master,lgd_subdistrict,lgd_code,lgd_district,lgd_villages,verdict,target,target_district,note
+WS.GJ.1.1,Abdasa,WS.GJ.1 Kachchh,subdistrict+AC name,>0,Abdasa,3728,Kachchh,157,KEEP,,WS.GJ.1 Kachchh,
+WS.GJ.1.2,Mandvi (Kachchh),WS.GJ.1 Kachchh,subdistrict+AC name,0,Mandvi,3729,Kachchh,100,KEEP (empty: villages in Phase E),,WS.GJ.1 Kachchh,
+WS.GJ.1.3,Bhuj,WS.GJ.1 Kachchh,subdistrict+AC name,>0,Bhuj,3726,Kachchh,182,KEEP,,WS.GJ.1 Kachchh,
+WS.GJ.1.4,Anjar,WS.GJ.1 Kachchh,subdistrict+AC name,>0,Anjar,3725,Kachchh,70,KEEP,,WS.GJ.1 Kachchh,
+WS.GJ.1.5,Gandhidham,WS.GJ.1 Kachchh,subdistrict+AC name,>0,Gandhidham,3731,Kachchh,10,KEEP,,WS.GJ.1 Kachchh,
+WS.GJ.1.6,Rapar,WS.GJ.1 Kachchh,subdistrict+AC name,0,Rapar,3723,Kachchh,101,KEEP (empty: villages in Phase E),,WS.GJ.1 Kachchh,
+WS.GJ.1.7,Morbi,WS.GJ.1 Kachchh,"assembly seat, name = LGD sub-district",>0,Morvi,3799,Morbi,94,MOVE,,WS.GJ.22 Morbi (NEW),LOOSE spelling match: Morbi ~ Morvi
+WS.GJ.1.8,Bhachau,WS.GJ.1 Kachchh,revenue subdistrict,>0,Bhachau,3724,Kachchh,73,KEEP,,WS.GJ.1 Kachchh,
+WS.GJ.1.9,Lakhpat,WS.GJ.1 Kachchh,revenue subdistrict,>0,Lakhpat,3722,Kachchh,101,KEEP,,WS.GJ.1 Kachchh,
+WS.GJ.1.A,Mandvi,WS.GJ.1 Kachchh,subdistrict+AC name,>0,Mandvi,3729,Kachchh,100,MERGE (twin),WS.GJ.1.2,WS.GJ.1 Kachchh,
+WS.GJ.1.B,Mundra,WS.GJ.1 Kachchh,revenue subdistrict,>0,Mundra,3730,Kachchh,64,KEEP,,WS.GJ.1 Kachchh,
+WS.GJ.1.C,Nakhatrana,WS.GJ.1 Kachchh,revenue subdistrict,>0,Nakhatrana,3727,Kachchh,139,KEEP,,WS.GJ.1 Kachchh,
+WS.GJ.1.D,Rapa,WS.GJ.1 Kachchh,revenue subdistrict,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+WS.GJ.2.1,Vav,WS.GJ.2 Banaskantha,subdistrict+AC name,>0,Vav,3732,Vav-Tharad,36,MOVE,,WS.GJ.25 Vav-Tharad (NEW),
+WS.GJ.2.2,Tharad,WS.GJ.2 Banaskantha,subdistrict+AC name,>0,Tharad,3733,Vav-Tharad,93,MOVE,,WS.GJ.25 Vav-Tharad (NEW),
+WS.GJ.2.3,Dhanera,WS.GJ.2 Banaskantha,subdistrict+AC name,>0,Dhanera,3734,Banas Kantha,79,KEEP,,WS.GJ.2 Banas Kantha,
+WS.GJ.2.4,Danta,WS.GJ.2 Banaskantha,subdistrict+AC name,>0,Danta,3737,Banas Kantha,115,KEEP,,WS.GJ.2 Banas Kantha,
+WS.GJ.2.5,Palanpur,WS.GJ.2 Banaskantha,subdistrict+AC name,>0,Palanpur,3739,Banas Kantha,119,KEEP,,WS.GJ.2 Banas Kantha,
+WS.GJ.2.6,Deesa,WS.GJ.2 Banaskantha,subdistrict+AC name,>0,Deesa,3740,Banas Kantha,116,KEEP,,WS.GJ.2 Banas Kantha,
+WS.GJ.2.7,Deodar,WS.GJ.2 Banaskantha,subdistrict+AC name,>0,Deodar,3741,Vav-Tharad,64,MOVE,,WS.GJ.25 Vav-Tharad (NEW),
+WS.GJ.2.8,Amirgadh,WS.GJ.2 Banaskantha,revenue subdistrict,>0,Amirgadh,3736,Banas Kantha,69,KEEP,,WS.GJ.2 Banas Kantha,
+WS.GJ.2.9,Bhabhar,WS.GJ.2 Banaskantha,revenue subdistrict,>0,Bhabhar,3742,Vav-Tharad,53,MOVE,,WS.GJ.25 Vav-Tharad (NEW),
+WS.GJ.2.A,Dantiwada,WS.GJ.2 Banaskantha,revenue subdistrict,>0,Dantiwada,3735,Banas Kantha,57,KEEP,,WS.GJ.2 Banas Kantha,
+WS.GJ.3.1,Vadgam,WS.GJ.3 Patan,subdistrict+AC name,>0,Vadgam,3738,Banas Kantha,110,MOVE,,WS.GJ.2 Banas Kantha,
+WS.GJ.3.2,Kankrej,WS.GJ.3 Patan,subdistrict+AC name,>0,Kankrej,3743,Banas Kantha,50,MOVE,,WS.GJ.2 Banas Kantha,
+WS.GJ.3.3,Radhanpur,WS.GJ.3 Patan,subdistrict+AC name,>0,Radhanpur,3745,Patan,56,KEEP,,WS.GJ.3 Patan,
+WS.GJ.3.4,Chanasma,WS.GJ.3 Patan,subdistrict+AC name,>0,Chanasma,3750,Patan,61,KEEP,,WS.GJ.3 Patan,
+WS.GJ.3.5,Patan,WS.GJ.3 Patan,subdistrict+AC name,>0,Patan,3747,Patan,65,KEEP,,WS.GJ.3 Patan,
+WS.GJ.3.6,Sidhpur,WS.GJ.3 Patan,subdistrict+AC name,>0,Sidhpur,3746,Patan,56,KEEP,,WS.GJ.3 Patan,
+WS.GJ.3.7,Kheralu,WS.GJ.3 Patan,subdistrict+AC name,>0,Kheralu,3752,Mahesana,50,MOVE,,WS.GJ.4 Mahesana,
+WS.GJ.3.8,Harij,WS.GJ.3 Patan,revenue subdistrict,>0,Harij,3748,Patan,46,KEEP,,WS.GJ.3 Patan,
+WS.GJ.3.9,Sami,WS.GJ.3 Patan,revenue subdistrict,>0,Sami,3749,Patan,58,KEEP,,WS.GJ.3 Patan,
+WS.GJ.3.A,Santalpur,WS.GJ.3 Patan,revenue subdistrict,>0,Santalpur,3744,Patan,72,KEEP,,WS.GJ.3 Patan,
+WS.GJ.4.1,Unjha,WS.GJ.4 Mahesana,subdistrict+AC name,>0,Unjha,3753,Mahesana,32,KEEP,,WS.GJ.4 Mahesana,
+WS.GJ.4.2,Visnagar,WS.GJ.4 Mahesana,subdistrict+AC name,>0,Visnagar,3754,Mahesana,58,KEEP,,WS.GJ.4 Mahesana,
+WS.GJ.4.3,Bechraji,WS.GJ.4 Mahesana,subdistrict+AC name,>0,Becharaji,3758,Mahesana,52,KEEP,,WS.GJ.4 Mahesana,LOOSE spelling match: Bechraji ~ Becharaji
+WS.GJ.4.4,Kadi,WS.GJ.4 Mahesana,subdistrict+AC name,>0,Kadi,3759,Mahesana,112,KEEP,,WS.GJ.4 Mahesana,
+WS.GJ.4.5,Mahesana,WS.GJ.4 Mahesana,subdistrict+AC name,>0,Mahesana,3757,Mahesana,96,KEEP,,WS.GJ.4 Mahesana,
+WS.GJ.4.6,Vijapur,WS.GJ.4 Mahesana,subdistrict+AC name,>0,Vijapur,3756,Mahesana,65,KEEP,,WS.GJ.4 Mahesana,
+WS.GJ.4.7,Mansa,WS.GJ.4 Mahesana,subdistrict+AC name,>0,Mansa,3774,Gandhinagar,62,MOVE,,WS.GJ.6 Gandhinagar,
+WS.GJ.4.8,Dehgam,WS.GJ.4 Mahesana,subdistrict+AC name,>0,Dehgam,3776,Gandhinagar,96,MOVE,,WS.GJ.6 Gandhinagar,
+WS.GJ.4.9,Gandhinagar,WS.GJ.4 Mahesana,revenue subdistrict,>0,Gandhinagar,3775,Gandhinagar,81,MOVE,,WS.GJ.6 Gandhinagar,
+WS.GJ.4.A,Kalol,WS.GJ.4 Mahesana,subdistrict+AC name,>0,Kalol,3886,Panch Mahals,75,MOVE,,WS.GJ.12 Panch Mahals,
+WS.GJ.4.B,Stlasana,WS.GJ.4 Mahesana,revenue subdistrict,>0,Satlasana,3751,Mahesana,73,KEEP,,WS.GJ.4 Mahesana,LOOSE spelling match: Stlasana ~ Satlasana
+WS.GJ.4.C,Vadnagar,WS.GJ.4 Mahesana,revenue subdistrict,>0,Vadnagar,3755,Mahesana,47,KEEP,,WS.GJ.4 Mahesana,
+WS.GJ.5.1,Himatnagar,WS.GJ.5 Sabarkantha,subdistrict+AC name,>0,Himatnagar,3766,Sabar Kantha,155,KEEP,,WS.GJ.5 Sabar Kantha,
+WS.GJ.5.2,Idar,WS.GJ.5 Sabarkantha,subdistrict+AC name,>0,Idar,3763,Sabar Kantha,144,KEEP,,WS.GJ.5 Sabar Kantha,
+WS.GJ.5.3,Khedbrahma,WS.GJ.5 Sabarkantha,subdistrict+AC name,>0,Khedbrahma,3760,Sabar Kantha,81,KEEP,,WS.GJ.5 Sabar Kantha,
+WS.GJ.5.4,Bhiloda,WS.GJ.5 Sabarkantha,subdistrict+AC name,>0,Bhiloda,3764,Arvalli,81,MOVE,,WS.GJ.1C Arvalli (NEW),
+WS.GJ.5.5,Modasa,WS.GJ.5 Sabarkantha,subdistrict+AC name,>0,Modasa,3769,Arvalli,107,MOVE,,WS.GJ.1C Arvalli (NEW),
+WS.GJ.5.6,Bayad,WS.GJ.5 Sabarkantha,subdistrict+AC name,>0,Bayad,3772,Arvalli,82,MOVE,,WS.GJ.1C Arvalli (NEW),
+WS.GJ.5.7,Prantij,WS.GJ.5 Sabarkantha,subdistrict+AC name,>0,Prantij,3767,Sabar Kantha,65,KEEP,,WS.GJ.5 Sabar Kantha,
+WS.GJ.5.8,Dhansura,WS.GJ.5 Sabarkantha,revenue subdistrict,>0,Dhansura,3770,Arvalli,73,MOVE,,WS.GJ.1C Arvalli (NEW),
+WS.GJ.5.9,Malpur,WS.GJ.5 Sabarkantha,revenue subdistrict,>0,Malpur,3771,Arvalli,100,MOVE,,WS.GJ.1C Arvalli (NEW),
+WS.GJ.5.A,Meghraj,WS.GJ.5 Sabarkantha,revenue subdistrict,>0,Meghraj,3765,Arvalli,130,MOVE,,WS.GJ.1C Arvalli (NEW),
+WS.GJ.5.B,Talod,WS.GJ.5 Sabarkantha,revenue subdistrict,>0,Talod,3768,Sabar Kantha,75,KEEP,,WS.GJ.5 Sabar Kantha,
+WS.GJ.5.C,Vadali,WS.GJ.5 Sabarkantha,revenue subdistrict,>0,Vadali,3762,Sabar Kantha,57,KEEP,,WS.GJ.5 Sabar Kantha,
+WS.GJ.5.D,Vijaynagar,WS.GJ.5 Sabarkantha,revenue subdistrict,>0,Vijaynagar,3761,Sabar Kantha,87,KEEP,,WS.GJ.5 Sabar Kantha,
+WS.GJ.6.1,Gandhinagar North,WS.GJ.6 Gandhinagar,assembly seat,0,,,,,RETIRE-SEAT,WS.GJ.4.9 Gandhinagar,WS.GJ.6 Gandhinagar,"AC's largest sub-district present in master: Gandhinagar (Gandhinagar, 29 AC villages)"
+WS.GJ.6.2,Kalol (Gandhinagar),WS.GJ.6 Gandhinagar,subdistrict+AC name,0,Kalol,3886,Panch Mahals,75,MERGE (twin),WS.GJ.4.A,WS.GJ.12 Panch Mahals,
+WS.GJ.6.3,Sanand,WS.GJ.6 Gandhinagar,subdistrict+AC name,>0,Sanand,3780,Ahmedabad,67,MOVE,,WS.GJ.1B Ahmedabad (NEW),
+WS.GJ.6.4,Ghatlodia,WS.GJ.6 Gandhinagar,subdistrict+AC name,0,Ghatlodiya,6513,Ahmedabad,20,MOVE (empty: villages in Phase E),,WS.GJ.1B Ahmedabad (NEW),LOOSE spelling match: Ghatlodia ~ Ghatlodiya
+WS.GJ.6.5,Vejalpur,WS.GJ.6 Gandhinagar,subdistrict+AC name,0,Vejalpur,6514,Ahmedabad,11,MOVE (empty: villages in Phase E),,WS.GJ.1B Ahmedabad (NEW),
+WS.GJ.6.6,Naranpura,WS.GJ.6 Gandhinagar,assembly seat,0,,,,,RETIRE-SEAT,WS.GJ.6.7 Sabarmati,WS.GJ.1B Ahmedabad,"AC's largest sub-district present in master: Sabarmati (Ahmedabad, 6 AC villages)"
+WS.GJ.6.7,Sabarmati,WS.GJ.6 Gandhinagar,subdistrict+AC name,0,Sabarmati,3781,Ahmedabad,14,MOVE (empty: villages in Phase E),,WS.GJ.1B Ahmedabad (NEW),
+WS.GJ.7.1,Dahegam,WS.GJ.7 Ahmedabad East,neither,0,,,,,HAND CHECK,,,no LGD sub-district by name
+WS.GJ.7.2,Gandhinagar South,WS.GJ.7 Ahmedabad East,assembly seat,0,,,,,RETIRE-SEAT,WS.GJ.4.9 Gandhinagar,WS.GJ.6 Gandhinagar,"AC's largest sub-district present in master: Gandhinagar (Gandhinagar, 69 AC villages)"
+WS.GJ.7.3,Vatva,WS.GJ.7 Ahmedabad East,subdistrict+AC name,0,Vatva,6516,Ahmedabad,13,MOVE (empty: villages in Phase E),,WS.GJ.1B Ahmedabad (NEW),
+WS.GJ.7.4,Nikol,WS.GJ.7 Ahmedabad East,assembly seat,0,,,,,RETIRE-SEAT,WS.GJ.8.7 Asarva,WS.GJ.1B Ahmedabad,"AC's largest sub-district present in master: Asarva (Ahmedabad, 2 AC villages)"
+WS.GJ.7.5,Naroda,WS.GJ.7 Ahmedabad East,assembly seat,0,,,,,RETIRE-SEAT,WS.GJ.8.7 Asarva,WS.GJ.1B Ahmedabad,"AC's largest sub-district present in master: Asarva (Ahmedabad, 6 AC villages)"
+WS.GJ.7.6,Thakkarbapa Nagar,WS.GJ.7 Ahmedabad East,assembly seat,0,,,,,RETIRE-SEAT,WS.GJ.8.7 Asarva,WS.GJ.1B Ahmedabad,"AC's largest sub-district present in master: Asarva (Ahmedabad, 4 AC villages)"
+WS.GJ.7.7,Bapunagar,WS.GJ.7 Ahmedabad East,assembly seat,0,,,,,RETIRE-SEAT,WS.GJ.8.7 Asarva,WS.GJ.1B Ahmedabad,"AC's largest sub-district present in master: Asarva (Ahmedabad, 2 AC villages)"
+WS.GJ.8.1,Ellisbridge,WS.GJ.8 Ahmedabad West,assembly seat,0,,,,,RETIRE-SEAT,WS.GJ.6.7 Sabarmati,WS.GJ.1B Ahmedabad,"AC's largest sub-district present in master: Sabarmati (Ahmedabad, 28 AC villages)"
+WS.GJ.8.2,Amraiwadi,WS.GJ.8 Ahmedabad West,assembly seat,0,,,,,RETIRE-SEAT,WS.GJ.8.5 Maninagar,WS.GJ.1B Ahmedabad,"AC's largest sub-district present in master: Maninagar (Ahmedabad, 4 AC villages)"
+WS.GJ.8.3,Dariapur,WS.GJ.8 Ahmedabad West,assembly seat,0,,,,,RETIRE-SEAT,WS.GJ.8.7 Asarva,WS.GJ.1B Ahmedabad,"AC's largest sub-district present in master: Asarva (Ahmedabad, 2 AC villages)"
+WS.GJ.8.4,Jamalpur-Khadiya,WS.GJ.8 Ahmedabad West,assembly seat,0,,,,,RETIRE-SEAT (target needs hand check),,,no AC data
+WS.GJ.8.5,Maninagar,WS.GJ.8 Ahmedabad West,subdistrict+AC name,0,Maninagar,6515,Ahmedabad,11,MOVE (empty: villages in Phase E),,WS.GJ.1B Ahmedabad (NEW),
+WS.GJ.8.6,Danilimda,WS.GJ.8 Ahmedabad West,assembly seat,0,,,,,RETIRE-SEAT,WS.GJ.8.5 Maninagar,WS.GJ.1B Ahmedabad,"AC's largest sub-district present in master: Maninagar (Ahmedabad, 4 AC villages)"
+WS.GJ.8.7,Asarwa,WS.GJ.8 Ahmedabad West,"assembly seat, name = LGD sub-district",0,Asarva,6512,Ahmedabad,10,MOVE (empty: villages in Phase E),,WS.GJ.1B Ahmedabad (NEW),LOOSE spelling match: Asarwa ~ Asarva
+WS.GJ.9.1,Daskroi,WS.GJ.9 Kheda,subdistrict+AC name,>0,Daskroi,3782,Ahmedabad,59,MOVE,,WS.GJ.1B Ahmedabad (NEW),
+WS.GJ.9.2,Dholka,WS.GJ.9 Kheda,subdistrict+AC name,>0,Dholka,3783,Ahmedabad,71,MOVE,,WS.GJ.1B Ahmedabad (NEW),
+WS.GJ.9.3,Matar,WS.GJ.9 Kheda,subdistrict+AC name,>0,Matar,3875,Kheda,49,KEEP,,WS.GJ.9 Kheda,
+WS.GJ.9.4,Nadiad,WS.GJ.9 Kheda,subdistrict+AC name,>0,Nadiad,3876,Kheda,49,KEEP,,WS.GJ.9 Kheda,
+WS.GJ.9.5,Mehmedabad,WS.GJ.9 Kheda,subdistrict+AC name,>0,Mehmedabad,3873,Kheda,67,KEEP,,WS.GJ.9 Kheda,
+WS.GJ.9.6,Mahudha,WS.GJ.9 Kheda,subdistrict+AC name,>0,Mahudha,3877,Kheda,42,KEEP,,WS.GJ.9 Kheda,
+WS.GJ.9.7,Kapadvanj,WS.GJ.9 Kheda,subdistrict+AC name,>0,Kapadvanj,3869,Kheda,101,KEEP,,WS.GJ.9 Kheda,
+WS.GJ.9.8,Kathlal,WS.GJ.9 Kheda,revenue subdistrict,>0,Kathlal,3872,Kheda,50,KEEP,,WS.GJ.9 Kheda,
+WS.GJ.9.9,Kheda,WS.GJ.9 Kheda,revenue subdistrict,>0,Kheda,3874,Kheda,40,KEEP,,WS.GJ.9 Kheda,
+WS.GJ.9.A,Virpur,WS.GJ.9 Kheda,revenue subdistrict,>0,Virpur,3870,Mahisagar,54,MOVE,,WS.GJ.21 Mahisagar (NEW),
+WS.GJ.A.1,Viramgam,WS.GJ.A Surendranagar,subdistrict+AC name,>0,Viramgam,3779,Ahmedabad,68,MOVE,,WS.GJ.1B Ahmedabad (NEW),
+WS.GJ.A.2,Dhandhuka,WS.GJ.A Surendranagar,subdistrict+AC name,>0,Dhandhuka,3787,Ahmedabad,44,MOVE,,WS.GJ.1B Ahmedabad (NEW),
+WS.GJ.A.3,Dasada,WS.GJ.A Surendranagar,subdistrict+AC name,>0,Dasada,3790,Surendranagar,89,KEEP,,WS.GJ.A Surendranagar,
+WS.GJ.A.4,Limdi,WS.GJ.A Surendranagar,subdistrict+AC name,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+WS.GJ.A.5,Wadhwan,WS.GJ.A Surendranagar,subdistrict+AC name,>0,Wadhwan,3792,Surendranagar,46,KEEP,,WS.GJ.A Surendranagar,
+WS.GJ.A.6,Chotila,WS.GJ.A Surendranagar,subdistrict+AC name,>0,Chotila,3794,Surendranagar,84,KEEP,,WS.GJ.A Surendranagar,
+WS.GJ.A.7,Dhangadhra,WS.GJ.A Surendranagar,subdistrict+AC name,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+WS.GJ.A.8,Ahmedabad City,WS.GJ.A Surendranagar,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+WS.GJ.A.9,Barwala,WS.GJ.A Surendranagar,revenue subdistrict,>0,Barwala,3786,Botad,25,MOVE,,WS.GJ.1D Botad (NEW),
+WS.GJ.A.A,Bavla,WS.GJ.A Surendranagar,revenue subdistrict,>0,Bavla,3784,Ahmedabad,48,MOVE,,WS.GJ.1B Ahmedabad (NEW),
+WS.GJ.A.B,Detroj Rampura,WS.GJ.A Surendranagar,revenue subdistrict,>0,Detroj-Rampura,3778,Ahmedabad,53,MOVE,,WS.GJ.1B Ahmedabad (NEW),
+WS.GJ.A.C,Mandal,WS.GJ.A Surendranagar,revenue subdistrict,>0,Mandal,3777,Ahmedabad,37,MOVE,,WS.GJ.1B Ahmedabad (NEW),
+WS.GJ.A.D,Ranpur,WS.GJ.A Surendranagar,revenue subdistrict,>0,Ranpur,3785,Botad,36,MOVE,,WS.GJ.1D Botad (NEW),
+WS.GJ.A.E,Chuda,WS.GJ.A Surendranagar,revenue subdistrict,>0,Chuda,3796,Surendranagar,36,KEEP,,WS.GJ.A Surendranagar,
+WS.GJ.A.F,Halvad,WS.GJ.A Surendranagar,revenue subdistrict,>0,Halvad,3788,Morbi,67,MOVE,,WS.GJ.22 Morbi (NEW),
+WS.GJ.A.10,Lakhtar,WS.GJ.A Surendranagar,revenue subdistrict,>0,Lakhtar,3791,Surendranagar,43,KEEP,,WS.GJ.A Surendranagar,
+WS.GJ.A.11,Muli,WS.GJ.A Surendranagar,revenue subdistrict,>0,Muli,3793,Surendranagar,54,KEEP,,WS.GJ.A Surendranagar,
+WS.GJ.A.12,Sayla,WS.GJ.A Surendranagar,revenue subdistrict,>0,Sayla,3795,Surendranagar,71,KEEP,,WS.GJ.A Surendranagar,
+WS.GJ.B.1,Tankara,WS.GJ.B Rajkot,subdistrict+AC name,>0,Tankara,3800,Morbi,42,MOVE,,WS.GJ.22 Morbi (NEW),
+WS.GJ.B.2,Wankaner,WS.GJ.B Rajkot,subdistrict+AC name,>0,Wankaner,3801,Morbi,101,MOVE,,WS.GJ.22 Morbi (NEW),
+WS.GJ.B.3,Rajkot East,WS.GJ.B Rajkot,subdistrict+AC name,0,Rajkot East,6520,Rajkot,7,KEEP (empty: villages in Phase E),,WS.GJ.B Rajkot,
+WS.GJ.B.4,Rajkot West,WS.GJ.B Rajkot,subdistrict+AC name,0,Rajkot West,6523,Rajkot,11,KEEP (empty: villages in Phase E),,WS.GJ.B Rajkot,
+WS.GJ.B.5,Rajkot South,WS.GJ.B Rajkot,subdistrict+AC name,0,Rajkot South,6524,Rajkot,11,KEEP (empty: villages in Phase E),,WS.GJ.B Rajkot,
+WS.GJ.B.6,Rajkot Rural,WS.GJ.B Rajkot,"assembly seat, name = LGD sub-district",0,Rajkot,3803,Rajkot,103,KEEP (empty: villages in Phase E),,WS.GJ.B Rajkot,admin-suffix match: Rajkot Rural = Rajkot
+WS.GJ.B.7,Jasdan,WS.GJ.B Rajkot,subdistrict+AC name,>0,Jasdan,3806,Rajkot,60,KEEP,,WS.GJ.B Rajkot,
+WS.GJ.B.8,Jamkandorna,WS.GJ.B Rajkot,revenue subdistrict,>0,Jamkandorna,3808,Rajkot,47,KEEP,,WS.GJ.B Rajkot,
+WS.GJ.B.9,Jetpur,WS.GJ.B Rajkot,subdistrict+AC name,>0,Jetpur,3811,Rajkot,48,KEEP,,WS.GJ.B Rajkot,
+WS.GJ.B.A,Kotda Sangani,WS.GJ.B Rajkot,revenue subdistrict,>0,Kotda Sangani,3805,Rajkot,41,KEEP,,WS.GJ.B Rajkot,
+WS.GJ.B.B,Lodhika,WS.GJ.B Rajkot,revenue subdistrict,>0,Lodhika,3804,Rajkot,38,KEEP,,WS.GJ.B Rajkot,
+WS.GJ.B.C,Maliya,WS.GJ.B Rajkot,revenue subdistrict,>0,Maliya,3798,Morbi,46,MOVE,,WS.GJ.22 Morbi (NEW),
+WS.GJ.B.D,Paddhari,WS.GJ.B Rajkot,revenue subdistrict,>0,Paddhari,3802,Rajkot,58,KEEP,,WS.GJ.B Rajkot,
+WS.GJ.B.E,Rajkot,WS.GJ.B Rajkot,revenue subdistrict,>0,Rajkot,3803,Rajkot,103,MERGE (twin),WS.GJ.B.6,WS.GJ.B Rajkot,
+WS.GJ.B.F,Upleta,WS.GJ.B Rajkot,revenue subdistrict,>0,Upleta,3809,Rajkot,57,KEEP,,WS.GJ.B Rajkot,
+WS.GJ.C.1,Gondal,WS.GJ.C Porbandar,subdistrict+AC name,>0,Gondal,3807,Rajkot,81,MOVE,,WS.GJ.B Rajkot,
+WS.GJ.C.2,Jetpur (Rajkot),WS.GJ.C Porbandar,subdistrict+AC name,0,Jetpur,3811,Rajkot,48,MERGE (twin),WS.GJ.B.9,WS.GJ.B Rajkot,
+WS.GJ.C.3,Dhoraji,WS.GJ.C Porbandar,subdistrict+AC name,>0,Dhoraji,3810,Rajkot,37,MOVE,,WS.GJ.B Rajkot,
+WS.GJ.C.4,Porbandar,WS.GJ.C Porbandar,subdistrict+AC name,>0,Porbandar,3822,Porbandar,77,KEEP,,WS.GJ.C Porbandar,
+WS.GJ.C.5,Kutiyana,WS.GJ.C Porbandar,subdistrict+AC name,>0,Kutiyana,3824,Porbandar,51,KEEP,,WS.GJ.C Porbandar,
+WS.GJ.C.6,Manavadar,WS.GJ.C Porbandar,subdistrict+AC name,>0,Manavadar,3825,Junagadh,58,MOVE,,WS.GJ.E Junagadh,
+WS.GJ.C.7,Keshod,WS.GJ.C Porbandar,subdistrict+AC name,>0,Keshod,3831,Junagadh,54,MOVE,,WS.GJ.E Junagadh,
+WS.GJ.C.8,Ranavav,WS.GJ.C Porbandar,revenue subdistrict,>0,Ranavav,3823,Porbandar,60,KEEP,,WS.GJ.C Porbandar,
+WS.GJ.D.1,Kalavad,WS.GJ.D Jamnagar,subdistrict+AC name,>0,Kalavad,3817,Jamnagar,99,KEEP,,WS.GJ.D Jamnagar,
+WS.GJ.D.2,Jamnagar Rural,WS.GJ.D Jamnagar,subdistrict+AC name,0,Jamnagar Rural,3814,Jamnagar,105,KEEP (empty: villages in Phase E),,WS.GJ.D Jamnagar,
+WS.GJ.D.3,Jamnagar North,WS.GJ.D Jamnagar,assembly seat,0,,,,,RETIRE-SEAT,WS.GJ.D.2 Jamnagar Rural,WS.GJ.D Jamnagar,"AC's largest sub-district present in master: Jamnagar Rural (Jamnagar, 6 AC villages)"
+WS.GJ.D.4,Jamnagar South,WS.GJ.D Jamnagar,assembly seat,0,,,,,RETIRE-SEAT,WS.GJ.D.2 Jamnagar Rural,WS.GJ.D Jamnagar,"AC's largest sub-district present in master: Jamnagar Rural (Jamnagar, 11 AC villages)"
+WS.GJ.D.5,Jamjodhpur,WS.GJ.D Jamnagar,subdistrict+AC name,>0,Jamjodhpur,3821,Jamnagar,70,KEEP,,WS.GJ.D Jamnagar,
+WS.GJ.D.6,Khambhaliya,WS.GJ.D Jamnagar,subdistrict+AC name,0,Khambhalia,3813,Devbhumi Dwarka,93,MOVE (empty: villages in Phase E),,WS.GJ.1F Devbhumi Dwarka (NEW),LOOSE spelling match: Khambhaliya ~ Khambhalia
+WS.GJ.D.7,Dwarka,WS.GJ.D Jamnagar,assembly seat,0,,,,,RETIRE-SEAT,WS.GJ.D.C Kalyanpur,WS.GJ.1F Devbhumi Dwarka,"AC's largest sub-district present in master: Kalyanpur (Devbhumi Dwarka, 68 AC villages)"
+WS.GJ.D.8,Bhanvad,WS.GJ.D Jamnagar,revenue subdistrict,>0,Bhanvad,3820,Devbhumi Dwarka,97,MOVE,,WS.GJ.1F Devbhumi Dwarka (NEW),
+WS.GJ.D.9,Dhrol,WS.GJ.D Jamnagar,revenue subdistrict,>0,Dhrol,3816,Jamnagar,42,KEEP,,WS.GJ.D Jamnagar,
+WS.GJ.D.A,Jamnagar,WS.GJ.D Jamnagar,neither,>0,Jamnagar Rural,3814,Jamnagar,105,MERGE (twin),WS.GJ.D.2,WS.GJ.D Jamnagar,admin-suffix match: Jamnagar = Jamnagar Rural
+WS.GJ.D.B,Jodiya,WS.GJ.D Jamnagar,revenue subdistrict,>0,Jodiya,3815,Jamnagar,37,KEEP,,WS.GJ.D Jamnagar,
+WS.GJ.D.C,Kalyanpur,WS.GJ.D Jamnagar,revenue subdistrict,>0,Kalyanpur,3819,Devbhumi Dwarka,68,MOVE,,WS.GJ.1F Devbhumi Dwarka (NEW),
+WS.GJ.D.D,Khambhalia,WS.GJ.D Jamnagar,subdistrict+AC name,>0,Khambhalia,3813,Devbhumi Dwarka,93,MERGE (twin),WS.GJ.D.6,WS.GJ.1F Devbhumi Dwarka (NEW),
+WS.GJ.D.E,Lalpur,WS.GJ.D Jamnagar,revenue subdistrict,>0,Lalpur,3818,Jamnagar,74,KEEP,,WS.GJ.D Jamnagar,
+WS.GJ.D.F,Okhamandal,WS.GJ.D Jamnagar,revenue subdistrict,>0,Okhamandal,3812,Devbhumi Dwarka,45,MOVE,,WS.GJ.1F Devbhumi Dwarka (NEW),
+WS.GJ.E.1,Junagadh,WS.GJ.E Junagadh,subdistrict+AC name,>0,Junagadh,3827,Junagadh,71,KEEP,,WS.GJ.E Junagadh,
+WS.GJ.E.2,Visavadar,WS.GJ.E Junagadh,subdistrict+AC name,>0,Visavadar,3829,Junagadh,101,KEEP,,WS.GJ.E Junagadh,
+WS.GJ.E.3,Mangrol (Junagadh),WS.GJ.E Junagadh,subdistrict+AC name,0,Mangrol,3832,Junagadh,60,KEEP (empty: villages in Phase E),,WS.GJ.E Junagadh,
+WS.GJ.E.4,Somnath,WS.GJ.E Junagadh,assembly seat,0,,,,,RETIRE-SEAT,WS.GJ.E.C Patan-Veraval,WS.GJ.20 Gir Somnath,"AC's largest sub-district present in master: Patan-Veraval (Gir Somnath, 53 AC villages)"
+WS.GJ.E.5,Talala,WS.GJ.E Junagadh,subdistrict+AC name,>0,Talala,3834,Gir Somnath,98,MOVE,,WS.GJ.20 Gir Somnath (NEW),
+WS.GJ.E.6,Kodinar,WS.GJ.E Junagadh,subdistrict+AC name,>0,Kodinar,3837,Gir Somnath,61,MOVE,,WS.GJ.20 Gir Somnath (NEW),
+WS.GJ.E.7,Una,WS.GJ.E Junagadh,subdistrict+AC name,>0,Una,3838,Gir Somnath,83,MOVE,,WS.GJ.20 Gir Somnath (NEW),
+WS.GJ.E.8,Bhesan,WS.GJ.E Junagadh,revenue subdistrict,>0,Bhesan,3828,Junagadh,46,KEEP,,WS.GJ.E Junagadh,
+WS.GJ.E.9,Malia,WS.GJ.E Junagadh,revenue subdistrict,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+WS.GJ.E.A,Mangrol,WS.GJ.E Junagadh,subdistrict+AC name,>0,Mangrol,3832,Junagadh,60,MERGE (twin),WS.GJ.E.3,WS.GJ.E Junagadh,
+WS.GJ.E.B,Mendarda,WS.GJ.E Junagadh,revenue subdistrict,>0,Mendarda,3830,Junagadh,51,KEEP,,WS.GJ.E Junagadh,
+WS.GJ.E.C,Patan Veraval,WS.GJ.E Junagadh,revenue subdistrict,>0,Patan-Veraval,3835,Gir Somnath,53,MOVE,,WS.GJ.20 Gir Somnath (NEW),
+WS.GJ.E.D,Sutrapada,WS.GJ.E Junagadh,revenue subdistrict,>0,Sutrapada,3836,Gir Somnath,47,MOVE,,WS.GJ.20 Gir Somnath (NEW),
+WS.GJ.E.E,Vanthali,WS.GJ.E Junagadh,revenue subdistrict,>0,Vanthali,3826,Junagadh,47,KEEP,,WS.GJ.E Junagadh,
+WS.GJ.F.1,Dhari,WS.GJ.F Amreli,subdistrict+AC name,>0,Dhari,3845,Amreli,78,KEEP,,WS.GJ.F Amreli,
+WS.GJ.F.2,Amreli,WS.GJ.F Amreli,subdistrict+AC name,>0,Amreli,3843,Amreli,72,KEEP,,WS.GJ.F Amreli,
+WS.GJ.F.3,Lathi,WS.GJ.F Amreli,subdistrict+AC name,>0,Lathi,3841,Amreli,51,KEEP,,WS.GJ.F Amreli,
+WS.GJ.F.4,Savarkundla,WS.GJ.F Amreli,subdistrict+AC name,0,Savar Kundla,3846,Amreli,80,KEEP (empty: villages in Phase E),,WS.GJ.F Amreli,
+WS.GJ.F.5,Rajula,WS.GJ.F Amreli,subdistrict+AC name,>0,Rajula,3849,Amreli,73,KEEP,,WS.GJ.F Amreli,
+WS.GJ.F.6,Mahuva (Bhavnagar),WS.GJ.F Amreli,subdistrict+AC name,0,Mahuva,3860,Bhavnagar,119,MOVE (empty: villages in Phase E),,WS.GJ.10 Bhavnagar,
+WS.GJ.F.7,Gariadhar,WS.GJ.F Amreli,subdistrict+AC name,>0,Gariadhar,3857,Bhavnagar,51,MOVE,,WS.GJ.10 Bhavnagar,
+WS.GJ.F.8,Babra,WS.GJ.F Amreli,revenue subdistrict,>0,Babra,3840,Amreli,58,KEEP,,WS.GJ.F Amreli,
+WS.GJ.F.9,Bagasara,WS.GJ.F Amreli,revenue subdistrict,>0,Bagasara,3844,Amreli,36,KEEP,,WS.GJ.F Amreli,
+WS.GJ.F.A,Jafrabad,WS.GJ.F Amreli,revenue subdistrict,>0,Jafrabad,3848,Amreli,43,KEEP,,WS.GJ.F Amreli,
+WS.GJ.F.B,Khambha,WS.GJ.F Amreli,subdistrict+AC name,>0,Khambha,3847,Amreli,57,KEEP,,WS.GJ.F Amreli,
+WS.GJ.F.C,Kunkavav Vadia,WS.GJ.F Amreli,revenue subdistrict,>0,Kunkavav Vadia,3839,Amreli,45,KEEP,,WS.GJ.F Amreli,
+WS.GJ.F.D,Lilia,WS.GJ.F Amreli,revenue subdistrict,>0,Lilia,3842,Amreli,37,KEEP,,WS.GJ.F Amreli,
+WS.GJ.F.E,Savar Kundla,WS.GJ.F Amreli,subdistrict+AC name,>0,Savar Kundla,3846,Amreli,80,MERGE (twin),WS.GJ.F.4,WS.GJ.F Amreli,
+WS.GJ.10.1,Talaja,WS.GJ.10 Bhavnagar,subdistrict+AC name,>0,Talaja,3859,Bhavnagar,118,KEEP,,WS.GJ.10 Bhavnagar,
+WS.GJ.10.2,Palitana,WS.GJ.10 Bhavnagar,subdistrict+AC name,>0,Palitana,3858,Bhavnagar,83,KEEP,,WS.GJ.10 Bhavnagar,
+WS.GJ.10.3,Bhavnagar Rural,WS.GJ.10 Bhavnagar,"assembly seat, name = LGD sub-district",0,Bhavnagar,3854,Bhavnagar,54,KEEP (empty: villages in Phase E),,WS.GJ.10 Bhavnagar,admin-suffix match: Bhavnagar Rural = Bhavnagar
+WS.GJ.10.4,Bhavnagar East,WS.GJ.10 Bhavnagar,assembly seat,0,,,,,RETIRE-SEAT,WS.GJ.10.1 Talaja,WS.GJ.10 Bhavnagar,"AC's largest sub-district present in master: Talaja (Bhavnagar, 7 AC villages)"
+WS.GJ.10.5,Bhavnagar West,WS.GJ.10 Bhavnagar,assembly seat,0,,,,,RETIRE-SEAT,WS.GJ.10.1 Talaja,WS.GJ.10 Bhavnagar,"AC's largest sub-district present in master: Talaja (Bhavnagar, 6 AC villages)"
+WS.GJ.10.6,Gadhada,WS.GJ.10 Bhavnagar,subdistrict+AC name,>0,Gadhada,3852,Botad,76,MOVE,,WS.GJ.1D Botad (NEW),
+WS.GJ.10.7,Botad,WS.GJ.10 Bhavnagar,subdistrict+AC name,>0,Botad,3850,Botad,52,MOVE,,WS.GJ.1D Botad (NEW),
+WS.GJ.10.8,Bhavnagar,WS.GJ.10 Bhavnagar,revenue subdistrict,>0,Bhavnagar,3854,Bhavnagar,54,MERGE (twin),WS.GJ.10.3,WS.GJ.10 Bhavnagar,
+WS.GJ.10.9,Ghogha,WS.GJ.10 Bhavnagar,revenue subdistrict,>0,Ghogha,3855,Bhavnagar,48,KEEP,,WS.GJ.10 Bhavnagar,
+WS.GJ.10.A,Mahuva,WS.GJ.10 Bhavnagar,subdistrict+AC name,>0,Mahuva,3860,Bhavnagar,119,MERGE (twin),WS.GJ.F.6,WS.GJ.10 Bhavnagar,
+WS.GJ.10.B,Sihor,WS.GJ.10 Bhavnagar,revenue subdistrict,>0,Sihor,3856,Bhavnagar,82,KEEP,,WS.GJ.10 Bhavnagar,
+WS.GJ.10.C,Umrala,WS.GJ.10 Bhavnagar,revenue subdistrict,>0,Umrala,3853,Bhavnagar,43,KEEP,,WS.GJ.10 Bhavnagar,
+WS.GJ.10.D,Vallabhipur,WS.GJ.10 Bhavnagar,revenue subdistrict,>0,Vallabhipur,3851,Bhavnagar,60,KEEP,,WS.GJ.10 Bhavnagar,
+WS.GJ.11.1,Khambhat,WS.GJ.11 Anand,subdistrict+AC name,>0,Khambhat,3866,Anand,61,KEEP,,WS.GJ.11 Anand,
+WS.GJ.11.2,Borsad,WS.GJ.11 Anand,subdistrict+AC name,>0,Borsad,3867,Anand,65,KEEP,,WS.GJ.11 Anand,
+WS.GJ.11.3,Anklav,WS.GJ.11 Anand,subdistrict+AC name,>0,Anklav,3868,Anand,32,KEEP,,WS.GJ.11 Anand,
+WS.GJ.11.4,Umreth,WS.GJ.11 Anand,subdistrict+AC name,>0,Umreth,3863,Anand,37,KEEP,,WS.GJ.11 Anand,
+WS.GJ.11.5,Anand,WS.GJ.11 Anand,subdistrict+AC name,>0,Anand Rural,3864,Anand,44,KEEP,,WS.GJ.11 Anand,admin-suffix match: Anand = Anand Rural
+WS.GJ.11.6,Petlad,WS.GJ.11 Anand,subdistrict+AC name,>0,Petlad,3865,Anand,56,KEEP,,WS.GJ.11 Anand,
+WS.GJ.11.7,Sojitra,WS.GJ.11 Anand,subdistrict+AC name,>0,Sojitra,3862,Anand,22,KEEP,,WS.GJ.11 Anand,
+WS.GJ.11.8,Tarapur,WS.GJ.11 Anand,revenue subdistrict,>0,Tarapur,3861,Anand,42,KEEP,,WS.GJ.11 Anand,
+WS.GJ.12.1,Thasra,WS.GJ.12 Panchmahal,subdistrict+AC name,>0,Thasra,3878,Kheda,68,MOVE,,WS.GJ.9 Kheda,
+WS.GJ.12.2,Balasinor,WS.GJ.12 Panchmahal,subdistrict+AC name,>0,Balasinor,3871,Mahisagar,48,MOVE,,WS.GJ.21 Mahisagar (NEW),
+WS.GJ.12.3,Lunawada,WS.GJ.12 Panchmahal,subdistrict+AC name,>0,Lunawada,3882,Mahisagar,195,MOVE,,WS.GJ.21 Mahisagar (NEW),
+WS.GJ.12.4,Shehra,WS.GJ.12 Panchmahal,subdistrict+AC name,0,Shehera,3883,Panch Mahals,95,KEEP (empty: villages in Phase E),,WS.GJ.12 Panch Mahals,LOOSE spelling match: Shehra ~ Shehera
+WS.GJ.12.5,Morva Hadaf,WS.GJ.12 Panchmahal,"assembly seat, name = LGD sub-district",0,Morwa (Hadaf),3884,Panch Mahals,55,KEEP (empty: villages in Phase E),,WS.GJ.12 Panch Mahals,LOOSE spelling match: Morva Hadaf ~ Morwa (Hadaf)
+WS.GJ.12.6,Godhra,WS.GJ.12 Panchmahal,subdistrict+AC name,>0,Godhra,3885,Panch Mahals,125,KEEP,,WS.GJ.12 Panch Mahals,
+WS.GJ.12.7,Kalol (Panchmahal),WS.GJ.12 Panchmahal,subdistrict+AC name,0,Kalol,3886,Panch Mahals,75,MERGE (twin),WS.GJ.4.A,WS.GJ.12 Panch Mahals,
+WS.GJ.12.8,Ghoghamba,WS.GJ.12 Panchmahal,revenue subdistrict,>0,Ghoghamba,3887,Panch Mahals,100,KEEP,,WS.GJ.12 Panch Mahals,
+WS.GJ.12.9,Jambughoda,WS.GJ.12 Panchmahal,revenue subdistrict,>0,Jambughoda,3889,Panch Mahals,55,KEEP,,WS.GJ.12 Panch Mahals,
+WS.GJ.12.A,Kadana,WS.GJ.12 Panchmahal,revenue subdistrict,>0,Kadana,3880,Mahisagar,136,MOVE,,WS.GJ.21 Mahisagar (NEW),
+WS.GJ.12.B,Kalol,WS.GJ.12 Panchmahal,subdistrict+AC name,>0,Kalol,3886,Panch Mahals,75,MERGE (twin),WS.GJ.4.A,WS.GJ.12 Panch Mahals,
+WS.GJ.12.C,Khanpur,WS.GJ.12 Panchmahal,revenue subdistrict,>0,Khanpur,3879,Mahisagar,86,MOVE,,WS.GJ.21 Mahisagar (NEW),
+WS.GJ.12.D,Morwa,WS.GJ.12 Panchmahal,revenue subdistrict,>0,Morvi,3799,Morbi,94,MERGE (twin),WS.GJ.1.7,WS.GJ.22 Morbi (NEW),LOOSE spelling match: Morwa ~ Morvi
+WS.GJ.12.E,Shehera,WS.GJ.12 Panchmahal,subdistrict+AC name,>0,Shehera,3883,Panch Mahals,95,MERGE (twin),WS.GJ.12.4,WS.GJ.12 Panch Mahals,
+WS.GJ.13.1,Santrampur,WS.GJ.13 Dahod,subdistrict+AC name,>0,Santrampur,3881,Mahisagar,104,MOVE,,WS.GJ.21 Mahisagar (NEW),
+WS.GJ.13.2,Fatepura,WS.GJ.13 Dahod,subdistrict+AC name,>0,Fatepura,3890,Dahod,49,KEEP,,WS.GJ.13 Dahod,
+WS.GJ.13.3,Jhalod,WS.GJ.13 Dahod,subdistrict+AC name,>0,Jhalod,3891,Dahod,59,KEEP,,WS.GJ.13 Dahod,
+WS.GJ.13.4,Limkheda,WS.GJ.13 Dahod,subdistrict+AC name,>0,Limkheda,3892,Dahod,82,KEEP,,WS.GJ.13 Dahod,
+WS.GJ.13.5,Dahod,WS.GJ.13 Dahod,"assembly seat, name = LGD sub-district",>0,Dohad,3893,Dahod,89,KEEP,,WS.GJ.13 Dahod,LOOSE spelling match: Dahod ~ Dohad
+WS.GJ.13.6,Garbada,WS.GJ.13 Dahod,subdistrict+AC name,>0,Garbada,3894,Dahod,34,KEEP,,WS.GJ.13 Dahod,
+WS.GJ.13.7,Devgadhbariya,WS.GJ.13 Dahod,subdistrict+AC name,0,Devgadbaria,3895,Dahod,88,KEEP (empty: villages in Phase E),,WS.GJ.13 Dahod,LOOSE spelling match: Devgadhbariya ~ Devgadbaria
+WS.GJ.13.8,Devgadbaria,WS.GJ.13 Dahod,subdistrict+AC name,>0,Devgadbaria,3895,Dahod,88,MERGE (twin),WS.GJ.13.7,WS.GJ.13 Dahod,
+WS.GJ.13.9,Dhanpur,WS.GJ.13 Dahod,revenue subdistrict,>0,Dhanpur,3896,Dahod,92,KEEP,,WS.GJ.13 Dahod,
+WS.GJ.14.1,Savli,WS.GJ.14 Vadodara,subdistrict+AC name,>0,Savli,3897,Vadodara,89,KEEP,,WS.GJ.14 Vadodara,
+WS.GJ.14.2,Vaghodiya,WS.GJ.14 Vadodara,subdistrict+AC name,>0,Vaghodia,3899,Vadodara,96,KEEP,,WS.GJ.14 Vadodara,LOOSE spelling match: Vaghodiya ~ Vaghodia
+WS.GJ.14.3,Vadodara City,WS.GJ.14 Vadodara,assembly seat,0,,,,,RETIRE-SEAT (target needs hand check),,,Vadodara East (Vadodara)=27; Vadodara North (Vadodara)=21; Vadodara West (Vadoda
+WS.GJ.14.4,Sayajigunj,WS.GJ.14 Vadodara,assembly seat,0,,,,,RETIRE-SEAT,WS.GJ.15.C Vadodara Rural,WS.GJ.14 Vadodara,"AC's largest sub-district present in master: Vadodara Rural (Vadodara, 1 AC villages)"
+WS.GJ.14.5,Akota,WS.GJ.14 Vadodara,assembly seat,0,,,,,RETIRE-SEAT (target needs hand check),,,Vadodara West (Vadodara)=2
+WS.GJ.14.6,Raopura,WS.GJ.14 Vadodara,assembly seat,0,,,,,RETIRE-SEAT (target needs hand check),,,Vadodara North (Vadodara)=4; Vadodara East (Vadodara)=1
+WS.GJ.14.7,Manjalpur,WS.GJ.14 Vadodara,assembly seat,0,,,,,RETIRE-SEAT (target needs hand check),,,Vadodara South (Vadodara)=8; Vadodara East (Vadodara)=1
+WS.GJ.15.1,Halol,WS.GJ.15 Chhota Udaipur,subdistrict+AC name,>0,Halol,3888,Panch Mahals,134,MOVE,,WS.GJ.12 Panch Mahals,
+WS.GJ.15.2,Chhota Udaipur,WS.GJ.15 Chhota Udaipur,subdistrict+AC name,>0,Chhota Udaipur,3901,Chhotaudepur,146,KEEP,,WS.GJ.15 Chhotaudepur,
+WS.GJ.15.3,Jetpur (Chhota Udaipur),WS.GJ.15 Chhota Udaipur,subdistrict+AC name,0,Jetpur,3811,Rajkot,48,MERGE (twin),WS.GJ.B.9,WS.GJ.B Rajkot,
+WS.GJ.15.4,Sankheda,WS.GJ.15 Chhota Udaipur,subdistrict+AC name,>0,Sankheda,3904,Chhotaudepur,118,KEEP,,WS.GJ.15 Chhotaudepur,
+WS.GJ.15.5,Dabhoi,WS.GJ.15 Chhota Udaipur,subdistrict+AC name,>0,Dabhoi,3905,Vadodara,120,MOVE,,WS.GJ.14 Vadodara,
+WS.GJ.15.6,Padra,WS.GJ.15 Chhota Udaipur,subdistrict+AC name,>0,Padra,3906,Vadodara,83,MOVE,,WS.GJ.14 Vadodara,
+WS.GJ.15.7,Nandod,WS.GJ.15 Chhota Udaipur,subdistrict+AC name,>0,Nandod,3910,Narmada,112,MOVE,,WS.GJ.23 Narmada (NEW),
+WS.GJ.15.8,Jetpur Pavi,WS.GJ.15 Chhota Udaipur,revenue subdistrict,>0,Jetpur Pavi,3900,Chhotaudepur,88,KEEP,,WS.GJ.15 Chhotaudepur,
+WS.GJ.15.9,Kavant,WS.GJ.15 Chhota Udaipur,revenue subdistrict,>0,Kavant,3902,Chhotaudepur,134,KEEP,,WS.GJ.15 Chhotaudepur,
+WS.GJ.15.A,Nasvadi,WS.GJ.15 Chhota Udaipur,revenue subdistrict,>0,Nasvadi,3903,Chhotaudepur,222,KEEP,,WS.GJ.15 Chhotaudepur,
+WS.GJ.15.B,Sinor,WS.GJ.15 Chhota Udaipur,revenue subdistrict,>0,Sinor,3908,Vadodara,41,MOVE,,WS.GJ.14 Vadodara,
+WS.GJ.15.C,Vadodara,WS.GJ.15 Chhota Udaipur,neither,>0,Vadodara Rural,3898,Vadodara,98,MOVE,,WS.GJ.14 Vadodara,admin-suffix match: Vadodara = Vadodara Rural
+WS.GJ.16.1,Karjan,WS.GJ.16 Bharuch,subdistrict+AC name,>0,Karjan,3907,Vadodara,94,MOVE,,WS.GJ.14 Vadodara,
+WS.GJ.16.2,Dediapada,WS.GJ.16 Bharuch,subdistrict+AC name,>0,Dediapada,3911,Narmada,153,MOVE,,WS.GJ.23 Narmada (NEW),
+WS.GJ.16.3,Jambusar,WS.GJ.16 Bharuch,subdistrict+AC name,>0,Jambusar,3913,Bharuch,83,KEEP,,WS.GJ.16 Bharuch,
+WS.GJ.16.4,Vagra,WS.GJ.16 Bharuch,subdistrict+AC name,>0,Vagra,3915,Bharuch,68,KEEP,,WS.GJ.16 Bharuch,
+WS.GJ.16.5,Jhagadiya,WS.GJ.16 Bharuch,subdistrict+AC name,0,Jhagadia,3917,Bharuch,126,KEEP (empty: villages in Phase E),,WS.GJ.16 Bharuch,LOOSE spelling match: Jhagadiya ~ Jhagadia
+WS.GJ.16.6,Bharuch,WS.GJ.16 Bharuch,subdistrict+AC name,>0,Bharuch,3916,Bharuch,96,KEEP,,WS.GJ.16 Bharuch,
+WS.GJ.16.7,Ankleshwar,WS.GJ.16 Bharuch,"assembly seat, name = LGD sub-district",>0,Anklesvar,3918,Bharuch,61,KEEP,,WS.GJ.16 Bharuch,LOOSE spelling match: Ankleshwar ~ Anklesvar
+WS.GJ.16.8,Amod,WS.GJ.16 Bharuch,revenue subdistrict,>0,Amod,3914,Bharuch,55,KEEP,,WS.GJ.16 Bharuch,
+WS.GJ.16.9,Hansot,WS.GJ.16 Bharuch,revenue subdistrict,>0,Hansot,3919,Bharuch,46,KEEP,,WS.GJ.16 Bharuch,
+WS.GJ.16.A,Jhagadia,WS.GJ.16 Bharuch,subdistrict+AC name,>0,Jhagadia,3917,Bharuch,126,MERGE (twin),WS.GJ.16.5,WS.GJ.16 Bharuch,
+WS.GJ.16.B,Valia,WS.GJ.16 Bharuch,revenue subdistrict,>0,Valia,3920,Bharuch,60,KEEP,,WS.GJ.16 Bharuch,
+WS.GJ.16.C,Sagbara,WS.GJ.16 Bharuch,revenue subdistrict,>0,Sagbara,3912,Narmada,98,MOVE,,WS.GJ.23 Narmada (NEW),
+WS.GJ.16.D,Tilakwada,WS.GJ.16 Bharuch,revenue subdistrict,>0,Tilakwada,3909,Narmada,97,MOVE,,WS.GJ.23 Narmada (NEW),
+WS.GJ.17.1,Olpad,WS.GJ.17 Surat,subdistrict+AC name,>0,Olpad,3932,Surat,106,KEEP,,WS.GJ.17 Surat,
+WS.GJ.17.2,Surat East,WS.GJ.17 Surat,assembly seat,0,,,,,RETIRE-SEAT,WS.GJ.17.6 Katargam,WS.GJ.17 Surat,"AC's largest sub-district present in master: Katargam (Surat, 15 AC villages)"
+WS.GJ.17.3,Surat North,WS.GJ.17 Surat,assembly seat,0,,,,,RETIRE-SEAT,WS.GJ.17.6 Katargam,WS.GJ.17 Surat,"AC's largest sub-district present in master: Katargam (Surat, 7 AC villages)"
+WS.GJ.17.4,Varachha Road,WS.GJ.17 Surat,assembly seat,0,,,,,RETIRE-SEAT (target needs hand check),,,Puna (Surat)=3; Abrama (Surat)=1; Adajan (Surat)=1
+WS.GJ.17.5,Karanj,WS.GJ.17 Surat,assembly seat,0,,,,,RETIRE-SEAT (target needs hand check),,,Puna (Surat)=3; Areth (Surat)=2
+WS.GJ.17.6,Katargam,WS.GJ.17 Surat,subdistrict+AC name,0,Katargam,6519,Surat,19,KEEP (empty: villages in Phase E),,WS.GJ.17 Surat,
+WS.GJ.17.7,Surat West,WS.GJ.17 Surat,assembly seat,0,,,,,RETIRE-SEAT,WS.GJ.18.8 Chorasi,WS.GJ.17 Surat,"AC's largest sub-district present in master: Chorasi (Surat, 14 AC villages)"
+WS.GJ.18.1,Mangrol (Surat),WS.GJ.18 Bardoli,subdistrict+AC name,0,Mangrol,3933,Surat,92,MOVE (empty: villages in Phase E),,WS.GJ.17 Surat,
+WS.GJ.18.2,Mandvi (Surat),WS.GJ.18 Bardoli,subdistrict+AC name,0,Mandvi,3935,Surat,113,MOVE (empty: villages in Phase E),,WS.GJ.17 Surat,
+WS.GJ.18.3,Kamrej,WS.GJ.18 Bardoli,subdistrict+AC name,>0,Kamrej,3936,Surat,61,MOVE,,WS.GJ.17 Surat,
+WS.GJ.18.4,Bardoli,WS.GJ.18 Bardoli,subdistrict+AC name,>0,Bardoli,3940,Surat,87,MOVE,,WS.GJ.17 Surat,
+WS.GJ.18.5,Mahuva (Surat),WS.GJ.18 Bardoli,subdistrict+AC name,0,Mahuva,3941,Surat,40,MOVE (empty: villages in Phase E),,WS.GJ.17 Surat,
+WS.GJ.18.6,Vyara,WS.GJ.18 Bardoli,subdistrict+AC name,>0,Vyara,3945,Tapi,92,MOVE,,WS.GJ.24 Tapi (NEW),
+WS.GJ.18.7,Nizar,WS.GJ.18 Bardoli,subdistrict+AC name,>0,Nizar,3942,Tapi,35,MOVE,,WS.GJ.24 Tapi (NEW),
+WS.GJ.18.8,Chorasi,WS.GJ.18 Bardoli,subdistrict+AC name,>0,Chorasi,3938,Surat,35,MOVE,,WS.GJ.17 Surat,
+WS.GJ.18.9,Mahuva,WS.GJ.18 Bardoli,subdistrict+AC name,>0,Mahuva,3941,Surat,40,MERGE (twin),WS.GJ.18.5,WS.GJ.17 Surat,
+WS.GJ.18.A,Mandvi,WS.GJ.18 Bardoli,subdistrict+AC name,>0,Mandvi,3935,Surat,113,MERGE (twin),WS.GJ.18.2,WS.GJ.17 Surat,
+WS.GJ.18.B,Mangrol,WS.GJ.18 Bardoli,subdistrict+AC name,>0,Mangrol,3933,Surat,92,MERGE (twin),WS.GJ.18.1,WS.GJ.17 Surat,
+WS.GJ.18.C,Palsana,WS.GJ.18 Bardoli,revenue subdistrict,>0,Palsana,3939,Surat,49,MOVE,,WS.GJ.17 Surat,
+WS.GJ.18.D,Surat City,WS.GJ.18 Bardoli,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+WS.GJ.18.E,Umarpada,WS.GJ.18 Bardoli,revenue subdistrict,>0,Umarpada,3934,Surat,64,MOVE,,WS.GJ.17 Surat,
+WS.GJ.18.F,Songadh,WS.GJ.18 Bardoli,revenue subdistrict,>0,Songadh,3944,Tapi,124,MOVE,,WS.GJ.24 Tapi (NEW),
+WS.GJ.18.10,Uchchhal,WS.GJ.18 Bardoli,revenue subdistrict,>0,Uchchhal,3943,Tapi,55,MOVE,,WS.GJ.24 Tapi (NEW),
+WS.GJ.18.11,Valod,WS.GJ.18 Bardoli,revenue subdistrict,>0,Valod,3946,Tapi,40,MOVE,,WS.GJ.24 Tapi (NEW),
+WS.GJ.18.12,The Dangs,WS.GJ.18 Bardoli,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+WS.GJ.19.1,Limbayat,WS.GJ.19 Navsari,assembly seat,0,,,,,RETIRE-SEAT (target needs hand check),,,Udhna (Surat)=1
+WS.GJ.19.2,Udhana,WS.GJ.19 Navsari,subdistrict+AC name,0,,,,,HAND CHECK,,,no LGD sub-district by name
+WS.GJ.19.3,Majura,WS.GJ.19 Navsari,subdistrict+AC name,0,Majura,3937,Surat,25,MOVE (empty: villages in Phase E),,WS.GJ.17 Surat,
+WS.GJ.19.4,Choryasi,WS.GJ.19 Navsari,subdistrict+AC name,0,,,,,HAND CHECK,,,no LGD sub-district by name
+WS.GJ.19.5,Jalalpore,WS.GJ.19 Navsari,subdistrict+AC name,>0,Jalalpore,3923,Navsari,77,KEEP,,WS.GJ.19 Navsari,
+WS.GJ.19.6,Navsari,WS.GJ.19 Navsari,subdistrict+AC name,>0,Navsari,3922,Navsari,78,KEEP,,WS.GJ.19 Navsari,
+WS.GJ.19.7,Gandevi,WS.GJ.19 Navsari,subdistrict+AC name,>0,Gandevi,3924,Navsari,69,KEEP,,WS.GJ.19 Navsari,
+WS.GJ.19.8,Chikhli,WS.GJ.19 Navsari,revenue subdistrict,>0,Chikhli,3925,Navsari,73,KEEP,,WS.GJ.19 Navsari,
+WS.GJ.1A.1,Dangs,WS.GJ.1A Valsad,assembly seat,0,,,,,RETIRE-SEAT (target needs hand check),,,Ahwa (Dangs)=128; Waghai (Dangs)=96; Subir (Dangs)=92
+WS.GJ.1A.2,Vansda,WS.GJ.1A Valsad,assembly seat,>0,,,,,VILLAGE CHECK,WS.GJ.19.8 Chikhli,WS.GJ.19 Navsari,assembly seat WITH villages: where they belong decides (village check); AC: Bansda (Navsari)=96; Chikhli (Navsari)=37; Khergam (Navsari)=6
+WS.GJ.1A.3,Dharampur,WS.GJ.1A Valsad,subdistrict+AC name,>0,Dharampur,3928,Valsad,109,KEEP,,WS.GJ.1A Valsad,
+WS.GJ.1A.4,Valsad,WS.GJ.1A Valsad,subdistrict+AC name,>0,Valsad,3927,Valsad,105,KEEP,,WS.GJ.1A Valsad,
+WS.GJ.1A.5,Pardi,WS.GJ.1A Valsad,subdistrict+AC name,>0,Pardi,7601,Valsad,46,KEEP,,WS.GJ.1A Valsad,
+WS.GJ.1A.6,Kaprada,WS.GJ.1A Valsad,subdistrict+AC name,>0,Kaprada,3930,Valsad,100,KEEP,,WS.GJ.1A Valsad,
+WS.GJ.1A.7,Umbergaon,WS.GJ.1A Valsad,subdistrict+AC name,>0,Umbergaon,3931,Valsad,50,KEEP,,WS.GJ.1A Valsad,

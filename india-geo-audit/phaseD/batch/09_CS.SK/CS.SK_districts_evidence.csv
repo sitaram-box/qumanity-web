@@ -1,0 +1,8 @@
+id,name,lgd_code,lgd_name,verdict,crosswalk_to,note
+CS.SK.1,Sikkim,,,RETIRE (Lok Sabha seat),CS.SK.2 Gangtok,Gangtok 56 (LGD villages of its tehsils)
+CS.SK.2,Gangtok,225,Gangtok,ADD,,proposed id (next free in master structure)
+CS.SK.3,Gyalshing,228,Gyalshing,ADD,,proposed id (next free in master structure)
+CS.SK.4,Mangan,226,Mangan,ADD,,proposed id (next free in master structure)
+CS.SK.5,Namchi,227,Namchi,ADD,,proposed id (next free in master structure)
+CS.SK.6,Pakyong,741,Pakyong,ADD,,proposed id (next free in master structure)
+CS.SK.7,Soreng,742,Soreng,ADD,,proposed id (next free in master structure)

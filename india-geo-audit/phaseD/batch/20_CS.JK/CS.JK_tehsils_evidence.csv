@@ -1,0 +1,94 @@
+tehsil_id,tehsil,our_district,kind,villages_in_master,lgd_subdistrict,lgd_code,lgd_district,lgd_villages,verdict,target,target_district,note
+CS.JK.1.1,Karnah,CS.JK.1 Baramulla,subdistrict+AC name,>0,Karnah,3,Kupwara,44,MOVE,,CS.JK.E Kupwara (NEW),
+CS.JK.1.2,Trehgam,CS.JK.1 Baramulla,revenue subdistrict,0,Trehgam,6784,Kupwara,17,MOVE (empty: villages in Phase E),,CS.JK.E Kupwara (NEW),
+CS.JK.1.3,Kupwara,CS.JK.1 Baramulla,subdistrict+AC name,>0,Kupwara,1,Kupwara,42,MOVE,,CS.JK.E Kupwara (NEW),
+CS.JK.1.4,Lolab,CS.JK.1 Baramulla,subdistrict+AC name,0,,,,,HAND CHECK,,,no LGD sub-district by name
+CS.JK.1.5,Handwara,CS.JK.1 Baramulla,subdistrict+AC name,>0,Handwara,2,Kupwara,58,MOVE,,CS.JK.E Kupwara (NEW),
+CS.JK.1.6,Langate,CS.JK.1 Baramulla,subdistrict+AC name,0,Langate,6789,Kupwara,23,MOVE (empty: villages in Phase E),,CS.JK.E Kupwara (NEW),
+CS.JK.1.7,Sopore,CS.JK.1 Baramulla,subdistrict+AC name,>0,Sopore,32,Baramulla,13,KEEP,,CS.JK.1 Baramulla,
+CS.JK.1.8,Rafiabad,CS.JK.1 Baramulla,subdistrict+AC name,>0,Rafiabad,33,Baramulla,23,KEEP,,CS.JK.1 Baramulla,
+CS.JK.1.9,Uri,CS.JK.1 Baramulla,subdistrict+AC name,>0,Uri,37,Baramulla,47,KEEP,,CS.JK.1 Baramulla,
+CS.JK.1.A,Baramulla,CS.JK.1 Baramulla,subdistrict+AC name,>0,Baramulla,35,Baramulla,34,KEEP,,CS.JK.1 Baramulla,
+CS.JK.1.B,Gulmarg,CS.JK.1 Baramulla,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Tangmarg (Baramulla)=74; Kunzer (Baramulla)=49; Kawarhama (Baramulla)=24
+CS.JK.1.C,Wagoora-Kreeri,CS.JK.1 Baramulla,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+CS.JK.1.D,Pattan,CS.JK.1 Baramulla,subdistrict+AC name,>0,Pattan,34,Baramulla,49,KEEP,,CS.JK.1 Baramulla,
+CS.JK.1.E,Sonawari,CS.JK.1 Baramulla,subdistrict+AC name,>0,Sonawari,42,Bandipora,21,MOVE,,CS.JK.7 Bandipora (NEW),
+CS.JK.1.F,Bandipora,CS.JK.1 Baramulla,subdistrict+AC name,>0,Bandipora,41,Bandipora,43,MOVE,,CS.JK.7 Bandipora (NEW),
+CS.JK.1.10,Gurez,CS.JK.1 Baramulla,subdistrict+AC name,>0,Gurez,40,Bandipora,10,MOVE,,CS.JK.7 Bandipora (NEW),
+CS.JK.1.11,Budgam,CS.JK.1 Baramulla,subdistrict+AC name,>0,Budgam,7,Budgam,109,MOVE,,CS.JK.8 Budgam (NEW),
+CS.JK.1.12,Beerwah,CS.JK.1 Baramulla,subdistrict+AC name,>0,Beerwah,5,Budgam,82,MOVE,,CS.JK.8 Budgam (NEW),
+CS.JK.2.1,Kangan,CS.JK.2 Srinagar,subdistrict+AC name,>0,Kangan,46,Ganderbal,32,MOVE,,CS.JK.A Ganderbal (NEW),
+CS.JK.2.2,Ganderbal,CS.JK.2 Srinagar,subdistrict+AC name,>0,Ganderbal,47,Ganderbal,36,MOVE,,CS.JK.A Ganderbal (NEW),
+CS.JK.2.3,Hazratbal,CS.JK.2 Srinagar,assembly seat,>0,,,,,VILLAGE CHECK,CS.JK.2.9 Eidgah,CS.JK.2 Srinagar,assembly seat WITH villages: where they belong decides (village check); AC: Channapora/Natipora (Srinagar)=10; Eidgah (Srinagar)=10; Khanyar (Srinagar)=10
+CS.JK.2.4,Khanyar,CS.JK.2 Srinagar,subdistrict+AC name,0,Khanyar,6801,Srinagar,20,KEEP (empty: villages in Phase E),,CS.JK.2 Srinagar,
+CS.JK.2.5,Habba Kadal,CS.JK.2 Srinagar,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Srinagar South (Srinagar)=18
+CS.JK.2.6,Lal Chowk,CS.JK.2 Srinagar,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+CS.JK.2.7,Chanapora,CS.JK.2 Srinagar,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+CS.JK.2.8,Zadibal,CS.JK.2 Srinagar,assembly seat,>0,,,,,VILLAGE CHECK,CS.JK.2.9 Eidgah,CS.JK.2 Srinagar,assembly seat WITH villages: where they belong decides (village check); AC: Channapora/Natipora (Srinagar)=1; Eidgah (Srinagar)=1; Khanyar (Srinagar)=1
+CS.JK.2.9,Eidgah,CS.JK.2 Srinagar,subdistrict+AC name,0,Eidgah,6803,Srinagar,26,KEEP (empty: villages in Phase E),,CS.JK.2 Srinagar,
+CS.JK.2.A,Central Shalteng,CS.JK.2 Srinagar,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+CS.JK.2.B,Khan Sahib,CS.JK.2 Srinagar,subdistrict+AC name,>0,Khansahib,6,Budgam,94,MOVE,,CS.JK.8 Budgam (NEW),
+CS.JK.2.C,Chrar-i-Sharief,CS.JK.2 Srinagar,"assembly seat, name = LGD sub-district",>0,Charar- E- Shrief,9,Budgam,24,MOVE,,CS.JK.8 Budgam (NEW),LOOSE spelling match: Chrar-i-Sharief ~ Charar- E- Shrief
+CS.JK.2.D,Chadoora,CS.JK.2 Srinagar,subdistrict+AC name,>0,Chadoora,8,Budgam,84,MOVE,,CS.JK.8 Budgam (NEW),
+CS.JK.2.E,Pampore,CS.JK.2 Srinagar,subdistrict+AC name,>0,Pampore,48,Pulwama,28,MOVE,,CS.JK.10 Pulwama (NEW),
+CS.JK.2.F,Tral,CS.JK.2 Srinagar,subdistrict+AC name,>0,Tral,50,Pulwama,47,MOVE,,CS.JK.10 Pulwama (NEW),
+CS.JK.2.10,Pulwama,CS.JK.2 Srinagar,subdistrict+AC name,>0,Pulwama,51,Pulwama,82,MOVE,,CS.JK.10 Pulwama (NEW),
+CS.JK.2.11,Rajpora,CS.JK.2 Srinagar,subdistrict+AC name,0,Rajpora,6796,Pulwama,52,MOVE (empty: villages in Phase E),,CS.JK.10 Pulwama (NEW),
+CS.JK.2.12,Shopian,CS.JK.2 Srinagar,subdistrict+AC name,>0,Shopian,52,Shopian,91,MOVE,,CS.JK.15 Shopian (NEW),
+CS.JK.2.13,Awantipora,CS.JK.2 Srinagar,revenue subdistrict,>0,Awantipora,49,Pulwama,43,MOVE,,CS.JK.10 Pulwama (NEW),
+CS.JK.3.1,Zainapora,CS.JK.3 Anantnag-Rajouri,revenue subdistrict,0,Zainapora,6797,Shopian,18,MOVE (empty: villages in Phase E),,CS.JK.15 Shopian (NEW),
+CS.JK.3.2,D. H. Pora,CS.JK.3 Anantnag-Rajouri,revenue subdistrict,>0,D H Pora,61,Kulgam,52,MOVE,,CS.JK.D Kulgam (NEW),
+CS.JK.3.3,Kulgam,CS.JK.3 Anantnag-Rajouri,subdistrict+AC name,>0,Kulgam,59,Kulgam,83,MOVE,,CS.JK.D Kulgam (NEW),
+CS.JK.3.4,Devsar,CS.JK.3 Anantnag-Rajouri,subdistrict+AC name,>0,Devsar,60,Kulgam,49,MOVE,,CS.JK.D Kulgam (NEW),
+CS.JK.3.5,Dooru,CS.JK.3 Anantnag-Rajouri,subdistrict+AC name,>0,Dooru,58,Anantnag,37,MOVE,,CS.JK.6 Anantnag (NEW),
+CS.JK.3.6,Kokernag,CS.JK.3 Anantnag-Rajouri,subdistrict+AC name,>0,Kokernag,57,Anantnag,36,MOVE,,CS.JK.6 Anantnag (NEW),
+CS.JK.3.7,Anantnag West,CS.JK.3 Anantnag-Rajouri,revenue subdistrict,0,,,,,HAND CHECK,,,no LGD sub-district by name
+CS.JK.3.8,Anantnag,CS.JK.3 Anantnag-Rajouri,subdistrict+AC name,>0,Anantnag,55,Anantnag,81,MOVE,,CS.JK.6 Anantnag (NEW),
+CS.JK.3.9,Srigufwara-Bijbehara,CS.JK.3 Anantnag-Rajouri,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+CS.JK.3.A,Shangus-Anantnag East,CS.JK.3 Anantnag-Rajouri,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+CS.JK.3.B,Pahalgam,CS.JK.3 Anantnag-Rajouri,subdistrict+AC name,>0,Pahalgam,53,Anantnag,42,MOVE,,CS.JK.6 Anantnag (NEW),
+CS.JK.3.C,Nowshera,CS.JK.3 Anantnag-Rajouri,subdistrict+AC name,>0,Nowshera,25,Rajouri,46,MOVE,,CS.JK.11 Rajouri (NEW),
+CS.JK.3.D,Rajouri,CS.JK.3 Anantnag-Rajouri,subdistrict+AC name,>0,Rajouri,22,Rajouri,101,MOVE,,CS.JK.11 Rajouri (NEW),
+CS.JK.3.E,Budhal,CS.JK.3 Anantnag-Rajouri,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+CS.JK.3.F,Thannamandi,CS.JK.3 Anantnag-Rajouri,revenue subdistrict,>0,Thana Mandi,20,Rajouri,33,MOVE,,CS.JK.11 Rajouri (NEW),LOOSE spelling match: Thannamandi ~ Thana Mandi
+CS.JK.3.10,Surankote,CS.JK.3 Anantnag-Rajouri,subdistrict+AC name,>0,Surankote,19,Poonch,33,MOVE,,CS.JK.F Poonch (NEW),
+CS.JK.3.11,Poonch Haveli,CS.JK.3 Anantnag-Rajouri,assembly seat,>0,,,,,VILLAGE CHECK,CS.JK.3.10 Surankote,CS.JK.F Poonch,assembly seat WITH villages: where they belong decides (village check); AC: Haveli (Poonch)=75; Mandi (Poonch)=45; Surankote (Poonch)=13
+CS.JK.3.12,Mendhar,CS.JK.3 Anantnag-Rajouri,subdistrict+AC name,>0,Mendhar,18,Poonch,30,MOVE,,CS.JK.F Poonch (NEW),
+CS.JK.3.13,Srinagar,CS.JK.3 Anantnag-Rajouri,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+CS.JK.4.1,Inderwal,CS.JK.4 Udhampur,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Drabshala (Kishtwar)=38; Mugal Maidan (Kishtwar)=14; Kahara (Doda)=13
+CS.JK.4.2,Kishtwar,CS.JK.4 Udhampur,subdistrict+AC name,>0,Kishtwar,68,Kishtwar,27,MOVE,,CS.JK.C Kishtwar (NEW),
+CS.JK.4.3,Padder-Nagseni,CS.JK.4 Udhampur,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+CS.JK.4.4,Bhadarwah,CS.JK.4 Udhampur,revenue subdistrict,>0,Bhaderwah,65,Doda,74,MOVE,,CS.JK.9 Doda (NEW),LOOSE spelling match: Bhadarwah ~ Bhaderwah
+CS.JK.4.5,Doda,CS.JK.4 Udhampur,subdistrict+AC name,>0,Doda,62,Doda,59,MOVE,,CS.JK.9 Doda (NEW),
+CS.JK.4.6,Doda West,CS.JK.4 Udhampur,neither,0,,,,,HAND CHECK,,,no LGD sub-district by name
+CS.JK.4.7,Ramban,CS.JK.4 Udhampur,subdistrict+AC name,>0,Ramban,67,Ramban,46,MOVE,,CS.JK.12 Ramban (NEW),
+CS.JK.4.8,Banihal,CS.JK.4 Udhampur,subdistrict+AC name,>0,Banihal,66,Ramban,30,MOVE,,CS.JK.12 Ramban (NEW),
+CS.JK.4.9,Udhampur West,CS.JK.4 Udhampur,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+CS.JK.4.A,Udhampur East,CS.JK.4 Udhampur,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+CS.JK.4.B,Chenani,CS.JK.4 Udhampur,subdistrict+AC name,>0,Chenani,73,Udhampur,45,KEEP,,CS.JK.4 Udhampur,
+CS.JK.4.C,Ramnagar,CS.JK.4 Udhampur,subdistrict+AC name,>0,Ramnagar,74,Udhampur,68,KEEP,,CS.JK.4 Udhampur,
+CS.JK.4.D,Bani,CS.JK.4 Udhampur,subdistrict+AC name,>0,Bani,29,Kathua,33,MOVE,,CS.JK.B Kathua (NEW),
+CS.JK.4.E,Billawar,CS.JK.4 Udhampur,subdistrict+AC name,>0,Billawar,27,Kathua,29,MOVE,,CS.JK.B Kathua (NEW),
+CS.JK.4.F,Basohli,CS.JK.4 Udhampur,subdistrict+AC name,>0,Basohli,28,Kathua,27,MOVE,,CS.JK.B Kathua (NEW),
+CS.JK.4.10,Jasrota,CS.JK.4 Udhampur,neither,0,,,,,HAND CHECK,,,no LGD sub-district by name
+CS.JK.4.11,Kathua,CS.JK.4 Udhampur,subdistrict+AC name,>0,Kathua,30,Kathua,155,MOVE,,CS.JK.B Kathua (NEW),
+CS.JK.4.12,Hiranagar,CS.JK.4 Udhampur,subdistrict+AC name,>0,Hiranagar,31,Kathua,109,MOVE,,CS.JK.B Kathua (NEW),
+CS.JK.5.1,Gulabgarh,CS.JK.5 Jammu,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Thakrakote (Reasi)=34; Chassana (Reasi)=30; Thuroo (Reasi)=12
+CS.JK.5.2,Reasi,CS.JK.5 Jammu,subdistrict+AC name,>0,Reasi,77,Reasi,44,MOVE,,CS.JK.13 Reasi (NEW),
+CS.JK.5.3,Shri Mata Vaishno Devi,CS.JK.5 Jammu,neither,0,,,,,HAND CHECK,,,no LGD sub-district by name
+CS.JK.5.4,Ramgarh,CS.JK.5 Jammu,revenue subdistrict,0,Ramgarh,6724,Samba,102,MOVE (empty: villages in Phase E),,CS.JK.14 Samba (NEW),
+CS.JK.5.5,Samba,CS.JK.5 Jammu,subdistrict+AC name,>0,Samba,82,Samba,145,MOVE,,CS.JK.14 Samba (NEW),
+CS.JK.5.6,Vijaypur,CS.JK.5 Jammu,subdistrict+AC name,0,Vijaypur,6722,Samba,40,MOVE (empty: villages in Phase E),,CS.JK.14 Samba (NEW),
+CS.JK.5.7,Bishnah,CS.JK.5 Jammu,subdistrict+AC name,>0,Bishnah,81,Jammu,81,KEEP,,CS.JK.5 Jammu,
+CS.JK.5.8,Suchetgarh,CS.JK.5 Jammu,subdistrict+AC name,>0,Suchetgarh,6716,Jammu,104,KEEP,,CS.JK.5 Jammu,
+CS.JK.5.9,R.S. Pura-Jammu South,CS.JK.5 Jammu,neither,0,,,,,HAND CHECK,,,no LGD sub-district by name
+CS.JK.5.A,Bahu,CS.JK.5 Jammu,subdistrict+AC name,>0,Bahu,6707,Jammu,15,KEEP,,CS.JK.5 Jammu,
+CS.JK.5.B,Jammu East,CS.JK.5 Jammu,subdistrict+AC name,0,Jammu South,6706,Jammu,23,KEEP (empty: villages in Phase E),,CS.JK.5 Jammu,LOOSE spelling match: Jammu East ~ Jammu South
+CS.JK.5.C,Nagrota,CS.JK.5 Jammu,subdistrict+AC name,0,Nagrota,6711,Jammu,24,KEEP (empty: villages in Phase E),,CS.JK.5 Jammu,
+CS.JK.5.D,Jammu West,CS.JK.5 Jammu,subdistrict+AC name,0,Jammu West,6718,Jammu,18,KEEP (empty: villages in Phase E),,CS.JK.5 Jammu,
+CS.JK.5.E,Jammu North,CS.JK.5 Jammu,subdistrict+AC name,>0,Jammu North,6708,Jammu,16,KEEP,,CS.JK.5 Jammu,
+CS.JK.5.F,Marh,CS.JK.5 Jammu,subdistrict+AC name,0,Marh,6715,Jammu,96,KEEP (empty: villages in Phase E),,CS.JK.5 Jammu,
+CS.JK.5.10,Akhnoor,CS.JK.5 Jammu,subdistrict+AC name,>0,Akhnoor,78,Jammu,37,KEEP,,CS.JK.5 Jammu,
+CS.JK.5.11,Chhamb,CS.JK.5 Jammu,assembly seat,0,,,,,RETIRE-SEAT (target needs hand check),,,Khour (Jammu)=63; Jourian (Jammu)=35; Kharah Balli (Jammu)=18
+CS.JK.5.12,Kalakote-Sunderbani,CS.JK.5 Jammu,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+CS.JK.5.13,Jammu,CS.JK.5 Jammu,revenue subdistrict,>0,Jammu,79,Jammu,38,KEEP,,CS.JK.5 Jammu,

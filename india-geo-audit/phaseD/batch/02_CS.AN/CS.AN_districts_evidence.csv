@@ -1,0 +1,5 @@
+id,name,lgd_code,lgd_name,verdict,crosswalk_to,note
+CS.AN.1,Andaman and Nicobar Islands,,,RETIRE (no LGD district by name; check),CS.AN.2 Nicobars,"UT-wide district, no LGD equivalent; successor by LGD villages of its tehsils. Alternative for owner: keep CS.AN.1 as South Andamans (Port Blair)"
+CS.AN.2,Nicobars,603,Nicobars,ADD,,proposed id (next free in master structure)
+CS.AN.3,North And Middle Andaman,632,North And Middle Andaman,ADD,,proposed id (next free in master structure)
+CS.AN.4,South Andamans,602,South Andamans,ADD,,proposed id (next free in master structure)

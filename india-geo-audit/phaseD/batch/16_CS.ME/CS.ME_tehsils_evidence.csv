@@ -1,0 +1,69 @@
+tehsil_id,tehsil,our_district,kind,villages_in_master,lgd_subdistrict,lgd_code,lgd_district,lgd_villages,verdict,target,target_district,note
+CS.ME.1.1,Nartiang,CS.ME.1 Shillong,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Thadlaskein (West Jaintia Hills)=49; Namdong (West Jaintia Hills)=38; Laskein (West Jaintia Hills)=3
+CS.ME.1.2,Jowai,CS.ME.1 Shillong,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Thadlaskein (West Jaintia Hills)=21;  (West Jaintia Hills)=13
+CS.ME.1.3,Raliang,CS.ME.1 Shillong,assembly seat,0,,,,,RETIRE-SEAT (target needs hand check),,,Laskein (West Jaintia Hills)=34; Thadlaskein (West Jaintia Hills)=10; Namdong (W
+CS.ME.1.4,Mowkaiaw,CS.ME.1 Shillong,assembly seat,0,,,,,RETIRE-SEAT (target needs hand check),,,Laskein (West Jaintia Hills)=66
+CS.ME.1.5,Sutnga Saipung,CS.ME.1 Shillong,assembly seat,0,,,,,RETIRE-SEAT,CS.ME.1.26 Saipung,CS.ME.4 East Jaintia Hills,"AC's largest sub-district present in master: Saipung (East Jaintia Hills, 82 AC villages)"
+CS.ME.1.6,Khliehriat,CS.ME.1 Shillong,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Wapung (East Jaintia Hills)=67; Lumshnong (East Jaintia Hills)=4
+CS.ME.1.7,Amlarem,CS.ME.1 Shillong,subdistrict+AC name,>0,Amlarem,1998,West Jaintia Hills,102,MOVE,,CS.ME.D West Jaintia Hills (NEW),
+CS.ME.1.8,Mawhati,CS.ME.1 Shillong,subdistrict+AC name,0,Mawhati,7456,Ri Bhoi,65,MOVE (empty: villages in Phase E),,CS.ME.8 Ri Bhoi (NEW),
+CS.ME.1.9,Nongpoh,CS.ME.1 Shillong,assembly seat,0,,,,,RETIRE-SEAT,CS.ME.1.27 Umling,CS.ME.8 Ri Bhoi,"AC's largest sub-district present in master: Umling (Ri Bhoi, 138 AC villages)"
+CS.ME.1.A,Jirang,CS.ME.1 Shillong,subdistrict+AC name,>0,Jirang,1986,Ri Bhoi,114,MOVE,,CS.ME.8 Ri Bhoi (NEW),
+CS.ME.1.B,Umsning,CS.ME.1 Shillong,subdistrict+AC name,>0,Umsning,1987,Ri Bhoi,124,MOVE,,CS.ME.8 Ri Bhoi (NEW),
+CS.ME.1.C,Umroi,CS.ME.1 Shillong,assembly seat,0,,,,,RETIRE-SEAT (target needs hand check),,,Bhoirymbong (Ri Bhoi)=89
+CS.ME.1.D,Mawrengkneng,CS.ME.1 Shillong,subdistrict+AC name,>0,Mawryngkneng,1990,East Khasi Hills,67,MOVE,,CS.ME.5 East Khasi Hills (NEW),LOOSE spelling match: Mawrengkneng ~ Mawryngkneng
+CS.ME.1.E,Pynthorumkhrah,CS.ME.1 Shillong,assembly seat,0,,,,,RETIRE-SEAT (target needs hand check),,,Mawpat (East Khasi Hills)=12
+CS.ME.1.F,Mawlai,CS.ME.1 Shillong,subdistrict+AC name,0,Mawlai,6540,East Khasi Hills,25,MOVE (empty: villages in Phase E),,CS.ME.5 East Khasi Hills (NEW),
+CS.ME.1.10,East Shillong,CS.ME.1 Shillong,assembly seat,0,,,,,RETIRE-SEAT (target needs hand check),,, (East Khasi Hills)=7
+CS.ME.1.11,North Shillong,CS.ME.1 Shillong,assembly seat,0,,,,,RETIRE-SEAT (target needs hand check),,, (East Khasi Hills)=9
+CS.ME.1.12,West Shillong,CS.ME.1 Shillong,assembly seat,0,,,,,RETIRE-SEAT (target needs hand check),,, (East Khasi Hills)=5
+CS.ME.1.13,South Shillong,CS.ME.1 Shillong,assembly seat,0,,,,,RETIRE-SEAT (target needs hand check),,, (East Khasi Hills)=6
+CS.ME.1.14,Mylliem,CS.ME.1 Shillong,subdistrict+AC name,>0,Mylliem,1989,East Khasi Hills,58,MOVE,,CS.ME.5 East Khasi Hills (NEW),
+CS.ME.1.15,Nongthymmai,CS.ME.1 Shillong,assembly seat,0,,,,,RETIRE-SEAT,CS.ME.1.14 Mylliem,CS.ME.5 East Khasi Hills,"AC's largest sub-district present in master: Mylliem (East Khasi Hills, 1 AC villages)"
+CS.ME.1.16,Nongkrem,CS.ME.1 Shillong,assembly seat,0,,,,,RETIRE-SEAT,CS.ME.1.D Mawryngkneng,CS.ME.5 East Khasi Hills,"AC's largest sub-district present in master: Mawryngkneng (East Khasi Hills, 13 AC villages)"
+CS.ME.1.17,Sohiong,CS.ME.1 Shillong,subdistrict+AC name,0,Sohiong,6542,East Khasi Hills,136,MOVE (empty: villages in Phase E),,CS.ME.5 East Khasi Hills (NEW),
+CS.ME.1.18,Mawphlang,CS.ME.1 Shillong,subdistrict+AC name,>0,Mawphlang,1988,East Khasi Hills,120,MOVE,,CS.ME.5 East Khasi Hills (NEW),
+CS.ME.1.19,Mawsynram,CS.ME.1 Shillong,subdistrict+AC name,>0,Mawsynram,1993,East Khasi Hills,150,MOVE,,CS.ME.5 East Khasi Hills (NEW),
+CS.ME.1.1A,Shella,CS.ME.1 Shillong,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Shella Bholaganj (East Khasi Hills)=135
+CS.ME.1.1B,Pynursla,CS.ME.1 Shillong,subdistrict+AC name,>0,Pynursla,1995,East Khasi Hills,156,MOVE,,CS.ME.5 East Khasi Hills (NEW),
+CS.ME.1.1C,Sohra,CS.ME.1 Shillong,assembly seat,0,,,,,RETIRE-SEAT,CS.ME.1.25 Khatarshnong Laitkroh,CS.ME.5 East Khasi Hills,"AC's largest sub-district present in master: Khatarshnong Laitkroh (East Khasi Hills, 80 AC villages)"
+CS.ME.1.1D,Mawkynrew,CS.ME.1 Shillong,subdistrict+AC name,>0,Mawkynrew,1991,East Khasi Hills,72,MOVE,,CS.ME.5 East Khasi Hills (NEW),
+CS.ME.1.1E,Mairang,CS.ME.1 Shillong,subdistrict+AC name,>0,Mairang,1982,Eastern West Khasi Hills,145,MOVE,,CS.ME.6 Eastern West Khasi Hills (NEW),
+CS.ME.1.1F,Mawthadraishan,CS.ME.1 Shillong,subdistrict+AC name,>0,Mawthadraishan,1981,Eastern West Khasi Hills,65,MOVE,,CS.ME.6 Eastern West Khasi Hills (NEW),
+CS.ME.1.20,Nongstoin,CS.ME.1 Shillong,subdistrict+AC name,>0,Nongstoin,1980,West Khasi Hills,219,MOVE,,CS.ME.E West Khasi Hills (NEW),
+CS.ME.1.21,Rambrai-Jyrngam,CS.ME.1 Shillong,assembly seat,0,,,,,RETIRE-SEAT,CS.ME.1.22 Mawshynrut,CS.ME.E West Khasi Hills,"AC's largest sub-district present in master: Mawshynrut (West Khasi Hills, 30 AC villages)"
+CS.ME.1.22,Mawshynrut,CS.ME.1 Shillong,subdistrict+AC name,>0,Mawshynrut,1979,West Khasi Hills,169,MOVE,,CS.ME.E West Khasi Hills (NEW),
+CS.ME.1.23,Ranikor,CS.ME.1 Shillong,subdistrict+AC name,>0,Ranikor,1983,South West Khasi Hills,164,MOVE,,CS.ME.B South West Khasi Hills (NEW),
+CS.ME.1.24,Mawkyrwat,CS.ME.1 Shillong,subdistrict+AC name,>0,Mawkyrwat,1984,South West Khasi Hills,170,MOVE,,CS.ME.B South West Khasi Hills (NEW),
+CS.ME.1.25,Khatarshnong Laitkroh,CS.ME.1 Shillong,revenue subdistrict,>0,Khatarshnong Laitkroh,1992,East Khasi Hills,101,MOVE,,CS.ME.5 East Khasi Hills (NEW),
+CS.ME.1.26,Saipung,CS.ME.1 Shillong,revenue subdistrict,>0,Saipung,2000,East Jaintia Hills,82,MOVE,,CS.ME.4 East Jaintia Hills (NEW),
+CS.ME.1.27,Umling,CS.ME.1 Shillong,revenue subdistrict,>0,Umling,1985,Ri Bhoi,241,MOVE,,CS.ME.8 Ri Bhoi (NEW),
+CS.ME.2.1,Kharkutta,CS.ME.2 Tura,subdistrict+AC name,>0,Kharkutta,1972,North Garo Hills,140,MOVE,,CS.ME.7 North Garo Hills (NEW),
+CS.ME.2.2,Mendipathar,CS.ME.2 Tura,assembly seat,0,,,,,RETIRE-SEAT,CS.ME.2.3 Resubelpara,CS.ME.7 North Garo Hills,"AC's largest sub-district present in master: Resubelpara (North Garo Hills, 111 AC villages)"
+CS.ME.2.3,Resubelpara,CS.ME.2 Tura,subdistrict+AC name,>0,Resubelpara,1970,North Garo Hills,218,MOVE,,CS.ME.7 North Garo Hills (NEW),
+CS.ME.2.4,Bajengdoba,CS.ME.2 Tura,subdistrict+AC name,0,Bajengdoba,6544,North Garo Hills,186,MOVE (empty: villages in Phase E),,CS.ME.7 North Garo Hills (NEW),
+CS.ME.2.5,Songsak,CS.ME.2 Tura,subdistrict+AC name,>0,Songsak,1973,East Garo Hills,186,MOVE,,CS.ME.3 East Garo Hills (NEW),
+CS.ME.2.6,Rongjeng,CS.ME.2 Tura,assembly seat,0,,,,,RETIRE-SEAT,CS.ME.2.19 Dambo Rongjeng,CS.ME.3 East Garo Hills,"AC's largest sub-district present in master: Dambo Rongjeng (East Garo Hills, 195 AC villages)"
+CS.ME.2.7,Williamnagar,CS.ME.2 Tura,assembly seat,>0,,,,,VILLAGE CHECK,CS.ME.2.1A Samanda,CS.ME.3 East Garo Hills,assembly seat WITH villages: where they belong decides (village check); AC: Samanda (East Garo Hills)=141;  (East Garo Hills)=12
+CS.ME.2.8,Raksamgre,CS.ME.2 Tura,assembly seat,0,,,,,RETIRE-SEAT,CS.ME.2.9 Tikrikilla,CS.ME.C West Garo Hills,"AC's largest sub-district present in master: Tikrikilla (West Garo Hills, 161 AC villages)"
+CS.ME.2.9,Tikrikilla,CS.ME.2 Tura,subdistrict+AC name,>0,Tikrikilla,1964,West Garo Hills,203,MOVE,,CS.ME.C West Garo Hills (NEW),
+CS.ME.2.A,Phulbari,CS.ME.2 Tura,assembly seat,0,,,,,RETIRE-SEAT,CS.ME.2.D Dadenggiri,CS.ME.C West Garo Hills,"AC's largest sub-district present in master: Dadenggiri (West Garo Hills, 17 AC villages)"
+CS.ME.2.B,Rajabala,CS.ME.2 Tura,assembly seat,0,,,,,RETIRE-SEAT,CS.ME.2.C Selsella,CS.ME.C West Garo Hills,"AC's largest sub-district present in master: Selsella (West Garo Hills, 9 AC villages)"
+CS.ME.2.C,Selsella,CS.ME.2 Tura,subdistrict+AC name,>0,Selsella,1962,West Garo Hills,170,MOVE,,CS.ME.C West Garo Hills (NEW),
+CS.ME.2.D,Dadenggre,CS.ME.2 Tura,"assembly seat, name = LGD sub-district",>0,Dadenggiri,1963,West Garo Hills,107,MOVE,,CS.ME.C West Garo Hills (NEW),LOOSE spelling match: Dadenggre ~ Dadenggiri
+CS.ME.2.E,North Tura,CS.ME.2 Tura,assembly seat,0,,,,,RETIRE-SEAT (target needs hand check),,,Rongram (West Garo Hills)=79;  (West Garo Hills)=7
+CS.ME.2.F,South Tura,CS.ME.2 Tura,assembly seat,0,,,,,RETIRE-SEAT,CS.ME.2.14 Gambegre,CS.ME.C West Garo Hills,"AC's largest sub-district present in master: Gambegre (West Garo Hills, 1 AC villages)"
+CS.ME.2.10,Rangsakona,CS.ME.2 Tura,assembly seat,0,,,,,RETIRE-SEAT,CS.ME.2.1C Betasing,CS.ME.A South West Garo Hills,"AC's largest sub-district present in master: Betasing (South West Garo Hills, 7 AC villages)"
+CS.ME.2.11,Ampati,CS.ME.2 Tura,assembly seat,0,,,,,RETIRE-SEAT,CS.ME.2.1C Betasing,CS.ME.A South West Garo Hills,"AC's largest sub-district present in master: Betasing (South West Garo Hills, 134 AC villages)"
+CS.ME.2.12,Mahendraganj,CS.ME.2 Tura,assembly seat,0,,,,,RETIRE-SEAT,CS.ME.2.1D Zikzak,CS.ME.A South West Garo Hills,"AC's largest sub-district present in master: Zikzak (South West Garo Hills, 147 AC villages)"
+CS.ME.2.13,Salmanpara,CS.ME.2 Tura,assembly seat,0,,,,,RETIRE-SEAT,CS.ME.2.1D Zikzak,CS.ME.A South West Garo Hills,"AC's largest sub-district present in master: Zikzak (South West Garo Hills, 75 AC villages)"
+CS.ME.2.14,Gambegre,CS.ME.2 Tura,subdistrict+AC name,>0,Gambegre,1968,West Garo Hills,134,MOVE,,CS.ME.C West Garo Hills (NEW),
+CS.ME.2.15,Dalu,CS.ME.2 Tura,subdistrict+AC name,>0,Dalu,1969,West Garo Hills,153,MOVE,,CS.ME.C West Garo Hills (NEW),
+CS.ME.2.16,Rongara Siju,CS.ME.2 Tura,assembly seat,>0,,,,,VILLAGE CHECK,CS.ME.2.18 Baghmara,CS.ME.9 South Garo Hills,assembly seat WITH villages: where they belong decides (village check); AC: Siju (South Garo Hills)=129; Rongara (South Garo Hills)=119; Baghmara (South Garo Hills)=5
+CS.ME.2.17,Chokpot,CS.ME.2 Tura,subdistrict+AC name,>0,Chokpot,1975,South Garo Hills,308,MOVE,,CS.ME.9 South Garo Hills (NEW),
+CS.ME.2.18,Baghmara,CS.ME.2 Tura,subdistrict+AC name,>0,Baghmara,1977,South Garo Hills,68,MOVE,,CS.ME.9 South Garo Hills (NEW),
+CS.ME.2.19,Dambo Rongjeng,CS.ME.2 Tura,revenue subdistrict,>0,Dambo Rongjeng,1971,East Garo Hills,201,MOVE,,CS.ME.3 East Garo Hills (NEW),
+CS.ME.2.1A,Samanda,CS.ME.2 Tura,revenue subdistrict,>0,Samanda,1974,East Garo Hills,171,MOVE,,CS.ME.3 East Garo Hills (NEW),
+CS.ME.2.1B,Gasuapara,CS.ME.2 Tura,revenue subdistrict,>0,Gasuapara,1976,South Garo Hills,184,MOVE,,CS.ME.9 South Garo Hills (NEW),
+CS.ME.2.1C,Betasing,CS.ME.2 Tura,revenue subdistrict,>0,Betasing,1966,South West Garo Hills,141,MOVE,,CS.ME.A South West Garo Hills (NEW),
+CS.ME.2.1D,Zikzak,CS.ME.2 Tura,revenue subdistrict,>0,Zikzak,1967,South West Garo Hills,224,MOVE,,CS.ME.A South West Garo Hills (NEW),

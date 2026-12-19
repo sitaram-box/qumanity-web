@@ -1,0 +1,16 @@
+tehsil_id,tehsil,our_district,kind,villages_in_master,lgd_subdistrict,lgd_code,lgd_district,lgd_villages,verdict,target,target_district,note
+CS.LA.1.1,Leh,CS.LA.1 Ladakh,revenue subdistrict,>0,Leh,10,Leh Ladakh,20,KEEP,,CS.LA.1 Leh Ladakh,
+CS.LA.1.2,Khaltsi,CS.LA.1 Ladakh,revenue subdistrict,>0,Khaltsi,12,Leh Ladakh,1,KEEP,,CS.LA.1 Leh Ladakh,
+CS.LA.1.3,Nyoma,CS.LA.1 Ladakh,revenue subdistrict,>0,Nyoma,7162,Changthang,6,MOVE,,CS.LA.2 Changthang (NEW),
+CS.LA.1.4,Kharu,CS.LA.1 Ladakh,revenue subdistrict,>0,Kharu,7159,Leh Ladakh,12,KEEP,,CS.LA.1 Leh Ladakh,
+CS.LA.1.5,Diskit Nubra,CS.LA.1 Ladakh,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+CS.LA.1.6,Saspol,CS.LA.1 Ladakh,revenue subdistrict,>0,Saspol,7160,Sham,23,MOVE,,CS.LA.7 Sham (NEW),
+CS.LA.1.7,Durbuk,CS.LA.1 Ladakh,revenue subdistrict,0,Durbuk,7158,Changthang,7,MOVE (empty: villages in Phase E),,CS.LA.2 Changthang (NEW),
+CS.LA.1.8,Sumoor,CS.LA.1 Ladakh,revenue subdistrict,0,Sumoor,11,Nubra,3,MOVE (empty: villages in Phase E),,CS.LA.5 Nubra (NEW),
+CS.LA.1.9,Drass,CS.LA.1 Ladakh,revenue subdistrict,>0,Drass,6191,Drass,15,MOVE,,CS.LA.3 Drass (NEW),
+CS.LA.1.A,Kargil,CS.LA.1 Ladakh,revenue subdistrict,>0,Kargil,13,Kargil,12,MOVE,,CS.LA.4 Kargil (NEW),
+CS.LA.1.B,Shargole,CS.LA.1 Ladakh,neither,>0,Shergole,7305,Kargil,14,MOVE,,CS.LA.4 Kargil (NEW),LOOSE spelling match: Shargole ~ Shergole
+CS.LA.1.C,Shakar-Chiktan,CS.LA.1 Ladakh,revenue subdistrict,>0,Shakar Chiktan,6192,Kargil,8,MOVE,,CS.LA.4 Kargil (NEW),
+CS.LA.1.D,Sankoo,CS.LA.1 Ladakh,revenue subdistrict,>0,Sankoo,14,Sankoo,15,MOVE,,CS.LA.6 Sankoo (NEW),
+CS.LA.1.E,Taisuru,CS.LA.1 Ladakh,revenue subdistrict,>0,Taisuru,7306,Sankoo,15,MOVE,,CS.LA.6 Sankoo (NEW),
+CS.LA.1.F,Zanskar,CS.LA.1 Ladakh,revenue subdistrict,>0,Zanskar,15,Zanskar,17,MOVE,,CS.LA.8 Zanskar (NEW),

@@ -1,0 +1,58 @@
+id,name,lgd_code,lgd_name,verdict,crosswalk_to,note
+WS.MH.1,Nandurbar,486,Nandurbar,KEEP,,
+WS.MH.2,Dhule,474,Dhule,KEEP,,
+WS.MH.3,Jalgaon,478,Jalgaon,KEEP,,
+WS.MH.4,Raver,,,RETIRE (Lok Sabha seat),WS.MH.3 Jalgaon,Jalgaon 979; Buldhana 78 (LGD villages of its tehsils)
+WS.MH.5,Buldhana,472,Buldhana,KEEP,,
+WS.MH.6,Akola,467,Akola,KEEP,,
+WS.MH.7,Amravati,468,Amravati,KEEP,,
+WS.MH.8,Wardha,498,Wardha,KEEP,,
+WS.MH.9,Ramtek,,,RETIRE (Lok Sabha seat),WS.MH.A Nagpur,Nagpur 1776 (LGD villages of its tehsils)
+WS.MH.A,Nagpur,484,Nagpur,KEEP,,
+WS.MH.B,Bhandara-Gondiya,,,RETIRE (Lok Sabha seat),WS.MH.33 Gondia,Gondia 915; Bhandara 898 (LGD villages of its tehsils)
+WS.MH.C,Gadchiroli-Chimur,,,RETIRE (Lok Sabha seat),WS.MH.32 Gadchiroli,Gadchiroli 1643; Chandrapur 259; Gondia 83 (LGD villages of its tehsils)
+WS.MH.D,Chandrapur,473,Chandrapur,KEEP,,
+WS.MH.E,Yavatmal-Washim,,,RETIRE (Lok Sabha seat),WS.MH.39 Yavatmal,Yavatmal 1703; Washim 704 (LGD villages of its tehsils)
+WS.MH.F,Hingoli,477,Hingoli,KEEP,,
+WS.MH.10,Nanded,485,Nanded,KEEP,,
+WS.MH.11,Parbhani,489,Parbhani,KEEP,,
+WS.MH.12,Jalna,479,Jalna,KEEP,,
+WS.MH.13,Aurangabad,469,Chhatrapati Sambhajinagar,KEEP,,name differs from LGD
+WS.MH.14,Dindori,,,RETIRE (Lok Sabha seat),WS.MH.15 Nashik,Nashik 1518 (LGD villages of its tehsils)
+WS.MH.15,Nashik,487,Nashik,KEEP,,
+WS.MH.16,Palghar,665,Palghar,KEEP,,
+WS.MH.17,Bhiwandi,,,RETIRE (Lok Sabha seat),WS.MH.19 Thane,Thane 678 (LGD villages of its tehsils)
+WS.MH.18,Kalyan,,,RETIRE (Lok Sabha seat),WS.MH.19 Thane,Thane 224 (LGD villages of its tehsils)
+WS.MH.19,Thane,497,Thane,KEEP,,
+WS.MH.1A,Mumbai North,,,RETIRE (Lok Sabha seat),WS.MH.35 Mumbai Suburban,Mumbai Suburban 32 (LGD villages of its tehsils)
+WS.MH.1B,Mumbai North West,,,RETIRE (Lok Sabha seat),WS.MH.33 Gondia,Gondia 97 (LGD villages of its tehsils)
+WS.MH.1C,Mumbai North East,,,RETIRE (Lok Sabha seat),WS.MH.35 Mumbai Suburban,Mumbai North East LS: suburban seats (by hand)
+WS.MH.1D,Mumbai North Central,,,RETIRE (Lok Sabha seat),WS.MH.35 Mumbai Suburban,Mumbai Suburban 29 (LGD villages of its tehsils)
+WS.MH.1E,Mumbai South Central,,,RETIRE (Lok Sabha seat),WS.MH.35 Mumbai Suburban,Mumbai South Central LS: seats split Mumbai City / Suburban (by hand; check)
+WS.MH.1F,Mumbai South,,,RETIRE (Lok Sabha seat),?,no tehsil matched an LGD sub-district: successor by hand
+WS.MH.20,Raigad,491,Raigad,KEEP,,
+WS.MH.21,Maval,,,RETIRE (Lok Sabha seat),WS.MH.20 Raigad,Raigad 461 (LGD villages of its tehsils)
+WS.MH.22,Pune,490,Pune,KEEP,,
+WS.MH.23,Baramati,,,RETIRE (Lok Sabha seat),WS.MH.22 Pune,Pune 1488 (LGD villages of its tehsils)
+WS.MH.24,Shirur,,,RETIRE (Lok Sabha seat),WS.MH.22 Pune,Pune 437 (LGD villages of its tehsils)
+WS.MH.25,Ahmednagar,466,Ahilyanagar,KEEP,,name differs from LGD
+WS.MH.26,Shirdi,,,RETIRE (Lok Sabha seat),WS.MH.25 Ahilyanagar,Ahilyanagar 630 (LGD villages of its tehsils)
+WS.MH.27,Beed,470,Beed,KEEP,,
+WS.MH.28,Latur,481,Latur,KEEP,,
+WS.MH.29,Osmanabad,488,Dharashiv,KEEP,,name differs from LGD
+WS.MH.2A,Solapur,496,Solapur,KEEP,,
+WS.MH.2B,Madha,,,RETIRE (Lok Sabha seat),WS.MH.2A Solapur,Solapur 455; Satara 245 (LGD villages of its tehsils)
+WS.MH.2C,Satara,494,Satara,KEEP,,
+WS.MH.2D,Ratnagiri-Sindhudurg,,,RETIRE (Lok Sabha seat),WS.MH.36 Ratnagiri,Ratnagiri 1241; Sindhudurg 761 (LGD villages of its tehsils)
+WS.MH.2E,Kolhapur,480,Kolhapur,KEEP,,
+WS.MH.2F,Hatkanangle,,,RETIRE (Lok Sabha seat),WS.MH.2E Kolhapur,Kolhapur 261; Sangli 113 (LGD villages of its tehsils)
+WS.MH.30,Sangli,493,Sangli,KEEP,,
+WS.MH.31,Bhandara,471,Bhandara,ADD,,proposed id (next free in master structure)
+WS.MH.32,Gadchiroli,475,Gadchiroli,ADD,,proposed id (next free in master structure)
+WS.MH.33,Gondia,476,Gondia,ADD,,proposed id (next free in master structure)
+WS.MH.34,Mumbai,482,Mumbai,ADD,,proposed id (next free in master structure)
+WS.MH.35,Mumbai Suburban,483,Mumbai Suburban,ADD,,proposed id (next free in master structure)
+WS.MH.36,Ratnagiri,492,Ratnagiri,ADD,,proposed id (next free in master structure)
+WS.MH.37,Sindhudurg,495,Sindhudurg,ADD,,proposed id (next free in master structure)
+WS.MH.38,Washim,499,Washim,ADD,,proposed id (next free in master structure)
+WS.MH.39,Yavatmal,500,Yavatmal,ADD,,proposed id (next free in master structure)

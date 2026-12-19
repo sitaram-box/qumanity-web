@@ -1,0 +1,241 @@
+tehsil_id,tehsil,our_district,kind,villages_in_master,lgd_subdistrict,lgd_code,lgd_district,lgd_villages,verdict,target,target_district,note
+SS.KA.1.1,Nippani,SS.KA.1 Chikkodi,subdistrict+AC name,>0,Nippani,7105,Belagavi,54,MOVE,,SS.KA.2 Belagavi,
+SS.KA.1.2,Chikkodi-Sadalga,SS.KA.1 Chikkodi,assembly seat,>0,,,,,VILLAGE CHECK,SS.KA.2.2 Gokak,SS.KA.2 Belagavi,assembly seat WITH villages: where they belong decides (village check); AC: Chikodi (Belagavi)=113; Gokak (Belagavi)=1; Hukkeri (Belagavi)=1
+SS.KA.1.3,Athani,SS.KA.1 Chikkodi,subdistrict+AC name,>0,Athni,5434,Belagavi,92,MOVE,,SS.KA.2 Belagavi,LOOSE spelling match: Athani ~ Athni
+SS.KA.1.4,Kagwad,SS.KA.1 Chikkodi,subdistrict+AC name,>0,Kagwad,7100,Belagavi,22,MOVE,,SS.KA.2 Belagavi,
+SS.KA.1.5,Kudachi,SS.KA.1 Chikkodi,assembly seat,>0,,,,,VILLAGE CHECK,SS.KA.1.6 Raybag,SS.KA.2 Belagavi,assembly seat WITH villages: where they belong decides (village check); AC: Raybag (Belagavi)=74; Belagavi (Belagavi)=3; Athni (Belagavi)=1
+SS.KA.1.6,Raibag,SS.KA.1 Chikkodi,neither,>0,Raybag,5435,Belagavi,59,MOVE,,SS.KA.2 Belagavi,LOOSE spelling match: Raibag ~ Raybag
+SS.KA.1.7,Hukkeri,SS.KA.1 Chikkodi,subdistrict+AC name,>0,Hukkeri,5437,Belagavi,135,MOVE,,SS.KA.2 Belagavi,
+SS.KA.1.8,Yemkanmardi,SS.KA.1 Chikkodi,assembly seat,>0,,,,,VILLAGE CHECK,SS.KA.1.7 Hukkeri,SS.KA.2 Belagavi,assembly seat WITH villages: where they belong decides (village check); AC: Hukkeri (Belagavi)=56; Belagavi (Belagavi)=35; Chikodi (Belagavi)=1
+SS.KA.1.9,Sampgaon,SS.KA.1 Chikkodi,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+SS.KA.2.1,Arabhavi,SS.KA.2 Belgaum,assembly seat,>0,,,,,VILLAGE CHECK,SS.KA.2.2 Gokak,SS.KA.2 Belagavi,assembly seat WITH villages: where they belong decides (village check); AC: Mudalgi (Belagavi)=137; Gokak (Belagavi)=24; Bailahongala (Belagavi)=17
+SS.KA.2.2,Gokak,SS.KA.2 Belgaum,subdistrict+AC name,>0,Gokak,5436,Belagavi,88,KEEP,,SS.KA.2 Belagavi,
+SS.KA.2.3,Belgaum Uttar,SS.KA.2 Belgaum,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+SS.KA.2.4,Belgaum Dakshin,SS.KA.2 Belgaum,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+SS.KA.2.5,Belgaum Rural,SS.KA.2 Belgaum,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+SS.KA.2.6,Bailhongal,SS.KA.2 Belgaum,subdistrict+AC name,>0,Bailahongala,5440,Belagavi,85,KEEP,,SS.KA.2 Belagavi,LOOSE spelling match: Bailhongal ~ Bailahongala
+SS.KA.2.7,Saundatti Yellamma,SS.KA.2 Belgaum,assembly seat,>0,,,,,VILLAGE CHECK,SS.KA.3.2 Kittur,SS.KA.2 Belagavi,assembly seat WITH villages: where they belong decides (village check); AC: Savadatti (Belagavi)=68; Yaragatti (Belagavi)=46; Kittur (Belagavi)=1
+SS.KA.2.8,Ramdurg,SS.KA.2 Belgaum,subdistrict+AC name,>0,Ramdurg,5442,Belagavi,115,KEEP,,SS.KA.2 Belagavi,
+SS.KA.3.1,Khanapur,SS.KA.3 Uttara Kannada,subdistrict+AC name,>0,Khanapur,5439,Belagavi,221,MOVE,,SS.KA.2 Belagavi,
+SS.KA.3.2,Kittur,SS.KA.3 Uttara Kannada,subdistrict+AC name,0,Kittur,7043,Belagavi,47,MOVE (empty: villages in Phase E),,SS.KA.2 Belagavi,
+SS.KA.3.3,Haliyal,SS.KA.3 Uttara Kannada,subdistrict+AC name,>0,Haliyal,5480,Uttara Kannada,104,KEEP,,SS.KA.3 Uttara Kannada,
+SS.KA.3.4,Karwar,SS.KA.3 Uttara Kannada,subdistrict+AC name,>0,Karwar,5478,Uttara Kannada,61,KEEP,,SS.KA.3 Uttara Kannada,
+SS.KA.3.5,Kumta,SS.KA.3 Uttara Kannada,subdistrict+AC name,>0,Kumta,5485,Uttara Kannada,126,KEEP,,SS.KA.3 Uttara Kannada,
+SS.KA.3.6,Bhatkal,SS.KA.3 Uttara Kannada,subdistrict+AC name,>0,Bhatkal,5488,Uttara Kannada,62,KEEP,,SS.KA.3 Uttara Kannada,
+SS.KA.3.7,Sirsi,SS.KA.3 Uttara Kannada,subdistrict+AC name,>0,Sirsi,5483,Uttara Kannada,228,KEEP,,SS.KA.3 Uttara Kannada,
+SS.KA.3.8,Yellapur,SS.KA.3 Uttara Kannada,subdistrict+AC name,>0,Yellapur,5481,Uttara Kannada,133,KEEP,,SS.KA.3 Uttara Kannada,
+SS.KA.3.9,Ankola,SS.KA.3 Uttara Kannada,revenue subdistrict,>0,Ankola,5484,Uttara Kannada,88,KEEP,,SS.KA.3 Uttara Kannada,
+SS.KA.3.A,Honavar,SS.KA.3 Uttara Kannada,revenue subdistrict,>0,Honavar,5487,Uttara Kannada,94,KEEP,,SS.KA.3 Uttara Kannada,
+SS.KA.3.B,Mundgod,SS.KA.3 Uttara Kannada,revenue subdistrict,>0,Mundgod,5482,Uttara Kannada,94,KEEP,,SS.KA.3 Uttara Kannada,
+SS.KA.3.C,Siddapur,SS.KA.3 Uttara Kannada,revenue subdistrict,>0,Siddapur,5486,Uttara Kannada,201,KEEP,,SS.KA.3 Uttara Kannada,
+SS.KA.3.D,Supa,SS.KA.3 Uttara Kannada,revenue subdistrict,>0,Supa,5479,Uttara Kannada,141,KEEP,,SS.KA.3 Uttara Kannada,
+SS.KA.4.1,Mudhol,SS.KA.4 Bagalkot,subdistrict+AC name,>0,Mudhol,5445,Bagalkote,68,KEEP,,SS.KA.4 Bagalkote,
+SS.KA.4.2,Terdal,SS.KA.4 Bagalkot,subdistrict+AC name,>0,Terdal,7398,Bagalkote,9,KEEP,,SS.KA.4 Bagalkote,
+SS.KA.4.3,Jamkhandi,SS.KA.4 Bagalkot,subdistrict+AC name,>0,Jamkhandi,5443,Bagalkote,50,KEEP,,SS.KA.4 Bagalkote,
+SS.KA.4.4,Bilgi,SS.KA.4 Bagalkot,subdistrict+AC name,>0,Bilgi,5444,Bagalkote,71,KEEP,,SS.KA.4 Bagalkote,
+SS.KA.4.5,Badami,SS.KA.4 Bagalkot,subdistrict+AC name,>0,Badami,5446,Bagalkote,111,KEEP,,SS.KA.4 Bagalkote,
+SS.KA.4.6,Bagalkot,SS.KA.4 Bagalkot,subdistrict+AC name,>0,Bagalkot,5447,Bagalkote,96,KEEP,,SS.KA.4 Bagalkote,
+SS.KA.4.7,Hungund,SS.KA.4 Bagalkot,subdistrict+AC name,>0,Hungund,5448,Bagalkote,89,KEEP,,SS.KA.4 Bagalkote,
+SS.KA.4.8,Nargund,SS.KA.4 Bagalkot,subdistrict+AC name,>0,Nargund,5468,Gadag,35,MOVE,,SS.KA.20 Gadag (NEW),
+SS.KA.5.1,Muddebihal,SS.KA.5 Bijapur,subdistrict+AC name,>0,Muddebihal,5453,Vijayapura,106,KEEP,,SS.KA.5 Vijayapura,
+SS.KA.5.2,Devar Hippargi,SS.KA.5 Bijapur,subdistrict+AC name,0,Devara Hipparagi,7071,Vijayapura,44,KEEP (empty: villages in Phase E),,SS.KA.5 Vijayapura,LOOSE spelling match: Devar Hippargi ~ Devara Hipparagi
+SS.KA.5.3,Basavana Bagevadi,SS.KA.5 Bijapur,subdistrict+AC name,>0,Basavana Bagevadi,5452,Vijayapura,52,KEEP,,SS.KA.5 Vijayapura,
+SS.KA.5.4,Babaleshwar,SS.KA.5 Bijapur,subdistrict+AC name,>0,Babaleshwar,7069,Vijayapura,52,KEEP,,SS.KA.5 Vijayapura,
+SS.KA.5.5,Bijapur City,SS.KA.5 Bijapur,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+SS.KA.5.6,Nagathan,SS.KA.5 Bijapur,assembly seat,0,,,,,RETIRE-SEAT (target needs hand check),,,Chadchan (Vijayapura)=94; Vijayapura (Vijayapura)=46
+SS.KA.5.7,Indi,SS.KA.5 Bijapur,subdistrict+AC name,>0,Indi,5450,Vijayapura,92,KEEP,,SS.KA.5 Vijayapura,
+SS.KA.5.8,Sindagi,SS.KA.5 Bijapur,subdistrict+AC name,>0,Sindgi,5451,Vijayapura,53,KEEP,,SS.KA.5 Vijayapura,LOOSE spelling match: Sindagi ~ Sindgi
+SS.KA.6.1,Afzalpur,SS.KA.6 Gulbarga,subdistrict+AC name,>0,Afzalpur,5581,Kalaburagi,93,KEEP,,SS.KA.6 Kalaburagi,
+SS.KA.6.2,Jevargi,SS.KA.6 Gulbarga,subdistrict+AC name,>0,Jevargi,5586,Kalaburagi,95,KEEP,,SS.KA.6 Kalaburagi,
+SS.KA.6.3,Gurmitkal,SS.KA.6 Gulbarga,subdistrict+AC name,0,Gurmitakal,7094,Yadgir,70,MOVE (empty: villages in Phase E),,SS.KA.23 Yadgir (NEW),LOOSE spelling match: Gurmitkal ~ Gurmitakal
+SS.KA.6.4,Chittapur,SS.KA.6 Gulbarga,subdistrict+AC name,>0,Chittapur,5585,Kalaburagi,81,KEEP,,SS.KA.6 Kalaburagi,
+SS.KA.6.5,Sedam,SS.KA.6 Gulbarga,subdistrict+AC name,>0,Sedam,5584,Kalaburagi,119,KEEP,,SS.KA.6 Kalaburagi,
+SS.KA.6.6,Gulbarga Rural,SS.KA.6 Gulbarga,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+SS.KA.6.7,Gulbarga Dakshin,SS.KA.6 Gulbarga,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+SS.KA.6.8,Gulbarga Uttar,SS.KA.6 Gulbarga,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+SS.KA.7.1,Shorapur,SS.KA.7 Raichur,subdistrict+AC name,>0,Shorapur,5587,Yadgir,109,MOVE,,SS.KA.23 Yadgir (NEW),
+SS.KA.7.2,Shahapur,SS.KA.7 Raichur,subdistrict+AC name,>0,Shahpur,5588,Yadgir,95,MOVE,,SS.KA.23 Yadgir (NEW),LOOSE spelling match: Shahapur ~ Shahpur
+SS.KA.7.3,Yadgir,SS.KA.7 Raichur,subdistrict+AC name,>0,Yadgir,5589,Yadgir,94,MOVE,,SS.KA.23 Yadgir (NEW),
+SS.KA.7.4,Raichur Rural,SS.KA.7 Raichur,"assembly seat, name = LGD sub-district",>0,Raichur,5461,Raichur,160,KEEP,,SS.KA.7 Raichur,admin-suffix match: Raichur Rural = Raichur
+SS.KA.7.5,Raichur,SS.KA.7 Raichur,subdistrict+AC name,>0,Raichur,5461,Raichur,160,MERGE (twin),SS.KA.7.4,SS.KA.7 Raichur,
+SS.KA.7.6,Manvi,SS.KA.7 Raichur,subdistrict+AC name,>0,Manvi,5462,Raichur,71,KEEP,,SS.KA.7 Raichur,
+SS.KA.7.7,Devadurga,SS.KA.7 Raichur,subdistrict+AC name,>0,Devadurga,5460,Raichur,96,KEEP,,SS.KA.7 Raichur,
+SS.KA.7.8,Lingsugur,SS.KA.7 Raichur,subdistrict+AC name,>0,Lingasugur,5459,Raichur,143,KEEP,,SS.KA.7 Raichur,LOOSE spelling match: Lingsugur ~ Lingasugur
+SS.KA.8.1,Chincholi,SS.KA.8 Bidar,subdistrict+AC name,>0,Chincholi,5583,Kalaburagi,124,MOVE,,SS.KA.6 Kalaburagi,
+SS.KA.8.2,Aland,SS.KA.8 Bidar,subdistrict+AC name,>0,Aland,5580,Kalaburagi,121,MOVE,,SS.KA.6 Kalaburagi,
+SS.KA.8.3,Basavakalyan,SS.KA.8 Bidar,subdistrict+AC name,>0,Basavakalyan,5454,Bidar,98,KEEP,,SS.KA.8 Bidar,
+SS.KA.8.4,Humnabad,SS.KA.8 Bidar,neither,>0,Homnabad,5458,Bidar,53,KEEP,,SS.KA.8 Bidar,LOOSE spelling match: Humnabad ~ Homnabad
+SS.KA.8.5,Bidar South,SS.KA.8 Bidar,assembly seat,>0,,,,,VILLAGE CHECK,SS.KA.8.6 Bidar,SS.KA.8 Bidar,assembly seat WITH villages: where they belong decides (village check); AC: Bidar (Bidar)=72; Chitaguppa (Bidar)=40
+SS.KA.8.6,Bidar,SS.KA.8 Bidar,subdistrict+AC name,>0,Bidar,5457,Bidar,151,KEEP,,SS.KA.8 Bidar,
+SS.KA.8.7,Bhalki,SS.KA.8 Bidar,subdistrict+AC name,>0,Bhalki,5455,Bidar,133,KEEP,,SS.KA.8 Bidar,
+SS.KA.8.8,Aurad,SS.KA.8 Bidar,subdistrict+AC name,>0,Aurad,5456,Bidar,98,KEEP,,SS.KA.8 Bidar,
+SS.KA.9.1,Sindhanur,SS.KA.9 Koppal,subdistrict+AC name,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+SS.KA.9.2,Maski,SS.KA.9 Koppal,subdistrict+AC name,0,Maski,7101,Raichur,144,MOVE (empty: villages in Phase E),,SS.KA.7 Raichur,
+SS.KA.9.3,Kushtagi,SS.KA.9 Koppal,subdistrict+AC name,>0,Kushtagi,5465,Koppal,179,KEEP,,SS.KA.9 Koppal,
+SS.KA.9.4,Kanakagiri,SS.KA.9 Koppal,subdistrict+AC name,>0,Kanakagiri,7091,Koppal,64,KEEP,,SS.KA.9 Koppal,
+SS.KA.9.5,Gangawati,SS.KA.9 Koppal,subdistrict+AC name,>0,Gangawati,5466,Koppal,64,KEEP,,SS.KA.9 Koppal,
+SS.KA.9.6,Yelburga,SS.KA.9 Koppal,"assembly seat, name = LGD sub-district",>0,Yelbarga,5464,Koppal,86,KEEP,,SS.KA.9 Koppal,LOOSE spelling match: Yelburga ~ Yelbarga
+SS.KA.9.7,Koppal,SS.KA.9 Koppal,subdistrict+AC name,>0,Koppal,5467,Koppal,152,KEEP,,SS.KA.9 Koppal,
+SS.KA.9.8,Siruguppa,SS.KA.9 Koppal,subdistrict+AC name,>0,Siruguppa,5499,Ballari,86,MOVE,,SS.KA.C Ballari,
+SS.KA.A.1,Shirahatti,SS.KA.A Haveri,subdistrict+AC name,>0,Shirahatti,5471,Gadag,49,MOVE,,SS.KA.20 Gadag (NEW),
+SS.KA.A.2,Gadag,SS.KA.A Haveri,subdistrict+AC name,>0,Gadag,5470,Gadag,65,MOVE,,SS.KA.20 Gadag (NEW),
+SS.KA.A.3,Ron,SS.KA.A Haveri,subdistrict+AC name,>0,Ron,5469,Gadag,59,MOVE,,SS.KA.20 Gadag (NEW),
+SS.KA.A.4,Hangal,SS.KA.A Haveri,subdistrict+AC name,>0,Hangal,5491,Haveri,154,KEEP,,SS.KA.A Haveri,
+SS.KA.A.5,Haveri,SS.KA.A Haveri,subdistrict+AC name,>0,Haveri,5492,Haveri,92,KEEP,,SS.KA.A Haveri,
+SS.KA.A.6,Byadgi,SS.KA.A Haveri,subdistrict+AC name,>0,Byadgi,5493,Haveri,66,KEEP,,SS.KA.A Haveri,
+SS.KA.A.7,Hirekerur,SS.KA.A Haveri,subdistrict+AC name,>0,Hirekerur,5494,Haveri,66,KEEP,,SS.KA.A Haveri,
+SS.KA.A.8,Ranebennur,SS.KA.A Haveri,subdistrict+AC name,>0,Ranibennur,5495,Haveri,109,KEEP,,SS.KA.A Haveri,LOOSE spelling match: Ranebennur ~ Ranibennur
+SS.KA.A.9,Mundargi,SS.KA.A Haveri,revenue subdistrict,>0,Mundargi,5472,Gadag,59,MOVE,,SS.KA.20 Gadag (NEW),
+SS.KA.A.A,Savanur,SS.KA.A Haveri,revenue subdistrict,>0,Savanur,5490,Haveri,65,KEEP,,SS.KA.A Haveri,
+SS.KA.B.1,Navalgund,SS.KA.B Dharwad,subdistrict+AC name,>0,Navalgund,5474,Dharwad,38,KEEP,,SS.KA.B Dharwad,
+SS.KA.B.2,Kundgol,SS.KA.B Dharwad,subdistrict+AC name,>0,Kundgol,5477,Dharwad,59,KEEP,,SS.KA.B Dharwad,
+SS.KA.B.3,Dharwad,SS.KA.B Dharwad,subdistrict+AC name,>0,Dharwad,5473,Dharwad,124,KEEP,,SS.KA.B Dharwad,
+SS.KA.B.4,Hubli-Dharwad East,SS.KA.B Dharwad,assembly seat,>0,,,,,VILLAGE CHECK,SS.KA.B.3 Dharwad,SS.KA.B Dharwad,assembly seat WITH villages: where they belong decides (village check); AC: Dharwad (Dharwad)=8; Hubballi Urban (Dharwad)=8
+SS.KA.B.5,Hubli-Dharwad Central,SS.KA.B Dharwad,assembly seat,>0,,,,,VILLAGE CHECK,SS.KA.B.3 Dharwad,SS.KA.B Dharwad,assembly seat WITH villages: where they belong decides (village check); AC: Dharwad (Dharwad)=40; Hubballi Urban (Dharwad)=40
+SS.KA.B.6,Hubli-Dharwad West,SS.KA.B Dharwad,assembly seat,>0,,,,,VILLAGE CHECK,SS.KA.B.3 Dharwad,SS.KA.B Dharwad,assembly seat WITH villages: where they belong decides (village check); AC: Dharwad (Dharwad)=25; Hubballi Urban (Dharwad)=25
+SS.KA.B.7,Kalghatgi,SS.KA.B Dharwad,subdistrict+AC name,>0,Kalghatgi,5476,Dharwad,92,KEEP,,SS.KA.B Dharwad,
+SS.KA.B.8,Shiggaon,SS.KA.B Dharwad,subdistrict+AC name,>0,Shiggaon,5489,Haveri,92,MOVE,,SS.KA.A Haveri,
+SS.KA.C.1,Hoovina Hadagali,SS.KA.C Bellary,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+SS.KA.C.2,Hagaribommanahalli,SS.KA.C Bellary,subdistrict+AC name,>0,Hagaribommanahalli,5497,Vijayanagara,58,MOVE,,SS.KA.22 Vijayanagara (NEW),
+SS.KA.C.3,Vijayanagara,SS.KA.C Bellary,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Hosapete (Vijayanagara)=80; Hadagalli (Vijayanagara)=58
+SS.KA.C.4,Kampli,SS.KA.C Bellary,subdistrict+AC name,>0,Kampli,7107,Ballari,26,KEEP,,SS.KA.C Ballari,
+SS.KA.C.5,Bellary Rural,SS.KA.C Bellary,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+SS.KA.C.6,Bellary City,SS.KA.C Bellary,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+SS.KA.C.7,Sandur,SS.KA.C Bellary,subdistrict+AC name,>0,Sandur,5501,Ballari,93,KEEP,,SS.KA.C Ballari,
+SS.KA.C.8,Kudligi,SS.KA.C Bellary,subdistrict+AC name,>0,Kudligi,5502,Vijayanagara,71,MOVE,,SS.KA.22 Vijayanagara (NEW),
+SS.KA.D.1,Molakalmuru,SS.KA.D Chitradurga,subdistrict+AC name,>0,Molakalmuru,5503,Chitradurga,98,KEEP,,SS.KA.D Chitradurga,
+SS.KA.D.2,Challakere,SS.KA.D Chitradurga,subdistrict+AC name,>0,Challakere,5504,Chitradurga,197,KEEP,,SS.KA.D Chitradurga,
+SS.KA.D.3,Chitradurga,SS.KA.D Chitradurga,subdistrict+AC name,>0,Chitradurga,5505,Chitradurga,219,KEEP,,SS.KA.D Chitradurga,
+SS.KA.D.4,Hiriyur,SS.KA.D Chitradurga,subdistrict+AC name,>0,Hiriyur,5508,Chitradurga,163,KEEP,,SS.KA.D Chitradurga,
+SS.KA.D.5,Hosadurga,SS.KA.D Chitradurga,subdistrict+AC name,>0,Hosdurga,5507,Chitradurga,236,KEEP,,SS.KA.D Chitradurga,LOOSE spelling match: Hosadurga ~ Hosdurga
+SS.KA.D.6,Holalkere,SS.KA.D Chitradurga,subdistrict+AC name,>0,Holalkere,5506,Chitradurga,207,KEEP,,SS.KA.D Chitradurga,
+SS.KA.D.7,Sira,SS.KA.D Chitradurga,subdistrict+AC name,>0,Sira,5533,Tumakuru,249,MOVE,,SS.KA.12 Tumakuru,
+SS.KA.D.8,Pavagada,SS.KA.D Chitradurga,subdistrict+AC name,>0,Pavagada,5534,Tumakuru,151,MOVE,,SS.KA.12 Tumakuru,
+SS.KA.E.1,Jagalur,SS.KA.E Davanagere,subdistrict+AC name,>0,Jagalur,5511,Davanagere,178,KEEP,,SS.KA.E Davanagere,
+SS.KA.E.2,Harapanahalli,SS.KA.E Davanagere,subdistrict+AC name,0,Harapanahalli,5510,Vijayanagara,81,MOVE (empty: villages in Phase E),,SS.KA.22 Vijayanagara (NEW),
+SS.KA.E.3,Harihar,SS.KA.E Davanagere,subdistrict+AC name,>0,Harihar,5509,Davanagere,86,KEEP,,SS.KA.E Davanagere,
+SS.KA.E.4,Davanagere North,SS.KA.E Davanagere,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Davanagere (Davanagere)=47
+SS.KA.E.5,Davanagere South,SS.KA.E Davanagere,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Davanagere (Davanagere)=44
+SS.KA.E.6,Mayakonda,SS.KA.E Davanagere,assembly seat,>0,,,,,VILLAGE CHECK,SS.KA.E.7 Channagiri,SS.KA.E Davanagere,assembly seat WITH villages: where they belong decides (village check); AC: Davanagere (Davanagere)=135; Channagiri (Davanagere)=47
+SS.KA.E.7,Channagiri,SS.KA.E Davanagere,subdistrict+AC name,>0,Channagiri,5514,Davanagere,255,KEEP,,SS.KA.E Davanagere,
+SS.KA.E.8,Honnali,SS.KA.E Davanagere,subdistrict+AC name,>0,Honnali,5513,Davanagere,98,KEEP,,SS.KA.E Davanagere,
+SS.KA.E.9,Harapanahalli,SS.KA.E Davanagere,subdistrict+AC name,>0,Harapanahalli,5510,Vijayanagara,81,MERGE (twin),SS.KA.E.2,SS.KA.22 Vijayanagara (NEW),
+SS.KA.F.1,Shimoga Rural,SS.KA.F Shimoga,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+SS.KA.F.2,Bhadravati,SS.KA.F Shimoga,subdistrict+AC name,>0,Bhadravati,5521,Shivamogga,168,KEEP,,SS.KA.F Shivamogga,
+SS.KA.F.3,Shimoga,SS.KA.F Shimoga,revenue subdistrict,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+SS.KA.F.4,Tirthahalli,SS.KA.F Shimoga,subdistrict+AC name,>0,Tirthahalli,5519,Shivamogga,247,KEEP,,SS.KA.F Shivamogga,
+SS.KA.F.5,Shikaripura,SS.KA.F Shimoga,subdistrict+AC name,>0,Shikarpur,5517,Shivamogga,180,KEEP,,SS.KA.F Shivamogga,LOOSE spelling match: Shikaripura ~ Shikarpur
+SS.KA.F.6,Soraba,SS.KA.F Shimoga,subdistrict+AC name,>0,Sorab,5516,Shivamogga,308,KEEP,,SS.KA.F Shivamogga,LOOSE spelling match: Soraba ~ Sorab
+SS.KA.F.7,Sagar,SS.KA.F Shimoga,subdistrict+AC name,>0,Sagar,5515,Shivamogga,279,KEEP,,SS.KA.F Shivamogga,
+SS.KA.F.8,Byndoor,SS.KA.F Shimoga,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Bainduru (Udupi)=68; Brahmavara (Udupi)=2
+SS.KA.F.9,Hosanagara,SS.KA.F Shimoga,revenue subdistrict,>0,Hosanagara,5518,Shivamogga,209,KEEP,,SS.KA.F Shivamogga,
+SS.KA.10.1,Kundapura,SS.KA.10 Udupi Chikmagalur,subdistrict+AC name,>0,Kundapura,5522,Udupi,71,KEEP,,SS.KA.10 Udupi,
+SS.KA.10.2,Udupi,SS.KA.10 Udupi Chikmagalur,subdistrict+AC name,>0,Udupi,5523,Udupi,33,KEEP,,SS.KA.10 Udupi,
+SS.KA.10.3,Kapu,SS.KA.10 Udupi Chikmagalur,subdistrict+AC name,>0,Kapu,7067,Udupi,30,KEEP,,SS.KA.10 Udupi,
+SS.KA.10.4,Karkala,SS.KA.10 Udupi Chikmagalur,subdistrict+AC name,>0,Karkal,5524,Udupi,39,KEEP,,SS.KA.10 Udupi,LOOSE spelling match: Karkala ~ Karkal
+SS.KA.10.5,Sringeri,SS.KA.10 Udupi Chikmagalur,subdistrict+AC name,>0,Sringeri,5525,Chikkamagaluru,49,MOVE,,SS.KA.1F Chikkamagaluru (NEW),
+SS.KA.10.6,Mudigere,SS.KA.10 Udupi Chikmagalur,subdistrict+AC name,>0,Mudigere,5531,Chikkamagaluru,127,MOVE,,SS.KA.1F Chikkamagaluru (NEW),
+SS.KA.10.7,Chikmagalur,SS.KA.10 Udupi Chikmagalur,revenue subdistrict,>0,Chikkamagaluru,5530,Chikkamagaluru,238,MOVE,,SS.KA.1F Chikkamagaluru (NEW),LOOSE spelling match: Chikmagalur ~ Chikkamagaluru
+SS.KA.10.8,Tarikere,SS.KA.10 Udupi Chikmagalur,subdistrict+AC name,>0,Tarikere,5528,Chikkamagaluru,153,MOVE,,SS.KA.1F Chikkamagaluru (NEW),
+SS.KA.10.9,Koppa,SS.KA.10 Udupi Chikmagalur,subdistrict+AC name,>0,Koppa,5526,Chikkamagaluru,80,MOVE,,SS.KA.1F Chikkamagaluru (NEW),
+SS.KA.10.A,Narasimharajapura,SS.KA.10 Udupi Chikmagalur,revenue subdistrict,>0,Narasimharajapura,5527,Chikkamagaluru,65,MOVE,,SS.KA.1F Chikkamagaluru (NEW),
+SS.KA.11.1,Kadur,SS.KA.11 Hassan,subdistrict+AC name,>0,Kadur,5529,Chikkamagaluru,317,MOVE,,SS.KA.1F Chikkamagaluru (NEW),
+SS.KA.11.2,Shravanabelagola,SS.KA.11 Hassan,assembly seat,>0,,,,,VILLAGE CHECK,SS.KA.12.7 Gubbi,SS.KA.12 Tumakuru,assembly seat WITH villages: where they belong decides (village check); AC: Channarayapatna (Hassan)=333; Gubbi (Tumakuru)=1
+SS.KA.11.3,Arsikere,SS.KA.11 Hassan,subdistrict+AC name,>0,Arsikere,5555,Hassan,387,KEEP,,SS.KA.11 Hassan,
+SS.KA.11.4,Belur,SS.KA.11 Hassan,subdistrict+AC name,>0,Belur,5554,Hassan,384,KEEP,,SS.KA.11 Hassan,
+SS.KA.11.5,Hassan,SS.KA.11 Hassan,subdistrict+AC name,>0,Hassan,5556,Hassan,399,KEEP,,SS.KA.11 Hassan,
+SS.KA.11.6,Holenarasipur,SS.KA.11 Hassan,subdistrict+AC name,>0,Hole Narsipur,5559,Hassan,250,KEEP,,SS.KA.11 Hassan,LOOSE spelling match: Holenarasipur ~ Hole Narsipur
+SS.KA.11.7,Arkalgud,SS.KA.11 Hassan,subdistrict+AC name,>0,Arkalgud,5558,Hassan,302,KEEP,,SS.KA.11 Hassan,
+SS.KA.11.8,Sakleshpur,SS.KA.11 Hassan,subdistrict+AC name,>0,Sakleshpur,5553,Hassan,227,KEEP,,SS.KA.11 Hassan,
+SS.KA.11.9,Alur,SS.KA.11 Hassan,revenue subdistrict,>0,Alur,5557,Hassan,264,KEEP,,SS.KA.11 Hassan,
+SS.KA.12.1,Chiknayakanhalli,SS.KA.12 Tumkur,subdistrict+AC name,>0,Chiknayakanhalli,5532,Tumakuru,234,KEEP,,SS.KA.12 Tumakuru,
+SS.KA.12.2,Tiptur,SS.KA.12 Tumkur,subdistrict+AC name,>0,Tiptur,5539,Tumakuru,231,KEEP,,SS.KA.12 Tumakuru,
+SS.KA.12.3,Turuvekere,SS.KA.12 Tumkur,subdistrict+AC name,>0,Turuvekere,5540,Tumakuru,243,KEEP,,SS.KA.12 Tumakuru,
+SS.KA.12.4,Tumkur City,SS.KA.12 Tumkur,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Tumakuru (Tumakuru)=35
+SS.KA.12.5,Tumkur Rural,SS.KA.12 Tumkur,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Tumakuru (Tumakuru)=338
+SS.KA.12.6,Koratagere,SS.KA.12 Tumkur,subdistrict+AC name,>0,Koratagere,5536,Tumakuru,251,KEEP,,SS.KA.12 Tumakuru,
+SS.KA.12.7,Gubbi,SS.KA.12 Tumkur,subdistrict+AC name,>0,Gubbi,5538,Tumakuru,348,KEEP,,SS.KA.12 Tumakuru,
+SS.KA.12.8,Madhugiri,SS.KA.12 Tumkur,subdistrict+AC name,>0,Madhugiri,5535,Tumakuru,324,KEEP,,SS.KA.12 Tumakuru,
+SS.KA.13.1,Kunigal,SS.KA.13 Bangalore Rural,subdistrict+AC name,>0,Kunigal,5541,Tumakuru,315,MOVE,,SS.KA.12 Tumakuru,
+SS.KA.13.2,Rajarajeshwarinagar,SS.KA.13 Bangalore Rural,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Bengaluru North (Bengaluru Urban)=6; Bengaluru South (Bengaluru Urban)=6
+SS.KA.13.3,Bangalore South,SS.KA.13 Bangalore Rural,neither,>0,,,,,VILLAGE CHECK,,,"AMBIGUOUS: Bengaluru South (Bengaluru Urban, 207 villages) / Bengaluru East (Bengaluru Urban, 151 villages)"
+SS.KA.13.4,Anekal,SS.KA.13 Bangalore Rural,subdistrict+AC name,>0,Anekal,5545,Bengaluru Urban,236,MOVE,,SS.KA.1E Bengaluru Urban (NEW),
+SS.KA.13.5,Magadi,SS.KA.13 Bangalore Rural,subdistrict+AC name,>0,Magadi,5605,Bengaluru South,226,MOVE,,SS.KA.1D Bengaluru South (NEW),
+SS.KA.13.6,Ramanagaram,SS.KA.13 Bangalore Rural,subdistrict+AC name,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+SS.KA.13.7,Kanakapura,SS.KA.13 Bangalore Rural,subdistrict+AC name,>0,Kanakapura,5608,Bengaluru South,168,MOVE,,SS.KA.1D Bengaluru South (NEW),
+SS.KA.13.8,Channapatna,SS.KA.13 Bangalore Rural,subdistrict+AC name,>0,Channapatna,5607,Bengaluru South,147,MOVE,,SS.KA.1D Bengaluru South (NEW),
+SS.KA.14.1,Gauribidanur,SS.KA.14 Chikballapur,subdistrict+AC name,>0,Gauribidanur,5595,Chikkaballapura,198,KEEP,,SS.KA.14 Chikkaballapura,
+SS.KA.14.2,Bagepalli,SS.KA.14 Chikballapur,subdistrict+AC name,>0,Bagepalli,5598,Chikkaballapura,146,KEEP,,SS.KA.14 Chikkaballapura,
+SS.KA.14.3,Chikkaballapur,SS.KA.14 Chikballapur,subdistrict+AC name,>0,Chikkaballapura,5596,Chikkaballapura,255,KEEP,,SS.KA.14 Chikkaballapura,LOOSE spelling match: Chikkaballapur ~ Chikkaballapura
+SS.KA.14.4,Yelahanka,SS.KA.14 Chikballapur,subdistrict+AC name,>0,Yelahanka,7103,Bengaluru Urban,166,MOVE,,SS.KA.1E Bengaluru Urban (NEW),
+SS.KA.14.5,Hosakote,SS.KA.14 Chikballapur,subdistrict+AC name,>0,Hosakote,5604,Bengaluru Rural,303,MOVE,,SS.KA.13 Bengaluru Rural,
+SS.KA.14.6,Devanahalli,SS.KA.14 Chikballapur,subdistrict+AC name,>0,Devanahalli,5603,Bengaluru Rural,239,MOVE,,SS.KA.13 Bengaluru Rural,
+SS.KA.14.7,Doddaballapur,SS.KA.14 Chikballapur,subdistrict+AC name,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+SS.KA.14.8,Nelamangala,SS.KA.14 Chikballapur,subdistrict+AC name,>0,Nelamangala,5601,Bengaluru Rural,312,MOVE,,SS.KA.13 Bengaluru Rural,
+SS.KA.14.9,Gudibanda,SS.KA.14 Chikballapur,revenue subdistrict,>0,Gudibanda,5597,Chikkaballapura,114,KEEP,,SS.KA.14 Chikkaballapura,
+SS.KA.15.1,Sidlaghatta,SS.KA.15 Kolar,subdistrict+AC name,>0,Sidlaghatta,5599,Chikkaballapura,297,MOVE,,SS.KA.14 Chikkaballapura,
+SS.KA.15.2,Chintamani,SS.KA.15 Kolar,subdistrict+AC name,>0,Chintamani,5600,Chikkaballapura,382,MOVE,,SS.KA.14 Chikkaballapura,
+SS.KA.15.3,Srinivaspur,SS.KA.15 Kolar,subdistrict+AC name,>0,Srinivaspur,5590,Kolar,348,KEEP,,SS.KA.15 Kolar,
+SS.KA.15.4,Mulbagal,SS.KA.15 Kolar,subdistrict+AC name,>0,Mulbagal,5594,Kolar,348,KEEP,,SS.KA.15 Kolar,
+SS.KA.15.5,Kolar Gold Field,SS.KA.15 Kolar,subdistrict+AC name,>0,Kolar Gold Field,7002,Kolar,182,KEEP,,SS.KA.15 Kolar,
+SS.KA.15.6,Bangarapet,SS.KA.15 Kolar,subdistrict+AC name,>0,Bangarapet,5593,Kolar,218,KEEP,,SS.KA.15 Kolar,
+SS.KA.15.7,Kolar,SS.KA.15 Kolar,subdistrict+AC name,>0,Kolar,5591,Kolar,363,KEEP,,SS.KA.15 Kolar,
+SS.KA.15.8,Malur,SS.KA.15 Kolar,subdistrict+AC name,>0,Malur,5592,Kolar,366,KEEP,,SS.KA.15 Kolar,
+SS.KA.16.1,Krishnarajapuram,SS.KA.16 Bangalore North,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+SS.KA.16.2,Byatarayanapura,SS.KA.16 Bangalore North,assembly seat,>0,,,,,VILLAGE CHECK,SS.KA.14.4 Yelahanka,SS.KA.1E Bengaluru Urban,assembly seat WITH villages: where they belong decides (village check); AC: Yelahanka (Bengaluru Urban)=135; Bengaluru East (Bengaluru Urban)=5; Bengaluru South (Bengaluru Urban)=5
+SS.KA.16.3,Yeshwantpur,SS.KA.16 Bangalore North,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+SS.KA.16.4,Dasarahalli,SS.KA.16 Bangalore North,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Bengaluru North (Bengaluru Urban)=69; Bengaluru South (Bengaluru Urban)=2; Bengaluru East (Bengaluru Urban)=1
+SS.KA.16.5,Mahalakshmi Layout,SS.KA.16 Bangalore North,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Bengaluru North (Bengaluru Urban)=2
+SS.KA.16.6,Malleshwaram,SS.KA.16 Bangalore North,assembly seat,>0,,,,,VILLAGE CHECK,SS.KA.14.4 Yelahanka,SS.KA.1E Bengaluru Urban,assembly seat WITH villages: where they belong decides (village check); AC: Bengaluru North (Bengaluru Urban)=4; Yelahanka (Bengaluru Urban)=1
+SS.KA.16.7,Hebbal,SS.KA.16 Bangalore North,assembly seat,>0,,,,,VILLAGE CHECK,SS.KA.14.4 Yelahanka,SS.KA.1E Bengaluru Urban,assembly seat WITH villages: where they belong decides (village check); AC: Bengaluru North (Bengaluru Urban)=7; Yelahanka (Bengaluru Urban)=6; Bengaluru East (Bengaluru Urban)=3
+SS.KA.16.8,Pulakeshinagar,SS.KA.16 Bangalore North,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Bengaluru North (Bengaluru Urban)=4; Bengaluru East (Bengaluru Urban)=1
+SS.KA.17.1,Sarvagnanagar,SS.KA.17 Bangalore Central,assembly seat,0,,,,,RETIRE-SEAT,SS.KA.14.4 Yelahanka,SS.KA.1E Bengaluru Urban,"AC's largest sub-district present in master: Yelahanka (Bengaluru Urban, 2 AC villages)"
+SS.KA.17.2,C. V. Raman Nagar,SS.KA.17 Bangalore Central,assembly seat,0,,,,,RETIRE-SEAT (target needs hand check),,,Bengaluru East (Bengaluru Urban)=9; Bengaluru North (Bengaluru Urban)=1; Bengalu
+SS.KA.17.3,Shivajinagar,SS.KA.17 Bangalore Central,assembly seat,0,,,,,RETIRE-SEAT (target needs hand check),,,Bengaluru North (Bengaluru Urban)=8
+SS.KA.17.4,Shanti Nagar,SS.KA.17 Bangalore Central,assembly seat,0,,,,,RETIRE-SEAT (target needs hand check),,,Bengaluru North (Bengaluru Urban)=2
+SS.KA.17.5,Gandhi Nagar,SS.KA.17 Bangalore Central,assembly seat,0,,,,,RETIRE-SEAT (target needs hand check),,,no AC data
+SS.KA.17.6,Rajaji Nagar,SS.KA.17 Bangalore Central,assembly seat,0,,,,,RETIRE-SEAT (target needs hand check),,,Bengaluru North (Bengaluru Urban)=3; Bengaluru South (Bengaluru Urban)=1
+SS.KA.17.7,Chamrajpet,SS.KA.17 Bangalore Central,assembly seat,0,,,,,RETIRE-SEAT (target needs hand check),,,no AC data
+SS.KA.17.8,Mahadevapura,SS.KA.17 Bangalore Central,assembly seat,>0,,,,,VILLAGE CHECK,SS.KA.14.4 Yelahanka,SS.KA.1E Bengaluru Urban,assembly seat WITH villages: where they belong decides (village check); AC: Bengaluru East (Bengaluru Urban)=101; Yelahanka (Bengaluru Urban)=2; Bengaluru North (Bengaluru Urban)=1
+SS.KA.18.1,Govindraj Nagar,SS.KA.18 Bangalore South,assembly seat,0,,,,,RETIRE-SEAT,SS.KA.14.4 Yelahanka,SS.KA.1E Bengaluru Urban,"AC's largest sub-district present in master: Yelahanka (Bengaluru Urban, 1 AC villages)"
+SS.KA.18.2,Vijay Nagar,SS.KA.18 Bangalore South,assembly seat,0,,,,,RETIRE-SEAT (target needs hand check),,,Bengaluru South (Bengaluru Urban)=1
+SS.KA.18.3,Chickpet,SS.KA.18 Bangalore South,assembly seat,0,,,,,RETIRE-SEAT (target needs hand check),,,Bengaluru North (Bengaluru Urban)=6; Bengaluru South (Bengaluru Urban)=1
+SS.KA.18.4,Basavanagudi,SS.KA.18 Bangalore South,assembly seat,0,,,,,RETIRE-SEAT (target needs hand check),,,no AC data
+SS.KA.18.5,Padmanabhanagar,SS.KA.18 Bangalore South,assembly seat,0,,,,,RETIRE-SEAT (target needs hand check),,,Bengaluru South (Bengaluru Urban)=6
+SS.KA.18.6,B.T.M. Layout,SS.KA.18 Bangalore South,assembly seat,0,,,,,RETIRE-SEAT (target needs hand check),,,Bengaluru South (Bengaluru Urban)=4; Bengaluru North (Bengaluru Urban)=1
+SS.KA.18.7,Jayanagar,SS.KA.18 Bangalore South,assembly seat,0,,,,,RETIRE-SEAT (target needs hand check),,,Bengaluru South (Bengaluru Urban)=1
+SS.KA.18.8,Bommanahalli,SS.KA.18 Bangalore South,assembly seat,>0,,,,,VILLAGE CHECK,SS.KA.14.4 Yelahanka,SS.KA.1E Bengaluru Urban,assembly seat WITH villages: where they belong decides (village check); AC: Bengaluru South (Bengaluru Urban)=11; Bengaluru North (Bengaluru Urban)=3; Yelahanka (Bengaluru Urban)=1
+SS.KA.19.1,Malavalli,SS.KA.19 Mandya,subdistrict+AC name,>0,Malavalli,5552,Mandya,187,KEEP,,SS.KA.19 Mandya,
+SS.KA.19.2,Maddur,SS.KA.19 Mandya,subdistrict+AC name,>0,Maddur,5551,Mandya,160,KEEP,,SS.KA.19 Mandya,
+SS.KA.19.3,Melukote,SS.KA.19 Mandya,assembly seat,>0,,,,,VILLAGE CHECK,SS.KA.19.4 Mandya,SS.KA.19 Mandya,assembly seat WITH villages: where they belong decides (village check); AC: Pandavapura (Mandya)=199; Mandya (Mandya)=61
+SS.KA.19.4,Mandya,SS.KA.19 Mandya,subdistrict+AC name,>0,Mandya,5550,Mandya,184,KEEP,,SS.KA.19 Mandya,
+SS.KA.19.5,Shrirangapattana,SS.KA.19 Mandya,subdistrict+AC name,>0,Shrirangapattana,5549,Mandya,98,KEEP,,SS.KA.19 Mandya,
+SS.KA.19.6,Nagamangala,SS.KA.19 Mandya,subdistrict+AC name,>0,Nagamangala,5547,Mandya,367,KEEP,,SS.KA.19 Mandya,
+SS.KA.19.7,Krishnarajapet,SS.KA.19 Mandya,subdistrict+AC name,>0,Krishnarajpet,5546,Mandya,321,KEEP,,SS.KA.19 Mandya,LOOSE spelling match: Krishnarajapet ~ Krishnarajpet
+SS.KA.19.8,Krishnarajanagara,SS.KA.19 Mandya,subdistrict+AC name,>0,Krishnarajanagara,5571,Mysuru,83,MOVE,,SS.KA.1B Mysuru,
+SS.KA.1A.1,Belthangady,SS.KA.1A Dakshina Kannada,"assembly seat, name = LGD sub-district",>0,Beltangadi,5563,Dakshina Kannada,81,KEEP,,SS.KA.1A Dakshina Kannada,LOOSE spelling match: Belthangady ~ Beltangadi
+SS.KA.1A.2,Moodabidri,SS.KA.1A Dakshina Kannada,"assembly seat, name = LGD sub-district",>0,Moodubidire,7102,Dakshina Kannada,28,KEEP,,SS.KA.1A Dakshina Kannada,LOOSE spelling match: Moodabidri ~ Moodubidire
+SS.KA.1A.3,Mangalore City North,SS.KA.1A Dakshina Kannada,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+SS.KA.1A.4,Mangalore City South,SS.KA.1A Dakshina Kannada,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+SS.KA.1A.5,Mangalore,SS.KA.1A Dakshina Kannada,neither,>0,Mangaluru,5561,Dakshina Kannada,76,KEEP,,SS.KA.1A Dakshina Kannada,LOOSE spelling match: Mangalore ~ Mangaluru
+SS.KA.1A.6,Bantval,SS.KA.1A Dakshina Kannada,subdistrict+AC name,>0,Bantval,5562,Dakshina Kannada,75,KEEP,,SS.KA.1A Dakshina Kannada,
+SS.KA.1A.7,Puttur,SS.KA.1A Dakshina Kannada,subdistrict+AC name,>0,Puttur,5564,Dakshina Kannada,33,KEEP,,SS.KA.1A Dakshina Kannada,
+SS.KA.1A.8,Sullia,SS.KA.1A Dakshina Kannada,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Kadaba (Dakshina Kannada)=95; Sulya (Dakshina Kannada)=54
+SS.KA.1B.1,Madikeri,SS.KA.1B Mysore,subdistrict+AC name,>0,Madikeri,5566,Kodagu,98,MOVE,,SS.KA.21 Kodagu (NEW),
+SS.KA.1B.2,Virajpet,SS.KA.1B Mysore,subdistrict+AC name,>0,Virajpet,5568,Kodagu,58,MOVE,,SS.KA.21 Kodagu (NEW),
+SS.KA.1B.3,Periyapatna,SS.KA.1B Mysore,subdistrict+AC name,>0,Piriyapatna,5569,Mysuru,203,KEEP,,SS.KA.1B Mysuru,LOOSE spelling match: Periyapatna ~ Piriyapatna
+SS.KA.1B.4,Hunsur,SS.KA.1B Mysore,subdistrict+AC name,>0,Hunsur,5570,Mysuru,215,KEEP,,SS.KA.1B Mysuru,
+SS.KA.1B.5,Chamundeshwari,SS.KA.1B Mysore,assembly seat,>0,,,,,VILLAGE CHECK,SS.KA.1B.4 Hunsur,SS.KA.1B Mysuru,assembly seat WITH villages: where they belong decides (village check); AC: Mysuru (Mysuru)=153; Hunsur (Mysuru)=4; Krishnarajanagara (Mysuru)=4
+SS.KA.1B.6,Krishnaraja,SS.KA.1B Mysore,assembly seat,>0,,,,,VILLAGE CHECK,SS.KA.1B.4 Hunsur,SS.KA.1B Mysuru,assembly seat WITH villages: where they belong decides (village check); AC: Hunsur (Mysuru)=19; Krishnarajanagara (Mysuru)=19; Mysuru (Mysuru)=19
+SS.KA.1B.7,Chamaraja,SS.KA.1B Mysore,assembly seat,>0,,,,,VILLAGE CHECK,SS.KA.1B.4 Hunsur,SS.KA.1B Mysuru,assembly seat WITH villages: where they belong decides (village check); AC: Hunsur (Mysuru)=19; Krishnarajanagara (Mysuru)=19; Mysuru (Mysuru)=19
+SS.KA.1B.8,Narasimharaja,SS.KA.1B Mysore,assembly seat,>0,,,,,VILLAGE CHECK,SS.KA.1B.4 Hunsur,SS.KA.1B Mysuru,assembly seat WITH villages: where they belong decides (village check); AC: Hunsur (Mysuru)=23; Krishnarajanagara (Mysuru)=23; Mysuru (Mysuru)=23
+SS.KA.1B.9,Somvarpet,SS.KA.1B Mysore,revenue subdistrict,>0,Somvarpet,5567,Kodagu,228,MOVE,,SS.KA.21 Kodagu (NEW),
+SS.KA.1C.1,Heggadadevankote,SS.KA.1C Chamarajanagar,subdistrict+AC name,>0,Heggadadevankote,5573,Mysuru,181,MOVE,,SS.KA.1B Mysuru,
+SS.KA.1C.2,Nanjangud,SS.KA.1C Chamarajanagar,subdistrict+AC name,>0,Nanjangud,5574,Mysuru,191,MOVE,,SS.KA.1B Mysuru,
+SS.KA.1C.3,Varuna,SS.KA.1C Chamarajanagar,assembly seat,>0,,,,,VILLAGE CHECK,SS.KA.1C.2 Nanjangud,SS.KA.1B Mysuru,assembly seat WITH villages: where they belong decides (village check); AC: Nanjangud (Mysuru)=56; Mysuru (Mysuru)=42; Tirumakudal - Narsipur (Mysuru)=41
+SS.KA.1C.4,T. Narasipur,SS.KA.1C Chamarajanagar,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Tirumakudal - Narsipur (Mysuru)=145
+SS.KA.1C.5,Hanur,SS.KA.1C Chamarajanagar,subdistrict+AC name,>0,Hanur,7077,Chamarajanagar,50,KEEP,,SS.KA.1C Chamarajanagar,
+SS.KA.1C.6,Kollegal,SS.KA.1C Chamarajanagar,subdistrict+AC name,>0,Kollegal,5579,Chamarajanagar,40,KEEP,,SS.KA.1C Chamarajanagar,
+SS.KA.1C.7,Chamarajanagar,SS.KA.1C Chamarajanagar,subdistrict+AC name,>0,Chamarajanagar,5577,Chamarajanagar,199,KEEP,,SS.KA.1C Chamarajanagar,
+SS.KA.1C.8,Gundlupet,SS.KA.1C Chamarajanagar,subdistrict+AC name,>0,Gundlupet,5576,Chamarajanagar,167,KEEP,,SS.KA.1C Chamarajanagar,
+SS.KA.1C.9,Yelandur,SS.KA.1C Chamarajanagar,revenue subdistrict,>0,Yelandur,5578,Chamarajanagar,28,KEEP,,SS.KA.1C Chamarajanagar,

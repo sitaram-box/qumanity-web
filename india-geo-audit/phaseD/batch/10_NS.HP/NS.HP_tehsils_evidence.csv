@@ -1,0 +1,147 @@
+tehsil_id,tehsil,our_district,kind,villages_in_master,lgd_subdistrict,lgd_code,lgd_district,lgd_villages,verdict,target,target_district,note
+NS.HP.1.1,Churah,NS.HP.1 Kangra,subdistrict+AC name,0,Churah,84,Chamba,312,MOVE (empty: villages in Phase E),,NS.HP.6 Chamba (NEW),
+NS.HP.1.2,Chamba,NS.HP.1 Kangra,subdistrict+AC name,>0,Chamba,90,Chamba,103,MOVE,,NS.HP.6 Chamba (NEW),
+NS.HP.1.3,Dalhousie,NS.HP.1 Kangra,subdistrict+AC name,>0,Dalhousie,87,Chamba,130,MOVE,,NS.HP.6 Chamba (NEW),
+NS.HP.1.4,Bhattiyat,NS.HP.1 Kangra,subdistrict+AC name,>0,Bhattiyat,88,Chamba,81,MOVE,,NS.HP.6 Chamba (NEW),
+NS.HP.1.5,Nurpur,NS.HP.1 Kangra,subdistrict+AC name,>0,Nurpur,93,Kangra,166,KEEP,,NS.HP.1 Kangra,
+NS.HP.1.6,Indora,NS.HP.1 Kangra,subdistrict+AC name,>0,Indora,94,Kangra,85,KEEP,,NS.HP.1 Kangra,
+NS.HP.1.7,Fatehpur,NS.HP.1 Kangra,subdistrict+AC name,>0,Fatehpur,95,Kangra,155,KEEP,,NS.HP.1 Kangra,
+NS.HP.1.8,Jawali,NS.HP.1 Kangra,subdistrict+AC name,>0,Jawali,96,Kangra,126,KEEP,,NS.HP.1 Kangra,
+NS.HP.1.9,Jawalamukhi,NS.HP.1 Kangra,subdistrict+AC name,>0,Jawalamukhi,104,Kangra,111,KEEP,,NS.HP.1 Kangra,
+NS.HP.1.A,Jaisinghpur,NS.HP.1 Kangra,subdistrict+AC name,>0,Jaisinghpur,110,Kangra,165,KEEP,,NS.HP.1 Kangra,
+NS.HP.1.B,Sullah,NS.HP.1 Kangra,subdistrict+AC name,0,Sulah,7048,Kangra,72,KEEP (empty: villages in Phase E),,NS.HP.1 Kangra,LOOSE spelling match: Sullah ~ Sulah
+NS.HP.1.C,Nagrota,NS.HP.1 Kangra,assembly seat,0,,,,,RETIRE-SEAT,NS.HP.1.21 Nagrota Bagwan,NS.HP.1 Kangra,"AC's largest sub-district present in master: Nagrota Bagwan (Kangra, 180 AC villages)"
+NS.HP.1.D,Kangra,NS.HP.1 Kangra,subdistrict+AC name,>0,Kangra,100,Kangra,182,KEEP,,NS.HP.1 Kangra,
+NS.HP.1.E,Shahpur,NS.HP.1 Kangra,subdistrict+AC name,>0,Shahpur,98,Kangra,131,KEEP,,NS.HP.1 Kangra,
+NS.HP.1.F,Dharamshala,NS.HP.1 Kangra,subdistrict+AC name,0,Dharmsala,99,Kangra,170,KEEP (empty: villages in Phase E),,NS.HP.1 Kangra,LOOSE spelling match: Dharamshala ~ Dharmsala
+NS.HP.1.10,Palampur,NS.HP.1 Kangra,subdistrict+AC name,>0,Palampur,111,Kangra,105,KEEP,,NS.HP.1 Kangra,
+NS.HP.1.11,Baijnath,NS.HP.1 Kangra,subdistrict+AC name,>0,Baijnath,112,Kangra,159,KEEP,,NS.HP.1 Kangra,
+NS.HP.1.12,Bhalai,NS.HP.1 Kangra,revenue subdistrict,>0,Bhalai,86,Chamba,59,MOVE,,NS.HP.6 Chamba (NEW),
+NS.HP.1.13,Brahmaur,NS.HP.1 Kangra,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+NS.HP.1.14,Chaurah,NS.HP.1 Kangra,subdistrict+AC name,>0,Churah,84,Chamba,312,MERGE (twin),NS.HP.1.1,NS.HP.6 Chamba (NEW),LOOSE spelling match: Chaurah ~ Churah
+NS.HP.1.15,Holi,NS.HP.1 Kangra,revenue subdistrict,>0,Holi,91,Chamba,132,MOVE,,NS.HP.6 Chamba (NEW),
+NS.HP.1.16,Pangi,NS.HP.1 Kangra,revenue subdistrict,>0,Pangi,83,Chamba,38,MOVE,,NS.HP.6 Chamba (NEW),
+NS.HP.1.17,Saluni,NS.HP.1 Kangra,revenue subdistrict,>0,Saluni,85,Chamba,167,MOVE,,NS.HP.6 Chamba (NEW),
+NS.HP.1.18,Sihunta,NS.HP.1 Kangra,revenue subdistrict,>0,Sihunta,89,Chamba,97,MOVE,,NS.HP.6 Chamba (NEW),
+NS.HP.1.19,Baroh,NS.HP.1 Kangra,revenue subdistrict,>0,Baroh,102,Kangra,169,KEEP,,NS.HP.1 Kangra,
+NS.HP.1.1A,Dera Gopipur,NS.HP.1 Kangra,revenue subdistrict,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+NS.HP.1.1B,Dharmsala,NS.HP.1 Kangra,subdistrict+AC name,>0,Dharmsala,99,Kangra,170,MERGE (twin),NS.HP.1.F,NS.HP.1 Kangra,
+NS.HP.1.1C,Dhira,NS.HP.1 Kangra,revenue subdistrict,>0,Dhira,109,Kangra,115,KEEP,,NS.HP.1 Kangra,
+NS.HP.1.1D,Harchakian,NS.HP.1 Kangra,revenue subdistrict,>0,Harchakian,97,Kangra,62,KEEP,,NS.HP.1 Kangra,
+NS.HP.1.1E,Jaswan,NS.HP.1 Kangra,revenue subdistrict,>0,Jaswan,105,Kangra,56,KEEP,,NS.HP.1 Kangra,
+NS.HP.1.1F,Khundian,NS.HP.1 Kangra,revenue subdistrict,>0,Khundian,107,Kangra,127,KEEP,,NS.HP.1 Kangra,
+NS.HP.1.20,Multhan,NS.HP.1 Kangra,revenue subdistrict,>0,Multhan,113,Kangra,49,KEEP,,NS.HP.1 Kangra,
+NS.HP.1.21,Nagrota Bagwan,NS.HP.1 Kangra,revenue subdistrict,>0,Nagrota Bagwan,101,Kangra,178,KEEP,,NS.HP.1 Kangra,
+NS.HP.1.22,Rakkar,NS.HP.1 Kangra,revenue subdistrict,>0,Rakkar,106,Kangra,81,KEEP,,NS.HP.1 Kangra,
+NS.HP.1.23,Thural,NS.HP.1 Kangra,revenue subdistrict,>0,Thural,108,Kangra,84,KEEP,,NS.HP.1 Kangra,
+NS.HP.1.24,Hangrang,NS.HP.1 Kangra,revenue subdistrict,>0,Hangrang,194,Kinnaur,57,MOVE,,NS.HP.7 Kinnaur (NEW),
+NS.HP.1.25,Kalpa,NS.HP.1 Kangra,revenue subdistrict,>0,Kalpa,197,Kinnaur,84,MOVE,,NS.HP.7 Kinnaur (NEW),
+NS.HP.1.26,Morang,NS.HP.1 Kangra,revenue subdistrict,>0,Morang,196,Kinnaur,124,MOVE,,NS.HP.7 Kinnaur (NEW),
+NS.HP.1.27,Nichar,NS.HP.1 Kangra,revenue subdistrict,>0,Nichar,198,Kinnaur,137,MOVE,,NS.HP.7 Kinnaur (NEW),
+NS.HP.1.28,Poo,NS.HP.1 Kangra,revenue subdistrict,>0,Poo,195,Kinnaur,97,MOVE,,NS.HP.7 Kinnaur (NEW),
+NS.HP.1.29,Sangla,NS.HP.1 Kangra,revenue subdistrict,>0,Sangla,199,Kinnaur,110,MOVE,,NS.HP.7 Kinnaur (NEW),
+NS.HP.1.2A,Lahul,NS.HP.1 Kangra,revenue subdistrict,>0,Lahul,115,Lahaul And Spiti,140,MOVE,,NS.HP.9 Lahaul And Spiti (NEW),
+NS.HP.1.2B,Spiti,NS.HP.1 Kangra,revenue subdistrict,>0,Spiti,116,Lahaul And Spiti,231,MOVE,,NS.HP.9 Lahaul And Spiti (NEW),
+NS.HP.1.2C,Udaipur,NS.HP.1 Kangra,revenue subdistrict,>0,Udaipur,114,Lahaul And Spiti,150,MOVE,,NS.HP.9 Lahaul And Spiti (NEW),
+NS.HP.2.1,Bharmour,NS.HP.2 Mandi,subdistrict+AC name,0,Bharmour,92,Chamba,120,MOVE (empty: villages in Phase E),,NS.HP.6 Chamba (NEW),
+NS.HP.2.2,Lahaul and Spiti,NS.HP.2 Mandi,neither,0,,,,,HAND CHECK,,,no LGD sub-district by name
+NS.HP.2.3,Manali,NS.HP.2 Mandi,subdistrict+AC name,>0,Manali,117,Kullu,82,MOVE,,NS.HP.8 Kullu (NEW),
+NS.HP.2.4,Kullu,NS.HP.2 Mandi,subdistrict+AC name,>0,Kullu,118,Kullu,278,MOVE,,NS.HP.8 Kullu (NEW),
+NS.HP.2.5,Banjar,NS.HP.2 Mandi,subdistrict+AC name,>0,Banjar,120,Kullu,33,MOVE,,NS.HP.8 Kullu (NEW),
+NS.HP.2.6,Anni,NS.HP.2 Mandi,assembly seat,0,,,,,RETIRE-SEAT,NS.HP.2.12 Ani,NS.HP.8 Kullu,"AC's largest sub-district present in master: Ani (Kullu, 35 AC villages)"
+NS.HP.2.7,Karsog,NS.HP.2 Mandi,subdistrict+AC name,>0,Karsog,139,Mandi,296,KEEP,,NS.HP.2 Mandi,
+NS.HP.2.8,Sundernagar,NS.HP.2 Mandi,subdistrict+AC name,0,Sundarnagar,132,Mandi,133,KEEP (empty: villages in Phase E),,NS.HP.2 Mandi,LOOSE spelling match: Sundernagar ~ Sundarnagar
+NS.HP.2.9,Nachan,NS.HP.2 Mandi,subdistrict+AC name,0,,,,,HAND CHECK,,,no LGD sub-district by name
+NS.HP.2.A,Seraj,NS.HP.2 Mandi,assembly seat,0,,,,,RETIRE-SEAT,NS.HP.2.22 Thunag,NS.HP.2 Mandi,"AC's largest sub-district present in master: Thunag (Mandi, 139 AC villages)"
+NS.HP.2.B,Darang,NS.HP.2 Mandi,assembly seat,0,,,,,RETIRE-SEAT,NS.HP.2.1F Padhar,NS.HP.2 Mandi,"AC's largest sub-district present in master: Padhar (Mandi, 148 AC villages)"
+NS.HP.2.C,Jogindernagar,NS.HP.2 Mandi,subdistrict+AC name,0,Jogindarnagar,124,Mandi,148,KEEP (empty: villages in Phase E),,NS.HP.2 Mandi,LOOSE spelling match: Jogindernagar ~ Jogindarnagar
+NS.HP.2.D,Mandi,NS.HP.2 Mandi,subdistrict+AC name,>0,Mandi,133,Mandi,171,KEEP,,NS.HP.2 Mandi,
+NS.HP.2.E,Balh,NS.HP.2 Mandi,subdistrict+AC name,0,Balh,6947,Mandi,130,KEEP (empty: villages in Phase E),,NS.HP.2 Mandi,
+NS.HP.2.F,Sarkaghat,NS.HP.2 Mandi,subdistrict+AC name,>0,Sarkaghat,129,Mandi,134,KEEP,,NS.HP.2 Mandi,
+NS.HP.2.10,Rampur,NS.HP.2 Mandi,subdistrict+AC name,>0,Rampur,177,Shimla,140,MOVE,,NS.HP.4 Shimla,
+NS.HP.2.11,Kinnaur,NS.HP.2 Mandi,assembly seat,0,,,,,RETIRE-SEAT,NS.HP.1.27 Nichar,NS.HP.7 Kinnaur,"AC's largest sub-district present in master: Nichar (Kinnaur, 138 AC villages)"
+NS.HP.2.12,Ani,NS.HP.2 Mandi,revenue subdistrict,>0,Ani,121,Kullu,16,MOVE,,NS.HP.8 Kullu (NEW),
+NS.HP.2.13,Nermand,NS.HP.2 Mandi,neither,>0,Nirmand,122,Kullu,21,MOVE,,NS.HP.8 Kullu (NEW),LOOSE spelling match: Nermand ~ Nirmand
+NS.HP.2.14,Sainj,NS.HP.2 Mandi,revenue subdistrict,>0,Sainj,119,Kullu,12,MOVE,,NS.HP.8 Kullu (NEW),
+NS.HP.2.15,Aut,NS.HP.2 Mandi,revenue subdistrict,>0,Aut,134,Mandi,88,KEEP,,NS.HP.2 Mandi,
+NS.HP.2.16,Baldwara,NS.HP.2 Mandi,revenue subdistrict,>0,Baldwara,131,Mandi,107,KEEP,,NS.HP.2 Mandi,
+NS.HP.2.17,Bali Chowki,NS.HP.2 Mandi,revenue subdistrict,>0,Bali Chowki,135,Mandi,108,KEEP,,NS.HP.2 Mandi,
+NS.HP.2.18,Bhadrota,NS.HP.2 Mandi,revenue subdistrict,>0,Bhadrota,130,Mandi,88,KEEP,,NS.HP.2 Mandi,
+NS.HP.2.19,Chachyot,NS.HP.2 Mandi,revenue subdistrict,>0,Chachyot,137,Mandi,209,KEEP,,NS.HP.2 Mandi,
+NS.HP.2.1A,Dharmpur,NS.HP.2 Mandi,subdistrict+AC name,>0,Dharmpur,127,Mandi,75,KEEP,,NS.HP.2 Mandi,
+NS.HP.2.1B,Jogindarnagar,NS.HP.2 Mandi,subdistrict+AC name,>0,Jogindarnagar,124,Mandi,148,MERGE (twin),NS.HP.2.C,NS.HP.2 Mandi,
+NS.HP.2.1C,Kotli,NS.HP.2 Mandi,revenue subdistrict,>0,Kotli,128,Mandi,66,KEEP,,NS.HP.2 Mandi,
+NS.HP.2.1D,Lad Bharol,NS.HP.2 Mandi,revenue subdistrict,>0,Lad Bharol,125,Mandi,147,KEEP,,NS.HP.2 Mandi,
+NS.HP.2.1E,Nihri,NS.HP.2 Mandi,revenue subdistrict,>0,Nihri,138,Mandi,203,KEEP,,NS.HP.2 Mandi,
+NS.HP.2.1F,Padhar,NS.HP.2 Mandi,revenue subdistrict,>0,Padhar,123,Mandi,149,KEEP,,NS.HP.2 Mandi,
+NS.HP.2.20,Sandhol,NS.HP.2 Mandi,revenue subdistrict,>0,Sandhol,126,Mandi,48,KEEP,,NS.HP.2 Mandi,
+NS.HP.2.21,Sundarnagar,NS.HP.2 Mandi,subdistrict+AC name,>0,Sundarnagar,132,Mandi,133,MERGE (twin),NS.HP.2.8,NS.HP.2 Mandi,
+NS.HP.2.22,Thunag,NS.HP.2 Mandi,revenue subdistrict,>0,Thunag,136,Mandi,139,KEEP,,NS.HP.2 Mandi,
+NS.HP.3.1,Dehra,NS.HP.3 Hamirpur,subdistrict+AC name,0,,,,,HAND CHECK,,,no LGD sub-district by name
+NS.HP.3.2,Jaswan-Pragpur,NS.HP.3 Hamirpur,assembly seat,0,,,,,RETIRE-SEAT,NS.HP.1.22 Rakkar,NS.HP.1 Kangra,"AC's largest sub-district present in master: Rakkar (Kangra, 81 AC villages)"
+NS.HP.3.3,Dharampur,NS.HP.3 Hamirpur,subdistrict+AC name,0,,,,,HAND CHECK,,,no LGD sub-district by name
+NS.HP.3.4,Bhoranj,NS.HP.3 Hamirpur,subdistrict+AC name,>0,Bhoranj,146,Hamirpur,202,KEEP,,NS.HP.3 Hamirpur,
+NS.HP.3.5,Sujanpur,NS.HP.3 Hamirpur,assembly seat,0,,,,,RETIRE-SEAT,NS.HP.3.18 Tira Sujanpur,NS.HP.3 Hamirpur,"AC's largest sub-district present in master: Tira Sujanpur (Hamirpur, 208 AC villages)"
+NS.HP.3.6,Hamirpur,NS.HP.3 Hamirpur,subdistrict+AC name,>0,Hamirpur,143,Hamirpur,327,KEEP,,NS.HP.3 Hamirpur,
+NS.HP.3.7,Barsar,NS.HP.3 Hamirpur,subdistrict+AC name,>0,Barsar,144,Hamirpur,169,KEEP,,NS.HP.3 Hamirpur,
+NS.HP.3.8,Nadaun,NS.HP.3 Hamirpur,subdistrict+AC name,>0,Nadaun,141,Hamirpur,281,KEEP,,NS.HP.3 Hamirpur,
+NS.HP.3.9,Chintpurni,NS.HP.3 Hamirpur,assembly seat,0,,,,,RETIRE-SEAT,NS.HP.3.19 Amb,NS.HP.C Una,"AC's largest sub-district present in master: Amb (Una, 156 AC villages)"
+NS.HP.3.A,Gagret,NS.HP.3 Hamirpur,subdistrict+AC name,0,Gagret,6893,Una,31,MOVE (empty: villages in Phase E),,NS.HP.C Una (NEW),
+NS.HP.3.B,Haroli,NS.HP.3 Hamirpur,subdistrict+AC name,>0,Haroli,151,Una,34,MOVE,,NS.HP.C Una (NEW),
+NS.HP.3.C,Una,NS.HP.3 Hamirpur,subdistrict+AC name,>0,Una,150,Una,78,MOVE,,NS.HP.C Una (NEW),
+NS.HP.3.D,Kutlehar,NS.HP.3 Hamirpur,assembly seat,0,,,,,RETIRE-SEAT,NS.HP.3.C Una,NS.HP.C Una,"AC's largest sub-district present in master: Una (Una, 47 AC villages)"
+NS.HP.3.E,Jhanduta,NS.HP.3 Hamirpur,subdistrict+AC name,>0,Jhanduta,154,Bilaspur,147,MOVE,,NS.HP.5 Bilaspur (NEW),
+NS.HP.3.F,Ghumarwin,NS.HP.3 Hamirpur,subdistrict+AC name,>0,Ghumarwin,152,Bilaspur,237,MOVE,,NS.HP.5 Bilaspur (NEW),
+NS.HP.3.10,Bilaspur,NS.HP.3 Hamirpur,subdistrict+AC name,0,Bilaspur Sadar,156,Bilaspur,179,MOVE (empty: villages in Phase E),,NS.HP.5 Bilaspur (NEW),step 1 audit match: Bilaspur = Bilaspur Sadar
+NS.HP.3.11,Sri Naina Deviji,NS.HP.3 Hamirpur,assembly seat,0,,,,,RETIRE-SEAT,NS.HP.3.14 Naina Devi,NS.HP.5 Bilaspur,"AC's largest sub-district present in master: Naina Devi (Bilaspur, 208 AC villages)"
+NS.HP.3.12,Bharari,NS.HP.3 Hamirpur,revenue subdistrict,>0,Bharari,153,Bilaspur,102,MOVE,,NS.HP.5 Bilaspur (NEW),
+NS.HP.3.13,Bilaspur Sadar,NS.HP.3 Hamirpur,subdistrict+AC name,>0,Bilaspur Sadar,156,Bilaspur,179,MERGE (twin),NS.HP.3.10,NS.HP.5 Bilaspur (NEW),
+NS.HP.3.14,Naina Devi,NS.HP.3 Hamirpur,revenue subdistrict,>0,Naina Devi,155,Bilaspur,174,MOVE,,NS.HP.5 Bilaspur (NEW),
+NS.HP.3.15,Namhol,NS.HP.3 Hamirpur,revenue subdistrict,>0,Namhol,157,Bilaspur,117,MOVE,,NS.HP.5 Bilaspur (NEW),
+NS.HP.3.16,Dhatwal,NS.HP.3 Hamirpur,revenue subdistrict,>0,Dhatwal,145,Hamirpur,144,KEEP,,NS.HP.3 Hamirpur,
+NS.HP.3.17,Galore,NS.HP.3 Hamirpur,revenue subdistrict,>0,Galore,142,Hamirpur,92,KEEP,,NS.HP.3 Hamirpur,
+NS.HP.3.18,Tira Sujanpur,NS.HP.3 Hamirpur,revenue subdistrict,>0,Tira Sujanpur,140,Hamirpur,202,KEEP,,NS.HP.3 Hamirpur,
+NS.HP.3.19,Amb,NS.HP.3 Hamirpur,revenue subdistrict,>0,Amb,148,Una,159,MOVE,,NS.HP.C Una (NEW),
+NS.HP.3.1A,Bangana,NS.HP.3 Hamirpur,revenue subdistrict,>0,Bangana,149,Una,204,MOVE,,NS.HP.C Una (NEW),
+NS.HP.3.1B,Bharwain,NS.HP.3 Hamirpur,revenue subdistrict,>0,Bharwain,147,Una,48,MOVE,,NS.HP.C Una (NEW),
+NS.HP.4.1,Arki,NS.HP.4 Shimla,subdistrict+AC name,>0,Arki,158,Solan,212,MOVE,,NS.HP.B Solan (NEW),
+NS.HP.4.2,Nalagarh,NS.HP.4 Shimla,subdistrict+AC name,>0,Nalagarh,161,Solan,170,MOVE,,NS.HP.B Solan (NEW),
+NS.HP.4.3,Doon,NS.HP.4 Shimla,assembly seat,0,,,,,RETIRE-SEAT,NS.HP.4.28 Krishangarh,NS.HP.B Solan,"AC's largest sub-district present in master: Krishangarh (Solan, 227 AC villages)"
+NS.HP.4.4,Solan,NS.HP.4 Shimla,subdistrict+AC name,>0,Solan,165,Solan,493,MOVE,,NS.HP.B Solan (NEW),
+NS.HP.4.5,Kasauli,NS.HP.4 Shimla,subdistrict+AC name,>0,Kasauli,164,Solan,242,MOVE,,NS.HP.B Solan (NEW),
+NS.HP.4.6,Pachhad,NS.HP.4 Shimla,subdistrict+AC name,>0,Pachhad,169,Sirmaur,328,MOVE,,NS.HP.A Sirmaur (NEW),
+NS.HP.4.7,Nahan,NS.HP.4 Shimla,subdistrict+AC name,>0,Nahan,172,Sirmaur,149,MOVE,,NS.HP.A Sirmaur (NEW),
+NS.HP.4.8,Sri Renukaji,NS.HP.4 Shimla,assembly seat,0,,,,,RETIRE-SEAT,NS.HP.4.1E Dadahu,NS.HP.A Sirmaur,"AC's largest sub-district present in master: Dadahu (Sirmaur, 113 AC villages)"
+NS.HP.4.9,Paonta Sahib,NS.HP.4 Shimla,subdistrict+AC name,>0,Paonta Sahib,173,Sirmaur,110,MOVE,,NS.HP.A Sirmaur (NEW),
+NS.HP.4.A,Shillai,NS.HP.4 Shimla,subdistrict+AC name,0,Shillai,175,Sirmaur,29,MOVE (empty: villages in Phase E),,NS.HP.A Sirmaur (NEW),
+NS.HP.4.B,Chopal,NS.HP.4 Shimla,"assembly seat, name = LGD sub-district",0,Chaupal,185,Shimla,218,KEEP (empty: villages in Phase E),,NS.HP.4 Shimla,LOOSE spelling match: Chopal ~ Chaupal
+NS.HP.4.C,Theog,NS.HP.4 Shimla,subdistrict+AC name,>0,Theog,184,Shimla,413,KEEP,,NS.HP.4 Shimla,
+NS.HP.4.D,Kasumpti,NS.HP.4 Shimla,assembly seat,0,,,,,RETIRE-SEAT,NS.HP.4.17 Junga,NS.HP.4 Shimla,"AC's largest sub-district present in master: Junga (Shimla, 74 AC villages)"
+NS.HP.4.E,Shimla,NS.HP.4 Shimla,subdistrict+AC name,>0,,,,,VILLAGE CHECK,,,"AMBIGUOUS: Shimla ( Rural ) (Shimla, 531 villages) / Shimla (Urban) (Shimla, 50 villages)"
+NS.HP.4.F,Shimla Rural,NS.HP.4 Shimla,"assembly seat, name = LGD sub-district",0,Shimla ( Rural ),181,Shimla,531,KEEP (empty: villages in Phase E),,NS.HP.4 Shimla,
+NS.HP.4.10,Jubbal-Kotkhai,NS.HP.4 Shimla,assembly seat,0,,,,,RETIRE-SEAT,NS.HP.4.18 Kotkhai,NS.HP.4 Shimla,"AC's largest sub-district present in master: Kotkhai (Shimla, 11 AC villages)"
+NS.HP.4.11,Rohru,NS.HP.4 Shimla,subdistrict+AC name,>0,Rohru,191,Shimla,146,KEEP,,NS.HP.4 Shimla,
+NS.HP.4.12,Chaupal,NS.HP.4 Shimla,revenue subdistrict,>0,Chaupal,185,Shimla,218,MERGE (twin),NS.HP.4.B,NS.HP.4 Shimla,
+NS.HP.4.13,Cheta,NS.HP.4 Shimla,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+NS.HP.4.14,Chirgaon,NS.HP.4 Shimla,revenue subdistrict,>0,Chirgaon,192,Shimla,63,KEEP,,NS.HP.4 Shimla,
+NS.HP.4.15,Dodra Kwar,NS.HP.4 Shimla,revenue subdistrict,>0,Dodra Kwar,193,Shimla,20,KEEP,,NS.HP.4 Shimla,
+NS.HP.4.16,Jubbal,NS.HP.4 Shimla,revenue subdistrict,>0,Jubbal,188,Shimla,100,KEEP,,NS.HP.4 Shimla,
+NS.HP.4.17,Junga,NS.HP.4 Shimla,revenue subdistrict,>0,Junga,183,Shimla,75,KEEP,,NS.HP.4 Shimla,
+NS.HP.4.18,Kotkhai,NS.HP.4 Shimla,revenue subdistrict,>0,Kotkhai,189,Shimla,194,KEEP,,NS.HP.4 Shimla,
+NS.HP.4.19,Kumharsain,NS.HP.4 Shimla,revenue subdistrict,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+NS.HP.4.1A,Nankhari,NS.HP.4 Shimla,revenue subdistrict,>0,Nankhari,178,Shimla,96,KEEP,,NS.HP.4 Shimla,
+NS.HP.4.1B,Nerua,NS.HP.4 Shimla,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+NS.HP.4.1C,Seoni,NS.HP.4 Shimla,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+NS.HP.4.1D,Tikar,NS.HP.4 Shimla,revenue subdistrict,>0,Tikar,190,Shimla,46,KEEP,,NS.HP.4 Shimla,
+NS.HP.4.1E,Dadahu,NS.HP.4 Shimla,revenue subdistrict,>0,Dadahu,171,Sirmaur,113,MOVE,,NS.HP.A Sirmaur (NEW),
+NS.HP.4.1F,Kamrau,NS.HP.4 Shimla,revenue subdistrict,>0,Kamrau,174,Sirmaur,48,MOVE,,NS.HP.A Sirmaur (NEW),
+NS.HP.4.20,Nohra,NS.HP.4 Shimla,revenue subdistrict,>0,Nohra,168,Sirmaur,47,MOVE,,NS.HP.A Sirmaur (NEW),
+NS.HP.4.21,Rajgarh,NS.HP.4 Shimla,revenue subdistrict,>0,Rajgarh,167,Sirmaur,140,MOVE,,NS.HP.A Sirmaur (NEW),
+NS.HP.4.22,Renuka,NS.HP.4 Shimla,revenue subdistrict,>0,Renuka,170,Sirmaur,41,MOVE,,NS.HP.A Sirmaur (NEW),
+NS.HP.4.23,Ronhat,NS.HP.4 Shimla,revenue subdistrict,>0,Ronhat,176,Sirmaur,22,MOVE,,NS.HP.A Sirmaur (NEW),
+NS.HP.4.24,Shalai,NS.HP.4 Shimla,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+NS.HP.4.25,Baddi,NS.HP.4 Shimla,revenue subdistrict,>0,Baddi,162,Solan,216,MOVE,,NS.HP.B Solan (NEW),
+NS.HP.4.26,Darlaghat,NS.HP.4 Shimla,revenue subdistrict,>0,Darlaghat,159,Solan,260,MOVE,,NS.HP.B Solan (NEW),
+NS.HP.4.27,Kandaghat,NS.HP.4 Shimla,revenue subdistrict,>0,Kandaghat,166,Solan,163,MOVE,,NS.HP.B Solan (NEW),
+NS.HP.4.28,Krishangarh,NS.HP.4 Shimla,revenue subdistrict,>0,Krishangarh,163,Solan,229,MOVE,,NS.HP.B Solan (NEW),
+NS.HP.4.29,Ramshahr,NS.HP.4 Shimla,revenue subdistrict,>0,Ramshahr,160,Solan,168,MOVE,,NS.HP.B Solan (NEW),

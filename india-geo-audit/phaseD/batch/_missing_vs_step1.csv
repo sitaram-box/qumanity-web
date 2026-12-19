@@ -1,0 +1,207 @@
+state,lgd_code,subdistrict,lgd_district,in_step1_missing,in_batch_missing,why
+CS.DN,3947,Diu,Diu,yes,no,step 1 listed the joint UT 38 sub-districts under both CS.DN and CS.DD; this pass splits them (DNH -> CS.DN, Daman + Diu -> CS.DD)
+CS.DN,3948,Daman,Daman,yes,no,step 1 listed the joint UT 38 sub-districts under both CS.DN and CS.DD; this pass splits them (DNH -> CS.DN, Daman + Diu -> CS.DD)
+CS.DD,3949,Dadra & Nagar Haveli,Dadra And Nagar Haveli,yes,no,step 1 listed the joint UT 38 sub-districts under both CS.DN and CS.DD; this pass splits them (DNH -> CS.DN, Daman + Diu -> CS.DD)
+CS.PY,5910,Oulgaret,Puducherry,yes,no,now matched: CS.PY.1.1F Ozhukarai Taluk
+CS.LA,7305,Shergole,Kargil,yes,no,now matched: CS.LA.1.B Shargole
+NS.HP,103,Dehra Gopipur,Kangra,no,yes,step 1 counted a name match this pass does not accept (seat/ambiguous)
+NS.HP,179,Kumarsain,Shimla,no,yes,step 1 counted a name match this pass does not accept (seat/ambiguous)
+NS.HP,182,Shimla (Urban),Shimla,no,yes,named as a candidate of NS.HP.4.E Shimla (VILLAGE CHECK decides)
+NS.HP,6958,Deha,Shimla,no,yes,step 1 counted a name match this pass does not accept (seat/ambiguous)
+NS.HP,122,Nirmand,Kullu,yes,no,now matched: NS.HP.2.13 Nermand
+NS.UT,327,Sult,Almora,yes,no,now matched: NS.UT.3.8 Salt
+NS.PB,212,Jalandhar - I,Jalandhar,no,yes,step 1 counted a name match this pass does not accept (seat/ambiguous)
+NS.PB,214,Dasua,Hoshiarpur,no,yes,named as a candidate of NS.PB.5.6 Urmar (VILLAGE CHECK decides)
+NS.PB,256,Amritsar -I,Amritsar,no,yes,named as a candidate of NS.PB.2.7 Amritsar East (VILLAGE CHECK decides)
+NS.PB,267,Sas Nagar (Mohali),S.A.S Nagar,no,yes,step 1 counted a name match this pass does not accept (seat/ambiguous)
+NS.PB,205,Bhulath,Kapurthala,yes,no,now matched: NS.PB.5.2 Bholath
+NS.PB,235,Firozpur,Ferozepur,yes,no,now matched: NS.PB.A.2 Firozpur Rural
+NS.PB,245,Bathinda,Bathinda,yes,no,now matched: NS.PB.B.3 Bathinda Urban; NS.PB.B.4 Bathinda Rural
+NS.PB,261,Khadur Sahib,Tarn Taran,yes,no,now matched: NS.PB.3.6 Khadoor Sahib
+SS.KL,5641,Ernad,Malappuram,no,yes,named as a candidate of SS.KL.6.2 Manjeri (VILLAGE CHECK decides)
+SS.KL,5684,Karunagappally,Kollam,no,yes,named as a candidate of SS.KL.12.1 Chavara (VILLAGE CHECK decides)
+SS.KL,6599,Payyannur,Kannur,no,yes,named as a candidate of SS.KL.1.7 Kalliasseri (VILLAGE CHECK decides)
+CS.ME,1963,Dadenggiri,West Garo Hills,yes,no,now matched: CS.ME.2.D Dadenggre
+CS.NL,1851,Pedi (Ngwalwa),Peren,no,yes,step 1 counted a name match this pass does not accept (seat/ambiguous)
+CS.AR,1721,Kronli (Arzoo Circle),Dibang Valley,no,yes,step 1 counted a name match this pass does not accept (seat/ambiguous)
+CS.AR,6603,Banderdewa Circle,Papum Pare,no,yes,step 1 counted a name match this pass does not accept (seat/ambiguous)
+CS.AR,1596,Naharlagun Eac,Papum Pare,yes,no,now matched: CS.AR.1.44 Naharlagun
+CS.AR,1598,Doimukh Sdo,Papum Pare,yes,no,now matched: CS.AR.1.E Doimukh
+CS.AR,1604,Mengio Eac,Papum Pare,yes,no,now matched: CS.AR.1.43 Mengio
+CS.AR,1605,Kimin Sdo,Papum Pare,yes,no,now matched: CS.AR.1.41 Kimin
+CS.AR,1609,Nacho Sdo,Upper Subansiri,yes,no,now matched: CS.AR.1.16 Nacho
+CS.AR,1623,Monigong Eac,Shi Yomi,yes,no,now matched: CS.AR.1.7B Monigong
+CS.AR,1627,Kaying Eac,Siang,yes,no,now matched: CS.AR.1.7A Kaying
+CS.AR,1632,Liromoba Eac,West Siang,yes,no,now matched: CS.AR.1.1B Liromoba
+CS.AR,1635,Tirbin Eac,Leparada,yes,no,now matched: CS.AR.1.80 Tirbin
+CS.AR,1638,Gensi Eac,Lower Siang,yes,no,now matched: CS.AR.1.76 Gensi
+CS.AR,1640,Likabali Sdo,Lower Siang,yes,no,now matched: CS.AR.1.1C Likabali
+CS.AR,1644,Riga Eac,Siang,yes,no,now matched: CS.AR.2.3E Riga
+CS.AR,1645,Pangin Eac,Siang,yes,no,now matched: CS.AR.2.2 Pangin
+CS.AR,1648,Koyu Eac,Lower Siang,yes,no,now matched: CS.AR.2.38 Koyu
+CS.AR,1665,Geku Eac,Upper Siang,yes,no,now matched: CS.AR.1.52 Geku
+CS.AR,1673,Manmao Eac,Changlang,yes,no,now matched: CS.AR.2.2A Manmao
+CS.AR,1676,Nampong Sdo,Changlang,yes,no,now matched: CS.AR.2.12 Nampong
+CS.AR,1679,Vijoynagar Eac,Changlang,yes,no,now matched: CS.AR.2.2E Vijoynagar
+CS.AR,1682,Diyun Eac,Changlang,yes,no,now matched: CS.AR.2.25 Diyun
+CS.AR,1692,Pangchao Sdo,Longding,yes,no,now matched: CS.AR.2.4F Pangchao
+CS.AR,1694,Laju Sdo,Tirap,yes,no,now matched: CS.AR.2.4C Laju
+CS.AR,1705,Sangram Sdo,Kurung Kumey,yes,no,now matched: CS.AR.1.33 Sangram
+CS.AR,1731,Chongkham Eac,Namsai,yes,no,now matched: CS.AR.2.41 Chongkham
+CS.AR,6012,Wakka Sdo,Longding,yes,no,now matched: CS.AR.2.52 Wakka
+CS.AR,6075,Hunli Sdo,Lower Dibang Valley,yes,no,now matched: CS.AR.2.47 Hunli
+CS.AR,6107,Old Ziro Sdo,Lower Subansiri,yes,no,now matched: CS.AR.1.39 Old Ziro
+CS.AR,6560,Rupa Sdo,West Kameng,yes,no,now matched: CS.AR.1.6D Rupa
+CS.AR,6561,Bhalukpong Eac,West Kameng,yes,no,now matched: CS.AR.1.69 Bhalukpong
+CS.AR,6580,Namtok Eac,Changlang,yes,no,now matched: CS.AR.2.2B Namtok
+CS.AR,6589,Tato Eac,Shi Yomi,yes,no,now matched: CS.AR.1.7F Tato
+CS.AR,6604,Itanagar Eac,Papum Pare,yes,no,now matched: CS.AR.1.D Itanagar
+CS.JK,6791,Lolab (Sogam),Kupwara,no,yes,step 1 counted a name match this pass does not accept (seat/ambiguous)
+CS.JK,6822,Anantnag East (Mattan),Anantnag,no,yes,step 1 counted a name match this pass does not accept (seat/ambiguous)
+CS.JK,6706,Jammu South,Jammu,yes,no,now matched: CS.JK.5.B Jammu East
+CS.JK,9,Charar- E- Shrief,Budgam,yes,no,now matched: CS.JK.2.C Chrar-i-Sharief
+ES.JH,2576,Pakaur,Pakur,no,yes,named as a candidate of ES.JH.1.5 Pakur (VILLAGE CHECK decides)
+ES.JH,2668,Ramgarh,Dumka,no,yes,step 1 counted a name match this pass does not accept (seat/ambiguous)
+ES.JH,2699,Tamar I,Ranchi,no,yes,named as a candidate of ES.JH.9.2 Tamar; ES.JH.D.10 Erki (VILLAGE CHECK decides)
+ES.JH,2714,Dumri,Gumla,no,yes,step 1 counted a name match this pass does not accept (seat/ambiguous)
+ES.JH,2754,Gobindpur(Rajnagar),Saraikela Kharsawan,no,yes,step 1 counted a name match this pass does not accept (seat/ambiguous)
+ES.JH,6325,Ramgarh,Palamu,no,yes,step 1 counted a name match this pass does not accept (seat/ambiguous)
+ES.JH,2753,Saraikela,Saraikela Kharsawan,yes,no,now matched: ES.JH.8.1 Seraikella
+WS.CT,7276,Bhatgaon,Sarangarh-Bilaigarh,no,yes,step 1 counted a name match this pass does not accept (seat/ambiguous)
+WS.CT,3320,Daundilohara,Balod,yes,no,now matched: WS.CT.2.3 Dondi Lohara; WS.CT.4.E Dondi Luhara
+WS.CT,3322,Daundi,Balod,yes,no,now matched: WS.CT.4.D Dondi
+WS.CT,3338,Devbhog,Gariyaband,yes,no,now matched: WS.CT.3.C Deobhog
+CS.AS,2013,Lakhipur,Goalpara,no,yes,named as a candidate of CS.AS.E.1 Lakhipur (VILLAGE CHECK decides)
+CS.AS,2018,Barnagar (Pt),Barpeta,no,yes,step 1 counted a name match this pass does not accept (seat/ambiguous)
+CS.AS,2024,Bajali (Pt),Bajali,no,yes,step 1 counted a name match this pass does not accept (seat/ambiguous)
+CS.AS,2025,Sarupeta (Pt),Bajali,no,yes,step 1 counted a name match this pass does not accept (seat/ambiguous)
+CS.AS,2041,Dhekiajuli (Pt),Sonitpur,no,yes,step 1 counted a name match this pass does not accept (seat/ambiguous)
+CS.AS,2053,Dhakuakhana (Pt-I),Lakhimpur,no,yes,step 1 counted a name match this pass does not accept (seat/ambiguous)
+CS.AS,2054,Subansiri (Pt-I),Lakhimpur,no,yes,step 1 counted a name match this pass does not accept (seat/ambiguous)
+CS.AS,2096,Katigora,Cachar,no,yes,step 1 counted a name match this pass does not accept (seat/ambiguous)
+CS.AS,2100,Lakhipur,Cachar,no,yes,named as a candidate of CS.AS.E.1 Lakhipur (VILLAGE CHECK decides)
+CS.AS,2110,Bongaigaon (Pt),Bongaigaon,no,yes,step 1 counted a name match this pass does not accept (seat/ambiguous)
+CS.AS,2132,Tihu (Pt),Nalbari,no,yes,step 1 counted a name match this pass does not accept (seat/ambiguous)
+CS.AS,2138,Ghograpar (Pt),Nalbari,no,yes,step 1 counted a name match this pass does not accept (seat/ambiguous)
+CS.AS,2146,Pathorighat (Pt),Darrang,no,yes,step 1 counted a name match this pass does not accept (seat/ambiguous)
+CS.AS,2148,Mangaldoi (Pt),Darrang,no,yes,step 1 counted a name match this pass does not accept (seat/ambiguous)
+CS.AS,2149,Dalgaon (Pt),Darrang,no,yes,step 1 counted a name match this pass does not accept (seat/ambiguous)
+CS.AS,7417,South Salmara Pt,Dhubri,no,yes,step 1 counted a name match this pass does not accept (seat/ambiguous)
+CS.AS,2029,Marigaon,Marigaon,yes,no,now matched: CS.AS.A.3 Morigaon
+CS.AS,2070,Dimow,Sivasagar,yes,no,now matched: CS.AS.9.3 Demow
+CS.AS,2080,Titabor,Jorhat,yes,no,now matched: CS.AS.9.A Titabar
+SS.KA,5463,Sindhnur,Raichur,no,yes,step 1 counted a name match this pass does not accept (seat/ambiguous)
+SS.KA,5602,Doddaballapura,Bengaluru Rural,no,yes,step 1 counted a name match this pass does not accept (seat/ambiguous)
+SS.KA,5606,Ramanagara,Bengaluru South,no,yes,step 1 counted a name match this pass does not accept (seat/ambiguous)
+SS.KA,5435,Raybag,Belagavi,yes,no,now matched: SS.KA.1.6 Raibag
+SS.KA,5458,Homnabad,Bidar,yes,no,now matched: SS.KA.8.4 Humnabad
+SS.KA,5464,Yelbarga,Koppal,yes,no,now matched: SS.KA.9.6 Yelburga
+SS.KA,5530,Chikkamagaluru,Chikkamagaluru,yes,no,now matched: SS.KA.10.7 Chikmagalur
+SS.KA,5561,Mangaluru,Dakshina Kannada,yes,no,now matched: SS.KA.1A.5 Mangalore
+SS.KA,5563,Beltangadi,Dakshina Kannada,yes,no,now matched: SS.KA.1A.1 Belthangady
+SS.KA,7102,Moodubidire,Dakshina Kannada,yes,no,now matched: SS.KA.1A.2 Moodabidri
+WS.GJ,3789,Dhrangadhra,Surendranagar,no,yes,step 1 counted a name match this pass does not accept (seat/ambiguous)
+WS.GJ,3797,Limbdi,Surendranagar,no,yes,step 1 counted a name match this pass does not accept (seat/ambiguous)
+WS.GJ,6522,Udhna,Surat,no,yes,named as a candidate of WS.GJ.19.1 Limbayat (VILLAGE CHECK decides)
+WS.GJ,3799,Morvi,Morbi,yes,no,now matched: WS.GJ.1.7 Morbi; WS.GJ.12.D Morwa
+WS.GJ,3864,Anand Rural,Anand,yes,no,now matched: WS.GJ.11.5 Anand
+WS.GJ,3893,Dohad,Dahod,yes,no,now matched: WS.GJ.13.5 Dahod
+WS.GJ,3898,Vadodara Rural,Vadodara,yes,no,now matched: WS.GJ.15.C Vadodara
+WS.GJ,3918,Anklesvar,Bharuch,yes,no,now matched: WS.GJ.16.7 Ankleshwar
+WS.GJ,6512,Asarva,Ahmedabad,yes,no,now matched: WS.GJ.8.7 Asarwa
+WS.MP,3460,Tendukheda,Damoh,no,yes,step 1 counted a name match this pass does not accept (seat/ambiguous)
+WS.MP,3479,Huzur,Rewa,no,yes,named as a candidate of WS.MP.14.2 Bhopal Uttar; WS.MP.14.3 Narela; WS.MP.14.4 Bhopal Dakshin-Paschim; WS.MP.14.5 Bhopal Madhya; WS.MP.14.6 Govindpura (VILLAGE CHECK decides)
+WS.MP,3630,Shahpura,Jabalpur,no,yes,step 1 counted a name match this pass does not accept (seat/ambiguous)
+WS.MP,3651,Jamai (Junnardeo),Chhindwara,no,yes,step 1 counted a name match this pass does not accept (seat/ambiguous)
+WS.MP,3691,Sohagpur,Shahdol,no,yes,step 1 counted a name match this pass does not accept (seat/ambiguous)
+WS.MP,7010,Deori,Raisen,no,yes,step 1 counted a name match this pass does not accept (seat/ambiguous)
+WS.MP,7111,Raghurajnagar (Nagriya),Satna,no,yes,named as a candidate of WS.MP.9.3 Satna (VILLAGE CHECK decides)
+WS.MP,3435,Ajaygarh,Panna,yes,no,now matched: WS.MP.8.D Ajaigarh
+WS.MP,3563,Jeerapur,Rajgarh,yes,no,now matched: WS.MP.5.9 Jirapur
+WS.MP,7419,Dudhamania,Singrauli,yes,no,now matched: WS.MP.1.7 Dimani
+SS.TS,4315,Sirpur (T),Kumuram Bheem Asifabad,no,yes,step 1 counted a name match this pass does not accept (seat/ambiguous)
+SS.TS,4344,Nirmal U,Nirmal,no,yes,step 1 counted a name match this pass does not accept (seat/ambiguous)
+SS.TS,4346,Mamada,Nirmal,no,yes,step 1 counted a name match this pass does not accept (seat/ambiguous)
+SS.TS,4406,Mutharam (Manthani),Peddapalli,no,yes,step 1 counted a name match this pass does not accept (seat/ambiguous)
+SS.TS,4409,Julapalli,Peddapalli,no,yes,step 1 counted a name match this pass does not accept (seat/ambiguous)
+SS.TS,4410,Eligaid,Peddapalli,no,yes,step 1 counted a name match this pass does not accept (seat/ambiguous)
+SS.TS,4425,Sulthanabad,Peddapalli,no,yes,step 1 counted a name match this pass does not accept (seat/ambiguous)
+SS.TS,4436,Illanthakunta,Rajanna Sircilla,no,yes,step 1 counted a name match this pass does not accept (seat/ambiguous)
+SS.TS,4445,V.Saidapur,Karimnagar,no,yes,step 1 counted a name match this pass does not accept (seat/ambiguous)
+SS.TS,4467,Shankarampet (R),Medak,no,yes,step 1 counted a name match this pass does not accept (seat/ambiguous)
+SS.TS,4514,Nawabpet,Vikarabad,no,yes,named as a candidate of SS.TS.9.16 Nawabpet (VILLAGE CHECK decides)
+SS.TS,4517,Balanagar,Medchal Malkajgiri,no,yes,step 1 counted a name match this pass does not accept (seat/ambiguous)
+SS.TS,4546,Ibrahimpatnam,Ranga Reddy,no,yes,named as a candidate of SS.TS.8.1 Ibrahimpatnam (VILLAGE CHECK decides)
+SS.TS,4581,Telkapally,Nagarkurnool,no,yes,step 1 counted a name match this pass does not accept (seat/ambiguous)
+SS.TS,4584,Bijinapally,Nagarkurnool,no,yes,step 1 counted a name match this pass does not accept (seat/ambiguous)
+SS.TS,4599,Peddakothapally,Nagarkurnool,no,yes,step 1 counted a name match this pass does not accept (seat/ambiguous)
+SS.TS,4606,Ieeja,Jogulamba Gadwal,no,yes,step 1 counted a name match this pass does not accept (seat/ambiguous)
+SS.TS,4620,Thungaturthy,Suryapet,no,yes,step 1 counted a name match this pass does not accept (seat/ambiguous)
+SS.TS,4622,Atmakur (S),Suryapet,no,yes,step 1 counted a name match this pass does not accept (seat/ambiguous)
+SS.TS,4626,Atmakur (M),Yadadri Bhuvanagiri,no,yes,step 1 counted a name match this pass does not accept (seat/ambiguous)
+SS.TS,4683,Ghanpur (Mulug),Jayashankar Bhupalapally,no,yes,step 1 counted a name match this pass does not accept (seat/ambiguous)
+SS.TS,4689,Mulug,Mulugu,no,yes,named as a candidate of SS.TS.10.4 Mulugu (VILLAGE CHECK decides)
+SS.TS,4756,Khammam (Rural),Khammam,no,yes,named as a candidate of SS.TS.11.1 Khammam (VILLAGE CHECK decides)
+SS.TS,6215,Palakurthy,Peddapalli,no,yes,named as a candidate of SS.TS.F.2 Palakurthi (VILLAGE CHECK decides)
+SS.TS,6224,Sirikonda,Adilabad,no,yes,named as a candidate of SS.TS.3.1F Sirkonda (VILLAGE CHECK decides)
+SS.TS,6318,Medipally,Medchal Malkajgiri,no,yes,named as a candidate of SS.TS.5.22 Medipalle (VILLAGE CHECK decides)
+SS.TS,6669,Chandur,Nizamabad,no,yes,step 1 counted a name match this pass does not accept (seat/ambiguous)
+SS.TS,4326,Sirpur U,Kumuram Bheem Asifabad,yes,no,now matched: SS.TS.1.1 Sirpur
+SS.TS,4327,Rebbena,Kumuram Bheem Asifabad,yes,no,now matched: SS.TS.1.27 Rebbana
+SS.TS,4328,Bheemini,Mancherial,yes,no,now matched: SS.TS.1.C Bhimini
+SS.TS,4329,Dahegoan,Kumuram Bheem Asifabad,yes,no,now matched: SS.TS.1.D Dahegaon
+SS.TS,4357,Renjal,Nizamabad,yes,no,now matched: SS.TS.3.1D Ranjal
+SS.TS,4360,Armoor,Nizamabad,yes,no,now matched: SS.TS.3.1 Armur
+SS.TS,4365,Vailpoor,Nizamabad,yes,no,now matched: SS.TS.3.22 Velpur
+SS.TS,4369,Yedapally,Nizamabad,yes,no,now matched: SS.TS.3.23 Yedpalle
+SS.TS,4375,Birkur,Kamareddy,yes,no,now matched: SS.TS.3.B Birkoor
+SS.TS,4387,Nagireddypet,Kamareddy,yes,no,now matched: SS.TS.3.18 Nagareddipet
+SS.TS,4398,Velgatur,Jagitial,yes,no,now matched: SS.TS.5.31 Velgatoor
+SS.TS,4415,Medipalli,Jagitial,yes,no,now matched: SS.TS.5.22 Medipalle
+SS.TS,4416,Korutla,Jagitial,yes,no,now matched: SS.TS.3.6 Koratla
+SS.TS,4417,Metpalli,Jagitial,yes,no,now matched: SS.TS.5.23 Metpalle
+SS.TS,4477,Munipally,Sangareddy,yes,no,now matched: SS.TS.6.1A Munpalle
+SS.TS,4482,Toopran,Medak,yes,no,now matched: SS.TS.6.28 Tupran
+SS.TS,4499,Tirumalgiri,Hyderabad,yes,no,now matched: SS.TS.A.10 Tirumalagiri
+SS.TS,4518,Qutballapur,Medchal Malkajgiri,yes,no,now matched: SS.TS.7.3 Quthbullapur
+SS.TS,4588,Narwa,Narayanpet,yes,no,now matched: SS.TS.C.2B Narva
+SS.TS,4635,Kattangur,Nalgonda,yes,no,now matched: SS.TS.E.1A Kattangoor
+SS.TS,4658,Pedda Adesherlapally,Nalgonda,yes,no,now matched: SS.TS.E.2A Pedda Adiserla Palle
+SS.TS,4661,Nidmanoor,Nalgonda,yes,no,now matched: SS.TS.E.28 Nidamanur
+SS.TS,4703,Rayaparthy,Warangal,yes,no,now matched: SS.TS.F.27 Raiparthy
+SS.TS,4705,Sangem,Warangal,yes,no,now matched: SS.TS.F.29 Sangam
+SS.TS,4723,Wajedu,Mulugu,yes,no,now matched: SS.TS.11.2A Wazeed
+SS.TS,4753,Enkoor,Khammam,yes,no,now matched: SS.TS.11.12 Enkuru
+SS.TS,6210,Nirmal Rural,Nirmal,yes,no,now matched: SS.TS.1.6 Nirmal
+SS.AP,4814,Seethanagaram,Parvathipuram Manyam,no,yes,named as a candidate of SS.AP.3.3C Seethanagaram (VILLAGE CHECK decides)
+SS.AP,4879,Yelamanchili,Anakapalli,no,yes,step 1 counted a name match this pass does not accept (seat/ambiguous)
+SS.AP,5013,Unguturu,Krishna,no,yes,named as a candidate of SS.AP.C.26 Unguturu (VILLAGE CHECK decides)
+SS.AP,5148,Kandukuru,Prakasam,no,yes,step 1 counted a name match this pass does not accept (seat/ambiguous)
+SS.AP,5204,S.Mydukur,Y.S.R. Kadapa,no,yes,step 1 counted a name match this pass does not accept (seat/ambiguous)
+SS.AP,5262,Jupadu Bunglow,Nandyal,no,yes,step 1 counted a name match this pass does not accept (seat/ambiguous)
+SS.AP,5292,Maddikera (East),Kurnool,no,yes,step 1 counted a name match this pass does not accept (seat/ambiguous)
+SS.AP,5296,Koilakuntla,Nandyal,no,yes,step 1 counted a name match this pass does not accept (seat/ambiguous)
+SS.AP,5331,Rapthadu,Ananthapuramu,no,yes,step 1 counted a name match this pass does not accept (seat/ambiguous)
+SS.AP,5375,Tirupati (Rural),Tirupati,no,yes,named as a candidate of SS.AP.12.5 Tirupati (VILLAGE CHECK decides)
+SS.AP,5383,Tirupati (Urban),Tirupati,no,yes,named as a candidate of SS.AP.12.5 Tirupati (VILLAGE CHECK decides)
+SS.AP,5399,Vadamalapet,Tirupati,no,yes,step 1 counted a name match this pass does not accept (seat/ambiguous)
+SS.AP,4849,Chinthapalli,Alluri Sitharama Raju,yes,no,now matched: SS.AP.3.D Chintapalle
+SS.AP,4913,Kakinada (Rural),Kakinada,yes,no,now matched: SS.AP.6.4 Kakinada Rural
+SS.AP,4963,Bheemadole,Eluru,yes,no,now matched: SS.AP.A.A Bhimadole
+SS.AP,5003,Nuzividu,Eluru,yes,no,now matched: SS.AP.A.6 Nuzvid
+SS.AP,5189,Ozili,Tirupati,yes,no,now matched: SS.AP.12.20 Ojili
+SS.AP,5233,Vempalli,Y.S.R. Kadapa,yes,no,now matched: SS.AP.13.2D Vempalle
+SS.AP,5335,Kanaganipalli,Sri Sathya Sai,yes,no,now matched: SS.AP.17.1C Kanaganapalle
+SS.AP,5341,Nambulapulakunta,Sri Sathya Sai,yes,no,now matched: SS.AP.17.25 Nambulipulikunta
+WS.MH,3963,Muktainagar (Edlabad),Jalgaon,no,yes,step 1 counted a name match this pass does not accept (seat/ambiguous)
+WS.MH,4015,Ashti,Wardha,no,yes,step 1 counted a name match this pass does not accept (seat/ambiguous)
+WS.MH,4016,Karanja,Wardha,no,yes,step 1 counted a name match this pass does not accept (seat/ambiguous)
+WS.MH,4031,Nagpur (Rural),Nagpur,no,yes,named as a candidate of WS.MH.9.D Nagpur; WS.MH.A.1 Nagpur South West; WS.MH.A.2 Nagpur South; WS.MH.A.3 Nagpur East; WS.MH.A.4 Nagpur Central; WS.MH.A.5 Nagpur West; WS.MH.A.6 Nagpur North (VILLAGE CHECK decides)
+WS.MH,4032,Nagpur (Urban),Nagpur,no,yes,named as a candidate of WS.MH.9.D Nagpur; WS.MH.A.1 Nagpur South West; WS.MH.A.2 Nagpur South; WS.MH.A.3 Nagpur East; WS.MH.A.4 Nagpur Central; WS.MH.A.5 Nagpur West; WS.MH.A.6 Nagpur North (VILLAGE CHECK decides)
+WS.MH,4052,Desaiganj (Vadasa),Gadchiroli,no,yes,step 1 counted a name match this pass does not accept (seat/ambiguous)
+WS.MH,4106,Naigaon (Khairgaon),Nanded,no,yes,step 1 counted a name match this pass does not accept (seat/ambiguous)
+WS.MH,4113,Aundha (Nagnath),Hingoli,no,yes,step 1 counted a name match this pass does not accept (seat/ambiguous)
+WS.MH,4213,Karjat,Ahilyanagar,no,yes,step 1 counted a name match this pass does not accept (seat/ambiguous)
+WS.MH,4217,Shirur (Kasar),Beed,no,yes,step 1 counted a name match this pass does not accept (seat/ambiguous)
+WS.MH,4095,Mahur,Nanded,yes,no,now matched: WS.MH.10.C Mahoor
+WS.MH,4115,Vasmath,Hingoli,yes,no,now matched: WS.MH.F.4 Basmath

@@ -1,0 +1,4 @@
+id,name,lgd_code,lgd_name,verdict,crosswalk_to,note
+WS.GA.1,North Goa,551,North Goa,KEEP,,
+WS.GA.2,South Goa,552,South Goa,KEEP,,
+WS.GA.3,Kushavati,793,Kushavati,ADD,,proposed id (next free in master structure)

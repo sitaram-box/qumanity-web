@@ -1,0 +1,84 @@
+tehsil_id,tehsil,our_district,kind,villages_in_master,lgd_subdistrict,lgd_code,lgd_district,lgd_villages,verdict,target,target_district,note
+CS.TR.1.1,Simna,CS.TR.1 Tripura West,assembly seat,>0,,,,,VILLAGE CHECK,CS.TR.1.2 Mohanpur,CS.TR.A West Tripura,assembly seat WITH villages: where they belong decides (village check); AC: Mohanpur (West Tripura)=34
+CS.TR.1.2,Mohanpur,CS.TR.1 Tripura West,subdistrict+AC name,>0,Mohanpur,6689,West Tripura,33,MOVE,,CS.TR.A West Tripura (NEW),
+CS.TR.1.3,Bamutia,CS.TR.1 Tripura West,assembly seat,0,,,,,RETIRE-SEAT,CS.TR.1.2 Mohanpur,CS.TR.A West Tripura,"AC's largest sub-district present in master: Mohanpur (West Tripura, 29 AC villages)"
+CS.TR.1.4,Barjala,CS.TR.1 Tripura West,assembly seat,0,,,,,RETIRE-SEAT (target needs hand check),,,Sadar (West Tripura)=10
+CS.TR.1.5,Khayerpur,CS.TR.1 Tripura West,assembly seat,0,,,,,RETIRE-SEAT,CS.TR.1.26 Jirania,CS.TR.A West Tripura,"AC's largest sub-district present in master: Jirania (West Tripura, 22 AC villages)"
+CS.TR.1.6,Agartala,CS.TR.1 Tripura West,assembly seat,0,,,,,RETIRE-SEAT (target needs hand check),,,Sadar (West Tripura)=57
+CS.TR.1.7,Ramnagar,CS.TR.1 Tripura West,assembly seat,0,,,,,RETIRE-SEAT (target needs hand check),,,Sadar (West Tripura)=5
+CS.TR.1.8,Town Bordowali,CS.TR.1 Tripura West,assembly seat,0,,,,,RETIRE-SEAT (target needs hand check),,,Sadar (West Tripura)=7
+CS.TR.1.9,Banamalipur,CS.TR.1 Tripura West,assembly seat,0,,,,,RETIRE-SEAT (target needs hand check),,,Sadar (West Tripura)=7
+CS.TR.1.A,Majlishpur,CS.TR.1 Tripura West,assembly seat,0,,,,,RETIRE-SEAT,CS.TR.1.26 Jirania,CS.TR.A West Tripura,"AC's largest sub-district present in master: Jirania (West Tripura, 41 AC villages)"
+CS.TR.1.B,Mandaibazar,CS.TR.1 Tripura West,assembly seat,0,,,,,RETIRE-SEAT,CS.TR.1.26 Jirania,CS.TR.A West Tripura,"AC's largest sub-district present in master: Jirania (West Tripura, 29 AC villages)"
+CS.TR.1.C,Takarjala,CS.TR.1 Tripura West,assembly seat,0,,,,,RETIRE-SEAT,CS.TR.1.26 Jirania,CS.TR.A West Tripura,"AC's largest sub-district present in master: Jirania (West Tripura, 5 AC villages)"
+CS.TR.1.D,Pratapgarh,CS.TR.1 Tripura West,assembly seat,0,,,,,RETIRE-SEAT (target needs hand check),,,Sadar (West Tripura)=2
+CS.TR.1.E,Badharghat,CS.TR.1 Tripura West,assembly seat,0,,,,,RETIRE-SEAT (target needs hand check),,,Sadar (West Tripura)=6
+CS.TR.1.F,Kamalasagar,CS.TR.1 Tripura West,assembly seat,0,,,,,RETIRE-SEAT,CS.TR.1.10 Bishalgarh,CS.TR.7 Sepahijala,"AC's largest sub-district present in master: Bishalgarh (Sepahijala, 23 AC villages)"
+CS.TR.1.10,Bishalgarh,CS.TR.1 Tripura West,subdistrict+AC name,>0,Bishalgarh,6699,Sepahijala,30,MOVE,,CS.TR.7 Sepahijala (NEW),
+CS.TR.1.11,Golaghati,CS.TR.1 Tripura West,assembly seat,0,,,,,RETIRE-SEAT,CS.TR.1.10 Bishalgarh,CS.TR.7 Sepahijala,"AC's largest sub-district present in master: Bishalgarh (Sepahijala, 6 AC villages)"
+CS.TR.1.12,Suryamaninagar,CS.TR.1 Tripura West,assembly seat,0,,,,,RETIRE-SEAT (target needs hand check),,,Sadar (West Tripura)=20
+CS.TR.1.13,Charilam,CS.TR.1 Tripura West,assembly seat,0,,,,,RETIRE-SEAT,CS.TR.1.10 Bishalgarh,CS.TR.7 Sepahijala,"AC's largest sub-district present in master: Bishalgarh (Sepahijala, 25 AC villages)"
+CS.TR.1.14,Boxanagar,CS.TR.1 Tripura West,assembly seat,>0,,,,,VILLAGE CHECK,CS.TR.1.16 Sonamura,CS.TR.7 Sepahijala,assembly seat WITH villages: where they belong decides (village check); AC: Sonamura (Sepahijala)=42
+CS.TR.1.15,Nalchar,CS.TR.1 Tripura West,assembly seat,0,,,,,RETIRE-SEAT,CS.TR.1.16 Sonamura,CS.TR.7 Sepahijala,"AC's largest sub-district present in master: Sonamura (Sepahijala, 34 AC villages)"
+CS.TR.1.16,Sonamura,CS.TR.1 Tripura West,subdistrict+AC name,0,Sonamura,6680,Sepahijala,63,MOVE (empty: villages in Phase E),,CS.TR.7 Sepahijala (NEW),
+CS.TR.1.17,Dhanpur,CS.TR.1 Tripura West,assembly seat,0,,,,,RETIRE-SEAT,CS.TR.1.16 Sonamura,CS.TR.7 Sepahijala,"AC's largest sub-district present in master: Sonamura (Sepahijala, 45 AC villages)"
+CS.TR.1.18,Bagma,CS.TR.1 Tripura West,assembly seat,0,,,,,RETIRE-SEAT (target needs hand check),,,Udaipur (Gomati)=40
+CS.TR.1.19,Radhakishorpur,CS.TR.1 Tripura West,assembly seat,0,,,,,RETIRE-SEAT (target needs hand check),,,Udaipur (Gomati)=33
+CS.TR.1.1A,Matarbari,CS.TR.1 Tripura West,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Udaipur (Gomati)=40
+CS.TR.1.1B,Kakraban-Salgarh,CS.TR.1 Tripura West,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Udaipur (Gomati)=39
+CS.TR.1.1C,Rajnagar,CS.TR.1 Tripura West,assembly seat,>0,,,,,VILLAGE CHECK,CS.TR.1.1D Belonia,CS.TR.8 South Tripura,assembly seat WITH villages: where they belong decides (village check); AC: Belonia (South Tripura)=45
+CS.TR.1.1D,Belonia,CS.TR.1 Tripura West,subdistrict+AC name,0,Belonia,6687,South Tripura,49,MOVE (empty: villages in Phase E),,CS.TR.8 South Tripura (NEW),
+CS.TR.1.1E,Santirbazar,CS.TR.1 Tripura West,subdistrict+AC name,0,Santirbazar,6683,South Tripura,38,MOVE (empty: villages in Phase E),,CS.TR.8 South Tripura (NEW),
+CS.TR.1.1F,Bokafa,CS.TR.1 Tripura West,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+CS.TR.1.20,Killa,CS.TR.1 Tripura West,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+CS.TR.1.21,Ompi,CS.TR.1 Tripura West,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+CS.TR.1.22,Rupaichhari,CS.TR.1 Tripura West,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+CS.TR.1.23,Satchand,CS.TR.1 Tripura West,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+CS.TR.1.24,Dukli,CS.TR.1 Tripura West,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+CS.TR.1.25,Hezamara,CS.TR.1 Tripura West,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+CS.TR.1.26,Jirania,CS.TR.1 Tripura West,revenue subdistrict,>0,Jirania,6679,West Tripura,34,MOVE,,CS.TR.A West Tripura (NEW),
+CS.TR.1.27,Kalyanpur,CS.TR.1 Tripura West,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+CS.TR.1.28,Kathalia,CS.TR.1 Tripura West,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+CS.TR.1.29,Mandai,CS.TR.1 Tripura West,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+CS.TR.1.2A,Melaghar,CS.TR.1 Tripura West,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+CS.TR.1.2B,Mungiakumi,CS.TR.1 Tripura West,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+CS.TR.1.2C,Padmabil,CS.TR.1 Tripura West,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+CS.TR.1.2D,Tulashikhar,CS.TR.1 Tripura West,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+CS.TR.2.1,Ramchandraghat,CS.TR.2 Tripura East,assembly seat,0,,,,,RETIRE-SEAT,CS.TR.2.2 Khowai,CS.TR.5 Khowai,"AC's largest sub-district present in master: Khowai (Khowai, 22 AC villages)"
+CS.TR.2.2,Khowai,CS.TR.2 Tripura East,subdistrict+AC name,>0,Khowai,6684,Khowai,50,MOVE,,CS.TR.5 Khowai (NEW),
+CS.TR.2.3,Asharambari,CS.TR.2 Tripura East,assembly seat,0,,,,,RETIRE-SEAT,CS.TR.2.2 Khowai,CS.TR.5 Khowai,"AC's largest sub-district present in master: Khowai (Khowai, 44 AC villages)"
+CS.TR.2.4,Kalyanpur-Pramodenagar,CS.TR.2 Tripura East,assembly seat,0,,,,,RETIRE-SEAT,CS.TR.2.5 Teliamura,CS.TR.5 Khowai,"AC's largest sub-district present in master: Teliamura (Khowai, 25 AC villages)"
+CS.TR.2.5,Teliamura,CS.TR.2 Tripura East,subdistrict+AC name,>0,Teliamura,6698,Khowai,29,MOVE,,CS.TR.5 Khowai (NEW),
+CS.TR.2.6,Krishnapur,CS.TR.2 Tripura East,assembly seat,0,,,,,RETIRE-SEAT,CS.TR.2.5 Teliamura,CS.TR.5 Khowai,"AC's largest sub-district present in master: Teliamura (Khowai, 15 AC villages)"
+CS.TR.2.7,Hrishyamukh,CS.TR.2 Tripura East,assembly seat,>0,,,,,VILLAGE CHECK,CS.TR.1.1D Belonia,CS.TR.8 South Tripura,assembly seat WITH villages: where they belong decides (village check); AC: Belonia (South Tripura)=40
+CS.TR.2.8,Jolaibari,CS.TR.2 Tripura East,assembly seat,0,,,,,RETIRE-SEAT,CS.TR.1.1E Santirbazar,CS.TR.8 South Tripura,"AC's largest sub-district present in master: Santirbazar (South Tripura, 30 AC villages)"
+CS.TR.2.9,Manu,CS.TR.2 Tripura East,assembly seat,>0,,,,,VILLAGE CHECK,CS.TR.2.A Sabroom,CS.TR.8 South Tripura,assembly seat WITH villages: where they belong decides (village check); AC: Sabroom (South Tripura)=45
+CS.TR.2.A,Sabroom,CS.TR.2 Tripura East,subdistrict+AC name,0,Sabroom,6688,South Tripura,51,MOVE (empty: villages in Phase E),,CS.TR.8 South Tripura (NEW),
+CS.TR.2.B,Ampinagar,CS.TR.2 Tripura East,assembly seat,0,,,,,RETIRE-SEAT,CS.TR.2.C Amarpur,CS.TR.4 Gomati,"AC's largest sub-district present in master: Amarpur (Gomati, 31 AC villages)"
+CS.TR.2.C,Amarpur,CS.TR.2 Tripura East,subdistrict+AC name,>0,Amarpur,6695,Gomati,43,MOVE,,CS.TR.4 Gomati (NEW),
+CS.TR.2.D,Karbook,CS.TR.2 Tripura East,subdistrict+AC name,>0,Karbook,6690,Gomati,25,MOVE,,CS.TR.4 Gomati (NEW),
+CS.TR.2.E,Raima Valley,CS.TR.2 Tripura East,assembly seat,0,,,,,RETIRE-SEAT,CS.TR.2.11 Ambassa,CS.TR.3 Dhalai,"AC's largest sub-district present in master: Ambassa (Dhalai, 17 AC villages)"
+CS.TR.2.F,Kamalpur,CS.TR.2 Tripura East,subdistrict+AC name,0,Kamalpur,6681,Dhalai,47,MOVE (empty: villages in Phase E),,CS.TR.3 Dhalai (NEW),
+CS.TR.2.10,Surma,CS.TR.2 Tripura East,assembly seat,0,,,,,RETIRE-SEAT,CS.TR.2.F Kamalpur,CS.TR.3 Dhalai,"AC's largest sub-district present in master: Kamalpur (Dhalai, 21 AC villages)"
+CS.TR.2.11,Ambassa,CS.TR.2 Tripura East,subdistrict+AC name,>0,Ambassa,6697,Dhalai,36,MOVE,,CS.TR.3 Dhalai (NEW),
+CS.TR.2.12,Karamchera,CS.TR.2 Tripura East,neither,0,,,,,HAND CHECK,,,no LGD sub-district by name
+CS.TR.2.13,Chawamanu,CS.TR.2 Tripura East,assembly seat,0,,,,,RETIRE-SEAT (target needs hand check),,,Longtharai Valley (Dhalai)=19
+CS.TR.2.14,Pabiachhara,CS.TR.2 Tripura East,assembly seat,0,,,,,RETIRE-SEAT,CS.TR.2.26 Kumarghat,CS.TR.9 Unakoti,"AC's largest sub-district present in master: Kumarghat (Unakoti, 30 AC villages)"
+CS.TR.2.15,Fatikroy,CS.TR.2 Tripura East,assembly seat,0,,,,,RETIRE-SEAT,CS.TR.2.26 Kumarghat,CS.TR.9 Unakoti,"AC's largest sub-district present in master: Kumarghat (Unakoti, 29 AC villages)"
+CS.TR.2.16,Chandipur,CS.TR.2 Tripura East,assembly seat,0,,,,,RETIRE-SEAT,CS.TR.2.17 Kailashahar,CS.TR.9 Unakoti,"AC's largest sub-district present in master: Kailashahar (Unakoti, 36 AC villages)"
+CS.TR.2.17,Kailashahar,CS.TR.2 Tripura East,subdistrict+AC name,0,Kailashahar,6682,Unakoti,39,MOVE (empty: villages in Phase E),,CS.TR.9 Unakoti (NEW),
+CS.TR.2.18,Kadamtala-Kurti,CS.TR.2 Tripura East,assembly seat,>0,,,,,VILLAGE CHECK,CS.TR.2.1A Dharmanagar,CS.TR.6 North Tripura,assembly seat WITH villages: where they belong decides (village check); AC: Dharmanagar (North Tripura)=30
+CS.TR.2.19,Bagbassa,CS.TR.2 Tripura East,assembly seat,0,,,,,RETIRE-SEAT,CS.TR.2.1A Dharmanagar,CS.TR.6 North Tripura,"AC's largest sub-district present in master: Dharmanagar (North Tripura, 24 AC villages)"
+CS.TR.2.1A,Dharmanagar,CS.TR.2 Tripura East,subdistrict+AC name,0,Dharmanagar,6691,North Tripura,35,MOVE (empty: villages in Phase E),,CS.TR.6 North Tripura (NEW),
+CS.TR.2.1B,Jubarajnagar,CS.TR.2 Tripura East,assembly seat,0,,,,,RETIRE-SEAT,CS.TR.2.1A Dharmanagar,CS.TR.6 North Tripura,"AC's largest sub-district present in master: Dharmanagar (North Tripura, 24 AC villages)"
+CS.TR.2.1C,Panisagar,CS.TR.2 Tripura East,subdistrict+AC name,>0,Panisagar,6678,North Tripura,19,MOVE,,CS.TR.6 North Tripura (NEW),
+CS.TR.2.1D,Pencharthal,CS.TR.2 Tripura East,assembly seat,>0,,,,,VILLAGE CHECK,CS.TR.2.1E Kanchanpur,CS.TR.6 North Tripura,assembly seat WITH villages: where they belong decides (village check); AC: Kanchanpur (North Tripura)=17; Panisagar (North Tripura)=1
+CS.TR.2.1E,Kanchanpur,CS.TR.2 Tripura East,subdistrict+AC name,0,Kanchanpur,6685,North Tripura,34,MOVE (empty: villages in Phase E),,CS.TR.6 North Tripura (NEW),
+CS.TR.2.1F,Chhamanu,CS.TR.2 Tripura East,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+CS.TR.2.20,Dumburnagar,CS.TR.2 Tripura East,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+CS.TR.2.21,Salema,CS.TR.2 Tripura East,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+CS.TR.2.22,Damchhara,CS.TR.2 Tripura East,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+CS.TR.2.23,Dasda,CS.TR.2 Tripura East,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+CS.TR.2.24,Gournagar,CS.TR.2 Tripura East,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+CS.TR.2.25,Jampuii hills,CS.TR.2 Tripura East,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+CS.TR.2.26,Kumarghat,CS.TR.2 Tripura East,revenue subdistrict,>0,Kumarghat,6694,Unakoti,39,MOVE,,CS.TR.9 Unakoti (NEW),

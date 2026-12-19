@@ -1,0 +1,27 @@
+id,name,lgd_code,lgd_name,verdict,crosswalk_to,note
+NS.PB.1,Gurdaspur,32,Gurdaspur,KEEP,,
+NS.PB.2,Amritsar,27,Amritsar,KEEP,,
+NS.PB.3,Khadoor Sahib,,,RETIRE (Lok Sabha seat),NS.PB.11 Kapurthala,Kapurthala 481; Tarn Taran 400; Ferozepur 220; Amritsar 158 (LGD villages of its tehsils)
+NS.PB.4,Jalandhar,34,Jalandhar,KEEP,,
+NS.PB.5,Hoshiarpur,33,Hoshiarpur,KEEP,,
+NS.PB.6,Anandpur Sahib,,,RETIRE (Lok Sabha seat),NS.PB.16 Rupnagar,Rupnagar 560; Shahid Bhagat Singh Nagar 472; Hoshiarpur 300; S.A.S Nagar 207 (LGD villages of its tehsils)
+NS.PB.7,Fatehgarh Sahib,30,Fatehgarh Sahib,KEEP,,
+NS.PB.8,Ludhiana,36,Ludhiana,KEEP,,
+NS.PB.9,Faridkot,29,Faridkot,KEEP,,
+NS.PB.A,Firozpur,,,RETIRE (Lok Sabha seat),NS.PB.10 Ferozepur,Ferozepur 427; Fazilka 360; Sri Muktsar Sahib 91 (LGD villages of its tehsils)
+NS.PB.B,Bathinda,28,Bathinda,KEEP,,
+NS.PB.C,Sangrur,43,Sangrur,KEEP,,
+NS.PB.D,Patiala,41,Patiala,KEEP,,
+NS.PB.E,Barnala,605,Barnala,ADD,,proposed id (next free in master structure)
+NS.PB.F,Fazilka,651,Fazilka,ADD,,proposed id (next free in master structure)
+NS.PB.10,Ferozepur,31,Ferozepur,ADD,,proposed id (next free in master structure)
+NS.PB.11,Kapurthala,35,Kapurthala,ADD,,proposed id (next free in master structure)
+NS.PB.12,Malerkotla,737,Malerkotla,ADD,,proposed id (next free in master structure)
+NS.PB.13,Mansa,37,Mansa,ADD,,proposed id (next free in master structure)
+NS.PB.14,Moga,38,Moga,ADD,,proposed id (next free in master structure)
+NS.PB.15,Pathankot,662,Pathankot,ADD,,proposed id (next free in master structure)
+NS.PB.16,Rupnagar,42,Rupnagar,ADD,,proposed id (next free in master structure)
+NS.PB.17,S.A.S Nagar,608,S.A.S Nagar,ADD,,proposed id (next free in master structure)
+NS.PB.18,Shahid Bhagat Singh Nagar,40,Shahid Bhagat Singh Nagar,ADD,,proposed id (next free in master structure)
+NS.PB.19,Sri Muktsar Sahib,39,Sri Muktsar Sahib,ADD,,proposed id (next free in master structure)
+NS.PB.1A,Tarn Taran,609,Tarn Taran,ADD,,proposed id (next free in master structure)

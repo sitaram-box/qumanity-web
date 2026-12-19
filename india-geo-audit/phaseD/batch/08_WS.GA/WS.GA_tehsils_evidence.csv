@@ -1,0 +1,41 @@
+tehsil_id,tehsil,our_district,kind,villages_in_master,lgd_subdistrict,lgd_code,lgd_district,lgd_villages,verdict,target,target_district,note
+WS.GA.1.1,Mandrem,WS.GA.1 North Goa,assembly seat,0,,,,,RETIRE-SEAT,WS.GA.1.2 Pernem,WS.GA.1 North Goa,"AC's largest sub-district present in master: Pernem (North Goa, 11 AC villages)"
+WS.GA.1.2,Pernem,WS.GA.1 North Goa,subdistrict+AC name,>0,Pernem,5609,North Goa,27,KEEP,,WS.GA.1 North Goa,
+WS.GA.1.3,Bicholim,WS.GA.1 North Goa,subdistrict+AC name,>0,Bicholim,5612,North Goa,31,KEEP,,WS.GA.1 North Goa,
+WS.GA.1.4,Tivim,WS.GA.1 North Goa,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Bardez (North Goa)=8
+WS.GA.1.5,Mapusa,WS.GA.1 North Goa,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Bardez (North Goa)=23
+WS.GA.1.6,Siolim,WS.GA.1 North Goa,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Bardez (North Goa)=8
+WS.GA.1.7,Saligao,WS.GA.1 North Goa,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Bardez (North Goa)=8
+WS.GA.1.8,Calangute,WS.GA.1 North Goa,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Bardez (North Goa)=6
+WS.GA.1.9,Porvorim,WS.GA.1 North Goa,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Bardez (North Goa)=4
+WS.GA.1.A,Aldona,WS.GA.1 North Goa,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Bardez (North Goa)=13
+WS.GA.1.B,Panaji,WS.GA.1 North Goa,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Tiswadi (North Goa)=31
+WS.GA.1.C,Taleigao,WS.GA.1 North Goa,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Tiswadi (North Goa)=2
+WS.GA.1.D,Santa Cruz,WS.GA.1 North Goa,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+WS.GA.1.E,St. Andre,WS.GA.1 North Goa,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Tiswadi (North Goa)=13
+WS.GA.1.F,Cumbarjua,WS.GA.1 North Goa,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Tiswadi (North Goa)=12
+WS.GA.1.10,Maem,WS.GA.1 North Goa,assembly seat,>0,,,,,VILLAGE CHECK,WS.GA.1.3 Bicholim,WS.GA.1 North Goa,assembly seat WITH villages: where they belong decides (village check); AC: Bicholim (North Goa)=9; Tiswadi (North Goa)=4; Satari (North Goa)=1
+WS.GA.1.11,Sanquelim,WS.GA.1 North Goa,assembly seat,>0,,,,,VILLAGE CHECK,WS.GA.1.3 Bicholim,WS.GA.1 North Goa,assembly seat WITH villages: where they belong decides (village check); AC: Bicholim (North Goa)=21
+WS.GA.1.12,Poriem,WS.GA.1 North Goa,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Satari (North Goa)=43
+WS.GA.1.13,Valpoi,WS.GA.1 North Goa,assembly seat,>0,,,,,VILLAGE CHECK,WS.GA.2.13 Sanguem,WS.GA.3 Kushavati,assembly seat WITH villages: where they belong decides (village check); AC: Satari (North Goa)=48; Sanguem (Kushavati)=1; Bicholim (North Goa)=1
+WS.GA.1.14,Priol,WS.GA.1 North Goa,assembly seat,>0,,,,,VILLAGE CHECK,WS.GA.2.1 Ponda,WS.GA.2 South Goa,assembly seat WITH villages: where they belong decides (village check); AC: Ponda (South Goa)=11
+WS.GA.2.1,Ponda,WS.GA.2 South Goa,subdistrict+AC name,>0,Ponda,5614,South Goa,32,KEEP,,WS.GA.2 South Goa,
+WS.GA.2.2,Siroda,WS.GA.2 South Goa,assembly seat,>0,,,,,VILLAGE CHECK,WS.GA.2.1 Ponda,WS.GA.2 South Goa,assembly seat WITH villages: where they belong decides (village check); AC: Ponda (South Goa)=3
+WS.GA.2.3,Marcaim,WS.GA.2 South Goa,assembly seat,>0,,,,,VILLAGE CHECK,WS.GA.2.1 Ponda,WS.GA.2 South Goa,assembly seat WITH villages: where they belong decides (village check); AC: Ponda (South Goa)=7
+WS.GA.2.4,Mormugao,WS.GA.2 South Goa,subdistrict+AC name,>0,Mormugao,5615,South Goa,17,KEEP,,WS.GA.2 South Goa,
+WS.GA.2.5,Vasco Da Gama,WS.GA.2 South Goa,assembly seat,0,,,,,RETIRE-SEAT,WS.GA.2.4 Mormugao,WS.GA.2 South Goa,"AC's largest sub-district present in master: Mormugao (South Goa, 3 AC villages)"
+WS.GA.2.6,Dabolim,WS.GA.2 South Goa,assembly seat,0,,,,,RETIRE-SEAT,WS.GA.2.4 Mormugao,WS.GA.2 South Goa,"AC's largest sub-district present in master: Mormugao (South Goa, 5 AC villages)"
+WS.GA.2.7,Cortalim,WS.GA.2 South Goa,assembly seat,>0,,,,,VILLAGE CHECK,WS.GA.2.4 Mormugao,WS.GA.2 South Goa,assembly seat WITH villages: where they belong decides (village check); AC: Mormugao (South Goa)=9
+WS.GA.2.8,Nuvem,WS.GA.2 South Goa,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Salcete (South Goa)=10
+WS.GA.2.9,Curtorim,WS.GA.2 South Goa,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Salcete (South Goa)=3
+WS.GA.2.A,Fatorda,WS.GA.2 South Goa,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Salcete (South Goa)=1
+WS.GA.2.B,Margao,WS.GA.2 South Goa,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Salcete (South Goa)=26
+WS.GA.2.C,Benaulim,WS.GA.2 South Goa,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Salcete (South Goa)=13
+WS.GA.2.D,Navelim,WS.GA.2 South Goa,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Salcete (South Goa)=6
+WS.GA.2.E,Cuncolim,WS.GA.2 South Goa,assembly seat,>0,,,,,VILLAGE CHECK,WS.GA.2.10 Quepem,WS.GA.3 Kushavati,assembly seat WITH villages: where they belong decides (village check); AC: Salcete (South Goa)=22; Quepem (Kushavati)=5
+WS.GA.2.F,Velim,WS.GA.2 South Goa,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Salcete (South Goa)=9
+WS.GA.2.10,Quepem,WS.GA.2 South Goa,subdistrict+AC name,>0,Quepem,5617,Kushavati,42,MOVE,,WS.GA.3 Kushavati (NEW),
+WS.GA.2.11,Curchorem,WS.GA.2 South Goa,assembly seat,0,,,,,RETIRE-SEAT,WS.GA.2.10 Quepem,WS.GA.3 Kushavati,"AC's largest sub-district present in master: Quepem (Kushavati, 24 AC villages)"
+WS.GA.2.12,Sanvordem,WS.GA.2 South Goa,assembly seat,0,,,,,RETIRE-SEAT,WS.GA.2.13 Sanguem,WS.GA.3 Kushavati,"AC's largest sub-district present in master: Sanguem (Kushavati, 2 AC villages)"
+WS.GA.2.13,Sanguem,WS.GA.2 South Goa,subdistrict+AC name,>0,Sanguem,5618,Kushavati,37,MOVE,,WS.GA.3 Kushavati (NEW),
+WS.GA.2.14,Canacona,WS.GA.2 South Goa,subdistrict+AC name,>0,Canacona,5619,Kushavati,10,MOVE,,WS.GA.3 Kushavati (NEW),

@@ -1,0 +1,499 @@
+tehsil_id,tehsil,our_district,kind,villages_in_master,lgd_subdistrict,lgd_code,lgd_district,lgd_villages,verdict,target,target_district,note
+WS.MH.1.1,Akkalkuwa,WS.MH.1 Nandurbar,subdistrict+AC name,>0,Akkalkuwa,3950,Nandurbar,193,KEEP,,WS.MH.1 Nandurbar,
+WS.MH.1.2,Shahada,WS.MH.1 Nandurbar,"assembly seat, name = LGD sub-district",0,Shahade,3953,Nandurbar,181,KEEP (empty: villages in Phase E),,WS.MH.1 Nandurbar,LOOSE spelling match: Shahada ~ Shahade
+WS.MH.1.3,Nandurbar,WS.MH.1 Nandurbar,subdistrict+AC name,>0,Nandurbar,3954,Nandurbar,155,KEEP,,WS.MH.1 Nandurbar,
+WS.MH.1.4,Navapur,WS.MH.1 Nandurbar,neither,0,Nawapur,3955,Nandurbar,165,KEEP (empty: villages in Phase E),,WS.MH.1 Nandurbar,LOOSE spelling match: Navapur ~ Nawapur
+WS.MH.1.5,Sakri,WS.MH.1 Nandurbar,subdistrict+AC name,>0,Sakri,3958,Dhule,240,MOVE,,WS.MH.2 Dhule,
+WS.MH.1.6,Shirpur,WS.MH.1 Nandurbar,subdistrict+AC name,>0,Shirpur,3956,Dhule,139,MOVE,,WS.MH.2 Dhule,
+WS.MH.1.7,Dhule,WS.MH.1 Nandurbar,revenue subdistrict,>0,Dhule,3959,Dhule,170,MOVE,,WS.MH.2 Dhule,
+WS.MH.1.8,Sindkhede,WS.MH.1 Nandurbar,revenue subdistrict,>0,Sindkhede,3957,Dhule,143,MOVE,,WS.MH.2 Dhule,
+WS.MH.1.9,Akrani,WS.MH.1 Nandurbar,revenue subdistrict,>0,Akrani,3951,Nandurbar,167,KEEP,,WS.MH.1 Nandurbar,
+WS.MH.1.A,Nawapur,WS.MH.1 Nandurbar,subdistrict+AC name,>0,Nawapur,3955,Nandurbar,165,MERGE (twin),WS.MH.1.4,WS.MH.1 Nandurbar,
+WS.MH.1.B,Shahade,WS.MH.1 Nandurbar,revenue subdistrict,>0,Shahade,3953,Nandurbar,181,MERGE (twin),WS.MH.1.2,WS.MH.1 Nandurbar,
+WS.MH.1.C,Talode,WS.MH.1 Nandurbar,revenue subdistrict,>0,Talode,3952,Nandurbar,94,KEEP,,WS.MH.1 Nandurbar,
+WS.MH.2.1,Dhule Rural,WS.MH.2 Dhule,"assembly seat, name = LGD sub-district",0,Dhule,3959,Dhule,170,MERGE (twin),WS.MH.1.7,WS.MH.2 Dhule,admin-suffix match: Dhule Rural = Dhule
+WS.MH.2.2,Dhule City,WS.MH.2 Dhule,assembly seat,0,,,,,RETIRE-SEAT,WS.MH.1.7 Dhule,WS.MH.2 Dhule,"AC's largest sub-district present in master: Dhule (Dhule, 19 AC villages)"
+WS.MH.2.3,Sindkheda,WS.MH.2 Dhule,subdistrict+AC name,0,Sindkhede,3957,Dhule,143,MERGE (twin),WS.MH.1.8,WS.MH.2 Dhule,LOOSE spelling match: Sindkheda ~ Sindkhede
+WS.MH.2.4,Malegaon Central,WS.MH.2 Dhule,assembly seat,0,,,,,RETIRE-SEAT,WS.MH.14.9 Malegaon,WS.MH.15 Nashik,"AC's largest sub-district present in master: Malegaon (Nashik, 80 AC villages)"
+WS.MH.2.5,Malegaon Outer,WS.MH.2 Dhule,assembly seat,0,,,,,RETIRE-SEAT,WS.MH.14.9 Malegaon,WS.MH.15 Nashik,"AC's largest sub-district present in master: Malegaon (Nashik, 92 AC villages)"
+WS.MH.2.6,Baglan,WS.MH.2 Dhule,subdistrict+AC name,>0,Baglan,4145,Nashik,172,MOVE,,WS.MH.15 Nashik,
+WS.MH.3.1,Jalgaon City,WS.MH.3 Jalgaon,assembly seat,0,,,,,RETIRE-SEAT,WS.MH.3.2 Jalgaon,WS.MH.3 Jalgaon,"AC's largest sub-district present in master: Jalgaon (Jalgaon, 25 AC villages)"
+WS.MH.3.2,Jalgaon Rural,WS.MH.3 Jalgaon,"assembly seat, name = LGD sub-district",0,Jalgaon,3966,Jalgaon,100,KEEP (empty: villages in Phase E),,WS.MH.3 Jalgaon,admin-suffix match: Jalgaon Rural = Jalgaon
+WS.MH.3.3,Amalner,WS.MH.3 Jalgaon,subdistrict+AC name,>0,Amalner,3969,Jalgaon,158,KEEP,,WS.MH.3 Jalgaon,
+WS.MH.3.4,Erandol,WS.MH.3 Jalgaon,subdistrict+AC name,>0,Erandol,3967,Jalgaon,68,KEEP,,WS.MH.3 Jalgaon,
+WS.MH.3.5,Chalisgaon,WS.MH.3 Jalgaon,subdistrict+AC name,>0,Chalisgaon,3972,Jalgaon,151,KEEP,,WS.MH.3 Jalgaon,
+WS.MH.3.6,Pachora,WS.MH.3 Jalgaon,subdistrict+AC name,>0,Pachora,3973,Jalgaon,129,KEEP,,WS.MH.3 Jalgaon,
+WS.MH.4.1,Chopda,WS.MH.4 Raver,subdistrict+AC name,>0,Chopda,3960,Jalgaon,119,MOVE,,WS.MH.3 Jalgaon,
+WS.MH.4.2,Raver,WS.MH.4 Raver,subdistrict+AC name,>0,Raver,3962,Jalgaon,121,MOVE,,WS.MH.3 Jalgaon,
+WS.MH.4.3,Bhusawal,WS.MH.4 Raver,subdistrict+AC name,>0,Bhusawal,3965,Jalgaon,60,MOVE,,WS.MH.3 Jalgaon,
+WS.MH.4.4,Jamner,WS.MH.4 Raver,subdistrict+AC name,>0,Jamner,3974,Jalgaon,162,MOVE,,WS.MH.3 Jalgaon,
+WS.MH.4.5,Muktainagar,WS.MH.4 Raver,subdistrict+AC name,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+WS.MH.4.6,Malkapur,WS.MH.4 Raver,subdistrict+AC name,>0,Malkapur,3979,Buldhana,78,MOVE,,WS.MH.5 Buldhana,
+WS.MH.4.7,Bhadgaon,WS.MH.4 Raver,subdistrict+AC name,>0,Bhadgaon,3971,Jalgaon,71,MOVE,,WS.MH.3 Jalgaon,
+WS.MH.4.8,Bodvad,WS.MH.4 Raver,revenue subdistrict,>0,Bodvad,3964,Jalgaon,53,MOVE,,WS.MH.3 Jalgaon,
+WS.MH.4.9,Dharangaon,WS.MH.4 Raver,revenue subdistrict,>0,Dharangaon,3968,Jalgaon,90,MOVE,,WS.MH.3 Jalgaon,
+WS.MH.4.A,Jalgaon,WS.MH.4 Raver,subdistrict+AC name,>0,Jalgaon,3966,Jalgaon,100,MERGE (twin),WS.MH.3.2,WS.MH.3 Jalgaon,
+WS.MH.4.B,Parola,WS.MH.4 Raver,revenue subdistrict,>0,Parola,3970,Jalgaon,116,MOVE,,WS.MH.3 Jalgaon,
+WS.MH.4.C,Yawal,WS.MH.4 Raver,revenue subdistrict,>0,Yawal,3961,Jalgaon,87,MOVE,,WS.MH.3 Jalgaon,
+WS.MH.5.1,Buldhana,WS.MH.5 Buldhana,subdistrict+AC name,0,Buldana,3984,Buldhana,103,KEEP (empty: villages in Phase E),,WS.MH.5 Buldhana,LOOSE spelling match: Buldhana ~ Buldana
+WS.MH.5.2,Chikhali,WS.MH.5 Buldhana,subdistrict+AC name,0,Chikhli,3983,Buldhana,159,KEEP (empty: villages in Phase E),,WS.MH.5 Buldhana,LOOSE spelling match: Chikhali ~ Chikhli
+WS.MH.5.3,Sindkhed Raja,WS.MH.5 Buldhana,subdistrict+AC name,>0,Sindkhed Raja,3986,Buldhana,117,KEEP,,WS.MH.5 Buldhana,
+WS.MH.5.4,Mehkar,WS.MH.5 Buldhana,subdistrict+AC name,>0,Mehkar,3982,Buldhana,170,KEEP,,WS.MH.5 Buldhana,
+WS.MH.5.5,Khamgaon,WS.MH.5 Buldhana,subdistrict+AC name,>0,Khamgaon,3981,Buldhana,154,KEEP,,WS.MH.5 Buldhana,
+WS.MH.5.6,Jalgaon Jamod,WS.MH.5 Buldhana,neither,0,Jalgaon (Jamod),3975,Buldhana,122,KEEP (empty: villages in Phase E),,WS.MH.5 Buldhana,
+WS.MH.5.7,Buldana,WS.MH.5 Buldhana,subdistrict+AC name,>0,Buldana,3984,Buldhana,103,MERGE (twin),WS.MH.5.1,WS.MH.5 Buldhana,
+WS.MH.5.8,Chikhli,WS.MH.5 Buldhana,subdistrict+AC name,>0,Chikhli,3983,Buldhana,159,MERGE (twin),WS.MH.5.2,WS.MH.5 Buldhana,
+WS.MH.5.9,Deolgaon Raja,WS.MH.5 Buldhana,revenue subdistrict,>0,Deolgaon Raja,3985,Buldhana,67,KEEP,,WS.MH.5 Buldhana,
+WS.MH.5.A,Jalgaon,WS.MH.5 Buldhana,subdistrict+AC name,>0,Jalgaon,3966,Jalgaon,100,MERGE (twin),WS.MH.3.2,WS.MH.3 Jalgaon,
+WS.MH.5.B,Lonar,WS.MH.5 Buldhana,revenue subdistrict,>0,Lonar,3987,Buldhana,93,KEEP,,WS.MH.5 Buldhana,
+WS.MH.5.C,Motala,WS.MH.5 Buldhana,revenue subdistrict,>0,Motala,3980,Buldhana,124,KEEP,,WS.MH.5 Buldhana,
+WS.MH.5.D,Nandura,WS.MH.5 Buldhana,revenue subdistrict,>0,Nandura,3978,Buldhana,113,KEEP,,WS.MH.5 Buldhana,
+WS.MH.5.E,Sangrampur,WS.MH.5 Buldhana,revenue subdistrict,>0,Sangrampur,3976,Buldhana,109,KEEP,,WS.MH.5 Buldhana,
+WS.MH.5.F,Shegaon,WS.MH.5 Buldhana,subdistrict+AC name,>0,Shegaon,3977,Buldhana,80,KEEP,,WS.MH.5 Buldhana,
+WS.MH.6.1,Akot,WS.MH.6 Akola,subdistrict+AC name,>0,Akot,3989,Akola,192,KEEP,,WS.MH.6 Akola,
+WS.MH.6.2,Balapur,WS.MH.6 Akola,subdistrict+AC name,>0,Balapur,3990,Akola,113,KEEP,,WS.MH.6 Akola,
+WS.MH.6.3,Akola West,WS.MH.6 Akola,assembly seat,0,,,,,RETIRE-SEAT,WS.MH.6.7 Akola,WS.MH.6 Akola,"AC's largest sub-district present in master: Akola (Akola, 16 AC villages)"
+WS.MH.6.4,Akola East,WS.MH.6 Akola,assembly seat,0,,,,,RETIRE-SEAT,WS.MH.6.7 Akola,WS.MH.6 Akola,"AC's largest sub-district present in master: Akola (Akola, 137 AC villages)"
+WS.MH.6.5,Murtizapur,WS.MH.6 Akola,subdistrict+AC name,0,Murtijapur,3992,Akola,166,KEEP (empty: villages in Phase E),,WS.MH.6 Akola,LOOSE spelling match: Murtizapur ~ Murtijapur
+WS.MH.6.6,Risod,WS.MH.6 Akola,subdistrict+AC name,>0,Risod,4000,Washim,105,MOVE,,WS.MH.38 Washim (NEW),
+WS.MH.6.7,Akola,WS.MH.6 Akola,revenue subdistrict,>0,Akola,3991,Akola,203,KEEP,,WS.MH.6 Akola,
+WS.MH.6.8,Barshitakli,WS.MH.6 Akola,revenue subdistrict,>0,Barshitakli,3994,Akola,163,KEEP,,WS.MH.6 Akola,
+WS.MH.6.9,Murtijapur,WS.MH.6 Akola,subdistrict+AC name,>0,Murtijapur,3992,Akola,166,MERGE (twin),WS.MH.6.5,WS.MH.6 Akola,
+WS.MH.6.A,Patur,WS.MH.6 Akola,subdistrict+AC name,>0,Patur,3993,Akola,100,KEEP,,WS.MH.6 Akola,
+WS.MH.6.B,Telhara,WS.MH.6 Akola,revenue subdistrict,>0,Telhara,3988,Akola,109,KEEP,,WS.MH.6 Akola,
+WS.MH.6.C,Western Suburbs,WS.MH.6 Akola,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+WS.MH.6.D,Eastern Suburbs,WS.MH.6 Akola,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+WS.MH.6.E,Harbour Suburbs,WS.MH.6 Akola,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+WS.MH.7.1,Badnera,WS.MH.7 Amravati,assembly seat,0,,,,,RETIRE-SEAT,WS.MH.7.8 Bhatkuli,WS.MH.7 Amravati,"AC's largest sub-district present in master: Bhatkuli (Amravati, 91 AC villages)"
+WS.MH.7.2,Amravati,WS.MH.7 Amravati,subdistrict+AC name,>0,Amravati,4009,Amravati,159,KEEP,,WS.MH.7 Amravati,
+WS.MH.7.3,Teosa,WS.MH.7 Amravati,assembly seat,>0,,,,,VILLAGE CHECK,WS.MH.7.2 Amravati,WS.MH.7 Amravati,assembly seat WITH villages: where they belong decides (village check); AC: Tiosa (Amravati)=116; Amravati (Amravati)=92; Bhatkuli (Amravati)=68
+WS.MH.7.4,Daryapur,WS.MH.7 Amravati,subdistrict+AC name,>0,Daryapur,4011,Amravati,156,KEEP,,WS.MH.7 Amravati,
+WS.MH.7.5,Melghat,WS.MH.7 Amravati,assembly seat,0,,,,,RETIRE-SEAT,WS.MH.7.B Chikhaldara,WS.MH.7 Amravati,"AC's largest sub-district present in master: Chikhaldara (Amravati, 173 AC villages)"
+WS.MH.7.6,Achalpur,WS.MH.7 Amravati,subdistrict+AC name,>0,Achalpur,4004,Amravati,186,KEEP,,WS.MH.7 Amravati,
+WS.MH.7.7,Anjangaon Surji,WS.MH.7 Amravati,revenue subdistrict,>0,Anjangaon Surji,4003,Amravati,128,KEEP,,WS.MH.7 Amravati,
+WS.MH.7.8,Bhatkuli,WS.MH.7 Amravati,revenue subdistrict,>0,Bhatkuli,4010,Amravati,142,KEEP,,WS.MH.7 Amravati,
+WS.MH.7.9,Chandur Railway,WS.MH.7 Amravati,revenue subdistrict,>0,Chandur Railway,4013,Amravati,94,KEEP,,WS.MH.7 Amravati,
+WS.MH.7.A,Chandurbazar,WS.MH.7 Amravati,revenue subdistrict,>0,Chandurbazar,4005,Amravati,171,KEEP,,WS.MH.7 Amravati,
+WS.MH.7.B,Chikhaldara,WS.MH.7 Amravati,revenue subdistrict,>0,Chikhaldara,4002,Amravati,161,KEEP,,WS.MH.7 Amravati,
+WS.MH.7.C,Dharni,WS.MH.7 Amravati,revenue subdistrict,>0,Dharni,4001,Amravati,152,KEEP,,WS.MH.7 Amravati,
+WS.MH.7.D,Nandgaon Khandeshwar,WS.MH.7 Amravati,revenue subdistrict,>0,Nandgaon-Khandeshwar,4012,Amravati,161,KEEP,,WS.MH.7 Amravati,
+WS.MH.7.E,Warud,WS.MH.7 Amravati,revenue subdistrict,>0,Warud,4007,Amravati,142,KEEP,,WS.MH.7 Amravati,
+WS.MH.8.1,Dhamangaon Railway,WS.MH.8 Wardha,subdistrict+AC name,>0,Dhamangaon Railway,4014,Amravati,115,MOVE,,WS.MH.7 Amravati,
+WS.MH.8.2,Morshi,WS.MH.8 Wardha,subdistrict+AC name,>0,Morshi,4006,Amravati,161,MOVE,,WS.MH.7 Amravati,
+WS.MH.8.3,Arvi,WS.MH.8 Wardha,subdistrict+AC name,>0,Arvi,4017,Wardha,238,KEEP,,WS.MH.8 Wardha,
+WS.MH.8.4,Deoli-Pulgaon,WS.MH.8 Wardha,neither,0,,,,,HAND CHECK,,,no LGD sub-district by name
+WS.MH.8.5,Hinganghat,WS.MH.8 Wardha,subdistrict+AC name,>0,Hinganghat,4021,Wardha,188,KEEP,,WS.MH.8 Wardha,
+WS.MH.8.6,Wardha,WS.MH.8 Wardha,subdistrict+AC name,>0,Wardha,4019,Wardha,156,KEEP,,WS.MH.8 Wardha,
+WS.MH.8.7,Deoli,WS.MH.8 Wardha,subdistrict+AC name,>0,Deoli,4020,Wardha,150,KEEP,,WS.MH.8 Wardha,
+WS.MH.8.8,Samudrapur,WS.MH.8 Wardha,revenue subdistrict,>0,Samudrapur,4022,Wardha,222,KEEP,,WS.MH.8 Wardha,
+WS.MH.8.9,Seloo,WS.MH.8 Wardha,revenue subdistrict,>0,Seloo,4018,Wardha,175,KEEP,,WS.MH.8 Wardha,
+WS.MH.9.1,Katol,WS.MH.9 Ramtek,subdistrict+AC name,>0,Katol,4024,Nagpur,189,MOVE,,WS.MH.A Nagpur,
+WS.MH.9.2,Savner,WS.MH.9 Ramtek,subdistrict+AC name,>0,Savner,4026,Nagpur,136,MOVE,,WS.MH.A Nagpur,
+WS.MH.9.3,Hingna,WS.MH.9 Ramtek,subdistrict+AC name,0,Hingna,4033,Nagpur,156,MOVE (empty: villages in Phase E),,WS.MH.A Nagpur,
+WS.MH.9.4,Umred,WS.MH.9 Ramtek,subdistrict+AC name,>0,Umred,4034,Nagpur,192,MOVE,,WS.MH.A Nagpur,
+WS.MH.9.5,Kamthi,WS.MH.9 Ramtek,assembly seat,0,,,,,RETIRE-SEAT,WS.MH.9.A Kamptee,WS.MH.A Nagpur,"AC's largest sub-district present in master: Kamptee (Nagpur, 145 AC villages)"
+WS.MH.9.6,Ramtek,WS.MH.9 Ramtek,subdistrict+AC name,>0,Ramtek,4028,Nagpur,164,MOVE,,WS.MH.A Nagpur,
+WS.MH.9.7,Bhiwapur,WS.MH.9 Ramtek,revenue subdistrict,>0,Bhiwapur,4036,Nagpur,149,MOVE,,WS.MH.A Nagpur,
+WS.MH.9.8,Hingha,WS.MH.9 Ramtek,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+WS.MH.9.9,Kalameshwar,WS.MH.9 Ramtek,revenue subdistrict,>0,Kalameshwar,4025,Nagpur,108,MOVE,,WS.MH.A Nagpur,
+WS.MH.9.A,Kamptee,WS.MH.9 Ramtek,revenue subdistrict,>0,Kamptee,4030,Nagpur,77,MOVE,,WS.MH.A Nagpur,
+WS.MH.9.B,Kuhi,WS.MH.9 Ramtek,revenue subdistrict,>0,Kuhi,4035,Nagpur,202,MOVE,,WS.MH.A Nagpur,
+WS.MH.9.C,Mauda,WS.MH.9 Ramtek,revenue subdistrict,>0,Mauda,4029,Nagpur,126,MOVE,,WS.MH.A Nagpur,
+WS.MH.9.D,Nagpur,WS.MH.9 Ramtek,revenue subdistrict,>0,,,,,VILLAGE CHECK,,,"AMBIGUOUS: Nagpur (Rural) (Nagpur, 161 villages) / Nagpur (Urban) (Nagpur, 54 villages)"
+WS.MH.9.E,Narkhed,WS.MH.9 Ramtek,revenue subdistrict,>0,Narkhed,4023,Nagpur,155,MOVE,,WS.MH.A Nagpur,
+WS.MH.9.F,Parseoni,WS.MH.9 Ramtek,revenue subdistrict,>0,Parseoni,4027,Nagpur,122,MOVE,,WS.MH.A Nagpur,
+WS.MH.A.1,Nagpur South West,WS.MH.A Nagpur,assembly seat,0,,,,,RETIRE-SEAT (target needs hand check),,,Nagpur (Urban) (Nagpur)=24; Nagpur (Rural) (Nagpur)=7
+WS.MH.A.2,Nagpur South,WS.MH.A Nagpur,assembly seat,0,,,,,RETIRE-SEAT (target needs hand check),,,Nagpur (Urban) (Nagpur)=14; Nagpur (Rural) (Nagpur)=7
+WS.MH.A.3,Nagpur East,WS.MH.A Nagpur,assembly seat,0,,,,,RETIRE-SEAT (target needs hand check),,,Nagpur (Urban) (Nagpur)=14; Nagpur (Rural) (Nagpur)=7
+WS.MH.A.4,Nagpur Central,WS.MH.A Nagpur,assembly seat,0,,,,,RETIRE-SEAT (target needs hand check),,,Nagpur (Urban) (Nagpur)=8; Nagpur (Rural) (Nagpur)=6
+WS.MH.A.5,Nagpur West,WS.MH.A Nagpur,assembly seat,0,,,,,RETIRE-SEAT (target needs hand check),,,Nagpur (Urban) (Nagpur)=16; Nagpur (Rural) (Nagpur)=5
+WS.MH.A.6,Nagpur North,WS.MH.A Nagpur,assembly seat,0,,,,,RETIRE-SEAT (target needs hand check),,,Nagpur (Urban) (Nagpur)=16; Nagpur (Rural) (Nagpur)=8
+WS.MH.B.1,Tumsar,WS.MH.B Bhandara-Gondiya,subdistrict+AC name,>0,Tumsar,4037,Bhandara,151,MOVE,,WS.MH.31 Bhandara (NEW),
+WS.MH.B.2,Bhandara,WS.MH.B Bhandara-Gondiya,subdistrict+AC name,>0,Bhandara,4039,Bhandara,188,MOVE,,WS.MH.31 Bhandara (NEW),
+WS.MH.B.3,Sakoli,WS.MH.B Bhandara-Gondiya,subdistrict+AC name,>0,Sakoli,4040,Bhandara,96,MOVE,,WS.MH.31 Bhandara (NEW),
+WS.MH.B.4,Arjuni-Morgaon,WS.MH.B Bhandara-Gondiya,subdistrict+AC name,0,Arjuni Morgaon,4050,Gondia,153,MOVE (empty: villages in Phase E),,WS.MH.33 Gondia (NEW),
+WS.MH.B.5,Tirora,WS.MH.B Bhandara-Gondiya,subdistrict+AC name,>0,Tirora,4044,Gondia,125,MOVE,,WS.MH.33 Gondia (NEW),
+WS.MH.B.6,Gondiya,WS.MH.B Bhandara-Gondiya,subdistrict+AC name,>0,Gondiya,4046,Gondia,149,MOVE,,WS.MH.33 Gondia (NEW),
+WS.MH.B.7,Lakhandur,WS.MH.B Bhandara-Gondiya,revenue subdistrict,>0,Lakhandur,4043,Bhandara,89,MOVE,,WS.MH.31 Bhandara (NEW),
+WS.MH.B.8,Lakhani,WS.MH.B Bhandara-Gondiya,revenue subdistrict,>0,Lakhani,4041,Bhandara,104,MOVE,,WS.MH.31 Bhandara (NEW),
+WS.MH.B.9,Mohadi,WS.MH.B Bhandara-Gondiya,revenue subdistrict,>0,Mohadi,4038,Bhandara,108,MOVE,,WS.MH.31 Bhandara (NEW),
+WS.MH.B.A,Pauni,WS.MH.B Bhandara-Gondiya,revenue subdistrict,>0,Pauni,4042,Bhandara,162,MOVE,,WS.MH.31 Bhandara (NEW),
+WS.MH.B.B,Arjuni Morgaon,WS.MH.B Bhandara-Gondiya,subdistrict+AC name,>0,Arjuni Morgaon,4050,Gondia,153,MERGE (twin),WS.MH.B.4,WS.MH.33 Gondia (NEW),
+WS.MH.B.C,Deori,WS.MH.B Bhandara-Gondiya,revenue subdistrict,>0,Deori,4051,Gondia,135,MOVE,,WS.MH.33 Gondia (NEW),
+WS.MH.B.D,Sadak Arjuni,WS.MH.B Bhandara-Gondiya,revenue subdistrict,>0,Sadak-Arjuni,4049,Gondia,108,MOVE,,WS.MH.33 Gondia (NEW),
+WS.MH.B.E,Salekasa,WS.MH.B Bhandara-Gondiya,revenue subdistrict,>0,Salekasa,4048,Gondia,92,MOVE,,WS.MH.33 Gondia (NEW),
+WS.MH.C.1,Amgaon,WS.MH.C Gadchiroli-Chimur,subdistrict+AC name,>0,Amgaon,4047,Gondia,83,MOVE,,WS.MH.33 Gondia (NEW),
+WS.MH.C.2,Armori,WS.MH.C Gadchiroli-Chimur,subdistrict+AC name,>0,Armori,4053,Gadchiroli,103,MOVE,,WS.MH.32 Gadchiroli (NEW),
+WS.MH.C.3,Gadchiroli,WS.MH.C Gadchiroli-Chimur,subdistrict+AC name,>0,Gadchiroli,4057,Gadchiroli,128,MOVE,,WS.MH.32 Gadchiroli (NEW),
+WS.MH.C.4,Aheri,WS.MH.C Gadchiroli-Chimur,subdistrict+AC name,>0,Aheri,4062,Gadchiroli,182,MOVE,,WS.MH.32 Gadchiroli (NEW),
+WS.MH.C.5,Bramhapuri,WS.MH.C Gadchiroli-Chimur,subdistrict+AC name,0,,,,,HAND CHECK,,,no LGD sub-district by name
+WS.MH.C.6,Chimur,WS.MH.C Gadchiroli-Chimur,subdistrict+AC name,>0,Chimur,4065,Chandrapur,259,MOVE,,WS.MH.D Chandrapur,
+WS.MH.C.7,Bhamragad,WS.MH.C Gadchiroli-Chimur,revenue subdistrict,>0,Bhamragad,4061,Gadchiroli,128,MOVE,,WS.MH.32 Gadchiroli (NEW),
+WS.MH.C.8,Chamorshi,WS.MH.C Gadchiroli-Chimur,revenue subdistrict,>0,Chamorshi,4058,Gadchiroli,204,MOVE,,WS.MH.32 Gadchiroli (NEW),
+WS.MH.C.9,Desaiganj,WS.MH.C Gadchiroli-Chimur,revenue subdistrict,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+WS.MH.C.A,Dhanora,WS.MH.C Gadchiroli-Chimur,revenue subdistrict,>0,Dhanora,4056,Gadchiroli,228,MOVE,,WS.MH.32 Gadchiroli (NEW),
+WS.MH.C.B,Etapalli,WS.MH.C Gadchiroli-Chimur,revenue subdistrict,>0,Etapalli,4060,Gadchiroli,196,MOVE,,WS.MH.32 Gadchiroli (NEW),
+WS.MH.C.C,Korchi,WS.MH.C Gadchiroli-Chimur,revenue subdistrict,>0,Korchi,4055,Gadchiroli,133,MOVE,,WS.MH.32 Gadchiroli (NEW),
+WS.MH.C.D,Kurkheda,WS.MH.C Gadchiroli-Chimur,revenue subdistrict,>0,Kurkheda,4054,Gadchiroli,128,MOVE,,WS.MH.32 Gadchiroli (NEW),
+WS.MH.C.E,Mulchera,WS.MH.C Gadchiroli-Chimur,revenue subdistrict,>0,Mulchera,4059,Gadchiroli,68,MOVE,,WS.MH.32 Gadchiroli (NEW),
+WS.MH.C.F,Sironcha,WS.MH.C Gadchiroli-Chimur,revenue subdistrict,>0,Sironcha,4063,Gadchiroli,145,MOVE,,WS.MH.32 Gadchiroli (NEW),
+WS.MH.D.1,Rajura,WS.MH.D Chandrapur,subdistrict+AC name,>0,Rajura,4077,Chandrapur,111,KEEP,,WS.MH.D Chandrapur,
+WS.MH.D.2,Chandrapur,WS.MH.D Chandrapur,subdistrict+AC name,>0,Chandrapur,4071,Chandrapur,102,KEEP,,WS.MH.D Chandrapur,
+WS.MH.D.3,Ballarpur,WS.MH.D Chandrapur,subdistrict+AC name,>0,Ballarpur,4074,Chandrapur,35,KEEP,,WS.MH.D Chandrapur,
+WS.MH.D.4,Warora,WS.MH.D Chandrapur,subdistrict+AC name,>0,Warora,4064,Chandrapur,187,KEEP,,WS.MH.D Chandrapur,
+WS.MH.D.5,Wani,WS.MH.D Chandrapur,subdistrict+AC name,>0,Wani,4094,Yavatmal,167,MOVE,,WS.MH.39 Yavatmal (NEW),
+WS.MH.D.6,Arni,WS.MH.D Chandrapur,subdistrict+AC name,>0,Arni,4088,Yavatmal,111,MOVE,,WS.MH.39 Yavatmal (NEW),
+WS.MH.D.7,Bhadravati,WS.MH.D Chandrapur,revenue subdistrict,>0,Bhadravati,4070,Chandrapur,162,KEEP,,WS.MH.D Chandrapur,
+WS.MH.D.8,Brahmapuri,WS.MH.D Chandrapur,subdistrict+AC name,>0,Brahmapuri,4067,Chandrapur,140,KEEP,,WS.MH.D Chandrapur,
+WS.MH.D.9,Gondpipri,WS.MH.D Chandrapur,revenue subdistrict,>0,Gondpipri,4078,Chandrapur,98,KEEP,,WS.MH.D Chandrapur,
+WS.MH.D.A,Jiwati,WS.MH.D Chandrapur,revenue subdistrict,>0,Jiwati,4076,Chandrapur,83,KEEP,,WS.MH.D Chandrapur,
+WS.MH.D.B,Korpana,WS.MH.D Chandrapur,revenue subdistrict,>0,Korpana,4075,Chandrapur,113,KEEP,,WS.MH.D Chandrapur,
+WS.MH.D.C,Mul,WS.MH.D Chandrapur,revenue subdistrict,>0,Mul,4072,Chandrapur,113,KEEP,,WS.MH.D Chandrapur,
+WS.MH.D.D,Nagbhir,WS.MH.D Chandrapur,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+WS.MH.D.E,Pombhurna,WS.MH.D Chandrapur,revenue subdistrict,>0,Pombhurna,4073,Chandrapur,71,KEEP,,WS.MH.D Chandrapur,
+WS.MH.D.F,Sawali,WS.MH.D Chandrapur,revenue subdistrict,>0,Sawali,4068,Chandrapur,111,KEEP,,WS.MH.D Chandrapur,
+WS.MH.D.10,Sindewahi,WS.MH.D Chandrapur,revenue subdistrict,>0,Sindewahi,4069,Chandrapur,115,KEEP,,WS.MH.D Chandrapur,
+WS.MH.E.1,Washim,WS.MH.E Yavatmal-Washim,subdistrict+AC name,>0,Washim,3999,Washim,133,MOVE,,WS.MH.38 Washim (NEW),
+WS.MH.E.2,Karanja,WS.MH.E Yavatmal-Washim,subdistrict+AC name,>0,Karanja,3997,Washim,168,MOVE,,WS.MH.38 Washim (NEW),
+WS.MH.E.3,Ralegaon,WS.MH.E Yavatmal-Washim,subdistrict+AC name,>0,Ralegaon,4091,Yavatmal,135,MOVE,,WS.MH.39 Yavatmal (NEW),
+WS.MH.E.4,Yavatmal,WS.MH.E Yavatmal-Washim,subdistrict+AC name,>0,Yavatmal,4082,Yavatmal,138,MOVE,,WS.MH.39 Yavatmal (NEW),
+WS.MH.E.5,Digras,WS.MH.E Yavatmal-Washim,subdistrict+AC name,>0,Digras,4084,Yavatmal,83,MOVE,,WS.MH.39 Yavatmal (NEW),
+WS.MH.E.6,Pusad,WS.MH.E Yavatmal-Washim,subdistrict+AC name,>0,Pusad,4085,Yavatmal,188,MOVE,,WS.MH.39 Yavatmal (NEW),
+WS.MH.E.7,Malegaon,WS.MH.E Yavatmal-Washim,revenue subdistrict,>0,Malegaon,3995,Washim,127,MOVE,,WS.MH.38 Washim (NEW),
+WS.MH.E.8,Mangrulpir,WS.MH.E Yavatmal-Washim,revenue subdistrict,>0,Mangrulpir,3996,Washim,138,MOVE,,WS.MH.38 Washim (NEW),
+WS.MH.E.9,Manora,WS.MH.E Yavatmal-Washim,revenue subdistrict,>0,Manora,3998,Washim,138,MOVE,,WS.MH.38 Washim (NEW),
+WS.MH.E.A,Babulgaon,WS.MH.E Yavatmal-Washim,revenue subdistrict,>0,Babulgaon,4080,Yavatmal,142,MOVE,,WS.MH.39 Yavatmal (NEW),
+WS.MH.E.B,Darwha,WS.MH.E Yavatmal-Washim,revenue subdistrict,>0,Darwha,4083,Yavatmal,150,MOVE,,WS.MH.39 Yavatmal (NEW),
+WS.MH.E.C,Ghatanji,WS.MH.E Yavatmal-Washim,revenue subdistrict,>0,Ghatanji,4089,Yavatmal,127,MOVE,,WS.MH.39 Yavatmal (NEW),
+WS.MH.E.D,Kalamb,WS.MH.E Yavatmal-Washim,revenue subdistrict,>0,Kalamb,4081,Yavatmal,142,MOVE,,WS.MH.39 Yavatmal (NEW),
+WS.MH.E.E,Kelapur,WS.MH.E Yavatmal-Washim,revenue subdistrict,>0,Kelapur,4090,Yavatmal,133,MOVE,,WS.MH.39 Yavatmal (NEW),
+WS.MH.E.F,Mahagaon,WS.MH.E Yavatmal-Washim,revenue subdistrict,>0,Mahagaon,4087,Yavatmal,116,MOVE,,WS.MH.39 Yavatmal (NEW),
+WS.MH.E.10,Maregaon,WS.MH.E Yavatmal-Washim,revenue subdistrict,>0,Maregaon,4092,Yavatmal,109,MOVE,,WS.MH.39 Yavatmal (NEW),
+WS.MH.E.11,Ner,WS.MH.E Yavatmal-Washim,revenue subdistrict,>0,Ner,4079,Yavatmal,122,MOVE,,WS.MH.39 Yavatmal (NEW),
+WS.MH.E.12,Zari Jamani,WS.MH.E Yavatmal-Washim,revenue subdistrict,>0,Zari-Jamani,4093,Yavatmal,118,MOVE,,WS.MH.39 Yavatmal (NEW),
+WS.MH.F.1,Umarkhed,WS.MH.F Hingoli,subdistrict+AC name,>0,Umarkhed,4086,Yavatmal,141,MOVE,,WS.MH.39 Yavatmal (NEW),
+WS.MH.F.2,Kinwat,WS.MH.F Hingoli,subdistrict+AC name,>0,Kinwat,4096,Nanded,181,MOVE,,WS.MH.10 Nanded,
+WS.MH.F.3,Hadgaon,WS.MH.F Hingoli,subdistrict+AC name,>0,Hadgaon,4098,Nanded,144,MOVE,,WS.MH.10 Nanded,
+WS.MH.F.4,Basmath,WS.MH.F Hingoli,"assembly seat, name = LGD sub-district",>0,Vasmath,4115,Hingoli,151,KEEP,,WS.MH.F Hingoli,LOOSE spelling match: Basmath ~ Vasmath
+WS.MH.F.5,Kalamnuri,WS.MH.F Hingoli,subdistrict+AC name,>0,Kalamnuri,4114,Hingoli,148,KEEP,,WS.MH.F Hingoli,
+WS.MH.F.6,Hingoli,WS.MH.F Hingoli,subdistrict+AC name,>0,Hingoli,4112,Hingoli,149,KEEP,,WS.MH.F Hingoli,
+WS.MH.F.7,Aundha,WS.MH.F Hingoli,revenue subdistrict,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+WS.MH.F.8,Sengaon,WS.MH.F Hingoli,revenue subdistrict,>0,Sengaon,4111,Hingoli,131,KEEP,,WS.MH.F Hingoli,
+WS.MH.10.1,Bhokar,WS.MH.10 Nanded,subdistrict+AC name,>0,Bhokar,4102,Nanded,87,KEEP,,WS.MH.10 Nanded,
+WS.MH.10.2,Nanded North,WS.MH.10 Nanded,assembly seat,0,,,,,RETIRE-SEAT,WS.MH.10.E Nanded,WS.MH.10 Nanded,"AC's largest sub-district present in master: Nanded (Nanded, 64 AC villages)"
+WS.MH.10.3,Nanded South,WS.MH.10 Nanded,assembly seat,0,,,,,RETIRE-SEAT,WS.MH.10.E Nanded,WS.MH.10 Nanded,"AC's largest sub-district present in master: Nanded (Nanded, 61 AC villages)"
+WS.MH.10.4,Naigaon,WS.MH.10 Nanded,subdistrict+AC name,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+WS.MH.10.5,Deglur,WS.MH.10 Nanded,subdistrict+AC name,>0,Deglur,4110,Nanded,111,KEEP,,WS.MH.10 Nanded,
+WS.MH.10.6,Mukhed,WS.MH.10 Nanded,subdistrict+AC name,>0,Mukhed,4109,Nanded,135,KEEP,,WS.MH.10 Nanded,
+WS.MH.10.7,Ardhapur,WS.MH.10 Nanded,revenue subdistrict,>0,Ardhapur,4099,Nanded,68,KEEP,,WS.MH.10 Nanded,
+WS.MH.10.8,Biloli,WS.MH.10 Nanded,revenue subdistrict,>0,Biloli,4105,Nanded,92,KEEP,,WS.MH.10 Nanded,
+WS.MH.10.9,Dharmabad,WS.MH.10 Nanded,revenue subdistrict,>0,Dharmabad,4104,Nanded,56,KEEP,,WS.MH.10 Nanded,
+WS.MH.10.A,Himayatnagar,WS.MH.10 Nanded,revenue subdistrict,>0,Himayatnagar,4097,Nanded,68,KEEP,,WS.MH.10 Nanded,
+WS.MH.10.B,Kandhar,WS.MH.10 Nanded,revenue subdistrict,>0,Kandhar,4108,Nanded,133,KEEP,,WS.MH.10 Nanded,
+WS.MH.10.C,Mahoor,WS.MH.10 Nanded,neither,>0,Mahur,4095,Nanded,86,KEEP,,WS.MH.10 Nanded,LOOSE spelling match: Mahoor ~ Mahur
+WS.MH.10.D,Mudkhed,WS.MH.10 Nanded,subdistrict+AC name,>0,Mudkhed,4101,Nanded,57,KEEP,,WS.MH.10 Nanded,
+WS.MH.10.E,Nanded,WS.MH.10 Nanded,revenue subdistrict,>0,Nanded,4100,Nanded,105,KEEP,,WS.MH.10 Nanded,
+WS.MH.10.F,Umri,WS.MH.10 Nanded,revenue subdistrict,>0,Umri,4103,Nanded,63,KEEP,,WS.MH.10 Nanded,
+WS.MH.11.1,Jintur,WS.MH.11 Parbhani,subdistrict+AC name,>0,Jintur,4117,Parbhani,173,KEEP,,WS.MH.11 Parbhani,
+WS.MH.11.2,Parbhani,WS.MH.11 Parbhani,subdistrict+AC name,>0,Parbhani,4118,Parbhani,130,KEEP,,WS.MH.11 Parbhani,
+WS.MH.11.3,Gangakhed,WS.MH.11 Parbhani,subdistrict+AC name,>0,Gangakhed,4122,Parbhani,106,KEEP,,WS.MH.11 Parbhani,
+WS.MH.11.4,Pathri,WS.MH.11 Parbhani,subdistrict+AC name,>0,Pathri,4120,Parbhani,56,KEEP,,WS.MH.11 Parbhani,
+WS.MH.11.5,Partur,WS.MH.11 Parbhani,subdistrict+AC name,>0,Partur,4131,Jalna,98,MOVE,,WS.MH.12 Jalna,
+WS.MH.11.6,Ghansawangi,WS.MH.11 Parbhani,subdistrict+AC name,>0,Ghansawangi,4130,Jalna,117,MOVE,,WS.MH.12 Jalna,
+WS.MH.11.7,Manwath,WS.MH.11 Parbhani,revenue subdistrict,>0,Manwath,4119,Parbhani,53,KEEP,,WS.MH.11 Parbhani,
+WS.MH.11.8,Palam,WS.MH.11 Parbhani,revenue subdistrict,>0,Palam,4123,Parbhani,82,KEEP,,WS.MH.11 Parbhani,
+WS.MH.11.9,Purna,WS.MH.11 Parbhani,revenue subdistrict,>0,Purna,4124,Parbhani,94,KEEP,,WS.MH.11 Parbhani,
+WS.MH.11.A,Sailu,WS.MH.11 Parbhani,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+WS.MH.11.B,Sonpeth,WS.MH.11 Parbhani,revenue subdistrict,>0,Sonpeth,4121,Parbhani,58,KEEP,,WS.MH.11 Parbhani,
+WS.MH.12.1,Jalna,WS.MH.12 Jalna,subdistrict+AC name,>0,Jalna,4127,Jalna,144,KEEP,,WS.MH.12 Jalna,
+WS.MH.12.2,Badnapur,WS.MH.12 Jalna,subdistrict+AC name,>0,Badnapur,4128,Jalna,86,KEEP,,WS.MH.12 Jalna,
+WS.MH.12.3,Bhokardan,WS.MH.12 Jalna,subdistrict+AC name,>0,Bhokardan,4125,Jalna,156,KEEP,,WS.MH.12 Jalna,
+WS.MH.12.4,Sillod,WS.MH.12 Jalna,subdistrict+AC name,>0,Sillod,4135,Chhatrapati Sambhajinagar,131,MOVE,,WS.MH.13 Chhatrapati Sambhajinagar,
+WS.MH.12.5,Phulambri,WS.MH.12 Jalna,subdistrict+AC name,>0,Phulambri,4136,Chhatrapati Sambhajinagar,92,MOVE,,WS.MH.13 Chhatrapati Sambhajinagar,
+WS.MH.12.6,Paithan,WS.MH.12 Jalna,subdistrict+AC name,>0,Paithan,4141,Chhatrapati Sambhajinagar,190,MOVE,,WS.MH.13 Chhatrapati Sambhajinagar,
+WS.MH.12.7,Ambad,WS.MH.12 Jalna,revenue subdistrict,>0,Ambad,4129,Jalna,138,KEEP,,WS.MH.12 Jalna,
+WS.MH.12.8,Jafferabad,WS.MH.12 Jalna,revenue subdistrict,>0,Jafrabad,4126,Jalna,101,KEEP,,WS.MH.12 Jalna,LOOSE spelling match: Jafferabad ~ Jafrabad
+WS.MH.12.9,Mantha,WS.MH.12 Jalna,revenue subdistrict,>0,Mantha,4132,Jalna,115,KEEP,,WS.MH.12 Jalna,
+WS.MH.13.1,Kannad,WS.MH.13 Aurangabad,subdistrict+AC name,>0,Kannad,4133,Chhatrapati Sambhajinagar,196,KEEP,,WS.MH.13 Chhatrapati Sambhajinagar,
+WS.MH.13.2,Aurangabad Central,WS.MH.13 Aurangabad,assembly seat,0,,,,,RETIRE-SEAT (target needs hand check),,,Chhatrapati Sambhajinagar (Chhatrapati Sambhajinagar)=44
+WS.MH.13.3,Aurangabad West,WS.MH.13 Aurangabad,assembly seat,0,,,,,RETIRE-SEAT (target needs hand check),,,Chhatrapati Sambhajinagar (Chhatrapati Sambhajinagar)=40
+WS.MH.13.4,Aurangabad East,WS.MH.13 Aurangabad,assembly seat,0,,,,,RETIRE-SEAT (target needs hand check),,,Chhatrapati Sambhajinagar (Chhatrapati Sambhajinagar)=49
+WS.MH.13.5,Gangapur,WS.MH.13 Aurangabad,subdistrict+AC name,>0,Gangapur,4140,Chhatrapati Sambhajinagar,226,KEEP,,WS.MH.13 Chhatrapati Sambhajinagar,
+WS.MH.13.6,Vaijapur,WS.MH.13 Aurangabad,subdistrict+AC name,>0,Vaijapur,4139,Chhatrapati Sambhajinagar,167,KEEP,,WS.MH.13 Chhatrapati Sambhajinagar,
+WS.MH.13.7,Aurangabad,WS.MH.13 Aurangabad,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+WS.MH.13.8,Khuldabad,WS.MH.13 Aurangabad,revenue subdistrict,>0,Khuldabad,4138,Chhatrapati Sambhajinagar,73,KEEP,,WS.MH.13 Chhatrapati Sambhajinagar,
+WS.MH.13.9,Soegaon,WS.MH.13 Aurangabad,revenue subdistrict,>0,Soegaon,4134,Chhatrapati Sambhajinagar,84,KEEP,,WS.MH.13 Chhatrapati Sambhajinagar,
+WS.MH.14.1,Nandgaon,WS.MH.14 Dindori,subdistrict+AC name,>0,Nandgaon,4147,Nashik,101,MOVE,,WS.MH.15 Nashik,
+WS.MH.14.2,Kalwan,WS.MH.14 Dindori,subdistrict+AC name,>0,Kalwan,4143,Nashik,152,MOVE,,WS.MH.15 Nashik,
+WS.MH.14.3,Chandwad,WS.MH.14 Dindori,neither,0,Chandvad,4148,Nashik,112,MOVE (empty: villages in Phase E),,WS.MH.15 Nashik,LOOSE spelling match: Chandwad ~ Chandvad
+WS.MH.14.4,Yevla,WS.MH.14 Dindori,subdistrict+AC name,>0,Yevla,4156,Nashik,124,MOVE,,WS.MH.15 Nashik,
+WS.MH.14.5,Niphad,WS.MH.14 Dindori,subdistrict+AC name,>0,Niphad,4155,Nashik,138,MOVE,,WS.MH.15 Nashik,
+WS.MH.14.6,Dindori,WS.MH.14 Dindori,subdistrict+AC name,>0,Dindori,4149,Nashik,157,MOVE,,WS.MH.15 Nashik,
+WS.MH.14.7,Chandvad,WS.MH.14 Dindori,subdistrict+AC name,>0,Chandvad,4148,Nashik,112,MERGE (twin),WS.MH.14.3,WS.MH.15 Nashik,
+WS.MH.14.8,Deola,WS.MH.14 Dindori,revenue subdistrict,>0,Deola,4144,Nashik,46,MOVE,,WS.MH.15 Nashik,
+WS.MH.14.9,Malegaon,WS.MH.14 Dindori,revenue subdistrict,>0,Malegaon,4146,Nashik,151,MOVE,,WS.MH.15 Nashik,
+WS.MH.14.A,Nashik,WS.MH.14 Dindori,revenue subdistrict,>0,Nashik,4152,Nashik,109,MOVE,,WS.MH.15 Nashik,
+WS.MH.14.B,Peint,WS.MH.14 Dindori,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+WS.MH.14.C,Surgana,WS.MH.14 Dindori,revenue subdistrict,>0,Surgana,4142,Nashik,191,MOVE,,WS.MH.15 Nashik,
+WS.MH.14.D,Trimbakeshwar,WS.MH.14 Dindori,revenue subdistrict,>0,Trimbakeshwar,4151,Nashik,125,MOVE,,WS.MH.15 Nashik,
+WS.MH.15.1,Sinnar,WS.MH.15 Nashik,subdistrict+AC name,>0,Sinnar,4154,Nashik,131,KEEP,,WS.MH.15 Nashik,
+WS.MH.15.2,Nashik East,WS.MH.15 Nashik,assembly seat,0,,,,,RETIRE-SEAT,WS.MH.14.A Nashik,WS.MH.15 Nashik,"AC's largest sub-district present in master: Nashik (Nashik, 11 AC villages)"
+WS.MH.15.3,Nashik Central,WS.MH.15 Nashik,assembly seat,0,,,,,RETIRE-SEAT,WS.MH.14.A Nashik,WS.MH.15 Nashik,"AC's largest sub-district present in master: Nashik (Nashik, 35 AC villages)"
+WS.MH.15.4,Nashik West,WS.MH.15 Nashik,assembly seat,0,,,,,RETIRE-SEAT,WS.MH.14.4 Yevla,WS.MH.15 Nashik,"AC's largest sub-district present in master: Yevla (Nashik, 12 AC villages)"
+WS.MH.15.5,Deolali,WS.MH.15 Nashik,neither,0,,,,,HAND CHECK,,,no LGD sub-district by name
+WS.MH.15.6,Igatpuri,WS.MH.15 Nashik,subdistrict+AC name,>0,Igatpuri,4153,Nashik,126,KEEP,,WS.MH.15 Nashik,
+WS.MH.16.1,Dahanu,WS.MH.16 Palghar,subdistrict+AC name,>0,Dahanu,4158,Palghar,183,KEEP,,WS.MH.16 Palghar,
+WS.MH.16.2,Vikramgad,WS.MH.16 Palghar,subdistrict+AC name,>0,Vikramgad,4159,Palghar,95,KEEP,,WS.MH.16 Palghar,
+WS.MH.16.3,Palghar,WS.MH.16 Palghar,subdistrict+AC name,>0,Palghar,4163,Palghar,224,KEEP,,WS.MH.16 Palghar,
+WS.MH.16.4,Boisar,WS.MH.16 Palghar,assembly seat,0,,,,,RETIRE-SEAT,WS.MH.16.3 Palghar,WS.MH.16 Palghar,"AC's largest sub-district present in master: Palghar (Palghar, 157 AC villages)"
+WS.MH.16.5,Nallasopara,WS.MH.16 Palghar,assembly seat,0,,,,,RETIRE-SEAT,WS.MH.16.6 Vasai,WS.MH.16 Palghar,"AC's largest sub-district present in master: Vasai (Palghar, 75 AC villages)"
+WS.MH.16.6,Vasai,WS.MH.16 Palghar,subdistrict+AC name,>0,Vasai,4164,Palghar,125,KEEP,,WS.MH.16 Palghar,
+WS.MH.16.7,Ambarnath,WS.MH.16 Palghar,revenue subdistrict,>0,Ambarnath,4170,Thane,98,MOVE,,WS.MH.19 Thane,
+WS.MH.16.8,Bhiwandi,WS.MH.16 Palghar,revenue subdistrict,>0,Bhiwandi,4166,Thane,240,MOVE,,WS.MH.19 Thane,
+WS.MH.16.9,Jawhar,WS.MH.16 Palghar,revenue subdistrict,>0,Jawhar,4160,Palghar,109,KEEP,,WS.MH.16 Palghar,
+WS.MH.16.A,Kalyan,WS.MH.16 Palghar,revenue subdistrict,>0,Kalyan,4168,Thane,125,MOVE,,WS.MH.19 Thane,
+WS.MH.16.B,Mokhada,WS.MH.16 Palghar,revenue subdistrict,>0,Mokhada,4161,Palghar,59,KEEP,,WS.MH.16 Palghar,
+WS.MH.16.C,Talasari,WS.MH.16 Palghar,revenue subdistrict,>0,Talasari,4157,Palghar,42,KEEP,,WS.MH.16 Palghar,
+WS.MH.16.D,Vada,WS.MH.16 Palghar,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+WS.MH.17.1,Bhiwandi Rural,WS.MH.17 Bhiwandi,"assembly seat, name = LGD sub-district",0,Bhiwandi,4166,Thane,240,MERGE (twin),WS.MH.16.8,WS.MH.19 Thane,admin-suffix match: Bhiwandi Rural = Bhiwandi
+WS.MH.17.2,Shahapur,WS.MH.17 Bhiwandi,subdistrict+AC name,>0,Shahapur,4167,Thane,229,MOVE,,WS.MH.19 Thane,
+WS.MH.17.3,Bhiwandi West,WS.MH.17 Bhiwandi,assembly seat,0,,,,,RETIRE-SEAT,WS.MH.16.8 Bhiwandi,WS.MH.19 Thane,"AC's largest sub-district present in master: Bhiwandi (Thane, 16 AC villages)"
+WS.MH.17.4,Bhiwandi East,WS.MH.17 Bhiwandi,assembly seat,0,,,,,RETIRE-SEAT,WS.MH.16.8 Bhiwandi,WS.MH.19 Thane,"AC's largest sub-district present in master: Bhiwandi (Thane, 25 AC villages)"
+WS.MH.17.5,Kalyan West,WS.MH.17 Bhiwandi,assembly seat,0,,,,,RETIRE-SEAT,WS.MH.16.A Kalyan,WS.MH.19 Thane,"AC's largest sub-district present in master: Kalyan (Thane, 51 AC villages)"
+WS.MH.17.6,Murbad,WS.MH.17 Bhiwandi,subdistrict+AC name,>0,Murbad,4171,Thane,209,MOVE,,WS.MH.19 Thane,
+WS.MH.18.1,Ambernath,WS.MH.18 Kalyan,subdistrict+AC name,0,Ambarnath,4170,Thane,98,MERGE (twin),WS.MH.16.7,WS.MH.19 Thane,LOOSE spelling match: Ambernath ~ Ambarnath
+WS.MH.18.2,Ulhasnagar,WS.MH.18 Kalyan,subdistrict+AC name,>0,Ulhasnagar,4169,Thane,1,MOVE,,WS.MH.19 Thane,
+WS.MH.18.3,Kalyan East,WS.MH.18 Kalyan,assembly seat,0,,,,,RETIRE-SEAT,WS.MH.16.7 Ambarnath,WS.MH.19 Thane,"AC's largest sub-district present in master: Ambarnath (Thane, 28 AC villages)"
+WS.MH.18.4,Dombivali,WS.MH.18 Kalyan,assembly seat,0,,,,,RETIRE-SEAT,WS.MH.16.A Kalyan,WS.MH.19 Thane,"AC's largest sub-district present in master: Kalyan (Thane, 5 AC villages)"
+WS.MH.18.5,Kalyan Rural,WS.MH.18 Kalyan,"assembly seat, name = LGD sub-district",0,Kalyan,4168,Thane,125,MERGE (twin),WS.MH.16.A,WS.MH.19 Thane,admin-suffix match: Kalyan Rural = Kalyan
+WS.MH.18.6,Mumbra-Kalwa,WS.MH.18 Kalyan,assembly seat,0,,,,,RETIRE-SEAT,WS.MH.19.4 Thane,WS.MH.19 Thane,"AC's largest sub-district present in master: Thane (Thane, 18 AC villages)"
+WS.MH.19.1,Mira Bhayandar,WS.MH.19 Thane,assembly seat,0,,,,,RETIRE-SEAT,WS.MH.19.4 Thane,WS.MH.19 Thane,"AC's largest sub-district present in master: Thane (Thane, 27 AC villages)"
+WS.MH.19.2,Ovala-Majiwada,WS.MH.19 Thane,assembly seat,0,,,,,RETIRE-SEAT,WS.MH.19.4 Thane,WS.MH.19 Thane,"AC's largest sub-district present in master: Thane (Thane, 31 AC villages)"
+WS.MH.19.3,Kopri-Pachpakhadi,WS.MH.19 Thane,assembly seat,0,,,,,RETIRE-SEAT,WS.MH.19.4 Thane,WS.MH.19 Thane,"AC's largest sub-district present in master: Thane (Thane, 11 AC villages)"
+WS.MH.19.4,Thane,WS.MH.19 Thane,subdistrict+AC name,>0,Thane,4165,Thane,100,KEEP,,WS.MH.19 Thane,
+WS.MH.19.5,Airoli,WS.MH.19 Thane,assembly seat,>0,,,,,VILLAGE CHECK,WS.MH.19.4 Thane,WS.MH.19 Thane,assembly seat WITH villages: where they belong decides (village check); AC: Thane (Thane)=41
+WS.MH.19.6,Belapur,WS.MH.19 Thane,assembly seat,>0,,,,,VILLAGE CHECK,WS.MH.19.4 Thane,WS.MH.19 Thane,assembly seat WITH villages: where they belong decides (village check); AC: Thane (Thane)=14
+WS.MH.19.7,Ghansoli,WS.MH.19 Thane,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+WS.MH.19.8,Kopar Khairane,WS.MH.19 Thane,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+WS.MH.19.9,Vashi,WS.MH.19 Thane,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+WS.MH.19.A,Sanpada,WS.MH.19 Thane,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+WS.MH.19.B,Nerul,WS.MH.19 Thane,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+WS.MH.19.C,Kharghar,WS.MH.19 Thane,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+WS.MH.19.D,Kamothe,WS.MH.19 Thane,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+WS.MH.19.E,Kalamboli,WS.MH.19 Thane,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+WS.MH.19.F,Pushpak Nagar,WS.MH.19 Thane,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+WS.MH.19.G,Ulwe,WS.MH.19 Thane,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+WS.MH.19.H,Dronagiri,WS.MH.19 Thane,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+WS.MH.19.I,New Panvel,WS.MH.19 Thane,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+WS.MH.1A.1,Borivali,WS.MH.1A Mumbai North,subdistrict+AC name,0,Borivali,7181,Mumbai Suburban,32,MOVE (empty: villages in Phase E),,WS.MH.35 Mumbai Suburban (NEW),
+WS.MH.1A.2,Dahisar,WS.MH.1A Mumbai North,assembly seat,0,,,,,RETIRE-SEAT,WS.MH.1A.1 Borivali,WS.MH.35 Mumbai Suburban,"AC's largest sub-district present in master: Borivali (Mumbai Suburban, 11 AC villages)"
+WS.MH.1A.3,Magathane,WS.MH.1A Mumbai North,assembly seat,0,,,,,RETIRE-SEAT,WS.MH.1A.1 Borivali,WS.MH.35 Mumbai Suburban,"AC's largest sub-district present in master: Borivali (Mumbai Suburban, 11 AC villages)"
+WS.MH.1A.4,Kandivli East,WS.MH.1A Mumbai North,assembly seat,0,,,,,RETIRE-SEAT,WS.MH.1A.1 Borivali,WS.MH.35 Mumbai Suburban,"AC's largest sub-district present in master: Borivali (Mumbai Suburban, 10 AC villages)"
+WS.MH.1A.5,Charkop,WS.MH.1A Mumbai North,assembly seat,0,,,,,RETIRE-SEAT,WS.MH.1A.1 Borivali,WS.MH.35 Mumbai Suburban,"AC's largest sub-district present in master: Borivali (Mumbai Suburban, 9 AC villages)"
+WS.MH.1A.6,Malad West,WS.MH.1A Mumbai North,assembly seat,0,,,,,RETIRE-SEAT,WS.MH.1A.1 Borivali,WS.MH.35 Mumbai Suburban,"AC's largest sub-district present in master: Borivali (Mumbai Suburban, 15 AC villages)"
+WS.MH.1B.1,Jogeshwari East,WS.MH.1B Mumbai North West,assembly seat,0,,,,,RETIRE-SEAT,WS.MH.1A.1 Borivali,WS.MH.35 Mumbai Suburban,"AC's largest sub-district present in master: Borivali (Mumbai Suburban, 11 AC villages)"
+WS.MH.1B.2,Dindoshi,WS.MH.1B Mumbai North West,assembly seat,0,,,,,RETIRE-SEAT,WS.MH.1A.1 Borivali,WS.MH.35 Mumbai Suburban,"AC's largest sub-district present in master: Borivali (Mumbai Suburban, 10 AC villages)"
+WS.MH.1B.3,Goregaon,WS.MH.1B Mumbai North West,subdistrict+AC name,>0,Goregaon,4045,Gondia,97,MOVE,,WS.MH.33 Gondia (NEW),
+WS.MH.1B.4,Versova,WS.MH.1B Mumbai North West,assembly seat,0,,,,,RETIRE-SEAT,WS.MH.1A.1 Borivali,WS.MH.35 Mumbai Suburban,"AC's largest sub-district present in master: Borivali (Mumbai Suburban, 8 AC villages)"
+WS.MH.1B.5,Andheri West,WS.MH.1B Mumbai North West,assembly seat,0,,,,,RETIRE-SEAT,WS.MH.1D.3 Kurla,WS.MH.35 Mumbai Suburban,"AC's largest sub-district present in master: Kurla (Mumbai Suburban, 9 AC villages)"
+WS.MH.1B.6,Andheri East,WS.MH.1B Mumbai North West,assembly seat,0,,,,,RETIRE-SEAT,WS.MH.1A.1 Borivali,WS.MH.35 Mumbai Suburban,"AC's largest sub-district present in master: Borivali (Mumbai Suburban, 9 AC villages)"
+WS.MH.1C.1,Mulund,WS.MH.1C Mumbai North East,assembly seat,0,,,,,RETIRE-SEAT,WS.MH.1D.3 Kurla,WS.MH.35 Mumbai Suburban,"AC's largest sub-district present in master: Kurla (Mumbai Suburban, 9 AC villages)"
+WS.MH.1C.2,Vikhroli,WS.MH.1C Mumbai North East,assembly seat,0,,,,,RETIRE-SEAT,WS.MH.1D.3 Kurla,WS.MH.35 Mumbai Suburban,"AC's largest sub-district present in master: Kurla (Mumbai Suburban, 8 AC villages)"
+WS.MH.1C.3,Bhandup West,WS.MH.1C Mumbai North East,assembly seat,0,,,,,RETIRE-SEAT,WS.MH.1D.3 Kurla,WS.MH.35 Mumbai Suburban,"AC's largest sub-district present in master: Kurla (Mumbai Suburban, 11 AC villages)"
+WS.MH.1C.4,Ghatkopar West,WS.MH.1C Mumbai North East,assembly seat,0,,,,,RETIRE-SEAT,WS.MH.1A.1 Borivali,WS.MH.35 Mumbai Suburban,"AC's largest sub-district present in master: Borivali (Mumbai Suburban, 7 AC villages)"
+WS.MH.1C.5,Ghatkopar East,WS.MH.1C Mumbai North East,assembly seat,0,,,,,RETIRE-SEAT,WS.MH.1D.3 Kurla,WS.MH.35 Mumbai Suburban,"AC's largest sub-district present in master: Kurla (Mumbai Suburban, 8 AC villages)"
+WS.MH.1C.6,Mankhurd Shivaji Nagar,WS.MH.1C Mumbai North East,assembly seat,0,,,,,RETIRE-SEAT,WS.MH.1A.1 Borivali,WS.MH.35 Mumbai Suburban,"AC's largest sub-district present in master: Borivali (Mumbai Suburban, 9 AC villages)"
+WS.MH.1D.1,Vile Parle,WS.MH.1D Mumbai North Central,assembly seat,0,,,,,RETIRE-SEAT,WS.MH.1A.1 Borivali,WS.MH.35 Mumbai Suburban,"AC's largest sub-district present in master: Borivali (Mumbai Suburban, 10 AC villages)"
+WS.MH.1D.2,Chandivali,WS.MH.1D Mumbai North Central,assembly seat,0,,,,,RETIRE-SEAT,WS.MH.1A.1 Borivali,WS.MH.35 Mumbai Suburban,"AC's largest sub-district present in master: Borivali (Mumbai Suburban, 11 AC villages)"
+WS.MH.1D.3,Kurla,WS.MH.1D Mumbai North Central,subdistrict+AC name,0,Kurla,7180,Mumbai Suburban,29,MOVE (empty: villages in Phase E),,WS.MH.35 Mumbai Suburban (NEW),
+WS.MH.1D.4,Kalina,WS.MH.1D Mumbai North Central,assembly seat,0,,,,,RETIRE-SEAT,WS.MH.1A.1 Borivali,WS.MH.35 Mumbai Suburban,"AC's largest sub-district present in master: Borivali (Mumbai Suburban, 3 AC villages)"
+WS.MH.1D.5,Vandre East,WS.MH.1D Mumbai North Central,assembly seat,0,,,,,RETIRE-SEAT,WS.MH.1A.1 Borivali,WS.MH.35 Mumbai Suburban,"AC's largest sub-district present in master: Borivali (Mumbai Suburban, 9 AC villages)"
+WS.MH.1D.6,Vandre West,WS.MH.1D Mumbai North Central,assembly seat,0,,,,,RETIRE-SEAT,WS.MH.1A.1 Borivali,WS.MH.35 Mumbai Suburban,"AC's largest sub-district present in master: Borivali (Mumbai Suburban, 6 AC villages)"
+WS.MH.1E.1,Anushakti Nagar,WS.MH.1E Mumbai South Central,assembly seat,0,,,,,RETIRE-SEAT,WS.MH.1D.3 Kurla,WS.MH.35 Mumbai Suburban,"AC's largest sub-district present in master: Kurla (Mumbai Suburban, 12 AC villages)"
+WS.MH.1E.2,Chembur,WS.MH.1E Mumbai South Central,assembly seat,0,,,,,RETIRE-SEAT,WS.MH.1D.3 Kurla,WS.MH.35 Mumbai Suburban,"AC's largest sub-district present in master: Kurla (Mumbai Suburban, 12 AC villages)"
+WS.MH.1E.3,Dharavi,WS.MH.1E Mumbai South Central,assembly seat,0,,,,,RETIRE-SEAT,WS.MH.1A.1 Borivali,WS.MH.35 Mumbai Suburban,"AC's largest sub-district present in master: Borivali (Mumbai Suburban, 7 AC villages)"
+WS.MH.1E.4,Sion Koliwada,WS.MH.1E Mumbai South Central,assembly seat,0,,,,,RETIRE-SEAT,WS.MH.1A.1 Borivali,WS.MH.35 Mumbai Suburban,"AC's largest sub-district present in master: Borivali (Mumbai Suburban, 8 AC villages)"
+WS.MH.1E.5,Wadala,WS.MH.1E Mumbai South Central,assembly seat,0,,,,,RETIRE-SEAT,WS.MH.1A.1 Borivali,WS.MH.35 Mumbai Suburban,"AC's largest sub-district present in master: Borivali (Mumbai Suburban, 12 AC villages)"
+WS.MH.1E.6,Mahim,WS.MH.1E Mumbai South Central,assembly seat,0,,,,,RETIRE-SEAT,WS.MH.1A.1 Borivali,WS.MH.35 Mumbai Suburban,"AC's largest sub-district present in master: Borivali (Mumbai Suburban, 7 AC villages)"
+WS.MH.1F.1,Worli,WS.MH.1F Mumbai South,assembly seat,0,,,,,RETIRE-SEAT,WS.MH.1A.1 Borivali,WS.MH.35 Mumbai Suburban,"AC's largest sub-district present in master: Borivali (Mumbai Suburban, 6 AC villages)"
+WS.MH.1F.2,Shivadi,WS.MH.1F Mumbai South,assembly seat,0,,,,,RETIRE-SEAT,WS.MH.1A.1 Borivali,WS.MH.35 Mumbai Suburban,"AC's largest sub-district present in master: Borivali (Mumbai Suburban, 8 AC villages)"
+WS.MH.1F.3,Byculla,WS.MH.1F Mumbai South,assembly seat,>0,,,,,VILLAGE CHECK,WS.MH.1A.1 Borivali,WS.MH.35 Mumbai Suburban,assembly seat WITH villages: where they belong decides (village check); AC: Andheri (Mumbai Suburban)=7; Borivali (Mumbai Suburban)=7; Kurla (Mumbai Suburban)=7
+WS.MH.1F.4,Malabar Hill,WS.MH.1F Mumbai South,assembly seat,0,,,,,RETIRE-SEAT,WS.MH.1A.1 Borivali,WS.MH.35 Mumbai Suburban,"AC's largest sub-district present in master: Borivali (Mumbai Suburban, 6 AC villages)"
+WS.MH.1F.5,Mumbadevi,WS.MH.1F Mumbai South,assembly seat,0,,,,,RETIRE-SEAT,WS.MH.1A.1 Borivali,WS.MH.35 Mumbai Suburban,"AC's largest sub-district present in master: Borivali (Mumbai Suburban, 7 AC villages)"
+WS.MH.1F.6,Colaba,WS.MH.1F Mumbai South,assembly seat,>0,,,,,VILLAGE CHECK,WS.MH.1A.1 Borivali,WS.MH.35 Mumbai Suburban,assembly seat WITH villages: where they belong decides (village check); AC: Andheri (Mumbai Suburban)=6; Borivali (Mumbai Suburban)=6; Kurla (Mumbai Suburban)=6
+WS.MH.1F.7,South Mumbai,WS.MH.1F Mumbai South,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+WS.MH.1F.8,Antop Hill,WS.MH.1F Mumbai South,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+WS.MH.1F.9,Dadar,WS.MH.1F Mumbai South,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+WS.MH.1F.A,Fort,WS.MH.1F Mumbai South,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+WS.MH.1F.B,Girgaon,WS.MH.1F Mumbai South,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+WS.MH.1F.C,Kalbadevi,WS.MH.1F Mumbai South,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+WS.MH.1F.D,Kamathipura,WS.MH.1F Mumbai South,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+WS.MH.1F.E,Matunga,WS.MH.1F Mumbai South,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+WS.MH.1F.F,Tardeo,WS.MH.1F Mumbai South,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+WS.MH.20.1,Pen,WS.MH.20 Raigad,subdistrict+AC name,>0,Pen,4176,Raigad,189,KEEP,,WS.MH.20 Raigad,
+WS.MH.20.2,Alibag,WS.MH.20 Raigad,subdistrict+AC name,>0,Alibag,4177,Raigad,233,KEEP,,WS.MH.20 Raigad,
+WS.MH.20.3,Shrivardhan,WS.MH.20 Raigad,subdistrict+AC name,>0,Shrivardhan,4183,Raigad,78,KEEP,,WS.MH.20 Raigad,
+WS.MH.20.4,Mahad,WS.MH.20 Raigad,subdistrict+AC name,>0,Mahad,4185,Raigad,188,KEEP,,WS.MH.20 Raigad,
+WS.MH.20.5,Dapoli,WS.MH.20 Raigad,subdistrict+AC name,>0,Dapoli,4267,Ratnagiri,177,MOVE,,WS.MH.36 Ratnagiri (NEW),
+WS.MH.20.6,Guhagar,WS.MH.20 Raigad,subdistrict+AC name,>0,Guhagar,4270,Ratnagiri,122,MOVE,,WS.MH.36 Ratnagiri (NEW),
+WS.MH.20.7,Khalapur,WS.MH.20 Raigad,revenue subdistrict,>0,Khalapur,4175,Raigad,157,KEEP,,WS.MH.20 Raigad,
+WS.MH.20.8,Mangaon,WS.MH.20 Raigad,revenue subdistrict,>0,Mangaon,4181,Raigad,206,KEEP,,WS.MH.20 Raigad,
+WS.MH.20.9,Mhasla,WS.MH.20 Raigad,revenue subdistrict,>0,Mhasla,4184,Raigad,85,KEEP,,WS.MH.20 Raigad,
+WS.MH.20.A,Murud,WS.MH.20 Raigad,revenue subdistrict,>0,Murud,4178,Raigad,76,KEEP,,WS.MH.20 Raigad,
+WS.MH.20.B,Poladpur,WS.MH.20 Raigad,revenue subdistrict,>0,Poladpur,4186,Raigad,88,KEEP,,WS.MH.20 Raigad,
+WS.MH.20.C,Roha,WS.MH.20 Raigad,revenue subdistrict,>0,Roha,4179,Raigad,185,KEEP,,WS.MH.20 Raigad,
+WS.MH.20.D,Sudhagad,WS.MH.20 Raigad,revenue subdistrict,>0,Sudhagad,4180,Raigad,104,KEEP,,WS.MH.20 Raigad,
+WS.MH.20.E,Tala,WS.MH.20 Raigad,revenue subdistrict,>0,Tala,4182,Raigad,69,KEEP,,WS.MH.20 Raigad,
+WS.MH.21.1,Panvel,WS.MH.21 Maval,subdistrict+AC name,>0,Panvel,4173,Raigad,188,MOVE,,WS.MH.20 Raigad,
+WS.MH.21.2,Karjat,WS.MH.21 Maval,subdistrict+AC name,>0,Karjat,4174,Raigad,208,MOVE,,WS.MH.20 Raigad,
+WS.MH.21.3,Uran,WS.MH.21 Maval,subdistrict+AC name,>0,Uran,4172,Raigad,65,MOVE,,WS.MH.20 Raigad,
+WS.MH.21.4,Maval,WS.MH.21 Maval,assembly seat,0,,,,,RETIRE-SEAT,WS.MH.23.9 Mawal,WS.MH.22 Pune,"AC's largest sub-district present in master: Mawal (Pune, 244 AC villages)"
+WS.MH.21.5,Chinchwad,WS.MH.21 Maval,assembly seat,0,,,,,RETIRE-SEAT,WS.MH.23.7 Haveli,WS.MH.22 Pune,"AC's largest sub-district present in master: Haveli (Pune, 27 AC villages)"
+WS.MH.21.6,Pimpri,WS.MH.21 Maval,assembly seat,0,,,,,RETIRE-SEAT,WS.MH.23.7 Haveli,WS.MH.22 Pune,"AC's largest sub-district present in master: Haveli (Pune, 11 AC villages)"
+WS.MH.22.1,Vadgaon Sheri,WS.MH.22 Pune,assembly seat,0,,,,,RETIRE-SEAT,WS.MH.23.7 Haveli,WS.MH.22 Pune,"AC's largest sub-district present in master: Haveli (Pune, 17 AC villages)"
+WS.MH.22.2,Shivajinagar,WS.MH.22 Pune,assembly seat,0,,,,,RETIRE-SEAT,WS.MH.23.B Pune City,WS.MH.22 Pune,"AC's largest sub-district present in master: Pune City (Pune, 6 AC villages)"
+WS.MH.22.3,Kothrud,WS.MH.22 Pune,assembly seat,0,,,,,RETIRE-SEAT,WS.MH.23.7 Haveli,WS.MH.22 Pune,"AC's largest sub-district present in master: Haveli (Pune, 13 AC villages)"
+WS.MH.22.4,Parvati,WS.MH.22 Pune,assembly seat,0,,,,,RETIRE-SEAT,WS.MH.23.7 Haveli,WS.MH.22 Pune,"AC's largest sub-district present in master: Haveli (Pune, 6 AC villages)"
+WS.MH.22.5,Pune Cantonment,WS.MH.22 Pune,assembly seat,0,,,,,RETIRE-SEAT,WS.MH.23.B Pune City,WS.MH.22 Pune,"AC's largest sub-district present in master: Pune City (Pune, 8 AC villages)"
+WS.MH.22.6,Kasba Peth,WS.MH.22 Pune,assembly seat,0,,,,,RETIRE-SEAT,WS.MH.23.7 Haveli,WS.MH.22 Pune,"AC's largest sub-district present in master: Haveli (Pune, 6 AC villages)"
+WS.MH.23.1,Daund,WS.MH.23 Baramati,subdistrict+AC name,>0,Daund,4195,Pune,100,MOVE,,WS.MH.22 Pune,
+WS.MH.23.2,Indapur,WS.MH.23 Baramati,subdistrict+AC name,>0,Indapur,4200,Pune,142,MOVE,,WS.MH.22 Pune,
+WS.MH.23.3,Baramati,WS.MH.23 Baramati,subdistrict+AC name,>0,Baramati,4199,Pune,119,MOVE,,WS.MH.22 Pune,
+WS.MH.23.4,Purandar,WS.MH.23 Baramati,subdistrict+AC name,0,Purandhar,4196,Pune,103,MOVE (empty: villages in Phase E),,WS.MH.22 Pune,LOOSE spelling match: Purandar ~ Purandhar
+WS.MH.23.5,Bhor,WS.MH.23 Baramati,subdistrict+AC name,>0,Bhor,4198,Pune,200,MOVE,,WS.MH.22 Pune,
+WS.MH.23.6,Khadakwasala,WS.MH.23 Baramati,assembly seat,0,,,,,RETIRE-SEAT,WS.MH.23.7 Haveli,WS.MH.22 Pune,"AC's largest sub-district present in master: Haveli (Pune, 67 AC villages)"
+WS.MH.23.7,Haveli,WS.MH.23 Baramati,revenue subdistrict,>0,Haveli,4193,Pune,185,MOVE,,WS.MH.22 Pune,
+WS.MH.23.8,Khed,WS.MH.23 Baramati,revenue subdistrict,>0,Khed,4190,Pune,192,MOVE,,WS.MH.22 Pune,
+WS.MH.23.9,Mawal,WS.MH.23 Baramati,revenue subdistrict,>0,Mawal,4191,Pune,191,MOVE,,WS.MH.22 Pune,
+WS.MH.23.A,Mulshi,WS.MH.23 Baramati,revenue subdistrict,>0,Mulshi,4192,Pune,147,MOVE,,WS.MH.22 Pune,
+WS.MH.23.B,Pune City,WS.MH.23 Baramati,revenue subdistrict,>0,Pune City,4194,Pune,6,MOVE,,WS.MH.22 Pune,
+WS.MH.23.C,Purandhar,WS.MH.23 Baramati,subdistrict+AC name,>0,Purandhar,4196,Pune,103,MERGE (twin),WS.MH.23.4,WS.MH.22 Pune,
+WS.MH.23.D,Velhe,WS.MH.23 Baramati,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+WS.MH.24.1,Junnar,WS.MH.24 Shirur,subdistrict+AC name,>0,Junnar,4187,Pune,189,MOVE,,WS.MH.22 Pune,
+WS.MH.24.2,Ambegaon,WS.MH.24 Shirur,subdistrict+AC name,>0,Ambegaon,4188,Pune,143,MOVE,,WS.MH.22 Pune,
+WS.MH.24.3,Khed Alandi,WS.MH.24 Shirur,assembly seat,0,,,,,RETIRE-SEAT,WS.MH.23.8 Khed,WS.MH.22 Pune,"AC's largest sub-district present in master: Khed (Pune, 237 AC villages)"
+WS.MH.24.4,Shirur,WS.MH.24 Shirur,subdistrict+AC name,>0,Shirur,4189,Pune,105,MOVE,,WS.MH.22 Pune,
+WS.MH.24.5,Bhosari,WS.MH.24 Shirur,assembly seat,0,,,,,RETIRE-SEAT,WS.MH.23.7 Haveli,WS.MH.22 Pune,"AC's largest sub-district present in master: Haveli (Pune, 26 AC villages)"
+WS.MH.24.6,Hadapsar,WS.MH.24 Shirur,assembly seat,0,,,,,RETIRE-SEAT,WS.MH.23.7 Haveli,WS.MH.22 Pune,"AC's largest sub-district present in master: Haveli (Pune, 17 AC villages)"
+WS.MH.25.1,Shevgaon,WS.MH.25 Ahmednagar,subdistrict+AC name,>0,Shevgaon,4207,Ahilyanagar,113,KEEP,,WS.MH.25 Ahilyanagar,
+WS.MH.25.2,Rahuri,WS.MH.25 Ahmednagar,subdistrict+AC name,>0,Rahuri,4210,Ahilyanagar,97,KEEP,,WS.MH.25 Ahilyanagar,
+WS.MH.25.3,Parner,WS.MH.25 Ahmednagar,subdistrict+AC name,>0,Parner,4211,Ahilyanagar,131,KEEP,,WS.MH.25 Ahilyanagar,
+WS.MH.25.4,Ahmednagar City,WS.MH.25 Ahmednagar,assembly seat,0,,,,,RETIRE-SEAT,WS.MH.26.5 Shrirampur,WS.MH.25 Ahilyanagar,"AC's largest sub-district present in master: Shrirampur (Ahilyanagar, 16 AC villages)"
+WS.MH.25.5,Shrigonda,WS.MH.25 Ahmednagar,subdistrict+AC name,>0,Shrigonda,4212,Ahilyanagar,116,KEEP,,WS.MH.25 Ahilyanagar,
+WS.MH.25.6,Karjat Jamkhed,WS.MH.25 Ahmednagar,assembly seat,0,,,,,RETIRE-SEAT,WS.MH.25.8 Jamkhed,WS.MH.25 Ahilyanagar,"AC's largest sub-district present in master: Jamkhed (Ahilyanagar, 99 AC villages)"
+WS.MH.25.7,Akola,WS.MH.25 Ahmednagar,revenue subdistrict,>0,Akola,3991,Akola,203,MERGE (twin),WS.MH.6.7,WS.MH.6 Akola,
+WS.MH.25.8,Jamkhed,WS.MH.25 Ahmednagar,revenue subdistrict,>0,Jamkhed,4214,Ahilyanagar,87,KEEP,,WS.MH.25 Ahilyanagar,
+WS.MH.25.9,Nagar,WS.MH.25 Ahmednagar,revenue subdistrict,>0,Nagar,4209,Ahilyanagar,121,KEEP,,WS.MH.25 Ahilyanagar,
+WS.MH.25.A,Pathardi,WS.MH.25 Ahmednagar,revenue subdistrict,>0,Pathardi,4208,Ahilyanagar,139,KEEP,,WS.MH.25 Ahilyanagar,
+WS.MH.25.B,Rahta,WS.MH.25 Ahmednagar,revenue subdistrict,>0,Rahta,4204,Ahilyanagar,61,KEEP,,WS.MH.25 Ahilyanagar,
+WS.MH.26.1,Akole,WS.MH.26 Shirdi,subdistrict+AC name,0,Akole,4201,Ahilyanagar,193,MOVE (empty: villages in Phase E),,WS.MH.25 Ahilyanagar,
+WS.MH.26.2,Sangamner,WS.MH.26 Shirdi,subdistrict+AC name,>0,Sangamner,4202,Ahilyanagar,175,MOVE,,WS.MH.25 Ahilyanagar,
+WS.MH.26.3,Shirdi,WS.MH.26 Shirdi,assembly seat,0,,,,,RETIRE-SEAT,WS.MH.25.B Rahta,WS.MH.25 Ahilyanagar,"AC's largest sub-district present in master: Rahta (Ahilyanagar, 76 AC villages)"
+WS.MH.26.4,Kopargaon,WS.MH.26 Shirdi,subdistrict+AC name,>0,Kopargaon,4203,Ahilyanagar,79,MOVE,,WS.MH.25 Ahilyanagar,
+WS.MH.26.5,Shrirampur,WS.MH.26 Shirdi,subdistrict+AC name,>0,Shrirampur,4205,Ahilyanagar,56,MOVE,,WS.MH.25 Ahilyanagar,
+WS.MH.26.6,Nevasa,WS.MH.26 Shirdi,subdistrict+AC name,>0,Nevasa,4206,Ahilyanagar,127,MOVE,,WS.MH.25 Ahilyanagar,
+WS.MH.27.1,Georai,WS.MH.27 Beed,subdistrict+AC name,>0,Georai,4218,Beed,183,KEEP,,WS.MH.27 Beed,
+WS.MH.27.2,Majalgaon,WS.MH.27 Beed,subdistrict+AC name,0,Majalgaon,4219,Beed,113,KEEP (empty: villages in Phase E),,WS.MH.27 Beed,
+WS.MH.27.3,Beed,WS.MH.27 Beed,subdistrict+AC name,0,Beed,4221,Beed,236,KEEP (empty: villages in Phase E),,WS.MH.27 Beed,
+WS.MH.27.4,Ashti,WS.MH.27 Beed,subdistrict+AC name,>0,Ashti,4215,Beed,161,KEEP,,WS.MH.27 Beed,
+WS.MH.27.5,Kaij,WS.MH.27 Beed,subdistrict+AC name,>0,Kaij,4222,Beed,122,KEEP,,WS.MH.27 Beed,
+WS.MH.27.6,Parli,WS.MH.27 Beed,subdistrict+AC name,>0,Parli,4224,Beed,104,KEEP,,WS.MH.27 Beed,
+WS.MH.27.7,Ambejogai,WS.MH.27 Beed,revenue subdistrict,>0,Ambejogai,4225,Beed,104,KEEP,,WS.MH.27 Beed,
+WS.MH.27.8,Bid,WS.MH.27 Beed,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+WS.MH.27.9,Dharur,WS.MH.27 Beed,revenue subdistrict,>0,Dharur,4223,Beed,66,KEEP,,WS.MH.27 Beed,
+WS.MH.27.A,Manjlegaon,WS.MH.27 Beed,revenue subdistrict,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+WS.MH.27.B,Patoda,WS.MH.27 Beed,revenue subdistrict,>0,Patoda,4216,Beed,91,KEEP,,WS.MH.27 Beed,
+WS.MH.27.C,Wadwani,WS.MH.27 Beed,revenue subdistrict,>0,Wadwani,4220,Beed,42,KEEP,,WS.MH.27 Beed,
+WS.MH.28.1,Loha,WS.MH.28 Latur,subdistrict+AC name,>0,Loha,4107,Nanded,153,MOVE,,WS.MH.10 Nanded,
+WS.MH.28.2,Latur Rural,WS.MH.28 Latur,"assembly seat, name = LGD sub-district",0,Latur,4226,Latur,120,KEEP (empty: villages in Phase E),,WS.MH.28 Latur,admin-suffix match: Latur Rural = Latur
+WS.MH.28.3,Latur City,WS.MH.28 Latur,assembly seat,0,,,,,RETIRE-SEAT,WS.MH.28.2 Latur,WS.MH.28 Latur,"AC's largest sub-district present in master: Latur (Latur, 46 AC villages)"
+WS.MH.28.4,Ahmedpur,WS.MH.28 Latur,neither,0,Ahmadpur,4228,Latur,122,KEEP (empty: villages in Phase E),,WS.MH.28 Latur,LOOSE spelling match: Ahmedpur ~ Ahmadpur
+WS.MH.28.5,Udgir,WS.MH.28 Latur,subdistrict+AC name,>0,Udgir,4235,Latur,98,KEEP,,WS.MH.28 Latur,
+WS.MH.28.6,Nilanga,WS.MH.28 Latur,subdistrict+AC name,>0,Nilanga,4233,Latur,163,KEEP,,WS.MH.28 Latur,
+WS.MH.28.7,Ahmadpur,WS.MH.28 Latur,subdistrict+AC name,>0,Ahmadpur,4228,Latur,122,MERGE (twin),WS.MH.28.4,WS.MH.28 Latur,
+WS.MH.28.8,Chakur,WS.MH.28 Latur,revenue subdistrict,>0,Chakur,4230,Latur,81,KEEP,,WS.MH.28 Latur,
+WS.MH.28.9,Deoni,WS.MH.28 Latur,revenue subdistrict,>0,Deoni,4234,Latur,51,KEEP,,WS.MH.28 Latur,
+WS.MH.28.A,Jalkot,WS.MH.28 Latur,revenue subdistrict,>0,Jalkot,4229,Latur,46,KEEP,,WS.MH.28 Latur,
+WS.MH.28.B,Latur,WS.MH.28 Latur,revenue subdistrict,>0,Latur,4226,Latur,120,MERGE (twin),WS.MH.28.2,WS.MH.28 Latur,
+WS.MH.28.C,Renapur,WS.MH.28 Latur,revenue subdistrict,>0,Renapur,4227,Latur,68,KEEP,,WS.MH.28 Latur,
+WS.MH.28.D,Shirur Anantpal,WS.MH.28 Latur,revenue subdistrict,>0,Shirur Anantpal,4231,Latur,48,KEEP,,WS.MH.28 Latur,
+WS.MH.29.1,Ausa,WS.MH.29 Osmanabad,subdistrict+AC name,>0,Ausa,4232,Latur,132,MOVE,,WS.MH.28 Latur,
+WS.MH.29.2,Umarga,WS.MH.29 Osmanabad,assembly seat,>0,,,,,VILLAGE CHECK,WS.MH.29.9 Lohara,WS.MH.29 Dharashiv,assembly seat WITH villages: where they belong decides (village check); AC: Omarga (Dharashiv)=123; Lohara (Dharashiv)=66
+WS.MH.29.3,Tuljapur,WS.MH.29 Osmanabad,subdistrict+AC name,>0,Tuljapur,4241,Dharashiv,117,KEEP,,WS.MH.29 Dharashiv,
+WS.MH.29.4,Osmanabad,WS.MH.29 Osmanabad,subdistrict+AC name,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+WS.MH.29.5,Paranda,WS.MH.29 Osmanabad,subdistrict+AC name,>0,Paranda,4236,Dharashiv,91,KEEP,,WS.MH.29 Dharashiv,
+WS.MH.29.6,Barshi,WS.MH.29 Osmanabad,subdistrict+AC name,>0,Barshi,4246,Solapur,138,MOVE,,WS.MH.2A Solapur,
+WS.MH.29.7,Bhum,WS.MH.29 Osmanabad,revenue subdistrict,>0,Bhum,4237,Dharashiv,95,KEEP,,WS.MH.29 Dharashiv,
+WS.MH.29.8,Kalamb,WS.MH.29 Osmanabad,revenue subdistrict,>0,Kalamb,4239,Dharashiv,98,KEEP,,WS.MH.29 Dharashiv,
+WS.MH.29.9,Lohara,WS.MH.29 Osmanabad,revenue subdistrict,>0,Lohara,4242,Dharashiv,49,KEEP,,WS.MH.29 Dharashiv,
+WS.MH.29.A,Washi,WS.MH.29 Osmanabad,subdistrict+AC name,>0,Washi,4238,Dharashiv,53,KEEP,,WS.MH.29 Dharashiv,
+WS.MH.2A.1,Mohol,WS.MH.2A Solapur,subdistrict+AC name,>0,Mohol,4248,Solapur,104,KEEP,,WS.MH.2A Solapur,
+WS.MH.2A.2,Solapur City North,WS.MH.2A Solapur,assembly seat,0,,,,,RETIRE-SEAT,WS.MH.2A.9 Solapur North,WS.MH.2A Solapur,"AC's largest sub-district present in master: Solapur North (Solapur, 66 AC villages)"
+WS.MH.2A.3,Solapur Central,WS.MH.2A Solapur,neither,0,,,,,HAND CHECK,,,no LGD sub-district by name
+WS.MH.2A.4,Akkalkot,WS.MH.2A Solapur,subdistrict+AC name,>0,Akkalkot,4254,Solapur,134,KEEP,,WS.MH.2A Solapur,
+WS.MH.2A.5,Solapur South,WS.MH.2A Solapur,subdistrict+AC name,>0,Solapur South,4253,Solapur,91,KEEP,,WS.MH.2A Solapur,
+WS.MH.2A.6,Pandharpur,WS.MH.2A Solapur,subdistrict+AC name,>0,Pandharpur,4249,Solapur,96,KEEP,,WS.MH.2A Solapur,
+WS.MH.2A.7,Mangalvedhe,WS.MH.2A Solapur,revenue subdistrict,>0,Mangalvedhe,4252,Solapur,83,KEEP,,WS.MH.2A Solapur,
+WS.MH.2A.8,Sangole,WS.MH.2A Solapur,subdistrict+AC name,>0,Sangole,4251,Solapur,99,KEEP,,WS.MH.2A Solapur,
+WS.MH.2A.9,Solapur North,WS.MH.2A Solapur,revenue subdistrict,>0,Solapur North,4247,Solapur,54,KEEP,,WS.MH.2A Solapur,
+WS.MH.2B.1,Karmala,WS.MH.2B Madha,subdistrict+AC name,>0,Karmala,4244,Solapur,124,MOVE,,WS.MH.2A Solapur,
+WS.MH.2B.2,Madha,WS.MH.2B Madha,subdistrict+AC name,>0,Madha,4245,Solapur,118,MOVE,,WS.MH.2A Solapur,
+WS.MH.2B.3,Sangola,WS.MH.2B Madha,neither,0,Sangole,4251,Solapur,99,MERGE (twin),WS.MH.2A.8,WS.MH.2A Solapur,LOOSE spelling match: Sangola ~ Sangole
+WS.MH.2B.4,Malshiras,WS.MH.2B Madha,subdistrict+AC name,>0,Malshiras,4250,Solapur,114,MOVE,,WS.MH.2A Solapur,
+WS.MH.2B.5,Phaltan,WS.MH.2B Madha,subdistrict+AC name,>0,Phaltan,4258,Satara,136,MOVE,,WS.MH.2C Satara,
+WS.MH.2B.6,Man,WS.MH.2B Madha,subdistrict+AC name,>0,Man,4259,Satara,109,MOVE,,WS.MH.2C Satara,
+WS.MH.2C.1,Wai,WS.MH.2C Satara,subdistrict+AC name,>0,Wai,4256,Satara,121,KEEP,,WS.MH.2C Satara,
+WS.MH.2C.2,Koregaon,WS.MH.2C Satara,subdistrict+AC name,>0,Koregaon,4261,Satara,142,KEEP,,WS.MH.2C Satara,
+WS.MH.2C.3,Karad North,WS.MH.2C Satara,assembly seat,0,,,,,RETIRE-SEAT,WS.MH.2C.8 Karad,WS.MH.2C Satara,"AC's largest sub-district present in master: Karad (Satara, 92 AC villages)"
+WS.MH.2C.4,Karad South,WS.MH.2C Satara,assembly seat,0,,,,,RETIRE-SEAT,WS.MH.2C.8 Karad,WS.MH.2C Satara,"AC's largest sub-district present in master: Karad (Satara, 143 AC villages)"
+WS.MH.2C.5,Patan,WS.MH.2C Satara,subdistrict+AC name,>0,Patan,4264,Satara,327,KEEP,,WS.MH.2C Satara,
+WS.MH.2C.6,Satara,WS.MH.2C Satara,subdistrict+AC name,>0,Satara,4262,Satara,221,KEEP,,WS.MH.2C Satara,
+WS.MH.2C.7,Jaoli,WS.MH.2C Satara,revenue subdistrict,>0,Jaoli,4263,Satara,154,KEEP,,WS.MH.2C Satara,
+WS.MH.2C.8,Karad,WS.MH.2C Satara,revenue subdistrict,>0,Karad,4265,Satara,226,KEEP,,WS.MH.2C Satara,
+WS.MH.2C.9,Khandala,WS.MH.2C Satara,revenue subdistrict,>0,Khandala,4257,Satara,71,KEEP,,WS.MH.2C Satara,
+WS.MH.2C.A,Khatav,WS.MH.2C Satara,revenue subdistrict,>0,Khatav,4260,Satara,144,KEEP,,WS.MH.2C Satara,
+WS.MH.2C.B,Mahabaleshwar,WS.MH.2C Satara,revenue subdistrict,>0,Mahabaleshwar,4255,Satara,113,KEEP,,WS.MH.2C Satara,
+WS.MH.2D.1,Chiplun,WS.MH.2D Ratnagiri-Sindhudurg,subdistrict+AC name,>0,Chiplun,4269,Ratnagiri,168,MOVE,,WS.MH.36 Ratnagiri (NEW),
+WS.MH.2D.2,Ratnagiri,WS.MH.2D Ratnagiri-Sindhudurg,subdistrict+AC name,>0,Ratnagiri,4271,Ratnagiri,206,MOVE,,WS.MH.36 Ratnagiri (NEW),
+WS.MH.2D.3,Rajapur,WS.MH.2D Ratnagiri-Sindhudurg,subdistrict+AC name,>0,Rajapur,4274,Ratnagiri,237,MOVE,,WS.MH.36 Ratnagiri (NEW),
+WS.MH.2D.4,Kankavli,WS.MH.2D Ratnagiri-Sindhudurg,subdistrict+AC name,>0,Kankavli,4277,Sindhudurg,106,MOVE,,WS.MH.37 Sindhudurg (NEW),
+WS.MH.2D.5,Kudal,WS.MH.2D Ratnagiri-Sindhudurg,subdistrict+AC name,>0,Kudal,4280,Sindhudurg,126,MOVE,,WS.MH.37 Sindhudurg (NEW),
+WS.MH.2D.6,Sawantwadi,WS.MH.2D Ratnagiri-Sindhudurg,subdistrict+AC name,>0,Sawantwadi,4281,Sindhudurg,90,MOVE,,WS.MH.37 Sindhudurg (NEW),
+WS.MH.2D.7,Khed,WS.MH.2D Ratnagiri-Sindhudurg,revenue subdistrict,>0,Khed,4268,Ratnagiri,200,MOVE,,WS.MH.36 Ratnagiri (NEW),
+WS.MH.2D.8,Lanja,WS.MH.2D Ratnagiri-Sindhudurg,revenue subdistrict,>0,Lanja,4273,Ratnagiri,123,MOVE,,WS.MH.36 Ratnagiri (NEW),
+WS.MH.2D.9,Mandangad,WS.MH.2D Ratnagiri-Sindhudurg,revenue subdistrict,>0,Mandangad,4266,Ratnagiri,109,MOVE,,WS.MH.36 Ratnagiri (NEW),
+WS.MH.2D.A,Sangameshwar,WS.MH.2D Ratnagiri-Sindhudurg,revenue subdistrict,>0,Sangameshwar,4272,Ratnagiri,198,MOVE,,WS.MH.36 Ratnagiri (NEW),
+WS.MH.2D.B,Devgad,WS.MH.2D Ratnagiri-Sindhudurg,revenue subdistrict,>0,Devgad,4275,Sindhudurg,98,MOVE,,WS.MH.37 Sindhudurg (NEW),
+WS.MH.2D.C,Dodamarg,WS.MH.2D Ratnagiri-Sindhudurg,revenue subdistrict,>0,Dodamarg,4282,Sindhudurg,62,MOVE,,WS.MH.37 Sindhudurg (NEW),
+WS.MH.2D.D,Malwan,WS.MH.2D Ratnagiri-Sindhudurg,revenue subdistrict,>0,Malwan,4278,Sindhudurg,136,MOVE,,WS.MH.37 Sindhudurg (NEW),
+WS.MH.2D.E,Vaibhavvadi,WS.MH.2D Ratnagiri-Sindhudurg,revenue subdistrict,>0,Vaibhavvadi,4276,Sindhudurg,59,MOVE,,WS.MH.37 Sindhudurg (NEW),
+WS.MH.2D.F,Vengurla,WS.MH.2D Ratnagiri-Sindhudurg,revenue subdistrict,>0,Vengurla,4279,Sindhudurg,84,MOVE,,WS.MH.37 Sindhudurg (NEW),
+WS.MH.2E.1,Chandgad,WS.MH.2E Kolhapur,subdistrict+AC name,>0,Chandgad,4294,Kolhapur,155,KEEP,,WS.MH.2E Kolhapur,
+WS.MH.2E.2,Radhanagari,WS.MH.2E Kolhapur,subdistrict+AC name,>0,Radhanagari,4289,Kolhapur,131,KEEP,,WS.MH.2E Kolhapur,
+WS.MH.2E.3,Kagal,WS.MH.2E Kolhapur,subdistrict+AC name,>0,Kagal,4290,Kolhapur,85,KEEP,,WS.MH.2E Kolhapur,
+WS.MH.2E.4,Kolhapur South,WS.MH.2E Kolhapur,subdistrict+AC name,0,,,,,HAND CHECK,,,no LGD sub-district by name
+WS.MH.2E.5,Kolhapur North,WS.MH.2E Kolhapur,subdistrict+AC name,0,,,,,HAND CHECK,,,no LGD sub-district by name
+WS.MH.2E.6,Karvir,WS.MH.2E Kolhapur,subdistrict+AC name,>0,Karvir,4287,Kolhapur,133,KEEP,,WS.MH.2E Kolhapur,
+WS.MH.2E.7,Ajra,WS.MH.2E Kolhapur,revenue subdistrict,>0,Ajra,4292,Kolhapur,99,KEEP,,WS.MH.2E Kolhapur,
+WS.MH.2E.8,Bavda,WS.MH.2E Kolhapur,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+WS.MH.2E.9,Bhudargad,WS.MH.2E Kolhapur,revenue subdistrict,>0,Bhudargad,4291,Kolhapur,118,KEEP,,WS.MH.2E Kolhapur,
+WS.MH.2E.A,Gadhinglaj,WS.MH.2E Kolhapur,revenue subdistrict,>0,Gadhinglaj,4293,Kolhapur,95,KEEP,,WS.MH.2E Kolhapur,
+WS.MH.2E.B,Panhala,WS.MH.2E Kolhapur,revenue subdistrict,>0,Panhala,4284,Kolhapur,129,KEEP,,WS.MH.2E Kolhapur,
+WS.MH.2F.1,Shahuwadi,WS.MH.2F Hatkanangle,subdistrict+AC name,>0,Shahuwadi,4283,Kolhapur,144,MOVE,,WS.MH.2E Kolhapur,
+WS.MH.2F.2,Hatkanangle,WS.MH.2F Hatkanangle,subdistrict+AC name,>0,Hatkanangle,4285,Kolhapur,64,MOVE,,WS.MH.2E Kolhapur,
+WS.MH.2F.3,Ichalkaranji,WS.MH.2F Hatkanangle,assembly seat,0,,,,,RETIRE-SEAT,WS.MH.2F.2 Hatkanangle,WS.MH.2E Kolhapur,"AC's largest sub-district present in master: Hatkanangle (Kolhapur, 7 AC villages)"
+WS.MH.2F.4,Shirol,WS.MH.2F Hatkanangle,subdistrict+AC name,>0,Shirol,4286,Kolhapur,53,MOVE,,WS.MH.2E Kolhapur,
+WS.MH.2F.5,Islampur,WS.MH.2F Hatkanangle,assembly seat,0,,,,,RETIRE-SEAT,WS.MH.30.C Walwa,WS.MH.30 Sangli,"AC's largest sub-district present in master: Walwa (Sangli, 127 AC villages)"
+WS.MH.2F.6,Shirala,WS.MH.2F Hatkanangle,subdistrict+AC name,>0,Shirala,4295,Sangli,113,MOVE,,WS.MH.30 Sangli,
+WS.MH.30.1,Miraj,WS.MH.30 Sangli,subdistrict+AC name,>0,Miraj,4302,Sangli,77,KEEP,,WS.MH.30 Sangli,
+WS.MH.30.2,Sangli,WS.MH.30 Sangli,assembly seat,0,,,,,RETIRE-SEAT,WS.MH.30.1 Miraj,WS.MH.30 Sangli,"AC's largest sub-district present in master: Miraj (Sangli, 20 AC villages)"
+WS.MH.30.3,Palus-Kadegaon,WS.MH.30 Sangli,assembly seat,0,,,,,RETIRE-SEAT,WS.MH.30.8 Kadegaon,WS.MH.30 Sangli,"AC's largest sub-district present in master: Kadegaon (Sangli, 79 AC villages)"
+WS.MH.30.4,Khanapur,WS.MH.30 Sangli,subdistrict+AC name,>0,Khanapur,4299,Sangli,68,KEEP,,WS.MH.30 Sangli,
+WS.MH.30.5,Tasgaon-Kavathe Mahankal,WS.MH.30 Sangli,assembly seat,0,,,,,RETIRE-SEAT,WS.MH.30.9 Kavathemahankal,WS.MH.30 Sangli,"AC's largest sub-district present in master: Kavathemahankal (Sangli, 18 AC villages)"
+WS.MH.30.6,Jat,WS.MH.30 Sangli,subdistrict+AC name,>0,Jat,4304,Sangli,123,KEEP,,WS.MH.30 Sangli,
+WS.MH.30.7,Atpadi,WS.MH.30 Sangli,revenue subdistrict,>0,Atpadi,4300,Sangli,59,KEEP,,WS.MH.30 Sangli,
+WS.MH.30.8,Kadegaon,WS.MH.30 Sangli,revenue subdistrict,>0,Kadegaon,4298,Sangli,62,KEEP,,WS.MH.30 Sangli,
+WS.MH.30.9,Kavathemahankal,WS.MH.30 Sangli,revenue subdistrict,>0,Kavathemahankal,4303,Sangli,60,KEEP,,WS.MH.30 Sangli,
+WS.MH.30.A,Palus,WS.MH.30 Sangli,revenue subdistrict,>0,Palus,4297,Sangli,35,KEEP,,WS.MH.30 Sangli,
+WS.MH.30.B,Tasgaon,WS.MH.30 Sangli,revenue subdistrict,>0,Tasgaon,4301,Sangli,69,KEEP,,WS.MH.30 Sangli,
+WS.MH.30.C,Walwa,WS.MH.30 Sangli,revenue subdistrict,>0,Walwa,4296,Sangli,99,KEEP,,WS.MH.30 Sangli,

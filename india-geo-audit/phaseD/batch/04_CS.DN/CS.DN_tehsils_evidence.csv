@@ -1,0 +1,3 @@
+tehsil_id,tehsil,our_district,kind,villages_in_master,lgd_subdistrict,lgd_code,lgd_district,lgd_villages,verdict,target,target_district,note
+CS.DN.1.1,Dadra,CS.DN.1 Dadra and Nagar Haveli,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+CS.DN.1.2,Nagar Haveli,CS.DN.1 Dadra and Nagar Haveli,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name

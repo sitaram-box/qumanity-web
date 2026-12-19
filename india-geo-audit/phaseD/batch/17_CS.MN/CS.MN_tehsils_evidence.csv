@@ -1,0 +1,83 @@
+tehsil_id,tehsil,our_district,kind,villages_in_master,lgd_subdistrict,lgd_code,lgd_district,lgd_villages,verdict,target,target_district,note
+CS.MN.1.1,Khundrakpam,CS.MN.1 Inner Manipur,assembly seat,0,,,,,RETIRE-SEAT,CS.MN.1.2B Sawombung,CS.MN.6 Imphal East,"AC's largest sub-district present in master: Sawombung (Imphal East, 51 AC villages)"
+CS.MN.1.2,Heingang,CS.MN.1 Inner Manipur,assembly seat,0,,,,,RETIRE-SEAT,CS.MN.1.2A Porompat,CS.MN.6 Imphal East,"AC's largest sub-district present in master: Porompat (Imphal East, 22 AC villages)"
+CS.MN.1.3,Khurai,CS.MN.1 Inner Manipur,assembly seat,0,,,,,RETIRE-SEAT,CS.MN.1.2A Porompat,CS.MN.6 Imphal East,"AC's largest sub-district present in master: Porompat (Imphal East, 23 AC villages)"
+CS.MN.1.4,Kshetrigao,CS.MN.1 Inner Manipur,assembly seat,0,,,,,RETIRE-SEAT,CS.MN.1.2A Porompat,CS.MN.6 Imphal East,"AC's largest sub-district present in master: Porompat (Imphal East, 25 AC villages)"
+CS.MN.1.5,Thongju,CS.MN.1 Inner Manipur,assembly seat,0,,,,,RETIRE-SEAT,CS.MN.1.29 Keirao Bitra,CS.MN.6 Imphal East,"AC's largest sub-district present in master: Keirao Bitra (Imphal East, 7 AC villages)"
+CS.MN.1.6,Keirao,CS.MN.1 Inner Manipur,assembly seat,0,,,,,RETIRE-SEAT,CS.MN.1.29 Keirao Bitra,CS.MN.6 Imphal East,"AC's largest sub-district present in master: Keirao Bitra (Imphal East, 17 AC villages)"
+CS.MN.1.7,Andro,CS.MN.1 Inner Manipur,assembly seat,0,,,,,RETIRE-SEAT,CS.MN.1.29 Keirao Bitra,CS.MN.6 Imphal East,"AC's largest sub-district present in master: Keirao Bitra (Imphal East, 29 AC villages)"
+CS.MN.1.8,Lamlai,CS.MN.1 Inner Manipur,assembly seat,0,,,,,RETIRE-SEAT,CS.MN.1.2B Sawombung,CS.MN.6 Imphal East,"AC's largest sub-district present in master: Sawombung (Imphal East, 50 AC villages)"
+CS.MN.1.9,Thangmeiband,CS.MN.1 Inner Manipur,assembly seat,0,,,,,RETIRE-SEAT,CS.MN.1.2C Lamphelpat,CS.MN.7 Imphal West,"AC's largest sub-district present in master: Lamphelpat (Imphal West, 9 AC villages)"
+CS.MN.1.A,Uripok,CS.MN.1 Inner Manipur,assembly seat,0,,,,,RETIRE-SEAT,CS.MN.1.2C Lamphelpat,CS.MN.7 Imphal West,"AC's largest sub-district present in master: Lamphelpat (Imphal West, 9 AC villages)"
+CS.MN.1.B,Sagolband,CS.MN.1 Inner Manipur,assembly seat,0,,,,,RETIRE-SEAT,CS.MN.1.2C Lamphelpat,CS.MN.7 Imphal West,"AC's largest sub-district present in master: Lamphelpat (Imphal West, 8 AC villages)"
+CS.MN.1.C,Keishamthong,CS.MN.1 Inner Manipur,assembly seat,0,,,,,RETIRE-SEAT,CS.MN.1.2C Lamphelpat,CS.MN.7 Imphal West,"AC's largest sub-district present in master: Lamphelpat (Imphal West, 8 AC villages)"
+CS.MN.1.D,Singjamei,CS.MN.1 Inner Manipur,assembly seat,0,,,,,RETIRE-SEAT,CS.MN.1.2C Lamphelpat,CS.MN.7 Imphal West,"AC's largest sub-district present in master: Lamphelpat (Imphal West, 10 AC villages)"
+CS.MN.1.E,Yaiskul,CS.MN.1 Inner Manipur,assembly seat,0,,,,,RETIRE-SEAT,CS.MN.1.2A Porompat,CS.MN.6 Imphal East,"AC's largest sub-district present in master: Porompat (Imphal East, 6 AC villages)"
+CS.MN.1.F,Wangkhei,CS.MN.1 Inner Manipur,assembly seat,0,,,,,RETIRE-SEAT,CS.MN.1.2A Porompat,CS.MN.6 Imphal East,"AC's largest sub-district present in master: Porompat (Imphal East, 16 AC villages)"
+CS.MN.1.10,Sekmai,CS.MN.1 Inner Manipur,assembly seat,0,,,,,RETIRE-SEAT,CS.MN.1.11 Lamsang,CS.MN.7 Imphal West,"AC's largest sub-district present in master: Lamsang (Imphal West, 44 AC villages)"
+CS.MN.1.11,Lamsang,CS.MN.1 Inner Manipur,subdistrict+AC name,0,Lamsang,1879,Imphal West,71,MOVE (empty: villages in Phase E),,CS.MN.7 Imphal West (NEW),
+CS.MN.1.12,Konthoujam,CS.MN.1 Inner Manipur,assembly seat,0,,,,,RETIRE-SEAT,CS.MN.1.13 Patsoi,CS.MN.7 Imphal West,"AC's largest sub-district present in master: Patsoi (Imphal West, 15 AC villages)"
+CS.MN.1.13,Patsoi,CS.MN.1 Inner Manipur,subdistrict+AC name,>0,Patsoi,1880,Imphal West,38,MOVE,,CS.MN.7 Imphal West (NEW),
+CS.MN.1.14,Langthabal,CS.MN.1 Inner Manipur,assembly seat,0,,,,,RETIRE-SEAT,CS.MN.1.16 Wangoi,CS.MN.7 Imphal West,"AC's largest sub-district present in master: Wangoi (Imphal West, 24 AC villages)"
+CS.MN.1.15,Naoriya Pakhanglakpa,CS.MN.1 Inner Manipur,assembly seat,0,,,,,RETIRE-SEAT,CS.MN.1.16 Wangoi,CS.MN.7 Imphal West,"AC's largest sub-district present in master: Wangoi (Imphal West, 12 AC villages)"
+CS.MN.1.16,Wangoi,CS.MN.1 Inner Manipur,subdistrict+AC name,>0,Wangoi,1882,Imphal West,51,MOVE,,CS.MN.7 Imphal West (NEW),
+CS.MN.1.17,Mayang Imphal,CS.MN.1 Inner Manipur,assembly seat,0,,,,,RETIRE-SEAT,CS.MN.1.16 Wangoi,CS.MN.7 Imphal West,"AC's largest sub-district present in master: Wangoi (Imphal West, 26 AC villages)"
+CS.MN.1.18,Nambol,CS.MN.1 Inner Manipur,subdistrict+AC name,>0,Nambol,1873,Bishnupur,29,MOVE,,CS.MN.3 Bishnupur (NEW),
+CS.MN.1.19,Oinam,CS.MN.1 Inner Manipur,assembly seat,0,,,,,RETIRE-SEAT,CS.MN.1.18 Nambol,CS.MN.3 Bishnupur,"AC's largest sub-district present in master: Nambol (Bishnupur, 19 AC villages)"
+CS.MN.1.1A,Bishnupur,CS.MN.1 Inner Manipur,subdistrict+AC name,>0,Bishnupur,1874,Bishnupur,15,MOVE,,CS.MN.3 Bishnupur (NEW),
+CS.MN.1.1B,Moirang,CS.MN.1 Inner Manipur,subdistrict+AC name,>0,Moirang,1875,Bishnupur,67,MOVE,,CS.MN.3 Bishnupur (NEW),
+CS.MN.1.1C,Thanga,CS.MN.1 Inner Manipur,assembly seat,0,,,,,RETIRE-SEAT,CS.MN.1.1B Moirang,CS.MN.3 Bishnupur,"AC's largest sub-district present in master: Moirang (Bishnupur, 20 AC villages)"
+CS.MN.1.1D,Kumbi,CS.MN.1 Inner Manipur,assembly seat,0,,,,,RETIRE-SEAT,CS.MN.1.1B Moirang,CS.MN.3 Bishnupur,"AC's largest sub-district present in master: Moirang (Bishnupur, 39 AC villages)"
+CS.MN.1.1E,Lilong,CS.MN.1 Inner Manipur,subdistrict+AC name,>0,Lilong,1876,Thoubal,20,MOVE,,CS.MN.11 Thoubal (NEW),
+CS.MN.1.1F,Thoubal,CS.MN.1 Inner Manipur,subdistrict+AC name,>0,Thoubal,1877,Thoubal,106,MOVE,,CS.MN.11 Thoubal (NEW),
+CS.MN.1.20,Wangkhem,CS.MN.1 Inner Manipur,assembly seat,0,,,,,RETIRE-SEAT,CS.MN.1.1F Thoubal,CS.MN.11 Thoubal,"AC's largest sub-district present in master: Thoubal (Thoubal, 32 AC villages)"
+CS.MN.1.21,Heirok,CS.MN.1 Inner Manipur,assembly seat,0,,,,,RETIRE-SEAT,CS.MN.1.1F Thoubal,CS.MN.11 Thoubal,"AC's largest sub-district present in master: Thoubal (Thoubal, 50 AC villages)"
+CS.MN.1.22,Wangjing Tentha,CS.MN.1 Inner Manipur,assembly seat,0,,,,,RETIRE-SEAT,CS.MN.1.1F Thoubal,CS.MN.11 Thoubal,"AC's largest sub-district present in master: Thoubal (Thoubal, 21 AC villages)"
+CS.MN.1.23,Khangabok,CS.MN.1 Inner Manipur,assembly seat,0,,,,,RETIRE-SEAT,CS.MN.1.1F Thoubal,CS.MN.11 Thoubal,"AC's largest sub-district present in master: Thoubal (Thoubal, 19 AC villages)"
+CS.MN.1.24,Wabgai,CS.MN.1 Inner Manipur,assembly seat,0,,,,,RETIRE-SEAT,CS.MN.1.25 Kakching,CS.MN.9 Kakching,"AC's largest sub-district present in master: Kakching (Kakching, 12 AC villages)"
+CS.MN.1.25,Kakching,CS.MN.1 Inner Manipur,subdistrict+AC name,>0,Kakching,1878,Kakching,51,MOVE,,CS.MN.9 Kakching (NEW),
+CS.MN.1.26,Hiyanglam,CS.MN.1 Inner Manipur,assembly seat,0,,,,,RETIRE-SEAT,CS.MN.1.25 Kakching,CS.MN.9 Kakching,"AC's largest sub-district present in master: Kakching (Kakching, 17 AC villages)"
+CS.MN.1.27,Sugnu,CS.MN.1 Inner Manipur,assembly seat,0,,,,,RETIRE-SEAT,CS.MN.1.25 Kakching,CS.MN.9 Kakching,"AC's largest sub-district present in master: Kakching (Kakching, 4 AC villages)"
+CS.MN.1.28,Jiribam,CS.MN.1 Inner Manipur,subdistrict+AC name,>0,Jiribam,1883,Jiribam,78,MOVE,,CS.MN.8 Jiribam (NEW),
+CS.MN.1.29,Keirao Bitra,CS.MN.1 Inner Manipur,revenue subdistrict,>0,Keirao Bitra,1886,Imphal East,44,MOVE,,CS.MN.6 Imphal East (NEW),
+CS.MN.1.2A,Porompat,CS.MN.1 Inner Manipur,revenue subdistrict,>0,Porompat,1885,Imphal East,94,MOVE,,CS.MN.6 Imphal East (NEW),
+CS.MN.1.2B,Sawombung,CS.MN.1 Inner Manipur,revenue subdistrict,>0,Sawombung,1884,Imphal East,94,MOVE,,CS.MN.6 Imphal East (NEW),
+CS.MN.1.2C,Lamphelpat,CS.MN.1 Inner Manipur,revenue subdistrict,>0,Lamphelpat,1881,Imphal West,41,MOVE,,CS.MN.7 Imphal West (NEW),
+CS.MN.1.2D,Lamshang,CS.MN.1 Inner Manipur,subdistrict+AC name,>0,Lamsang,1879,Imphal West,71,MERGE (twin),CS.MN.1.11,CS.MN.7 Imphal West (NEW),LOOSE spelling match: Lamshang ~ Lamsang
+CS.MN.2.1,Chandel,CS.MN.2 Outer Manipur,subdistrict+AC name,>0,Chandel,1894,Chandel,144,MOVE,,CS.MN.4 Chandel (NEW),
+CS.MN.2.2,Tengnoupal,CS.MN.2 Outer Manipur,subdistrict+AC name,>0,Tengnoupal,1893,Tengnoupal,128,MOVE,,CS.MN.10 Tengnoupal (NEW),
+CS.MN.2.3,Phungyar,CS.MN.2 Outer Manipur,subdistrict+AC name,0,Phungyar,1890,Kamjong,39,MOVE (empty: villages in Phase E),,CS.MN.A Kamjong (NEW),
+CS.MN.2.4,Ukhrul,CS.MN.2 Outer Manipur,subdistrict+AC name,0,Ukhrul,1888,Ukhrul,35,MOVE (empty: villages in Phase E),,CS.MN.12 Ukhrul (NEW),
+CS.MN.2.5,Chingai,CS.MN.2 Outer Manipur,subdistrict+AC name,0,Chingai,1887,Ukhrul,17,MOVE (empty: villages in Phase E),,CS.MN.12 Ukhrul (NEW),
+CS.MN.2.6,Saikul,CS.MN.2 Outer Manipur,subdistrict+AC name,0,Saikul,6493,Kangpokpi,106,MOVE (empty: villages in Phase E),,CS.MN.B Kangpokpi (NEW),
+CS.MN.2.7,Karong,CS.MN.2 Outer Manipur,assembly seat,0,,,,,RETIRE-SEAT,CS.MN.2.1B Purul,CS.MN.E Senapati,"AC's largest sub-district present in master: Purul (Senapati, 13 AC villages)"
+CS.MN.2.8,Mao,CS.MN.2 Outer Manipur,assembly seat,0,,,,,RETIRE-SEAT,CS.MN.2.1A Paomata,CS.MN.E Senapati,"AC's largest sub-district present in master: Paomata (Senapati, 13 AC villages)"
+CS.MN.2.9,Tadubi,CS.MN.2 Outer Manipur,subdistrict+AC name,0,Tadubi,6508,Senapati,54,MOVE (empty: villages in Phase E),,CS.MN.E Senapati (NEW),
+CS.MN.2.A,Kangpokpi,CS.MN.2 Outer Manipur,subdistrict+AC name,0,Kangpokpi,1861,Kangpokpi,39,MOVE (empty: villages in Phase E),,CS.MN.B Kangpokpi (NEW),
+CS.MN.2.B,Saitu,CS.MN.2 Outer Manipur,assembly seat,0,,,,,RETIRE-SEAT,CS.MN.2.1E Saitu-Gamphazol,CS.MN.B Kangpokpi,"AC's largest sub-district present in master: Saitu-Gamphazol (Kangpokpi, 168 AC villages)"
+CS.MN.2.C,Tamei,CS.MN.2 Outer Manipur,assembly seat,0,,,,,RETIRE-SEAT,CS.MN.2.20 Tamenglong West,CS.MN.F Tamenglong,"AC's largest sub-district present in master: Tamenglong West (Tamenglong, 64 AC villages)"
+CS.MN.2.D,Tamenglong,CS.MN.2 Outer Manipur,subdistrict+AC name,>0,Tamenglong,1866,Tamenglong,41,MOVE,,CS.MN.F Tamenglong (NEW),
+CS.MN.2.E,Nungba,CS.MN.2 Outer Manipur,subdistrict+AC name,>0,Nungba,1867,Noney,32,MOVE,,CS.MN.C Noney (NEW),
+CS.MN.2.F,Tipaimukh,CS.MN.2 Outer Manipur,subdistrict+AC name,>0,Tipaimukh,1868,Pherzawl,18,MOVE,,CS.MN.D Pherzawl (NEW),
+CS.MN.2.10,Thanlon,CS.MN.2 Outer Manipur,subdistrict+AC name,>0,Thanlon,1869,Pherzawl,47,MOVE,,CS.MN.D Pherzawl (NEW),
+CS.MN.2.11,Henglep,CS.MN.2 Outer Manipur,subdistrict+AC name,0,Henglep,6502,Churachandpur,109,MOVE (empty: villages in Phase E),,CS.MN.5 Churachandpur (NEW),
+CS.MN.2.12,Churachandpur,CS.MN.2 Outer Manipur,subdistrict+AC name,>0,Churachandpur,1871,Churachandpur,79,MOVE,,CS.MN.5 Churachandpur (NEW),
+CS.MN.2.13,Saikot,CS.MN.2 Outer Manipur,subdistrict+AC name,0,Saikot,6501,Churachandpur,43,MOVE (empty: villages in Phase E),,CS.MN.5 Churachandpur (NEW),
+CS.MN.2.14,Singhat,CS.MN.2 Outer Manipur,assembly seat,0,,,,,RETIRE-SEAT,CS.MN.2.18 Singngat,CS.MN.5 Churachandpur,"AC's largest sub-district present in master: Singngat (Churachandpur, 71 AC villages)"
+CS.MN.2.15,Chakpikarong,CS.MN.2 Outer Manipur,revenue subdistrict,>0,Chakpikarong,1895,Chandel,213,MOVE,,CS.MN.4 Chandel (NEW),
+CS.MN.2.16,Machi,CS.MN.2 Outer Manipur,revenue subdistrict,>0,Machi,1892,Tengnoupal,87,MOVE,,CS.MN.10 Tengnoupal (NEW),
+CS.MN.2.17,Churachandpur North,CS.MN.2 Outer Manipur,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+CS.MN.2.18,Singngat,CS.MN.2 Outer Manipur,revenue subdistrict,>0,Singngat,1872,Churachandpur,71,MOVE,,CS.MN.5 Churachandpur (NEW),
+CS.MN.2.19,Mao Maram,CS.MN.2 Outer Manipur,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+CS.MN.2.1A,Paomata,CS.MN.2 Outer Manipur,revenue subdistrict,>0,Paomata,1859,Senapati,22,MOVE,,CS.MN.E Senapati (NEW),
+CS.MN.2.1B,Purul,CS.MN.2 Outer Manipur,revenue subdistrict,>0,Purul,1860,Senapati,14,MOVE,,CS.MN.E Senapati (NEW),
+CS.MN.2.1C,Sadar Hills East,CS.MN.2 Outer Manipur,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+CS.MN.2.1D,Sadar Hills West,CS.MN.2 Outer Manipur,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+CS.MN.2.1E,Saitu Gamphazol,CS.MN.2 Outer Manipur,revenue subdistrict,>0,Saitu-Gamphazol,1862,Kangpokpi,171,MOVE,,CS.MN.B Kangpokpi (NEW),
+CS.MN.2.1F,Tamenglong North,CS.MN.2 Outer Manipur,revenue subdistrict,>0,Tamenglong North,1865,Tamenglong,41,MOVE,,CS.MN.F Tamenglong (NEW),
+CS.MN.2.20,Tamenglong West,CS.MN.2 Outer Manipur,revenue subdistrict,>0,Tamenglong West,1864,Tamenglong,64,MOVE,,CS.MN.F Tamenglong (NEW),
+CS.MN.2.21,Kamjong Chassad,CS.MN.2 Outer Manipur,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+CS.MN.2.22,Phungyar Phaisat,CS.MN.2 Outer Manipur,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+CS.MN.2.23,Ukhrul North,CS.MN.2 Outer Manipur,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+CS.MN.2.24,Ukhrul South,CS.MN.2 Outer Manipur,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+CS.MN.2.25,Ukhrul Central,CS.MN.2 Outer Manipur,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name

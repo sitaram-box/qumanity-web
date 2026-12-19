@@ -1,0 +1,21 @@
+id,name,lgd_code,lgd_name,verdict,crosswalk_to,note
+SS.KL.1,Kasaragod,558,Kasaragod,KEEP,,
+SS.KL.2,Kannur,557,Kannur,KEEP,,
+SS.KL.3,Vadakara,,,RETIRE (Lok Sabha seat),SS.KL.5 Kozhikode,Kozhikode 59; Kannur 35 (LGD villages of its tehsils)
+SS.KL.4,Wayanad,567,Wayanad,KEEP,,
+SS.KL.5,Kozhikode,561,Kozhikode,KEEP,,
+SS.KL.6,Malappuram,562,Malappuram,KEEP,,
+SS.KL.7,Ponnani,,,RETIRE (Lok Sabha seat),SS.KL.6 Malappuram,Malappuram 58 (LGD villages of its tehsils)
+SS.KL.8,Palakkad,563,Palakkad,KEEP,,
+SS.KL.9,Alathur,,,RETIRE (Lok Sabha seat),SS.KL.8 Palakkad,Palakkad 60; Thrissur 29 (LGD villages of its tehsils)
+SS.KL.A,Thrissur,566,Thrissur,KEEP,,
+SS.KL.B,Chalakudy,,,RETIRE (Lok Sabha seat),SS.KL.A Thrissur,Thrissur 49; Ernakulam 43 (LGD villages of its tehsils)
+SS.KL.C,Ernakulam,555,Ernakulam,KEEP,,
+SS.KL.D,Kottayam,560,Kottayam,KEEP,,
+SS.KL.E,Idukki,556,Idukki,KEEP,,
+SS.KL.F,Mavelikara,,,RETIRE (no LGD district by name; check),SS.KL.12 Kollam,Kollam 42; Alappuzha 40; Kottayam 15 (LGD villages of its tehsils)
+SS.KL.10,Pathanamthitta,564,Pathanamthitta,KEEP,,
+SS.KL.11,Alappuzha,554,Alappuzha,KEEP,,
+SS.KL.12,Kollam,559,Kollam,KEEP,,
+SS.KL.13,Attingal,,,RETIRE (Lok Sabha seat),SS.KL.14 Thiruvananthapuram,Thiruvananthapuram 72 (LGD villages of its tehsils)
+SS.KL.14,Thiruvananthapuram,565,Thiruvananthapuram,KEEP,,

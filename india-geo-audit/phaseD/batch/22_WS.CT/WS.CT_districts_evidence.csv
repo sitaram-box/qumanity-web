@@ -1,0 +1,36 @@
+id,name,lgd_code,lgd_name,verdict,crosswalk_to,note
+WS.CT.1,Bastar,374,Bastar,KEEP,,
+WS.CT.2,Kanker,,,RETIRE (Lok Sabha seat),WS.CT.23 Uttar Bastar Kanker,Uttar Bastar Kanker 724; Balod 217; Kondagaon 90 (LGD villages of its tehsils)
+WS.CT.3,Raipur,387,Raipur,KEEP,,
+WS.CT.4,Durg,378,Durg,KEEP,,
+WS.CT.5,Rajnandgaon,388,Rajnandgaon,KEEP,,
+WS.CT.6,Mahasamund,385,Mahasamund,KEEP,,
+WS.CT.7,Bilaspur,375,Bilaspur,KEEP,,
+WS.CT.8,Janjgir-Champa,379,Janjgir-Champa,KEEP,,
+WS.CT.9,Korba,383,Korba,KEEP,,
+WS.CT.A,Sarguja,,,RETIRE (no LGD district by name; check),WS.CT.22 Surguja,Surguja 533; Surajpur 452; Balrampur-Ramanujganj 372 (LGD villages of its tehsils)
+WS.CT.B,Raigarh,386,Raigarh,KEEP,,
+WS.CT.C,Balod,646,Balod,ADD,,proposed id (next free in master structure)
+WS.CT.D,Balodabazar-Bhatapara,644,Balodabazar-Bhatapara,ADD,,proposed id (next free in master structure)
+WS.CT.E,Balrampur-Ramanujganj,649,Balrampur-Ramanujganj,ADD,,proposed id (next free in master structure)
+WS.CT.F,Bemetara,650,Bemetara,ADD,,proposed id (next free in master structure)
+WS.CT.10,Bijapur,636,Bijapur,ADD,,proposed id (next free in master structure)
+WS.CT.11,Dakshin Bastar Dantewada,376,Dakshin Bastar Dantewada,ADD,,proposed id (next free in master structure)
+WS.CT.12,Dhamtari,377,Dhamtari,ADD,,proposed id (next free in master structure)
+WS.CT.13,Gariyaband,645,Gariyaband,ADD,,proposed id (next free in master structure)
+WS.CT.14,Gaurela-Pendra-Marwahi,734,Gaurela-Pendra-Marwahi,ADD,,proposed id (next free in master structure)
+WS.CT.15,Jashpur,380,Jashpur,ADD,,proposed id (next free in master structure)
+WS.CT.16,Kabeerdham,382,Kabeerdham,ADD,,proposed id (next free in master structure)
+WS.CT.17,Khairagarh-Chhuikhadan-Gandai,759,Khairagarh-Chhuikhadan-Gandai,ADD,,proposed id (next free in master structure)
+WS.CT.18,Kondagaon,643,Kondagaon,ADD,,proposed id (next free in master structure)
+WS.CT.19,Korea,384,Korea,ADD,,proposed id (next free in master structure)
+WS.CT.1A,Manendragarh-Chirmiri-Bharatpur(M C B),760,Manendragarh-Chirmiri-Bharatpur(M C B),ADD,,proposed id (next free in master structure)
+WS.CT.1B,Mohla-Manpur-Ambagarh Chouki,761,Mohla-Manpur-Ambagarh Chouki,ADD,,proposed id (next free in master structure)
+WS.CT.1C,Mungeli,647,Mungeli,ADD,,proposed id (next free in master structure)
+WS.CT.1D,Narayanpur,637,Narayanpur,ADD,,proposed id (next free in master structure)
+WS.CT.1E,Sakti,762,Sakti,ADD,,proposed id (next free in master structure)
+WS.CT.1F,Sarangarh-Bilaigarh,763,Sarangarh-Bilaigarh,ADD,,proposed id (next free in master structure)
+WS.CT.20,Sukma,642,Sukma,ADD,,proposed id (next free in master structure)
+WS.CT.21,Surajpur,648,Surajpur,ADD,,proposed id (next free in master structure)
+WS.CT.22,Surguja,389,Surguja,ADD,,proposed id (next free in master structure)
+WS.CT.23,Uttar Bastar Kanker,381,Uttar Bastar Kanker,ADD,,proposed id (next free in master structure)

@@ -1,0 +1,41 @@
+id,name,lgd_code,lgd_name,verdict,crosswalk_to,note
+CS.AS.1,Sonitpur,301,Sonitpur,KEEP,,
+CS.AS.2,Diphu,,,RETIRE (no LGD district by name; check),CS.AS.1E Karbi Anglong,Karbi Anglong 2552; Dima Hasao 695; West Karbi Anglong 680 (LGD villages of its tehsils)
+CS.AS.3,Kaziranga,,,RETIRE (Lok Sabha seat),CS.AS.1A Golaghat,Golaghat 1182; Nagaon 224; Hojai 143 (LGD villages of its tehsils)
+CS.AS.4,Darrang-Udalguri,,,RETIRE (no LGD district by name; check),CS.AS.27 Udalguri,Udalguri 1184; Baksa 408; Tamulpur 286; Kamrup 209; Darrang 95 (LGD villages of its tehsils)
+CS.AS.5,Lakhimpur,295,Lakhimpur,KEEP,,
+CS.AS.6,Kokrajhar,294,Kokrajhar,KEEP,,
+CS.AS.7,Dhubri,285,Dhubri,KEEP,,
+CS.AS.8,Dibrugarh,286,Dibrugarh,KEEP,,
+CS.AS.9,Jorhat,290,Jorhat,KEEP,,
+CS.AS.A,Nagaon,297,Nagaon,KEEP,,
+CS.AS.B,Barpeta,280,Barpeta,KEEP,,
+CS.AS.C,Guwahati,618,Kamrup Metro,KEEP,,name differs from LGD
+CS.AS.D,Karimganj,,,RETIRE (Lok Sabha seat),CS.AS.24 Sribhumi,Sribhumi 965; Hailakandi 156 (LGD villages of its tehsils)
+CS.AS.E,Silchar,,,RETIRE (Lok Sabha seat),CS.AS.13 Cachar,Cachar 639; Goalpara 539 (LGD villages of its tehsils)
+CS.AS.F,Bajali,739,Bajali,ADD,,proposed id (next free in master structure)
+CS.AS.10,Baksa,616,Baksa,ADD,,proposed id (next free in master structure)
+CS.AS.11,Biswanath,705,Biswanath,ADD,,proposed id (next free in master structure)
+CS.AS.12,Bongaigaon,281,Bongaigaon,ADD,,proposed id (next free in master structure)
+CS.AS.13,Cachar,282,Cachar,ADD,,proposed id (next free in master structure)
+CS.AS.14,Charaideo,708,Charaideo,ADD,,proposed id (next free in master structure)
+CS.AS.15,Chirang,612,Chirang,ADD,,proposed id (next free in master structure)
+CS.AS.16,Darrang,283,Darrang,ADD,,proposed id (next free in master structure)
+CS.AS.17,Dhemaji,284,Dhemaji,ADD,,proposed id (next free in master structure)
+CS.AS.18,Dima Hasao,299,Dima Hasao,ADD,,proposed id (next free in master structure)
+CS.AS.19,Goalpara,287,Goalpara,ADD,,proposed id (next free in master structure)
+CS.AS.1A,Golaghat,288,Golaghat,ADD,,proposed id (next free in master structure)
+CS.AS.1B,Hailakandi,289,Hailakandi,ADD,,proposed id (next free in master structure)
+CS.AS.1C,Hojai,709,Hojai,ADD,,proposed id (next free in master structure)
+CS.AS.1D,Kamrup,291,Kamrup,ADD,,proposed id (next free in master structure)
+CS.AS.1E,Karbi Anglong,292,Karbi Anglong,ADD,,proposed id (next free in master structure)
+CS.AS.1F,Majuli,706,Majuli,ADD,,proposed id (next free in master structure)
+CS.AS.20,Marigaon,296,Marigaon,ADD,,proposed id (next free in master structure)
+CS.AS.21,Nalbari,298,Nalbari,ADD,,proposed id (next free in master structure)
+CS.AS.22,Sivasagar,300,Sivasagar,ADD,,proposed id (next free in master structure)
+CS.AS.23,South Salmara Mancachar,707,South Salmara Mancachar,ADD,,proposed id (next free in master structure)
+CS.AS.24,Sribhumi,293,Sribhumi,ADD,,proposed id (next free in master structure)
+CS.AS.25,Tamulpur,756,Tamulpur,ADD,,proposed id (next free in master structure)
+CS.AS.26,Tinsukia,302,Tinsukia,ADD,,proposed id (next free in master structure)
+CS.AS.27,Udalguri,617,Udalguri,ADD,,proposed id (next free in master structure)
+CS.AS.28,West Karbi Anglong,710,West Karbi Anglong,ADD,,proposed id (next free in master structure)

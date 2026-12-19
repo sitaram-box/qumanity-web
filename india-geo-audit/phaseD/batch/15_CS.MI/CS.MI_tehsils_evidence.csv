@@ -1,0 +1,52 @@
+tehsil_id,tehsil,our_district,kind,villages_in_master,lgd_subdistrict,lgd_code,lgd_district,lgd_villages,verdict,target,target_district,note
+CS.MI.1.1,Hachhek,CS.MI.1 Mizoram,assembly seat,>0,,,,,VILLAGE CHECK,CS.MI.1.32 Reiek,CS.MI.9 Mamit,assembly seat WITH villages: where they belong decides (village check); AC: Zawlnuam (Mamit)=37; Reiek (Mamit)=1
+CS.MI.1.2,Dampa,CS.MI.1 Mizoram,assembly seat,>0,,,,,VILLAGE CHECK,CS.MI.1.32 Reiek,CS.MI.9 Mamit,assembly seat WITH villages: where they belong decides (village check); AC: West Phaileng (Mamit)=24; Reiek (Mamit)=21
+CS.MI.1.3,Mamit,CS.MI.1 Mizoram,assembly seat,0,,,,,RETIRE-SEAT,CS.MI.1.32 Reiek,CS.MI.9 Mamit,"AC's largest sub-district present in master: Reiek (Mamit, 6 AC villages)"
+CS.MI.1.4,Tuirial,CS.MI.1 Mizoram,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Thingdawl (Kolasib)=24
+CS.MI.1.5,Kolasib,CS.MI.1 Mizoram,assembly seat,0,,,,,RETIRE-SEAT,CS.MI.1.2E Bilkhawthlir,CS.MI.6 Kolasib,"AC's largest sub-district present in master: Bilkhawthlir (Kolasib, 49 AC villages)"
+CS.MI.1.6,Serlui,CS.MI.1 Mizoram,assembly seat,0,,,,,RETIRE-SEAT,CS.MI.1.2E Bilkhawthlir,CS.MI.6 Kolasib,"AC's largest sub-district present in master: Bilkhawthlir (Kolasib, 21 AC villages)"
+CS.MI.1.7,Tuivawl,CS.MI.1 Mizoram,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Darlawn (Aizawl)=30
+CS.MI.1.8,Chalfilh,CS.MI.1 Mizoram,assembly seat,0,,,,,RETIRE-SEAT,CS.MI.1.2A Phullen,CS.MI.A Saitual,"AC's largest sub-district present in master: Phullen (Saitual, 31 AC villages)"
+CS.MI.1.9,Tawi,CS.MI.1 Mizoram,assembly seat,0,,,,,RETIRE-SEAT,CS.MI.1.2A Phullen,CS.MI.A Saitual,"AC's largest sub-district present in master: Phullen (Saitual, 17 AC villages)"
+CS.MI.1.A,Aizawl North 1,CS.MI.1 Mizoram,assembly seat,0,,,,,RETIRE-SEAT,CS.MI.1.2C Tlangnuam,CS.MI.2 Aizawl,"AC's largest sub-district present in master: Tlangnuam (Aizawl, 77 AC villages)"
+CS.MI.1.B,Aizawl North 2,CS.MI.1 Mizoram,assembly seat,0,,,,,RETIRE-SEAT,CS.MI.1.2C Tlangnuam,CS.MI.2 Aizawl,"AC's largest sub-district present in master: Tlangnuam (Aizawl, 77 AC villages)"
+CS.MI.1.C,Aizawl North 3,CS.MI.1 Mizoram,assembly seat,0,,,,,RETIRE-SEAT,CS.MI.1.2C Tlangnuam,CS.MI.2 Aizawl,"AC's largest sub-district present in master: Tlangnuam (Aizawl, 77 AC villages)"
+CS.MI.1.D,Aizawl East 1,CS.MI.1 Mizoram,assembly seat,0,,,,,RETIRE-SEAT,CS.MI.1.2C Tlangnuam,CS.MI.2 Aizawl,"AC's largest sub-district present in master: Tlangnuam (Aizawl, 21 AC villages)"
+CS.MI.1.E,Aizawl East 2,CS.MI.1 Mizoram,assembly seat,0,,,,,RETIRE-SEAT,CS.MI.1.2C Tlangnuam,CS.MI.2 Aizawl,"AC's largest sub-district present in master: Tlangnuam (Aizawl, 21 AC villages)"
+CS.MI.1.F,Aizawl West 1,CS.MI.1 Mizoram,assembly seat,0,,,,,RETIRE-SEAT,CS.MI.1.2C Tlangnuam,CS.MI.2 Aizawl,"AC's largest sub-district present in master: Tlangnuam (Aizawl, 18 AC villages)"
+CS.MI.1.10,Aizawl West 2,CS.MI.1 Mizoram,assembly seat,0,,,,,RETIRE-SEAT,CS.MI.1.2C Tlangnuam,CS.MI.2 Aizawl,"AC's largest sub-district present in master: Tlangnuam (Aizawl, 18 AC villages)"
+CS.MI.1.11,Aizawl West 3,CS.MI.1 Mizoram,assembly seat,0,,,,,RETIRE-SEAT,CS.MI.1.2C Tlangnuam,CS.MI.2 Aizawl,"AC's largest sub-district present in master: Tlangnuam (Aizawl, 18 AC villages)"
+CS.MI.1.12,Aizawl South 1,CS.MI.1 Mizoram,assembly seat,0,,,,,RETIRE-SEAT,CS.MI.1.2C Tlangnuam,CS.MI.2 Aizawl,"AC's largest sub-district present in master: Tlangnuam (Aizawl, 6 AC villages)"
+CS.MI.1.13,Aizawl South 2,CS.MI.1 Mizoram,assembly seat,0,,,,,RETIRE-SEAT,CS.MI.1.2C Tlangnuam,CS.MI.2 Aizawl,"AC's largest sub-district present in master: Tlangnuam (Aizawl, 6 AC villages)"
+CS.MI.1.14,Aizawl South 3,CS.MI.1 Mizoram,assembly seat,0,,,,,RETIRE-SEAT,CS.MI.1.2C Tlangnuam,CS.MI.2 Aizawl,"AC's largest sub-district present in master: Tlangnuam (Aizawl, 6 AC villages)"
+CS.MI.1.15,Lengteng,CS.MI.1 Mizoram,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Ngopa (Saitual)=15; Khawzawl (Khawzawl)=7
+CS.MI.1.16,Tuichang,CS.MI.1 Mizoram,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Khawzawl (Khawzawl)=43
+CS.MI.1.17,Champhai North,CS.MI.1 Mizoram,assembly seat,0,,,,,RETIRE-SEAT,CS.MI.1.2D Champhai,CS.MI.3 Champhai,"AC's largest sub-district present in master: Champhai (Champhai, 52 AC villages)"
+CS.MI.1.18,Champhai South,CS.MI.1 Mizoram,assembly seat,0,,,,,RETIRE-SEAT,CS.MI.1.2D Champhai,CS.MI.3 Champhai,"AC's largest sub-district present in master: Champhai (Champhai, 21 AC villages)"
+CS.MI.1.19,East Tuipui,CS.MI.1 Mizoram,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Khawbung (Champhai)=25
+CS.MI.1.1A,Serchhip,CS.MI.1 Mizoram,subdistrict+AC name,>0,Serchhip,1910,Serchhip,44,MOVE,,CS.MI.B Serchhip (NEW),
+CS.MI.1.1B,Tuikum,CS.MI.1 Mizoram,assembly seat,0,,,,,RETIRE-SEAT,CS.MI.1.1A Serchhip,CS.MI.B Serchhip,"AC's largest sub-district present in master: Serchhip (Serchhip, 19 AC villages)"
+CS.MI.1.1C,Hrangturzo,CS.MI.1 Mizoram,assembly seat,>0,,,,,VILLAGE CHECK,CS.MI.1.1A Serchhip,CS.MI.B Serchhip,assembly seat WITH villages: where they belong decides (village check); AC: East Lungdar (Serchhip)=15; Serchhip (Serchhip)=4
+CS.MI.1.1D,South Tuipui,CS.MI.1 Mizoram,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Hnahthial (Hnahthial)=33
+CS.MI.1.1E,Lunglei North,CS.MI.1 Mizoram,assembly seat,0,,,,,RETIRE-SEAT,CS.MI.1.31 Lunglei,CS.MI.8 Lunglei,"AC's largest sub-district present in master: Lunglei (Lunglei, 79 AC villages)"
+CS.MI.1.1F,Lunglei East,CS.MI.1 Mizoram,assembly seat,0,,,,,RETIRE-SEAT,CS.MI.1.31 Lunglei,CS.MI.8 Lunglei,"AC's largest sub-district present in master: Lunglei (Lunglei, 11 AC villages)"
+CS.MI.1.20,Lunglei West,CS.MI.1 Mizoram,assembly seat,0,,,,,RETIRE-SEAT,CS.MI.1.31 Lunglei,CS.MI.8 Lunglei,"AC's largest sub-district present in master: Lunglei (Lunglei, 9 AC villages)"
+CS.MI.1.21,Lunglei South,CS.MI.1 Mizoram,assembly seat,>0,,,,,VILLAGE CHECK,CS.MI.1.31 Lunglei,CS.MI.8 Lunglei,assembly seat WITH villages: where they belong decides (village check); AC: Lunglei (Lunglei)=25; Lungsen (Lunglei)=9
+CS.MI.1.22,Thorang,CS.MI.1 Mizoram,assembly seat,0,,,,,RETIRE-SEAT (target needs hand check),,,Lungsen (Lunglei)=24; Bunghmun (Lunglei)=21
+CS.MI.1.23,West Tuipui,CS.MI.1 Mizoram,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Tlabung (Lunglei)=29; Lungsen (Lunglei)=3
+CS.MI.1.24,Tuichawng,CS.MI.1 Mizoram,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Chawngte (Lawngtlai)=88
+CS.MI.1.25,Lawngtlai West,CS.MI.1 Mizoram,assembly seat,>0,,,,,VILLAGE CHECK,CS.MI.1.30 Lawngtlai,CS.MI.7 Lawngtlai,assembly seat WITH villages: where they belong decides (village check); AC: Lawngtlai (Lawngtlai)=44; Bungtlang South (Lawngtlai)=32
+CS.MI.1.26,Lawngtlai East,CS.MI.1 Mizoram,assembly seat,>0,,,,,VILLAGE CHECK,CS.MI.1.30 Lawngtlai,CS.MI.7 Lawngtlai,assembly seat WITH villages: where they belong decides (village check); AC: Sangau (Lawngtlai)=24; Lawngtlai (Lawngtlai)=8
+CS.MI.1.27,Saiha,CS.MI.1 Mizoram,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Siaha (Siaha)=63
+CS.MI.1.28,Palak,CS.MI.1 Mizoram,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Tipa (Siaha)=45; Siaha (Siaha)=10
+CS.MI.1.29,Aibawk,CS.MI.1 Mizoram,revenue subdistrict,>0,Aibawk,1904,Aizawl,20,MOVE,,CS.MI.2 Aizawl (NEW),
+CS.MI.1.2A,Phullen,CS.MI.1 Mizoram,revenue subdistrict,>0,Phullen,1903,Saitual,31,MOVE,,CS.MI.A Saitual (NEW),
+CS.MI.1.2B,Thingsulthliah,CS.MI.1 Mizoram,revenue subdistrict,>0,Thingsulthliah,1905,Aizawl,10,MOVE,,CS.MI.2 Aizawl (NEW),
+CS.MI.1.2C,Tlangnuam,CS.MI.1 Mizoram,revenue subdistrict,>0,Tlangnuam,1901,Aizawl,13,MOVE,,CS.MI.2 Aizawl (NEW),
+CS.MI.1.2D,Champhai,CS.MI.1 Mizoram,revenue subdistrict,>0,Champhai,1908,Champhai,37,MOVE,,CS.MI.3 Champhai (NEW),
+CS.MI.1.2E,Bilkhawthlir,CS.MI.1 Mizoram,revenue subdistrict,>0,Bilkhawthlir,1900,Kolasib,39,MOVE,,CS.MI.6 Kolasib (NEW),
+CS.MI.1.2F,Tlangnuam,CS.MI.1 Mizoram,revenue subdistrict,>0,Tlangnuam,1901,Aizawl,13,MERGE (twin),CS.MI.1.2C,CS.MI.2 Aizawl (NEW),
+CS.MI.1.30,Lawngtlai,CS.MI.1 Mizoram,revenue subdistrict,>0,Lawngtlai,1917,Lawngtlai,44,MOVE,,CS.MI.7 Lawngtlai (NEW),
+CS.MI.1.31,Lunglei,CS.MI.1 Mizoram,revenue subdistrict,>0,Lunglei,1914,Lunglei,57,MOVE,,CS.MI.8 Lunglei (NEW),
+CS.MI.1.32,Reiek,CS.MI.1 Mizoram,revenue subdistrict,>0,Reiek,1898,Mamit,21,MOVE,,CS.MI.9 Mamit (NEW),
+CS.MI.1.33,Thingsulthliah,CS.MI.1 Mizoram,revenue subdistrict,>0,Thingsulthliah,1905,Aizawl,10,MERGE (twin),CS.MI.1.2B,CS.MI.2 Aizawl (NEW),

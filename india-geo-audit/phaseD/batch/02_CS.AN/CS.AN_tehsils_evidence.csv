@@ -1,0 +1,14 @@
+tehsil_id,tehsil,our_district,kind,villages_in_master,lgd_subdistrict,lgd_code,lgd_district,lgd_villages,verdict,target,target_district,note
+CS.AN.1.1,Port Blair,CS.AN.1 Andaman and Nicobar Islands,revenue subdistrict,>0,Port Blair,5923,South Andamans,35,MOVE,,CS.AN.4 South Andamans (NEW),
+CS.AN.1.2,Ferrargunj,CS.AN.1 Andaman and Nicobar Islands,revenue subdistrict,>0,Ferrargunj,5922,South Andamans,77,MOVE,,CS.AN.4 South Andamans (NEW),
+CS.AN.1.3,Little Andaman,CS.AN.1 Andaman and Nicobar Islands,revenue subdistrict,>0,Little Andaman,5924,South Andamans,19,MOVE,,CS.AN.4 South Andamans (NEW),
+CS.AN.1.4,Diglipur,CS.AN.1 Andaman and Nicobar Islands,revenue subdistrict,>0,Diglipur,5919,North And Middle Andaman,81,MOVE,,CS.AN.3 North And Middle Andaman (NEW),
+CS.AN.1.5,Mayabunder,CS.AN.1 Andaman and Nicobar Islands,revenue subdistrict,>0,Mayabunder,5920,North And Middle Andaman,50,MOVE,,CS.AN.3 North And Middle Andaman (NEW),
+CS.AN.1.6,Rangat,CS.AN.1 Andaman and Nicobar Islands,revenue subdistrict,>0,Rangat,5921,North And Middle Andaman,97,MOVE,,CS.AN.3 North And Middle Andaman (NEW),
+CS.AN.1.7,Car Nicobar,CS.AN.1 Andaman and Nicobar Islands,revenue subdistrict,>0,Car Nicobar,5916,Nicobars,16,MOVE,,CS.AN.2 Nicobars (NEW),
+CS.AN.1.8,Nancowry,CS.AN.1 Andaman and Nicobar Islands,revenue subdistrict,>0,Nancowry,5917,Nicobars,112,MOVE,,CS.AN.2 Nicobars (NEW),
+CS.AN.1.9,Kamorta,CS.AN.1 Andaman and Nicobar Islands,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+CS.AN.1.A,Katchal,CS.AN.1 Andaman and Nicobar Islands,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+CS.AN.1.B,Teressa-Chowra,CS.AN.1 Andaman and Nicobar Islands,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+CS.AN.1.C,Great Nicobar,CS.AN.1 Andaman and Nicobar Islands,revenue subdistrict,>0,Great Nicobar,5918,Nicobars,72,MOVE,,CS.AN.2 Nicobars (NEW),
+CS.AN.1.D,Nancowry,CS.AN.1 Andaman and Nicobar Islands,revenue subdistrict,>0,Nancowry,5917,Nicobars,112,MERGE (twin),CS.AN.1.8,CS.AN.2 Nicobars (NEW),

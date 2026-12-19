@@ -1,0 +1,472 @@
+tehsil_id,tehsil,our_district,kind,villages_in_master,lgd_subdistrict,lgd_code,lgd_district,lgd_villages,verdict,target,target_district,note
+SS.TS.1.1,Sirpur,SS.TS.1 Adilabad,subdistrict+AC name,>0,Sirpur U,4326,Kumuram Bheem Asifabad,16,MOVE,,SS.TS.19 Kumuram Bheem Asifabad (NEW),LOOSE spelling match: Sirpur ~ Sirpur U
+SS.TS.1.2,Asifabad,SS.TS.1 Adilabad,subdistrict+AC name,>0,Asifabad,4319,Kumuram Bheem Asifabad,66,MOVE,,SS.TS.19 Kumuram Bheem Asifabad (NEW),
+SS.TS.1.3,Khanapur,SS.TS.1 Adilabad,subdistrict+AC name,>0,Khanapur,4347,Nirmal,21,MOVE,,SS.TS.1E Nirmal (NEW),
+SS.TS.1.4,Adilabad,SS.TS.1 Adilabad,assembly seat,>0,,,,,VILLAGE CHECK,SS.TS.1.A Bela,SS.TS.1 Adilabad,assembly seat WITH villages: where they belong decides (village check); AC: Adilabad Rural (Adilabad)=89; Mavala (Adilabad)=49; Bela (Adilabad)=46
+SS.TS.1.5,Boath,SS.TS.1 Adilabad,subdistrict+AC name,>0,Boath,4324,Adilabad,29,KEEP,,SS.TS.1 Adilabad,
+SS.TS.1.6,Nirmal,SS.TS.1 Adilabad,subdistrict+AC name,>0,Nirmal Rural,6210,Nirmal,27,MOVE,,SS.TS.1E Nirmal (NEW),admin-suffix match: Nirmal = Nirmal Rural
+SS.TS.1.7,Mudhole,SS.TS.1 Adilabad,subdistrict+AC name,>0,Mudhole,4341,Nirmal,24,MOVE,,SS.TS.1E Nirmal (NEW),
+SS.TS.1.8,Bazarhathnoor,SS.TS.1 Adilabad,revenue subdistrict,>0,Bazarhatnoor,4323,Adilabad,31,KEEP,,SS.TS.1 Adilabad,LOOSE spelling match: Bazarhathnoor ~ Bazarhatnoor
+SS.TS.1.9,Bejjur,SS.TS.1 Adilabad,revenue subdistrict,>0,Bejjur,4317,Kumuram Bheem Asifabad,22,MOVE,,SS.TS.19 Kumuram Bheem Asifabad (NEW),
+SS.TS.1.A,Bela,SS.TS.1 Adilabad,revenue subdistrict,>0,Bela,4308,Adilabad,42,KEEP,,SS.TS.1 Adilabad,
+SS.TS.1.B,Bhainsa,SS.TS.1 Adilabad,revenue subdistrict,>0,Bhainsa,4339,Nirmal,34,MOVE,,SS.TS.1E Nirmal (NEW),
+SS.TS.1.C,Bhimini,SS.TS.1 Adilabad,neither,>0,Bheemini,4328,Mancherial,21,MOVE,,SS.TS.1A Mancherial (NEW),LOOSE spelling match: Bhimini ~ Bheemini
+SS.TS.1.D,Dahegaon,SS.TS.1 Adilabad,neither,>0,Dahegoan,4329,Kumuram Bheem Asifabad,31,MOVE,,SS.TS.19 Kumuram Bheem Asifabad (NEW),LOOSE spelling match: Dahegaon ~ Dahegoan
+SS.TS.1.E,Dandepalle,SS.TS.1 Adilabad,revenue subdistrict,>0,Dandepally,4348,Mancherial,31,MOVE,,SS.TS.1A Mancherial (NEW),LOOSE spelling match: Dandepalle ~ Dandepally
+SS.TS.1.F,Dilawarpur,SS.TS.1 Adilabad,revenue subdistrict,>0,Dilawarpur,4343,Nirmal,21,MOVE,,SS.TS.1E Nirmal (NEW),
+SS.TS.1.10,Gudihathnoor,SS.TS.1 Adilabad,revenue subdistrict,>0,Gudihatnoor,4310,Adilabad,21,KEEP,,SS.TS.1 Adilabad,LOOSE spelling match: Gudihathnoor ~ Gudihatnoor
+SS.TS.1.11,Ichoda,SS.TS.1 Adilabad,revenue subdistrict,>0,Ichoda,4322,Adilabad,35,KEEP,,SS.TS.1 Adilabad,
+SS.TS.1.12,Inderavelly,SS.TS.1 Adilabad,revenue subdistrict,>0,Inderavelly,4311,Adilabad,27,KEEP,,SS.TS.1 Adilabad,
+SS.TS.1.13,Jainad,SS.TS.1 Adilabad,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+SS.TS.1.14,Jainoor,SS.TS.1 Adilabad,revenue subdistrict,>0,Jainoor,4320,Kumuram Bheem Asifabad,18,MOVE,,SS.TS.19 Kumuram Bheem Asifabad (NEW),
+SS.TS.1.15,Jaipur,SS.TS.1 Adilabad,revenue subdistrict,>0,Jaipur,4355,Mancherial,23,MOVE,,SS.TS.1A Mancherial (NEW),
+SS.TS.1.16,Jannaram,SS.TS.1 Adilabad,revenue subdistrict,>0,Jannaram,4334,Mancherial,26,MOVE,,SS.TS.1A Mancherial (NEW),
+SS.TS.1.17,Kaddam,SS.TS.1 Adilabad,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+SS.TS.1.18,Kagaznagar,SS.TS.1 Adilabad,revenue subdistrict,>0,Kagaznagar,4318,Kumuram Bheem Asifabad,37,MOVE,,SS.TS.19 Kumuram Bheem Asifabad (NEW),
+SS.TS.1.19,Kasipet,SS.TS.1 Adilabad,revenue subdistrict,>0,Kasipet,4349,Mancherial,21,MOVE,,SS.TS.1A Mancherial (NEW),
+SS.TS.1.1A,Kerameri,SS.TS.1 Adilabad,revenue subdistrict,>0,Kerameri,4313,Kumuram Bheem Asifabad,47,MOVE,,SS.TS.19 Kumuram Bheem Asifabad (NEW),
+SS.TS.1.1B,Kotapalle,SS.TS.1 Adilabad,revenue subdistrict,>0,Kotapally,4351,Mancherial,37,MOVE,,SS.TS.1A Mancherial (NEW),LOOSE spelling match: Kotapalle ~ Kotapally / Kotepally / Kukatpally
+SS.TS.1.1C,Kouthala,SS.TS.1 Adilabad,revenue subdistrict,>0,Koutala,4316,Kumuram Bheem Asifabad,20,MOVE,,SS.TS.19 Kumuram Bheem Asifabad (NEW),LOOSE spelling match: Kouthala ~ Koutala
+SS.TS.1.1D,Kubeer,SS.TS.1 Adilabad,revenue subdistrict,>0,Kubeer,4338,Nirmal,38,MOVE,,SS.TS.1E Nirmal (NEW),
+SS.TS.1.1E,Kuntala,SS.TS.1 Adilabad,revenue subdistrict,>0,Kuntala,4337,Nirmal,16,MOVE,,SS.TS.1E Nirmal (NEW),
+SS.TS.1.1F,Laxmanchanda,SS.TS.1 Adilabad,revenue subdistrict,>0,Laxmanchanda,4345,Nirmal,18,MOVE,,SS.TS.1E Nirmal (NEW),
+SS.TS.1.20,Lokeswaram,SS.TS.1 Adilabad,revenue subdistrict,>0,Lokeswaram,4342,Nirmal,32,MOVE,,SS.TS.1E Nirmal (NEW),
+SS.TS.1.21,Luxettipet,SS.TS.1 Adilabad,revenue subdistrict,>0,Luxettipet,4353,Mancherial,22,MOVE,,SS.TS.1A Mancherial (NEW),
+SS.TS.1.22,Mamda,SS.TS.1 Adilabad,revenue subdistrict,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+SS.TS.1.23,Mandamarri,SS.TS.1 Adilabad,revenue subdistrict,>0,Mandamarri,4352,Mancherial,12,MOVE,,SS.TS.1A Mancherial (NEW),
+SS.TS.1.24,Narnoor,SS.TS.1 Adilabad,revenue subdistrict,>0,Narnoor,4312,Adilabad,24,KEEP,,SS.TS.1 Adilabad,
+SS.TS.1.25,Nennal,SS.TS.1 Adilabad,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+SS.TS.1.26,Neradigonda,SS.TS.1 Adilabad,revenue subdistrict,>0,Neradigonda,4325,Adilabad,43,KEEP,,SS.TS.1 Adilabad,
+SS.TS.1.27,Rebbana,SS.TS.1 Adilabad,neither,>0,Rebbena,4327,Kumuram Bheem Asifabad,31,MOVE,,SS.TS.19 Kumuram Bheem Asifabad (NEW),LOOSE spelling match: Rebbana ~ Rebbena
+SS.TS.1.28,Sarangapur,SS.TS.1 Adilabad,revenue subdistrict,>0,Sarangapur,4336,Nirmal,27,MOVE,,SS.TS.1E Nirmal (NEW),
+SS.TS.1.29,Talamadugu,SS.TS.1 Adilabad,revenue subdistrict,>0,Talamadugu,4309,Adilabad,28,KEEP,,SS.TS.1 Adilabad,
+SS.TS.1.2A,Tamsi,SS.TS.1 Adilabad,revenue subdistrict,>0,Tamsi,4305,Adilabad,12,KEEP,,SS.TS.1 Adilabad,
+SS.TS.1.2B,Tandur,SS.TS.1 Adilabad,subdistrict+AC name,>0,Tandur,4332,Mancherial,25,MOVE,,SS.TS.1A Mancherial (NEW),
+SS.TS.1.2C,Tanoor,SS.TS.1 Adilabad,revenue subdistrict,>0,Tanoor,4340,Nirmal,33,MOVE,,SS.TS.1E Nirmal (NEW),
+SS.TS.1.2D,Tiryani,SS.TS.1 Adilabad,revenue subdistrict,>0,Tiryani,4333,Kumuram Bheem Asifabad,39,MOVE,,SS.TS.19 Kumuram Bheem Asifabad (NEW),
+SS.TS.1.2E,Utnoor,SS.TS.1 Adilabad,revenue subdistrict,>0,Utnoor,4321,Adilabad,39,KEEP,,SS.TS.1 Adilabad,
+SS.TS.1.2F,Vemanpalle,SS.TS.1 Adilabad,revenue subdistrict,>0,Vemanpally,4330,Mancherial,30,MOVE,,SS.TS.1A Mancherial (NEW),LOOSE spelling match: Vemanpalle ~ Vemanpally
+SS.TS.1.30,Wankdi,SS.TS.1 Adilabad,revenue subdistrict,>0,Wankidi,4314,Kumuram Bheem Asifabad,37,MOVE,,SS.TS.19 Kumuram Bheem Asifabad (NEW),LOOSE spelling match: Wankdi ~ Wankidi
+SS.TS.2.1,Chennur,SS.TS.2 Peddapalli,subdistrict+AC name,>0,Chennur,4356,Mancherial,34,MOVE,,SS.TS.1A Mancherial (NEW),
+SS.TS.2.2,Bellampalli,SS.TS.2 Peddapalli,subdistrict+AC name,>0,Bellampally,4350,Mancherial,13,MOVE,,SS.TS.1A Mancherial (NEW),LOOSE spelling match: Bellampalli ~ Bellampally
+SS.TS.2.3,Mancherial,SS.TS.2 Peddapalli,subdistrict+AC name,>0,Mancherial,4354,Mancherial,6,MOVE,,SS.TS.1A Mancherial (NEW),
+SS.TS.2.4,Dharmapuri,SS.TS.2 Peddapalli,subdistrict+AC name,>0,Dharmapuri,4397,Jagitial,15,MOVE,,SS.TS.14 Jagitial (NEW),
+SS.TS.2.5,Ramagundam,SS.TS.2 Peddapalli,subdistrict+AC name,>0,Ramagundam,4399,Peddapalli,8,KEEP,,SS.TS.2 Peddapalli,
+SS.TS.2.6,Manthani,SS.TS.2 Peddapalli,subdistrict+AC name,>0,Manthani,4401,Peddapalli,35,KEEP,,SS.TS.2 Peddapalli,
+SS.TS.2.7,Peddapalle,SS.TS.2 Peddapalli,subdistrict+AC name,>0,Peddapalli,4408,Peddapalli,23,KEEP,,SS.TS.2 Peddapalli,LOOSE spelling match: Peddapalle ~ Peddapalli
+SS.TS.3.1,Armur,SS.TS.3 Nizamabad,"assembly seat, name = LGD sub-district",>0,Armoor,4360,Nizamabad,18,KEEP,,SS.TS.3 Nizamabad,LOOSE spelling match: Armur ~ Armoor
+SS.TS.3.2,Bodhan,SS.TS.3 Nizamabad,subdistrict+AC name,>0,Bodhan,4370,Nizamabad,38,KEEP,,SS.TS.3 Nizamabad,
+SS.TS.3.3,Nizamabad Urban,SS.TS.3 Nizamabad,neither,>0,Nizamabad Rural,6233,Nizamabad,20,KEEP,,SS.TS.3 Nizamabad,admin-suffix match: Nizamabad Urban = Nizamabad Rural
+SS.TS.3.4,Nizamabad Rural,SS.TS.3 Nizamabad,revenue subdistrict,>0,Nizamabad Rural,6233,Nizamabad,20,MERGE (twin),SS.TS.3.3,SS.TS.3 Nizamabad,
+SS.TS.3.5,Balkonda,SS.TS.3 Nizamabad,subdistrict+AC name,>0,Balkonda,4361,Nizamabad,14,KEEP,,SS.TS.3 Nizamabad,
+SS.TS.3.6,Koratla,SS.TS.3 Nizamabad,"assembly seat, name = LGD sub-district",>0,Korutla,4416,Jagitial,15,MOVE,,SS.TS.14 Jagitial (NEW),LOOSE spelling match: Koratla ~ Korutla
+SS.TS.3.7,Jagtial,SS.TS.3 Nizamabad,subdistrict+AC name,>0,Jagitial,4414,Jagitial,4,MOVE,,SS.TS.14 Jagitial (NEW),LOOSE spelling match: Jagtial ~ Jagitial
+SS.TS.3.8,Bheemgal,SS.TS.3 Nizamabad,revenue subdistrict,>0,Bheemgal,4364,Nizamabad,24,KEEP,,SS.TS.3 Nizamabad,
+SS.TS.3.9,Bhiknoor,SS.TS.3 Nizamabad,revenue subdistrict,>0,Bhiknoor,4391,Kamareddy,15,MOVE,,SS.TS.18 Kamareddy (NEW),
+SS.TS.3.A,Bichkunda,SS.TS.3 Nizamabad,revenue subdistrict,>0,Bichkunda,4374,Kamareddy,30,MOVE,,SS.TS.18 Kamareddy (NEW),
+SS.TS.3.B,Birkoor,SS.TS.3 Nizamabad,neither,>0,Birkur,4375,Kamareddy,16,MOVE,,SS.TS.18 Kamareddy (NEW),LOOSE spelling match: Birkoor ~ Birkur
+SS.TS.3.C,Dharpalle,SS.TS.3 Nizamabad,revenue subdistrict,>0,Dharpally,4378,Nizamabad,16,KEEP,,SS.TS.3 Nizamabad,LOOSE spelling match: Dharpalle ~ Dharpally
+SS.TS.3.D,Dichpalle,SS.TS.3 Nizamabad,revenue subdistrict,>0,Dichpally,4377,Nizamabad,23,KEEP,,SS.TS.3 Nizamabad,LOOSE spelling match: Dichpalle ~ Dichpally
+SS.TS.3.E,Domakonda,SS.TS.3 Nizamabad,revenue subdistrict,>0,Domakonda,4392,Kamareddy,12,MOVE,,SS.TS.18 Kamareddy (NEW),
+SS.TS.3.F,Gandhari,SS.TS.3 Nizamabad,revenue subdistrict,>0,Gandhari,4382,Kamareddy,33,MOVE,,SS.TS.18 Kamareddy (NEW),
+SS.TS.3.10,Jakranpalle,SS.TS.3 Nizamabad,revenue subdistrict,>0,Jakranpally,4366,Nizamabad,17,KEEP,,SS.TS.3 Nizamabad,LOOSE spelling match: Jakranpalle ~ Jakranpally
+SS.TS.3.11,Kammarpalle,SS.TS.3 Nizamabad,revenue subdistrict,>0,Kammarpally,4363,Nizamabad,17,KEEP,,SS.TS.3 Nizamabad,LOOSE spelling match: Kammarpalle ~ Kammarpally
+SS.TS.3.12,Kotgiri,SS.TS.3 Nizamabad,revenue subdistrict,>0,Kotagiri,4371,Nizamabad,20,KEEP,,SS.TS.3 Nizamabad,LOOSE spelling match: Kotgiri ~ Kotagiri
+SS.TS.3.13,Lingampet,SS.TS.3 Nizamabad,revenue subdistrict,>0,Lingampet,4388,Kamareddy,23,MOVE,,SS.TS.18 Kamareddy (NEW),
+SS.TS.3.14,Machareddy,SS.TS.3 Nizamabad,revenue subdistrict,>0,Machareddy,4380,Kamareddy,14,MOVE,,SS.TS.18 Kamareddy (NEW),
+SS.TS.3.15,Madnoor,SS.TS.3 Nizamabad,revenue subdistrict,>0,Madnoor,4372,Kamareddy,27,MOVE,,SS.TS.18 Kamareddy (NEW),
+SS.TS.3.16,Makloor,SS.TS.3 Nizamabad,revenue subdistrict,>0,Makloor,4367,Nizamabad,26,KEEP,,SS.TS.3 Nizamabad,
+SS.TS.3.17,Mortad,SS.TS.3 Nizamabad,revenue subdistrict,>0,Morthad,4362,Nizamabad,10,KEEP,,SS.TS.3 Nizamabad,LOOSE spelling match: Mortad ~ Morthad
+SS.TS.3.18,Nagareddipet,SS.TS.3 Nizamabad,neither,>0,Nagireddypet,4387,Kamareddy,22,MOVE,,SS.TS.18 Kamareddy (NEW),LOOSE spelling match: Nagareddipet ~ Nagireddypet
+SS.TS.3.19,Nandipet,SS.TS.3 Nizamabad,revenue subdistrict,>0,Nandipet,4359,Nizamabad,21,KEEP,,SS.TS.3 Nizamabad,
+SS.TS.3.1A,Navipet,SS.TS.3 Nizamabad,revenue subdistrict,>0,Navipet,4358,Nizamabad,32,KEEP,,SS.TS.3 Nizamabad,
+SS.TS.3.1B,Nizamsagar,SS.TS.3 Nizamabad,revenue subdistrict,>0,Nizamsagar,4385,Kamareddy,12,MOVE,,SS.TS.18 Kamareddy (NEW),
+SS.TS.3.1C,Pitlam,SS.TS.3 Nizamabad,revenue subdistrict,>0,Pitlam,4384,Kamareddy,27,MOVE,,SS.TS.18 Kamareddy (NEW),
+SS.TS.3.1D,Ranjal,SS.TS.3 Nizamabad,neither,>0,Renjal,4357,Nizamabad,11,KEEP,,SS.TS.3 Nizamabad,LOOSE spelling match: Ranjal ~ Renjal
+SS.TS.3.1E,Sadasivanagar,SS.TS.3 Nizamabad,revenue subdistrict,>0,Sadashivanagar,4381,Kamareddy,23,MOVE,,SS.TS.18 Kamareddy (NEW),LOOSE spelling match: Sadasivanagar ~ Sadashivanagar
+SS.TS.3.1F,Sirkonda,SS.TS.3 Nizamabad,revenue subdistrict,>0,Sirikonda,4379,Nizamabad,19,KEEP,,SS.TS.3 Nizamabad,LOOSE spelling match: Sirkonda ~ Sirikonda
+SS.TS.3.20,Tadwai,SS.TS.3 Nizamabad,revenue subdistrict,>0,Tadwai,4389,Kamareddy,21,MOVE,,SS.TS.18 Kamareddy (NEW),
+SS.TS.3.21,Varni,SS.TS.3 Nizamabad,revenue subdistrict,>0,Varni,4376,Nizamabad,14,KEEP,,SS.TS.3 Nizamabad,
+SS.TS.3.22,Velpur,SS.TS.3 Nizamabad,neither,>0,Vailpoor,4365,Nizamabad,17,KEEP,,SS.TS.3 Nizamabad,LOOSE spelling match: Velpur ~ Vailpoor / Balapur
+SS.TS.3.23,Yedpalle,SS.TS.3 Nizamabad,neither,>0,Yedapally,4369,Nizamabad,16,KEEP,,SS.TS.3 Nizamabad,LOOSE spelling match: Yedpalle ~ Yedapally
+SS.TS.4.1,Jukkal,SS.TS.4 Zahirabad,subdistrict+AC name,>0,Jukkal,4373,Kamareddy,31,MOVE,,SS.TS.18 Kamareddy (NEW),
+SS.TS.4.2,Banswada,SS.TS.4 Zahirabad,subdistrict+AC name,>0,Banswada,4383,Kamareddy,19,MOVE,,SS.TS.18 Kamareddy (NEW),
+SS.TS.4.3,Yellareddy,SS.TS.4 Zahirabad,subdistrict+AC name,>0,Yellareddy,4386,Kamareddy,31,MOVE,,SS.TS.18 Kamareddy (NEW),
+SS.TS.4.4,Kamareddy,SS.TS.4 Zahirabad,subdistrict+AC name,>0,Kamareddy,4390,Kamareddy,22,MOVE,,SS.TS.18 Kamareddy (NEW),
+SS.TS.4.5,Narayankhed,SS.TS.4 Zahirabad,subdistrict+AC name,>0,Narayankhed,4452,Sangareddy,33,MOVE,,SS.TS.21 Sangareddy (NEW),
+SS.TS.4.6,Andole,SS.TS.4 Zahirabad,subdistrict+AC name,>0,Andole,4479,Sangareddy,27,MOVE,,SS.TS.21 Sangareddy (NEW),
+SS.TS.4.7,Zahirabad,SS.TS.4 Zahirabad,subdistrict+AC name,>0,Zahirabad,4474,Sangareddy,24,MOVE,,SS.TS.21 Sangareddy (NEW),
+SS.TS.5.1,Karimnagar,SS.TS.5 Karimnagar,subdistrict+AC name,>0,Karimnagar,6231,Karimnagar,15,KEEP,,SS.TS.5 Karimnagar,
+SS.TS.5.2,Choppadandi,SS.TS.5 Karimnagar,subdistrict+AC name,>0,Choppadandi,4424,Karimnagar,12,KEEP,,SS.TS.5 Karimnagar,
+SS.TS.5.3,Vemulawada,SS.TS.5 Karimnagar,subdistrict+AC name,>0,Vemulawada,4430,Rajanna Sircilla,8,MOVE,,SS.TS.1F Rajanna Sircilla (NEW),
+SS.TS.5.4,Sircilla,SS.TS.5 Karimnagar,subdistrict+AC name,>0,Sircilla,4435,Rajanna Sircilla,5,MOVE,,SS.TS.1F Rajanna Sircilla (NEW),
+SS.TS.5.5,Manakondur,SS.TS.5 Karimnagar,subdistrict+AC name,>0,Manakondur,4427,Karimnagar,18,KEEP,,SS.TS.5 Karimnagar,
+SS.TS.5.6,Huzurabad,SS.TS.5 Karimnagar,subdistrict+AC name,>0,Huzurabad,4446,Karimnagar,13,KEEP,,SS.TS.5 Karimnagar,
+SS.TS.5.7,Husnabad,SS.TS.5 Karimnagar,subdistrict+AC name,>0,Husnabad,4444,Siddipet,11,MOVE,,SS.TS.22 Siddipet (NEW),
+SS.TS.5.8,Bejjanki,SS.TS.5 Karimnagar,revenue subdistrict,>0,Bejjanki,4437,Siddipet,16,MOVE,,SS.TS.22 Siddipet (NEW),
+SS.TS.5.9,Bheemadevarpalle,SS.TS.5 Karimnagar,revenue subdistrict,>0,Bheemadevarpalli,4448,Hanumakonda,12,MOVE,,SS.TS.13 Hanumakonda (NEW),LOOSE spelling match: Bheemadevarpalle ~ Bheemadevarpalli
+SS.TS.5.A,Boinpalle,SS.TS.5 Karimnagar,revenue subdistrict,>0,Boinpalli,4429,Rajanna Sircilla,16,MOVE,,SS.TS.1F Rajanna Sircilla (NEW),LOOSE spelling match: Boinpalle ~ Boinpalli
+SS.TS.5.B,Chandurthi,SS.TS.5 Karimnagar,revenue subdistrict,>0,Chandurthi,4419,Rajanna Sircilla,11,MOVE,,SS.TS.1F Rajanna Sircilla (NEW),
+SS.TS.5.C,Chigurumamidi,SS.TS.5 Karimnagar,revenue subdistrict,>0,Chigurumamidi,4442,Karimnagar,11,KEEP,,SS.TS.5 Karimnagar,
+SS.TS.5.D,Dharmaram,SS.TS.5 Karimnagar,revenue subdistrict,>0,Dharmaram,4411,Peddapalli,16,MOVE,,SS.TS.2 Peddapalli,
+SS.TS.5.E,Elgaid,SS.TS.5 Karimnagar,revenue subdistrict,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+SS.TS.5.F,Elkathurthi,SS.TS.5 Karimnagar,revenue subdistrict,>0,Elkathurthy,4449,Hanumakonda,13,MOVE,,SS.TS.13 Hanumakonda (NEW),LOOSE spelling match: Elkathurthi ~ Elkathurthy
+SS.TS.5.10,Ellanthakunta,SS.TS.5 Karimnagar,revenue subdistrict,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+SS.TS.5.11,Gambhiraopet,SS.TS.5 Karimnagar,revenue subdistrict,>0,Gambhiraopet,4433,Rajanna Sircilla,18,MOVE,,SS.TS.1F Rajanna Sircilla (NEW),
+SS.TS.5.12,Gangadhara,SS.TS.5 Karimnagar,revenue subdistrict,>0,Gangadhara,4422,Karimnagar,19,KEEP,,SS.TS.5 Karimnagar,
+SS.TS.5.13,Gollapalle,SS.TS.5 Karimnagar,revenue subdistrict,>0,Gollapalli,4412,Jagitial,21,MOVE,,SS.TS.14 Jagitial (NEW),LOOSE spelling match: Gollapalle ~ Gollapalli
+SS.TS.5.14,Ibrahimpatnam,SS.TS.5 Karimnagar,subdistrict+AC name,>0,Ibrahimpatnam,4393,Jagitial,16,MOVE,,SS.TS.14 Jagitial (NEW),
+SS.TS.5.15,Jammikunta,SS.TS.5 Karimnagar,revenue subdistrict,>0,Jammikunta,4440,Karimnagar,9,KEEP,,SS.TS.5 Karimnagar,
+SS.TS.5.16,Julapalle,SS.TS.5 Karimnagar,revenue subdistrict,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+SS.TS.5.17,Kamalapur,SS.TS.5 Karimnagar,revenue subdistrict,>0,Kamalapur,4447,Hanumakonda,16,MOVE,,SS.TS.13 Hanumakonda (NEW),
+SS.TS.5.18,Kamanpur,SS.TS.5 Karimnagar,revenue subdistrict,>0,Kamanpur,4400,Peddapalli,11,MOVE,,SS.TS.2 Peddapalli,
+SS.TS.5.19,Kataram,SS.TS.5 Karimnagar,revenue subdistrict,>0,Kataram,4402,Jayashankar Bhupalapally,31,MOVE,,SS.TS.16 Jayashankar Bhupalapally (NEW),
+SS.TS.5.1A,Kathlapur,SS.TS.5 Karimnagar,revenue subdistrict,>0,Kathlapur,4418,Jagitial,19,MOVE,,SS.TS.14 Jagitial (NEW),
+SS.TS.5.1B,Kodimial,SS.TS.5 Karimnagar,revenue subdistrict,>0,Kodimial,4420,Jagitial,15,MOVE,,SS.TS.14 Jagitial (NEW),
+SS.TS.5.1C,Koheda,SS.TS.5 Karimnagar,revenue subdistrict,>0,Koheda,4443,Siddipet,16,MOVE,,SS.TS.22 Siddipet (NEW),
+SS.TS.5.1D,Konaraopeta,SS.TS.5 Karimnagar,revenue subdistrict,>0,Konaraopet,4431,Rajanna Sircilla,20,MOVE,,SS.TS.1F Rajanna Sircilla (NEW),LOOSE spelling match: Konaraopeta ~ Konaraopet
+SS.TS.5.1E,Mahadevpur,SS.TS.5 Karimnagar,revenue subdistrict,>0,Mahadevpur,4403,Jayashankar Bhupalapally,31,MOVE,,SS.TS.16 Jayashankar Bhupalapally (NEW),
+SS.TS.5.1F,Malharrao,SS.TS.5 Karimnagar,revenue subdistrict,>0,Malharrao,4405,Jayashankar Bhupalapally,22,MOVE,,SS.TS.16 Jayashankar Bhupalapally (NEW),
+SS.TS.5.20,Mallapur,SS.TS.5 Karimnagar,revenue subdistrict,>0,Mallapur,4394,Jagitial,22,MOVE,,SS.TS.14 Jagitial (NEW),
+SS.TS.5.21,Mallial,SS.TS.5 Karimnagar,revenue subdistrict,>0,Mallial,4413,Jagitial,15,MOVE,,SS.TS.14 Jagitial (NEW),
+SS.TS.5.22,Medipalle,SS.TS.5 Karimnagar,revenue subdistrict,>0,Medipalli,4415,Jagitial,10,MOVE,,SS.TS.14 Jagitial (NEW),LOOSE spelling match: Medipalle ~ Medipalli / Medipally
+SS.TS.5.23,Metpalle,SS.TS.5 Karimnagar,neither,>0,Metpalli,4417,Jagitial,19,MOVE,,SS.TS.14 Jagitial (NEW),LOOSE spelling match: Metpalle ~ Metpalli
+SS.TS.5.24,Mustabad,SS.TS.5 Karimnagar,revenue subdistrict,>0,Mustabad,4434,Rajanna Sircilla,16,MOVE,,SS.TS.1F Rajanna Sircilla (NEW),
+SS.TS.5.25,Mutharam,SS.TS.5 Karimnagar,revenue subdistrict,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+SS.TS.5.26,Odela,SS.TS.5 Karimnagar,revenue subdistrict,>0,Odela,4426,Peddapalli,11,MOVE,,SS.TS.2 Peddapalli,
+SS.TS.5.27,Pegadapalle,SS.TS.5 Karimnagar,revenue subdistrict,>0,Pegadapalli,4421,Jagitial,14,MOVE,,SS.TS.14 Jagitial (NEW),LOOSE spelling match: Pegadapalle ~ Pegadapalli
+SS.TS.5.28,Raikal,SS.TS.5 Karimnagar,revenue subdistrict,>0,Raikal,4395,Jagitial,20,MOVE,,SS.TS.14 Jagitial (NEW),
+SS.TS.5.29,Ramadugu,SS.TS.5 Karimnagar,revenue subdistrict,>0,Ramadugu,4423,Karimnagar,19,KEEP,,SS.TS.5 Karimnagar,
+SS.TS.5.2A,Saidapur,SS.TS.5 Karimnagar,revenue subdistrict,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+SS.TS.5.2B,Sarangapur,SS.TS.5 Karimnagar,revenue subdistrict,>0,Sarangapur,4396,Jagitial,12,MOVE,,SS.TS.14 Jagitial (NEW),
+SS.TS.5.2C,Shankarapatnam,SS.TS.5 Karimnagar,revenue subdistrict,>0,Shankarapatnam,4441,Karimnagar,17,KEEP,,SS.TS.5 Karimnagar,
+SS.TS.5.2D,Srirampur,SS.TS.5 Karimnagar,revenue subdistrict,>0,Srirampur,4407,Peddapalli,17,MOVE,,SS.TS.2 Peddapalli,
+SS.TS.5.2E,Sultanabad,SS.TS.5 Karimnagar,revenue subdistrict,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+SS.TS.5.2F,Timmapur,SS.TS.5 Karimnagar,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+SS.TS.5.30,Veenavanka,SS.TS.5 Karimnagar,revenue subdistrict,>0,Veenavanka,4439,Karimnagar,14,KEEP,,SS.TS.5 Karimnagar,
+SS.TS.5.31,Velgatoor,SS.TS.5 Karimnagar,neither,>0,Velgatur,4398,Jagitial,12,MOVE,,SS.TS.14 Jagitial (NEW),LOOSE spelling match: Velgatoor ~ Velgatur
+SS.TS.5.32,Yellareddipet,SS.TS.5 Karimnagar,revenue subdistrict,>0,Yellareddipet,4432,Rajanna Sircilla,17,MOVE,,SS.TS.1F Rajanna Sircilla (NEW),
+SS.TS.6.1,Siddipet,SS.TS.6 Medak,assembly seat,>0,,,,,VILLAGE CHECK,SS.TS.5.8 Bejjanki,SS.TS.22 Siddipet,assembly seat WITH villages: where they belong decides (village check); AC: Siddipet Urban (Siddipet)=52; Bejjanki (Siddipet)=34; Gajwel (Siddipet)=34
+SS.TS.6.2,Medak,SS.TS.6 Medak,subdistrict+AC name,>0,Medak,4456,Medak,18,KEEP,,SS.TS.6 Medak,
+SS.TS.6.3,Narsapur,SS.TS.6 Medak,subdistrict+AC name,>0,Narsapur,4488,Medak,38,KEEP,,SS.TS.6 Medak,
+SS.TS.6.4,Sangareddy,SS.TS.6 Medak,subdistrict+AC name,>0,Sangareddy,4492,Sangareddy,14,MOVE,,SS.TS.21 Sangareddy (NEW),
+SS.TS.6.5,Patancheru,SS.TS.6 Medak,subdistrict+AC name,>0,Patancheru,4494,Sangareddy,20,MOVE,,SS.TS.21 Sangareddy (NEW),
+SS.TS.6.6,Dubbak,SS.TS.6 Medak,subdistrict+AC name,>0,Dubbak,4458,Siddipet,21,MOVE,,SS.TS.22 Siddipet (NEW),
+SS.TS.6.7,Gajwel,SS.TS.6 Medak,subdistrict+AC name,>0,Gajwel,4483,Siddipet,28,MOVE,,SS.TS.22 Siddipet (NEW),
+SS.TS.6.8,Alladurg,SS.TS.6 Medak,revenue subdistrict,>0,Alladurg,4470,Medak,14,KEEP,,SS.TS.6 Medak,
+SS.TS.6.9,Chegunta,SS.TS.6 Medak,revenue subdistrict,>0,Chegunta,4466,Medak,20,KEEP,,SS.TS.6 Medak,
+SS.TS.6.A,Chinnakodur,SS.TS.6 Medak,revenue subdistrict,>0,Chinnakodur,4460,Siddipet,20,MOVE,,SS.TS.22 Siddipet (NEW),
+SS.TS.6.B,Doultabad,SS.TS.6 Medak,revenue subdistrict,>0,Doultabad,4465,Siddipet,20,MOVE,,SS.TS.22 Siddipet (NEW),
+SS.TS.6.C,Hathnoora,SS.TS.6 Medak,revenue subdistrict,>0,Hathnoora,4489,Sangareddy,36,MOVE,,SS.TS.21 Sangareddy (NEW),
+SS.TS.6.D,Jagdevpur,SS.TS.6 Medak,revenue subdistrict,>0,Jagdevpur,4484,Siddipet,18,MOVE,,SS.TS.22 Siddipet (NEW),
+SS.TS.6.E,Jharasangam,SS.TS.6 Medak,revenue subdistrict,>0,Jharasangam,4476,Sangareddy,35,MOVE,,SS.TS.21 Sangareddy (NEW),
+SS.TS.6.F,Jinnaram,SS.TS.6 Medak,revenue subdistrict,>0,Jinnaram,4493,Sangareddy,20,MOVE,,SS.TS.21 Sangareddy (NEW),
+SS.TS.6.10,Kalher,SS.TS.6 Medak,revenue subdistrict,>0,Kalher,4453,Sangareddy,10,MOVE,,SS.TS.21 Sangareddy (NEW),
+SS.TS.6.11,Kangti,SS.TS.6 Medak,revenue subdistrict,>0,Kangti,4450,Sangareddy,26,MOVE,,SS.TS.21 Sangareddy (NEW),
+SS.TS.6.12,Kohir,SS.TS.6 Medak,revenue subdistrict,>0,Kohir,4475,Sangareddy,23,MOVE,,SS.TS.21 Sangareddy (NEW),
+SS.TS.6.13,Kondapak,SS.TS.6 Medak,revenue subdistrict,>0,Kondapak,4462,Siddipet,11,MOVE,,SS.TS.22 Siddipet (NEW),
+SS.TS.6.14,Kondapur,SS.TS.6 Medak,revenue subdistrict,>0,Kondapur,4491,Sangareddy,23,MOVE,,SS.TS.21 Sangareddy (NEW),
+SS.TS.6.15,Kowdipalle,SS.TS.6 Medak,revenue subdistrict,>0,Kowdipally,4480,Medak,25,KEEP,,SS.TS.6 Medak,LOOSE spelling match: Kowdipalle ~ Kowdipally
+SS.TS.6.16,Kulcharam,SS.TS.6 Medak,revenue subdistrict,>0,Kulcharam,4468,Medak,21,KEEP,,SS.TS.6 Medak,
+SS.TS.6.17,Manoor,SS.TS.6 Medak,revenue subdistrict,>0,Manoor,4451,Sangareddy,24,MOVE,,SS.TS.21 Sangareddy (NEW),
+SS.TS.6.18,Mirdoddi,SS.TS.6 Medak,revenue subdistrict,>0,Mirdoddi,4464,Siddipet,9,MOVE,,SS.TS.22 Siddipet (NEW),
+SS.TS.6.19,Mulug,SS.TS.6 Medak,subdistrict+AC name,>0,Mulug,4486,Siddipet,28,MOVE,,SS.TS.22 Siddipet (NEW),
+SS.TS.6.1A,Munpalle,SS.TS.6 Medak,neither,>0,Munipally,4477,Sangareddy,34,MOVE,,SS.TS.21 Sangareddy (NEW),LOOSE spelling match: Munpalle ~ Munipally
+SS.TS.6.1B,Nangnoor,SS.TS.6 Medak,revenue subdistrict,>0,Nangnoor,4461,Siddipet,21,MOVE,,SS.TS.22 Siddipet (NEW),
+SS.TS.6.1C,Nyalkal,SS.TS.6 Medak,revenue subdistrict,>0,Nyalkal,4473,Sangareddy,39,MOVE,,SS.TS.21 Sangareddy (NEW),
+SS.TS.6.1D,Papannapet,SS.TS.6 Medak,revenue subdistrict,>0,Papannapet,4455,Medak,26,KEEP,,SS.TS.6 Medak,
+SS.TS.6.1E,Pulkal,SS.TS.6 Medak,revenue subdistrict,>0,Pulkal,4478,Sangareddy,16,MOVE,,SS.TS.21 Sangareddy (NEW),
+SS.TS.6.1F,Raikode,SS.TS.6 Medak,revenue subdistrict,>0,Raikode,4472,Sangareddy,38,MOVE,,SS.TS.21 Sangareddy (NEW),
+SS.TS.6.20,Ramachandrapuram,SS.TS.6 Medak,revenue subdistrict,>0,Ramchandrapuram,4495,Sangareddy,9,MOVE,,SS.TS.21 Sangareddy (NEW),LOOSE spelling match: Ramachandrapuram ~ Ramchandrapuram
+SS.TS.6.21,Ramayampet,SS.TS.6 Medak,revenue subdistrict,>0,Ramayampet,4457,Medak,17,KEEP,,SS.TS.6 Medak,
+SS.TS.6.22,Regode,SS.TS.6 Medak,revenue subdistrict,>0,Regode,4471,Medak,17,KEEP,,SS.TS.6 Medak,
+SS.TS.6.23,Sadasivpet,SS.TS.6 Medak,revenue subdistrict,>0,Sadasivpet,4490,Sangareddy,30,MOVE,,SS.TS.21 Sangareddy (NEW),
+SS.TS.6.24,Shankarampet,SS.TS.6 Medak,revenue subdistrict,>0,Shankarampet (A),4454,Medak,24,KEEP,,SS.TS.6 Medak,LOOSE spelling match: Shankarampet ~ Shankarampet (A)
+SS.TS.6.25,Shivampet,SS.TS.6 Medak,revenue subdistrict,>0,Shivampet,4487,Medak,27,KEEP,,SS.TS.6 Medak,
+SS.TS.6.26,Tekmal,SS.TS.6 Medak,revenue subdistrict,>0,Tekmal,4469,Medak,22,KEEP,,SS.TS.6 Medak,
+SS.TS.6.27,Thoguta,SS.TS.6 Medak,revenue subdistrict,>0,Thoguta,4463,Siddipet,16,MOVE,,SS.TS.22 Siddipet (NEW),
+SS.TS.6.28,Tupran,SS.TS.6 Medak,neither,>0,Toopran,4482,Medak,23,KEEP,,SS.TS.6 Medak,LOOSE spelling match: Tupran ~ Toopran
+SS.TS.6.29,Wargal,SS.TS.6 Medak,revenue subdistrict,>0,Wargal,4485,Siddipet,22,MOVE,,SS.TS.22 Siddipet (NEW),
+SS.TS.6.2A,Yeldurthy,SS.TS.6 Medak,revenue subdistrict,>0,Yeldurthy,4481,Medak,16,KEEP,,SS.TS.6 Medak,
+SS.TS.7.1,Medchal,SS.TS.7 Malkajgiri,subdistrict+AC name,>0,Medchal,4519,Medchal Malkajgiri,27,MOVE,,SS.TS.1B Medchal Malkajgiri (NEW),
+SS.TS.7.2,Malkajgiri,SS.TS.7 Malkajgiri,subdistrict+AC name,>0,Malkajgiri,4521,Medchal Malkajgiri,2,MOVE,,SS.TS.1B Medchal Malkajgiri (NEW),
+SS.TS.7.3,Quthbullapur,SS.TS.7 Malkajgiri,"assembly seat, name = LGD sub-district",>0,Qutballapur,4518,Medchal Malkajgiri,6,MOVE,,SS.TS.1B Medchal Malkajgiri (NEW),LOOSE spelling match: Quthbullapur ~ Qutballapur
+SS.TS.7.4,Kukatpally,SS.TS.7 Malkajgiri,subdistrict+AC name,0,Kukatpally,6327,Medchal Malkajgiri,6,MOVE (empty: villages in Phase E),,SS.TS.1B Medchal Malkajgiri (NEW),
+SS.TS.7.5,Uppal,SS.TS.7 Malkajgiri,subdistrict+AC name,>0,Uppal,4524,Medchal Malkajgiri,14,MOVE,,SS.TS.1B Medchal Malkajgiri (NEW),
+SS.TS.7.6,Lal Bahadur Nagar,SS.TS.7 Malkajgiri,assembly seat,0,,,,,RETIRE-SEAT,SS.TS.9.19 Saroornagar,SS.TS.20 Ranga Reddy,"AC's largest sub-district present in master: Saroornagar (Ranga Reddy, 34 AC villages)"
+SS.TS.7.7,Secunderabad Cantonment,SS.TS.7 Malkajgiri,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+SS.TS.8.1,Ibrahimpatnam,SS.TS.8 Bhongir,subdistrict+AC name,>0,,,,,VILLAGE CHECK,,,"AMBIGUOUS: Ibrahimpatnam (Jagitial, 16 villages) / Ibrahimpatnam (Ranga Reddy, 33 villages)"
+SS.TS.8.2,Munugode,SS.TS.8 Bhongir,subdistrict+AC name,>0,Munugode,4647,Nalgonda,21,MOVE,,SS.TS.E Nalgonda,
+SS.TS.8.3,Bhongir,SS.TS.8 Bhongir,subdistrict+AC name,>0,Bhongir,4628,Yadadri Bhuvanagiri,39,MOVE,,SS.TS.26 Yadadri Bhuvanagiri (NEW),
+SS.TS.8.4,Nakrekal,SS.TS.8 Bhongir,subdistrict+AC name,>0,Nakrekal,4636,Nalgonda,16,MOVE,,SS.TS.E Nalgonda,
+SS.TS.8.5,Thungathurthi,SS.TS.8 Bhongir,subdistrict+AC name,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+SS.TS.8.6,Alair,SS.TS.8 Bhongir,subdistrict+AC name,>0,Alair,4617,Yadadri Bhuvanagiri,14,MOVE,,SS.TS.26 Yadadri Bhuvanagiri (NEW),
+SS.TS.8.7,Jangaon,SS.TS.8 Bhongir,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+SS.TS.9.1,Maheshwaram,SS.TS.9 Chevella,subdistrict+AC name,>0,Maheshwaram,4544,Ranga Reddy,33,MOVE,,SS.TS.20 Ranga Reddy (NEW),
+SS.TS.9.2,Rajendranagar,SS.TS.9 Chevella,subdistrict+AC name,>0,Rajendranagar,4527,Ranga Reddy,18,MOVE,,SS.TS.20 Ranga Reddy (NEW),
+SS.TS.9.3,Serilingampally,SS.TS.9 Chevella,subdistrict+AC name,>0,Serilingampally,4516,Ranga Reddy,29,MOVE,,SS.TS.20 Ranga Reddy (NEW),
+SS.TS.9.4,Chevella,SS.TS.9 Chevella,subdistrict+AC name,>0,Chevella,4529,Ranga Reddy,36,MOVE,,SS.TS.20 Ranga Reddy (NEW),
+SS.TS.9.5,Pargi,SS.TS.9 Chevella,subdistrict+AC name,>0,Pargi,4540,Vikarabad,37,MOVE,,SS.TS.24 Vikarabad (NEW),
+SS.TS.9.6,Vikarabad,SS.TS.9 Chevella,revenue subdistrict,>0,Vikarabad,4530,Vikarabad,39,MOVE,,SS.TS.24 Vikarabad (NEW),
+SS.TS.9.7,Tandur,SS.TS.9 Chevella,subdistrict+AC name,>0,Tandur,4534,Vikarabad,38,MOVE,,SS.TS.24 Vikarabad (NEW),
+SS.TS.9.8,Bantwaram,SS.TS.9 Chevella,revenue subdistrict,>0,Bantwaram,4532,Vikarabad,13,MOVE,,SS.TS.24 Vikarabad (NEW),
+SS.TS.9.9,Basheerabad,SS.TS.9 Chevella,revenue subdistrict,>0,Basheerabad,4535,Vikarabad,31,MOVE,,SS.TS.24 Vikarabad (NEW),
+SS.TS.9.A,Dharur,SS.TS.9 Chevella,revenue subdistrict,>0,Dharur,4531,Vikarabad,34,MOVE,,SS.TS.24 Vikarabad (NEW),
+SS.TS.9.B,Doma,SS.TS.9 Chevella,revenue subdistrict,>0,Doma,4537,Vikarabad,28,MOVE,,SS.TS.24 Vikarabad (NEW),
+SS.TS.9.C,Gandeed,SS.TS.9 Chevella,revenue subdistrict,>0,Gandeed,4538,Mahabubnagar,19,MOVE,,SS.TS.C Mahabubnagar,
+SS.TS.9.D,Ghatkesar,SS.TS.9 Chevella,revenue subdistrict,>0,Ghatkesar,4523,Medchal Malkajgiri,20,MOVE,,SS.TS.1B Medchal Malkajgiri (NEW),
+SS.TS.9.E,Hayathnagar,SS.TS.9 Chevella,revenue subdistrict,>0,Hayathnagar,4525,Ranga Reddy,12,MOVE,,SS.TS.20 Ranga Reddy (NEW),
+SS.TS.9.F,Kandukur,SS.TS.9 Chevella,revenue subdistrict,>0,Kandukur,4545,Ranga Reddy,30,MOVE,,SS.TS.20 Ranga Reddy (NEW),
+SS.TS.9.10,Keesara,SS.TS.9 Chevella,revenue subdistrict,>0,Keesara,4522,Medchal Malkajgiri,16,MOVE,,SS.TS.1B Medchal Malkajgiri (NEW),
+SS.TS.9.11,Kulkacharla,SS.TS.9 Chevella,revenue subdistrict,>0,Kulkacharla,4539,Vikarabad,16,MOVE,,SS.TS.24 Vikarabad (NEW),
+SS.TS.9.12,Manchal,SS.TS.9 Chevella,revenue subdistrict,>0,Manchal,4547,Ranga Reddy,24,MOVE,,SS.TS.20 Ranga Reddy (NEW),
+SS.TS.9.13,Marpalle,SS.TS.9 Chevella,revenue subdistrict,>0,Marpalle,4512,Vikarabad,28,MOVE,,SS.TS.24 Vikarabad (NEW),
+SS.TS.9.14,Moinabad,SS.TS.9 Chevella,revenue subdistrict,>0,Moinabad,4528,Ranga Reddy,34,MOVE,,SS.TS.20 Ranga Reddy (NEW),
+SS.TS.9.15,Mominpet,SS.TS.9 Chevella,revenue subdistrict,>0,Mominpet,4513,Vikarabad,23,MOVE,,SS.TS.24 Vikarabad (NEW),
+SS.TS.9.16,Nawabpet,SS.TS.9 Chevella,revenue subdistrict,>0,,,,,VILLAGE CHECK,,,"AMBIGUOUS: Nawabpet (Vikarabad, 22 villages) / Nawabpet (Mahabubnagar, 27 villages)"
+SS.TS.9.17,Peddemul,SS.TS.9 Chevella,revenue subdistrict,>0,Peddemul,4533,Vikarabad,29,MOVE,,SS.TS.24 Vikarabad (NEW),
+SS.TS.9.18,Pudur,SS.TS.9 Chevella,revenue subdistrict,>0,Pudur,4541,Vikarabad,34,MOVE,,SS.TS.24 Vikarabad (NEW),
+SS.TS.9.19,Saroornagar,SS.TS.9 Chevella,revenue subdistrict,>0,Saroornagar,4526,Ranga Reddy,24,MOVE,,SS.TS.20 Ranga Reddy (NEW),
+SS.TS.9.1A,Shabad,SS.TS.9 Chevella,revenue subdistrict,>0,Shabad,4542,Ranga Reddy,25,MOVE,,SS.TS.20 Ranga Reddy (NEW),
+SS.TS.9.1B,Shamirpet,SS.TS.9 Chevella,revenue subdistrict,>0,Shamirpet,4520,Medchal Malkajgiri,15,MOVE,,SS.TS.1B Medchal Malkajgiri (NEW),
+SS.TS.9.1C,Shamshabad,SS.TS.9 Chevella,revenue subdistrict,>0,Shamshabad,4543,Ranga Reddy,48,MOVE,,SS.TS.20 Ranga Reddy (NEW),
+SS.TS.9.1D,Shankarpalle,SS.TS.9 Chevella,revenue subdistrict,>0,Shankarpalle,4515,Ranga Reddy,26,MOVE,,SS.TS.20 Ranga Reddy (NEW),
+SS.TS.9.1E,Yacharam,SS.TS.9 Chevella,revenue subdistrict,>0,Yacharam,4548,Ranga Reddy,21,MOVE,,SS.TS.20 Ranga Reddy (NEW),
+SS.TS.9.1F,Yelal,SS.TS.9 Chevella,revenue subdistrict,>0,Yelal,4536,Vikarabad,34,MOVE,,SS.TS.24 Vikarabad (NEW),
+SS.TS.A.1,Musheerabad,SS.TS.A Secunderabad,subdistrict+AC name,>0,Musheerabad,4501,Hyderabad,5,MOVE,,SS.TS.B Hyderabad,
+SS.TS.A.2,Amberpet,SS.TS.A Secunderabad,subdistrict+AC name,>0,Amberpet,4502,Hyderabad,4,MOVE,,SS.TS.B Hyderabad,
+SS.TS.A.3,Khairatabad,SS.TS.A Secunderabad,subdistrict+AC name,>0,Khairatabad,4505,Hyderabad,3,MOVE,,SS.TS.B Hyderabad,
+SS.TS.A.4,Jubilee Hills,SS.TS.A Secunderabad,assembly seat,0,,,,,RETIRE-SEAT,SS.TS.A.F Shaikpet,SS.TS.B Hyderabad,"AC's largest sub-district present in master: Shaikpet (Hyderabad, 9 AC villages)"
+SS.TS.A.5,Sanathnagar,SS.TS.A Secunderabad,assembly seat,0,,,,,RETIRE-SEAT,SS.TS.A.8 Ameerpet,SS.TS.B Hyderabad,"AC's largest sub-district present in master: Ameerpet (Hyderabad, 7 AC villages)"
+SS.TS.A.6,Nampally,SS.TS.A Secunderabad,revenue subdistrict,>0,Nampally,4504,Hyderabad,2,MOVE,,SS.TS.B Hyderabad,
+SS.TS.A.7,Secunderabad,SS.TS.A Secunderabad,subdistrict+AC name,>0,Secunderabad,4498,Hyderabad,2,MOVE,,SS.TS.B Hyderabad,
+SS.TS.A.8,Ameerpet,SS.TS.A Secunderabad,revenue subdistrict,>0,Ameerpet,4497,Hyderabad,3,MOVE,,SS.TS.B Hyderabad,
+SS.TS.A.9,Asifnagar,SS.TS.A Secunderabad,revenue subdistrict,>0,Asif Nagar,4506,Hyderabad,5,MOVE,,SS.TS.B Hyderabad,
+SS.TS.A.A,Bandlaguda,SS.TS.A Secunderabad,revenue subdistrict,>0,Bandlaguda,4509,Hyderabad,7,MOVE,,SS.TS.B Hyderabad,
+SS.TS.A.B,Golconda,SS.TS.A Secunderabad,revenue subdistrict,>0,Golconda,4507,Hyderabad,3,MOVE,,SS.TS.B Hyderabad,
+SS.TS.A.C,Himayatnagar,SS.TS.A Secunderabad,revenue subdistrict,>0,Himayatnagar,4503,Hyderabad,4,MOVE,,SS.TS.B Hyderabad,
+SS.TS.A.D,Maredpally,SS.TS.A Secunderabad,revenue subdistrict,>0,Marredpally,4500,Hyderabad,4,MOVE,,SS.TS.B Hyderabad,LOOSE spelling match: Maredpally ~ Marredpally
+SS.TS.A.E,Saidhabad,SS.TS.A Secunderabad,revenue subdistrict,>0,Saidabad,4511,Hyderabad,4,MOVE,,SS.TS.B Hyderabad,LOOSE spelling match: Saidhabad ~ Saidabad
+SS.TS.A.F,Shaikpet,SS.TS.A Secunderabad,revenue subdistrict,>0,Shaikpet,4496,Hyderabad,3,MOVE,,SS.TS.B Hyderabad,
+SS.TS.A.10,Tirumalagiri,SS.TS.A Secunderabad,revenue subdistrict,>0,Tirumalgiri,4499,Hyderabad,8,MOVE,,SS.TS.B Hyderabad,LOOSE spelling match: Tirumalagiri ~ Tirumalgiri
+SS.TS.B.1,Malakpet,SS.TS.B Hyderabad,assembly seat,0,,,,,RETIRE-SEAT,SS.TS.A.E Saidabad,SS.TS.B Hyderabad,"AC's largest sub-district present in master: Saidabad (Hyderabad, 10 AC villages)"
+SS.TS.B.2,Karwan,SS.TS.B Hyderabad,assembly seat,0,,,,,RETIRE-SEAT,SS.TS.A.B Golconda,SS.TS.B Hyderabad,"AC's largest sub-district present in master: Golconda (Hyderabad, 9 AC villages)"
+SS.TS.B.3,Goshamahal,SS.TS.B Hyderabad,assembly seat,0,,,,,RETIRE-SEAT,SS.TS.A.2 Amberpet,SS.TS.B Hyderabad,"AC's largest sub-district present in master: Amberpet (Hyderabad, 6 AC villages)"
+SS.TS.B.4,Charminar,SS.TS.B Hyderabad,subdistrict+AC name,>0,Charminar,4510,Hyderabad,3,KEEP,,SS.TS.B Hyderabad,
+SS.TS.B.5,Chandrayangutta,SS.TS.B Hyderabad,assembly seat,0,,,,,RETIRE-SEAT,SS.TS.A.A Bandlaguda,SS.TS.B Hyderabad,"AC's largest sub-district present in master: Bandlaguda (Hyderabad, 15 AC villages)"
+SS.TS.B.6,Yakutpura,SS.TS.B Hyderabad,assembly seat,0,,,,,RETIRE-SEAT,SS.TS.A.2 Amberpet,SS.TS.B Hyderabad,"AC's largest sub-district present in master: Amberpet (Hyderabad, 6 AC villages)"
+SS.TS.B.7,Bahadurpura,SS.TS.B Hyderabad,subdistrict+AC name,>0,Bahadurpura,4508,Hyderabad,6,KEEP,,SS.TS.B Hyderabad,
+SS.TS.C.1,Kodangal,SS.TS.C Mahabubnagar,subdistrict+AC name,>0,Kodangal,4549,Vikarabad,18,MOVE,,SS.TS.24 Vikarabad (NEW),
+SS.TS.C.2,Narayanpet,SS.TS.C Mahabubnagar,subdistrict+AC name,>0,Narayanpet,4570,Narayanpet,30,MOVE,,SS.TS.1D Narayanpet (NEW),
+SS.TS.C.3,Mahbubnagar,SS.TS.C Mahabubnagar,assembly seat,>0,,,,,VILLAGE CHECK,SS.TS.C.1A Hanwada,SS.TS.C Mahabubnagar,assembly seat WITH villages: where they belong decides (village check); AC: Mahabubnagar Urban (Mahabubnagar)=68; Hanwada (Mahabubnagar)=38; Mahabubnagar Rural (Mahabubnagar)=20
+SS.TS.C.4,Jadcherla,SS.TS.C Mahabubnagar,subdistrict+AC name,>0,Jadcherla,4567,Mahabubnagar,36,KEEP,,SS.TS.C Mahabubnagar,
+SS.TS.C.5,Devarkadra,SS.TS.C Mahabubnagar,subdistrict+AC name,>0,Devarakadra,4573,Mahabubnagar,22,KEEP,,SS.TS.C Mahabubnagar,LOOSE spelling match: Devarkadra ~ Devarakadra
+SS.TS.C.6,Makthal,SS.TS.C Mahabubnagar,subdistrict+AC name,>0,Makthal,4589,Narayanpet,39,MOVE,,SS.TS.1D Narayanpet (NEW),
+SS.TS.C.7,Shadnagar,SS.TS.C Mahabubnagar,assembly seat,0,,,,,RETIRE-SEAT,SS.TS.C.16 Farooqnagar,SS.TS.20 Ranga Reddy,"AC's largest sub-district present in master: Farooqnagar (Ranga Reddy, 102 AC villages)"
+SS.TS.C.8,Addakal,SS.TS.C Mahabubnagar,revenue subdistrict,>0,Addakal,4586,Mahabubnagar,15,KEEP,,SS.TS.C Mahabubnagar,
+SS.TS.C.9,Amangal,SS.TS.C Mahabubnagar,revenue subdistrict,>0,Amangal,4563,Ranga Reddy,13,MOVE,,SS.TS.20 Ranga Reddy (NEW),
+SS.TS.C.A,Amrabad,SS.TS.C Mahabubnagar,revenue subdistrict,>0,Amrabad,4578,Nagarkurnool,11,MOVE,,SS.TS.D Nagarkurnool,
+SS.TS.C.B,Atmakur,SS.TS.C Mahabubnagar,revenue subdistrict,>0,Atmakur,4592,Wanaparthy,17,MOVE,,SS.TS.25 Wanaparthy (NEW),
+SS.TS.C.C,Balanagar,SS.TS.C Mahabubnagar,revenue subdistrict,>0,Balanagar,4557,Mahabubnagar,21,KEEP,,SS.TS.C Mahabubnagar,
+SS.TS.C.D,Balmoor,SS.TS.C Mahabubnagar,revenue subdistrict,>0,Balmoor,4597,Nagarkurnool,23,MOVE,,SS.TS.D Nagarkurnool,
+SS.TS.C.E,Bhoothpur,SS.TS.C Mahabubnagar,revenue subdistrict,>0,Bhoothpur,4574,Mahabubnagar,16,KEEP,,SS.TS.C Mahabubnagar,
+SS.TS.C.F,Bijinapalle,SS.TS.C Mahabubnagar,revenue subdistrict,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+SS.TS.C.10,Bomraspet,SS.TS.C Mahabubnagar,revenue subdistrict,>0,Bomaraspeta,4550,Vikarabad,17,MOVE,,SS.TS.24 Vikarabad (NEW),LOOSE spelling match: Bomraspet ~ Bomaraspeta
+SS.TS.C.11,Chinnachintakunta,SS.TS.C Mahabubnagar,revenue subdistrict,>0,Chinnachintakunta,4587,Mahabubnagar,17,KEEP,,SS.TS.C Mahabubnagar,
+SS.TS.C.12,Damaragidda,SS.TS.C Mahabubnagar,revenue subdistrict,>0,Damargidda,4553,Narayanpet,27,MOVE,,SS.TS.1D Narayanpet (NEW),LOOSE spelling match: Damaragidda ~ Damargidda
+SS.TS.C.13,Dhanwada,SS.TS.C Mahabubnagar,revenue subdistrict,>0,Dhanwada,4572,Narayanpet,9,MOVE,,SS.TS.1D Narayanpet (NEW),
+SS.TS.C.14,Dharur,SS.TS.C Mahabubnagar,revenue subdistrict,>0,Dharur,4531,Vikarabad,34,MERGE (twin),SS.TS.9.A,SS.TS.24 Vikarabad (NEW),
+SS.TS.C.15,Doulathabad,SS.TS.C Mahabubnagar,revenue subdistrict,>0,Doulathabad,4552,Vikarabad,25,MOVE,,SS.TS.24 Vikarabad (NEW),
+SS.TS.C.16,Farooqnagar,SS.TS.C Mahabubnagar,revenue subdistrict,>0,Farooqnagar,4559,Ranga Reddy,41,MOVE,,SS.TS.20 Ranga Reddy (NEW),
+SS.TS.C.17,Ghanpur,SS.TS.C Mahabubnagar,subdistrict+AC name,>0,Ghanpur,4585,Wanaparthy,20,MOVE,,SS.TS.25 Wanaparthy (NEW),
+SS.TS.C.18,Ghattu,SS.TS.C Mahabubnagar,revenue subdistrict,>0,Ghattu,4605,Jogulamba Gadwal,22,MOVE,,SS.TS.17 Jogulamba Gadwal (NEW),
+SS.TS.C.19,Gopalpeta,SS.TS.C Mahabubnagar,revenue subdistrict,>0,Gopalpeta,4596,Wanaparthy,9,MOVE,,SS.TS.25 Wanaparthy (NEW),
+SS.TS.C.1A,Hanwada,SS.TS.C Mahabubnagar,revenue subdistrict,>0,Hanwada,4555,Mahabubnagar,20,KEEP,,SS.TS.C Mahabubnagar,
+SS.TS.C.1B,Ieej,SS.TS.C Mahabubnagar,revenue subdistrict,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+SS.TS.C.1C,Itikyal,SS.TS.C Mahabubnagar,revenue subdistrict,>0,Itikyala,4607,Jogulamba Gadwal,11,MOVE,,SS.TS.17 Jogulamba Gadwal (NEW),LOOSE spelling match: Itikyal ~ Itikyala
+SS.TS.C.1D,Keshampet,SS.TS.C Mahabubnagar,revenue subdistrict,>0,Keshampet,4561,Ranga Reddy,21,MOVE,,SS.TS.20 Ranga Reddy (NEW),
+SS.TS.C.1E,Kodair,SS.TS.C Mahabubnagar,revenue subdistrict,>0,Kodair,4600,Nagarkurnool,13,MOVE,,SS.TS.D Nagarkurnool,
+SS.TS.C.1F,Koilkonda,SS.TS.C Mahabubnagar,revenue subdistrict,>0,Koilkonda,4569,Mahabubnagar,37,KEEP,,SS.TS.C Mahabubnagar,
+SS.TS.C.20,Kondurg,SS.TS.C Mahabubnagar,revenue subdistrict,>0,Kondurg,4558,Ranga Reddy,24,MOVE,,SS.TS.20 Ranga Reddy (NEW),
+SS.TS.C.21,Kosgi,SS.TS.C Mahabubnagar,revenue subdistrict,>0,Kosgi,4551,Narayanpet,22,MOVE,,SS.TS.1D Narayanpet (NEW),
+SS.TS.C.22,Kothakota,SS.TS.C Mahabubnagar,revenue subdistrict,>0,Kothakota,4593,Wanaparthy,23,MOVE,,SS.TS.25 Wanaparthy (NEW),
+SS.TS.C.23,Kothur,SS.TS.C Mahabubnagar,revenue subdistrict,>0,Kothur,4560,Ranga Reddy,15,MOVE,,SS.TS.20 Ranga Reddy (NEW),
+SS.TS.C.24,Lingal,SS.TS.C Mahabubnagar,revenue subdistrict,>0,Lingal,4598,Nagarkurnool,21,MOVE,,SS.TS.D Nagarkurnool,
+SS.TS.C.25,Maddur,SS.TS.C Mahabubnagar,revenue subdistrict,>0,Maddur,4554,Narayanpet,19,MOVE,,SS.TS.1D Narayanpet (NEW),
+SS.TS.C.26,Madgul,SS.TS.C Mahabubnagar,revenue subdistrict,>0,Madgul,4564,Ranga Reddy,17,MOVE,,SS.TS.20 Ranga Reddy (NEW),
+SS.TS.C.27,Maganoor,SS.TS.C Mahabubnagar,revenue subdistrict,>0,Maganoor,4590,Narayanpet,20,MOVE,,SS.TS.1D Narayanpet (NEW),
+SS.TS.C.28,Maldakal,SS.TS.C Mahabubnagar,revenue subdistrict,>0,Maldakal,4604,Jogulamba Gadwal,23,MOVE,,SS.TS.17 Jogulamba Gadwal (NEW),
+SS.TS.C.29,Manopad,SS.TS.C Mahabubnagar,revenue subdistrict,>0,Manopad,4611,Jogulamba Gadwal,23,MOVE,,SS.TS.17 Jogulamba Gadwal (NEW),
+SS.TS.C.2A,Midjil,SS.TS.C Mahabubnagar,revenue subdistrict,>0,Midjil,4566,Mahabubnagar,19,KEEP,,SS.TS.C Mahabubnagar,
+SS.TS.C.2B,Narva,SS.TS.C Mahabubnagar,neither,>0,Narwa,4588,Narayanpet,20,MOVE,,SS.TS.1D Narayanpet (NEW),LOOSE spelling match: Narva ~ Narwa
+SS.TS.C.2C,Nawabpet,SS.TS.C Mahabubnagar,revenue subdistrict,>0,Nawabpet,4556,Mahabubnagar,27,KEEP,,SS.TS.C Mahabubnagar,
+SS.TS.C.2D,Pangal,SS.TS.C Mahabubnagar,revenue subdistrict,>0,Pangal,4601,Wanaparthy,22,MOVE,,SS.TS.25 Wanaparthy (NEW),
+SS.TS.C.2E,Pebbair,SS.TS.C Mahabubnagar,revenue subdistrict,>0,Pebbair,4602,Wanaparthy,23,MOVE,,SS.TS.25 Wanaparthy (NEW),
+SS.TS.C.2F,Peddakothapalle,SS.TS.C Mahabubnagar,revenue subdistrict,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+SS.TS.C.30,Peddamandadi,SS.TS.C Mahabubnagar,revenue subdistrict,>0,Peddamandadi,4594,Wanaparthy,16,MOVE,,SS.TS.25 Wanaparthy (NEW),
+SS.TS.C.31,Tadoor,SS.TS.C Mahabubnagar,revenue subdistrict,>0,Tadoor,4582,Nagarkurnool,22,MOVE,,SS.TS.D Nagarkurnool,
+SS.TS.C.32,Talakondapalle,SS.TS.C Mahabubnagar,revenue subdistrict,>0,Thalakondapally,4562,Ranga Reddy,24,MOVE,,SS.TS.20 Ranga Reddy (NEW),LOOSE spelling match: Talakondapalle ~ Thalakondapally
+SS.TS.C.33,Telkapalle,SS.TS.C Mahabubnagar,revenue subdistrict,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+SS.TS.C.34,Thimmajipet,SS.TS.C Mahabubnagar,revenue subdistrict,>0,Thimmajipet,4575,Nagarkurnool,22,MOVE,,SS.TS.D Nagarkurnool,
+SS.TS.C.35,Uppununthala,SS.TS.C Mahabubnagar,revenue subdistrict,>0,Uppununthala,4580,Nagarkurnool,24,MOVE,,SS.TS.D Nagarkurnool,
+SS.TS.C.36,Utkoor,SS.TS.C Mahabubnagar,revenue subdistrict,>0,Utkoor,4571,Narayanpet,29,MOVE,,SS.TS.1D Narayanpet (NEW),
+SS.TS.C.37,Vangoor,SS.TS.C Mahabubnagar,revenue subdistrict,>0,Vangoor,4577,Nagarkurnool,24,MOVE,,SS.TS.D Nagarkurnool,
+SS.TS.C.38,Veepangandla,SS.TS.C Mahabubnagar,revenue subdistrict,>0,Weepangandla,4608,Wanaparthy,12,MOVE,,SS.TS.25 Wanaparthy (NEW),LOOSE spelling match: Veepangandla ~ Weepangandla
+SS.TS.C.39,Veldanda,SS.TS.C Mahabubnagar,revenue subdistrict,>0,Veldanda,4565,Nagarkurnool,18,MOVE,,SS.TS.D Nagarkurnool,
+SS.TS.C.3A,Waddepalle,SS.TS.C Mahabubnagar,revenue subdistrict,>0,Waddepally,4610,Jogulamba Gadwal,9,MOVE,,SS.TS.17 Jogulamba Gadwal (NEW),LOOSE spelling match: Waddepalle ~ Waddepally
+SS.TS.D.1,Wanaparthy,SS.TS.D Nagarkurnool,subdistrict+AC name,>0,Wanaparthy,4595,Wanaparthy,24,MOVE,,SS.TS.25 Wanaparthy (NEW),
+SS.TS.D.2,Gadwal,SS.TS.D Nagarkurnool,subdistrict+AC name,>0,Gadwal,4603,Jogulamba Gadwal,20,MOVE,,SS.TS.17 Jogulamba Gadwal (NEW),
+SS.TS.D.3,Alampur,SS.TS.D Nagarkurnool,subdistrict+AC name,>0,Alampur,4612,Jogulamba Gadwal,20,MOVE,,SS.TS.17 Jogulamba Gadwal (NEW),
+SS.TS.D.4,Nagarkurnool,SS.TS.D Nagarkurnool,subdistrict+AC name,>0,Nagarkurnool,4583,Nagarkurnool,27,KEEP,,SS.TS.D Nagarkurnool,
+SS.TS.D.5,Achampet,SS.TS.D Nagarkurnool,subdistrict+AC name,>0,Achampet,4579,Nagarkurnool,22,KEEP,,SS.TS.D Nagarkurnool,
+SS.TS.D.6,Kalwakurthy,SS.TS.D Nagarkurnool,subdistrict+AC name,>0,Kalwakurthy,4576,Nagarkurnool,20,KEEP,,SS.TS.D Nagarkurnool,
+SS.TS.D.7,Kollapur,SS.TS.D Nagarkurnool,subdistrict+AC name,>0,Kollapur,4609,Nagarkurnool,29,KEEP,,SS.TS.D Nagarkurnool,
+SS.TS.E.1,Devarakonda,SS.TS.E Nalgonda,subdistrict+AC name,>0,Devarakonda,4653,Nalgonda,16,KEEP,,SS.TS.E Nalgonda,
+SS.TS.E.2,Nagarjuna Sagar,SS.TS.E Nalgonda,assembly seat,0,,,,,RETIRE-SEAT,SS.TS.E.8 Anumula,SS.TS.E Nalgonda,"AC's largest sub-district present in master: Anumula (Nalgonda, 52 AC villages)"
+SS.TS.E.3,Miryalaguda,SS.TS.E Nalgonda,subdistrict+AC name,>0,Miryalaguda,4664,Nalgonda,26,KEEP,,SS.TS.E Nalgonda,
+SS.TS.E.4,Huzurnagar,SS.TS.E Nalgonda,subdistrict+AC name,>0,Huzurnagar,4669,Suryapet,11,MOVE,,SS.TS.23 Suryapet (NEW),
+SS.TS.E.5,Kodad,SS.TS.E Nalgonda,subdistrict+AC name,>0,Kodad,4668,Suryapet,12,MOVE,,SS.TS.23 Suryapet (NEW),
+SS.TS.E.6,Suryapet,SS.TS.E Nalgonda,subdistrict+AC name,>0,Suryapet,4638,Suryapet,24,MOVE,,SS.TS.23 Suryapet (NEW),
+SS.TS.E.7,Nalgonda,SS.TS.E Nalgonda,subdistrict+AC name,>0,Nalgonda,4646,Nalgonda,52,KEEP,,SS.TS.E Nalgonda,
+SS.TS.E.8,Anumula,SS.TS.E Nalgonda,revenue subdistrict,>0,Anumula,4660,Nalgonda,27,KEEP,,SS.TS.E Nalgonda,
+SS.TS.E.9,Atmakur,SS.TS.E Nalgonda,revenue subdistrict,>0,Atmakur,4592,Wanaparthy,17,MERGE (twin),SS.TS.C.B,SS.TS.25 Wanaparthy (NEW),
+SS.TS.E.A,Bibinagar,SS.TS.E Nalgonda,revenue subdistrict,>0,Bibinagar,4629,Yadadri Bhuvanagiri,30,MOVE,,SS.TS.26 Yadadri Bhuvanagiri (NEW),
+SS.TS.E.B,Bommalaramaram,SS.TS.E Nalgonda,revenue subdistrict,>0,Bommalaramaram,4613,Yadadri Bhuvanagiri,29,MOVE,,SS.TS.26 Yadadri Bhuvanagiri (NEW),
+SS.TS.E.C,Chandam Pet,SS.TS.E Nalgonda,revenue subdistrict,>0,Chandampeta,4652,Nalgonda,19,KEEP,,SS.TS.E Nalgonda,LOOSE spelling match: Chandam Pet ~ Chandampeta
+SS.TS.E.D,Chandur,SS.TS.E Nalgonda,revenue subdistrict,>0,Chandur,4655,Nalgonda,16,KEEP,,SS.TS.E Nalgonda,
+SS.TS.E.E,Chilkur,SS.TS.E Nalgonda,revenue subdistrict,>0,Chilkur,4667,Suryapet,13,MOVE,,SS.TS.23 Suryapet (NEW),
+SS.TS.E.F,Chintha Palle,SS.TS.E Nalgonda,revenue subdistrict,>0,Chinthapally,4650,Nalgonda,27,KEEP,,SS.TS.E Nalgonda,LOOSE spelling match: Chintha Palle ~ Chinthapally
+SS.TS.E.10,Chityala,SS.TS.E Nalgonda,revenue subdistrict,>0,Chityal,4633,Nalgonda,16,KEEP,,SS.TS.E Nalgonda,LOOSE spelling match: Chityala ~ Chityal / Chityal
+SS.TS.E.11,Chivvemla,SS.TS.E Nalgonda,revenue subdistrict,>0,Chivemla,4639,Suryapet,21,MOVE,,SS.TS.23 Suryapet (NEW),LOOSE spelling match: Chivvemla ~ Chivemla
+SS.TS.E.12,Choutuppal,SS.TS.E Nalgonda,revenue subdistrict,>0,Choutuppal,4631,Yadadri Bhuvanagiri,27,MOVE,,SS.TS.26 Yadadri Bhuvanagiri (NEW),
+SS.TS.E.13,Dameracherla,SS.TS.E Nalgonda,revenue subdistrict,>0,Dameracherla,4663,Nalgonda,19,KEEP,,SS.TS.E Nalgonda,
+SS.TS.E.14,Garide Palle,SS.TS.E Nalgonda,revenue subdistrict,>0,Garidepally,4666,Suryapet,18,MOVE,,SS.TS.23 Suryapet (NEW),LOOSE spelling match: Garide Palle ~ Garidepally
+SS.TS.E.15,Gundala,SS.TS.E Nalgonda,revenue subdistrict,>0,Gundala,4618,Yadadri Bhuvanagiri,18,MOVE,,SS.TS.26 Yadadri Bhuvanagiri (NEW),
+SS.TS.E.16,Gundla Palle,SS.TS.E Nalgonda,revenue subdistrict,>0,Gundlapally,4651,Nalgonda,22,KEEP,,SS.TS.E Nalgonda,LOOSE spelling match: Gundla Palle ~ Gundlapally
+SS.TS.E.17,Gurrampode,SS.TS.E Nalgonda,revenue subdistrict,>0,Gurrampode,4657,Nalgonda,28,KEEP,,SS.TS.E Nalgonda,
+SS.TS.E.18,Jaji Reddi Gudem,SS.TS.E Nalgonda,revenue subdistrict,>0,Jajireddygudem,4623,Suryapet,15,MOVE,,SS.TS.23 Suryapet (NEW),LOOSE spelling match: Jaji Reddi Gudem ~ Jajireddygudem
+SS.TS.E.19,Kangal,SS.TS.E Nalgonda,revenue subdistrict,>0,Kanagal,4656,Nalgonda,31,KEEP,,SS.TS.E Nalgonda,LOOSE spelling match: Kangal ~ Kanagal
+SS.TS.E.1A,Kattangoor,SS.TS.E Nalgonda,neither,>0,Kattangur,4635,Nalgonda,21,KEEP,,SS.TS.E Nalgonda,LOOSE spelling match: Kattangoor ~ Kattangur
+SS.TS.E.1B,Kethe Palle,SS.TS.E Nalgonda,revenue subdistrict,>0,Kethepally,4637,Nalgonda,16,KEEP,,SS.TS.E Nalgonda,LOOSE spelling match: Kethe Palle ~ Kotapally / Kethepally / Kotepally / Kukatpally
+SS.TS.E.1C,M Turkapalle,SS.TS.E Nalgonda,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+SS.TS.E.1D,Marriguda,SS.TS.E Nalgonda,revenue subdistrict,>0,Marriguda,4649,Nalgonda,21,KEEP,,SS.TS.E Nalgonda,
+SS.TS.E.1E,Mattam Palle,SS.TS.E Nalgonda,revenue subdistrict,>0,Mattampally,4670,Suryapet,16,MOVE,,SS.TS.23 Suryapet (NEW),LOOSE spelling match: Mattam Palle ~ Mattampally
+SS.TS.E.1F,Mella Cheruvu,SS.TS.E Nalgonda,revenue subdistrict,>0,Mellachervu,4671,Suryapet,9,MOVE,,SS.TS.23 Suryapet (NEW),LOOSE spelling match: Mella Cheruvu ~ Mellachervu
+SS.TS.E.20,Mothey,SS.TS.E Nalgonda,revenue subdistrict,>0,Mothey,4640,Suryapet,20,MOVE,,SS.TS.23 Suryapet (NEW),
+SS.TS.E.21,Mothkur,SS.TS.E Nalgonda,revenue subdistrict,>0,Mothkur,4625,Yadadri Bhuvanagiri,17,MOVE,,SS.TS.26 Yadadri Bhuvanagiri (NEW),
+SS.TS.E.22,Munagala,SS.TS.E Nalgonda,revenue subdistrict,>0,Munagala,4642,Suryapet,18,MOVE,,SS.TS.23 Suryapet (NEW),
+SS.TS.E.23,Nadigudem,SS.TS.E Nalgonda,revenue subdistrict,>0,Nadigudem,4641,Suryapet,15,MOVE,,SS.TS.23 Suryapet (NEW),
+SS.TS.E.24,Nampalle,SS.TS.E Nalgonda,neither,>0,Nampally,4654,Nalgonda,32,KEEP,,SS.TS.E Nalgonda,LOOSE spelling match: Nampalle ~ Nampally
+SS.TS.E.25,Narayanapur,SS.TS.E Nalgonda,revenue subdistrict,>0,Narayanpur,4648,Yadadri Bhuvanagiri,14,MOVE,,SS.TS.26 Yadadri Bhuvanagiri (NEW),LOOSE spelling match: Narayanapur ~ Narayanpur
+SS.TS.E.26,Narketpalle,SS.TS.E Nalgonda,revenue subdistrict,>0,Narketpally,4634,Nalgonda,23,KEEP,,SS.TS.E Nalgonda,LOOSE spelling match: Narketpalle ~ Narketpally
+SS.TS.E.27,Neredcherla,SS.TS.E Nalgonda,revenue subdistrict,>0,Nereducherla,4665,Suryapet,19,MOVE,,SS.TS.23 Suryapet (NEW),LOOSE spelling match: Neredcherla ~ Nereducherla
+SS.TS.E.28,Nidamanur,SS.TS.E Nalgonda,neither,>0,Nidmanoor,4661,Nalgonda,21,KEEP,,SS.TS.E Nalgonda,LOOSE spelling match: Nidamanur ~ Nidmanoor
+SS.TS.E.29,Nuthankal,SS.TS.E Nalgonda,revenue subdistrict,>0,Nuthanakal,4621,Suryapet,16,MOVE,,SS.TS.23 Suryapet (NEW),LOOSE spelling match: Nuthankal ~ Nuthanakal
+SS.TS.E.2A,Pedda Adiserla Palle,SS.TS.E Nalgonda,neither,>0,Pedda Adesherlapally,4658,Nalgonda,14,KEEP,,SS.TS.E Nalgonda,LOOSE spelling match: Pedda Adiserla Palle ~ Pedda Adesherlapally
+SS.TS.E.2B,Peddavoora,SS.TS.E Nalgonda,revenue subdistrict,>0,Peddavoora,4659,Nalgonda,21,KEEP,,SS.TS.E Nalgonda,
+SS.TS.E.2C,Penpahad,SS.TS.E Nalgonda,revenue subdistrict,>0,Penpahad,4643,Suryapet,20,MOVE,,SS.TS.23 Suryapet (NEW),
+SS.TS.E.2D,Pochampalle,SS.TS.E Nalgonda,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+SS.TS.E.2E,Rajapet,SS.TS.E Nalgonda,revenue subdistrict,>0,Rajapeta,4615,Yadadri Bhuvanagiri,19,MOVE,,SS.TS.26 Yadadri Bhuvanagiri (NEW),LOOSE spelling match: Rajapet ~ Rajapeta
+SS.TS.E.2F,Ramannapeta,SS.TS.E Nalgonda,revenue subdistrict,>0,Ramannapet,4632,Yadadri Bhuvanagiri,23,MOVE,,SS.TS.26 Yadadri Bhuvanagiri (NEW),LOOSE spelling match: Ramannapeta ~ Ramannapet
+SS.TS.E.30,Sali Gouraram,SS.TS.E Nalgonda,revenue subdistrict,>0,Shaligouraram,4624,Nalgonda,22,KEEP,,SS.TS.E Nalgonda,LOOSE spelling match: Sali Gouraram ~ Shaligouraram
+SS.TS.E.31,Thipparthi,SS.TS.E Nalgonda,revenue subdistrict,>0,Thipparthy,4645,Nalgonda,25,KEEP,,SS.TS.E Nalgonda,LOOSE spelling match: Thipparthi ~ Thipparthy
+SS.TS.E.32,Thirumalgiri,SS.TS.E Nalgonda,revenue subdistrict,>0,Thirumalagiri,4619,Suryapet,12,MOVE,,SS.TS.23 Suryapet (NEW),LOOSE spelling match: Thirumalgiri ~ Thirumalagiri
+SS.TS.E.33,Thripuraram,SS.TS.E Nalgonda,revenue subdistrict,>0,Tripuraram,4662,Nalgonda,24,KEEP,,SS.TS.E Nalgonda,LOOSE spelling match: Thripuraram ~ Tripuraram
+SS.TS.E.34,Valigonda,SS.TS.E Nalgonda,revenue subdistrict,>0,Valigonda,4627,Yadadri Bhuvanagiri,35,MOVE,,SS.TS.26 Yadadri Bhuvanagiri (NEW),
+SS.TS.E.35,Vemulapalle,SS.TS.E Nalgonda,revenue subdistrict,>0,Vemulapally,4644,Nalgonda,17,KEEP,,SS.TS.E Nalgonda,LOOSE spelling match: Vemulapalle ~ Vemulapally
+SS.TS.E.36,Yadagirigutta,SS.TS.E Nalgonda,revenue subdistrict,>0,Yadagirigutta,4616,Yadadri Bhuvanagiri,20,MOVE,,SS.TS.26 Yadadri Bhuvanagiri (NEW),
+SS.TS.F.1,Ghanpur Station,SS.TS.F Warangal,neither,>0,Ghanpur (Station),4676,Jangoan,13,MOVE,,SS.TS.15 Jangoan (NEW),
+SS.TS.F.2,Palakurthi,SS.TS.F Warangal,subdistrict+AC name,>0,Palakurthy,4697,Jangoan,21,MOVE,,SS.TS.15 Jangoan (NEW),LOOSE spelling match: Palakurthi ~ Palakurthy
+SS.TS.F.3,Parkal,SS.TS.F Warangal,subdistrict+AC name,>0,Parkal,4679,Hanumakonda,11,MOVE,,SS.TS.13 Hanumakonda (NEW),
+SS.TS.F.4,Warangal West,SS.TS.F Warangal,assembly seat,>0,,,,,VILLAGE CHECK,SS.TS.F.E Dharmasagar,SS.TS.13 Hanumakonda,assembly seat WITH villages: where they belong decides (village check); AC: Dharmasagar (Hanumakonda)=11; Hanamkonda (Hanumakonda)=11; Hasanparthy (Hanumakonda)=11
+SS.TS.F.5,Warangal East,SS.TS.F Warangal,assembly seat,>0,,,,,VILLAGE CHECK,SS.TS.F.E Dharmasagar,SS.TS.13 Hanumakonda,assembly seat WITH villages: where they belong decides (village check); AC: Dharmasagar (Hanumakonda)=53; Hanamkonda (Hanumakonda)=53; Hasanparthy (Hanumakonda)=53
+SS.TS.F.6,Waradhanapet,SS.TS.F Warangal,subdistrict+AC name,>0,Wardhannapet,4704,Warangal,12,KEEP,,SS.TS.F Warangal,LOOSE spelling match: Waradhanapet ~ Wardhannapet
+SS.TS.F.7,Bhupalpalle,SS.TS.F Warangal,subdistrict+AC name,>0,Bhupalpally,4682,Jayashankar Bhupalapally,21,MOVE,,SS.TS.16 Jayashankar Bhupalapally (NEW),LOOSE spelling match: Bhupalpalle ~ Bhupalpally
+SS.TS.F.8,Atmakur,SS.TS.F Warangal,revenue subdistrict,>0,Atmakur,4592,Wanaparthy,17,MERGE (twin),SS.TS.C.B,SS.TS.25 Wanaparthy (NEW),
+SS.TS.F.9,Bachannapet,SS.TS.F Warangal,revenue subdistrict,>0,Bachannapet,4674,Jangoan,23,MOVE,,SS.TS.15 Jangoan (NEW),
+SS.TS.F.A,Chennaraopet,SS.TS.F Warangal,revenue subdistrict,>0,Chennaraopet,4712,Warangal,10,KEEP,,SS.TS.F Warangal,
+SS.TS.F.B,Cherial,SS.TS.F Warangal,revenue subdistrict,>0,Cherial,4672,Siddipet,14,MOVE,,SS.TS.22 Siddipet (NEW),
+SS.TS.F.C,Chityal,SS.TS.F Warangal,revenue subdistrict,>0,Chityal,4681,Jayashankar Bhupalapally,16,MOVE,,SS.TS.16 Jayashankar Bhupalapally (NEW),
+SS.TS.F.D,Devaruppula,SS.TS.F Warangal,revenue subdistrict,>0,Devaruppula,4701,Jangoan,13,MOVE,,SS.TS.15 Jangoan (NEW),
+SS.TS.F.E,Dharmasagar,SS.TS.F Warangal,revenue subdistrict,>0,Dharmasagar,4677,Hanumakonda,13,MOVE,,SS.TS.13 Hanumakonda (NEW),
+SS.TS.F.F,Duggondi,SS.TS.F Warangal,revenue subdistrict,>0,Duggondi,4693,Warangal,18,KEEP,,SS.TS.F Warangal,
+SS.TS.F.10,Eturnagaram,SS.TS.F Warangal,revenue subdistrict,>0,Eturunagaram,4685,Mulugu,38,MOVE,,SS.TS.1C Mulugu (NEW),LOOSE spelling match: Eturnagaram ~ Eturunagaram
+SS.TS.F.11,Geesugonda,SS.TS.F Warangal,revenue subdistrict,>0,Geesugonda,4707,Warangal,16,KEEP,,SS.TS.F Warangal,
+SS.TS.F.12,Govindaraopet,SS.TS.F Warangal,revenue subdistrict,>0,Govindaraopet,4688,Mulugu,14,MOVE,,SS.TS.1C Mulugu (NEW),
+SS.TS.F.13,Gudur,SS.TS.F Warangal,revenue subdistrict,>0,Gudur,4711,Mahabubabad,28,MOVE,,SS.TS.10 Mahabubabad,
+SS.TS.F.14,Hanamkonda,SS.TS.F Warangal,revenue subdistrict,>0,Hanamkonda,4695,Hanumakonda,6,MOVE,,SS.TS.13 Hanumakonda (NEW),
+SS.TS.F.15,Hasanparthy,SS.TS.F Warangal,revenue subdistrict,>0,Hasanparthy,4678,Hanumakonda,18,MOVE,,SS.TS.13 Hanumakonda (NEW),
+SS.TS.F.16,Kesamudram,SS.TS.F Warangal,revenue subdistrict,>0,Kesamudram,4717,Mahabubabad,15,MOVE,,SS.TS.10 Mahabubabad,
+SS.TS.F.17,Khanapur,SS.TS.F Warangal,subdistrict+AC name,>0,Khanapur,4709,Warangal,14,KEEP,,SS.TS.F Warangal,
+SS.TS.F.18,Kodakandla,SS.TS.F Warangal,revenue subdistrict,>0,Kodakandla,4702,Jangoan,9,MOVE,,SS.TS.15 Jangoan (NEW),
+SS.TS.F.19,Kothagudem,SS.TS.F Warangal,subdistrict+AC name,>0,Kothagudem,4738,Bhadradri Kothagudem,2,MOVE,,SS.TS.12 Bhadradri Kothagudem (NEW),
+SS.TS.F.1A,Kuravi,SS.TS.F Warangal,revenue subdistrict,>0,Kuravi,4721,Mahabubabad,15,MOVE,,SS.TS.10 Mahabubabad,
+SS.TS.F.1B,Lingalaghanpur,SS.TS.F Warangal,revenue subdistrict,>0,Lingalaghanpur,4700,Jangoan,14,MOVE,,SS.TS.15 Jangoan (NEW),
+SS.TS.F.1C,Maddur,SS.TS.F Warangal,revenue subdistrict,>0,Maddur,4673,Siddipet,11,MOVE,,SS.TS.22 Siddipet (NEW),
+SS.TS.F.1D,Mangapet,SS.TS.F Warangal,revenue subdistrict,>0,Mangapet,4686,Mulugu,24,MOVE,,SS.TS.1C Mulugu (NEW),
+SS.TS.F.1E,Maripeda,SS.TS.F Warangal,revenue subdistrict,>0,Maripeda,4720,Mahabubabad,19,MOVE,,SS.TS.10 Mahabubabad,
+SS.TS.F.1F,Mogullapalle,SS.TS.F Warangal,revenue subdistrict,>0,Mogullapally,4680,Jayashankar Bhupalapally,17,MOVE,,SS.TS.16 Jayashankar Bhupalapally (NEW),LOOSE spelling match: Mogullapalle ~ Mogullapally
+SS.TS.F.20,Nallabelly,SS.TS.F Warangal,revenue subdistrict,>0,Nallabelli,4692,Warangal,19,KEEP,,SS.TS.F Warangal,LOOSE spelling match: Nallabelly ~ Nallabelli
+SS.TS.F.21,Narmetta,SS.TS.F Warangal,revenue subdistrict,>0,Narmetta,4675,Jangoan,8,MOVE,,SS.TS.15 Jangoan (NEW),
+SS.TS.F.22,Narsimhulapet,SS.TS.F Warangal,revenue subdistrict,>0,Narsimhulapet,4719,Mahabubabad,9,MOVE,,SS.TS.10 Mahabubabad,
+SS.TS.F.23,Nekkonda,SS.TS.F Warangal,revenue subdistrict,>0,Nekkonda,4713,Warangal,19,KEEP,,SS.TS.F Warangal,
+SS.TS.F.24,Nellikudur,SS.TS.F Warangal,revenue subdistrict,>0,Nellikudur,4716,Mahabubabad,14,MOVE,,SS.TS.10 Mahabubabad,
+SS.TS.F.25,Parvathagiri,SS.TS.F Warangal,revenue subdistrict,>0,Parvathagiri,4714,Warangal,14,KEEP,,SS.TS.F Warangal,
+SS.TS.F.26,Raghunathpalle,SS.TS.F Warangal,revenue subdistrict,>0,Ragunathpally,4698,Jangoan,19,MOVE,,SS.TS.15 Jangoan (NEW),LOOSE spelling match: Raghunathpalle ~ Ragunathpally
+SS.TS.F.27,Raiparthy,SS.TS.F Warangal,neither,>0,Rayaparthy,4703,Warangal,18,KEEP,,SS.TS.F Warangal,LOOSE spelling match: Raiparthy ~ Rayaparthy
+SS.TS.F.28,Regonda,SS.TS.F Warangal,revenue subdistrict,>0,Regonda,4690,Jayashankar Bhupalapally,11,MOVE,,SS.TS.16 Jayashankar Bhupalapally (NEW),
+SS.TS.F.29,Sangam,SS.TS.F Warangal,neither,>0,Sangem,4705,Warangal,18,KEEP,,SS.TS.F Warangal,LOOSE spelling match: Sangam ~ Sangem
+SS.TS.F.2A,Tadvai,SS.TS.F Warangal,revenue subdistrict,>0,Tadvai,4687,Mulugu,73,MOVE,,SS.TS.1C Mulugu (NEW),
+SS.TS.F.2B,Thorrur,SS.TS.F Warangal,revenue subdistrict,>0,Thorrur,4715,Mahabubabad,22,MOVE,,SS.TS.10 Mahabubabad,
+SS.TS.F.2C,Venkatapur,SS.TS.F Warangal,revenue subdistrict,>0,Venkatapur,4684,Mulugu,10,MOVE,,SS.TS.1C Mulugu (NEW),
+SS.TS.F.2D,Zaffergadh,SS.TS.F Warangal,revenue subdistrict,>0,Zaffergadh,4696,Jangoan,16,MOVE,,SS.TS.15 Jangoan (NEW),
+SS.TS.10.1,Dornakal,SS.TS.10 Mahabubabad,subdistrict+AC name,>0,Dornakal,4722,Mahabubabad,12,KEEP,,SS.TS.10 Mahabubabad,
+SS.TS.10.2,Mahabubabad,SS.TS.10 Mahabubabad,subdistrict+AC name,>0,Mahabubabad,4718,Mahabubabad,21,KEEP,,SS.TS.10 Mahabubabad,
+SS.TS.10.3,Narsampet,SS.TS.10 Mahabubabad,subdistrict+AC name,>0,Narsampet,4708,Warangal,15,MOVE,,SS.TS.F Warangal,
+SS.TS.10.4,Mulugu,SS.TS.10 Mahabubabad,subdistrict+AC name,>0,,,,,VILLAGE CHECK,,,"AMBIGUOUS: Mulug (Siddipet, 28 villages) / Mulug (Mulugu, 17 villages)"
+SS.TS.10.5,Pinapaka,SS.TS.10 Mahabubabad,subdistrict+AC name,>0,Pinapaka,4725,Bhadradri Kothagudem,18,MOVE,,SS.TS.12 Bhadradri Kothagudem (NEW),
+SS.TS.10.6,Yellandu,SS.TS.10 Mahabubabad,subdistrict+AC name,>0,Yellandu,4740,Bhadradri Kothagudem,7,MOVE,,SS.TS.12 Bhadradri Kothagudem (NEW),
+SS.TS.10.7,Bhadrachalam,SS.TS.10 Mahabubabad,subdistrict+AC name,>0,Bhadrachalam,4730,Bhadradri Kothagudem,2,MOVE,,SS.TS.12 Bhadradri Kothagudem (NEW),
+SS.TS.11.1,Khammam,SS.TS.11 Khammam,subdistrict+AC name,>0,,,,,VILLAGE CHECK,,,"AMBIGUOUS: Khammam (Rural) (Khammam, 21 villages) / Khammam Urban (Khammam, 3 villages)"
+SS.TS.11.2,Palair,SS.TS.11 Khammam,subdistrict+AC name,0,,,,,HAND CHECK,,,no LGD sub-district by name
+SS.TS.11.3,Madhira,SS.TS.11 Khammam,subdistrict+AC name,>0,Madhira,4766,Khammam,25,KEEP,,SS.TS.11 Khammam,
+SS.TS.11.4,Wyra,SS.TS.11 Khammam,subdistrict+AC name,>0,Wyra,4764,Khammam,22,KEEP,,SS.TS.11 Khammam,
+SS.TS.11.5,Sathupalli,SS.TS.11 Khammam,subdistrict+AC name,>0,Sathupalli,4751,Khammam,16,KEEP,,SS.TS.11 Khammam,
+SS.TS.11.6,Kothagudem,SS.TS.11 Khammam,subdistrict+AC name,>0,Kothagudem,4738,Bhadradri Kothagudem,2,MERGE (twin),SS.TS.F.19,SS.TS.12 Bhadradri Kothagudem (NEW),
+SS.TS.11.7,Aswaraopeta,SS.TS.11 Khammam,subdistrict+AC name,>0,Aswaraopeta,4749,Bhadradri Kothagudem,20,MOVE,,SS.TS.12 Bhadradri Kothagudem (NEW),
+SS.TS.11.8,Aswapuram,SS.TS.11 Khammam,revenue subdistrict,>0,Aswapuram,4728,Bhadradri Kothagudem,11,MOVE,,SS.TS.12 Bhadradri Kothagudem (NEW),
+SS.TS.11.9,Bayyaram,SS.TS.11 Khammam,revenue subdistrict,>0,Bayyaram,4742,Mahabubabad,17,MOVE,,SS.TS.10 Mahabubabad,
+SS.TS.11.A,Bonakal,SS.TS.11 Khammam,revenue subdistrict,>0,Bonakal,4765,Khammam,18,KEEP,,SS.TS.11 Khammam,
+SS.TS.11.B,Burgampahad,SS.TS.11 Khammam,revenue subdistrict,>0,Burgampahad,4736,Bhadradri Kothagudem,13,MOVE,,SS.TS.12 Bhadradri Kothagudem (NEW),
+SS.TS.11.C,Chandrugonda,SS.TS.11 Khammam,revenue subdistrict,>0,Chandrugonda,4747,Bhadradri Kothagudem,10,MOVE,,SS.TS.12 Bhadradri Kothagudem (NEW),
+SS.TS.11.D,Cherla,SS.TS.11 Khammam,revenue subdistrict,>0,Cherla,4726,Bhadradri Kothagudem,77,MOVE,,SS.TS.12 Bhadradri Kothagudem (NEW),
+SS.TS.11.E,Chinthakani,SS.TS.11 Khammam,revenue subdistrict,>0,Chinthakani,4760,Khammam,16,KEEP,,SS.TS.11 Khammam,
+SS.TS.11.F,Chintur,SS.TS.11 Khammam,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+SS.TS.11.10,Dammapeta,SS.TS.11 Khammam,revenue subdistrict,>0,Dammapeta,4750,Bhadradri Kothagudem,22,MOVE,,SS.TS.12 Bhadradri Kothagudem (NEW),
+SS.TS.11.11,Dummugudem,SS.TS.11 Khammam,revenue subdistrict,>0,Dummugudem,4729,Bhadradri Kothagudem,84,MOVE,,SS.TS.12 Bhadradri Kothagudem (NEW),
+SS.TS.11.12,Enkuru,SS.TS.11 Khammam,neither,>0,Enkoor,4753,Khammam,11,KEEP,,SS.TS.11 Khammam,LOOSE spelling match: Enkuru ~ Enkoor
+SS.TS.11.13,Garla,SS.TS.11 Khammam,revenue subdistrict,>0,Garla,4743,Mahabubabad,11,MOVE,,SS.TS.10 Mahabubabad,
+SS.TS.11.14,Gundala,SS.TS.11 Khammam,revenue subdistrict,>0,Gundala,4741,Bhadradri Kothagudem,13,MOVE,,SS.TS.12 Bhadradri Kothagudem (NEW),
+SS.TS.11.15,Julurpad,SS.TS.11 Khammam,revenue subdistrict,>0,Julurpadu,4746,Bhadradri Kothagudem,8,MOVE,,SS.TS.12 Bhadradri Kothagudem (NEW),LOOSE spelling match: Julurpad ~ Julurpadu
+SS.TS.11.16,Kallur,SS.TS.11 Khammam,revenue subdistrict,>0,Kalluru,4763,Khammam,23,KEEP,,SS.TS.11 Khammam,LOOSE spelling match: Kallur ~ Kalluru
+SS.TS.11.17,Kamepalle,SS.TS.11 Khammam,revenue subdistrict,>0,Kamepalli,4745,Khammam,13,KEEP,,SS.TS.11 Khammam,LOOSE spelling match: Kamepalle ~ Kamepalli
+SS.TS.11.18,Konijerla,SS.TS.11 Khammam,revenue subdistrict,>0,Konijerla,4761,Khammam,18,KEEP,,SS.TS.11 Khammam,
+SS.TS.11.19,Kukunoor,SS.TS.11 Khammam,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+SS.TS.11.1A,Kunavaram,SS.TS.11 Khammam,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+SS.TS.11.1B,Kusumanchi,SS.TS.11 Khammam,revenue subdistrict,>0,Kusumanchi,4755,Khammam,18,KEEP,,SS.TS.11 Khammam,
+SS.TS.11.1C,Manuguru,SS.TS.11 Khammam,revenue subdistrict,>0,Manuguru,4727,Bhadradri Kothagudem,11,MOVE,,SS.TS.12 Bhadradri Kothagudem (NEW),
+SS.TS.11.1D,Mudigonda,SS.TS.11 Khammam,revenue subdistrict,>0,Mudigonda,4758,Khammam,23,KEEP,,SS.TS.11 Khammam,
+SS.TS.11.1E,Mulkalapalle,SS.TS.11 Khammam,revenue subdistrict,>0,Mulkalapally,4748,Bhadradri Kothagudem,14,MOVE,,SS.TS.12 Bhadradri Kothagudem (NEW),LOOSE spelling match: Mulkalapalle ~ Mulkalapally
+SS.TS.11.1F,Nelakondapalle,SS.TS.11 Khammam,revenue subdistrict,>0,Nelakondapalli,4759,Khammam,23,KEEP,,SS.TS.11 Khammam,LOOSE spelling match: Nelakondapalle ~ Nelakondapalli
+SS.TS.11.20,Palwancha,SS.TS.11 Khammam,revenue subdistrict,>0,Palwancha,7519,Kamareddy,10,MOVE,,SS.TS.18 Kamareddy (NEW),
+SS.TS.11.21,Penuballi,SS.TS.11 Khammam,revenue subdistrict,>0,Penuballi,4752,Khammam,21,KEEP,,SS.TS.11 Khammam,
+SS.TS.11.22,Singareni,SS.TS.11 Khammam,revenue subdistrict,>0,Singareni,4744,Khammam,11,KEEP,,SS.TS.11 Khammam,
+SS.TS.11.23,Tallada,SS.TS.11 Khammam,revenue subdistrict,>0,Thallada,4762,Khammam,19,KEEP,,SS.TS.11 Khammam,LOOSE spelling match: Tallada ~ Thallada
+SS.TS.11.24,Tekulapalle,SS.TS.11 Khammam,revenue subdistrict,>0,Tekulapalli,4739,Bhadradri Kothagudem,6,MOVE,,SS.TS.12 Bhadradri Kothagudem (NEW),LOOSE spelling match: Tekulapalle ~ Tekulapalli
+SS.TS.11.25,Thirumalayapalem,SS.TS.11 Khammam,revenue subdistrict,>0,Tirumalayapalem,4754,Khammam,25,KEEP,,SS.TS.11 Khammam,LOOSE spelling match: Thirumalayapalem ~ Tirumalayapalem
+SS.TS.11.26,Vararamachandrapuram,SS.TS.11 Khammam,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+SS.TS.11.27,Velairpadu,SS.TS.11 Khammam,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+SS.TS.11.28,Vemsoor,SS.TS.11 Khammam,revenue subdistrict,>0,Vemsoor,4768,Khammam,14,KEEP,,SS.TS.11 Khammam,
+SS.TS.11.29,Venkatapuram,SS.TS.11 Khammam,revenue subdistrict,>0,Venkatapuram,4724,Mulugu,72,MOVE,,SS.TS.1C Mulugu (NEW),
+SS.TS.11.2A,Wazeed,SS.TS.11 Khammam,neither,>0,Wajedu,4723,Mulugu,61,MOVE,,SS.TS.1C Mulugu (NEW),LOOSE spelling match: Wazeed ~ Wajedu
+SS.TS.11.2B,Yerrupalem,SS.TS.11 Khammam,revenue subdistrict,>0,Yerrupalem,4767,Khammam,24,KEEP,,SS.TS.11 Khammam,

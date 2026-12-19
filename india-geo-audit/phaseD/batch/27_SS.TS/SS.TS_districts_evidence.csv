@@ -1,0 +1,39 @@
+id,name,lgd_code,lgd_name,verdict,crosswalk_to,note
+SS.TS.1,Adilabad,501,Adilabad,KEEP,,
+SS.TS.2,Peddapalli,682,Peddapalli,KEEP,,
+SS.TS.3,Nizamabad,516,Nizamabad,KEEP,,
+SS.TS.4,Zahirabad,,,RETIRE (Lok Sabha seat),SS.TS.18 Kamareddy,Kamareddy 103; Sangareddy 84 (LGD villages of its tehsils)
+SS.TS.5,Karimnagar,508,Karimnagar,KEEP,,
+SS.TS.6,Medak,513,Medak,KEEP,,
+SS.TS.7,Malkajgiri,,,RETIRE (Lok Sabha seat),SS.TS.1B Medchal Malkajgiri,Medchal Malkajgiri 55 (LGD villages of its tehsils)
+SS.TS.8,Bhongir,,,RETIRE (Lok Sabha seat),SS.TS.26 Yadadri Bhuvanagiri,Yadadri Bhuvanagiri 53; Nalgonda 37 (LGD villages of its tehsils)
+SS.TS.9,Chevella,,,RETIRE (Lok Sabha seat),SS.TS.24 Vikarabad,Vikarabad 384; Ranga Reddy 360; Medchal Malkajgiri 51; Mahabubnagar 19 (LGD villages of its tehsils)
+SS.TS.A,Secunderabad,,,RETIRE (Lok Sabha seat),SS.TS.B Hyderabad,Hyderabad 57 (LGD villages of its tehsils)
+SS.TS.B,Hyderabad,507,Hyderabad,KEEP,,
+SS.TS.C,Mahabubnagar,512,Mahabubnagar,KEEP,,
+SS.TS.D,Nagarkurnool,694,Nagarkurnool,KEEP,,
+SS.TS.E,Nalgonda,514,Nalgonda,KEEP,,
+SS.TS.F,Warangal,522,Warangal,KEEP,,
+SS.TS.10,Mahabubabad,688,Mahabubabad,KEEP,,
+SS.TS.11,Khammam,509,Khammam,KEEP,,
+SS.TS.12,Bhadradri Kothagudem,690,Bhadradri Kothagudem,ADD,,proposed id (next free in master structure)
+SS.TS.13,Hanumakonda,686,Hanumakonda,ADD,,proposed id (next free in master structure)
+SS.TS.14,Jagitial,681,Jagitial,ADD,,proposed id (next free in master structure)
+SS.TS.15,Jangoan,689,Jangoan,ADD,,proposed id (next free in master structure)
+SS.TS.16,Jayashankar Bhupalapally,687,Jayashankar Bhupalapally,ADD,,proposed id (next free in master structure)
+SS.TS.17,Jogulamba Gadwal,695,Jogulamba Gadwal,ADD,,proposed id (next free in master structure)
+SS.TS.18,Kamareddy,685,Kamareddy,ADD,,proposed id (next free in master structure)
+SS.TS.19,Kumuram Bheem Asifabad,699,Kumuram Bheem Asifabad,ADD,,proposed id (next free in master structure)
+SS.TS.1A,Mancherial,684,Mancherial,ADD,,proposed id (next free in master structure)
+SS.TS.1B,Medchal Malkajgiri,700,Medchal Malkajgiri,ADD,,proposed id (next free in master structure)
+SS.TS.1C,Mulugu,720,Mulugu,ADD,,proposed id (next free in master structure)
+SS.TS.1D,Narayanpet,721,Narayanpet,ADD,,proposed id (next free in master structure)
+SS.TS.1E,Nirmal,680,Nirmal,ADD,,proposed id (next free in master structure)
+SS.TS.1F,Rajanna Sircilla,683,Rajanna Sircilla,ADD,,proposed id (next free in master structure)
+SS.TS.20,Ranga Reddy,518,Ranga Reddy,ADD,,proposed id (next free in master structure)
+SS.TS.21,Sangareddy,691,Sangareddy,ADD,,proposed id (next free in master structure)
+SS.TS.22,Siddipet,692,Siddipet,ADD,,proposed id (next free in master structure)
+SS.TS.23,Suryapet,696,Suryapet,ADD,,proposed id (next free in master structure)
+SS.TS.24,Vikarabad,698,Vikarabad,ADD,,proposed id (next free in master structure)
+SS.TS.25,Wanaparthy,693,Wanaparthy,ADD,,proposed id (next free in master structure)
+SS.TS.26,Yadadri Bhuvanagiri,697,Yadadri Bhuvanagiri,ADD,,proposed id (next free in master structure)

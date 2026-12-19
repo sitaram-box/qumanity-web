@@ -1,0 +1,19 @@
+id,name,lgd_code,lgd_name,verdict,crosswalk_to,note
+CS.NL.1,Nagaland,,,RETIRE (Lok Sabha seat),CS.NL.12 Zunheboto,Zunheboto 221; Wokha 187; Mon 168; Peren 110; Phek 105; Tuensang 75; Longleng 69; Kohima 64; Noklak 53; Shamator 45; Tseminyu 42; Mokokchung 36; Meluri 28 (LGD villages of its tehsils)
+CS.NL.2,Dimapur,244,Dimapur,KEEP,,
+CS.NL.3,Kiphire,614,Kiphire,KEEP,,
+CS.NL.4,Chumoukedima,758,Chumoukedima,ADD,,proposed id (next free in master structure)
+CS.NL.5,Kohima,245,Kohima,ADD,,proposed id (next free in master structure)
+CS.NL.6,Longleng,615,Longleng,ADD,,proposed id (next free in master structure)
+CS.NL.7,Meluri,788,Meluri,ADD,,proposed id (next free in master structure)
+CS.NL.8,Mokokchung,246,Mokokchung,ADD,,proposed id (next free in master structure)
+CS.NL.9,Mon,247,Mon,ADD,,proposed id (next free in master structure)
+CS.NL.A,Niuland,764,Niuland,ADD,,proposed id (next free in master structure)
+CS.NL.B,Noklak,736,Noklak,ADD,,proposed id (next free in master structure)
+CS.NL.C,Peren,613,Peren,ADD,,proposed id (next free in master structure)
+CS.NL.D,Phek,248,Phek,ADD,,proposed id (next free in master structure)
+CS.NL.E,Shamator,765,Shamator,ADD,,proposed id (next free in master structure)
+CS.NL.F,Tseminyu,757,Tseminyu,ADD,,proposed id (next free in master structure)
+CS.NL.10,Tuensang,249,Tuensang,ADD,,proposed id (next free in master structure)
+CS.NL.11,Wokha,250,Wokha,ADD,,proposed id (next free in master structure)
+CS.NL.12,Zunheboto,251,Zunheboto,ADD,,proposed id (next free in master structure)

@@ -1,0 +1,13 @@
+id,name,lgd_code,lgd_name,verdict,crosswalk_to,note
+NS.HP.1,Kangra,18,Kangra,KEEP,,
+NS.HP.2,Mandi,22,Mandi,KEEP,,
+NS.HP.3,Hamirpur,17,Hamirpur,KEEP,,
+NS.HP.4,Shimla,23,Shimla,KEEP,,
+NS.HP.5,Bilaspur,15,Bilaspur,ADD,,proposed id (next free in master structure)
+NS.HP.6,Chamba,16,Chamba,ADD,,proposed id (next free in master structure)
+NS.HP.7,Kinnaur,19,Kinnaur,ADD,,proposed id (next free in master structure)
+NS.HP.8,Kullu,20,Kullu,ADD,,proposed id (next free in master structure)
+NS.HP.9,Lahaul And Spiti,21,Lahaul And Spiti,ADD,,proposed id (next free in master structure)
+NS.HP.A,Sirmaur,24,Sirmaur,ADD,,proposed id (next free in master structure)
+NS.HP.B,Solan,25,Solan,ADD,,proposed id (next free in master structure)
+NS.HP.C,Una,26,Una,ADD,,proposed id (next free in master structure)

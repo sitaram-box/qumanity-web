@@ -1,0 +1,4 @@
+tehsil_id,tehsil,our_district,kind,villages_in_master,lgd_subdistrict,lgd_code,lgd_district,lgd_villages,verdict,target,target_district,note
+CS.CH.1.1,SDM Central,CS.CH.1 Chandigarh,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+CS.CH.1.2,SDM East,CS.CH.1 Chandigarh,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+CS.CH.1.3,SDM South,CS.CH.1 Chandigarh,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name

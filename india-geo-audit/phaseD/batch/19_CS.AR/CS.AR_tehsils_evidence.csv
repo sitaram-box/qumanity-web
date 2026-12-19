@@ -1,0 +1,212 @@
+tehsil_id,tehsil,our_district,kind,villages_in_master,lgd_subdistrict,lgd_code,lgd_district,lgd_villages,verdict,target,target_district,note
+CS.AR.1.1,Lumla,CS.AR.1 Arunachal West,subdistrict+AC name,>0,Lumla Adc,1557,Tawang,23,MOVE,,CS.AR.18 Tawang (NEW),admin-suffix match: Lumla = Lumla Adc
+CS.AR.1.2,Tawang,CS.AR.1 Arunachal West,subdistrict+AC name,0,Tawang Hq,1559,Tawang,74,MOVE (empty: villages in Phase E),,CS.AR.18 Tawang (NEW),admin-suffix match: Tawang = Tawang Hq
+CS.AR.1.3,Mukto,CS.AR.1 Arunachal West,subdistrict+AC name,0,Mukto Circle,1563,Tawang,7,MOVE (empty: villages in Phase E),,CS.AR.18 Tawang (NEW),admin-suffix match: Mukto = Mukto Circle
+CS.AR.1.4,Dirang,CS.AR.1 Arunachal West,subdistrict+AC name,>0,Dirang Adc,1566,West Kameng,88,MOVE,,CS.AR.1C West Kameng (NEW),admin-suffix match: Dirang = Dirang Adc
+CS.AR.1.5,Kalaktang,CS.AR.1 Arunachal West,subdistrict+AC name,>0,Kalaktang Adc,1570,West Kameng,29,MOVE,,CS.AR.1C West Kameng (NEW),admin-suffix match: Kalaktang = Kalaktang Adc
+CS.AR.1.6,Thrizino-Buragaon,CS.AR.1 Arunachal West,assembly seat,0,,,,,RETIRE-SEAT,CS.AR.1.6F Singchung Adc,CS.AR.1C West Kameng,"AC's largest sub-district present in master: Singchung Adc (West Kameng, 31 AC villages)"
+CS.AR.1.7,Bomdila,CS.AR.1 Arunachal West,subdistrict+AC name,>0,Bomdila Hq,6568,West Kameng,2,MOVE,,CS.AR.1C West Kameng (NEW),admin-suffix match: Bomdila = Bomdila Hq
+CS.AR.1.8,Bameng,CS.AR.1 Arunachal West,subdistrict+AC name,>0,Bameng Adc,1586,East Kameng,39,MOVE,,CS.AR.7 East Kameng (NEW),admin-suffix match: Bameng = Bameng Adc
+CS.AR.1.9,Chayangtajo,CS.AR.1 Arunachal West,subdistrict+AC name,>0,Chayangtajo Adc,1590,East Kameng,35,MOVE,,CS.AR.7 East Kameng (NEW),admin-suffix match: Chayangtajo = Chayangtajo Adc
+CS.AR.1.A,Seppa East,CS.AR.1 Arunachal West,assembly seat,0,,,,,RETIRE-SEAT,CS.AR.1.2C Seppa Hq,CS.AR.7 East Kameng,"AC's largest sub-district present in master: Seppa Hq (East Kameng, 30 AC villages)"
+CS.AR.1.B,Seppa West,CS.AR.1 Arunachal West,assembly seat,0,,,,,RETIRE-SEAT,CS.AR.1.29 Richukrong Circle,CS.AR.7 East Kameng,"AC's largest sub-district present in master: Richukrong Circle (East Kameng, 19 AC villages)"
+CS.AR.1.C,Pakke-Kessang,CS.AR.1 Arunachal West,subdistrict+AC name,0,Pakke Kessang Eac,1581,Pakke Kessang,17,MOVE (empty: villages in Phase E),,CS.AR.14 Pakke Kessang (NEW),admin-suffix match: Pakke-Kessang = Pakke Kessang Eac
+CS.AR.1.D,Itanagar,CS.AR.1 Arunachal West,"assembly seat, name = LGD sub-district",>0,Itanagar Eac,6604,Papum Pare,17,MOVE,,CS.AR.15 Papum Pare (NEW),admin-suffix match: Itanagar = Itanagar Eac
+CS.AR.1.E,Doimukh,CS.AR.1 Arunachal West,"assembly seat, name = LGD sub-district",>0,Doimukh Sdo,1598,Papum Pare,25,MOVE,,CS.AR.15 Papum Pare (NEW),admin-suffix match: Doimukh = Doimukh Sdo
+CS.AR.1.F,Sagalee,CS.AR.1 Arunachal West,subdistrict+AC name,>0,Sagalee Adc,1601,Papum Pare,61,MOVE,,CS.AR.15 Papum Pare (NEW),admin-suffix match: Sagalee = Sagalee Adc
+CS.AR.1.10,Yachuli,CS.AR.1 Arunachal West,subdistrict+AC name,>0,Yachuli Adc,1697,Keyi Panyor,58,MOVE,,CS.AR.A Keyi Panyor (NEW),admin-suffix match: Yachuli = Yachuli Adc
+CS.AR.1.11,Ziro-Hapoli,CS.AR.1 Arunachal West,assembly seat,0,,,,,RETIRE-SEAT,CS.AR.1.3C Ziro Hq,CS.AR.12 Lower Subansiri,"AC's largest sub-district present in master: Ziro Hq (Lower Subansiri, 210 AC villages)"
+CS.AR.1.12,Palin,CS.AR.1 Arunachal West,subdistrict+AC name,>0,Palin Circle,1703,Kra Daadi,72,MOVE,,CS.AR.B Kra Daadi (NEW),admin-suffix match: Palin = Palin Circle
+CS.AR.1.13,Nyapin,CS.AR.1 Arunachal West,subdistrict+AC name,>0,Nyapin Adc,1706,Kurung Kumey,44,MOVE,,CS.AR.C Kurung Kumey (NEW),admin-suffix match: Nyapin = Nyapin Adc
+CS.AR.1.14,Tali,CS.AR.1 Arunachal West,subdistrict+AC name,>0,Tali Adc,1716,Kra Daadi,41,MOVE,,CS.AR.B Kra Daadi (NEW),admin-suffix match: Tali = Tali Adc
+CS.AR.1.15,Koloriang,CS.AR.1 Arunachal West,subdistrict+AC name,>0,Koloriang Hq,6130,Kurung Kumey,75,MOVE,,CS.AR.C Kurung Kumey (NEW),admin-suffix match: Koloriang = Koloriang Hq
+CS.AR.1.16,Nacho,CS.AR.1 Arunachal West,"assembly seat, name = LGD sub-district",>0,Nacho Sdo,1609,Upper Subansiri,51,MOVE,,CS.AR.1B Upper Subansiri (NEW),admin-suffix match: Nacho = Nacho Sdo
+CS.AR.1.17,Taliha,CS.AR.1 Arunachal West,subdistrict+AC name,>0,Taliha Adc,1611,Upper Subansiri,55,MOVE,,CS.AR.1B Upper Subansiri (NEW),admin-suffix match: Taliha = Taliha Adc
+CS.AR.1.18,Daporijo,CS.AR.1 Arunachal West,subdistrict+AC name,>0,Daporijo Hq,1615,Upper Subansiri,26,MOVE,,CS.AR.1B Upper Subansiri (NEW),admin-suffix match: Daporijo = Daporijo Hq
+CS.AR.1.19,Raga,CS.AR.1 Arunachal West,subdistrict+AC name,>0,Raga Adc,6129,Kamle,43,MOVE,,CS.AR.9 Kamle (NEW),admin-suffix match: Raga = Raga Adc
+CS.AR.1.1A,Dumporijo,CS.AR.1 Arunachal West,subdistrict+AC name,>0,Dumporijo Adc,1617,Upper Subansiri,20,MOVE,,CS.AR.1B Upper Subansiri (NEW),admin-suffix match: Dumporijo = Dumporijo Adc
+CS.AR.1.1B,Liromoba,CS.AR.1 Arunachal West,"assembly seat, name = LGD sub-district",>0,Liromoba Eac,1632,West Siang,25,MOVE,,CS.AR.1D West Siang (NEW),admin-suffix match: Liromoba = Liromoba Eac
+CS.AR.1.1C,Likabali,CS.AR.1 Arunachal West,"assembly seat, name = LGD sub-district",>0,Likabali Sdo,1640,Lower Siang,23,MOVE,,CS.AR.11 Lower Siang (NEW),admin-suffix match: Likabali = Likabali Sdo
+CS.AR.1.1D,Basar,CS.AR.1 Arunachal West,subdistrict+AC name,>0,Basar Adc,1636,Leparada,26,MOVE,,CS.AR.D Leparada (NEW),admin-suffix match: Basar = Basar Adc
+CS.AR.1.1E,Along West,CS.AR.1 Arunachal West,assembly seat,0,,,,,RETIRE-SEAT,CS.AR.1.73 Bagra Circle,CS.AR.1D West Siang,"AC's largest sub-district present in master: Bagra Circle (West Siang, 15 AC villages)"
+CS.AR.1.1F,Along East,CS.AR.1 Arunachal West,assembly seat,0,,,,,RETIRE-SEAT,CS.AR.1.72 Aalo Hq,CS.AR.1D West Siang,"AC's largest sub-district present in master: Aalo Hq (West Siang, 36 AC villages)"
+CS.AR.1.20,Rumgong,CS.AR.1 Arunachal West,subdistrict+AC name,>0,Rumgong Adc,1630,Siang,8,MOVE,,CS.AR.17 Siang (NEW),admin-suffix match: Rumgong = Rumgong Adc
+CS.AR.1.21,Mechuka,CS.AR.1 Arunachal West,subdistrict+AC name,>0,Mechuka Adc,1622,Shi Yomi,34,MOVE,,CS.AR.16 Shi Yomi (NEW),admin-suffix match: Mechuka = Mechuka Adc
+CS.AR.1.22,Dissing Passo,CS.AR.1 Arunachal West,revenue subdistrict,>0,Dissing Passo Circle,6099,Pakke Kessang,15,MOVE,,CS.AR.14 Pakke Kessang (NEW),admin-suffix match: Dissing Passo = Dissing Passo Circle
+CS.AR.1.23,Gyawe Purang,CS.AR.1 Arunachal West,revenue subdistrict,>0,Gyawe Purang Circle,1588,East Kameng,17,MOVE,,CS.AR.7 East Kameng (NEW),admin-suffix match: Gyawe Purang = Gyawe Purang Circle
+CS.AR.1.24,Khenewa,CS.AR.1 Arunachal West,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+CS.AR.1.25,Lada,CS.AR.1 Arunachal West,revenue subdistrict,>0,Lada Circle,6098,Bichom,25,MOVE,,CS.AR.4 Bichom (NEW),admin-suffix match: Lada = Lada Circle
+CS.AR.1.26,Pakke Kessang,CS.AR.1 Arunachal West,subdistrict+AC name,>0,Pakke Kessang Eac,1581,Pakke Kessang,17,MERGE (twin),CS.AR.1.C,CS.AR.14 Pakke Kessang (NEW),admin-suffix match: Pakke Kessang = Pakke Kessang Eac
+CS.AR.1.27,Pipu Dipu,CS.AR.1 Arunachal West,revenue subdistrict,>0,Pipu Dipu Circle,1587,East Kameng,34,MOVE,,CS.AR.7 East Kameng (NEW),admin-suffix match: Pipu Dipu = Pipu Dipu Circle
+CS.AR.1.28,Pizirang,CS.AR.1 Arunachal West,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+CS.AR.1.29,Richukrong,CS.AR.1 Arunachal West,revenue subdistrict,>0,Richukrong Circle,6101,East Kameng,19,MOVE,,CS.AR.7 East Kameng (NEW),admin-suffix match: Richukrong = Richukrong Circle
+CS.AR.1.2A,Sawa,CS.AR.1 Arunachal West,revenue subdistrict,>0,Sawa Circle,1591,East Kameng,26,MOVE,,CS.AR.7 East Kameng (NEW),admin-suffix match: Sawa = Sawa Circle
+CS.AR.1.2B,Seijosa,CS.AR.1 Arunachal West,revenue subdistrict,>0,Seijosa Adc,6104,Pakke Kessang,21,MOVE,,CS.AR.14 Pakke Kessang (NEW),admin-suffix match: Seijosa = Seijosa Adc
+CS.AR.1.2C,Seppa,CS.AR.1 Arunachal West,revenue subdistrict,>0,Seppa Hq,1584,East Kameng,30,MOVE,,CS.AR.7 East Kameng (NEW),admin-suffix match: Seppa = Seppa Hq
+CS.AR.1.2D,Chambang,CS.AR.1 Arunachal West,revenue subdistrict,>0,Chambang Circle,1709,Kra Daadi,57,MOVE,,CS.AR.B Kra Daadi (NEW),admin-suffix match: Chambang = Chambang Circle
+CS.AR.1.2E,Damin,CS.AR.1 Arunachal West,revenue subdistrict,>0,Damin Circle,1714,Kurung Kumey,53,MOVE,,CS.AR.C Kurung Kumey (NEW),admin-suffix match: Damin = Damin Circle
+CS.AR.1.2F,Gangte,CS.AR.1 Arunachal West,revenue subdistrict,>0,Gangte Circle,1710,Kra Daadi,67,MOVE,,CS.AR.B Kra Daadi (NEW),admin-suffix match: Gangte = Gangte Circle
+CS.AR.1.30,Longding Koling,CS.AR.1 Arunachal West,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+CS.AR.1.31,Parsi Parlo,CS.AR.1 Arunachal West,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+CS.AR.1.32,Phassang,CS.AR.1 Arunachal West,revenue subdistrict,>0,Phassang Circle,1707,Kurung Kumey,29,MOVE,,CS.AR.C Kurung Kumey (NEW),admin-suffix match: Phassang = Phassang Circle
+CS.AR.1.33,Sangram,CS.AR.1 Arunachal West,neither,>0,Sangram Sdo,1705,Kurung Kumey,66,MOVE,,CS.AR.C Kurung Kumey (NEW),admin-suffix match: Sangram = Sangram Sdo
+CS.AR.1.34,Sarli,CS.AR.1 Arunachal West,revenue subdistrict,>0,Sarli Circle,1712,Kurung Kumey,22,MOVE,,CS.AR.C Kurung Kumey (NEW),admin-suffix match: Sarli = Sarli Circle
+CS.AR.1.35,Tarak Lengdi,CS.AR.1 Arunachal West,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+CS.AR.1.36,Yangte,CS.AR.1 Arunachal West,revenue subdistrict,>0,Yangte Circle,1704,Kra Daadi,39,MOVE,,CS.AR.B Kra Daadi (NEW),admin-suffix match: Yangte = Yangte Circle
+CS.AR.1.37,Dollungmukh,CS.AR.1 Arunachal West,revenue subdistrict,>0,Dollungmukh Circle,1701,Kamle,21,MOVE,,CS.AR.9 Kamle (NEW),admin-suffix match: Dollungmukh = Dollungmukh Circle
+CS.AR.1.38,Kamporijo,CS.AR.1 Arunachal West,revenue subdistrict,>0,Kamporijo Circle,1700,Kamle,96,MOVE,,CS.AR.9 Kamle (NEW),admin-suffix match: Kamporijo = Kamporijo Circle
+CS.AR.1.39,Old Ziro,CS.AR.1 Arunachal West,neither,>0,Old Ziro Sdo,6107,Lower Subansiri,84,MOVE,,CS.AR.12 Lower Subansiri (NEW),admin-suffix match: Old Ziro = Old Ziro Sdo
+CS.AR.1.3A,Pistana,CS.AR.1 Arunachal West,revenue subdistrict,>0,Pistana Circle,6119,Keyi Panyor,43,MOVE,,CS.AR.A Keyi Panyor (NEW),admin-suffix match: Pistana = Pistana Circle
+CS.AR.1.3B,Yazali,CS.AR.1 Arunachal West,revenue subdistrict,>0,Yazali Circle,1698,Keyi Panyor,68,MOVE,,CS.AR.A Keyi Panyor (NEW),admin-suffix match: Yazali = Yazali Circle
+CS.AR.1.3C,Ziro,CS.AR.1 Arunachal West,revenue subdistrict,>0,Ziro Hq,1695,Lower Subansiri,144,MOVE,,CS.AR.12 Lower Subansiri (NEW),admin-suffix match: Ziro = Ziro Hq
+CS.AR.1.3D,Balijan,CS.AR.1 Arunachal West,revenue subdistrict,>0,Balijan Adc,1592,Papum Pare,29,MOVE,,CS.AR.15 Papum Pare (NEW),admin-suffix match: Balijan = Balijan Adc
+CS.AR.1.3E,Banderdawa,CS.AR.1 Arunachal West,revenue subdistrict,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+CS.AR.1.3F,Gumto,CS.AR.1 Arunachal West,revenue subdistrict,>0,Gumto Circle,6602,Papum Pare,6,MOVE,,CS.AR.15 Papum Pare (NEW),admin-suffix match: Gumto = Gumto Circle
+CS.AR.1.40,Kakoi,CS.AR.1 Arunachal West,revenue subdistrict,>0,Kakoi Circle,6601,Papum Pare,9,MOVE,,CS.AR.15 Papum Pare (NEW),admin-suffix match: Kakoi = Kakoi Circle
+CS.AR.1.41,Kimin,CS.AR.1 Arunachal West,neither,>0,Kimin Sdo,1605,Papum Pare,26,MOVE,,CS.AR.15 Papum Pare (NEW),admin-suffix match: Kimin = Kimin Sdo
+CS.AR.1.42,Leporiang,CS.AR.1 Arunachal West,revenue subdistrict,>0,Leporiang Circle,1603,Papum Pare,42,MOVE,,CS.AR.15 Papum Pare (NEW),admin-suffix match: Leporiang = Leporiang Circle
+CS.AR.1.43,Mengio,CS.AR.1 Arunachal West,neither,>0,Mengio Eac,1604,Papum Pare,31,MOVE,,CS.AR.15 Papum Pare (NEW),admin-suffix match: Mengio = Mengio Eac
+CS.AR.1.44,Naharlagun,CS.AR.1 Arunachal West,neither,>0,Naharlagun Eac,1596,Papum Pare,22,MOVE,,CS.AR.15 Papum Pare (NEW),admin-suffix match: Naharlagun = Naharlagun Eac
+CS.AR.1.45,Parang,CS.AR.1 Arunachal West,revenue subdistrict,>0,Parang Circle,1602,Papum Pare,17,MOVE,,CS.AR.15 Papum Pare (NEW),admin-suffix match: Parang = Parang Circle
+CS.AR.1.46,Sangdupota,CS.AR.1 Arunachal West,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+CS.AR.1.47,Taraso,CS.AR.1 Arunachal West,revenue subdistrict,>0,Taraso Circle,1595,Papum Pare,30,MOVE,,CS.AR.15 Papum Pare (NEW),admin-suffix match: Taraso = Taraso Circle
+CS.AR.1.48,Toru,CS.AR.1 Arunachal West,revenue subdistrict,>0,Toru Circle,1600,Papum Pare,42,MOVE,,CS.AR.15 Papum Pare (NEW),admin-suffix match: Toru = Toru Circle
+CS.AR.1.49,Bongkhar,CS.AR.1 Arunachal West,revenue subdistrict,>0,Bongkhar Circle,6557,Tawang,14,MOVE,,CS.AR.18 Tawang (NEW),admin-suffix match: Bongkhar = Bongkhar Circle
+CS.AR.1.4A,Dudunghar,CS.AR.1 Arunachal West,revenue subdistrict,>0,Dudunghar Circle,6550,Tawang,27,MOVE,,CS.AR.18 Tawang (NEW),admin-suffix match: Dudunghar = Dudunghar Circle
+CS.AR.1.4B,Jang,CS.AR.1 Arunachal West,revenue subdistrict,>0,Jang Adc,1561,Tawang,8,MOVE,,CS.AR.18 Tawang (NEW),admin-suffix match: Jang = Jang Adc
+CS.AR.1.4C,Kitpi Circle,CS.AR.1 Arunachal West,revenue subdistrict,>0,Kitpi Circle,1560,Tawang,31,MOVE,,CS.AR.18 Tawang (NEW),
+CS.AR.1.4D,Lhou,CS.AR.1 Arunachal West,revenue subdistrict,>0,Lhou Circle,6555,Tawang,25,MOVE,,CS.AR.18 Tawang (NEW),admin-suffix match: Lhou = Lhou Circle
+CS.AR.1.4E,Mukto Circle,CS.AR.1 Arunachal West,subdistrict+AC name,>0,Mukto Circle,1563,Tawang,7,MERGE (twin),CS.AR.1.3,CS.AR.18 Tawang (NEW),
+CS.AR.1.4F,Tawang Circle,CS.AR.1 Arunachal West,subdistrict+AC name,>0,Tawang Hq,1559,Tawang,74,MERGE (twin),CS.AR.1.2,CS.AR.18 Tawang (NEW),admin-suffix match: Tawang Circle = Tawang Hq
+CS.AR.1.50,Thingbu,CS.AR.1 Arunachal West,revenue subdistrict,>0,Thingbu Circle,6556,Tawang,6,MOVE,,CS.AR.18 Tawang (NEW),admin-suffix match: Thingbu = Thingbu Circle
+CS.AR.1.51,Zemithang,CS.AR.1 Arunachal West,revenue subdistrict,>0,Zemithang Circle,1556,Tawang,18,MOVE,,CS.AR.18 Tawang (NEW),admin-suffix match: Zemithang = Zemithang Circle
+CS.AR.1.52,Geku,CS.AR.1 Arunachal West,neither,>0,Geku Eac,1665,Upper Siang,13,MOVE,,CS.AR.1A Upper Siang (NEW),admin-suffix match: Geku = Geku Eac
+CS.AR.1.53,Gelling,CS.AR.1 Arunachal West,revenue subdistrict,>0,Gelling Circle,1661,Upper Siang,1,MOVE,,CS.AR.1A Upper Siang (NEW),admin-suffix match: Gelling = Gelling Circle
+CS.AR.1.54,Jengging,CS.AR.1 Arunachal West,revenue subdistrict,>0,Jengging Circle,1664,Upper Siang,10,MOVE,,CS.AR.1A Upper Siang (NEW),admin-suffix match: Jengging = Jengging Circle
+CS.AR.1.55,Katan,CS.AR.1 Arunachal West,revenue subdistrict,>0,Katan Circle,1668,Upper Siang,8,MOVE,,CS.AR.1A Upper Siang (NEW),admin-suffix match: Katan = Katan Circle
+CS.AR.1.56,Mariyang,CS.AR.1 Arunachal West,revenue subdistrict,>0,Mariyang Adc,1666,Upper Siang,13,MOVE,,CS.AR.1A Upper Siang (NEW),admin-suffix match: Mariyang = Mariyang Adc
+CS.AR.1.57,Migging,CS.AR.1 Arunachal West,revenue subdistrict,>0,Migging Circle,1659,Upper Siang,2,MOVE,,CS.AR.1A Upper Siang (NEW),admin-suffix match: Migging = Migging Circle
+CS.AR.1.58,Mopom,CS.AR.1 Arunachal West,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+CS.AR.1.59,Palling,CS.AR.1 Arunachal West,revenue subdistrict,>0,Palling Circle,1660,Upper Siang,3,MOVE,,CS.AR.1A Upper Siang (NEW),admin-suffix match: Palling = Palling Circle
+CS.AR.1.5A,Singa,CS.AR.1 Arunachal West,revenue subdistrict,>0,Singa Circle,1662,Upper Siang,19,MOVE,,CS.AR.1A Upper Siang (NEW),admin-suffix match: Singa = Singa Circle
+CS.AR.1.5B,Tuting,CS.AR.1 Arunachal West,revenue subdistrict,>0,Tuting Adc,1658,Upper Siang,19,MOVE,,CS.AR.1A Upper Siang (NEW),admin-suffix match: Tuting = Tuting Adc
+CS.AR.1.5C,Yingkiong,CS.AR.1 Arunachal West,revenue subdistrict,>0,Yingkiong Circle,1663,Upper Siang,6,MOVE,,CS.AR.1A Upper Siang (NEW),admin-suffix match: Yingkiong = Yingkiong Circle
+CS.AR.1.5D,Baririjo,CS.AR.1 Arunachal West,revenue subdistrict,>0,Baririjo Circle,1620,Upper Subansiri,16,MOVE,,CS.AR.1B Upper Subansiri (NEW),admin-suffix match: Baririjo = Baririjo Circle
+CS.AR.1.5E,Chetam,CS.AR.1 Arunachal West,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+CS.AR.1.5F,Giba,CS.AR.1 Arunachal West,revenue subdistrict,>0,Giba Circle,1613,Upper Subansiri,34,MOVE,,CS.AR.1B Upper Subansiri (NEW),admin-suffix match: Giba = Giba Circle
+CS.AR.1.60,Gite Ripa,CS.AR.1 Arunachal West,revenue subdistrict,>0,Gite Ripa Circle,6551,Upper Subansiri,23,MOVE,,CS.AR.1B Upper Subansiri (NEW),admin-suffix match: Gite Ripa = Gite Ripa Circle
+CS.AR.1.61,Gussar,CS.AR.1 Arunachal West,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+CS.AR.1.62,Limeking,CS.AR.1 Arunachal West,revenue subdistrict,>0,Limeking Circle,1608,Upper Subansiri,22,MOVE,,CS.AR.1B Upper Subansiri (NEW),admin-suffix match: Limeking = Limeking Circle
+CS.AR.1.63,Maro,CS.AR.1 Arunachal West,revenue subdistrict,>0,Maro Circle,6554,Upper Subansiri,25,MOVE,,CS.AR.1B Upper Subansiri (NEW),admin-suffix match: Maro = Maro Circle
+CS.AR.1.64,Payeng,CS.AR.1 Arunachal West,revenue subdistrict,>0,Payeng Circle,1612,Upper Subansiri,51,MOVE,,CS.AR.1B Upper Subansiri (NEW),admin-suffix match: Payeng = Payeng Circle
+CS.AR.1.65,Puchi Geko,CS.AR.1 Arunachal West,revenue subdistrict,>0,Puchi Geko Circle,1616,Kamle,50,MOVE,,CS.AR.9 Kamle (NEW),admin-suffix match: Puchi Geko = Puchi Geko Circle
+CS.AR.1.66,Siyum,CS.AR.1 Arunachal West,revenue subdistrict,>0,Siyum Adc,1610,Upper Subansiri,49,MOVE,,CS.AR.1B Upper Subansiri (NEW),admin-suffix match: Siyum = Siyum Adc
+CS.AR.1.67,Taksing,CS.AR.1 Arunachal West,revenue subdistrict,>0,Taksing Circle,6549,Upper Subansiri,14,MOVE,,CS.AR.1B Upper Subansiri (NEW),admin-suffix match: Taksing = Taksing Circle
+CS.AR.1.68,Balemu,CS.AR.1 Arunachal West,revenue subdistrict,>0,Balemu Circle,6564,West Kameng,11,MOVE,,CS.AR.1C West Kameng (NEW),admin-suffix match: Balemu = Balemu Circle
+CS.AR.1.69,Bhalukpong,CS.AR.1 Arunachal West,neither,>0,Bhalukpong Eac,6561,West Kameng,7,MOVE,,CS.AR.1C West Kameng (NEW),admin-suffix match: Bhalukpong = Bhalukpong Eac
+CS.AR.1.6A,Jamiri,CS.AR.1 Arunachal West,revenue subdistrict,>0,Jamiri Circle,6563,West Kameng,7,MOVE,,CS.AR.1C West Kameng (NEW),admin-suffix match: Jamiri = Jamiri Circle
+CS.AR.1.6B,Kamengbari Doimara,CS.AR.1 Arunachal West,revenue subdistrict,>0,Kamengbari Doimara Circle,6567,West Kameng,5,MOVE,,CS.AR.1C West Kameng (NEW),admin-suffix match: Kamengbari Doimara = Kamengbari Doimara Circle
+CS.AR.1.6C,Nafra,CS.AR.1 Arunachal West,revenue subdistrict,>0,Nafra Adc,1568,Bichom,33,MOVE,,CS.AR.4 Bichom (NEW),admin-suffix match: Nafra = Nafra Adc
+CS.AR.1.6D,Rupa,CS.AR.1 Arunachal West,neither,>0,Rupa Sdo,6560,West Kameng,20,MOVE,,CS.AR.1C West Kameng (NEW),admin-suffix match: Rupa = Rupa Sdo
+CS.AR.1.6E,Shergaon,CS.AR.1 Arunachal West,revenue subdistrict,>0,Shergaon Circle,6566,West Kameng,10,MOVE,,CS.AR.1C West Kameng (NEW),admin-suffix match: Shergaon = Shergaon Circle
+CS.AR.1.6F,Singchung,CS.AR.1 Arunachal West,revenue subdistrict,>0,Singchung Adc,1573,West Kameng,31,MOVE,,CS.AR.1C West Kameng (NEW),admin-suffix match: Singchung = Singchung Adc
+CS.AR.1.70,Thembang,CS.AR.1 Arunachal West,revenue subdistrict,>0,Thembang Circle,6565,West Kameng,12,MOVE,,CS.AR.1C West Kameng (NEW),admin-suffix match: Thembang = Thembang Circle
+CS.AR.1.71,Thrizino,CS.AR.1 Arunachal West,revenue subdistrict,>0,Thrizino Adc,1575,West Kameng,21,MOVE,,CS.AR.1C West Kameng (NEW),admin-suffix match: Thrizino = Thrizino Adc
+CS.AR.1.72,Aalo,CS.AR.1 Arunachal West,revenue subdistrict,>0,Aalo Hq,6087,West Siang,26,MOVE,,CS.AR.1D West Siang (NEW),admin-suffix match: Aalo = Aalo Hq
+CS.AR.1.73,Bagra,CS.AR.1 Arunachal West,revenue subdistrict,>0,Bagra Circle,6588,West Siang,11,MOVE,,CS.AR.1D West Siang (NEW),admin-suffix match: Bagra = Bagra Circle
+CS.AR.1.74,Darak,CS.AR.1 Arunachal West,revenue subdistrict,>0,Darak Circle,1628,West Siang,12,MOVE,,CS.AR.1D West Siang (NEW),admin-suffix match: Darak = Darak Circle
+CS.AR.1.75,Daring,CS.AR.1 Arunachal West,revenue subdistrict,>0,Daring Circle,1637,Leparada,12,MOVE,,CS.AR.D Leparada (NEW),admin-suffix match: Daring = Daring Circle
+CS.AR.1.76,Gensi,CS.AR.1 Arunachal West,neither,>0,Gensi Eac,1638,Lower Siang,10,MOVE,,CS.AR.11 Lower Siang (NEW),admin-suffix match: Gensi = Gensi Eac
+CS.AR.1.77,Jomlo Mobuk,CS.AR.1 Arunachal West,revenue subdistrict,>0,Jomlo Mobuk Circle,6606,Siang,16,MOVE,,CS.AR.17 Siang (NEW),admin-suffix match: Jomlo Mobuk = Jomlo Mobuk Circle
+CS.AR.1.78,Kamba,CS.AR.1 Arunachal West,revenue subdistrict,>0,Kamba Adc,6585,West Siang,31,MOVE,,CS.AR.1D West Siang (NEW),admin-suffix match: Kamba = Kamba Adc
+CS.AR.1.79,Kangku,CS.AR.1 Arunachal West,revenue subdistrict,>0,Kangku Circle,6572,Lower Siang,25,MOVE,,CS.AR.11 Lower Siang (NEW),admin-suffix match: Kangku = Kangku Circle
+CS.AR.1.7A,Kaying,CS.AR.1 Arunachal West,neither,>0,Kaying Eac,1627,Siang,12,MOVE,,CS.AR.17 Siang (NEW),admin-suffix match: Kaying = Kaying Eac
+CS.AR.1.7B,Monigong,CS.AR.1 Arunachal West,neither,>0,Monigong Eac,1623,Shi Yomi,46,MOVE,,CS.AR.16 Shi Yomi (NEW),admin-suffix match: Monigong = Monigong Eac
+CS.AR.1.7C,Payum,CS.AR.1 Arunachal West,revenue subdistrict,>0,Payum Circle,6607,Siang,15,MOVE,,CS.AR.17 Siang (NEW),admin-suffix match: Payum = Payum Circle
+CS.AR.1.7D,Pidi,CS.AR.1 Arunachal West,revenue subdistrict,>0,Pidi Circle,6590,Shi Yomi,13,MOVE,,CS.AR.16 Shi Yomi (NEW),admin-suffix match: Pidi = Pidi Circle
+CS.AR.1.7E,Sibe,CS.AR.1 Arunachal West,revenue subdistrict,>0,Sibe Circle,6573,Lower Siang,17,MOVE,,CS.AR.11 Lower Siang (NEW),admin-suffix match: Sibe = Sibe Circle
+CS.AR.1.7F,Tato,CS.AR.1 Arunachal West,neither,>0,Tato Eac,6589,Shi Yomi,23,MOVE,,CS.AR.16 Shi Yomi (NEW),admin-suffix match: Tato = Tato Eac
+CS.AR.1.80,Tirbin,CS.AR.1 Arunachal West,neither,>0,Tirbin Eac,1635,Leparada,30,MOVE,,CS.AR.D Leparada (NEW),admin-suffix match: Tirbin = Tirbin Eac
+CS.AR.1.81,Yomcha,CS.AR.1 Arunachal West,revenue subdistrict,>0,Yomcha Adc,1633,West Siang,17,MOVE,,CS.AR.1D West Siang (NEW),admin-suffix match: Yomcha = Yomcha Adc
+CS.AR.2.1,Tuting-Yingkiong,CS.AR.2 Arunachal East,assembly seat,0,,,,,RETIRE-SEAT,CS.AR.1.5B Tuting Adc,CS.AR.1A Upper Siang,"AC's largest sub-district present in master: Tuting Adc (Upper Siang, 20 AC villages)"
+CS.AR.2.2,Pangin,CS.AR.2 Arunachal East,"assembly seat, name = LGD sub-district",>0,Pangin Eac,1645,Siang,9,MOVE,,CS.AR.17 Siang (NEW),admin-suffix match: Pangin = Pangin Eac
+CS.AR.2.3,Nari-Koyu,CS.AR.2 Arunachal East,assembly seat,0,,,,,RETIRE-SEAT,CS.AR.2.38 Koyu Eac,CS.AR.11 Lower Siang,"AC's largest sub-district present in master: Koyu Eac (Lower Siang, 11 AC villages)"
+CS.AR.2.4,Pasighat West,CS.AR.2 Arunachal East,assembly seat,0,,,,,RETIRE-SEAT,CS.AR.2.3F Ruksin Adc,CS.AR.8 East Siang,"AC's largest sub-district present in master: Ruksin Adc (East Siang, 26 AC villages)"
+CS.AR.2.5,Pasighat East,CS.AR.2 Arunachal East,assembly seat,0,,,,,RETIRE-SEAT,CS.AR.2.3C Pasighat Hq,CS.AR.8 East Siang,"AC's largest sub-district present in master: Pasighat Hq (East Siang, 38 AC villages)"
+CS.AR.2.6,Mebo,CS.AR.2 Arunachal East,subdistrict+AC name,>0,Mebo Adc,1656,East Siang,10,MOVE,,CS.AR.8 East Siang (NEW),admin-suffix match: Mebo = Mebo Adc
+CS.AR.2.7,Mariyang-Geku,CS.AR.2 Arunachal East,assembly seat,0,,,,,RETIRE-SEAT,CS.AR.1.56 Mariyang Adc,CS.AR.1A Upper Siang,"AC's largest sub-district present in master: Mariyang Adc (Upper Siang, 18 AC villages)"
+CS.AR.2.8,Anini,CS.AR.2 Arunachal East,subdistrict+AC name,>0,Anini,1718,Dibang Valley,16,MOVE,,CS.AR.6 Dibang Valley (NEW),
+CS.AR.2.9,Dambuk,CS.AR.2 Arunachal East,subdistrict+AC name,>0,Dambuk Adc,1725,Lower Dibang Valley,29,MOVE,,CS.AR.10 Lower Dibang Valley (NEW),admin-suffix match: Dambuk = Dambuk Adc
+CS.AR.2.A,Roing,CS.AR.2 Arunachal East,subdistrict+AC name,>0,Roing Hq,1724,Lower Dibang Valley,151,MOVE,,CS.AR.10 Lower Dibang Valley (NEW),admin-suffix match: Roing = Roing Hq
+CS.AR.2.B,Tezu,CS.AR.2 Arunachal East,subdistrict+AC name,>0,Tezu Hq,1729,Lohit,47,MOVE,,CS.AR.E Lohit (NEW),admin-suffix match: Tezu = Tezu Hq
+CS.AR.2.C,Hayuliang,CS.AR.2 Arunachal East,subdistrict+AC name,>0,Hayuliang Adc,1736,Anjaw,63,MOVE,,CS.AR.3 Anjaw (NEW),admin-suffix match: Hayuliang = Hayuliang Adc
+CS.AR.2.D,Chowkham,CS.AR.2 Arunachal East,assembly seat,0,,,,,RETIRE-SEAT,CS.AR.2.45 Wakro Circle,CS.AR.E Lohit,"AC's largest sub-district present in master: Wakro Circle (Lohit, 53 AC villages)"
+CS.AR.2.E,Namsai,CS.AR.2 Arunachal East,subdistrict+AC name,>0,Namsai Hq,1732,Namsai,30,MOVE,,CS.AR.13 Namsai (NEW),admin-suffix match: Namsai = Namsai Hq
+CS.AR.2.F,Lekang,CS.AR.2 Arunachal East,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Lekang Mahadevpur Circle (Namsai)=58
+CS.AR.2.10,Bordumsa-Diyun,CS.AR.2 Arunachal East,assembly seat,0,,,,,RETIRE-SEAT,CS.AR.2.23 Bordumsa Adc,CS.AR.5 Changlang,"AC's largest sub-district present in master: Bordumsa Adc (Changlang, 38 AC villages)"
+CS.AR.2.11,Miao,CS.AR.2 Arunachal East,subdistrict+AC name,>0,Miao Adc,1680,Changlang,30,MOVE,,CS.AR.5 Changlang (NEW),admin-suffix match: Miao = Miao Adc
+CS.AR.2.12,Nampong,CS.AR.2 Arunachal East,"assembly seat, name = LGD sub-district",>0,Nampong Sdo,1676,Changlang,23,MOVE,,CS.AR.5 Changlang (NEW),admin-suffix match: Nampong = Nampong Sdo
+CS.AR.2.13,Changlang South,CS.AR.2 Arunachal East,assembly seat,0,,,,,RETIRE-SEAT,CS.AR.2.29 Lyngok Longtoi Circle,CS.AR.5 Changlang,"AC's largest sub-district present in master: Lyngok Longtoi Circle (Changlang, 6 AC villages)"
+CS.AR.2.14,Changlang North,CS.AR.2 Arunachal East,assembly seat,0,,,,,RETIRE-SEAT,CS.AR.2.24 Changlang Hq,CS.AR.5 Changlang,"AC's largest sub-district present in master: Changlang Hq (Changlang, 33 AC villages)"
+CS.AR.2.15,Namsang,CS.AR.2 Arunachal East,assembly seat,>0,,,,,VILLAGE CHECK,CS.AR.2.51 Soha Circle,CS.AR.19 Tirap,assembly seat WITH villages: where they belong decides (village check); AC: Deomali Adc (Tirap)=16; Soha Circle (Tirap)=14
+CS.AR.2.16,Khonsa East,CS.AR.2 Arunachal East,assembly seat,0,,,,,RETIRE-SEAT,CS.AR.2.4B Khonsa Hq,CS.AR.19 Tirap,"AC's largest sub-district present in master: Khonsa Hq (Tirap, 6 AC villages)"
+CS.AR.2.17,Khonsa West,CS.AR.2 Arunachal East,assembly seat,0,,,,,RETIRE-SEAT,CS.AR.2.4C Laju Sdo,CS.AR.19 Tirap,"AC's largest sub-district present in master: Laju Sdo (Tirap, 21 AC villages)"
+CS.AR.2.18,Borduria-Bagapani,CS.AR.2 Arunachal East,assembly seat,0,,,,,RETIRE-SEAT (target needs hand check),,,Borduria Circle (Tirap)=21; Longo Circle (Tirap)=9
+CS.AR.2.19,Kanubari,CS.AR.2 Arunachal East,subdistrict+AC name,>0,Kanubari Adc,1688,Longding,14,MOVE,,CS.AR.F Longding (NEW),admin-suffix match: Kanubari = Kanubari Adc
+CS.AR.2.1A,Longding-Pumao,CS.AR.2 Arunachal East,assembly seat,0,,,,,RETIRE-SEAT,CS.AR.2.4E Longding Hq,CS.AR.F Longding,"AC's largest sub-district present in master: Longding Hq (Longding, 14 AC villages)"
+CS.AR.2.1B,Pongchau-Wakka,CS.AR.2 Arunachal East,assembly seat,0,,,,,RETIRE-SEAT,CS.AR.2.4F Pangchao Sdo,CS.AR.F Longding,"AC's largest sub-district present in master: Pangchao Sdo (Longding, 13 AC villages)"
+CS.AR.2.1C,Chaglagam,CS.AR.2 Arunachal East,revenue subdistrict,>0,Chaglagam Circle,1739,Anjaw,16,MOVE,,CS.AR.3 Anjaw (NEW),admin-suffix match: Chaglagam = Chaglagam Circle
+CS.AR.2.1D,Goiliang,CS.AR.2 Arunachal East,revenue subdistrict,>0,Goiliang Circle,1738,Anjaw,31,MOVE,,CS.AR.3 Anjaw (NEW),admin-suffix match: Goiliang = Goiliang Circle
+CS.AR.2.1E,Hawai,CS.AR.2 Arunachal East,revenue subdistrict,>0,Hawai Hq,1743,Anjaw,62,MOVE,,CS.AR.3 Anjaw (NEW),admin-suffix match: Hawai = Hawai Hq
+CS.AR.2.1F,Kibithoo,CS.AR.2 Arunachal East,revenue subdistrict,>0,Kibithoo Circle,1741,Anjaw,12,MOVE,,CS.AR.3 Anjaw (NEW),admin-suffix match: Kibithoo = Kibithoo Circle
+CS.AR.2.20,Manchal,CS.AR.2 Arunachal East,revenue subdistrict,>0,Manchal Circle,1737,Anjaw,58,MOVE,,CS.AR.3 Anjaw (NEW),admin-suffix match: Manchal = Manchal Circle
+CS.AR.2.21,Metengliang,CS.AR.2 Arunachal East,revenue subdistrict,>0,Metengliang Circle,1740,Anjaw,30,MOVE,,CS.AR.3 Anjaw (NEW),admin-suffix match: Metengliang = Metengliang Circle
+CS.AR.2.22,Walong,CS.AR.2 Arunachal East,revenue subdistrict,>0,Walong Circle,1742,Anjaw,25,MOVE,,CS.AR.3 Anjaw (NEW),admin-suffix match: Walong = Walong Circle
+CS.AR.2.23,Bordumsa,CS.AR.2 Arunachal East,revenue subdistrict,>0,Bordumsa Adc,1683,Changlang,38,MOVE,,CS.AR.5 Changlang (NEW),admin-suffix match: Bordumsa = Bordumsa Adc
+CS.AR.2.24,Changlang,CS.AR.2 Arunachal East,revenue subdistrict,>0,Changlang Hq,1671,Changlang,32,MOVE,,CS.AR.5 Changlang (NEW),admin-suffix match: Changlang = Changlang Hq
+CS.AR.2.25,Diyun,CS.AR.2 Arunachal East,neither,>0,Diyun Eac,1682,Changlang,13,MOVE,,CS.AR.5 Changlang (NEW),admin-suffix match: Diyun = Diyun Eac
+CS.AR.2.26,Jairampur,CS.AR.2 Arunachal East,revenue subdistrict,>0,Jairampur Adc,6582,Changlang,14,MOVE,,CS.AR.5 Changlang (NEW),admin-suffix match: Jairampur = Jairampur Adc
+CS.AR.2.27,Kharsang,CS.AR.2 Arunachal East,revenue subdistrict,>0,Kharsang Circle,1681,Changlang,30,MOVE,,CS.AR.5 Changlang (NEW),admin-suffix match: Kharsang = Kharsang Circle
+CS.AR.2.28,Khimiyong,CS.AR.2 Arunachal East,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+CS.AR.2.29,Lyngok Longtoi,CS.AR.2 Arunachal East,revenue subdistrict,>0,Lyngok Longtoi Circle,6578,Changlang,6,MOVE,,CS.AR.5 Changlang (NEW),admin-suffix match: Lyngok Longtoi = Lyngok Longtoi Circle
+CS.AR.2.2A,Manmao,CS.AR.2 Arunachal East,neither,>0,Manmao Eac,1673,Changlang,17,MOVE,,CS.AR.5 Changlang (NEW),admin-suffix match: Manmao = Manmao Eac
+CS.AR.2.2B,Namtok,CS.AR.2 Arunachal East,neither,>0,Namtok Eac,6580,Changlang,17,MOVE,,CS.AR.5 Changlang (NEW),admin-suffix match: Namtok = Namtok Eac
+CS.AR.2.2C,Renuk,CS.AR.2 Arunachal East,revenue subdistrict,>0,Renuk Circle,6577,Changlang,6,MOVE,,CS.AR.5 Changlang (NEW),admin-suffix match: Renuk = Renuk Circle
+CS.AR.2.2D,Tikhak Rima Putok,CS.AR.2 Arunachal East,revenue subdistrict,>0,Tikhak Rima Putok Circle,6581,Changlang,17,MOVE,,CS.AR.5 Changlang (NEW),admin-suffix match: Tikhak Rima Putok = Tikhak Rima Putok Circle
+CS.AR.2.2E,Vijoynagar,CS.AR.2 Arunachal East,neither,>0,Vijoynagar Eac,1679,Changlang,13,MOVE,,CS.AR.5 Changlang (NEW),admin-suffix match: Vijoynagar = Vijoynagar Eac
+CS.AR.2.2F,Yatdam,CS.AR.2 Arunachal East,revenue subdistrict,>0,Yatdam Circle,6579,Changlang,20,MOVE,,CS.AR.5 Changlang (NEW),admin-suffix match: Yatdam = Yatdam Circle
+CS.AR.2.30,Anelih,CS.AR.2 Arunachal East,revenue subdistrict,>0,Anelih,1720,Dibang Valley,17,MOVE,,CS.AR.6 Dibang Valley (NEW),
+CS.AR.2.31,Etalin,CS.AR.2 Arunachal East,revenue subdistrict,>0,Etalin,1719,Dibang Valley,37,MOVE,,CS.AR.6 Dibang Valley (NEW),
+CS.AR.2.32,Kronli,CS.AR.2 Arunachal East,revenue subdistrict,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+CS.AR.2.33,Mipi,CS.AR.2 Arunachal East,revenue subdistrict,>0,Mipi,1717,Dibang Valley,18,MOVE,,CS.AR.6 Dibang Valley (NEW),
+CS.AR.2.34,Bilat,CS.AR.2 Arunachal East,revenue subdistrict,>0,Bilat Circle,1652,East Siang,8,MOVE,,CS.AR.8 East Siang (NEW),admin-suffix match: Bilat = Bilat Circle
+CS.AR.2.35,Boleng,CS.AR.2 Arunachal East,revenue subdistrict,>0,Boleng Adc,1643,Siang,10,MOVE,,CS.AR.17 Siang (NEW),admin-suffix match: Boleng = Boleng Adc
+CS.AR.2.36,Kebang,CS.AR.2 Arunachal East,revenue subdistrict,>0,Kebang Circle,1646,Siang,10,MOVE,,CS.AR.17 Siang (NEW),admin-suffix match: Kebang = Kebang Circle
+CS.AR.2.37,Kora,CS.AR.2 Arunachal East,revenue subdistrict,>0,Kora Circle,6574,Lower Siang,2,MOVE,,CS.AR.11 Lower Siang (NEW),admin-suffix match: Kora = Kora Circle
+CS.AR.2.38,Koyu,CS.AR.2 Arunachal East,neither,>0,Koyu Eac,1648,Lower Siang,10,MOVE,,CS.AR.11 Lower Siang (NEW),admin-suffix match: Koyu = Koyu Eac
+CS.AR.2.39,Namsing,CS.AR.2 Arunachal East,revenue subdistrict,>0,Namsing Circle,6115,East Siang,9,MOVE,,CS.AR.8 East Siang (NEW),admin-suffix match: Namsing = Namsing Circle
+CS.AR.2.3A,Nari,CS.AR.2 Arunachal East,revenue subdistrict,>0,Nari Adc,1651,Lower Siang,5,MOVE,,CS.AR.11 Lower Siang (NEW),admin-suffix match: Nari = Nari Adc
+CS.AR.2.3B,New Seren,CS.AR.2 Arunachal East,revenue subdistrict,>0,New Seren Circle,6575,Lower Siang,8,MOVE,,CS.AR.11 Lower Siang (NEW),admin-suffix match: New Seren = New Seren Circle
+CS.AR.2.3C,Pasighat,CS.AR.2 Arunachal East,revenue subdistrict,>0,Pasighat Hq,6118,East Siang,26,MOVE,,CS.AR.8 East Siang (NEW),admin-suffix match: Pasighat = Pasighat Hq
+CS.AR.2.3D,Rebo Perging,CS.AR.2 Arunachal East,revenue subdistrict,>0,Rebo Perging Circle,1647,Siang,7,MOVE,,CS.AR.17 Siang (NEW),admin-suffix match: Rebo Perging = Rebo Perging Circle
+CS.AR.2.3E,Riga,CS.AR.2 Arunachal East,neither,>0,Riga Eac,1644,Siang,7,MOVE,,CS.AR.17 Siang (NEW),admin-suffix match: Riga = Riga Eac
+CS.AR.2.3F,Ruksin,CS.AR.2 Arunachal East,revenue subdistrict,>0,Ruksin Adc,1653,East Siang,18,MOVE,,CS.AR.8 East Siang (NEW),admin-suffix match: Ruksin = Ruksin Adc
+CS.AR.2.40,Sille Oyan,CS.AR.2 Arunachal East,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+CS.AR.2.41,Chongkham,CS.AR.2 Arunachal East,neither,>0,Chongkham Eac,1731,Namsai,40,MOVE,,CS.AR.13 Namsai (NEW),admin-suffix match: Chongkham = Chongkham Eac
+CS.AR.2.42,Lathao,CS.AR.2 Arunachal East,revenue subdistrict,>0,Lathao Circle,1733,Namsai,16,MOVE,,CS.AR.13 Namsai (NEW),admin-suffix match: Lathao = Lathao Circle
+CS.AR.2.43,Piyong,CS.AR.2 Arunachal East,revenue subdistrict,>0,Piyong Circle,6121,Namsai,25,MOVE,,CS.AR.13 Namsai (NEW),admin-suffix match: Piyong = Piyong Circle
+CS.AR.2.44,Sunpura,CS.AR.2 Arunachal East,revenue subdistrict,>0,Sunpura Circle,1728,Lohit,16,MOVE,,CS.AR.E Lohit (NEW),admin-suffix match: Sunpura = Sunpura Circle
+CS.AR.2.45,Wakro,CS.AR.2 Arunachal East,revenue subdistrict,>0,Wakro Circle,1730,Lohit,53,MOVE,,CS.AR.E Lohit (NEW),admin-suffix match: Wakro = Wakro Circle
+CS.AR.2.46,Desali,CS.AR.2 Arunachal East,revenue subdistrict,>0,Desali Circle,6569,Lower Dibang Valley,52,MOVE,,CS.AR.10 Lower Dibang Valley (NEW),admin-suffix match: Desali = Desali Circle
+CS.AR.2.47,Hunli,CS.AR.2 Arunachal East,neither,>0,Hunli Sdo,6075,Lower Dibang Valley,42,MOVE,,CS.AR.10 Lower Dibang Valley (NEW),admin-suffix match: Hunli = Hunli Sdo
+CS.AR.2.48,Koronu,CS.AR.2 Arunachal East,revenue subdistrict,>0,Koronu Circle,1727,Lower Dibang Valley,20,MOVE,,CS.AR.10 Lower Dibang Valley (NEW),admin-suffix match: Koronu = Koronu Circle
+CS.AR.2.49,Tinali,CS.AR.2 Arunachal East,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+CS.AR.2.4A,Dadam,CS.AR.2 Arunachal East,revenue subdistrict,>0,Dadam Circle,1687,Tirap,12,MOVE,,CS.AR.19 Tirap (NEW),admin-suffix match: Dadam = Dadam Circle
+CS.AR.2.4B,Khonsa,CS.AR.2 Arunachal East,revenue subdistrict,>0,Khonsa Hq,1686,Tirap,6,MOVE,,CS.AR.19 Tirap (NEW),admin-suffix match: Khonsa = Khonsa Hq
+CS.AR.2.4C,Laju,CS.AR.2 Arunachal East,neither,>0,Laju Sdo,1694,Tirap,19,MOVE,,CS.AR.19 Tirap (NEW),admin-suffix match: Laju = Laju Sdo
+CS.AR.2.4D,Lawnu,CS.AR.2 Arunachal East,revenue subdistrict,>0,Lawnu Circle,1689,Longding,18,MOVE,,CS.AR.F Longding (NEW),admin-suffix match: Lawnu = Lawnu Circle
+CS.AR.2.4E,Longding,CS.AR.2 Arunachal East,revenue subdistrict,>0,Longding Hq,6074,Longding,14,MOVE,,CS.AR.F Longding (NEW),admin-suffix match: Longding = Longding Hq
+CS.AR.2.4F,Pangchao,CS.AR.2 Arunachal East,neither,>0,Pangchao Sdo,1692,Longding,13,MOVE,,CS.AR.F Longding (NEW),admin-suffix match: Pangchao = Pangchao Sdo
+CS.AR.2.50,Pumao,CS.AR.2 Arunachal East,revenue subdistrict,>0,Pumao Circle,6584,Longding,5,MOVE,,CS.AR.F Longding (NEW),admin-suffix match: Pumao = Pumao Circle
+CS.AR.2.51,Soha,CS.AR.2 Arunachal East,revenue subdistrict,>0,Soha Circle,1685,Tirap,14,MOVE,,CS.AR.19 Tirap (NEW),admin-suffix match: Soha = Soha Circle
+CS.AR.2.52,Wakka,CS.AR.2 Arunachal East,neither,>0,Wakka Sdo,6012,Longding,13,MOVE,,CS.AR.F Longding (NEW),admin-suffix match: Wakka = Wakka Sdo

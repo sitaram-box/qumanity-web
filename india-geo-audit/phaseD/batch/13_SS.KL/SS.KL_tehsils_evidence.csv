@@ -1,0 +1,142 @@
+tehsil_id,tehsil,our_district,kind,villages_in_master,lgd_subdistrict,lgd_code,lgd_district,lgd_villages,verdict,target,target_district,note
+SS.KL.1.1,Manjeshwaram,SS.KL.1 Kasaragod,subdistrict+AC name,>0,Manjeswaram,5932,Kasaragod,48,KEEP,,SS.KL.1 Kasaragod,LOOSE spelling match: Manjeshwaram ~ Manjeswaram
+SS.KL.1.2,Kasaragod,SS.KL.1 Kasaragod,subdistrict+AC name,>0,Kasaragod,5630,Kasaragod,34,KEEP,,SS.KL.1 Kasaragod,
+SS.KL.1.3,Udma,SS.KL.1 Kasaragod,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+SS.KL.1.4,Kanhangad,SS.KL.1 Kasaragod,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Vellarikkundu (Kasaragod)=13; Hosdurg (Kasaragod)=11
+SS.KL.1.5,Thrikaripur,SS.KL.1 Kasaragod,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Hosdurg (Kasaragod)=13; Vellarikkundu (Kasaragod)=6
+SS.KL.1.6,Payyanur,SS.KL.1 Kasaragod,subdistrict+AC name,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+SS.KL.1.7,Kalliasseri,SS.KL.1 Kasaragod,assembly seat,>0,,,,,VILLAGE CHECK,SS.KL.2.4 Kannur,SS.KL.2 Kannur,assembly seat WITH villages: where they belong decides (village check); AC: Payyannur (Kannur)=6; Kannur (Kannur)=4; Taliparamba (Kannur)=1
+SS.KL.2.1,Taliparamba,SS.KL.2 Kannur,subdistrict+AC name,>0,Taliparamba,5632,Kannur,28,KEEP,,SS.KL.2 Kannur,
+SS.KL.2.2,Irikkur,SS.KL.2 Kannur,assembly seat,>0,,,,,VILLAGE CHECK,SS.KL.2.1 Taliparamba,SS.KL.2 Kannur,assembly seat WITH villages: where they belong decides (village check); AC: Taliparamba (Kannur)=9; Iritty (Kannur)=2
+SS.KL.2.3,Azhikode,SS.KL.2 Kannur,assembly seat,>0,,,,,VILLAGE CHECK,SS.KL.2.4 Kannur,SS.KL.2 Kannur,assembly seat WITH villages: where they belong decides (village check); AC: Kannur (Kannur)=9
+SS.KL.2.4,Kannur,SS.KL.2 Kannur,subdistrict+AC name,>0,Kannur,5633,Kannur,28,KEEP,,SS.KL.2 Kannur,
+SS.KL.2.5,Dharmadom,SS.KL.2 Kannur,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+SS.KL.2.6,Mattanur,SS.KL.2 Kannur,assembly seat,>0,,,,,VILLAGE CHECK,SS.KL.3.1 Thalassery,SS.KL.2 Kannur,assembly seat WITH villages: where they belong decides (village check); AC: Thalassery (Kannur)=11; Iritty (Kannur)=3
+SS.KL.2.7,Peravoor,SS.KL.2 Kannur,assembly seat,0,,,,,RETIRE-SEAT (target needs hand check),,,Iritty (Kannur)=16
+SS.KL.3.1,Thalassery,SS.KL.3 Vadakara,subdistrict+AC name,>0,Thalassery,5634,Kannur,35,MOVE,,SS.KL.2 Kannur,
+SS.KL.3.2,Kuthuparamba,SS.KL.3 Vadakara,assembly seat,>0,,,,,VILLAGE CHECK,SS.KL.3.1 Thalassery,SS.KL.2 Kannur,assembly seat WITH villages: where they belong decides (village check); AC: Thalassery (Kannur)=11
+SS.KL.3.3,Vatakara,SS.KL.3 Vadakara,revenue subdistrict,>0,Vatakara,5638,Kozhikode,28,MOVE,,SS.KL.5 Kozhikode,
+SS.KL.3.4,Kuttiady,SS.KL.3 Vadakara,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+SS.KL.3.5,Nadapuram,SS.KL.3 Vadakara,assembly seat,>0,,,,,VILLAGE CHECK,SS.KL.3.3 Vatakara,SS.KL.5 Kozhikode,assembly seat WITH villages: where they belong decides (village check); AC: Vatakara (Kozhikode)=12
+SS.KL.3.6,Koyilandy,SS.KL.3 Vadakara,revenue subdistrict,>0,Koyilandi,5639,Kozhikode,31,MOVE,,SS.KL.5 Kozhikode,LOOSE spelling match: Koyilandy ~ Koyilandi
+SS.KL.3.7,Perambra,SS.KL.3 Vadakara,assembly seat,>0,,,,,VILLAGE CHECK,SS.KL.3.6 Koyilandi,SS.KL.5 Kozhikode,assembly seat WITH villages: where they belong decides (village check); AC: Koyilandi (Kozhikode)=10
+SS.KL.4.1,Mananthavadi,SS.KL.4 Wayanad,subdistrict+AC name,>0,Mananthavady,5635,Wayanad,16,KEEP,,SS.KL.4 Wayanad,LOOSE spelling match: Mananthavadi ~ Mananthavady
+SS.KL.4.2,Sulthan Bathery,SS.KL.4 Wayanad,subdistrict+AC name,>0,Sulthanbathery,5636,Wayanad,15,KEEP,,SS.KL.4 Wayanad,
+SS.KL.4.3,Kalpetta,SS.KL.4 Wayanad,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Vythiri (Wayanad)=20
+SS.KL.4.4,Thiruvambadi,SS.KL.4 Wayanad,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Thamarassery (Kozhikode)=9; Kozhikode (Kozhikode)=3
+SS.KL.4.5,Eranad,SS.KL.4 Wayanad,subdistrict+AC name,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+SS.KL.4.6,Nilambur,SS.KL.4 Wayanad,subdistrict+AC name,>0,Nilambur,5642,Malappuram,21,MOVE,,SS.KL.6 Malappuram,
+SS.KL.4.7,Wandoor,SS.KL.4 Wayanad,assembly seat,>0,,,,,VILLAGE CHECK,SS.KL.4.6 Nilambur,SS.KL.6 Malappuram,assembly seat WITH villages: where they belong decides (village check); AC: Nilambur (Malappuram)=18
+SS.KL.5.1,Balussery,SS.KL.5 Kozhikode,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+SS.KL.5.2,Elathur,SS.KL.5 Kozhikode,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Kozhikode (Kozhikode)=6; Kozhenchery (Pathanamthitta)=1
+SS.KL.5.3,Kozhikode North,SS.KL.5 Kozhikode,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Kozhikode (Kozhikode)=10
+SS.KL.5.4,Kozhikode South,SS.KL.5 Kozhikode,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: no AC data
+SS.KL.5.5,Beypore,SS.KL.5 Kozhikode,assembly seat,>0,,,,,VILLAGE CHECK,SS.KL.3.6 Koyilandi,SS.KL.5 Kozhikode,assembly seat WITH villages: where they belong decides (village check); AC: Kozhikode (Kozhikode)=4; Koyilandi (Kozhikode)=1
+SS.KL.5.6,Kunnamangalam,SS.KL.5 Kozhikode,assembly seat,0,,,,,RETIRE-SEAT (target needs hand check),,,Kozhikode (Kozhikode)=14
+SS.KL.5.7,Koduvally,SS.KL.5 Kozhikode,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Thamarassery (Kozhikode)=10; Kozhikode (Kozhikode)=1
+SS.KL.6.1,Kondotty,SS.KL.6 Malappuram,subdistrict+AC name,>0,Kondotty,5941,Malappuram,12,KEEP,,SS.KL.6 Malappuram,
+SS.KL.6.2,Manjeri,SS.KL.6 Malappuram,assembly seat,>0,,,,,VILLAGE CHECK,SS.KL.6.3 Perinthalmanna,SS.KL.6 Malappuram,assembly seat WITH villages: where they belong decides (village check); AC: Ernad (Malappuram)=6; Perinthalmanna (Malappuram)=6
+SS.KL.6.3,Perinthalmanna,SS.KL.6 Malappuram,subdistrict+AC name,>0,Perinthalmanna,5643,Malappuram,24,KEEP,,SS.KL.6 Malappuram,
+SS.KL.6.4,Mankada,SS.KL.6 Malappuram,assembly seat,>0,,,,,VILLAGE CHECK,SS.KL.6.3 Perinthalmanna,SS.KL.6 Malappuram,assembly seat WITH villages: where they belong decides (village check); AC: Perinthalmanna (Malappuram)=16
+SS.KL.6.5,Malappuram,SS.KL.6 Malappuram,assembly seat,0,,,,,RETIRE-SEAT,SS.KL.6.1 Kondotty,SS.KL.6 Malappuram,"AC's largest sub-district present in master: Kondotty (Malappuram, 2 AC villages)"
+SS.KL.6.6,Vengara,SS.KL.6 Malappuram,assembly seat,>0,,,,,VILLAGE CHECK,SS.KL.7.1 Tirurangadi,SS.KL.6 Malappuram,assembly seat WITH villages: where they belong decides (village check); AC: Tirurangadi (Malappuram)=6
+SS.KL.6.7,Vallikkunnu,SS.KL.6 Malappuram,assembly seat,0,,,,,RETIRE-SEAT,SS.KL.7.1 Tirurangadi,SS.KL.6 Malappuram,"AC's largest sub-district present in master: Tirurangadi (Malappuram, 6 AC villages)"
+SS.KL.7.1,Tirurangadi,SS.KL.7 Ponnani,subdistrict+AC name,>0,Tirurangadi,5645,Malappuram,17,MOVE,,SS.KL.6 Malappuram,
+SS.KL.7.2,Tanur,SS.KL.7 Ponnani,assembly seat,>0,,,,,VILLAGE CHECK,SS.KL.7.3 Tirur,SS.KL.6 Malappuram,assembly seat WITH villages: where they belong decides (village check); AC: Tirur (Malappuram)=7
+SS.KL.7.3,Tirur,SS.KL.7 Ponnani,subdistrict+AC name,>0,Tirur,5644,Malappuram,30,MOVE,,SS.KL.6 Malappuram,
+SS.KL.7.4,Kottakkal,SS.KL.7 Ponnani,assembly seat,0,,,,,RETIRE-SEAT,SS.KL.7.3 Tirur,SS.KL.6 Malappuram,"AC's largest sub-district present in master: Tirur (Malappuram, 14 AC villages)"
+SS.KL.7.5,Thavanur,SS.KL.7 Ponnani,assembly seat,>0,,,,,VILLAGE CHECK,SS.KL.7.6 Ponnani,SS.KL.6 Malappuram,assembly seat WITH villages: where they belong decides (village check); AC: Ponnani (Malappuram)=3; Tirur (Malappuram)=3
+SS.KL.7.6,Ponnani,SS.KL.7 Ponnani,subdistrict+AC name,>0,Ponnani,5646,Malappuram,11,MOVE,,SS.KL.6 Malappuram,
+SS.KL.7.7,Thrithala,SS.KL.7 Ponnani,assembly seat,>0,,,,,VILLAGE CHECK,SS.KL.8.1 Pattambi,SS.KL.8 Palakkad,assembly seat WITH villages: where they belong decides (village check); AC: Pattambi (Palakkad)=11
+SS.KL.8.1,Pattambi,SS.KL.8 Palakkad,subdistrict+AC name,>0,Pattambi,5940,Palakkad,18,KEEP,,SS.KL.8 Palakkad,
+SS.KL.8.2,Shornur,SS.KL.8 Palakkad,assembly seat,>0,,,,,VILLAGE CHECK,SS.KL.8.3 Ottappalam,SS.KL.8 Palakkad,assembly seat WITH villages: where they belong decides (village check); AC: Ottappalam (Palakkad)=11
+SS.KL.8.3,Ottapalam,SS.KL.8 Palakkad,subdistrict+AC name,>0,Ottappalam,5647,Palakkad,24,KEEP,,SS.KL.8 Palakkad,LOOSE spelling match: Ottapalam ~ Ottappalam
+SS.KL.8.4,Kongad,SS.KL.8 Palakkad,assembly seat,>0,,,,,VILLAGE CHECK,SS.KL.8.5 Mannarkad,SS.KL.8 Palakkad,assembly seat WITH villages: where they belong decides (village check); AC: Mannarkad (Palakkad)=11; Palakkad (Palakkad)=7
+SS.KL.8.5,Mannarkkad,SS.KL.8 Palakkad,subdistrict+AC name,>0,Mannarkad,5648,Palakkad,19,KEEP,,SS.KL.8 Palakkad,LOOSE spelling match: Mannarkkad ~ Mannarkad
+SS.KL.8.6,Malampuzha,SS.KL.8 Palakkad,assembly seat,>0,,,,,VILLAGE CHECK,SS.KL.8.7 Palakkad,SS.KL.8 Palakkad,assembly seat WITH villages: where they belong decides (village check); AC: Palakkad (Palakkad)=15
+SS.KL.8.7,Palakkad,SS.KL.8 Palakkad,subdistrict+AC name,>0,Palakkad,5649,Palakkad,30,KEEP,,SS.KL.8 Palakkad,
+SS.KL.9.1,Tarur,SS.KL.9 Alathur,assembly seat,>0,,,,,VILLAGE CHECK,SS.KL.9.4 Alathur,SS.KL.8 Palakkad,assembly seat WITH villages: where they belong decides (village check); AC: Alathur (Palakkad)=15
+SS.KL.9.2,Chittur,SS.KL.9 Alathur,subdistrict+AC name,>0,Chittur,5650,Palakkad,30,MOVE,,SS.KL.8 Palakkad,
+SS.KL.9.3,Nenmara,SS.KL.9 Alathur,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+SS.KL.9.4,Alathur,SS.KL.9 Alathur,subdistrict+AC name,>0,Alathur,5651,Palakkad,30,MOVE,,SS.KL.8 Palakkad,
+SS.KL.9.5,Chelakkara,SS.KL.9 Alathur,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Talappilly (Thrissur)=30
+SS.KL.9.6,Kunnamkulam,SS.KL.9 Alathur,subdistrict+AC name,>0,Kunnamkulam,6598,Thrissur,29,MOVE,,SS.KL.A Thrissur,
+SS.KL.9.7,Wadakkanchery,SS.KL.9 Alathur,assembly seat,>0,,,,,VILLAGE CHECK,SS.KL.A.4 Thrissur,SS.KL.A Thrissur,assembly seat WITH villages: where they belong decides (village check); AC: Thrissur (Thrissur)=18; Talappilly (Thrissur)=12
+SS.KL.A.1,Guruvayur,SS.KL.A Thrissur,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+SS.KL.A.2,Manalur,SS.KL.A Thrissur,assembly seat,>0,,,,,VILLAGE CHECK,SS.KL.A.4 Thrissur,SS.KL.A Thrissur,assembly seat WITH villages: where they belong decides (village check); AC: Chavakkad (Thrissur)=10; Thrissur (Thrissur)=6; Kunnamkulam (Thrissur)=4
+SS.KL.A.3,Ollur,SS.KL.A Thrissur,assembly seat,>0,,,,,VILLAGE CHECK,SS.KL.A.4 Thrissur,SS.KL.A Thrissur,assembly seat WITH villages: where they belong decides (village check); AC: Thrissur (Thrissur)=17
+SS.KL.A.4,Thrissur,SS.KL.A Thrissur,subdistrict+AC name,>0,Thrissur,5654,Thrissur,74,KEEP,,SS.KL.A Thrissur,
+SS.KL.A.5,Nattika,SS.KL.A Thrissur,assembly seat,>0,,,,,VILLAGE CHECK,SS.KL.A.4 Thrissur,SS.KL.A Thrissur,assembly seat WITH villages: where they belong decides (village check); AC: Thrissur (Thrissur)=20; Chavakkad (Thrissur)=2
+SS.KL.A.6,Irinjalakuda,SS.KL.A Thrissur,assembly seat,>0,,,,,VILLAGE CHECK,SS.KL.B.2 Chalakkudy,SS.KL.A Thrissur,assembly seat WITH villages: where they belong decides (village check); AC: Mukundapuram (Thrissur)=18; Chalakkudy (Thrissur)=1
+SS.KL.A.7,Puthukkad,SS.KL.A Thrissur,assembly seat,>0,,,,,VILLAGE CHECK,SS.KL.B.2 Chalakkudy,SS.KL.A Thrissur,assembly seat WITH villages: where they belong decides (village check); AC: Mukundapuram (Thrissur)=7; Chalakkudy (Thrissur)=5; Thrissur (Thrissur)=1
+SS.KL.B.1,Kaipamangalam,SS.KL.B Chalakudy,assembly seat,>0,,,,,VILLAGE CHECK,SS.KL.B.3 Kodungallur,SS.KL.A Thrissur,assembly seat WITH villages: where they belong decides (village check); AC: Kodungallur (Thrissur)=12
+SS.KL.B.2,Chalakudy,SS.KL.B Chalakudy,subdistrict+AC name,>0,Chalakkudy,5939,Thrissur,31,MOVE,,SS.KL.A Thrissur,LOOSE spelling match: Chalakudy ~ Chalakkudy
+SS.KL.B.3,Kodungallur,SS.KL.B Chalakudy,subdistrict+AC name,>0,Kodungallur,5655,Thrissur,18,MOVE,,SS.KL.A Thrissur,
+SS.KL.B.4,Perumbavoor,SS.KL.B Chalakudy,assembly seat,>0,,,,,VILLAGE CHECK,SS.KL.B.7 Kunnathunad,SS.KL.C Ernakulam,assembly seat WITH villages: where they belong decides (village check); AC: Kunnathunad (Ernakulam)=12
+SS.KL.B.5,Angamaly,SS.KL.B Chalakudy,assembly seat,>0,,,,,VILLAGE CHECK,SS.KL.B.6 Aluva,SS.KL.C Ernakulam,assembly seat WITH villages: where they belong decides (village check); AC: Aluva (Ernakulam)=11; Ponnani (Malappuram)=1
+SS.KL.B.6,Aluva,SS.KL.B Chalakudy,subdistrict+AC name,>0,Aluva,5658,Ernakulam,20,MOVE,,SS.KL.C Ernakulam,
+SS.KL.B.7,Kunnathunad,SS.KL.B Chalakudy,subdistrict+AC name,>0,Kunnathunad,5657,Ernakulam,23,MOVE,,SS.KL.C Ernakulam,
+SS.KL.C.1,Kalamassery,SS.KL.C Ernakulam,assembly seat,>0,,,,,VILLAGE CHECK,SS.KL.C.2 Paravur,SS.KL.C Ernakulam,assembly seat WITH villages: where they belong decides (village check); AC: Paravur (Ernakulam)=7; Kanayannur (Ernakulam)=1
+SS.KL.C.2,Paravur,SS.KL.C Ernakulam,subdistrict+AC name,>0,Paravur,5659,Ernakulam,13,KEEP,,SS.KL.C Ernakulam,
+SS.KL.C.3,Vypin,SS.KL.C Ernakulam,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+SS.KL.C.4,Kochi,SS.KL.C Ernakulam,subdistrict+AC name,>0,Kochi,5660,Ernakulam,15,KEEP,,SS.KL.C Ernakulam,
+SS.KL.C.5,Thrippunithura,SS.KL.C Ernakulam,assembly seat,>0,,,,,VILLAGE CHECK,SS.KL.C.4 Kochi,SS.KL.C Ernakulam,assembly seat WITH villages: where they belong decides (village check); AC: Kanayannur (Ernakulam)=5; Kochi (Ernakulam)=2
+SS.KL.C.6,Ernakulam,SS.KL.C Ernakulam,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Kanayannur (Ernakulam)=4
+SS.KL.C.7,Thrikkakara,SS.KL.C Ernakulam,assembly seat,>0,,,,,VILLAGE CHECK,SS.KL.12.5 Kollam,SS.KL.12 Kollam,assembly seat WITH villages: where they belong decides (village check); AC: Kanayannur (Ernakulam)=5; Kollam (Kollam)=1
+SS.KL.D.1,Piravom,SS.KL.D Kottayam,assembly seat,>0,,,,,VILLAGE CHECK,SS.KL.E.1 Muvattupuzha,SS.KL.C Ernakulam,assembly seat WITH villages: where they belong decides (village check); AC: Kanayannur (Ernakulam)=9; Muvattupuzha (Ernakulam)=9
+SS.KL.D.2,Pala,SS.KL.D Kottayam,assembly seat,>0,,,,,VILLAGE CHECK,SS.KL.10.1 Kanjirappally,SS.KL.D Kottayam,assembly seat WITH villages: where they belong decides (village check); AC: Meenachil (Kottayam)=26; Kanjirappally (Kottayam)=2
+SS.KL.D.3,Kaduthuruthy,SS.KL.D Kottayam,assembly seat,>0,,,,,VILLAGE CHECK,SS.KL.D.4 Vaikom,SS.KL.D Kottayam,assembly seat WITH villages: where they belong decides (village check); AC: Meenachil (Kottayam)=12; Vaikom (Kottayam)=7
+SS.KL.D.4,Vaikom,SS.KL.D Kottayam,subdistrict+AC name,>0,Vaikom,5669,Kottayam,18,KEEP,,SS.KL.D Kottayam,
+SS.KL.D.5,Ettumanoor,SS.KL.D Kottayam,assembly seat,>0,,,,,VILLAGE CHECK,SS.KL.D.6 Kottayam,SS.KL.D Kottayam,assembly seat WITH villages: where they belong decides (village check); AC: Kottayam (Kottayam)=14
+SS.KL.D.6,Kottayam,SS.KL.D Kottayam,subdistrict+AC name,>0,Kottayam,5670,Kottayam,26,KEEP,,SS.KL.D Kottayam,
+SS.KL.D.7,Puthuppally,SS.KL.D Kottayam,assembly seat,>0,,,,,VILLAGE CHECK,SS.KL.D.6 Kottayam,SS.KL.D Kottayam,assembly seat WITH villages: where they belong decides (village check); AC: Kottayam (Kottayam)=12; Changanassery (Kottayam)=2
+SS.KL.E.1,Muvattupuzha,SS.KL.E Idukki,subdistrict+AC name,>0,Muvattupuzha,5662,Ernakulam,18,MOVE,,SS.KL.C Ernakulam,
+SS.KL.E.2,Kothamangalam,SS.KL.E Idukki,subdistrict+AC name,>0,Kothamangalam,5663,Ernakulam,13,MOVE,,SS.KL.C Ernakulam,
+SS.KL.E.3,Devikulam,SS.KL.E Idukki,subdistrict+AC name,>0,Devikulam,5664,Idukki,14,KEEP,,SS.KL.E Idukki,
+SS.KL.E.4,Udumbanchola,SS.KL.E Idukki,subdistrict+AC name,>0,Udumbanchola,5665,Idukki,18,KEEP,,SS.KL.E Idukki,
+SS.KL.E.5,Thodupuzha,SS.KL.E Idukki,subdistrict+AC name,>0,Thodupuzha,5666,Idukki,17,KEEP,,SS.KL.E Idukki,
+SS.KL.E.6,Idukki,SS.KL.E Idukki,subdistrict+AC name,>0,Idukki,5942,Idukki,9,KEEP,,SS.KL.E Idukki,
+SS.KL.E.7,Peerumade,SS.KL.E Idukki,subdistrict+AC name,>0,Peerumade,5667,Idukki,10,KEEP,,SS.KL.E Idukki,
+SS.KL.F.1,Changanassery,SS.KL.F Mavelikara,subdistrict+AC name,>0,Changanassery,5671,Kottayam,15,MOVE,,SS.KL.D Kottayam,
+SS.KL.F.2,Kuttanad,SS.KL.F Mavelikara,subdistrict+AC name,>0,Kuttanad,5675,Alappuzha,14,MOVE,,SS.KL.11 Alappuzha,
+SS.KL.F.3,Mavelikara,SS.KL.F Mavelikara,subdistrict+AC name,>0,Mavelikkara,5678,Alappuzha,15,MOVE,,SS.KL.11 Alappuzha,LOOSE spelling match: Mavelikara ~ Mavelikkara
+SS.KL.F.4,Chengannur,SS.KL.F Mavelikara,subdistrict+AC name,>0,Chengannur,5677,Alappuzha,11,MOVE,,SS.KL.11 Alappuzha,
+SS.KL.F.5,Kunnathur,SS.KL.F Mavelikara,subdistrict+AC name,>0,Kunnathur,5685,Kollam,7,MOVE,,SS.KL.12 Kollam,
+SS.KL.F.6,Kottarakkara,SS.KL.F Mavelikara,subdistrict+AC name,>0,Kottarakkara,5687,Kollam,27,MOVE,,SS.KL.12 Kollam,
+SS.KL.F.7,Pathanapuram,SS.KL.F Mavelikara,subdistrict+AC name,>0,Pathanapuram,5686,Kollam,8,MOVE,,SS.KL.12 Kollam,
+SS.KL.10.1,Kanjirappally,SS.KL.10 Pathanamthitta,subdistrict+AC name,>0,Kanjirappally,5672,Kottayam,13,MOVE,,SS.KL.D Kottayam,
+SS.KL.10.2,Poonjar,SS.KL.10 Pathanamthitta,assembly seat,>0,,,,,VILLAGE CHECK,SS.KL.10.1 Kanjirappally,SS.KL.D Kottayam,assembly seat WITH villages: where they belong decides (village check); AC: Kanjirappally (Kottayam)=10; Meenachil (Kottayam)=1
+SS.KL.10.3,Thiruvalla,SS.KL.10 Pathanamthitta,subdistrict+AC name,>0,Thiruvalla,5679,Pathanamthitta,12,KEEP,,SS.KL.10 Pathanamthitta,
+SS.KL.10.4,Ranni,SS.KL.10 Pathanamthitta,subdistrict+AC name,>0,Ranni,5681,Pathanamthitta,10,KEEP,,SS.KL.10 Pathanamthitta,
+SS.KL.10.5,Aranmula,SS.KL.10 Pathanamthitta,assembly seat,>0,,,,,VILLAGE CHECK,SS.KL.10.3 Thiruvalla,SS.KL.10 Pathanamthitta,assembly seat WITH villages: where they belong decides (village check); AC: Kozhenchery (Pathanamthitta)=12; Thiruvalla (Pathanamthitta)=3
+SS.KL.10.6,Konni,SS.KL.10 Pathanamthitta,subdistrict+AC name,>0,Konni,5943,Pathanamthitta,14,KEEP,,SS.KL.10 Pathanamthitta,
+SS.KL.10.7,Adoor,SS.KL.10 Pathanamthitta,subdistrict+AC name,>0,Adoor,5683,Pathanamthitta,14,KEEP,,SS.KL.10 Pathanamthitta,
+SS.KL.10.8,Mallappally,SS.KL.10 Pathanamthitta,revenue subdistrict,>0,Mallappally,5680,Pathanamthitta,9,KEEP,,SS.KL.10 Pathanamthitta,
+SS.KL.11.1,Aroor,SS.KL.11 Alappuzha,assembly seat,>0,,,,,VILLAGE CHECK,SS.KL.11.2 Cherthala,SS.KL.11 Alappuzha,assembly seat WITH villages: where they belong decides (village check); AC: Cherthala (Alappuzha)=12
+SS.KL.11.2,Cherthala,SS.KL.11 Alappuzha,subdistrict+AC name,>0,Cherthala,5673,Alappuzha,21,KEEP,,SS.KL.11 Alappuzha,
+SS.KL.11.3,Alappuzha,SS.KL.11 Alappuzha,assembly seat,>0,,,,,VILLAGE CHECK,SS.KL.11.4 Ambalappuzha,SS.KL.11 Alappuzha,assembly seat WITH villages: where they belong decides (village check); AC: Ambalappuzha (Alappuzha)=2
+SS.KL.11.4,Ambalappuzha,SS.KL.11 Alappuzha,subdistrict+AC name,>0,Ambalappuzha,5674,Alappuzha,14,KEEP,,SS.KL.11 Alappuzha,
+SS.KL.11.5,Haripad,SS.KL.11 Alappuzha,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Karthikappally (Alappuzha)=12
+SS.KL.11.6,Kayamkulam,SS.KL.11 Alappuzha,assembly seat,>0,,,,,VILLAGE CHECK,SS.KL.F.3 Mavelikkara,SS.KL.11 Alappuzha,assembly seat WITH villages: where they belong decides (village check); AC: Karthikappally (Alappuzha)=6; Mavelikkara (Alappuzha)=4
+SS.KL.11.7,Karunagapally,SS.KL.11 Alappuzha,subdistrict+AC name,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+SS.KL.12.1,Chavara,SS.KL.12 Kollam,assembly seat,>0,,,,,VILLAGE CHECK,SS.KL.12.5 Kollam,SS.KL.12 Kollam,assembly seat WITH villages: where they belong decides (village check); AC: Karunagappally (Kollam)=6; Kollam (Kollam)=1
+SS.KL.12.2,Punalur,SS.KL.12 Kollam,subdistrict+AC name,>0,Punalur,5947,Kollam,15,KEEP,,SS.KL.12 Kollam,
+SS.KL.12.3,Chadayamangalam,SS.KL.12 Kollam,assembly seat,0,,,,,RETIRE-SEAT,SS.KL.F.6 Kottarakkara,SS.KL.12 Kollam,"AC's largest sub-district present in master: Kottarakkara (Kollam, 10 AC villages)"
+SS.KL.12.4,Kundara,SS.KL.12 Kollam,assembly seat,>0,,,,,VILLAGE CHECK,SS.KL.12.5 Kollam,SS.KL.12 Kollam,assembly seat WITH villages: where they belong decides (village check); AC: Kollam (Kollam)=15
+SS.KL.12.5,Kollam,SS.KL.12 Kollam,subdistrict+AC name,>0,Kollam,5688,Kollam,31,KEEP,,SS.KL.12 Kollam,
+SS.KL.12.6,Eravipuram,SS.KL.12 Kollam,assembly seat,>0,,,,,VILLAGE CHECK,SS.KL.12.5 Kollam,SS.KL.12 Kollam,assembly seat WITH villages: where they belong decides (village check); AC: Kollam (Kollam)=7
+SS.KL.12.7,Chathannoor,SS.KL.12 Kollam,assembly seat,>0,,,,,VILLAGE CHECK,SS.KL.12.5 Kollam,SS.KL.12 Kollam,assembly seat WITH villages: where they belong decides (village check); AC: Kollam (Kollam)=16; Kottarakkara (Kollam)=1
+SS.KL.13.1,Varkala,SS.KL.13 Attingal,subdistrict+AC name,>0,Varkala,5946,Thiruvananthapuram,12,MOVE,,SS.KL.14 Thiruvananthapuram,
+SS.KL.13.2,Attingal,SS.KL.13 Attingal,assembly seat,>0,,,,,VILLAGE CHECK,SS.KL.13.3 Chirayinkeezhu,SS.KL.14 Thiruvananthapuram,assembly seat WITH villages: where they belong decides (village check); AC: Chirayinkeezhu (Thiruvananthapuram)=9; Varkala (Thiruvananthapuram)=7
+SS.KL.13.3,Chirayinkeezhu,SS.KL.13 Attingal,subdistrict+AC name,>0,Chirayinkeezhu,5689,Thiruvananthapuram,22,MOVE,,SS.KL.14 Thiruvananthapuram,
+SS.KL.13.4,Nedumangad,SS.KL.13 Attingal,subdistrict+AC name,>0,Nedumangad,5690,Thiruvananthapuram,25,MOVE,,SS.KL.14 Thiruvananthapuram,
+SS.KL.13.5,Vamanapuram,SS.KL.13 Attingal,assembly seat,>0,,,,,VILLAGE CHECK,SS.KL.13.4 Nedumangad,SS.KL.14 Thiruvananthapuram,assembly seat WITH villages: where they belong decides (village check); AC: Nedumangad (Thiruvananthapuram)=7
+SS.KL.13.6,Aruvikkara,SS.KL.13 Attingal,assembly seat,>0,,,,,VILLAGE CHECK,SS.KL.13.4 Nedumangad,SS.KL.14 Thiruvananthapuram,assembly seat WITH villages: where they belong decides (village check); AC: Nedumangad (Thiruvananthapuram)=6; Kattakkada (Thiruvananthapuram)=3
+SS.KL.13.7,Kattakkada,SS.KL.13 Attingal,subdistrict+AC name,>0,Kattakkada,5945,Thiruvananthapuram,13,MOVE,,SS.KL.14 Thiruvananthapuram,
+SS.KL.14.1,Kazhakkoottam,SS.KL.14 Thiruvananthapuram,assembly seat,>0,,,,,VILLAGE CHECK,SS.KL.14.3 Thiruvananthapuram,SS.KL.14 Thiruvananthapuram,assembly seat WITH villages: where they belong decides (village check); AC: Thiruvananthapuram (Thiruvananthapuram)=1
+SS.KL.14.2,Vattiyoorkavu,SS.KL.14 Thiruvananthapuram,assembly seat,>0,,,,,VILLAGE CHECK,SS.KL.11.4 Ambalappuzha,SS.KL.11 Alappuzha,assembly seat WITH villages: where they belong decides (village check); AC: Ambalappuzha (Alappuzha)=1
+SS.KL.14.3,Thiruvananthapuram,SS.KL.14 Thiruvananthapuram,subdistrict+AC name,>0,Thiruvananthapuram,5691,Thiruvananthapuram,31,KEEP,,SS.KL.14 Thiruvananthapuram,
+SS.KL.14.4,Nemom,SS.KL.14 Thiruvananthapuram,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: no AC data
+SS.KL.14.5,Parassala,SS.KL.14 Thiruvananthapuram,assembly seat,>0,,,,,VILLAGE CHECK,SS.KL.14.7 Neyyattinkara,SS.KL.14 Thiruvananthapuram,assembly seat WITH villages: where they belong decides (village check); AC: Neyyattinkara (Thiruvananthapuram)=9; Kattakkada (Thiruvananthapuram)=6
+SS.KL.14.6,Kovalam,SS.KL.14 Thiruvananthapuram,assembly seat,>0,,,,,VILLAGE CHECK,SS.KL.14.7 Neyyattinkara,SS.KL.14 Thiruvananthapuram,assembly seat WITH villages: where they belong decides (village check); AC: Neyyattinkara (Thiruvananthapuram)=7; Thiruvananthapuram (Thiruvananthapuram)=2
+SS.KL.14.7,Neyyattinkara,SS.KL.14 Thiruvananthapuram,subdistrict+AC name,>0,Neyyattinkara,5692,Thiruvananthapuram,21,KEEP,,SS.KL.14 Thiruvananthapuram,

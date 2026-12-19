@@ -1,0 +1,9 @@
+id,name,lgd_code,lgd_name,verdict,crosswalk_to,note
+CS.LA.1,Ladakh,9,Leh Ladakh,KEEP,,name differs from LGD
+CS.LA.2,Changthang,798,Changthang,ADD,,proposed id (next free in master structure)
+CS.LA.3,Drass,801,Drass,ADD,,proposed id (next free in master structure)
+CS.LA.4,Kargil,6,Kargil,ADD,,proposed id (next free in master structure)
+CS.LA.5,Nubra,799,Nubra,ADD,,proposed id (next free in master structure)
+CS.LA.6,Sankoo,802,Sankoo,ADD,,proposed id (next free in master structure)
+CS.LA.7,Sham,797,Sham,ADD,,proposed id (next free in master structure)
+CS.LA.8,Zanskar,800,Zanskar,ADD,,proposed id (next free in master structure)

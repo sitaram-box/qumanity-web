@@ -1,0 +1,34 @@
+tehsil_id,tehsil,our_district,kind,villages_in_master,lgd_subdistrict,lgd_code,lgd_district,lgd_villages,verdict,target,target_district,note
+CS.PY.1.1,Mannadipet,CS.PY.1 Puducherry,assembly seat,0,,,,,RETIRE-SEAT,CS.PY.1.5 Villianur,CS.PY.1 Puducherry,"AC's largest sub-district present in master: Villianur (Puducherry, 22 AC villages)"
+CS.PY.1.2,Thirubhuvanai,CS.PY.1 Puducherry,assembly seat,0,,,,,RETIRE-SEAT,CS.PY.1.5 Villianur,CS.PY.1 Puducherry,"AC's largest sub-district present in master: Villianur (Puducherry, 19 AC villages)"
+CS.PY.1.3,Oussudu,CS.PY.1 Puducherry,assembly seat,>0,,,,,VILLAGE CHECK,CS.PY.1.5 Villianur,CS.PY.1 Puducherry,assembly seat WITH villages: where they belong decides (village check); AC: Villianur (Puducherry)=23
+CS.PY.1.4,Mangalam,CS.PY.1 Puducherry,assembly seat,0,,,,,RETIRE-SEAT,CS.PY.1.5 Villianur,CS.PY.1 Puducherry,"AC's largest sub-district present in master: Villianur (Puducherry, 24 AC villages)"
+CS.PY.1.5,Villianur,CS.PY.1 Puducherry,subdistrict+AC name,>0,Villianur,5911,Puducherry,39,KEEP,,CS.PY.1 Puducherry,
+CS.PY.1.6,Ozhukarai,CS.PY.1 Puducherry,assembly seat,>0,,,,,VILLAGE CHECK,CS.PY.1.1F Oulgaret,CS.PY.1 Puducherry,assembly seat WITH villages: where they belong decides (village check); AC: Oulgaret (Puducherry)=2
+CS.PY.1.7,Kadirkamam,CS.PY.1 Puducherry,assembly seat,>0,,,,,VILLAGE CHECK,CS.PY.1.1F Oulgaret,CS.PY.1 Puducherry,assembly seat WITH villages: where they belong decides (village check); AC: Oulgaret (Puducherry)=4
+CS.PY.1.8,Indira Nagar,CS.PY.1 Puducherry,assembly seat,>0,,,,,VILLAGE CHECK,CS.PY.1.1F Oulgaret,CS.PY.1 Puducherry,assembly seat WITH villages: where they belong decides (village check); AC: Oulgaret (Puducherry)=6
+CS.PY.1.9,Thattanchavady,CS.PY.1 Puducherry,assembly seat,>0,,,,,VILLAGE CHECK,CS.PY.1.1F Oulgaret,CS.PY.1 Puducherry,assembly seat WITH villages: where they belong decides (village check); AC: Oulgaret (Puducherry)=13
+CS.PY.1.A,Kamaraj Nagar,CS.PY.1 Puducherry,assembly seat,>0,,,,,VILLAGE CHECK,CS.PY.1.1F Oulgaret,CS.PY.1 Puducherry,assembly seat WITH villages: where they belong decides (village check); AC: Oulgaret (Puducherry)=5
+CS.PY.1.B,Lawspet,CS.PY.1 Puducherry,assembly seat,>0,,,,,VILLAGE CHECK,CS.PY.1.1F Oulgaret,CS.PY.1 Puducherry,assembly seat WITH villages: where they belong decides (village check); AC: Oulgaret (Puducherry)=5
+CS.PY.1.C,Kalapet,CS.PY.1 Puducherry,assembly seat,>0,,,,,VILLAGE CHECK,CS.PY.1.1F Oulgaret,CS.PY.1 Puducherry,assembly seat WITH villages: where they belong decides (village check); AC: Oulgaret (Puducherry)=15
+CS.PY.1.D,Muthialpet,CS.PY.1 Puducherry,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Puducherry (Puducherry)=7
+CS.PY.1.E,Raj Bhavan,CS.PY.1 Puducherry,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: no AC data
+CS.PY.1.F,Oupalam,CS.PY.1 Puducherry,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Puducherry (Puducherry)=6
+CS.PY.1.10,Orleampeth,CS.PY.1 Puducherry,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Puducherry (Puducherry)=1
+CS.PY.1.11,Nellithope,CS.PY.1 Puducherry,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Puducherry (Puducherry)=1
+CS.PY.1.12,Mudaliarpet,CS.PY.1 Puducherry,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Puducherry (Puducherry)=1
+CS.PY.1.13,Ariankuppam,CS.PY.1 Puducherry,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Puducherry (Puducherry)=11
+CS.PY.1.14,Manavely,CS.PY.1 Puducherry,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Puducherry (Puducherry)=15
+CS.PY.1.15,Embalam,CS.PY.1 Puducherry,assembly seat,>0,,,,,VILLAGE CHECK,CS.PY.1.17 Bahour,CS.PY.1 Puducherry,assembly seat WITH villages: where they belong decides (village check); AC: Bahour (Puducherry)=17
+CS.PY.1.16,Nettapakkam,CS.PY.1 Puducherry,assembly seat,>0,,,,,VILLAGE CHECK,CS.PY.1.17 Bahour,CS.PY.1 Puducherry,assembly seat WITH villages: where they belong decides (village check); AC: Bahour (Puducherry)=20
+CS.PY.1.17,Bahour,CS.PY.1 Puducherry,subdistrict+AC name,>0,Bahour,5912,Puducherry,22,KEEP,,CS.PY.1 Puducherry,
+CS.PY.1.18,Nedungadu,CS.PY.1 Puducherry,assembly seat,>0,,,,,VILLAGE CHECK,CS.PY.1.19 Thirunallar,CS.PY.4 Karaikal,assembly seat WITH villages: where they belong decides (village check); AC: Karaikal (Karaikal)=11; Thirunallar (Karaikal)=8
+CS.PY.1.19,Thirunallar,CS.PY.1 Puducherry,subdistrict+AC name,>0,Thirunallar,5915,Karaikal,16,MOVE,,CS.PY.4 Karaikal (NEW),
+CS.PY.1.1A,Karaikal North,CS.PY.1 Puducherry,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Karaikal (Karaikal)=4
+CS.PY.1.1B,Karaikal South,CS.PY.1 Puducherry,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Karaikal (Karaikal)=3
+CS.PY.1.1C,Neravy - T.R. Pattinam,CS.PY.1 Puducherry,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Karaikal (Karaikal)=20
+CS.PY.1.1D,Mahe,CS.PY.1 Puducherry,subdistrict+AC name,>0,Mahe,5913,Puducherry,5,KEEP,,CS.PY.1 Puducherry,
+CS.PY.1.1E,Yanam,CS.PY.1 Puducherry,subdistrict+AC name,>0,Yanam,5908,Puducherry,6,KEEP,,CS.PY.1 Puducherry,
+CS.PY.1.1F,Ozhukarai Taluk,CS.PY.1 Puducherry,"assembly seat, name = LGD sub-district",>0,Oulgaret,5910,Puducherry,8,KEEP,,CS.PY.1 Puducherry,Ozhukarai taluk = LGD Oulgaret (by hand)
+CS.PY.2.1,Mahe Taluk,CS.PY.2 Mahe,subdistrict+AC name,>0,Mahe,5913,Puducherry,5,MERGE (twin),CS.PY.1.1D,CS.PY.1 Puducherry,admin-suffix match: Mahe Taluk = Mahe; Mahe region: LGD has Mahe only as a sub-district of Puducherry district
+CS.PY.3.1,Yanam Taluk,CS.PY.3 Yanam,subdistrict+AC name,>0,Yanam,5908,Puducherry,6,MERGE (twin),CS.PY.1.1E,CS.PY.1 Puducherry,admin-suffix match: Yanam Taluk = Yanam; Yanam region: LGD has Yanam only as a sub-district of Puducherry district

@@ -1,0 +1,3 @@
+tehsil_id,tehsil,our_district,kind,villages_in_master,lgd_subdistrict,lgd_code,lgd_district,lgd_villages,verdict,target,target_district,note
+CS.DD.1.1,Daman,CS.DD.1 Daman and Diu,revenue subdistrict,>0,Daman,3948,Daman,27,MOVE,,CS.DD.2 Daman (NEW),
+CS.DD.1.2,Diu,CS.DD.1 Daman and Diu,revenue subdistrict,>0,Diu,3947,Diu,4,MOVE,,CS.DD.3 Diu (NEW),

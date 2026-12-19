@@ -1,0 +1,5 @@
+id,name,lgd_code,lgd_name,verdict,crosswalk_to,note
+CS.PY.1,Puducherry,600,Puducherry,KEEP,,
+CS.PY.2,Mahe,,,RETIRE (no LGD district by name; check),CS.PY.1 Puducherry,Puducherry 5 (LGD villages of its tehsils)
+CS.PY.3,Yanam,,,RETIRE (no LGD district by name; check),CS.PY.1 Puducherry,Puducherry 6 (LGD villages of its tehsils)
+CS.PY.4,Karaikal,598,Karaikal,ADD,,proposed id (next free in master structure)

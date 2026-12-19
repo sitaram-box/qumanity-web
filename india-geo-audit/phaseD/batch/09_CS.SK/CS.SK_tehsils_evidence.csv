@@ -1,0 +1,33 @@
+tehsil_id,tehsil,our_district,kind,villages_in_master,lgd_subdistrict,lgd_code,lgd_district,lgd_villages,verdict,target,target_district,note
+CS.SK.1.1,Yoksam-Tashiding,CS.SK.1 Sikkim,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Yuksom (Gyalshing)=24
+CS.SK.1.2,Yangthang,CS.SK.1 Sikkim,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Gyalshing (Gyalshing)=19
+CS.SK.1.3,Maneybong-Dentam,CS.SK.1 Sikkim,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Dentam (Gyalshing)=15; Gyalshing (Gyalshing)=2
+CS.SK.1.4,Gyalshing-Barnyak,CS.SK.1 Sikkim,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Dentam (Gyalshing)=9; Gyalshing (Gyalshing)=5; Yuksom (Gyalshing)=3
+CS.SK.1.5,Rinchenpong,CS.SK.1 Sikkim,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Mangalbarey (Soreng)=31; Soreng (Soreng)=4
+CS.SK.1.6,Daramdin,CS.SK.1 Sikkim,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Soreng (Soreng)=33
+CS.SK.1.7,Soreng-Chakung,CS.SK.1 Sikkim,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Soreng (Soreng)=27; Mangalbarey (Soreng)=2
+CS.SK.1.8,Salghari-Zoom,CS.SK.1 Sikkim,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Soreng (Soreng)=7; Namchi (Namchi)=5; Mangalbarey (Soreng)=4
+CS.SK.1.9,Barfung,CS.SK.1 Sikkim,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Ravangla (Namchi)=26; Namchi (Namchi)=1
+CS.SK.1.A,Poklok-Kamrang,CS.SK.1 Sikkim,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Namchi (Namchi)=17; Jorethang (Namchi)=9
+CS.SK.1.B,Namchi-Singhithang,CS.SK.1 Sikkim,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Namchi (Namchi)=21; Jorethang (Namchi)=1
+CS.SK.1.C,Melli,CS.SK.1 Sikkim,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Jorethang (Namchi)=13; Namchi (Namchi)=6
+CS.SK.1.D,Namthang-Rateypani,CS.SK.1 Sikkim,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Namthang (Namchi)=23; Namchi (Namchi)=2
+CS.SK.1.E,Temi-Namphing,CS.SK.1 Sikkim,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Namchi (Namchi)=14; Namthang (Namchi)=3
+CS.SK.1.F,Rangang-Yangang,CS.SK.1 Sikkim,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Yangang (Namchi)=11; Ravangla (Namchi)=3
+CS.SK.1.10,Tumin-Lingee,CS.SK.1 Sikkim,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+CS.SK.1.11,Khamdong-Singtam,CS.SK.1 Sikkim,assembly seat,>0,,,,,VILLAGE CHECK,CS.SK.1.1B Gangtok,CS.SK.2 Gangtok,assembly seat WITH villages: where they belong decides (village check); AC: Rabdang (Gangtok)=14; Gangtok (Gangtok)=5; Rangpo (Pakyong)=1
+CS.SK.1.12,West Pendam,CS.SK.1 Sikkim,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Rangpo (Pakyong)=12; Namchi (Namchi)=1
+CS.SK.1.13,Rhenock,CS.SK.1 Sikkim,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Pakyong (Pakyong)=11; Rangpo (Pakyong)=7; Rongli (Pakyong)=7
+CS.SK.1.14,Chujachen,CS.SK.1 Sikkim,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Rongli (Pakyong)=30; Pakyong (Pakyong)=4
+CS.SK.1.15,Gnathang-Machong,CS.SK.1 Sikkim,assembly seat,>0,,,,,VILLAGE CHECK,CS.SK.1.1B Gangtok,CS.SK.2 Gangtok,assembly seat WITH villages: where they belong decides (village check); AC: Pakyong (Pakyong)=22; Rongli (Pakyong)=4; Gangtok (Gangtok)=1
+CS.SK.1.16,Namchaybong,CS.SK.1 Sikkim,neither,>0,,,,,VILLAGE CHECK,,,no LGD sub-district by name
+CS.SK.1.17,Shyari,CS.SK.1 Sikkim,assembly seat,>0,,,,,VILLAGE CHECK,CS.SK.1.1B Gangtok,CS.SK.2 Gangtok,assembly seat WITH villages: where they belong decides (village check); AC: Gangtok (Gangtok)=9
+CS.SK.1.18,Martam-Rumtek,CS.SK.1 Sikkim,assembly seat,>0,,,,,VILLAGE CHECK,CS.SK.1.1B Gangtok,CS.SK.2 Gangtok,assembly seat WITH villages: where they belong decides (village check); AC: Gangtok (Gangtok)=14; Rabdang (Gangtok)=6; Pakyong (Pakyong)=2
+CS.SK.1.19,Upper Tadong,CS.SK.1 Sikkim,assembly seat,>0,,,,,VILLAGE CHECK,CS.SK.1.1B Gangtok,CS.SK.2 Gangtok,assembly seat WITH villages: where they belong decides (village check); AC: Gangtok (Gangtok)=4
+CS.SK.1.1A,Arithang,CS.SK.1 Sikkim,assembly seat,>0,,,,,VILLAGE CHECK,CS.SK.1.1B Gangtok,CS.SK.2 Gangtok,assembly seat WITH villages: where they belong decides (village check); AC: Gangtok (Gangtok)=4; Pakyong (Pakyong)=1
+CS.SK.1.1B,Gangtok,CS.SK.1 Sikkim,subdistrict+AC name,>0,Gangtok,1553,Gangtok,56,MOVE,,CS.SK.2 Gangtok (NEW),
+CS.SK.1.1C,Upper Burtuk,CS.SK.1 Sikkim,assembly seat,>0,,,,,VILLAGE CHECK,CS.SK.1.1B Gangtok,CS.SK.2 Gangtok,assembly seat WITH villages: where they belong decides (village check); AC: Gangtok (Gangtok)=7
+CS.SK.1.1D,Kabi-Lungchok,CS.SK.1 Sikkim,assembly seat,>0,,,,,VILLAGE CHECK,CS.SK.1.1B Gangtok,CS.SK.2 Gangtok,assembly seat WITH villages: where they belong decides (village check); AC: Kabi (Mangan)=13; Gangtok (Gangtok)=8; Dzongu (Mangan)=4
+CS.SK.1.1E,Djongu,CS.SK.1 Sikkim,assembly seat,>0,,,,,VILLAGE CHECK,CS.SK.1.1B Gangtok,CS.SK.2 Gangtok,assembly seat WITH villages: where they belong decides (village check); AC: Dzongu (Mangan)=11; Mangan (Mangan)=6; Gangtok (Gangtok)=2
+CS.SK.1.1F,Lachen-Mangan,CS.SK.1 Sikkim,assembly seat,>0,,,,,VILLAGE CHECK,,,assembly seat WITH villages: where they belong decides (village check); AC: Mangan (Mangan)=15; Chungthang (Mangan)=9
+CS.SK.1.20,"Sangha (non-territorial - Buddhist monks/nuns statewide, no fixed geographic boundary)",CS.SK.1 Sikkim,neither,0,,,,,HAND CHECK,,,no LGD sub-district by name

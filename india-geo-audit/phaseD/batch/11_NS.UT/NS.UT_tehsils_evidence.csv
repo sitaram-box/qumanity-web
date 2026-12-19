@@ -1,0 +1,99 @@
+tehsil_id,tehsil,our_district,kind,villages_in_master,lgd_subdistrict,lgd_code,lgd_district,lgd_villages,verdict,target,target_district,note
+NS.UT.1.1,Purola,NS.UT.1 Tehri Garhwal,"assembly seat, name = LGD sub-district",0,Puraula,278,Uttarkashi,84,MOVE (empty: villages in Phase E),,NS.UT.F Uttarkashi (NEW),LOOSE spelling match: Purola ~ Puraula
+NS.UT.1.2,Yamunotri,NS.UT.1 Tehri Garhwal,assembly seat,0,,,,,RETIRE-SEAT,NS.UT.2.19 Chinyali Saur,NS.UT.F Uttarkashi,"AC's largest sub-district present in master: Chinyali Saur (Uttarkashi, 109 AC villages)"
+NS.UT.1.3,Gangotri,NS.UT.1 Tehri Garhwal,assembly seat,0,,,,,RETIRE-SEAT,NS.UT.2.1A Dunda,NS.UT.F Uttarkashi,"AC's largest sub-district present in master: Dunda (Uttarkashi, 74 AC villages)"
+NS.UT.1.4,Ghansali,NS.UT.1 Tehri Garhwal,subdistrict+AC name,>0,Ghansali,293,Tehri Garhwal,202,KEEP,,NS.UT.1 Tehri Garhwal,
+NS.UT.1.5,Pratapnagar,NS.UT.1 Tehri Garhwal,subdistrict+AC name,>0,Pratapnagar,295,Tehri Garhwal,118,KEEP,,NS.UT.1 Tehri Garhwal,
+NS.UT.1.6,Tehri,NS.UT.1 Tehri Garhwal,subdistrict+AC name,>0,Tehri,297,Tehri Garhwal,256,KEEP,,NS.UT.1 Tehri Garhwal,
+NS.UT.1.7,Dhanaulti,NS.UT.1 Tehri Garhwal,revenue subdistrict,>0,Dhanaulti,298,Tehri Garhwal,167,KEEP,,NS.UT.1 Tehri Garhwal,
+NS.UT.1.8,Chakrata,NS.UT.1 Tehri Garhwal,subdistrict+AC name,>0,Chakrata,300,Dehradun,142,MOVE,,NS.UT.9 Dehradun (NEW),
+NS.UT.1.9,Vikasnagar,NS.UT.1 Tehri Garhwal,subdistrict+AC name,>0,Vikas Nagar,303,Dehradun,146,MOVE,,NS.UT.9 Dehradun (NEW),
+NS.UT.1.A,Sahaspur,NS.UT.1 Tehri Garhwal,assembly seat,0,,,,,RETIRE-SEAT,NS.UT.1.9 Vikas Nagar,NS.UT.9 Dehradun,"AC's largest sub-district present in master: Vikas Nagar (Dehradun, 81 AC villages)"
+NS.UT.1.B,Raipur,NS.UT.1 Tehri Garhwal,assembly seat,0,,,,,RETIRE-SEAT,NS.UT.1.E Mussoorie,NS.UT.9 Dehradun,"AC's largest sub-district present in master: Mussoorie (Dehradun, 9 AC villages)"
+NS.UT.1.C,Rajpur Road,NS.UT.1 Tehri Garhwal,assembly seat,0,,,,,RETIRE-SEAT,NS.UT.1.E Mussoorie,NS.UT.9 Dehradun,"AC's largest sub-district present in master: Mussoorie (Dehradun, 18 AC villages)"
+NS.UT.1.D,Dehradun Cantonment,NS.UT.1 Tehri Garhwal,neither,0,,,,,HAND CHECK,,,no LGD sub-district by name
+NS.UT.1.E,Mussoorie,NS.UT.1 Tehri Garhwal,subdistrict+AC name,0,Mussoorie,7393,Dehradun,16,MOVE (empty: villages in Phase E),,NS.UT.9 Dehradun (NEW),
+NS.UT.1.F,Kalsi,NS.UT.1 Tehri Garhwal,revenue subdistrict,>0,Kalsi,302,Dehradun,170,MOVE,,NS.UT.9 Dehradun (NEW),
+NS.UT.1.10,Tyuni,NS.UT.1 Tehri Garhwal,revenue subdistrict,>0,Tyuni,301,Dehradun,58,MOVE,,NS.UT.9 Dehradun (NEW),
+NS.UT.1.11,Jakhnidhar,NS.UT.1 Tehri Garhwal,revenue subdistrict,>0,Jakhani Dhar,296,Tehri Garhwal,144,KEEP,,NS.UT.1 Tehri Garhwal,LOOSE spelling match: Jakhnidhar ~ Jakhani Dhar
+NS.UT.2.1,Badrinath,NS.UT.2 Garhwal,assembly seat,0,,,,,RETIRE-SEAT,NS.UT.2.F Chamoli,NS.UT.7 Chamoli,"AC's largest sub-district present in master: Chamoli (Chamoli, 131 AC villages)"
+NS.UT.2.2,Tharali,NS.UT.2 Garhwal,subdistrict+AC name,>0,Tharali,288,Chamoli,92,MOVE,,NS.UT.7 Chamoli (NEW),
+NS.UT.2.3,Karnaprayag,NS.UT.2 Garhwal,subdistrict+AC name,>0,Karnaprayag,287,Chamoli,216,MOVE,,NS.UT.7 Chamoli (NEW),
+NS.UT.2.4,Kedarnath,NS.UT.2 Garhwal,assembly seat,0,,,,,RETIRE-SEAT,NS.UT.2.17 Ukhimath,NS.UT.D Rudraprayag,"AC's largest sub-district present in master: Ukhimath (Rudraprayag, 212 AC villages)"
+NS.UT.2.5,Rudraprayag,NS.UT.2 Garhwal,subdistrict+AC name,0,Rudraprayag,291,Rudraprayag,312,MOVE (empty: villages in Phase E),,NS.UT.D Rudraprayag (NEW),
+NS.UT.2.6,Devprayag,NS.UT.2 Garhwal,revenue subdistrict,>0,Devprayag,294,Tehri Garhwal,232,MOVE,,NS.UT.1 Tehri Garhwal,
+NS.UT.2.7,Narendranagar,NS.UT.2 Garhwal,subdistrict+AC name,>0,Narendra Nagar,299,Tehri Garhwal,105,MOVE,,NS.UT.1 Tehri Garhwal,
+NS.UT.2.8,Yamkeshwar,NS.UT.2 Garhwal,subdistrict+AC name,>0,Yamkeshwar,314,Pauri Garhwal,214,MOVE,,NS.UT.B Pauri Garhwal (NEW),
+NS.UT.2.9,Pauri,NS.UT.2 Garhwal,subdistrict+AC name,>0,Pauri,307,Pauri Garhwal,872,MOVE,,NS.UT.B Pauri Garhwal (NEW),
+NS.UT.2.A,Srinagar,NS.UT.2 Garhwal,subdistrict+AC name,>0,Srinagar,306,Pauri Garhwal,227,MOVE,,NS.UT.B Pauri Garhwal (NEW),
+NS.UT.2.B,Chaubattakhal,NS.UT.2 Garhwal,subdistrict+AC name,>0,Chaubatta Khal,312,Pauri Garhwal,280,MOVE,,NS.UT.B Pauri Garhwal (NEW),
+NS.UT.2.C,Lansdowne,NS.UT.2 Garhwal,subdistrict+AC name,>0,Lansdowne,310,Pauri Garhwal,260,MOVE,,NS.UT.B Pauri Garhwal (NEW),
+NS.UT.2.D,Kotdwar,NS.UT.2 Garhwal,subdistrict+AC name,0,Kotdwara,313,Pauri Garhwal,324,MOVE (empty: villages in Phase E),,NS.UT.B Pauri Garhwal (NEW),LOOSE spelling match: Kotdwar ~ Kotdwara
+NS.UT.2.E,Ramnagar,NS.UT.2 Garhwal,subdistrict+AC name,>0,Ramnagar,343,Nainital,152,MOVE,,NS.UT.A Nainital (NEW),
+NS.UT.2.F,Chamoli,NS.UT.2 Garhwal,revenue subdistrict,>0,Chamoli,285,Chamoli,120,MOVE,,NS.UT.7 Chamoli (NEW),
+NS.UT.2.10,Gairsain,NS.UT.2 Garhwal,revenue subdistrict,>0,Gairsain,289,Chamoli,168,MOVE,,NS.UT.7 Chamoli (NEW),
+NS.UT.2.11,Joshimath,NS.UT.2 Garhwal,revenue subdistrict,>0,Joshimath,284,Chamoli,107,MOVE,,NS.UT.7 Chamoli (NEW),
+NS.UT.2.12,Pokhari,NS.UT.2 Garhwal,revenue subdistrict,>0,Pokhari,286,Chamoli,110,MOVE,,NS.UT.7 Chamoli (NEW),
+NS.UT.2.13,Dhoomakot,NS.UT.2 Garhwal,revenue subdistrict,>0,Dhoomakot,309,Pauri Garhwal,311,MOVE,,NS.UT.B Pauri Garhwal (NEW),
+NS.UT.2.14,Satpuli,NS.UT.2 Garhwal,revenue subdistrict,>0,Satpuli,311,Pauri Garhwal,282,MOVE,,NS.UT.B Pauri Garhwal (NEW),
+NS.UT.2.15,Thalisain,NS.UT.2 Garhwal,revenue subdistrict,>0,Thailisain,308,Pauri Garhwal,115,MOVE,,NS.UT.B Pauri Garhwal (NEW),LOOSE spelling match: Thalisain ~ Thailisain
+NS.UT.2.16,Jakholi,NS.UT.2 Garhwal,revenue subdistrict,>0,Jakholi*,292,Rudraprayag,114,MOVE,,NS.UT.D Rudraprayag (NEW),
+NS.UT.2.17,Ukhimath,NS.UT.2 Garhwal,revenue subdistrict,>0,Ukhimath,290,Rudraprayag,209,MOVE,,NS.UT.D Rudraprayag (NEW),
+NS.UT.2.18,Bhatwari,NS.UT.2 Garhwal,revenue subdistrict,>0,Bhatwari,283,Uttarkashi,52,MOVE,,NS.UT.F Uttarkashi (NEW),
+NS.UT.2.19,Chiniyalisaur,NS.UT.2 Garhwal,revenue subdistrict,>0,Chinyali Saur,282,Uttarkashi,109,MOVE,,NS.UT.F Uttarkashi (NEW),LOOSE spelling match: Chiniyalisaur ~ Chinyali Saur
+NS.UT.2.1A,Dunda,NS.UT.2 Garhwal,revenue subdistrict,>0,Dunda,281,Uttarkashi,113,MOVE,,NS.UT.F Uttarkashi (NEW),
+NS.UT.2.1B,Mori,NS.UT.2 Garhwal,revenue subdistrict,>0,Mori,279,Uttarkashi,76,MOVE,,NS.UT.F Uttarkashi (NEW),
+NS.UT.2.1C,Puraula,NS.UT.2 Garhwal,revenue subdistrict,>0,Puraula,278,Uttarkashi,84,MERGE (twin),NS.UT.1.1,NS.UT.F Uttarkashi (NEW),
+NS.UT.2.1D,Rajgarhi,NS.UT.2 Garhwal,revenue subdistrict,>0,Rajgarhi,280,Uttarkashi,126,MOVE,,NS.UT.F Uttarkashi (NEW),
+NS.UT.3.1,Dharchula,NS.UT.3 Almora,subdistrict+AC name,>0,Dharchula,316,Pithoragarh,78,MOVE,,NS.UT.C Pithoragarh (NEW),
+NS.UT.3.2,Didihat,NS.UT.3 Almora,subdistrict+AC name,>0,Didihat,317,Pithoragarh,214,MOVE,,NS.UT.C Pithoragarh (NEW),
+NS.UT.3.3,Pithoragarh,NS.UT.3 Almora,subdistrict+AC name,0,Pithoragarh,320,Pithoragarh,365,MOVE (empty: villages in Phase E),,NS.UT.C Pithoragarh (NEW),
+NS.UT.3.4,Gangolihat,NS.UT.3 Almora,subdistrict+AC name,>0,Gangolihat,319,Pithoragarh,220,MOVE,,NS.UT.C Pithoragarh (NEW),
+NS.UT.3.5,Kapkot,NS.UT.3 Almora,subdistrict+AC name,>0,Kapkot,321,Bageshwar,120,MOVE,,NS.UT.6 Bageshwar (NEW),
+NS.UT.3.6,Bageshwar,NS.UT.3 Almora,subdistrict+AC name,0,Bageshwar,323,Bageshwar,282,MOVE (empty: villages in Phase E),,NS.UT.6 Bageshwar (NEW),
+NS.UT.3.7,Dwarahat,NS.UT.3 Almora,subdistrict+AC name,0,Dwarahat,329,Almora,93,KEEP (empty: villages in Phase E),,NS.UT.3 Almora,
+NS.UT.3.8,Salt,NS.UT.3 Almora,"assembly seat, name = LGD sub-district",0,Sult,327,Almora,139,KEEP (empty: villages in Phase E),,NS.UT.3 Almora,LOOSE spelling match: Salt ~ Sult
+NS.UT.3.9,Ranikhet,NS.UT.3 Almora,subdistrict+AC name,0,Ranikhet,328,Almora,309,KEEP (empty: villages in Phase E),,NS.UT.3 Almora,
+NS.UT.3.A,Someshwar,NS.UT.3 Almora,subdistrict+AC name,0,Someshwar,331,Almora,150,KEEP (empty: villages in Phase E),,NS.UT.3 Almora,
+NS.UT.3.B,Almora,NS.UT.3 Almora,subdistrict+AC name,0,Almora,330,Almora,289,KEEP (empty: villages in Phase E),,NS.UT.3 Almora,
+NS.UT.3.C,Jageshwar,NS.UT.3 Almora,subdistrict+AC name,0,,,,,HAND CHECK,,,no LGD sub-district by name
+NS.UT.3.D,Lohaghat,NS.UT.3 Almora,subdistrict+AC name,>0,Lohaghat,336,Champawat,88,MOVE,,NS.UT.8 Champawat (NEW),
+NS.UT.3.E,Champawat,NS.UT.3 Almora,subdistrict+AC name,>0,Champawat,334,Champawat,159,MOVE,,NS.UT.8 Champawat (NEW),
+NS.UT.3.F,Garud,NS.UT.3 Almora,revenue subdistrict,>0,Garud,324,Bageshwar,196,MOVE,,NS.UT.6 Bageshwar (NEW),
+NS.UT.3.10,Kanda,NS.UT.3 Almora,revenue subdistrict,>0,Kanda,322,Bageshwar,180,MOVE,,NS.UT.6 Bageshwar (NEW),
+NS.UT.3.11,Pati,NS.UT.3 Almora,revenue subdistrict,>0,Pati,335,Champawat,146,MOVE,,NS.UT.8 Champawat (NEW),
+NS.UT.3.12,Poornagiri,NS.UT.3 Almora,revenue subdistrict,>0,Poornagiri,337,Champawat,82,MOVE,,NS.UT.8 Champawat (NEW),
+NS.UT.3.13,Berinag,NS.UT.3 Almora,revenue subdistrict,>0,Berinag,318,Pithoragarh,196,MOVE,,NS.UT.C Pithoragarh (NEW),
+NS.UT.3.14,Munsiari,NS.UT.3 Almora,revenue subdistrict,>0,Munsiari,315,Pithoragarh,117,MOVE,,NS.UT.C Pithoragarh (NEW),
+NS.UT.4.1,Lalkuan,NS.UT.4 Nainital-Udham Singh Nagar,revenue subdistrict,>0,Lalkuan,345,Nainital,51,MOVE,,NS.UT.A Nainital (NEW),
+NS.UT.4.2,Bhimtal,NS.UT.4 Nainital-Udham Singh Nagar,assembly seat,0,,,,,RETIRE-SEAT,NS.UT.4.10 Dhari,NS.UT.A Nainital,"AC's largest sub-district present in master: Dhari (Nainital, 110 AC villages)"
+NS.UT.4.3,Nainital,NS.UT.4 Nainital-Udham Singh Nagar,subdistrict+AC name,>0,Nainital,340,Nainital,190,MOVE,,NS.UT.A Nainital (NEW),
+NS.UT.4.4,Haldwani,NS.UT.4 Nainital-Udham Singh Nagar,subdistrict+AC name,0,Haldwani,342,Nainital,225,MOVE (empty: villages in Phase E),,NS.UT.A Nainital (NEW),
+NS.UT.4.5,Kaladhungi,NS.UT.4 Nainital-Udham Singh Nagar,subdistrict+AC name,>0,Kaladhungi,344,Nainital,126,MOVE,,NS.UT.A Nainital (NEW),
+NS.UT.4.6,Jaspur,NS.UT.4 Nainital-Udham Singh Nagar,subdistrict+AC name,>0,Jaspur,347,Udham Singh Nagar,105,MOVE,,NS.UT.E Udham Singh Nagar (NEW),
+NS.UT.4.7,Kashipur,NS.UT.4 Nainital-Udham Singh Nagar,subdistrict+AC name,>0,Kashipur,346,Udham Singh Nagar,80,MOVE,,NS.UT.E Udham Singh Nagar (NEW),
+NS.UT.4.8,Bajpur,NS.UT.4 Nainital-Udham Singh Nagar,subdistrict+AC name,>0,Bajpur,348,Udham Singh Nagar,126,MOVE,,NS.UT.E Udham Singh Nagar (NEW),
+NS.UT.4.9,Gadarpur,NS.UT.4 Nainital-Udham Singh Nagar,subdistrict+AC name,>0,Gadarpur,350,Udham Singh Nagar,63,MOVE,,NS.UT.E Udham Singh Nagar (NEW),
+NS.UT.4.A,Rudrapur,NS.UT.4 Nainital-Udham Singh Nagar,subdistrict+AC name,0,Rudrapur,6030,Udham Singh Nagar,43,MOVE (empty: villages in Phase E),,NS.UT.E Udham Singh Nagar (NEW),
+NS.UT.4.B,Kichha,NS.UT.4 Nainital-Udham Singh Nagar,subdistrict+AC name,>0,Kichha,349,Udham Singh Nagar,61,MOVE,,NS.UT.E Udham Singh Nagar (NEW),
+NS.UT.4.C,Sitarganj,NS.UT.4 Nainital-Udham Singh Nagar,subdistrict+AC name,>0,Sitarganj,351,Udham Singh Nagar,75,MOVE,,NS.UT.E Udham Singh Nagar (NEW),
+NS.UT.4.D,Nanakmatta,NS.UT.4 Nainital-Udham Singh Nagar,subdistrict+AC name,0,Nanakmatta,6364,Udham Singh Nagar,57,MOVE (empty: villages in Phase E),,NS.UT.E Udham Singh Nagar (NEW),
+NS.UT.4.E,Khatima,NS.UT.4 Nainital-Udham Singh Nagar,subdistrict+AC name,0,Khatima,352,Udham Singh Nagar,101,MOVE (empty: villages in Phase E),,NS.UT.E Udham Singh Nagar (NEW),
+NS.UT.4.F,Betalghat,NS.UT.4 Nainital-Udham Singh Nagar,revenue subdistrict,>0,Betalghat,339,Nainital,75,MOVE,,NS.UT.A Nainital (NEW),
+NS.UT.4.10,Dhari,NS.UT.4 Nainital-Udham Singh Nagar,revenue subdistrict,>0,Dhari,341,Nainital,110,MOVE,,NS.UT.A Nainital (NEW),
+NS.UT.4.11,Kosya Kutauli,NS.UT.4 Nainital-Udham Singh Nagar,revenue subdistrict,>0,Kosya Kutauli,338,Nainital,127,MOVE,,NS.UT.A Nainital (NEW),
+NS.UT.5.1,Dharampur,NS.UT.5 Haridwar,assembly seat,0,,,,,RETIRE-SEAT (target needs hand check),,,Dehradun (Dehradun)=10
+NS.UT.5.2,Doiwala,NS.UT.5 Haridwar,subdistrict+AC name,0,Doiwala,6335,Dehradun,62,MOVE (empty: villages in Phase E),,NS.UT.9 Dehradun (NEW),
+NS.UT.5.3,Rishikesh,NS.UT.5 Haridwar,subdistrict+AC name,0,Rishikesh,305,Dehradun,56,MOVE (empty: villages in Phase E),,NS.UT.9 Dehradun (NEW),
+NS.UT.5.4,Haridwar,NS.UT.5 Haridwar,subdistrict+AC name,0,Hardwar,354,Haridwar,133,KEEP (empty: villages in Phase E),,NS.UT.5 Haridwar,LOOSE spelling match: Haridwar ~ Hardwar
+NS.UT.5.5,BHEL Ranipur,NS.UT.5 Haridwar,assembly seat,0,,,,,RETIRE-SEAT,NS.UT.5.4 Hardwar,NS.UT.5 Haridwar,"AC's largest sub-district present in master: Hardwar (Haridwar, 48 AC villages)"
+NS.UT.5.6,Jwalapur,NS.UT.5 Haridwar,assembly seat,0,,,,,RETIRE-SEAT,NS.UT.5.4 Hardwar,NS.UT.5 Haridwar,"AC's largest sub-district present in master: Hardwar (Haridwar, 60 AC villages)"
+NS.UT.5.7,Bhagwanpur,NS.UT.5 Haridwar,subdistrict+AC name,0,Bhagwanpur,6022,Haridwar,87,KEEP (empty: villages in Phase E),,NS.UT.5 Haridwar,
+NS.UT.5.8,Jhabrera,NS.UT.5 Haridwar,assembly seat,0,,,,,RETIRE-SEAT,NS.UT.5.A Roorkee,NS.UT.5 Haridwar,"AC's largest sub-district present in master: Roorkee (Haridwar, 48 AC villages)"
+NS.UT.5.9,Piran Kaliyar,NS.UT.5 Haridwar,assembly seat,0,,,,,RETIRE-SEAT,NS.UT.5.A Roorkee,NS.UT.5 Haridwar,"AC's largest sub-district present in master: Roorkee (Haridwar, 49 AC villages)"
+NS.UT.5.A,Roorkee,NS.UT.5 Haridwar,subdistrict+AC name,>0,Roorkee,353,Haridwar,123,KEEP,,NS.UT.5 Haridwar,
+NS.UT.5.B,Khanpur,NS.UT.5 Haridwar,assembly seat,0,,,,,RETIRE-SEAT,NS.UT.5.D Laksar,NS.UT.5 Haridwar,"AC's largest sub-district present in master: Laksar (Haridwar, 25 AC villages)"
+NS.UT.5.C,Manglaur,NS.UT.5 Haridwar,neither,0,,,,,HAND CHECK,,,no LGD sub-district by name
+NS.UT.5.D,Laksar,NS.UT.5 Haridwar,subdistrict+AC name,0,Laksar,355,Haridwar,166,KEEP (empty: villages in Phase E),,NS.UT.5 Haridwar,
+NS.UT.5.E,Haridwar Rural,NS.UT.5 Haridwar,assembly seat,0,,,,,RETIRE-SEAT,NS.UT.5.4 Hardwar,NS.UT.5 Haridwar,"AC's largest sub-district present in master: Hardwar (Haridwar, 38 AC villages)"
+NS.UT.5.F,Hardwar,NS.UT.5 Haridwar,subdistrict+AC name,>0,Hardwar,354,Haridwar,133,MERGE (twin),NS.UT.5.4,NS.UT.5 Haridwar,
