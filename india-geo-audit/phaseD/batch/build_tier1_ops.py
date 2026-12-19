@@ -28,8 +28,9 @@ Owner decisions 2026-12-19 (Tier 1 village check reviewed), one block per state 
   CS.SK  add 6 districts; Gangtok CS.SK.1.1B moves; every other unit HELD and, as CS.SK.1 retires, moves to
          the LGD district of its assembly seat (step 1 AC overlap), else of its top LGD village match,
          else to the successor (Gangtok); CS.SK.1 retires into Gangtok.
-Rules as in the first six states: twin and village survivors = members side, else the lower id (unless
-the owner named one); a held unit only moves when its district retires; no village moves in Phase D.
+Rules as in the first six states: twin survivors = members side, else the lower id (unless the owner
+named one); in a merged twin the surviving tehsil's village survives (owner); a held unit moves only when
+its district retires or the owner named a district for it; no village moves in Phase D.
 
 Order: 1 add districts, 2 tehsil merges (twins, owner merges, seats; into the survivor's current id),
 2b village merges, 3 tehsil moves (new ids; held units of a retiring district too), 5 district retirements.
@@ -284,12 +285,10 @@ def main(argv):
             stop.append(f"village merges {ret}+{surv}: {len(pairs)} one-LGD-village pairs (owner gate {gate})")
             continue
         for va, vb in pairs:
-            with_m = [v for v in (va, vb) if mem[v["id"]]]
-            sv = with_m[0] if len(with_m) == 1 else min((va, vb), key=lambda v: id_key(v["id"]))
-            rv = vb if sv is va else va
+            sv, rv = vb, va   # owner 2026-12-19: the surviving tehsil's village survives
             ops.append(dict(step="2b", op="merge", category="Village", id=rv["id"], name=rv["name"], parent="", new_id="", into=sv["id"],
                             evidence=f"one LGD village of this name in sub-district {code}",
-                            reason="same village listed in both Nancowry twins; members side, else lower id survives"))
+                            reason="same village listed in both Nancowry twins; the surviving tehsil's village survives (owner 2026-12-19)"))
             vplan.append(f"VILLAGE {rv['id']} '{rv['name']}' -> {sv['id']} '{sv['name']}'")
             n_vmerge += 1
     plan += vplan

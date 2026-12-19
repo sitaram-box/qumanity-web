@@ -122,6 +122,8 @@ an = ops.get("CS.AN", [])
 check("CS.AN: CS.AN.1 retires into South Andamans CS.AN.4", any(o["id"] == "CS.AN.1" and o["into"] == "CS.AN.4" for o in an))
 check("CS.AN: Nancowry 1.8 merges into 1.D, 5 village merges", any(o["id"] == "CS.AN.1.8" and o["into"] == "CS.AN.1.D" for o in an)
       and sum(o["category"] == "Village" for o in an) == 5)
+check("CS.AN: village merges go 1.8.x -> 1.D.x", all(o["id"].startswith("CS.AN.1.8.") and o["into"].startswith("CS.AN.1.D.")
+                                                     for o in an if o["category"] == "Village"))
 check("CS.AN: held Kamorta/Katchal/Teressa move to Nicobars", {o["id"] for o in an if o["parent"] == "CS.AN.2"} >= {"CS.AN.1.9", "CS.AN.1.A", "CS.AN.1.B"})
 py = {o["id"]: o["into"] for o in ops.get("CS.PY", []) if o["op"] == "merge"}
 check("CS.PY: owner merges + twins + 3 empty seats + 2 districts", py.get("CS.PY.1.6") == "CS.PY.1.1F" and py.get("CS.PY.2.1") == "CS.PY.1.1D"
