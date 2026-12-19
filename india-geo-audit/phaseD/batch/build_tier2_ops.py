@@ -31,8 +31,10 @@ Owner decisions 2026-12-19 (Tier 2 village check reviewed), the same for all 13 
     never auto-decided): a tie at the top, the top holding under half of the unit's villages, or a target
     in another district than the unit's own (or, for a retiring district, outside the LGD districts its
     tehsils lie in).
+    If the top tehsil is itself held (e.g. one of Kerala's 51 copies), the unit is HELD with it.
   - non-seat tehsils that are copies (>= 90% of village names in ONE other tehsil): Jharkhand 12 HELD
-    (owner); any other state must have none (STOP otherwise).
+    (owner); Kerala the owner's exact list of 51 HELD (dry run 2026-12-19); any other state must have none
+    (STOP otherwise).
   - a held unit moves (new id) only when its district retires: to the one LGD district its assembly seat
     data names, else the LGD district of most of its village names, else the district's successor.
 No village moves and no village merges in Phase D. STOP before writing if any move would land a tehsil next
@@ -117,7 +119,9 @@ RETIRE_INTO = {"CS.NL.1": "CS.NL.5", "CS.AR.1": "CS.AR.15", "CS.AR.2": "CS.AR.8"
                "SS.KL.F": "SS.KL.11"}
 KEEP_AS = {"WS.CT.A": "WS.CT.22"}               # our district id -> the evidence ADD id it is (Sarguja = LGD Surguja)
 HELD_FIXED = {"NS.PB.A.1", "NS.PB.A.2"}          # Firozpur City + Firozpur Rural (owner: hold both)
-COPIES_EXPECTED = {"ES.JH": 12}                  # non-seat copies the owner reviewed; every other state: 0
+COPIES_EXPECTED = {"ES.JH": 12}                  # non-seat copies the owner reviewed (count); every other state: 0
+# Kerala: the exact 51 non-seat copies the owner reviewed in the Tier 2 dry run (2026-12-19 21:14Z): HOLD all for Phase E
+COPIES_LISTED = {"SS.KL": {"SS.KL.1.1", "SS.KL.1.2", "SS.KL.1.3", "SS.KL.1.6", "SS.KL.2.1", "SS.KL.2.4", "SS.KL.2.5", "SS.KL.3.1", "SS.KL.3.3", "SS.KL.3.4", "SS.KL.3.6", "SS.KL.4.5", "SS.KL.4.6", "SS.KL.5.1", "SS.KL.6.1", "SS.KL.6.3", "SS.KL.7.1", "SS.KL.7.3", "SS.KL.8.1", "SS.KL.8.3", "SS.KL.8.7", "SS.KL.9.3", "SS.KL.9.4", "SS.KL.9.6", "SS.KL.A.1", "SS.KL.A.4", "SS.KL.B.2", "SS.KL.B.3", "SS.KL.B.6", "SS.KL.B.7", "SS.KL.C.3", "SS.KL.C.4", "SS.KL.D.4", "SS.KL.D.6", "SS.KL.E.1", "SS.KL.E.4", "SS.KL.E.6", "SS.KL.F.7", "SS.KL.10.4", "SS.KL.10.6", "SS.KL.11.2", "SS.KL.11.4", "SS.KL.11.7", "SS.KL.12.2", "SS.KL.12.5", "SS.KL.13.1", "SS.KL.13.3", "SS.KL.13.4", "SS.KL.13.7", "SS.KL.14.3", "SS.KL.14.7"}}
 # Both-populated twins that cannot both be held: their district retires and both would move into the same
 # LGD district under the same name (the edit tool refuses same-name siblings). Proposed 2026-12-19 (OWNER
 # CHECK): merge them like Nancowry, survivor = members side, else the lower id; villages move with ids
@@ -257,7 +261,11 @@ def main(argv):
         overlap = Counter(o for k in ns for o in holders[k] if o != i)
         if overlap and overlap.most_common(1)[0][1] / len(ns) >= 0.9:
             copies.add(i)
-    if len(copies) != COPIES_EXPECTED.get(st, 0):
+    if st in COPIES_LISTED:
+        if copies != COPIES_LISTED[st]:
+            stop.append(f"non-seat copies differ from the owner's list of {len(COPIES_LISTED[st])}: extra "
+                        f"{sorted(copies - COPIES_LISTED[st], key=id_key)}, missing {sorted(COPIES_LISTED[st] - copies, key=id_key)}")
+    elif len(copies) != COPIES_EXPECTED.get(st, 0):
         stop.append(f"non-seat copies: {len(copies)} {sorted(copies, key=id_key)} (owner reviewed {COPIES_EXPECTED.get(st, 0)})")
     for i in copies:
         hold(i, "non-seat copy of another tehsil (owner: held)")
@@ -305,7 +313,9 @@ def main(argv):
         else:
             tgt = sorted(ours_of[top], key=id_key)[0]
             td = tdist(ev[tgt])
-            if td not in allowed:
+            if tgt in held:
+                row.update(decision="HOLD", into=tgt, why=f"top {tgt} is itself held ({why_held[tgt]}); stays with it for Phase E")
+            elif td not in allowed:
                 row.update(decision="REVIEW", into=tgt, why=f"cross-district: top {tgt} ends in {td}, unit's district(s) {sorted(allowed, key=id_key)}")
             else:
                 row.update(decision="MERGE", into=tgt, why=f"F4: top {sub_name[top][0]} ({sub_name[top][1]}) {score[top]} of {len(vs)}")

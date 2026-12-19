@@ -23,6 +23,8 @@ RUN = ROOT / "india-geo-audit" / "phaseC" / "run_phase_c.py"
 VERIFY = ROOT / "india-geo-audit" / "phaseD" / "verify_phase_d.py"
 T2 = ["NS.HP", "NS.UT", "NS.PB", "SS.KL", "CS.TR", "CS.MI", "CS.ME", "CS.MN", "CS.NL", "CS.AR", "CS.JK", "ES.JH", "WS.CT"]
 fails = []
+KL51 = ("1.1 1.2 1.3 1.6 2.1 2.4 2.5 3.1 3.3 3.4 3.6 4.5 4.6 5.1 6.1 6.3 7.1 7.3 8.1 8.3 8.7 9.3 9.4 9.6 A.1 A.4 B.2 B.3 B.6 B.7 "
+        "C.3 C.4 D.4 D.6 E.1 E.4 E.6 F.7 10.4 10.6 11.2 11.4 11.7 12.2 12.5 13.1 13.3 13.4 13.7 14.3 14.7").split()
 sys.path.insert(0, str(ROOT))
 import location_history_core as lhc  # noqa: E402
 
@@ -71,6 +73,12 @@ def stand_in(tmp):
     src = [t for t in jh if t["villages"] and evj[t["id"]]["verdict"] in ("KEEP", "MOVE")]
     for i in range(6):   # 6 mutual pairs = 12 non-seat copies, counted as the village check counts them
         src[2 * i + 1]["villages"] = list(src[2 * i]["villages"])
+    kl_list = [f"SS.KL.{i}" for i in KL51]   # Kerala: the owner's 51 non-seat copies, each a subset of a non-listed tehsil
+    kl = {t["id"]: t for d in S["SS.KL"]["Districts"] for t in d["tehsils"]}
+    big = [t for i, t in kl.items() if i not in kl_list and len(t["villages"]) >= 4]
+    for n, i in enumerate(kl_list):
+        z = big[n % len(big)]["villages"]
+        kl[i]["villages"] = z[: max(1, len(z) // 2 - 1)]
     for s in states:
         for d in s["Districts"]:
             for t in d["tehsils"]:
@@ -155,6 +163,15 @@ check("by-hand seats are 35", sum(1 for st in T2 for r in csv.DictReader(open(ne
 check("no village merges in Tier 2", not any(o["category"] == "Village" for st in ops for o in ops[st]))
 f4 = [o for st in ops for o in ops[st] if "rule F4" in o["reason"]]
 check(f"rule F4 merged some VILLAGE CHECK units in the stand-in ({len(f4)})", len(f4) > 0)
+
+kl_ops = {o["id"] for o in ops.get("SS.KL", [])}
+kl_moves = {o["id"]: o["parent"] for o in ops.get("SS.KL", []) if o["op"] == "reparent"}
+kl_ret = {"SS.KL.3", "SS.KL.7", "SS.KL.9", "SS.KL.B", "SS.KL.F", "SS.KL.13"}
+check("SS.KL: the 51 copies are never merged; only those in a retiring district move (held-move)",
+      not any(f"SS.KL.{i}" in into for i in KL51)
+      and all((f"SS.KL.{i}" in kl_moves) == (f"SS.KL.{i}".rsplit(".", 1)[0] in kl_ret) for i in KL51))
+check("SS.KL: no F4 merge into one of the 51", not any(into.get(o["id"]) in {f"SS.KL.{i}" for i in KL51}
+                                                        for o in ops.get("SS.KL", []) if "rule F4" in o["reason"]))
 
 # gates
 m = json.loads(M0.read_text(encoding="utf-8"))
