@@ -13,14 +13,15 @@ Owner decisions 2026-12-19 (Tier 1 village check reviewed), one block per state 
   CS.AN  add Nicobars / North And Middle Andaman / South Andamans; CS.AN.1 retires into South Andamans
          (new id, crosswalk; chosen over renaming CS.AN.1 so no stale translated name stays on it);
          Nancowry twin CS.AN.1.8 -> CS.AN.1.D (owner: larger side survives) + the one-village merges
-         (gate 5); Kamorta, Katchal, Teressa-Chowra HELD (Katchal + Teressa = copies of Nancowry), and
+         (gate 5; the owner's named survivor overrides the evidence twin row); Kamorta, Katchal, Teressa-Chowra HELD (Katchal + Teressa = copies of Nancowry), and
          because their district retires they move to Nicobars with new ids; the rest move to their district.
   CS.CH  SDM East CS.CH.1.2 + SDM South CS.CH.1.3 -> SDM Central CS.CH.1.1 (villages move, ids unchanged).
   CS.DN  Nagar Haveli CS.DN.1.2 -> Dadra CS.DN.1.1.
   CS.DD  add Daman + Diu; the two tehsils move; CS.DD.1 retires into Daman.
   CS.PY  Mahe Taluk / Yanam Taluk -> CS.PY.1.1D / CS.PY.1.1E; CS.PY.2 + CS.PY.3 retire into CS.PY.1;
          add Karaikal, Thirunallar moves there; 6 seats with villages retire into the owner's targets;
-         16 seats HELD; 3 empty seats retire into their evidence target (listed for the owner).
+         16 seats HELD (Karaikal North/South + Neravy move to Karaikal with new ids, owner); 3 empty seats
+         retire into Villianur.
   CS.LA  add 7 districts; evidence moves; Diskit Nubra CS.LA.1.5 HELD.
   WS.GA  add Kushavati; evidence moves; HELD: every seat with villages, every VILLAGE CHECK row and the
          non-seat copies (gate 4); the 5 empty seats retire into their evidence target (listed for the owner).
@@ -65,7 +66,8 @@ CONFIG = {
                          "CS.PY.1.15": "CS.PY.1.17", "CS.PY.1.16": "CS.PY.1.17", "CS.PY.1.18": "CS.PY.1.19"},
               "held": {"CS.PY.1.7", "CS.PY.1.8", "CS.PY.1.9", "CS.PY.1.A", "CS.PY.1.B", "CS.PY.1.D", "CS.PY.1.E", "CS.PY.1.F",
                        "CS.PY.1.10", "CS.PY.1.11", "CS.PY.1.12", "CS.PY.1.13", "CS.PY.1.14", "CS.PY.1.1A", "CS.PY.1.1B", "CS.PY.1.1C"},
-              "empty_seats": 3},
+              "empty_seats": 3,
+              "held_dest": {"CS.PY.1.1A": "CS.PY.4", "CS.PY.1.1B": "CS.PY.4", "CS.PY.1.1C": "CS.PY.4"}},
     "CS.LA": {"held": {"CS.LA.1.5"}},
     "WS.GA": {"hold_village_check": True, "hold_seats_with_villages": True, "copies_count": 4, "empty_seats": 5},
     "CS.SK": {"hold_village_check": True, "held": {"CS.SK.1.20"}, "ac_dest": SK_AC, "empty_seats": 0},
@@ -200,7 +202,8 @@ def main(argv):
             holders.setdefault(k, set()).add(i)
     twins = dict(cfg.get("twins", {}))
     for r in tev:
-        if r["verdict"].startswith("MERGE") and r["tehsil_id"] not in twins:
+        named = set(cfg.get("twins", {})) | set(cfg.get("twins", {}).values())
+        if r["verdict"].startswith("MERGE") and not ({r["tehsil_id"], r["target"]} & named):
             a, b = r["tehsil_id"], r["target"]
             with_m = [x for x in (a, b) if mem[x]]
             surv = with_m[0] if len(with_m) == 1 else sorted((a, b), key=id_key)[0]
@@ -312,9 +315,9 @@ def main(argv):
             continue
         cur = teh[tid][1]["id"]
         if tid in held:
-            if cur in ret_d:
+            if cur in ret_d or tid in cfg.get("held_dest", {}):
                 if tid in cfg.get("held_dest", {}):
-                    did, why = cfg["held_dest"][tid], "owner 2026-12-19: its villages are in this LGD district"
+                    did, why = cfg["held_dest"][tid], "owner 2026-12-19: it lies in this LGD district"
                 elif tid in cfg.get("ac_dest", {}):
                     did, why = lgd_name_id[cfg["ac_dest"][tid]], f"its assembly seat lies in LGD district {cfg['ac_dest'][tid]} (step 1 AC overlap)"
                 elif top_district(tid) in lgd_name_id:
@@ -325,7 +328,7 @@ def main(argv):
                 nid = new_id(did)
                 final[tid] = nid
                 ops.append(dict(step="3", op="reparent", category="Tehsil", id=tid, name=teh[tid][0]["name"], parent=did, new_id=nid,
-                                into="", evidence=why, reason="HELD for Phase E (owner 2026-12-19); its district retires, so it moves with its villages, no merge"))
+                                into="", evidence=why, reason="HELD for Phase E (owner 2026-12-19); moves to its LGD district with its villages, no merge"))
                 plan.append(f"HELD-MOVE {tid} '{teh[tid][0]['name']}' ({nvill[tid]} villages, {mem[tid]} members) {cur} -> {did} as {nid}: {why}")
             else:
                 final[tid] = tid

@@ -77,8 +77,8 @@ def stand_in(tmp):
             for t in d["tehsils"]:
                 for v in t["villages"]:
                     c.execute("INSERT INTO india_villages VALUES (?,?,?)", (v["id"], t["id"], v["name"]))
-    c.execute("INSERT INTO users VALUES (1,?,?)", (json.dumps({"district": {"id": "CS.AN.1"}, "tehsil": {"id": "CS.AN.1.D"},
-                                                               "village": {"id": "CS.AN.1.D.2"}}), json.dumps({"tehsil": {"id": "CS.SK.1.5"}})))
+    c.execute("INSERT INTO users VALUES (1,?,?)", (json.dumps({"district": {"id": "CS.AN.1"}, "tehsil": {"id": "CS.AN.1.1"},
+                                                               "village": {"id": "CS.AN.1.1.2"}}), json.dumps({"tehsil": {"id": "CS.SK.1.5"}})))
     c.commit()
     c.close()
     c = sqlite3.connect(D, isolation_level=None)
@@ -126,6 +126,9 @@ check("CS.AN: held Kamorta/Katchal/Teressa move to Nicobars", {o["id"] for o in 
 py = {o["id"]: o["into"] for o in ops.get("CS.PY", []) if o["op"] == "merge"}
 check("CS.PY: owner merges + twins + 3 empty seats + 2 districts", py.get("CS.PY.1.6") == "CS.PY.1.1F" and py.get("CS.PY.2.1") == "CS.PY.1.1D"
       and py.get("CS.PY.1.1") == "CS.PY.1.5" and py.get("CS.PY.2") == "CS.PY.1" and len(py) == 13)
+check("CS.AN: no member on either Nancowry twin, owner's survivor 1.D still holds (prod case)", not any(o["id"] == "CS.AN.1.D" and o["op"] == "merge" for o in an))
+pym = {o["id"]: o["parent"] for o in ops.get("CS.PY", []) if o["op"] == "reparent"}
+check("CS.PY: Karaikal North/South/Neravy held-move to CS.PY.4", all(pym.get(i) == "CS.PY.4" for i in ("CS.PY.1.1A", "CS.PY.1.1B", "CS.PY.1.1C")))
 check("WS.GA: 5 empty seats retire, 3 moves to Kushavati", sum(o["op"] == "merge" for o in ops.get("WS.GA", [])) == 5
       and sum(o["op"] == "reparent" for o in ops.get("WS.GA", [])) == 3)
 sk = ops.get("CS.SK", [])
