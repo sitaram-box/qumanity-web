@@ -1,0 +1,15 @@
+id,name,lgd_code,lgd_name,verdict,crosswalk_to,note
+CS.DL.1,New Delhi,79,New Delhi,KEEP (name only: Lok Sabha seat named like an LGD district),,keeps its id; its seats that belong elsewhere move out
+CS.DL.2,North East Delhi,81,North East,KEEP (name only: Lok Sabha seat named like an LGD district),,keeps its id; its seats that belong elsewhere move out
+CS.DL.3,North West Delhi,82,North West,KEEP (name only: Lok Sabha seat named like an LGD district),,keeps its id; its seats that belong elsewhere move out
+CS.DL.4,West Delhi,85,West,KEEP (name only: Lok Sabha seat named like an LGD district),,keeps its id; its seats that belong elsewhere move out
+CS.DL.5,East Delhi,78,East,KEEP (name only: Lok Sabha seat named like an LGD district),,keeps its id; its seats that belong elsewhere move out
+CS.DL.6,South Delhi,83,South,KEEP (name only: Lok Sabha seat named like an LGD district),,keeps its id; its seats that belong elsewhere move out
+CS.DL.7,Chandni Chowk,,,RETIRE (Lok Sabha seat),CS.DL.9 Central North (provisional: from matched seats only),Central North 3 seats; Old Delhi 2 seats; North 1 seats; blocked seats not counted
+CS.DL.8,Central,77,Central,ADD,,
+CS.DL.9,Central North,796,Central North,ADD,,
+CS.DL.A,North,80,North,ADD,,
+CS.DL.B,Old Delhi,795,Old Delhi,ADD,,
+CS.DL.C,Outer North,794,Outer North,ADD,,
+CS.DL.D,South East,670,South East,ADD,,
+CS.DL.E,South West,84,South West,ADD,,

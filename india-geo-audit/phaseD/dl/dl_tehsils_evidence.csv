@@ -1,0 +1,71 @@
+tehsil_id,tehsil,our_district,kind,lgd_subdistrict,lgd_code,lgd_district,lgd_villages,verdict,target,target_district,note
+CS.DL.1.1,Karol Bagh,CS.DL.1 New Delhi,assembly seat (Delhi tehsils are assembly constituencies),Karol Bagh,447,Central,2,MOVE,,CS.DL.8 Central (NEW),exact name match
+CS.DL.1.2,Patel Nagar,CS.DL.1 New Delhi,assembly seat (Delhi tehsils are assembly constituencies),Patel Nagar,448,Central,3,MOVE,,CS.DL.8 Central (NEW),exact name match
+CS.DL.1.3,Moti Nagar,CS.DL.1 New Delhi,assembly seat (Delhi tehsils are assembly constituencies),,,,,BLOCKED (Table III),,,"BLOCKED - waiting for Table III of Delhi Gazette Extraordinary Part IV No. 263, 3 Sep 2026, pp. 33-38"
+CS.DL.1.4,Delhi Cantt,CS.DL.1 New Delhi,assembly seat (Delhi tehsils are assembly constituencies),Delhi Cantonment,452,New Delhi,5,KEEP,,CS.DL.1 New Delhi,name match: Delhi Cantt = Delhi Cantonment
+CS.DL.1.5,Rajinder Nagar,CS.DL.1 New Delhi,assembly seat (Delhi tehsils are assembly constituencies),,,,,BLOCKED (Table III),,,"BLOCKED - waiting for Table III of Delhi Gazette Extraordinary Part IV No. 263, 3 Sep 2026, pp. 33-38"
+CS.DL.1.6,New Delhi,CS.DL.1 New Delhi,assembly seat (Delhi tehsils are assembly constituencies),New Delhi,7593,New Delhi,0,KEEP,,CS.DL.1 New Delhi,exact name match
+CS.DL.1.7,Kasturba Nagar,CS.DL.1 New Delhi,assembly seat (Delhi tehsils are assembly constituencies),,,,,BLOCKED (Table III),,,"BLOCKED - waiting for Table III of Delhi Gazette Extraordinary Part IV No. 263, 3 Sep 2026, pp. 33-38"
+CS.DL.1.8,Malviya Nagar,CS.DL.1 New Delhi,assembly seat (Delhi tehsils are assembly constituencies),Malviya Nagar,7589,South,18,MOVE,,CS.DL.6 South,exact name match
+CS.DL.1.9,R K Puram,CS.DL.1 New Delhi,assembly seat (Delhi tehsils are assembly constituencies),,,,,BLOCKED (Table III),,,"BLOCKED - waiting for Table III of Delhi Gazette Extraordinary Part IV No. 263, 3 Sep 2026, pp. 33-38"
+CS.DL.1.A,Greater Kailash,CS.DL.1 New Delhi,assembly seat (Delhi tehsils are assembly constituencies),,,,,BLOCKED (Table III),,,"BLOCKED - waiting for Table III of Delhi Gazette Extraordinary Part IV No. 263, 3 Sep 2026, pp. 33-38"
+CS.DL.2.1,Burari,CS.DL.2 North East Delhi,assembly seat (Delhi tehsils are assembly constituencies),Burari,7569,North,11,MOVE,,CS.DL.A North (NEW),exact name match
+CS.DL.2.2,Timarpur,CS.DL.2 North East Delhi,assembly seat (Delhi tehsils are assembly constituencies),,,,,BLOCKED (Table III),,,"BLOCKED - waiting for Table III of Delhi Gazette Extraordinary Part IV No. 263, 3 Sep 2026, pp. 33-38"
+CS.DL.2.3,Seemapuri,CS.DL.2 North East Delhi,assembly seat (Delhi tehsils are assembly constituencies),,,,,BLOCKED (Table III),,,"BLOCKED - waiting for Table III of Delhi Gazette Extraordinary Part IV No. 263, 3 Sep 2026, pp. 33-38"
+CS.DL.2.4,Rohtas Nagar,CS.DL.2 North East Delhi,assembly seat (Delhi tehsils are assembly constituencies),,,,,BLOCKED (Table III),,,"BLOCKED - waiting for Table III of Delhi Gazette Extraordinary Part IV No. 263, 3 Sep 2026, pp. 33-38"
+CS.DL.2.5,Seelampur,CS.DL.2 North East Delhi,assembly seat (Delhi tehsils are assembly constituencies),,,,,BLOCKED (Table III),,,"BLOCKED - waiting for Table III of Delhi Gazette Extraordinary Part IV No. 263, 3 Sep 2026, pp. 33-38"
+CS.DL.2.6,Ghonda,CS.DL.2 North East Delhi,assembly seat (Delhi tehsils are assembly constituencies),,,,,BLOCKED (Table III),,,"BLOCKED - waiting for Table III of Delhi Gazette Extraordinary Part IV No. 263, 3 Sep 2026, pp. 33-38"
+CS.DL.2.7,Babarpur,CS.DL.2 North East Delhi,assembly seat (Delhi tehsils are assembly constituencies),,,,,BLOCKED (Table III),,,"BLOCKED - waiting for Table III of Delhi Gazette Extraordinary Part IV No. 263, 3 Sep 2026, pp. 33-38"
+CS.DL.2.8,Gokalpur,CS.DL.2 North East Delhi,assembly seat (Delhi tehsils are assembly constituencies),Gokalpur,7584,North East,5,KEEP,,CS.DL.2 North East,exact name match
+CS.DL.2.9,Mustafabad,CS.DL.2 North East Delhi,assembly seat (Delhi tehsils are assembly constituencies),,,,,BLOCKED (Table III),,,"BLOCKED - waiting for Table III of Delhi Gazette Extraordinary Part IV No. 263, 3 Sep 2026, pp. 33-38"
+CS.DL.2.A,Karawal Nagar,CS.DL.2 North East Delhi,assembly seat (Delhi tehsils are assembly constituencies),Karawal Nagar,6083,North East,14,KEEP,,CS.DL.2 North East,exact name match
+CS.DL.3.1,Narela,CS.DL.3 North West Delhi,assembly seat (Delhi tehsils are assembly constituencies),Narela,430,Outer North,38,MOVE,,CS.DL.C Outer North (NEW),exact name match
+CS.DL.3.2,Badli,CS.DL.3 North West Delhi,assembly seat (Delhi tehsils are assembly constituencies),Badli,7570,North,3,MOVE,,CS.DL.A North (NEW),exact name match
+CS.DL.3.3,Rithala,CS.DL.3 North West Delhi,assembly seat (Delhi tehsils are assembly constituencies),,,,,BLOCKED (Table III),,,"BLOCKED - waiting for Table III of Delhi Gazette Extraordinary Part IV No. 263, 3 Sep 2026, pp. 33-38"
+CS.DL.3.4,Bawana,CS.DL.3 North West Delhi,assembly seat (Delhi tehsils are assembly constituencies),Bawana,7582,Outer North,22,MOVE,,CS.DL.C Outer North (NEW),exact name match
+CS.DL.3.5,Mundka,CS.DL.3 North West Delhi,assembly seat (Delhi tehsils are assembly constituencies),Mundka,7583,Outer North,18,MOVE,,CS.DL.C Outer North (NEW),exact name match
+CS.DL.3.6,Kirari,CS.DL.3 North West Delhi,assembly seat (Delhi tehsils are assembly constituencies),Kirari,7594,North West,4,KEEP,,CS.DL.3 North West,exact name match
+CS.DL.3.7,Sultanpur Majra,CS.DL.3 North West Delhi,assembly seat (Delhi tehsils are assembly constituencies),,,,,BLOCKED (Table III),,,"BLOCKED - waiting for Table III of Delhi Gazette Extraordinary Part IV No. 263, 3 Sep 2026, pp. 33-38"
+CS.DL.3.8,Nangloi Jat,CS.DL.3 North West Delhi,assembly seat (Delhi tehsils are assembly constituencies),Nangloi Jat,7595,North West,4,KEEP,,CS.DL.3 North West,exact name match
+CS.DL.3.9,Mangol Puri,CS.DL.3 North West Delhi,assembly seat (Delhi tehsils are assembly constituencies),,,,,BLOCKED (Table III),,,"BLOCKED - waiting for Table III of Delhi Gazette Extraordinary Part IV No. 263, 3 Sep 2026, pp. 33-38"
+CS.DL.3.A,Rohini,CS.DL.3 North West Delhi,assembly seat (Delhi tehsils are assembly constituencies),Rohini,6077,North West,5,KEEP,,CS.DL.3 North West,exact name match
+CS.DL.4.1,Madipur,CS.DL.4 West Delhi,assembly seat (Delhi tehsils are assembly constituencies),,,,,BLOCKED (Table III),,,"BLOCKED - waiting for Table III of Delhi Gazette Extraordinary Part IV No. 263, 3 Sep 2026, pp. 33-38"
+CS.DL.4.2,Rajouri Garden,CS.DL.4 West Delhi,assembly seat (Delhi tehsils are assembly constituencies),Rajouri Garden,449,West,5,KEEP,,CS.DL.4 West,exact name match
+CS.DL.4.3,Hari Nagar,CS.DL.4 West Delhi,assembly seat (Delhi tehsils are assembly constituencies),,,,,BLOCKED (Table III),,,"BLOCKED - waiting for Table III of Delhi Gazette Extraordinary Part IV No. 263, 3 Sep 2026, pp. 33-38"
+CS.DL.4.4,Tilak Nagar,CS.DL.4 West Delhi,assembly seat (Delhi tehsils are assembly constituencies),,,,,BLOCKED (Table III),,,"BLOCKED - waiting for Table III of Delhi Gazette Extraordinary Part IV No. 263, 3 Sep 2026, pp. 33-38"
+CS.DL.4.5,Janakpuri,CS.DL.4 West Delhi,assembly seat (Delhi tehsils are assembly constituencies),Janakpuri,7590,West,7,KEEP,,CS.DL.4 West,exact name match
+CS.DL.4.6,Vikaspuri,CS.DL.4 West Delhi,assembly seat (Delhi tehsils are assembly constituencies),Vikaspuri,7591,West,7,KEEP,,CS.DL.4 West,exact name match
+CS.DL.4.7,Uttam Nagar,CS.DL.4 West Delhi,assembly seat (Delhi tehsils are assembly constituencies),,,,,BLOCKED (Table III),,,"BLOCKED - waiting for Table III of Delhi Gazette Extraordinary Part IV No. 263, 3 Sep 2026, pp. 33-38"
+CS.DL.4.8,Dwarka,CS.DL.4 West Delhi,assembly seat (Delhi tehsils are assembly constituencies),Dwarka,7592,South West,4,MOVE,,CS.DL.E South West (NEW),exact name match
+CS.DL.4.9,Matiala,CS.DL.4 West Delhi,assembly seat (Delhi tehsils are assembly constituencies),Matiala,7581,South West,38,MOVE,,CS.DL.E South West (NEW),exact name match
+CS.DL.4.A,Najafgarh,CS.DL.4 West Delhi,assembly seat (Delhi tehsils are assembly constituencies),Najafgarh,451,South West,21,MOVE,,CS.DL.E South West (NEW),exact name match
+CS.DL.5.1,Jangpura,CS.DL.5 East Delhi,assembly seat (Delhi tehsils are assembly constituencies),Jangpura,7572,South East,5,MOVE,,CS.DL.D South East (NEW),exact name match
+CS.DL.5.2,Okhla,CS.DL.5 East Delhi,assembly seat (Delhi tehsils are assembly constituencies),,,,,BLOCKED (Table III),,,"BLOCKED - waiting for Table III of Delhi Gazette Extraordinary Part IV No. 263, 3 Sep 2026, pp. 33-38"
+CS.DL.5.3,Trilokpuri,CS.DL.5 East Delhi,assembly seat (Delhi tehsils are assembly constituencies),,,,,BLOCKED (Table III),,,"BLOCKED - waiting for Table III of Delhi Gazette Extraordinary Part IV No. 263, 3 Sep 2026, pp. 33-38"
+CS.DL.5.4,Kondli,CS.DL.5 East Delhi,assembly seat (Delhi tehsils are assembly constituencies),,,,,BLOCKED (Table III),,,"BLOCKED - waiting for Table III of Delhi Gazette Extraordinary Part IV No. 263, 3 Sep 2026, pp. 33-38"
+CS.DL.5.5,Patparganj,CS.DL.5 East Delhi,assembly seat (Delhi tehsils are assembly constituencies),Patparganj,7585,East,10,KEEP,,CS.DL.5 East,exact name match
+CS.DL.5.6,Laxmi Nagar,CS.DL.5 East Delhi,assembly seat (Delhi tehsils are assembly constituencies),,,,,BLOCKED (Table III),,,"BLOCKED - waiting for Table III of Delhi Gazette Extraordinary Part IV No. 263, 3 Sep 2026, pp. 33-38"
+CS.DL.5.7,Vishwas Nagar,CS.DL.5 East Delhi,assembly seat (Delhi tehsils are assembly constituencies),Vishwas Nagar,7586,East,4,KEEP,,CS.DL.5 East,exact name match
+CS.DL.5.8,Krishna Nagar,CS.DL.5 East Delhi,assembly seat (Delhi tehsils are assembly constituencies),,,,,BLOCKED (Table III),,,"BLOCKED - waiting for Table III of Delhi Gazette Extraordinary Part IV No. 263, 3 Sep 2026, pp. 33-38"
+CS.DL.5.9,Gandhi Nagar,CS.DL.5 East Delhi,assembly seat (Delhi tehsils are assembly constituencies),Gandhi Nagar,439,East,6,KEEP,,CS.DL.5 East,exact name match
+CS.DL.5.A,Shahdara,CS.DL.5 East Delhi,assembly seat (Delhi tehsils are assembly constituencies),Shahdara,437,North East,6,MOVE,,CS.DL.2 North East,exact name match
+CS.DL.6.1,Bijwasan,CS.DL.6 South Delhi,assembly seat (Delhi tehsils are assembly constituencies),Bijwasan,7580,South West,13,MOVE,,CS.DL.E South West (NEW),exact name match
+CS.DL.6.2,Palam,CS.DL.6 South Delhi,assembly seat (Delhi tehsils are assembly constituencies),,,,,BLOCKED (Table III),,,"BLOCKED - waiting for Table III of Delhi Gazette Extraordinary Part IV No. 263, 3 Sep 2026, pp. 33-38"
+CS.DL.6.3,Mehrauli,CS.DL.6 South Delhi,assembly seat (Delhi tehsils are assembly constituencies),Mehrauli,6080,South,2,KEEP,,CS.DL.6 South,exact name match
+CS.DL.6.4,Chhatarpur,CS.DL.6 South Delhi,assembly seat (Delhi tehsils are assembly constituencies),Chhatarpur,7587,South,18,KEEP,,CS.DL.6 South,exact name match
+CS.DL.6.5,Deoli,CS.DL.6 South Delhi,assembly seat (Delhi tehsils are assembly constituencies),Deoli,7588,South,5,KEEP,,CS.DL.6 South,exact name match
+CS.DL.6.6,Ambedkar Nagar,CS.DL.6 South Delhi,assembly seat (Delhi tehsils are assembly constituencies),,,,,BLOCKED (Table III),,,"BLOCKED - waiting for Table III of Delhi Gazette Extraordinary Part IV No. 263, 3 Sep 2026, pp. 33-38"
+CS.DL.6.7,Sangam Vihar,CS.DL.6 South Delhi,assembly seat (Delhi tehsils are assembly constituencies),,,,,BLOCKED (Table III),,,"BLOCKED - waiting for Table III of Delhi Gazette Extraordinary Part IV No. 263, 3 Sep 2026, pp. 33-38"
+CS.DL.6.8,Kalkaji,CS.DL.6 South Delhi,assembly seat (Delhi tehsils are assembly constituencies),Kalkaji,456,South East,11,MOVE,,CS.DL.D South East (NEW),exact name match
+CS.DL.6.9,Tughlakabad,CS.DL.6 South Delhi,assembly seat (Delhi tehsils are assembly constituencies),,,,,BLOCKED (Table III),,,"BLOCKED - waiting for Table III of Delhi Gazette Extraordinary Part IV No. 263, 3 Sep 2026, pp. 33-38"
+CS.DL.6.A,Badarpur,CS.DL.6 South Delhi,assembly seat (Delhi tehsils are assembly constituencies),Badarpur,7573,South East,8,MOVE,,CS.DL.D South East (NEW),exact name match
+CS.DL.7.1,Adarsh Nagar,CS.DL.7 Chandni Chowk,assembly seat (Delhi tehsils are assembly constituencies),Adarsh Nagar,7571,North,10,MOVE,,CS.DL.A North (NEW),exact name match
+CS.DL.7.2,Shalimar Bagh,CS.DL.7 Chandni Chowk,assembly seat (Delhi tehsils are assembly constituencies),Shalimar Bagh,7579,Central North,5,MOVE,,CS.DL.9 Central North (NEW),exact name match
+CS.DL.7.3,Shakur Basti,CS.DL.7 Chandni Chowk,assembly seat (Delhi tehsils are assembly constituencies),Shakur Basti,7578,Central North,4,MOVE,,CS.DL.9 Central North (NEW),exact name match
+CS.DL.7.4,Tri Nagar,CS.DL.7 Chandni Chowk,assembly seat (Delhi tehsils are assembly constituencies),,,,,BLOCKED (Table III),,,"BLOCKED - waiting for Table III of Delhi Gazette Extraordinary Part IV No. 263, 3 Sep 2026, pp. 33-38"
+CS.DL.7.5,Wazirpur,CS.DL.7 Chandni Chowk,assembly seat (Delhi tehsils are assembly constituencies),,,,,BLOCKED (Table III),,,"BLOCKED - waiting for Table III of Delhi Gazette Extraordinary Part IV No. 263, 3 Sep 2026, pp. 33-38"
+CS.DL.7.6,Model Town,CS.DL.7 Chandni Chowk,assembly seat (Delhi tehsils are assembly constituencies),Model Town,432,Central North,5,MOVE,,CS.DL.9 Central North (NEW),exact name match
+CS.DL.7.7,Sadar Bazar,CS.DL.7 Chandni Chowk,assembly seat (Delhi tehsils are assembly constituencies),Sadar Bazar,7575,Old Delhi,0,MOVE,,CS.DL.B Old Delhi (NEW),exact name match
+CS.DL.7.8,Chandni Chowk,CS.DL.7 Chandni Chowk,assembly seat (Delhi tehsils are assembly constituencies),Chandni Chowk,7574,Old Delhi,1,MOVE,,CS.DL.B Old Delhi (NEW),exact name match
+CS.DL.7.9,Matia Mahal,CS.DL.7 Chandni Chowk,assembly seat (Delhi tehsils are assembly constituencies),,,,,BLOCKED (Table III),,,"BLOCKED - waiting for Table III of Delhi Gazette Extraordinary Part IV No. 263, 3 Sep 2026, pp. 33-38"
+CS.DL.7.A,Ballimaran,CS.DL.7 Chandni Chowk,assembly seat (Delhi tehsils are assembly constituencies),,,,,BLOCKED (Table III),,,"BLOCKED - waiting for Table III of Delhi Gazette Extraordinary Part IV No. 263, 3 Sep 2026, pp. 33-38"
