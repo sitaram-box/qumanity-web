@@ -25,9 +25,9 @@ Owner decisions 2026-12-20 (Tier 3 village check reviewed):
   - Mumbai's 11 locality units (Byculla, Colaba, South Mumbai, Antop Hill, Dadar, Fort, Girgaon, Kalbadevi,
     Kamathipura, Matunga, Tardeo) are HELD and move to Mumbai City WS.MH.34 with their villages.
   - VILLAGE CHECK units, rule F4, as Tier 2 (tie / top under half / cross-district / top held -> held, REVIEW).
-  - non-seat copies (>= 90% of village names in ONE other tehsil) HELD; owner-reviewed counts gate KA 42, TS 5,
-    AP 6, MH 13 (STOP otherwise); AS/GJ/MP: every copy found is held and listed in the plan. Karnataka: its 32 seat copies (seats with villages that copy
-    one other tehsil) are HELD too (STOP if not 32); other seats with villages go by F4.
+  - non-seat copies (>= 90% of village names in ONE other tehsil) HELD; owner-reviewed counts gate KA 41, TS 3,
+    AP 6, MH 13 (STOP otherwise); AS/GJ/MP: every copy found is held and listed in the plan. Karnataka: its 31 seat copies (seats with villages that copy
+    one other tehsil) are HELD too (STOP if not 31); other seats with villages go by F4.
   - a held unit moves (new id) only when its district retires (or the owner named a district): to the owner's
     district, else its evidence district, else the one LGD district of its assembly seat, else the district of
     most of its village names, else the district's successor.
@@ -119,9 +119,9 @@ HELD_FIXED = {**{i: "owner 2026-12-20: Mumbai locality unit, held for Phase E, m
                  for i in _MUMBAI_SEATS}}
 HELD_DEST = {i: MUMBAI_CITY for i in _MUMBAI_LOCAL + _MUMBAI_SEATS}
 TD_OVERRIDE = {"WS.MH.1B.3": "WS.MH.35"}         # Goregaon (Mumbai) -> Mumbai Suburban, not Gondia
-COPIES_EXPECTED = {"SS.KA": 42, "SS.TS": 5, "SS.AP": 6, "WS.MH": 13}   # gate; AS/GJ/MP: no count given, all found are held
+COPIES_EXPECTED = {"SS.KA": 41, "SS.TS": 3, "SS.AP": 6, "WS.MH": 13}   # KA/TS revised by owner after the prod dry run (twin sides are not counted here)
 COPIES_LISTED = {}
-SEAT_COPIES_HELD = {"SS.KA": 32}
+SEAT_COPIES_HELD = {"SS.KA": 31}   # revised by owner after the prod dry run
 SAME_NAME_TWIN_MERGE = {"CS.AS.4.18", "CS.AS.4.19", "CS.AS.B.D", "CS.AS.B.12", "SS.TS.C.14",
                         "SS.AP.A.D", "SS.AP.C.1", "SS.AP.C.6", "SS.AP.19.2B"}
 

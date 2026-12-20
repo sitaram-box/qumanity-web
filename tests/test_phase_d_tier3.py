@@ -3,7 +3,7 @@
 Stand-in villages: a matched tehsil gets the LGD names of its sub-district (one holder per sub-district, so no
 accidental copies); a VILLAGE CHECK unit gets the LGD names of the first sub-district in its assembly-seat note
 (so rule F4 runs), else placeholder names (no LGD candidate -> HOLD); the owner-reviewed copy counts are shaped in
-(KA 42 + 32 seat copies, TS 5, AP 6, MH 13).
+(KA 41 + 31 seat copies, TS 3, AP 6, MH 13).
 Also checks the owner's fixed decisions and that the gates STOP when the data differ."""
 import collections
 import csv
@@ -83,7 +83,7 @@ def stand_in(tmp):
             ov = collections.Counter(o for n in ns for o in holders[n] if o != t["id"])
             if ov and ov.most_common(1)[0][1] >= 0.9 * len(ns):
                 t["villages"] = [f"{t['id']} own {i}" for i in range(3)]
-    for st, n_copy, n_seat in (("SS.KA", 42, 32), ("SS.TS", 5, 0), ("SS.AP", 6, 0), ("WS.MH", 13, 0)):
+    for st, n_copy, n_seat in (("SS.KA", 41, 31), ("SS.TS", 3, 0), ("SS.AP", 6, 0), ("WS.MH", 13, 0)):
         f = next(B.glob(f"??_{st}"))
         ev = {r["tehsil_id"]: r for r in csv.DictReader(open(f / f"{st}_tehsils_evidence.csv", encoding="utf-8"))}
         tw = {x for r in ev.values() if r["verdict"].startswith("MERGE") for x in (r["tehsil_id"], r["target"].split()[0])}

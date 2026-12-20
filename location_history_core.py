@@ -251,6 +251,7 @@ REFERENCE_CATALOGUE = (
     ("zone_sentiment", "zone_id", "id"),
     ("zone_sentiment_stats", "zone_id", "id"),
     ("staff_actions", "location_id", "keep"),
+    ("staff_actions", "target_id", "keep"),   # audit log: target_type 'location' rows hold a Location ID (Explorer opens)
     ("admin_export_log", "location_id", "keep"),
     ("admin_location_views", "location_id", "keep"),
     ("india_villages", "tehsil_id", "parent"),
