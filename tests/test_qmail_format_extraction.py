@@ -6,6 +6,11 @@ use defer/async, so the browser executes them strictly in document order -- get 
 in the HTML and the function is guaranteed defined before either consumer's code can run; get it
 wrong and window.qmRenderFormattedText is undefined the first time either tries to call it.
 
+2026-12-21: apOpenCouncil (the Admin Panel's council detail view) moved out of dashboard.js into
+static/js/office.js with the Back Office /office shell (12d19c4), so its load-order check is now on
+templates/office.html. dashboard.html still loads qmail_format.js before dashboard.js; that order is
+still checked, but dashboard.js no longer calls the renderer.
+
 dash_extras.js is NOT a consumer any more, and that is correct, not a regression: the member
 mailbox UI (which used to live inline on the dashboard, in dash_extras.js) moved entirely to the
 standalone /qmail page in this same pass, taking its only call to window.qmRenderFormattedText
@@ -74,6 +79,18 @@ check("neither tag uses defer/async -- document order IS execution order, determ
 
 print()
 print("=" * 70)
+print("Script tag order in templates/office.html (apOpenCouncil's consumer since the Back Office, 12d19c4)")
+print("=" * 70)
+
+office_html = open(f"{ROOT}/templates/office.html").read()
+osrcs = script_srcs(office_html)
+check("qmail_format.js and office.js are both present among office.html's script tags",
+      {"js/qmail_format.js", "js/office.js"} <= set(osrcs))
+check("qmail_format.js loads BEFORE office.js", osrcs.index("js/qmail_format.js") < osrcs.index("js/office.js"))
+check("neither tag uses defer/async", none_deferred(office_html, ("qmail_format.js", "office.js")))
+
+print()
+print("=" * 70)
 print("Script tag order in templates/qmail.html (the new page's own consumer)")
 print("=" * 70)
 
@@ -93,9 +110,12 @@ print("=" * 70)
 dashboard_js = open(f"{ROOT}/static/js/dashboard.js").read()
 check("dashboard.js no longer DEFINES qmRenderFormattedText (moved out, not duplicated)",
       "function qmRenderFormattedText" not in dashboard_js)
-check("dashboard.js still CALLS window.qmRenderFormattedText (apOpenCouncil, untouched)",
-      "window.qmRenderFormattedText(" in dashboard_js)
-check("apOpenCouncil itself is still present and intact", "function apOpenCouncil" in dashboard_js)
+office_js = open(f"{ROOT}/static/js/office.js").read()
+check("apOpenCouncil moved to office.js (Back Office), not duplicated: gone from dashboard.js",
+      "function apOpenCouncil" in office_js and "function apOpenCouncil" not in dashboard_js)
+check("office.js CALLS window.qmRenderFormattedText (apOpenCouncil's council message bodies)",
+      "window.qmRenderFormattedText(" in office_js)
+check("office.js does not define its own copy of qmRenderFormattedText", "function qmRenderFormattedText" not in office_js)
 
 qmail_format_js = open(f"{ROOT}/static/js/qmail_format.js").read()
 check("qmail_format.js defines the function and assigns it to window",

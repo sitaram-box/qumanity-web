@@ -82,6 +82,19 @@ def login(private_code):
         sys.exit(f"LOGIN FAILED: {res.status_code} {res.get_data(as_text=True)[:500]}")
 
 
+def without_qmail(user):
+    """Since 2026-11-13 registration and every sign-in auto-activate Qmail (qmail_core.auto_activate),
+    so a fresh member already has an address and a manual activation is refused as already activated
+    (checked in Section 2). The manual path below is still served for a member with no address yet
+    (an account from before auto-activation that has not signed in since): this puts a test member
+    in that state. Call it AFTER sign-in, because sign-in itself auto-activates."""
+    conn = appmod.get_db()
+    conn.execute("UPDATE users SET qmail_username = NULL WHERE id = ?", (user["user_id"],))
+    conn.execute("DELETE FROM qmail_addresses WHERE user_id = ?", (user["user_id"],))
+    conn.commit()
+    conn.close()
+
+
 print("=" * 70)
 print("Section 1: unauthenticated activation attempt")
 print("=" * 70)
@@ -97,8 +110,15 @@ print("=" * 70)
 print("Section 2: the SAME user activating twice")
 print("=" * 70)
 
+auto = register()
+login(auto["private_code"])
+res0 = client.post("/api/qmail/activate", json={"username": "afterauto01"})
+check("a member auto-activated at registration is refused a manual activation (400, already activated)",
+      res0.status_code == 400 and "already activated" in (res0.get_json() or {}).get("error", "").lower())
+
 u = register()
 login(u["private_code"])
+without_qmail(u)
 res1 = client.post("/api/qmail/activate", json={"username": "firstattempt1"})
 check("first activation by this user succeeds (201)", res1.status_code == 201)
 
@@ -120,6 +140,7 @@ print("=" * 70)
 
 u2 = register()
 login(u2["private_code"])
+without_qmail(u2)
 
 buf = io.StringIO()
 old_stdout = sys.stdout

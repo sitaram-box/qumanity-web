@@ -109,12 +109,40 @@ def activate(username):
     return client.post("/api/qmail/activate", json={"username": username})
 
 
+def without_qmail(user):
+    """Since 2026-11-13 registration and every sign-in give a member an automatic Qmail address
+    (qmail_core.auto_activate, checked in Section 0). The manual activate() path tested below is
+    still served for a member who has no address yet (an account from before auto-activation that
+    has not signed in since). This puts a test member back in that state: call it AFTER the
+    member's sign-in, because sign-in itself auto-activates."""
+    raw_exec("UPDATE users SET qmail_username = NULL WHERE id = ?", (user["user_id"],))
+    raw_exec("DELETE FROM qmail_addresses WHERE user_id = ?", (user["user_id"],))
+
+
+print("=" * 70)
+print("Section 0: registration auto-activates Qmail (current behaviour since 2026-11-13)")
+print("=" * 70)
+
+auto = register("Auto", ROHINI)
+row = raw("SELECT qmail_username, account_id FROM users WHERE id = ?", (auto["user_id"],))
+check("a new member gets an automatic qmail_username at registration", bool(row["qmail_username"]))
+addr = raw("SELECT full_address FROM qmail_addresses WHERE user_id = ? AND is_current = 1", (auto["user_id"],))
+check("...and one current address in the [username]-[account_id]@ format",
+      addr is not None and addr["full_address"].startswith(f"{row['qmail_username']}-{row['account_id']}@"))
+login(auto["private_code"])
+res = activate("chosenlater1")
+check("manual activation by an auto-activated member is refused (usernames are one-time)", res.status_code == 400)
+check("...and the automatic username is kept",
+      raw("SELECT qmail_username FROM users WHERE id = ?", (auto["user_id"],))["qmail_username"] == row["qmail_username"])
+
+
 print("=" * 70)
 print("Section 1: username validation and normalization")
 print("=" * 70)
 
 u1 = register("Alpha", ROHINI)
 login(u1["private_code"])
+without_qmail(u1)
 
 res = activate("RohitDELHI1")
 check("uppercase username accepted and normalized", res.status_code == 201)
@@ -123,6 +151,7 @@ check("stored lowercase ('rohitdelhi1')", row["qmail_username"] == "rohitdelhi1"
 
 u2 = register("Beta", ROHINI)
 login(u2["private_code"])
+without_qmail(u2)
 res = activate("short7x")
 check("7-character username rejected", res.status_code == 400)
 
@@ -141,11 +170,13 @@ print("=" * 70)
 
 u3 = register("Gamma", HARYANA)
 login(u3["private_code"])
+without_qmail(u3)
 res = activate("sharedname01")
 check("first claimant of 'sharedname01' succeeds", res.status_code == 201)
 
 u4 = register("Delta", PUNJAB)  # different user, different location -> different account_id
 login(u4["private_code"])
+without_qmail(u4)
 check("u3 and u4 have different account_id (sanity check)", u3["account_id"] != u4["account_id"])
 res = activate("sharedname01")
 check("second claimant with a DIFFERENT account_id is still rejected (the design's whole point)", res.status_code == 400)
@@ -159,10 +190,12 @@ print("=" * 70)
 
 sender = register("Sender", ROHINI)
 login(sender["private_code"])
+without_qmail(sender)
 activate("senderaccnt1")
 
 recipient = register("Recip", ROHINI)
 login(recipient["private_code"])
+without_qmail(recipient)
 res = activate("recipientac1")
 current_address = res.get_json()["address"]
 
@@ -248,14 +281,17 @@ print("=" * 70)
 
 asker = register("Asker", ROHINI)
 login(asker["private_code"])
+without_qmail(asker)
 activate("askeraccount")
 
 friend = register("Friend", ROHINI)
 login(friend["private_code"])
+without_qmail(friend)
 friend_addr = activate("friendlyuser1").get_json()["address"]
 
 stranger = register("Stranger", ROHINI)
 login(stranger["private_code"])
+without_qmail(stranger)
 activate("strangerperson")
 
 # Wire up an approved Personal Group connection between asker and friend, directly (test setup,
@@ -290,10 +326,12 @@ print("=" * 70)
 
 activated_member = register("Activated", ROHINI)
 login(activated_member["private_code"])
+without_qmail(activated_member)
 activate("imactivated1")
 activated_code = raw("SELECT public_id_12 FROM users WHERE id = ?", (activated_member["user_id"],))["public_id_12"]
 
 not_activated_member = register("NotActivated", ROHINI)
+without_qmail(not_activated_member)
 not_activated_code = raw("SELECT public_id_12 FROM users WHERE id = ?", (not_activated_member["user_id"],))["public_id_12"]
 
 login(asker["private_code"])

@@ -94,10 +94,25 @@ print("=" * 70)
 print("An unactivated member is sent back to the dashboard, not a broken mailbox shell")
 print("=" * 70)
 
+# Since 2026-11-13 registration and every sign-in give a member an automatic Qmail address
+# (qmail_core.auto_activate), so a fresh member's /qmail renders at once. The redirect below is for
+# a member with no address yet (an account from before auto-activation that has not signed in
+# since); the test puts u1 in that state after its sign-in, because sign-in itself auto-activates.
+fresh = register("FreshMember")
+login(fresh["private_code"])
+res = client.get("/qmail", follow_redirects=False)
+check("a newly registered, signed-in member already has Qmail: /qmail renders (200), no redirect",
+      res.status_code == 200)
+
 u1 = register("PageTester")
 login(u1["private_code"])
+_conn = appmod.get_db()
+_conn.execute("UPDATE users SET qmail_username = NULL WHERE id = ?", (u1["user_id"],))
+_conn.execute("DELETE FROM qmail_addresses WHERE user_id = ?", (u1["user_id"],))
+_conn.commit()
+_conn.close()
 res = client.get("/qmail", follow_redirects=False)
-check("an activated-but-not-yet-Qmail member hitting /qmail redirects", res.status_code in (301, 302))
+check("a signed-in member with no Qmail address yet hitting /qmail redirects", res.status_code in (301, 302))
 check("...specifically back to the dashboard, where #qm-qmail-card's activation UI lives",
       "/dashboard" in res.headers.get("Location", ""))
 
@@ -106,7 +121,8 @@ print("=" * 70)
 print("Once Qmail is activated, /qmail renders successfully")
 print("=" * 70)
 
-client.post("/api/qmail/activate", json={"username": "pagetester1"})
+res = client.post("/api/qmail/activate", json={"username": "pagetester1"})
+check("manual activation for that member succeeds (201)", res.status_code == 201)
 res = client.get("/qmail")
 check("an activated member's /qmail request succeeds (200)", res.status_code == 200)
 body = res.get_data(as_text=True)

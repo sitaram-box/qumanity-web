@@ -1,10 +1,16 @@
-"""Covers the /future route (2026-11-08): the Qumanity 3D Future Vision Experience page itself --
-that it's public, makes no database write just by being viewed, references its own real static
-assets, and renders the correct final-scene CTA for an anonymous visitor vs. a signed-in member.
+"""Covers the /future route (2026-11-08): the Qumanity Future Vision page itself -- that it's
+public, makes no database write just by being viewed, references its own real static assets, and
+renders the correct final-slide CTA for an anonymous visitor vs. a signed-in member.
 
-This file does not exercise static/js/future.js's own Three.js/GSAP runtime behavior (scene
-choreography, WebGL fallback, reduced-motion handling) -- that is only meaningfully testable in a
-real browser and was verified separately. It tests everything the Flask route itself controls.
+2026-12-21: updated to the 12-slide rebuild (811812c deck + d3-geo globe, 0b31271 overlays). The
+old 4-scene Three.js/GSAP page (scene texts, "Skip -- Go to Login", GSAP 3.12.5, earth_texture.png)
+is gone; the same intents are now checked against the deck: its 12 slide titles, the always-visible
+"Back to homepage" exit, d3 7.9.0 pinned, the Sign in link to the homepage sign-in slot, and the
+globe's two real geojson files.
+
+This file does not exercise static/js/future.js's own runtime behavior (deck navigation, globe
+drawing, reduced-motion handling) -- that is only meaningfully testable in a real browser and was
+verified separately. It tests everything the Flask route itself controls.
 
 Standalone script, no test framework (none installed in this project): throwaway tempfile SQLite
 DB via QM_DB_PATH before importing app, same conventions as every other test file in this project
@@ -97,22 +103,30 @@ check("GET /future returns 200 for an anonymous visitor (no login required)", re
 html = res.get_data(as_text=True)
 check("does not require authentication (no redirect to /login)", res.status_code != 302)
 check("merely viewing the page creates no new user row", table_count("users") == users_before)
-check("the world is fragmented. (Scene 1 text) is present", "The world is fragmented." in html)
-check("there is a thread that connects us all. (Scene 2 text) is present", "there is a thread that connects us all." in html)
-check("imagine 2126. no borders. every voice is heard. (Scene 3 text) is present", "Imagine 2126. No borders. Every voice is heard." in html)
-check("you are the architect. register to begin. (Scene 4 text) is present", "You are the architect. Register to begin." in html)
-check("the Skip control is present", "Skip — Go to Login" in html)
-check("an anonymous visitor sees the Register to Begin CTA", "Register to Begin" in html)
-check("an anonymous visitor does NOT see the authenticated-only Dashboard CTA", "Enter Your Dashboard" not in html)
+check("the deck has exactly 12 slides, slide-1 .. slide-12",
+      all(f'id="slide-{i}"' in html for i in range(1, 13)) and 'id="slide-13"' not in html)
+for i, title in ((1, "Eight billion people. No shared record of any of us."),
+                 (2, "Our records stop at every border."),
+                 (4, "Start with the village."),
+                 (10, "Imagine 2126: every village connected, every voice counted."),
+                 (12, "Put your village on the map.")):
+    check(f"slide {i} title is present ({title})", f'id="qmf-t{i}"' in html and title in html)
+check("the always-visible 'Back to homepage' exit is present and points at /",
+      'id="qmf-back" href="/"' in html and "Back to homepage" in html)
+check("an anonymous visitor sees the Register to begin CTA", "Register to begin" in html)
+check("an anonymous visitor does NOT see the authenticated-only Dashboard CTA", "Enter your dashboard" not in html)
 check("references its own future.css", "css/future.css" in html)
 check("references its own future.js", "js/future.js" in html)
-check("references GSAP from the pinned CDN version", "gsap@3.12.5" in html)
-check("does not load Three.js in the page itself (future.js lazy-loads it)",
-      '<script src="https://unpkg.com/three@' not in html)
-check("the Skip link points at the real /login route", 'href="/login"' in html or "QMF_LOGIN_URL" in html)
-check("the Register CTA points at the real /register route", '/register' in html)
-check("references the real, existing earth_texture.png asset (not a new/invented texture)",
-      "images/earth_texture.png" in html)
+check("references d3 from the pinned CDN version (7.9.0, same as the dashboard)", "d3@7.9.0" in html)
+check("does not load Three.js or GSAP any more (the rebuild dropped both)",
+      "three@" not in html and "gsap" not in html.lower())
+check("the Sign in link points at the homepage sign-in slot (GET /login redirects there)",
+      'href="/#hm-signin-slot"' in html)
+check("the Register CTA points at the real /register route", 'href="/register"' in html)
+check("the globe reads the real, existing world_borders.geojson and india_outline.geojson",
+      "data/world_borders.geojson" in html and "data/india_outline.geojson" in html
+      and client.get("/static/data/world_borders.geojson").status_code == 200
+      and client.get("/static/data/india_outline.geojson").status_code == 200)
 check("no Marquee reference reappears on this new page", "_poems_marquee" not in html and "marquee" not in html.lower())
 check("no religion-specific identity symbol reappears on this new page", "qm-identity-symbol" not in html)
 
@@ -124,8 +138,8 @@ register_and_login()
 res2 = client.get("/future")
 check("GET /future returns 200 for a signed-in member too", res2.status_code == 200)
 html2 = res2.get_data(as_text=True)
-check("a signed-in member sees the Enter Your Dashboard CTA instead", "Enter Your Dashboard" in html2)
-check("a signed-in member does NOT see the Register to Begin CTA", "Register to Begin" not in html2)
+check("a signed-in member sees the Enter your dashboard CTA instead", "Enter your dashboard" in html2)
+check("a signed-in member does NOT see the Register to begin CTA", "Register to begin" not in html2)
 check("the Dashboard CTA points at the real /dashboard route", "/dashboard" in html2)
 client.get("/logout")
 
