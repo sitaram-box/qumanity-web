@@ -1,0 +1,535 @@
+{
+ "_frozen": "static/data/subcontinent_districts.json at 8123020 (last commit before Phase B ddf9ae2 and Phase C bc983dd); Haryana only. Bahadurgarh NS.HR.8.5 is still under Rohtak here. Do not regenerate.",
+ "states": {
+  "NS.HR": {
+   "id": "NS.HR",
+   "name": "Haryana",
+   "districts": [
+    {
+     "id": "NS.HR.1",
+     "name": "Ambala",
+     "tehsils": [
+      {
+       "id": "NS.HR.1.1",
+       "name": "Kalka"
+      },
+      {
+       "id": "NS.HR.1.3",
+       "name": "Naraingarh"
+      },
+      {
+       "id": "NS.HR.1.4",
+       "name": "Ambala Cantonment"
+      },
+      {
+       "id": "NS.HR.1.5",
+       "name": "Ambala City"
+      },
+      {
+       "id": "NS.HR.1.6",
+       "name": "Mulana"
+      },
+      {
+       "id": "NS.HR.1.7",
+       "name": "Sadhaura"
+      },
+      {
+       "id": "NS.HR.1.8",
+       "name": "Jagadhri"
+      },
+      {
+       "id": "NS.HR.1.A",
+       "name": "Barara"
+      },
+      {
+       "id": "NS.HR.1.B",
+       "name": "Bilaspur"
+      },
+      {
+       "id": "NS.HR.1.C",
+       "name": "Chhachhrauli"
+      }
+     ]
+    },
+    {
+     "id": "NS.HR.2",
+     "name": "Kurukshetra",
+     "tehsils": [
+      {
+       "id": "NS.HR.2.1",
+       "name": "Radaur"
+      },
+      {
+       "id": "NS.HR.2.2",
+       "name": "Ladwa"
+      },
+      {
+       "id": "NS.HR.2.3",
+       "name": "Shahbad"
+      },
+      {
+       "id": "NS.HR.2.4",
+       "name": "Thanesar"
+      },
+      {
+       "id": "NS.HR.2.5",
+       "name": "Pehowa"
+      },
+      {
+       "id": "NS.HR.2.6",
+       "name": "Guhla"
+      },
+      {
+       "id": "NS.HR.2.7",
+       "name": "Kalayat"
+      },
+      {
+       "id": "NS.HR.2.9",
+       "name": "Pundri"
+      }
+     ]
+    },
+    {
+     "id": "NS.HR.3",
+     "name": "Karnal",
+     "tehsils": [
+      {
+       "id": "NS.HR.3.1",
+       "name": "Nilokheri"
+      },
+      {
+       "id": "NS.HR.3.2",
+       "name": "Indri"
+      },
+      {
+       "id": "NS.HR.3.3",
+       "name": "Karnal"
+      },
+      {
+       "id": "NS.HR.3.4",
+       "name": "Gharaunda"
+      },
+      {
+       "id": "NS.HR.3.5",
+       "name": "Assandh"
+      },
+      {
+       "id": "NS.HR.3.8",
+       "name": "Israna"
+      },
+      {
+       "id": "NS.HR.3.9",
+       "name": "Samalkha"
+      }
+     ]
+    },
+    {
+     "id": "NS.HR.4",
+     "name": "Sonipat",
+     "tehsils": [
+      {
+       "id": "NS.HR.4.1",
+       "name": "Ganaur"
+      },
+      {
+       "id": "NS.HR.4.2",
+       "name": "Rai"
+      },
+      {
+       "id": "NS.HR.4.3",
+       "name": "Kharkhauda"
+      },
+      {
+       "id": "NS.HR.4.4",
+       "name": "Sonipat"
+      },
+      {
+       "id": "NS.HR.4.5",
+       "name": "Gohana"
+      },
+      {
+       "id": "NS.HR.4.6",
+       "name": "Baroda"
+      },
+      {
+       "id": "NS.HR.4.7",
+       "name": "Julana"
+      },
+      {
+       "id": "NS.HR.4.8",
+       "name": "Safidon"
+      }
+     ]
+    },
+    {
+     "id": "NS.HR.5",
+     "name": "Hisar",
+     "tehsils": [
+      {
+       "id": "NS.HR.5.1",
+       "name": "Uchana Kalan"
+      },
+      {
+       "id": "NS.HR.5.2",
+       "name": "Adampur"
+      },
+      {
+       "id": "NS.HR.5.3",
+       "name": "Uklana"
+      },
+      {
+       "id": "NS.HR.5.4",
+       "name": "Narnaund"
+      },
+      {
+       "id": "NS.HR.5.5",
+       "name": "Hansi"
+      },
+      {
+       "id": "NS.HR.5.6",
+       "name": "Barwala"
+      },
+      {
+       "id": "NS.HR.5.7",
+       "name": "Hisar"
+      },
+      {
+       "id": "NS.HR.5.8",
+       "name": "Nalwa"
+      },
+      {
+       "id": "NS.HR.5.9",
+       "name": "Bawani Khera"
+      }
+     ]
+    },
+    {
+     "id": "NS.HR.6",
+     "name": "Sirsa",
+     "tehsils": [
+      {
+       "id": "NS.HR.6.1",
+       "name": "Narwana"
+      },
+      {
+       "id": "NS.HR.6.2",
+       "name": "Tohana"
+      },
+      {
+       "id": "NS.HR.6.4",
+       "name": "Ratia"
+      },
+      {
+       "id": "NS.HR.6.5",
+       "name": "Kalanwali"
+      },
+      {
+       "id": "NS.HR.6.6",
+       "name": "Dabwali"
+      },
+      {
+       "id": "NS.HR.6.7",
+       "name": "Rania"
+      },
+      {
+       "id": "NS.HR.6.8",
+       "name": "Sirsa"
+      },
+      {
+       "id": "NS.HR.6.9",
+       "name": "Ellenabad"
+      }
+     ]
+    },
+    {
+     "id": "NS.HR.8",
+     "name": "Rohtak",
+     "tehsils": [
+      {
+       "id": "NS.HR.8.1",
+       "name": "Meham"
+      },
+      {
+       "id": "NS.HR.8.2",
+       "name": "Garhi Sampla-Kiloi"
+      },
+      {
+       "id": "NS.HR.8.3",
+       "name": "Rohtak"
+      },
+      {
+       "id": "NS.HR.8.4",
+       "name": "Kalanaur"
+      },
+      {
+       "id": "NS.HR.8.5",
+       "name": "Bahadurgarh"
+      },
+      {
+       "id": "NS.HR.8.6",
+       "name": "Badli"
+      },
+      {
+       "id": "NS.HR.8.8",
+       "name": "Beri"
+      },
+      {
+       "id": "NS.HR.8.9",
+       "name": "Kosli"
+      },
+      {
+       "id": "NS.HR.8.A",
+       "name": "Matenhail"
+      }
+     ]
+    },
+    {
+     "id": "NS.HR.9",
+     "name": "Gurgaon",
+     "tehsils": [
+      {
+       "id": "NS.HR.9.1",
+       "name": "Bawal"
+      },
+      {
+       "id": "NS.HR.9.3",
+       "name": "Pataudi"
+      },
+      {
+       "id": "NS.HR.9.4",
+       "name": "Badshahpur"
+      },
+      {
+       "id": "NS.HR.9.5",
+       "name": "Gurgaon"
+      },
+      {
+       "id": "NS.HR.9.6",
+       "name": "Sohna"
+      },
+      {
+       "id": "NS.HR.9.8",
+       "name": "Ferozepur Jhirka"
+      },
+      {
+       "id": "NS.HR.9.9",
+       "name": "Punahana"
+      },
+      {
+       "id": "NS.HR.9.A",
+       "name": "Farrukhnagar"
+      },
+      {
+       "id": "NS.HR.9.B",
+       "name": "Manesar"
+      },
+      {
+       "id": "NS.HR.9.C",
+       "name": "Taoru"
+      }
+     ]
+    },
+    {
+     "id": "NS.HR.A",
+     "name": "Faridabad",
+     "tehsils": [
+      {
+       "id": "NS.HR.A.1",
+       "name": "Hathin"
+      },
+      {
+       "id": "NS.HR.A.2",
+       "name": "Hodal"
+      },
+      {
+       "id": "NS.HR.A.4",
+       "name": "Prithla"
+      },
+      {
+       "id": "NS.HR.A.5",
+       "name": "Faridabad NIT"
+      },
+      {
+       "id": "NS.HR.A.6",
+       "name": "Badkhal"
+      },
+      {
+       "id": "NS.HR.A.7",
+       "name": "Ballabgarh"
+      },
+      {
+       "id": "NS.HR.A.8",
+       "name": "Faridabad"
+      },
+      {
+       "id": "NS.HR.A.9",
+       "name": "Tigaon"
+      }
+     ]
+    },
+    {
+     "id": "NS.HR.B",
+     "name": "Fatehabad",
+     "tehsils": [
+      {
+       "id": "NS.HR.B.1",
+       "name": "Fatehabad"
+      }
+     ]
+    },
+    {
+     "id": "NS.HR.C",
+     "name": "Jhajjar",
+     "tehsils": [
+      {
+       "id": "NS.HR.C.1",
+       "name": "Jhajjar"
+      }
+     ]
+    },
+    {
+     "id": "NS.HR.D",
+     "name": "Jind",
+     "tehsils": [
+      {
+       "id": "NS.HR.D.1",
+       "name": "Jind"
+      }
+     ]
+    },
+    {
+     "id": "NS.HR.E",
+     "name": "Kaithal",
+     "tehsils": [
+      {
+       "id": "NS.HR.E.1",
+       "name": "Kaithal"
+      }
+     ]
+    },
+    {
+     "id": "NS.HR.F",
+     "name": "Nuh",
+     "tehsils": [
+      {
+       "id": "NS.HR.F.1",
+       "name": "Nuh"
+      }
+     ]
+    },
+    {
+     "id": "NS.HR.G",
+     "name": "Palwal",
+     "tehsils": [
+      {
+       "id": "NS.HR.G.1",
+       "name": "Palwal"
+      }
+     ]
+    },
+    {
+     "id": "NS.HR.H",
+     "name": "Panchkula",
+     "tehsils": [
+      {
+       "id": "NS.HR.H.1",
+       "name": "Panchkula"
+      }
+     ]
+    },
+    {
+     "id": "NS.HR.I",
+     "name": "Panipat",
+     "tehsils": [
+      {
+       "id": "NS.HR.I.1",
+       "name": "Panipat City"
+      },
+      {
+       "id": "NS.HR.I.2",
+       "name": "Panipat Rural"
+      }
+     ]
+    },
+    {
+     "id": "NS.HR.J",
+     "name": "Rewari",
+     "tehsils": [
+      {
+       "id": "NS.HR.J.1",
+       "name": "Rewari"
+      }
+     ]
+    },
+    {
+     "id": "NS.HR.K",
+     "name": "Yamunanagar",
+     "tehsils": [
+      {
+       "id": "NS.HR.K.1",
+       "name": "Yamunanagar"
+      }
+     ]
+    },
+    {
+     "id": "NS.HR.L",
+     "name": "Bhiwani",
+     "tehsils": [
+      {
+       "id": "NS.HR.L.1",
+       "name": "Bhiwani"
+      },
+      {
+       "id": "NS.HR.L.2",
+       "name": "Tosham"
+      },
+      {
+       "id": "NS.HR.L.3",
+       "name": "Loharu"
+      },
+      {
+       "id": "NS.HR.L.4",
+       "name": "Siwani"
+      }
+     ]
+    },
+    {
+     "id": "NS.HR.M",
+     "name": "Mahendragarh",
+     "tehsils": [
+      {
+       "id": "NS.HR.M.1",
+       "name": "Mahendragarh"
+      },
+      {
+       "id": "NS.HR.M.2",
+       "name": "Narnaul"
+      },
+      {
+       "id": "NS.HR.M.3",
+       "name": "Ateli"
+      },
+      {
+       "id": "NS.HR.M.4",
+       "name": "Nangal Chaudhry"
+      }
+     ]
+    },
+    {
+     "id": "NS.HR.N",
+     "name": "Charkhi Dadri",
+     "tehsils": [
+      {
+       "id": "NS.HR.N.1",
+       "name": "Dadri"
+      },
+      {
+       "id": "NS.HR.N.2",
+       "name": "Badhra"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

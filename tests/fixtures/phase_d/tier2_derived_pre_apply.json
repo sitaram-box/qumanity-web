@@ -1,0 +1,7183 @@
+{
+ "_frozen": "static/data/india_districts_tehsils.json at c76d1b9 (last commit before the Tier 2 apply edd1c3e); only the Tier 2 states. Do not regenerate.",
+ "states": {
+  "NS.HP": {
+   "id": "NS.HP",
+   "name": "Himachal Pradesh",
+   "districts": [
+    {
+     "id": "NS.HP.1",
+     "name": "Kangra",
+     "tehsils": [
+      {
+       "id": "NS.HP.1.1",
+       "name": "Churah"
+      },
+      {
+       "id": "NS.HP.1.2",
+       "name": "Chamba"
+      },
+      {
+       "id": "NS.HP.1.3",
+       "name": "Dalhousie"
+      },
+      {
+       "id": "NS.HP.1.4",
+       "name": "Bhattiyat"
+      },
+      {
+       "id": "NS.HP.1.5",
+       "name": "Nurpur"
+      },
+      {
+       "id": "NS.HP.1.6",
+       "name": "Indora"
+      },
+      {
+       "id": "NS.HP.1.7",
+       "name": "Fatehpur"
+      },
+      {
+       "id": "NS.HP.1.8",
+       "name": "Jawali"
+      },
+      {
+       "id": "NS.HP.1.9",
+       "name": "Jawalamukhi"
+      },
+      {
+       "id": "NS.HP.1.A",
+       "name": "Jaisinghpur"
+      },
+      {
+       "id": "NS.HP.1.B",
+       "name": "Sullah"
+      },
+      {
+       "id": "NS.HP.1.C",
+       "name": "Nagrota"
+      },
+      {
+       "id": "NS.HP.1.D",
+       "name": "Kangra"
+      },
+      {
+       "id": "NS.HP.1.E",
+       "name": "Shahpur"
+      },
+      {
+       "id": "NS.HP.1.F",
+       "name": "Dharamshala"
+      },
+      {
+       "id": "NS.HP.1.10",
+       "name": "Palampur"
+      },
+      {
+       "id": "NS.HP.1.11",
+       "name": "Baijnath"
+      },
+      {
+       "id": "NS.HP.1.12",
+       "name": "Bhalai"
+      },
+      {
+       "id": "NS.HP.1.13",
+       "name": "Brahmaur"
+      },
+      {
+       "id": "NS.HP.1.14",
+       "name": "Chaurah"
+      },
+      {
+       "id": "NS.HP.1.15",
+       "name": "Holi"
+      },
+      {
+       "id": "NS.HP.1.16",
+       "name": "Pangi"
+      },
+      {
+       "id": "NS.HP.1.17",
+       "name": "Saluni"
+      },
+      {
+       "id": "NS.HP.1.18",
+       "name": "Sihunta"
+      },
+      {
+       "id": "NS.HP.1.19",
+       "name": "Baroh"
+      },
+      {
+       "id": "NS.HP.1.1A",
+       "name": "Dera Gopipur"
+      },
+      {
+       "id": "NS.HP.1.1B",
+       "name": "Dharmsala"
+      },
+      {
+       "id": "NS.HP.1.1C",
+       "name": "Dhira"
+      },
+      {
+       "id": "NS.HP.1.1D",
+       "name": "Harchakian"
+      },
+      {
+       "id": "NS.HP.1.1E",
+       "name": "Jaswan"
+      },
+      {
+       "id": "NS.HP.1.1F",
+       "name": "Khundian"
+      },
+      {
+       "id": "NS.HP.1.20",
+       "name": "Multhan"
+      },
+      {
+       "id": "NS.HP.1.21",
+       "name": "Nagrota Bagwan"
+      },
+      {
+       "id": "NS.HP.1.22",
+       "name": "Rakkar"
+      },
+      {
+       "id": "NS.HP.1.23",
+       "name": "Thural"
+      },
+      {
+       "id": "NS.HP.1.24",
+       "name": "Hangrang"
+      },
+      {
+       "id": "NS.HP.1.25",
+       "name": "Kalpa"
+      },
+      {
+       "id": "NS.HP.1.26",
+       "name": "Morang"
+      },
+      {
+       "id": "NS.HP.1.27",
+       "name": "Nichar"
+      },
+      {
+       "id": "NS.HP.1.28",
+       "name": "Poo"
+      },
+      {
+       "id": "NS.HP.1.29",
+       "name": "Sangla"
+      },
+      {
+       "id": "NS.HP.1.2A",
+       "name": "Lahul"
+      },
+      {
+       "id": "NS.HP.1.2B",
+       "name": "Spiti"
+      },
+      {
+       "id": "NS.HP.1.2C",
+       "name": "Udaipur"
+      }
+     ]
+    },
+    {
+     "id": "NS.HP.2",
+     "name": "Mandi",
+     "tehsils": [
+      {
+       "id": "NS.HP.2.1",
+       "name": "Bharmour"
+      },
+      {
+       "id": "NS.HP.2.2",
+       "name": "Lahaul and Spiti"
+      },
+      {
+       "id": "NS.HP.2.3",
+       "name": "Manali"
+      },
+      {
+       "id": "NS.HP.2.4",
+       "name": "Kullu"
+      },
+      {
+       "id": "NS.HP.2.5",
+       "name": "Banjar"
+      },
+      {
+       "id": "NS.HP.2.6",
+       "name": "Anni"
+      },
+      {
+       "id": "NS.HP.2.7",
+       "name": "Karsog"
+      },
+      {
+       "id": "NS.HP.2.8",
+       "name": "Sundernagar"
+      },
+      {
+       "id": "NS.HP.2.9",
+       "name": "Nachan"
+      },
+      {
+       "id": "NS.HP.2.A",
+       "name": "Seraj"
+      },
+      {
+       "id": "NS.HP.2.B",
+       "name": "Darang"
+      },
+      {
+       "id": "NS.HP.2.C",
+       "name": "Jogindernagar"
+      },
+      {
+       "id": "NS.HP.2.D",
+       "name": "Mandi"
+      },
+      {
+       "id": "NS.HP.2.E",
+       "name": "Balh"
+      },
+      {
+       "id": "NS.HP.2.F",
+       "name": "Sarkaghat"
+      },
+      {
+       "id": "NS.HP.2.10",
+       "name": "Rampur"
+      },
+      {
+       "id": "NS.HP.2.11",
+       "name": "Kinnaur"
+      },
+      {
+       "id": "NS.HP.2.12",
+       "name": "Ani"
+      },
+      {
+       "id": "NS.HP.2.13",
+       "name": "Nermand"
+      },
+      {
+       "id": "NS.HP.2.14",
+       "name": "Sainj"
+      },
+      {
+       "id": "NS.HP.2.15",
+       "name": "Aut"
+      },
+      {
+       "id": "NS.HP.2.16",
+       "name": "Baldwara"
+      },
+      {
+       "id": "NS.HP.2.17",
+       "name": "Bali Chowki"
+      },
+      {
+       "id": "NS.HP.2.18",
+       "name": "Bhadrota"
+      },
+      {
+       "id": "NS.HP.2.19",
+       "name": "Chachyot"
+      },
+      {
+       "id": "NS.HP.2.1A",
+       "name": "Dharmpur"
+      },
+      {
+       "id": "NS.HP.2.1B",
+       "name": "Jogindarnagar"
+      },
+      {
+       "id": "NS.HP.2.1C",
+       "name": "Kotli"
+      },
+      {
+       "id": "NS.HP.2.1D",
+       "name": "Lad Bharol"
+      },
+      {
+       "id": "NS.HP.2.1E",
+       "name": "Nihri"
+      },
+      {
+       "id": "NS.HP.2.1F",
+       "name": "Padhar"
+      },
+      {
+       "id": "NS.HP.2.20",
+       "name": "Sandhol"
+      },
+      {
+       "id": "NS.HP.2.21",
+       "name": "Sundarnagar"
+      },
+      {
+       "id": "NS.HP.2.22",
+       "name": "Thunag"
+      }
+     ]
+    },
+    {
+     "id": "NS.HP.3",
+     "name": "Hamirpur",
+     "tehsils": [
+      {
+       "id": "NS.HP.3.1",
+       "name": "Dehra"
+      },
+      {
+       "id": "NS.HP.3.2",
+       "name": "Jaswan-Pragpur"
+      },
+      {
+       "id": "NS.HP.3.3",
+       "name": "Dharampur"
+      },
+      {
+       "id": "NS.HP.3.4",
+       "name": "Bhoranj"
+      },
+      {
+       "id": "NS.HP.3.5",
+       "name": "Sujanpur"
+      },
+      {
+       "id": "NS.HP.3.6",
+       "name": "Hamirpur"
+      },
+      {
+       "id": "NS.HP.3.7",
+       "name": "Barsar"
+      },
+      {
+       "id": "NS.HP.3.8",
+       "name": "Nadaun"
+      },
+      {
+       "id": "NS.HP.3.9",
+       "name": "Chintpurni"
+      },
+      {
+       "id": "NS.HP.3.A",
+       "name": "Gagret"
+      },
+      {
+       "id": "NS.HP.3.B",
+       "name": "Haroli"
+      },
+      {
+       "id": "NS.HP.3.C",
+       "name": "Una"
+      },
+      {
+       "id": "NS.HP.3.D",
+       "name": "Kutlehar"
+      },
+      {
+       "id": "NS.HP.3.E",
+       "name": "Jhanduta"
+      },
+      {
+       "id": "NS.HP.3.F",
+       "name": "Ghumarwin"
+      },
+      {
+       "id": "NS.HP.3.10",
+       "name": "Bilaspur"
+      },
+      {
+       "id": "NS.HP.3.11",
+       "name": "Sri Naina Deviji"
+      },
+      {
+       "id": "NS.HP.3.12",
+       "name": "Bharari"
+      },
+      {
+       "id": "NS.HP.3.13",
+       "name": "Bilaspur Sadar"
+      },
+      {
+       "id": "NS.HP.3.14",
+       "name": "Naina Devi"
+      },
+      {
+       "id": "NS.HP.3.15",
+       "name": "Namhol"
+      },
+      {
+       "id": "NS.HP.3.16",
+       "name": "Dhatwal"
+      },
+      {
+       "id": "NS.HP.3.17",
+       "name": "Galore"
+      },
+      {
+       "id": "NS.HP.3.18",
+       "name": "Tira Sujanpur"
+      },
+      {
+       "id": "NS.HP.3.19",
+       "name": "Amb"
+      },
+      {
+       "id": "NS.HP.3.1A",
+       "name": "Bangana"
+      },
+      {
+       "id": "NS.HP.3.1B",
+       "name": "Bharwain"
+      }
+     ]
+    },
+    {
+     "id": "NS.HP.4",
+     "name": "Shimla",
+     "tehsils": [
+      {
+       "id": "NS.HP.4.1",
+       "name": "Arki"
+      },
+      {
+       "id": "NS.HP.4.2",
+       "name": "Nalagarh"
+      },
+      {
+       "id": "NS.HP.4.3",
+       "name": "Doon"
+      },
+      {
+       "id": "NS.HP.4.4",
+       "name": "Solan"
+      },
+      {
+       "id": "NS.HP.4.5",
+       "name": "Kasauli"
+      },
+      {
+       "id": "NS.HP.4.6",
+       "name": "Pachhad"
+      },
+      {
+       "id": "NS.HP.4.7",
+       "name": "Nahan"
+      },
+      {
+       "id": "NS.HP.4.8",
+       "name": "Sri Renukaji"
+      },
+      {
+       "id": "NS.HP.4.9",
+       "name": "Paonta Sahib"
+      },
+      {
+       "id": "NS.HP.4.A",
+       "name": "Shillai"
+      },
+      {
+       "id": "NS.HP.4.B",
+       "name": "Chopal"
+      },
+      {
+       "id": "NS.HP.4.C",
+       "name": "Theog"
+      },
+      {
+       "id": "NS.HP.4.D",
+       "name": "Kasumpti"
+      },
+      {
+       "id": "NS.HP.4.E",
+       "name": "Shimla"
+      },
+      {
+       "id": "NS.HP.4.F",
+       "name": "Shimla Rural"
+      },
+      {
+       "id": "NS.HP.4.10",
+       "name": "Jubbal-Kotkhai"
+      },
+      {
+       "id": "NS.HP.4.11",
+       "name": "Rohru"
+      },
+      {
+       "id": "NS.HP.4.12",
+       "name": "Chaupal"
+      },
+      {
+       "id": "NS.HP.4.13",
+       "name": "Cheta"
+      },
+      {
+       "id": "NS.HP.4.14",
+       "name": "Chirgaon"
+      },
+      {
+       "id": "NS.HP.4.15",
+       "name": "Dodra Kwar"
+      },
+      {
+       "id": "NS.HP.4.16",
+       "name": "Jubbal"
+      },
+      {
+       "id": "NS.HP.4.17",
+       "name": "Junga"
+      },
+      {
+       "id": "NS.HP.4.18",
+       "name": "Kotkhai"
+      },
+      {
+       "id": "NS.HP.4.19",
+       "name": "Kumharsain"
+      },
+      {
+       "id": "NS.HP.4.1A",
+       "name": "Nankhari"
+      },
+      {
+       "id": "NS.HP.4.1B",
+       "name": "Nerua"
+      },
+      {
+       "id": "NS.HP.4.1C",
+       "name": "Seoni"
+      },
+      {
+       "id": "NS.HP.4.1D",
+       "name": "Tikar"
+      },
+      {
+       "id": "NS.HP.4.1E",
+       "name": "Dadahu"
+      },
+      {
+       "id": "NS.HP.4.1F",
+       "name": "Kamrau"
+      },
+      {
+       "id": "NS.HP.4.20",
+       "name": "Nohra"
+      },
+      {
+       "id": "NS.HP.4.21",
+       "name": "Rajgarh"
+      },
+      {
+       "id": "NS.HP.4.22",
+       "name": "Renuka"
+      },
+      {
+       "id": "NS.HP.4.23",
+       "name": "Ronhat"
+      },
+      {
+       "id": "NS.HP.4.24",
+       "name": "Shalai"
+      },
+      {
+       "id": "NS.HP.4.25",
+       "name": "Baddi"
+      },
+      {
+       "id": "NS.HP.4.26",
+       "name": "Darlaghat"
+      },
+      {
+       "id": "NS.HP.4.27",
+       "name": "Kandaghat"
+      },
+      {
+       "id": "NS.HP.4.28",
+       "name": "Krishangarh"
+      },
+      {
+       "id": "NS.HP.4.29",
+       "name": "Ramshahr"
+      }
+     ]
+    }
+   ]
+  },
+  "NS.UT": {
+   "id": "NS.UT",
+   "name": "Uttarakhand",
+   "districts": [
+    {
+     "id": "NS.UT.1",
+     "name": "Tehri Garhwal",
+     "tehsils": [
+      {
+       "id": "NS.UT.1.1",
+       "name": "Purola"
+      },
+      {
+       "id": "NS.UT.1.2",
+       "name": "Yamunotri"
+      },
+      {
+       "id": "NS.UT.1.3",
+       "name": "Gangotri"
+      },
+      {
+       "id": "NS.UT.1.4",
+       "name": "Ghansali"
+      },
+      {
+       "id": "NS.UT.1.5",
+       "name": "Pratapnagar"
+      },
+      {
+       "id": "NS.UT.1.6",
+       "name": "Tehri"
+      },
+      {
+       "id": "NS.UT.1.7",
+       "name": "Dhanaulti"
+      },
+      {
+       "id": "NS.UT.1.8",
+       "name": "Chakrata"
+      },
+      {
+       "id": "NS.UT.1.9",
+       "name": "Vikasnagar"
+      },
+      {
+       "id": "NS.UT.1.A",
+       "name": "Sahaspur"
+      },
+      {
+       "id": "NS.UT.1.B",
+       "name": "Raipur"
+      },
+      {
+       "id": "NS.UT.1.C",
+       "name": "Rajpur Road"
+      },
+      {
+       "id": "NS.UT.1.D",
+       "name": "Dehradun Cantonment"
+      },
+      {
+       "id": "NS.UT.1.E",
+       "name": "Mussoorie"
+      },
+      {
+       "id": "NS.UT.1.F",
+       "name": "Kalsi"
+      },
+      {
+       "id": "NS.UT.1.10",
+       "name": "Tyuni"
+      },
+      {
+       "id": "NS.UT.1.11",
+       "name": "Jakhnidhar"
+      }
+     ]
+    },
+    {
+     "id": "NS.UT.2",
+     "name": "Garhwal",
+     "tehsils": [
+      {
+       "id": "NS.UT.2.1",
+       "name": "Badrinath"
+      },
+      {
+       "id": "NS.UT.2.2",
+       "name": "Tharali"
+      },
+      {
+       "id": "NS.UT.2.3",
+       "name": "Karnaprayag"
+      },
+      {
+       "id": "NS.UT.2.4",
+       "name": "Kedarnath"
+      },
+      {
+       "id": "NS.UT.2.5",
+       "name": "Rudraprayag"
+      },
+      {
+       "id": "NS.UT.2.6",
+       "name": "Devprayag"
+      },
+      {
+       "id": "NS.UT.2.7",
+       "name": "Narendranagar"
+      },
+      {
+       "id": "NS.UT.2.8",
+       "name": "Yamkeshwar"
+      },
+      {
+       "id": "NS.UT.2.9",
+       "name": "Pauri"
+      },
+      {
+       "id": "NS.UT.2.A",
+       "name": "Srinagar"
+      },
+      {
+       "id": "NS.UT.2.B",
+       "name": "Chaubattakhal"
+      },
+      {
+       "id": "NS.UT.2.C",
+       "name": "Lansdowne"
+      },
+      {
+       "id": "NS.UT.2.D",
+       "name": "Kotdwar"
+      },
+      {
+       "id": "NS.UT.2.E",
+       "name": "Ramnagar"
+      },
+      {
+       "id": "NS.UT.2.F",
+       "name": "Chamoli"
+      },
+      {
+       "id": "NS.UT.2.10",
+       "name": "Gairsain"
+      },
+      {
+       "id": "NS.UT.2.11",
+       "name": "Joshimath"
+      },
+      {
+       "id": "NS.UT.2.12",
+       "name": "Pokhari"
+      },
+      {
+       "id": "NS.UT.2.13",
+       "name": "Dhoomakot"
+      },
+      {
+       "id": "NS.UT.2.14",
+       "name": "Satpuli"
+      },
+      {
+       "id": "NS.UT.2.15",
+       "name": "Thalisain"
+      },
+      {
+       "id": "NS.UT.2.16",
+       "name": "Jakholi"
+      },
+      {
+       "id": "NS.UT.2.17",
+       "name": "Ukhimath"
+      },
+      {
+       "id": "NS.UT.2.18",
+       "name": "Bhatwari"
+      },
+      {
+       "id": "NS.UT.2.19",
+       "name": "Chiniyalisaur"
+      },
+      {
+       "id": "NS.UT.2.1A",
+       "name": "Dunda"
+      },
+      {
+       "id": "NS.UT.2.1B",
+       "name": "Mori"
+      },
+      {
+       "id": "NS.UT.2.1C",
+       "name": "Puraula"
+      },
+      {
+       "id": "NS.UT.2.1D",
+       "name": "Rajgarhi"
+      }
+     ]
+    },
+    {
+     "id": "NS.UT.3",
+     "name": "Almora",
+     "tehsils": [
+      {
+       "id": "NS.UT.3.1",
+       "name": "Dharchula"
+      },
+      {
+       "id": "NS.UT.3.2",
+       "name": "Didihat"
+      },
+      {
+       "id": "NS.UT.3.3",
+       "name": "Pithoragarh"
+      },
+      {
+       "id": "NS.UT.3.4",
+       "name": "Gangolihat"
+      },
+      {
+       "id": "NS.UT.3.5",
+       "name": "Kapkot"
+      },
+      {
+       "id": "NS.UT.3.6",
+       "name": "Bageshwar"
+      },
+      {
+       "id": "NS.UT.3.7",
+       "name": "Dwarahat"
+      },
+      {
+       "id": "NS.UT.3.8",
+       "name": "Salt"
+      },
+      {
+       "id": "NS.UT.3.9",
+       "name": "Ranikhet"
+      },
+      {
+       "id": "NS.UT.3.A",
+       "name": "Someshwar"
+      },
+      {
+       "id": "NS.UT.3.B",
+       "name": "Almora"
+      },
+      {
+       "id": "NS.UT.3.C",
+       "name": "Jageshwar"
+      },
+      {
+       "id": "NS.UT.3.D",
+       "name": "Lohaghat"
+      },
+      {
+       "id": "NS.UT.3.E",
+       "name": "Champawat"
+      },
+      {
+       "id": "NS.UT.3.F",
+       "name": "Garud"
+      },
+      {
+       "id": "NS.UT.3.10",
+       "name": "Kanda"
+      },
+      {
+       "id": "NS.UT.3.11",
+       "name": "Pati"
+      },
+      {
+       "id": "NS.UT.3.12",
+       "name": "Poornagiri"
+      },
+      {
+       "id": "NS.UT.3.13",
+       "name": "Berinag"
+      },
+      {
+       "id": "NS.UT.3.14",
+       "name": "Munsiari"
+      }
+     ]
+    },
+    {
+     "id": "NS.UT.4",
+     "name": "Nainital-Udham Singh Nagar",
+     "tehsils": [
+      {
+       "id": "NS.UT.4.1",
+       "name": "Lalkuan"
+      },
+      {
+       "id": "NS.UT.4.2",
+       "name": "Bhimtal"
+      },
+      {
+       "id": "NS.UT.4.3",
+       "name": "Nainital"
+      },
+      {
+       "id": "NS.UT.4.4",
+       "name": "Haldwani"
+      },
+      {
+       "id": "NS.UT.4.5",
+       "name": "Kaladhungi"
+      },
+      {
+       "id": "NS.UT.4.6",
+       "name": "Jaspur"
+      },
+      {
+       "id": "NS.UT.4.7",
+       "name": "Kashipur"
+      },
+      {
+       "id": "NS.UT.4.8",
+       "name": "Bajpur"
+      },
+      {
+       "id": "NS.UT.4.9",
+       "name": "Gadarpur"
+      },
+      {
+       "id": "NS.UT.4.A",
+       "name": "Rudrapur"
+      },
+      {
+       "id": "NS.UT.4.B",
+       "name": "Kichha"
+      },
+      {
+       "id": "NS.UT.4.C",
+       "name": "Sitarganj"
+      },
+      {
+       "id": "NS.UT.4.D",
+       "name": "Nanakmatta"
+      },
+      {
+       "id": "NS.UT.4.E",
+       "name": "Khatima"
+      },
+      {
+       "id": "NS.UT.4.F",
+       "name": "Betalghat"
+      },
+      {
+       "id": "NS.UT.4.10",
+       "name": "Dhari"
+      },
+      {
+       "id": "NS.UT.4.11",
+       "name": "Kosya Kutauli"
+      }
+     ]
+    },
+    {
+     "id": "NS.UT.5",
+     "name": "Haridwar",
+     "tehsils": [
+      {
+       "id": "NS.UT.5.1",
+       "name": "Dharampur"
+      },
+      {
+       "id": "NS.UT.5.2",
+       "name": "Doiwala"
+      },
+      {
+       "id": "NS.UT.5.3",
+       "name": "Rishikesh"
+      },
+      {
+       "id": "NS.UT.5.4",
+       "name": "Haridwar"
+      },
+      {
+       "id": "NS.UT.5.5",
+       "name": "BHEL Ranipur"
+      },
+      {
+       "id": "NS.UT.5.6",
+       "name": "Jwalapur"
+      },
+      {
+       "id": "NS.UT.5.7",
+       "name": "Bhagwanpur"
+      },
+      {
+       "id": "NS.UT.5.8",
+       "name": "Jhabrera"
+      },
+      {
+       "id": "NS.UT.5.9",
+       "name": "Piran Kaliyar"
+      },
+      {
+       "id": "NS.UT.5.A",
+       "name": "Roorkee"
+      },
+      {
+       "id": "NS.UT.5.B",
+       "name": "Khanpur"
+      },
+      {
+       "id": "NS.UT.5.C",
+       "name": "Manglaur"
+      },
+      {
+       "id": "NS.UT.5.D",
+       "name": "Laksar"
+      },
+      {
+       "id": "NS.UT.5.E",
+       "name": "Haridwar Rural"
+      },
+      {
+       "id": "NS.UT.5.F",
+       "name": "Hardwar"
+      }
+     ]
+    }
+   ]
+  },
+  "NS.PB": {
+   "id": "NS.PB",
+   "name": "Punjab",
+   "districts": [
+    {
+     "id": "NS.PB.1",
+     "name": "Gurdaspur",
+     "tehsils": [
+      {
+       "id": "NS.PB.1.1",
+       "name": "Sujanpur"
+      },
+      {
+       "id": "NS.PB.1.2",
+       "name": "Bhoa"
+      },
+      {
+       "id": "NS.PB.1.3",
+       "name": "Pathankot"
+      },
+      {
+       "id": "NS.PB.1.4",
+       "name": "Gurdaspur"
+      },
+      {
+       "id": "NS.PB.1.5",
+       "name": "Dina Nagar"
+      },
+      {
+       "id": "NS.PB.1.6",
+       "name": "Qadian"
+      },
+      {
+       "id": "NS.PB.1.7",
+       "name": "Batala"
+      },
+      {
+       "id": "NS.PB.1.8",
+       "name": "Fatehgarh Churian"
+      },
+      {
+       "id": "NS.PB.1.9",
+       "name": "Dera Baba Nanak"
+      },
+      {
+       "id": "NS.PB.1.A",
+       "name": "Dhar Kalan"
+      }
+     ]
+    },
+    {
+     "id": "NS.PB.2",
+     "name": "Amritsar",
+     "tehsils": [
+      {
+       "id": "NS.PB.2.1",
+       "name": "Ajnala"
+      },
+      {
+       "id": "NS.PB.2.2",
+       "name": "Raja Sansi"
+      },
+      {
+       "id": "NS.PB.2.3",
+       "name": "Majitha"
+      },
+      {
+       "id": "NS.PB.2.4",
+       "name": "Amritsar North"
+      },
+      {
+       "id": "NS.PB.2.5",
+       "name": "Amritsar West"
+      },
+      {
+       "id": "NS.PB.2.6",
+       "name": "Amritsar Central"
+      },
+      {
+       "id": "NS.PB.2.7",
+       "name": "Amritsar East"
+      },
+      {
+       "id": "NS.PB.2.8",
+       "name": "Amritsar South"
+      },
+      {
+       "id": "NS.PB.2.9",
+       "name": "Attari"
+      },
+      {
+       "id": "NS.PB.2.A",
+       "name": "Amritsar 1"
+      },
+      {
+       "id": "NS.PB.2.B",
+       "name": "Amritsar 2"
+      }
+     ]
+    },
+    {
+     "id": "NS.PB.3",
+     "name": "Khadoor Sahib",
+     "tehsils": [
+      {
+       "id": "NS.PB.3.1",
+       "name": "Jandiala"
+      },
+      {
+       "id": "NS.PB.3.2",
+       "name": "Baba Bakala"
+      },
+      {
+       "id": "NS.PB.3.3",
+       "name": "Tarn Taran"
+      },
+      {
+       "id": "NS.PB.3.4",
+       "name": "Khem Karan"
+      },
+      {
+       "id": "NS.PB.3.5",
+       "name": "Patti"
+      },
+      {
+       "id": "NS.PB.3.6",
+       "name": "Khadoor Sahib"
+      },
+      {
+       "id": "NS.PB.3.7",
+       "name": "Kapurthala"
+      },
+      {
+       "id": "NS.PB.3.8",
+       "name": "Sultanpur Lodhi"
+      },
+      {
+       "id": "NS.PB.3.9",
+       "name": "Zira"
+      }
+     ]
+    },
+    {
+     "id": "NS.PB.4",
+     "name": "Jalandhar",
+     "tehsils": [
+      {
+       "id": "NS.PB.4.1",
+       "name": "Phillaur"
+      },
+      {
+       "id": "NS.PB.4.2",
+       "name": "Nakodar"
+      },
+      {
+       "id": "NS.PB.4.3",
+       "name": "Shahkot"
+      },
+      {
+       "id": "NS.PB.4.4",
+       "name": "Kartarpur"
+      },
+      {
+       "id": "NS.PB.4.5",
+       "name": "Jalandhar West"
+      },
+      {
+       "id": "NS.PB.4.6",
+       "name": "Jalandhar Central"
+      },
+      {
+       "id": "NS.PB.4.7",
+       "name": "Jalandhar North"
+      },
+      {
+       "id": "NS.PB.4.8",
+       "name": "Jalandhar Cantt"
+      },
+      {
+       "id": "NS.PB.4.9",
+       "name": "Adampur"
+      },
+      {
+       "id": "NS.PB.4.A",
+       "name": "Jalandhar 1"
+      },
+      {
+       "id": "NS.PB.4.B",
+       "name": "Jalandhar 2"
+      }
+     ]
+    },
+    {
+     "id": "NS.PB.5",
+     "name": "Hoshiarpur",
+     "tehsils": [
+      {
+       "id": "NS.PB.5.1",
+       "name": "Sri Hargobindpur"
+      },
+      {
+       "id": "NS.PB.5.2",
+       "name": "Bholath"
+      },
+      {
+       "id": "NS.PB.5.3",
+       "name": "Phagwara"
+      },
+      {
+       "id": "NS.PB.5.4",
+       "name": "Mukerian"
+      },
+      {
+       "id": "NS.PB.5.5",
+       "name": "Dasuya"
+      },
+      {
+       "id": "NS.PB.5.6",
+       "name": "Urmar"
+      },
+      {
+       "id": "NS.PB.5.7",
+       "name": "Sham Chaurasi"
+      },
+      {
+       "id": "NS.PB.5.8",
+       "name": "Hoshiarpur"
+      },
+      {
+       "id": "NS.PB.5.9",
+       "name": "Chabbewal"
+      }
+     ]
+    },
+    {
+     "id": "NS.PB.6",
+     "name": "Anandpur Sahib",
+     "tehsils": [
+      {
+       "id": "NS.PB.6.1",
+       "name": "Garhshankar"
+      },
+      {
+       "id": "NS.PB.6.2",
+       "name": "Banga"
+      },
+      {
+       "id": "NS.PB.6.3",
+       "name": "Nawan Shahr"
+      },
+      {
+       "id": "NS.PB.6.4",
+       "name": "Balachaur"
+      },
+      {
+       "id": "NS.PB.6.5",
+       "name": "Anandpur Sahib"
+      },
+      {
+       "id": "NS.PB.6.6",
+       "name": "Rupnagar"
+      },
+      {
+       "id": "NS.PB.6.7",
+       "name": "Chamkaur Sahib"
+      },
+      {
+       "id": "NS.PB.6.8",
+       "name": "Kharar"
+      },
+      {
+       "id": "NS.PB.6.9",
+       "name": "S.A.S. Nagar"
+      },
+      {
+       "id": "NS.PB.6.A",
+       "name": "Nangal"
+      }
+     ]
+    },
+    {
+     "id": "NS.PB.7",
+     "name": "Fatehgarh Sahib",
+     "tehsils": [
+      {
+       "id": "NS.PB.7.1",
+       "name": "Bassi Pathana"
+      },
+      {
+       "id": "NS.PB.7.2",
+       "name": "Fatehgarh Sahib"
+      },
+      {
+       "id": "NS.PB.7.3",
+       "name": "Amloh"
+      },
+      {
+       "id": "NS.PB.7.4",
+       "name": "Khanna"
+      },
+      {
+       "id": "NS.PB.7.5",
+       "name": "Samrala"
+      },
+      {
+       "id": "NS.PB.7.6",
+       "name": "Sahnewal"
+      },
+      {
+       "id": "NS.PB.7.7",
+       "name": "Payal"
+      },
+      {
+       "id": "NS.PB.7.8",
+       "name": "Raikot"
+      },
+      {
+       "id": "NS.PB.7.9",
+       "name": "Amargarh"
+      },
+      {
+       "id": "NS.PB.7.A",
+       "name": "Khamanon"
+      },
+      {
+       "id": "NS.PB.7.B",
+       "name": "Ludhiana"
+      }
+     ]
+    },
+    {
+     "id": "NS.PB.8",
+     "name": "Ludhiana",
+     "tehsils": [
+      {
+       "id": "NS.PB.8.1",
+       "name": "Ludhiana East"
+      },
+      {
+       "id": "NS.PB.8.2",
+       "name": "Ludhiana South"
+      },
+      {
+       "id": "NS.PB.8.3",
+       "name": "Atam Nagar"
+      },
+      {
+       "id": "NS.PB.8.4",
+       "name": "Ludhiana Central"
+      },
+      {
+       "id": "NS.PB.8.5",
+       "name": "Ludhiana West"
+      },
+      {
+       "id": "NS.PB.8.6",
+       "name": "Ludhiana North"
+      },
+      {
+       "id": "NS.PB.8.7",
+       "name": "Gill"
+      },
+      {
+       "id": "NS.PB.8.8",
+       "name": "Dakha"
+      },
+      {
+       "id": "NS.PB.8.9",
+       "name": "Jagraon"
+      }
+     ]
+    },
+    {
+     "id": "NS.PB.9",
+     "name": "Faridkot",
+     "tehsils": [
+      {
+       "id": "NS.PB.9.1",
+       "name": "Nihal Singhwala"
+      },
+      {
+       "id": "NS.PB.9.2",
+       "name": "Bhagha Purana"
+      },
+      {
+       "id": "NS.PB.9.3",
+       "name": "Moga"
+      },
+      {
+       "id": "NS.PB.9.4",
+       "name": "Dharamkot"
+      },
+      {
+       "id": "NS.PB.9.5",
+       "name": "Gidderbaha"
+      },
+      {
+       "id": "NS.PB.9.6",
+       "name": "Faridkot"
+      },
+      {
+       "id": "NS.PB.9.7",
+       "name": "Kotkapura"
+      },
+      {
+       "id": "NS.PB.9.8",
+       "name": "Jaitu"
+      },
+      {
+       "id": "NS.PB.9.9",
+       "name": "Rampura Phul"
+      }
+     ]
+    },
+    {
+     "id": "NS.PB.A",
+     "name": "Firozpur",
+     "tehsils": [
+      {
+       "id": "NS.PB.A.1",
+       "name": "Firozpur City"
+      },
+      {
+       "id": "NS.PB.A.2",
+       "name": "Firozpur Rural"
+      },
+      {
+       "id": "NS.PB.A.3",
+       "name": "Guru Har Sahai"
+      },
+      {
+       "id": "NS.PB.A.4",
+       "name": "Jalalabad"
+      },
+      {
+       "id": "NS.PB.A.5",
+       "name": "Fazilka"
+      },
+      {
+       "id": "NS.PB.A.6",
+       "name": "Abohar"
+      },
+      {
+       "id": "NS.PB.A.7",
+       "name": "Balluana"
+      },
+      {
+       "id": "NS.PB.A.8",
+       "name": "Malout"
+      },
+      {
+       "id": "NS.PB.A.9",
+       "name": "Muktsar"
+      }
+     ]
+    },
+    {
+     "id": "NS.PB.B",
+     "name": "Bathinda",
+     "tehsils": [
+      {
+       "id": "NS.PB.B.1",
+       "name": "Lambi"
+      },
+      {
+       "id": "NS.PB.B.2",
+       "name": "Bhucho Mandi"
+      },
+      {
+       "id": "NS.PB.B.3",
+       "name": "Bathinda Urban"
+      },
+      {
+       "id": "NS.PB.B.4",
+       "name": "Bathinda Rural"
+      },
+      {
+       "id": "NS.PB.B.5",
+       "name": "Talwandi Sabo"
+      },
+      {
+       "id": "NS.PB.B.6",
+       "name": "Maur"
+      },
+      {
+       "id": "NS.PB.B.7",
+       "name": "Mansa"
+      },
+      {
+       "id": "NS.PB.B.8",
+       "name": "Sardulgarh"
+      },
+      {
+       "id": "NS.PB.B.9",
+       "name": "Budhlada"
+      }
+     ]
+    },
+    {
+     "id": "NS.PB.C",
+     "name": "Sangrur",
+     "tehsils": [
+      {
+       "id": "NS.PB.C.1",
+       "name": "Lehra"
+      },
+      {
+       "id": "NS.PB.C.2",
+       "name": "Dirba"
+      },
+      {
+       "id": "NS.PB.C.3",
+       "name": "Sunam"
+      },
+      {
+       "id": "NS.PB.C.4",
+       "name": "Bhadaur"
+      },
+      {
+       "id": "NS.PB.C.5",
+       "name": "Barnala"
+      },
+      {
+       "id": "NS.PB.C.6",
+       "name": "Mehal Kalan"
+      },
+      {
+       "id": "NS.PB.C.7",
+       "name": "Malerkotla"
+      },
+      {
+       "id": "NS.PB.C.8",
+       "name": "Dhuri"
+      },
+      {
+       "id": "NS.PB.C.9",
+       "name": "Sangrur"
+      },
+      {
+       "id": "NS.PB.C.A",
+       "name": "Moonak"
+      }
+     ]
+    },
+    {
+     "id": "NS.PB.D",
+     "name": "Patiala",
+     "tehsils": [
+      {
+       "id": "NS.PB.D.1",
+       "name": "Nabha"
+      },
+      {
+       "id": "NS.PB.D.2",
+       "name": "Patiala Rural"
+      },
+      {
+       "id": "NS.PB.D.3",
+       "name": "Rajpura"
+      },
+      {
+       "id": "NS.PB.D.4",
+       "name": "Dera Bassi"
+      },
+      {
+       "id": "NS.PB.D.5",
+       "name": "Ghanaur"
+      },
+      {
+       "id": "NS.PB.D.6",
+       "name": "Sanour"
+      },
+      {
+       "id": "NS.PB.D.7",
+       "name": "Patiala"
+      },
+      {
+       "id": "NS.PB.D.8",
+       "name": "Samana"
+      },
+      {
+       "id": "NS.PB.D.9",
+       "name": "Shutrana"
+      },
+      {
+       "id": "NS.PB.D.A",
+       "name": "Patran"
+      }
+     ]
+    }
+   ]
+  },
+  "SS.KL": {
+   "id": "SS.KL",
+   "name": "Kerala",
+   "districts": [
+    {
+     "id": "SS.KL.1",
+     "name": "Kasaragod",
+     "tehsils": [
+      {
+       "id": "SS.KL.1.1",
+       "name": "Manjeshwaram"
+      },
+      {
+       "id": "SS.KL.1.2",
+       "name": "Kasaragod"
+      },
+      {
+       "id": "SS.KL.1.3",
+       "name": "Udma"
+      },
+      {
+       "id": "SS.KL.1.4",
+       "name": "Kanhangad"
+      },
+      {
+       "id": "SS.KL.1.5",
+       "name": "Thrikaripur"
+      },
+      {
+       "id": "SS.KL.1.6",
+       "name": "Payyanur"
+      },
+      {
+       "id": "SS.KL.1.7",
+       "name": "Kalliasseri"
+      }
+     ]
+    },
+    {
+     "id": "SS.KL.2",
+     "name": "Kannur",
+     "tehsils": [
+      {
+       "id": "SS.KL.2.1",
+       "name": "Taliparamba"
+      },
+      {
+       "id": "SS.KL.2.2",
+       "name": "Irikkur"
+      },
+      {
+       "id": "SS.KL.2.3",
+       "name": "Azhikode"
+      },
+      {
+       "id": "SS.KL.2.4",
+       "name": "Kannur"
+      },
+      {
+       "id": "SS.KL.2.5",
+       "name": "Dharmadom"
+      },
+      {
+       "id": "SS.KL.2.6",
+       "name": "Mattanur"
+      },
+      {
+       "id": "SS.KL.2.7",
+       "name": "Peravoor"
+      }
+     ]
+    },
+    {
+     "id": "SS.KL.3",
+     "name": "Vadakara",
+     "tehsils": [
+      {
+       "id": "SS.KL.3.1",
+       "name": "Thalassery"
+      },
+      {
+       "id": "SS.KL.3.2",
+       "name": "Kuthuparamba"
+      },
+      {
+       "id": "SS.KL.3.3",
+       "name": "Vatakara"
+      },
+      {
+       "id": "SS.KL.3.4",
+       "name": "Kuttiady"
+      },
+      {
+       "id": "SS.KL.3.5",
+       "name": "Nadapuram"
+      },
+      {
+       "id": "SS.KL.3.6",
+       "name": "Koyilandy"
+      },
+      {
+       "id": "SS.KL.3.7",
+       "name": "Perambra"
+      }
+     ]
+    },
+    {
+     "id": "SS.KL.4",
+     "name": "Wayanad",
+     "tehsils": [
+      {
+       "id": "SS.KL.4.1",
+       "name": "Mananthavadi"
+      },
+      {
+       "id": "SS.KL.4.2",
+       "name": "Sulthan Bathery"
+      },
+      {
+       "id": "SS.KL.4.3",
+       "name": "Kalpetta"
+      },
+      {
+       "id": "SS.KL.4.4",
+       "name": "Thiruvambadi"
+      },
+      {
+       "id": "SS.KL.4.5",
+       "name": "Eranad"
+      },
+      {
+       "id": "SS.KL.4.6",
+       "name": "Nilambur"
+      },
+      {
+       "id": "SS.KL.4.7",
+       "name": "Wandoor"
+      }
+     ]
+    },
+    {
+     "id": "SS.KL.5",
+     "name": "Kozhikode",
+     "tehsils": [
+      {
+       "id": "SS.KL.5.1",
+       "name": "Balussery"
+      },
+      {
+       "id": "SS.KL.5.2",
+       "name": "Elathur"
+      },
+      {
+       "id": "SS.KL.5.3",
+       "name": "Kozhikode North"
+      },
+      {
+       "id": "SS.KL.5.4",
+       "name": "Kozhikode South"
+      },
+      {
+       "id": "SS.KL.5.5",
+       "name": "Beypore"
+      },
+      {
+       "id": "SS.KL.5.6",
+       "name": "Kunnamangalam"
+      },
+      {
+       "id": "SS.KL.5.7",
+       "name": "Koduvally"
+      }
+     ]
+    },
+    {
+     "id": "SS.KL.6",
+     "name": "Malappuram",
+     "tehsils": [
+      {
+       "id": "SS.KL.6.1",
+       "name": "Kondotty"
+      },
+      {
+       "id": "SS.KL.6.2",
+       "name": "Manjeri"
+      },
+      {
+       "id": "SS.KL.6.3",
+       "name": "Perinthalmanna"
+      },
+      {
+       "id": "SS.KL.6.4",
+       "name": "Mankada"
+      },
+      {
+       "id": "SS.KL.6.5",
+       "name": "Malappuram"
+      },
+      {
+       "id": "SS.KL.6.6",
+       "name": "Vengara"
+      },
+      {
+       "id": "SS.KL.6.7",
+       "name": "Vallikkunnu"
+      }
+     ]
+    },
+    {
+     "id": "SS.KL.7",
+     "name": "Ponnani",
+     "tehsils": [
+      {
+       "id": "SS.KL.7.1",
+       "name": "Tirurangadi"
+      },
+      {
+       "id": "SS.KL.7.2",
+       "name": "Tanur"
+      },
+      {
+       "id": "SS.KL.7.3",
+       "name": "Tirur"
+      },
+      {
+       "id": "SS.KL.7.4",
+       "name": "Kottakkal"
+      },
+      {
+       "id": "SS.KL.7.5",
+       "name": "Thavanur"
+      },
+      {
+       "id": "SS.KL.7.6",
+       "name": "Ponnani"
+      },
+      {
+       "id": "SS.KL.7.7",
+       "name": "Thrithala"
+      }
+     ]
+    },
+    {
+     "id": "SS.KL.8",
+     "name": "Palakkad",
+     "tehsils": [
+      {
+       "id": "SS.KL.8.1",
+       "name": "Pattambi"
+      },
+      {
+       "id": "SS.KL.8.2",
+       "name": "Shornur"
+      },
+      {
+       "id": "SS.KL.8.3",
+       "name": "Ottapalam"
+      },
+      {
+       "id": "SS.KL.8.4",
+       "name": "Kongad"
+      },
+      {
+       "id": "SS.KL.8.5",
+       "name": "Mannarkkad"
+      },
+      {
+       "id": "SS.KL.8.6",
+       "name": "Malampuzha"
+      },
+      {
+       "id": "SS.KL.8.7",
+       "name": "Palakkad"
+      }
+     ]
+    },
+    {
+     "id": "SS.KL.9",
+     "name": "Alathur",
+     "tehsils": [
+      {
+       "id": "SS.KL.9.1",
+       "name": "Tarur"
+      },
+      {
+       "id": "SS.KL.9.2",
+       "name": "Chittur"
+      },
+      {
+       "id": "SS.KL.9.3",
+       "name": "Nenmara"
+      },
+      {
+       "id": "SS.KL.9.4",
+       "name": "Alathur"
+      },
+      {
+       "id": "SS.KL.9.5",
+       "name": "Chelakkara"
+      },
+      {
+       "id": "SS.KL.9.6",
+       "name": "Kunnamkulam"
+      },
+      {
+       "id": "SS.KL.9.7",
+       "name": "Wadakkanchery"
+      }
+     ]
+    },
+    {
+     "id": "SS.KL.A",
+     "name": "Thrissur",
+     "tehsils": [
+      {
+       "id": "SS.KL.A.1",
+       "name": "Guruvayur"
+      },
+      {
+       "id": "SS.KL.A.2",
+       "name": "Manalur"
+      },
+      {
+       "id": "SS.KL.A.3",
+       "name": "Ollur"
+      },
+      {
+       "id": "SS.KL.A.4",
+       "name": "Thrissur"
+      },
+      {
+       "id": "SS.KL.A.5",
+       "name": "Nattika"
+      },
+      {
+       "id": "SS.KL.A.6",
+       "name": "Irinjalakuda"
+      },
+      {
+       "id": "SS.KL.A.7",
+       "name": "Puthukkad"
+      }
+     ]
+    },
+    {
+     "id": "SS.KL.B",
+     "name": "Chalakudy",
+     "tehsils": [
+      {
+       "id": "SS.KL.B.1",
+       "name": "Kaipamangalam"
+      },
+      {
+       "id": "SS.KL.B.2",
+       "name": "Chalakudy"
+      },
+      {
+       "id": "SS.KL.B.3",
+       "name": "Kodungallur"
+      },
+      {
+       "id": "SS.KL.B.4",
+       "name": "Perumbavoor"
+      },
+      {
+       "id": "SS.KL.B.5",
+       "name": "Angamaly"
+      },
+      {
+       "id": "SS.KL.B.6",
+       "name": "Aluva"
+      },
+      {
+       "id": "SS.KL.B.7",
+       "name": "Kunnathunad"
+      }
+     ]
+    },
+    {
+     "id": "SS.KL.C",
+     "name": "Ernakulam",
+     "tehsils": [
+      {
+       "id": "SS.KL.C.1",
+       "name": "Kalamassery"
+      },
+      {
+       "id": "SS.KL.C.2",
+       "name": "Paravur"
+      },
+      {
+       "id": "SS.KL.C.3",
+       "name": "Vypin"
+      },
+      {
+       "id": "SS.KL.C.4",
+       "name": "Kochi"
+      },
+      {
+       "id": "SS.KL.C.5",
+       "name": "Thrippunithura"
+      },
+      {
+       "id": "SS.KL.C.6",
+       "name": "Ernakulam"
+      },
+      {
+       "id": "SS.KL.C.7",
+       "name": "Thrikkakara"
+      }
+     ]
+    },
+    {
+     "id": "SS.KL.D",
+     "name": "Kottayam",
+     "tehsils": [
+      {
+       "id": "SS.KL.D.1",
+       "name": "Piravom"
+      },
+      {
+       "id": "SS.KL.D.2",
+       "name": "Pala"
+      },
+      {
+       "id": "SS.KL.D.3",
+       "name": "Kaduthuruthy"
+      },
+      {
+       "id": "SS.KL.D.4",
+       "name": "Vaikom"
+      },
+      {
+       "id": "SS.KL.D.5",
+       "name": "Ettumanoor"
+      },
+      {
+       "id": "SS.KL.D.6",
+       "name": "Kottayam"
+      },
+      {
+       "id": "SS.KL.D.7",
+       "name": "Puthuppally"
+      }
+     ]
+    },
+    {
+     "id": "SS.KL.E",
+     "name": "Idukki",
+     "tehsils": [
+      {
+       "id": "SS.KL.E.1",
+       "name": "Muvattupuzha"
+      },
+      {
+       "id": "SS.KL.E.2",
+       "name": "Kothamangalam"
+      },
+      {
+       "id": "SS.KL.E.3",
+       "name": "Devikulam"
+      },
+      {
+       "id": "SS.KL.E.4",
+       "name": "Udumbanchola"
+      },
+      {
+       "id": "SS.KL.E.5",
+       "name": "Thodupuzha"
+      },
+      {
+       "id": "SS.KL.E.6",
+       "name": "Idukki"
+      },
+      {
+       "id": "SS.KL.E.7",
+       "name": "Peerumade"
+      }
+     ]
+    },
+    {
+     "id": "SS.KL.F",
+     "name": "Mavelikara",
+     "tehsils": [
+      {
+       "id": "SS.KL.F.1",
+       "name": "Changanassery"
+      },
+      {
+       "id": "SS.KL.F.2",
+       "name": "Kuttanad"
+      },
+      {
+       "id": "SS.KL.F.3",
+       "name": "Mavelikara"
+      },
+      {
+       "id": "SS.KL.F.4",
+       "name": "Chengannur"
+      },
+      {
+       "id": "SS.KL.F.5",
+       "name": "Kunnathur"
+      },
+      {
+       "id": "SS.KL.F.6",
+       "name": "Kottarakkara"
+      },
+      {
+       "id": "SS.KL.F.7",
+       "name": "Pathanapuram"
+      }
+     ]
+    },
+    {
+     "id": "SS.KL.10",
+     "name": "Pathanamthitta",
+     "tehsils": [
+      {
+       "id": "SS.KL.10.1",
+       "name": "Kanjirappally"
+      },
+      {
+       "id": "SS.KL.10.2",
+       "name": "Poonjar"
+      },
+      {
+       "id": "SS.KL.10.3",
+       "name": "Thiruvalla"
+      },
+      {
+       "id": "SS.KL.10.4",
+       "name": "Ranni"
+      },
+      {
+       "id": "SS.KL.10.5",
+       "name": "Aranmula"
+      },
+      {
+       "id": "SS.KL.10.6",
+       "name": "Konni"
+      },
+      {
+       "id": "SS.KL.10.7",
+       "name": "Adoor"
+      },
+      {
+       "id": "SS.KL.10.8",
+       "name": "Mallappally"
+      }
+     ]
+    },
+    {
+     "id": "SS.KL.11",
+     "name": "Alappuzha",
+     "tehsils": [
+      {
+       "id": "SS.KL.11.1",
+       "name": "Aroor"
+      },
+      {
+       "id": "SS.KL.11.2",
+       "name": "Cherthala"
+      },
+      {
+       "id": "SS.KL.11.3",
+       "name": "Alappuzha"
+      },
+      {
+       "id": "SS.KL.11.4",
+       "name": "Ambalappuzha"
+      },
+      {
+       "id": "SS.KL.11.5",
+       "name": "Haripad"
+      },
+      {
+       "id": "SS.KL.11.6",
+       "name": "Kayamkulam"
+      },
+      {
+       "id": "SS.KL.11.7",
+       "name": "Karunagapally"
+      }
+     ]
+    },
+    {
+     "id": "SS.KL.12",
+     "name": "Kollam",
+     "tehsils": [
+      {
+       "id": "SS.KL.12.1",
+       "name": "Chavara"
+      },
+      {
+       "id": "SS.KL.12.2",
+       "name": "Punalur"
+      },
+      {
+       "id": "SS.KL.12.3",
+       "name": "Chadayamangalam"
+      },
+      {
+       "id": "SS.KL.12.4",
+       "name": "Kundara"
+      },
+      {
+       "id": "SS.KL.12.5",
+       "name": "Kollam"
+      },
+      {
+       "id": "SS.KL.12.6",
+       "name": "Eravipuram"
+      },
+      {
+       "id": "SS.KL.12.7",
+       "name": "Chathannoor"
+      }
+     ]
+    },
+    {
+     "id": "SS.KL.13",
+     "name": "Attingal",
+     "tehsils": [
+      {
+       "id": "SS.KL.13.1",
+       "name": "Varkala"
+      },
+      {
+       "id": "SS.KL.13.2",
+       "name": "Attingal"
+      },
+      {
+       "id": "SS.KL.13.3",
+       "name": "Chirayinkeezhu"
+      },
+      {
+       "id": "SS.KL.13.4",
+       "name": "Nedumangad"
+      },
+      {
+       "id": "SS.KL.13.5",
+       "name": "Vamanapuram"
+      },
+      {
+       "id": "SS.KL.13.6",
+       "name": "Aruvikkara"
+      },
+      {
+       "id": "SS.KL.13.7",
+       "name": "Kattakkada"
+      }
+     ]
+    },
+    {
+     "id": "SS.KL.14",
+     "name": "Thiruvananthapuram",
+     "tehsils": [
+      {
+       "id": "SS.KL.14.1",
+       "name": "Kazhakkoottam"
+      },
+      {
+       "id": "SS.KL.14.2",
+       "name": "Vattiyoorkavu"
+      },
+      {
+       "id": "SS.KL.14.3",
+       "name": "Thiruvananthapuram"
+      },
+      {
+       "id": "SS.KL.14.4",
+       "name": "Nemom"
+      },
+      {
+       "id": "SS.KL.14.5",
+       "name": "Parassala"
+      },
+      {
+       "id": "SS.KL.14.6",
+       "name": "Kovalam"
+      },
+      {
+       "id": "SS.KL.14.7",
+       "name": "Neyyattinkara"
+      }
+     ]
+    }
+   ]
+  },
+  "CS.TR": {
+   "id": "CS.TR",
+   "name": "Tripura",
+   "districts": [
+    {
+     "id": "CS.TR.1",
+     "name": "Tripura West",
+     "tehsils": [
+      {
+       "id": "CS.TR.1.1",
+       "name": "Simna"
+      },
+      {
+       "id": "CS.TR.1.2",
+       "name": "Mohanpur"
+      },
+      {
+       "id": "CS.TR.1.3",
+       "name": "Bamutia"
+      },
+      {
+       "id": "CS.TR.1.4",
+       "name": "Barjala"
+      },
+      {
+       "id": "CS.TR.1.5",
+       "name": "Khayerpur"
+      },
+      {
+       "id": "CS.TR.1.6",
+       "name": "Agartala"
+      },
+      {
+       "id": "CS.TR.1.7",
+       "name": "Ramnagar"
+      },
+      {
+       "id": "CS.TR.1.8",
+       "name": "Town Bordowali"
+      },
+      {
+       "id": "CS.TR.1.9",
+       "name": "Banamalipur"
+      },
+      {
+       "id": "CS.TR.1.A",
+       "name": "Majlishpur"
+      },
+      {
+       "id": "CS.TR.1.B",
+       "name": "Mandaibazar"
+      },
+      {
+       "id": "CS.TR.1.C",
+       "name": "Takarjala"
+      },
+      {
+       "id": "CS.TR.1.D",
+       "name": "Pratapgarh"
+      },
+      {
+       "id": "CS.TR.1.E",
+       "name": "Badharghat"
+      },
+      {
+       "id": "CS.TR.1.F",
+       "name": "Kamalasagar"
+      },
+      {
+       "id": "CS.TR.1.10",
+       "name": "Bishalgarh"
+      },
+      {
+       "id": "CS.TR.1.11",
+       "name": "Golaghati"
+      },
+      {
+       "id": "CS.TR.1.12",
+       "name": "Suryamaninagar"
+      },
+      {
+       "id": "CS.TR.1.13",
+       "name": "Charilam"
+      },
+      {
+       "id": "CS.TR.1.14",
+       "name": "Boxanagar"
+      },
+      {
+       "id": "CS.TR.1.15",
+       "name": "Nalchar"
+      },
+      {
+       "id": "CS.TR.1.16",
+       "name": "Sonamura"
+      },
+      {
+       "id": "CS.TR.1.17",
+       "name": "Dhanpur"
+      },
+      {
+       "id": "CS.TR.1.18",
+       "name": "Bagma"
+      },
+      {
+       "id": "CS.TR.1.19",
+       "name": "Radhakishorpur"
+      },
+      {
+       "id": "CS.TR.1.1A",
+       "name": "Matarbari"
+      },
+      {
+       "id": "CS.TR.1.1B",
+       "name": "Kakraban-Salgarh"
+      },
+      {
+       "id": "CS.TR.1.1C",
+       "name": "Rajnagar"
+      },
+      {
+       "id": "CS.TR.1.1D",
+       "name": "Belonia"
+      },
+      {
+       "id": "CS.TR.1.1E",
+       "name": "Santirbazar"
+      },
+      {
+       "id": "CS.TR.1.1F",
+       "name": "Bokafa"
+      },
+      {
+       "id": "CS.TR.1.20",
+       "name": "Killa"
+      },
+      {
+       "id": "CS.TR.1.21",
+       "name": "Ompi"
+      },
+      {
+       "id": "CS.TR.1.22",
+       "name": "Rupaichhari"
+      },
+      {
+       "id": "CS.TR.1.23",
+       "name": "Satchand"
+      },
+      {
+       "id": "CS.TR.1.24",
+       "name": "Dukli"
+      },
+      {
+       "id": "CS.TR.1.25",
+       "name": "Hezamara"
+      },
+      {
+       "id": "CS.TR.1.26",
+       "name": "Jirania"
+      },
+      {
+       "id": "CS.TR.1.27",
+       "name": "Kalyanpur"
+      },
+      {
+       "id": "CS.TR.1.28",
+       "name": "Kathalia"
+      },
+      {
+       "id": "CS.TR.1.29",
+       "name": "Mandai"
+      },
+      {
+       "id": "CS.TR.1.2A",
+       "name": "Melaghar"
+      },
+      {
+       "id": "CS.TR.1.2B",
+       "name": "Mungiakumi"
+      },
+      {
+       "id": "CS.TR.1.2C",
+       "name": "Padmabil"
+      },
+      {
+       "id": "CS.TR.1.2D",
+       "name": "Tulashikhar"
+      }
+     ]
+    },
+    {
+     "id": "CS.TR.2",
+     "name": "Tripura East",
+     "tehsils": [
+      {
+       "id": "CS.TR.2.1",
+       "name": "Ramchandraghat"
+      },
+      {
+       "id": "CS.TR.2.2",
+       "name": "Khowai"
+      },
+      {
+       "id": "CS.TR.2.3",
+       "name": "Asharambari"
+      },
+      {
+       "id": "CS.TR.2.4",
+       "name": "Kalyanpur-Pramodenagar"
+      },
+      {
+       "id": "CS.TR.2.5",
+       "name": "Teliamura"
+      },
+      {
+       "id": "CS.TR.2.6",
+       "name": "Krishnapur"
+      },
+      {
+       "id": "CS.TR.2.7",
+       "name": "Hrishyamukh"
+      },
+      {
+       "id": "CS.TR.2.8",
+       "name": "Jolaibari"
+      },
+      {
+       "id": "CS.TR.2.9",
+       "name": "Manu"
+      },
+      {
+       "id": "CS.TR.2.A",
+       "name": "Sabroom"
+      },
+      {
+       "id": "CS.TR.2.B",
+       "name": "Ampinagar"
+      },
+      {
+       "id": "CS.TR.2.C",
+       "name": "Amarpur"
+      },
+      {
+       "id": "CS.TR.2.D",
+       "name": "Karbook"
+      },
+      {
+       "id": "CS.TR.2.E",
+       "name": "Raima Valley"
+      },
+      {
+       "id": "CS.TR.2.F",
+       "name": "Kamalpur"
+      },
+      {
+       "id": "CS.TR.2.10",
+       "name": "Surma"
+      },
+      {
+       "id": "CS.TR.2.11",
+       "name": "Ambassa"
+      },
+      {
+       "id": "CS.TR.2.12",
+       "name": "Karamchera"
+      },
+      {
+       "id": "CS.TR.2.13",
+       "name": "Chawamanu"
+      },
+      {
+       "id": "CS.TR.2.14",
+       "name": "Pabiachhara"
+      },
+      {
+       "id": "CS.TR.2.15",
+       "name": "Fatikroy"
+      },
+      {
+       "id": "CS.TR.2.16",
+       "name": "Chandipur"
+      },
+      {
+       "id": "CS.TR.2.17",
+       "name": "Kailashahar"
+      },
+      {
+       "id": "CS.TR.2.18",
+       "name": "Kadamtala-Kurti"
+      },
+      {
+       "id": "CS.TR.2.19",
+       "name": "Bagbassa"
+      },
+      {
+       "id": "CS.TR.2.1A",
+       "name": "Dharmanagar"
+      },
+      {
+       "id": "CS.TR.2.1B",
+       "name": "Jubarajnagar"
+      },
+      {
+       "id": "CS.TR.2.1C",
+       "name": "Panisagar"
+      },
+      {
+       "id": "CS.TR.2.1D",
+       "name": "Pencharthal"
+      },
+      {
+       "id": "CS.TR.2.1E",
+       "name": "Kanchanpur"
+      },
+      {
+       "id": "CS.TR.2.1F",
+       "name": "Chhamanu"
+      },
+      {
+       "id": "CS.TR.2.20",
+       "name": "Dumburnagar"
+      },
+      {
+       "id": "CS.TR.2.21",
+       "name": "Salema"
+      },
+      {
+       "id": "CS.TR.2.22",
+       "name": "Damchhara"
+      },
+      {
+       "id": "CS.TR.2.23",
+       "name": "Dasda"
+      },
+      {
+       "id": "CS.TR.2.24",
+       "name": "Gournagar"
+      },
+      {
+       "id": "CS.TR.2.25",
+       "name": "Jampuii hills"
+      },
+      {
+       "id": "CS.TR.2.26",
+       "name": "Kumarghat"
+      }
+     ]
+    }
+   ]
+  },
+  "CS.MI": {
+   "id": "CS.MI",
+   "name": "Mizoram",
+   "districts": [
+    {
+     "id": "CS.MI.1",
+     "name": "Mizoram",
+     "tehsils": [
+      {
+       "id": "CS.MI.1.1",
+       "name": "Hachhek"
+      },
+      {
+       "id": "CS.MI.1.2",
+       "name": "Dampa"
+      },
+      {
+       "id": "CS.MI.1.3",
+       "name": "Mamit"
+      },
+      {
+       "id": "CS.MI.1.4",
+       "name": "Tuirial"
+      },
+      {
+       "id": "CS.MI.1.5",
+       "name": "Kolasib"
+      },
+      {
+       "id": "CS.MI.1.6",
+       "name": "Serlui"
+      },
+      {
+       "id": "CS.MI.1.7",
+       "name": "Tuivawl"
+      },
+      {
+       "id": "CS.MI.1.8",
+       "name": "Chalfilh"
+      },
+      {
+       "id": "CS.MI.1.9",
+       "name": "Tawi"
+      },
+      {
+       "id": "CS.MI.1.A",
+       "name": "Aizawl North 1"
+      },
+      {
+       "id": "CS.MI.1.B",
+       "name": "Aizawl North 2"
+      },
+      {
+       "id": "CS.MI.1.C",
+       "name": "Aizawl North 3"
+      },
+      {
+       "id": "CS.MI.1.D",
+       "name": "Aizawl East 1"
+      },
+      {
+       "id": "CS.MI.1.E",
+       "name": "Aizawl East 2"
+      },
+      {
+       "id": "CS.MI.1.F",
+       "name": "Aizawl West 1"
+      },
+      {
+       "id": "CS.MI.1.10",
+       "name": "Aizawl West 2"
+      },
+      {
+       "id": "CS.MI.1.11",
+       "name": "Aizawl West 3"
+      },
+      {
+       "id": "CS.MI.1.12",
+       "name": "Aizawl South 1"
+      },
+      {
+       "id": "CS.MI.1.13",
+       "name": "Aizawl South 2"
+      },
+      {
+       "id": "CS.MI.1.14",
+       "name": "Aizawl South 3"
+      },
+      {
+       "id": "CS.MI.1.15",
+       "name": "Lengteng"
+      },
+      {
+       "id": "CS.MI.1.16",
+       "name": "Tuichang"
+      },
+      {
+       "id": "CS.MI.1.17",
+       "name": "Champhai North"
+      },
+      {
+       "id": "CS.MI.1.18",
+       "name": "Champhai South"
+      },
+      {
+       "id": "CS.MI.1.19",
+       "name": "East Tuipui"
+      },
+      {
+       "id": "CS.MI.1.1A",
+       "name": "Serchhip"
+      },
+      {
+       "id": "CS.MI.1.1B",
+       "name": "Tuikum"
+      },
+      {
+       "id": "CS.MI.1.1C",
+       "name": "Hrangturzo"
+      },
+      {
+       "id": "CS.MI.1.1D",
+       "name": "South Tuipui"
+      },
+      {
+       "id": "CS.MI.1.1E",
+       "name": "Lunglei North"
+      },
+      {
+       "id": "CS.MI.1.1F",
+       "name": "Lunglei East"
+      },
+      {
+       "id": "CS.MI.1.20",
+       "name": "Lunglei West"
+      },
+      {
+       "id": "CS.MI.1.21",
+       "name": "Lunglei South"
+      },
+      {
+       "id": "CS.MI.1.22",
+       "name": "Thorang"
+      },
+      {
+       "id": "CS.MI.1.23",
+       "name": "West Tuipui"
+      },
+      {
+       "id": "CS.MI.1.24",
+       "name": "Tuichawng"
+      },
+      {
+       "id": "CS.MI.1.25",
+       "name": "Lawngtlai West"
+      },
+      {
+       "id": "CS.MI.1.26",
+       "name": "Lawngtlai East"
+      },
+      {
+       "id": "CS.MI.1.27",
+       "name": "Saiha"
+      },
+      {
+       "id": "CS.MI.1.28",
+       "name": "Palak"
+      },
+      {
+       "id": "CS.MI.1.29",
+       "name": "Aibawk"
+      },
+      {
+       "id": "CS.MI.1.2A",
+       "name": "Phullen"
+      },
+      {
+       "id": "CS.MI.1.2B",
+       "name": "Thingsulthliah"
+      },
+      {
+       "id": "CS.MI.1.2C",
+       "name": "Tlangnuam"
+      },
+      {
+       "id": "CS.MI.1.2D",
+       "name": "Champhai"
+      },
+      {
+       "id": "CS.MI.1.2E",
+       "name": "Bilkhawthlir"
+      },
+      {
+       "id": "CS.MI.1.2F",
+       "name": "Tlangnuam"
+      },
+      {
+       "id": "CS.MI.1.30",
+       "name": "Lawngtlai"
+      },
+      {
+       "id": "CS.MI.1.31",
+       "name": "Lunglei"
+      },
+      {
+       "id": "CS.MI.1.32",
+       "name": "Reiek"
+      },
+      {
+       "id": "CS.MI.1.33",
+       "name": "Thingsulthliah"
+      }
+     ]
+    }
+   ]
+  },
+  "CS.ME": {
+   "id": "CS.ME",
+   "name": "Meghalaya",
+   "districts": [
+    {
+     "id": "CS.ME.1",
+     "name": "Shillong",
+     "tehsils": [
+      {
+       "id": "CS.ME.1.1",
+       "name": "Nartiang"
+      },
+      {
+       "id": "CS.ME.1.2",
+       "name": "Jowai"
+      },
+      {
+       "id": "CS.ME.1.3",
+       "name": "Raliang"
+      },
+      {
+       "id": "CS.ME.1.4",
+       "name": "Mowkaiaw"
+      },
+      {
+       "id": "CS.ME.1.5",
+       "name": "Sutnga Saipung"
+      },
+      {
+       "id": "CS.ME.1.6",
+       "name": "Khliehriat"
+      },
+      {
+       "id": "CS.ME.1.7",
+       "name": "Amlarem"
+      },
+      {
+       "id": "CS.ME.1.8",
+       "name": "Mawhati"
+      },
+      {
+       "id": "CS.ME.1.9",
+       "name": "Nongpoh"
+      },
+      {
+       "id": "CS.ME.1.A",
+       "name": "Jirang"
+      },
+      {
+       "id": "CS.ME.1.B",
+       "name": "Umsning"
+      },
+      {
+       "id": "CS.ME.1.C",
+       "name": "Umroi"
+      },
+      {
+       "id": "CS.ME.1.D",
+       "name": "Mawrengkneng"
+      },
+      {
+       "id": "CS.ME.1.E",
+       "name": "Pynthorumkhrah"
+      },
+      {
+       "id": "CS.ME.1.F",
+       "name": "Mawlai"
+      },
+      {
+       "id": "CS.ME.1.10",
+       "name": "East Shillong"
+      },
+      {
+       "id": "CS.ME.1.11",
+       "name": "North Shillong"
+      },
+      {
+       "id": "CS.ME.1.12",
+       "name": "West Shillong"
+      },
+      {
+       "id": "CS.ME.1.13",
+       "name": "South Shillong"
+      },
+      {
+       "id": "CS.ME.1.14",
+       "name": "Mylliem"
+      },
+      {
+       "id": "CS.ME.1.15",
+       "name": "Nongthymmai"
+      },
+      {
+       "id": "CS.ME.1.16",
+       "name": "Nongkrem"
+      },
+      {
+       "id": "CS.ME.1.17",
+       "name": "Sohiong"
+      },
+      {
+       "id": "CS.ME.1.18",
+       "name": "Mawphlang"
+      },
+      {
+       "id": "CS.ME.1.19",
+       "name": "Mawsynram"
+      },
+      {
+       "id": "CS.ME.1.1A",
+       "name": "Shella"
+      },
+      {
+       "id": "CS.ME.1.1B",
+       "name": "Pynursla"
+      },
+      {
+       "id": "CS.ME.1.1C",
+       "name": "Sohra"
+      },
+      {
+       "id": "CS.ME.1.1D",
+       "name": "Mawkynrew"
+      },
+      {
+       "id": "CS.ME.1.1E",
+       "name": "Mairang"
+      },
+      {
+       "id": "CS.ME.1.1F",
+       "name": "Mawthadraishan"
+      },
+      {
+       "id": "CS.ME.1.20",
+       "name": "Nongstoin"
+      },
+      {
+       "id": "CS.ME.1.21",
+       "name": "Rambrai-Jyrngam"
+      },
+      {
+       "id": "CS.ME.1.22",
+       "name": "Mawshynrut"
+      },
+      {
+       "id": "CS.ME.1.23",
+       "name": "Ranikor"
+      },
+      {
+       "id": "CS.ME.1.24",
+       "name": "Mawkyrwat"
+      },
+      {
+       "id": "CS.ME.1.25",
+       "name": "Khatarshnong Laitkroh"
+      },
+      {
+       "id": "CS.ME.1.26",
+       "name": "Saipung"
+      },
+      {
+       "id": "CS.ME.1.27",
+       "name": "Umling"
+      }
+     ]
+    },
+    {
+     "id": "CS.ME.2",
+     "name": "Tura",
+     "tehsils": [
+      {
+       "id": "CS.ME.2.1",
+       "name": "Kharkutta"
+      },
+      {
+       "id": "CS.ME.2.2",
+       "name": "Mendipathar"
+      },
+      {
+       "id": "CS.ME.2.3",
+       "name": "Resubelpara"
+      },
+      {
+       "id": "CS.ME.2.4",
+       "name": "Bajengdoba"
+      },
+      {
+       "id": "CS.ME.2.5",
+       "name": "Songsak"
+      },
+      {
+       "id": "CS.ME.2.6",
+       "name": "Rongjeng"
+      },
+      {
+       "id": "CS.ME.2.7",
+       "name": "Williamnagar"
+      },
+      {
+       "id": "CS.ME.2.8",
+       "name": "Raksamgre"
+      },
+      {
+       "id": "CS.ME.2.9",
+       "name": "Tikrikilla"
+      },
+      {
+       "id": "CS.ME.2.A",
+       "name": "Phulbari"
+      },
+      {
+       "id": "CS.ME.2.B",
+       "name": "Rajabala"
+      },
+      {
+       "id": "CS.ME.2.C",
+       "name": "Selsella"
+      },
+      {
+       "id": "CS.ME.2.D",
+       "name": "Dadenggre"
+      },
+      {
+       "id": "CS.ME.2.E",
+       "name": "North Tura"
+      },
+      {
+       "id": "CS.ME.2.F",
+       "name": "South Tura"
+      },
+      {
+       "id": "CS.ME.2.10",
+       "name": "Rangsakona"
+      },
+      {
+       "id": "CS.ME.2.11",
+       "name": "Ampati"
+      },
+      {
+       "id": "CS.ME.2.12",
+       "name": "Mahendraganj"
+      },
+      {
+       "id": "CS.ME.2.13",
+       "name": "Salmanpara"
+      },
+      {
+       "id": "CS.ME.2.14",
+       "name": "Gambegre"
+      },
+      {
+       "id": "CS.ME.2.15",
+       "name": "Dalu"
+      },
+      {
+       "id": "CS.ME.2.16",
+       "name": "Rongara Siju"
+      },
+      {
+       "id": "CS.ME.2.17",
+       "name": "Chokpot"
+      },
+      {
+       "id": "CS.ME.2.18",
+       "name": "Baghmara"
+      },
+      {
+       "id": "CS.ME.2.19",
+       "name": "Dambo Rongjeng"
+      },
+      {
+       "id": "CS.ME.2.1A",
+       "name": "Samanda"
+      },
+      {
+       "id": "CS.ME.2.1B",
+       "name": "Gasuapara"
+      },
+      {
+       "id": "CS.ME.2.1C",
+       "name": "Betasing"
+      },
+      {
+       "id": "CS.ME.2.1D",
+       "name": "Zikzak"
+      }
+     ]
+    }
+   ]
+  },
+  "CS.MN": {
+   "id": "CS.MN",
+   "name": "Manipur",
+   "districts": [
+    {
+     "id": "CS.MN.1",
+     "name": "Inner Manipur",
+     "tehsils": [
+      {
+       "id": "CS.MN.1.1",
+       "name": "Khundrakpam"
+      },
+      {
+       "id": "CS.MN.1.2",
+       "name": "Heingang"
+      },
+      {
+       "id": "CS.MN.1.3",
+       "name": "Khurai"
+      },
+      {
+       "id": "CS.MN.1.4",
+       "name": "Kshetrigao"
+      },
+      {
+       "id": "CS.MN.1.5",
+       "name": "Thongju"
+      },
+      {
+       "id": "CS.MN.1.6",
+       "name": "Keirao"
+      },
+      {
+       "id": "CS.MN.1.7",
+       "name": "Andro"
+      },
+      {
+       "id": "CS.MN.1.8",
+       "name": "Lamlai"
+      },
+      {
+       "id": "CS.MN.1.9",
+       "name": "Thangmeiband"
+      },
+      {
+       "id": "CS.MN.1.A",
+       "name": "Uripok"
+      },
+      {
+       "id": "CS.MN.1.B",
+       "name": "Sagolband"
+      },
+      {
+       "id": "CS.MN.1.C",
+       "name": "Keishamthong"
+      },
+      {
+       "id": "CS.MN.1.D",
+       "name": "Singjamei"
+      },
+      {
+       "id": "CS.MN.1.E",
+       "name": "Yaiskul"
+      },
+      {
+       "id": "CS.MN.1.F",
+       "name": "Wangkhei"
+      },
+      {
+       "id": "CS.MN.1.10",
+       "name": "Sekmai"
+      },
+      {
+       "id": "CS.MN.1.11",
+       "name": "Lamsang"
+      },
+      {
+       "id": "CS.MN.1.12",
+       "name": "Konthoujam"
+      },
+      {
+       "id": "CS.MN.1.13",
+       "name": "Patsoi"
+      },
+      {
+       "id": "CS.MN.1.14",
+       "name": "Langthabal"
+      },
+      {
+       "id": "CS.MN.1.15",
+       "name": "Naoriya Pakhanglakpa"
+      },
+      {
+       "id": "CS.MN.1.16",
+       "name": "Wangoi"
+      },
+      {
+       "id": "CS.MN.1.17",
+       "name": "Mayang Imphal"
+      },
+      {
+       "id": "CS.MN.1.18",
+       "name": "Nambol"
+      },
+      {
+       "id": "CS.MN.1.19",
+       "name": "Oinam"
+      },
+      {
+       "id": "CS.MN.1.1A",
+       "name": "Bishnupur"
+      },
+      {
+       "id": "CS.MN.1.1B",
+       "name": "Moirang"
+      },
+      {
+       "id": "CS.MN.1.1C",
+       "name": "Thanga"
+      },
+      {
+       "id": "CS.MN.1.1D",
+       "name": "Kumbi"
+      },
+      {
+       "id": "CS.MN.1.1E",
+       "name": "Lilong"
+      },
+      {
+       "id": "CS.MN.1.1F",
+       "name": "Thoubal"
+      },
+      {
+       "id": "CS.MN.1.20",
+       "name": "Wangkhem"
+      },
+      {
+       "id": "CS.MN.1.21",
+       "name": "Heirok"
+      },
+      {
+       "id": "CS.MN.1.22",
+       "name": "Wangjing Tentha"
+      },
+      {
+       "id": "CS.MN.1.23",
+       "name": "Khangabok"
+      },
+      {
+       "id": "CS.MN.1.24",
+       "name": "Wabgai"
+      },
+      {
+       "id": "CS.MN.1.25",
+       "name": "Kakching"
+      },
+      {
+       "id": "CS.MN.1.26",
+       "name": "Hiyanglam"
+      },
+      {
+       "id": "CS.MN.1.27",
+       "name": "Sugnu"
+      },
+      {
+       "id": "CS.MN.1.28",
+       "name": "Jiribam"
+      },
+      {
+       "id": "CS.MN.1.29",
+       "name": "Keirao Bitra"
+      },
+      {
+       "id": "CS.MN.1.2A",
+       "name": "Porompat"
+      },
+      {
+       "id": "CS.MN.1.2B",
+       "name": "Sawombung"
+      },
+      {
+       "id": "CS.MN.1.2C",
+       "name": "Lamphelpat"
+      },
+      {
+       "id": "CS.MN.1.2D",
+       "name": "Lamshang"
+      }
+     ]
+    },
+    {
+     "id": "CS.MN.2",
+     "name": "Outer Manipur",
+     "tehsils": [
+      {
+       "id": "CS.MN.2.1",
+       "name": "Chandel"
+      },
+      {
+       "id": "CS.MN.2.2",
+       "name": "Tengnoupal"
+      },
+      {
+       "id": "CS.MN.2.3",
+       "name": "Phungyar"
+      },
+      {
+       "id": "CS.MN.2.4",
+       "name": "Ukhrul"
+      },
+      {
+       "id": "CS.MN.2.5",
+       "name": "Chingai"
+      },
+      {
+       "id": "CS.MN.2.6",
+       "name": "Saikul"
+      },
+      {
+       "id": "CS.MN.2.7",
+       "name": "Karong"
+      },
+      {
+       "id": "CS.MN.2.8",
+       "name": "Mao"
+      },
+      {
+       "id": "CS.MN.2.9",
+       "name": "Tadubi"
+      },
+      {
+       "id": "CS.MN.2.A",
+       "name": "Kangpokpi"
+      },
+      {
+       "id": "CS.MN.2.B",
+       "name": "Saitu"
+      },
+      {
+       "id": "CS.MN.2.C",
+       "name": "Tamei"
+      },
+      {
+       "id": "CS.MN.2.D",
+       "name": "Tamenglong"
+      },
+      {
+       "id": "CS.MN.2.E",
+       "name": "Nungba"
+      },
+      {
+       "id": "CS.MN.2.F",
+       "name": "Tipaimukh"
+      },
+      {
+       "id": "CS.MN.2.10",
+       "name": "Thanlon"
+      },
+      {
+       "id": "CS.MN.2.11",
+       "name": "Henglep"
+      },
+      {
+       "id": "CS.MN.2.12",
+       "name": "Churachandpur"
+      },
+      {
+       "id": "CS.MN.2.13",
+       "name": "Saikot"
+      },
+      {
+       "id": "CS.MN.2.14",
+       "name": "Singhat"
+      },
+      {
+       "id": "CS.MN.2.15",
+       "name": "Chakpikarong"
+      },
+      {
+       "id": "CS.MN.2.16",
+       "name": "Machi"
+      },
+      {
+       "id": "CS.MN.2.17",
+       "name": "Churachandpur North"
+      },
+      {
+       "id": "CS.MN.2.18",
+       "name": "Singngat"
+      },
+      {
+       "id": "CS.MN.2.19",
+       "name": "Mao Maram"
+      },
+      {
+       "id": "CS.MN.2.1A",
+       "name": "Paomata"
+      },
+      {
+       "id": "CS.MN.2.1B",
+       "name": "Purul"
+      },
+      {
+       "id": "CS.MN.2.1C",
+       "name": "Sadar Hills East"
+      },
+      {
+       "id": "CS.MN.2.1D",
+       "name": "Sadar Hills West"
+      },
+      {
+       "id": "CS.MN.2.1E",
+       "name": "Saitu Gamphazol"
+      },
+      {
+       "id": "CS.MN.2.1F",
+       "name": "Tamenglong North"
+      },
+      {
+       "id": "CS.MN.2.20",
+       "name": "Tamenglong West"
+      },
+      {
+       "id": "CS.MN.2.21",
+       "name": "Kamjong Chassad"
+      },
+      {
+       "id": "CS.MN.2.22",
+       "name": "Phungyar Phaisat"
+      },
+      {
+       "id": "CS.MN.2.23",
+       "name": "Ukhrul North"
+      },
+      {
+       "id": "CS.MN.2.24",
+       "name": "Ukhrul South"
+      },
+      {
+       "id": "CS.MN.2.25",
+       "name": "Ukhrul Central"
+      }
+     ]
+    }
+   ]
+  },
+  "CS.NL": {
+   "id": "CS.NL",
+   "name": "Nagaland",
+   "districts": [
+    {
+     "id": "CS.NL.1",
+     "name": "Nagaland",
+     "tehsils": [
+      {
+       "id": "CS.NL.1.1",
+       "name": "Dimapur I"
+      },
+      {
+       "id": "CS.NL.1.2",
+       "name": "Dimapur II"
+      },
+      {
+       "id": "CS.NL.1.3",
+       "name": "Dimapur III"
+      },
+      {
+       "id": "CS.NL.1.4",
+       "name": "Ghaspani I"
+      },
+      {
+       "id": "CS.NL.1.5",
+       "name": "Ghaspani II"
+      },
+      {
+       "id": "CS.NL.1.6",
+       "name": "Tening"
+      },
+      {
+       "id": "CS.NL.1.7",
+       "name": "Peren"
+      },
+      {
+       "id": "CS.NL.1.8",
+       "name": "Western Angami"
+      },
+      {
+       "id": "CS.NL.1.9",
+       "name": "Kohima Town"
+      },
+      {
+       "id": "CS.NL.1.A",
+       "name": "Northern Angami I"
+      },
+      {
+       "id": "CS.NL.1.B",
+       "name": "Northern Angami II"
+      },
+      {
+       "id": "CS.NL.1.C",
+       "name": "Tseminyu"
+      },
+      {
+       "id": "CS.NL.1.D",
+       "name": "Pughoboto"
+      },
+      {
+       "id": "CS.NL.1.E",
+       "name": "Southern Angami I"
+      },
+      {
+       "id": "CS.NL.1.F",
+       "name": "Southern Angami II"
+      },
+      {
+       "id": "CS.NL.1.10",
+       "name": "Pfutsero"
+      },
+      {
+       "id": "CS.NL.1.11",
+       "name": "Chizami"
+      },
+      {
+       "id": "CS.NL.1.12",
+       "name": "Chozuba"
+      },
+      {
+       "id": "CS.NL.1.13",
+       "name": "Phek"
+      },
+      {
+       "id": "CS.NL.1.14",
+       "name": "Meluri"
+      },
+      {
+       "id": "CS.NL.1.15",
+       "name": "Tuli"
+      },
+      {
+       "id": "CS.NL.1.16",
+       "name": "Arkakong"
+      },
+      {
+       "id": "CS.NL.1.17",
+       "name": "Impur"
+      },
+      {
+       "id": "CS.NL.1.18",
+       "name": "Angetyongpang"
+      },
+      {
+       "id": "CS.NL.1.19",
+       "name": "Mongoya"
+      },
+      {
+       "id": "CS.NL.1.1A",
+       "name": "Aonglenden"
+      },
+      {
+       "id": "CS.NL.1.1B",
+       "name": "Mokokchung Town"
+      },
+      {
+       "id": "CS.NL.1.1C",
+       "name": "Koridang"
+      },
+      {
+       "id": "CS.NL.1.1D",
+       "name": "Jangpetkong"
+      },
+      {
+       "id": "CS.NL.1.1E",
+       "name": "Alongtaki"
+      },
+      {
+       "id": "CS.NL.1.1F",
+       "name": "Akuluto"
+      },
+      {
+       "id": "CS.NL.1.20",
+       "name": "Atoizu"
+      },
+      {
+       "id": "CS.NL.1.21",
+       "name": "Suruhoto"
+      },
+      {
+       "id": "CS.NL.1.22",
+       "name": "Aghunato"
+      },
+      {
+       "id": "CS.NL.1.23",
+       "name": "Zunheboto"
+      },
+      {
+       "id": "CS.NL.1.24",
+       "name": "Satakha"
+      },
+      {
+       "id": "CS.NL.1.25",
+       "name": "Tyui"
+      },
+      {
+       "id": "CS.NL.1.26",
+       "name": "Wokha"
+      },
+      {
+       "id": "CS.NL.1.27",
+       "name": "Sanis"
+      },
+      {
+       "id": "CS.NL.1.28",
+       "name": "Bhandari"
+      },
+      {
+       "id": "CS.NL.1.29",
+       "name": "Tizit"
+      },
+      {
+       "id": "CS.NL.1.2A",
+       "name": "Wakching"
+      },
+      {
+       "id": "CS.NL.1.2B",
+       "name": "Tapi"
+      },
+      {
+       "id": "CS.NL.1.2C",
+       "name": "Phomching"
+      },
+      {
+       "id": "CS.NL.1.2D",
+       "name": "Tehok"
+      },
+      {
+       "id": "CS.NL.1.2E",
+       "name": "Mon Town"
+      },
+      {
+       "id": "CS.NL.1.2F",
+       "name": "Aboi"
+      },
+      {
+       "id": "CS.NL.1.30",
+       "name": "Moka"
+      },
+      {
+       "id": "CS.NL.1.31",
+       "name": "Tamlu"
+      },
+      {
+       "id": "CS.NL.1.32",
+       "name": "Longleng"
+      },
+      {
+       "id": "CS.NL.1.33",
+       "name": "Noksen"
+      },
+      {
+       "id": "CS.NL.1.34",
+       "name": "Longkhim Chare"
+      },
+      {
+       "id": "CS.NL.1.35",
+       "name": "Tuensang Sadar I"
+      },
+      {
+       "id": "CS.NL.1.36",
+       "name": "Tuensang Sadar II"
+      },
+      {
+       "id": "CS.NL.1.37",
+       "name": "Tobu"
+      },
+      {
+       "id": "CS.NL.1.38",
+       "name": "Noklak"
+      },
+      {
+       "id": "CS.NL.1.39",
+       "name": "Thonoknyu"
+      },
+      {
+       "id": "CS.NL.1.3A",
+       "name": "Shamator-Chessore"
+      },
+      {
+       "id": "CS.NL.1.3B",
+       "name": "Seyochung-Sitimi"
+      },
+      {
+       "id": "CS.NL.1.3C",
+       "name": "Pungro-Kiphire"
+      },
+      {
+       "id": "CS.NL.1.3D",
+       "name": "Botsa"
+      },
+      {
+       "id": "CS.NL.1.3E",
+       "name": "Chiephobozou"
+      },
+      {
+       "id": "CS.NL.1.3F",
+       "name": "Jakhama"
+      },
+      {
+       "id": "CS.NL.1.40",
+       "name": "Kezocha"
+      },
+      {
+       "id": "CS.NL.1.41",
+       "name": "Kohima Sadar"
+      },
+      {
+       "id": "CS.NL.1.42",
+       "name": "Sechu Zubza"
+      },
+      {
+       "id": "CS.NL.1.43",
+       "name": "Tsogin"
+      },
+      {
+       "id": "CS.NL.1.44",
+       "name": "Namsang"
+      },
+      {
+       "id": "CS.NL.1.45",
+       "name": "Sakshi"
+      },
+      {
+       "id": "CS.NL.1.46",
+       "name": "Yongnyah"
+      },
+      {
+       "id": "CS.NL.1.47",
+       "name": "Kubolong"
+      },
+      {
+       "id": "CS.NL.1.48",
+       "name": "Longchem"
+      },
+      {
+       "id": "CS.NL.1.49",
+       "name": "Angjangyang"
+      },
+      {
+       "id": "CS.NL.1.4A",
+       "name": "Chen"
+      },
+      {
+       "id": "CS.NL.1.4B",
+       "name": "Hunta"
+      },
+      {
+       "id": "CS.NL.1.4C",
+       "name": "Longshen"
+      },
+      {
+       "id": "CS.NL.1.4D",
+       "name": "Mon Sadar"
+      },
+      {
+       "id": "CS.NL.1.4E",
+       "name": "Monyakshu"
+      },
+      {
+       "id": "CS.NL.1.4F",
+       "name": "Mopong"
+      },
+      {
+       "id": "CS.NL.1.50",
+       "name": "Naginimora"
+      },
+      {
+       "id": "CS.NL.1.51",
+       "name": "Shangnyu"
+      },
+      {
+       "id": "CS.NL.1.52",
+       "name": "Athibung"
+      },
+      {
+       "id": "CS.NL.1.53",
+       "name": "Jalukie"
+      },
+      {
+       "id": "CS.NL.1.54",
+       "name": "Kebai Khelma"
+      },
+      {
+       "id": "CS.NL.1.55",
+       "name": "Nsong"
+      },
+      {
+       "id": "CS.NL.1.56",
+       "name": "Pedi"
+      },
+      {
+       "id": "CS.NL.1.57",
+       "name": "Chetheba"
+      },
+      {
+       "id": "CS.NL.1.58",
+       "name": "Khezhakeno"
+      },
+      {
+       "id": "CS.NL.1.59",
+       "name": "Khuza"
+      },
+      {
+       "id": "CS.NL.1.5A",
+       "name": "Phek Sadar"
+      },
+      {
+       "id": "CS.NL.1.5B",
+       "name": "Phokhungri"
+      },
+      {
+       "id": "CS.NL.1.5C",
+       "name": "Phor"
+      },
+      {
+       "id": "CS.NL.1.5D",
+       "name": "Razieba"
+      },
+      {
+       "id": "CS.NL.1.5E",
+       "name": "Sakraba"
+      },
+      {
+       "id": "CS.NL.1.5F",
+       "name": "Sekruzu"
+      },
+      {
+       "id": "CS.NL.1.60",
+       "name": "Zuketsa"
+      },
+      {
+       "id": "CS.NL.1.61",
+       "name": "Chare"
+      },
+      {
+       "id": "CS.NL.1.62",
+       "name": "Chessore"
+      },
+      {
+       "id": "CS.NL.1.63",
+       "name": "Chingmei"
+      },
+      {
+       "id": "CS.NL.1.64",
+       "name": "Longkhim"
+      },
+      {
+       "id": "CS.NL.1.65",
+       "name": "Mangko"
+      },
+      {
+       "id": "CS.NL.1.66",
+       "name": "Ngoungchung"
+      },
+      {
+       "id": "CS.NL.1.67",
+       "name": "Nokhu"
+      },
+      {
+       "id": "CS.NL.1.68",
+       "name": "Panso"
+      },
+      {
+       "id": "CS.NL.1.69",
+       "name": "Sangsangnyu"
+      },
+      {
+       "id": "CS.NL.1.6A",
+       "name": "Shamator"
+      },
+      {
+       "id": "CS.NL.1.6B",
+       "name": "Sotokur"
+      },
+      {
+       "id": "CS.NL.1.6C",
+       "name": "Tsurungto"
+      },
+      {
+       "id": "CS.NL.1.6D",
+       "name": "Tuensang Sadar"
+      },
+      {
+       "id": "CS.NL.1.6E",
+       "name": "Aitepyong"
+      },
+      {
+       "id": "CS.NL.1.6F",
+       "name": "Baghty"
+      },
+      {
+       "id": "CS.NL.1.70",
+       "name": "Changpang"
+      },
+      {
+       "id": "CS.NL.1.71",
+       "name": "Chukitong"
+      },
+      {
+       "id": "CS.NL.1.72",
+       "name": "Englan"
+      },
+      {
+       "id": "CS.NL.1.73",
+       "name": "Lotsu"
+      },
+      {
+       "id": "CS.NL.1.74",
+       "name": "Ralan"
+      },
+      {
+       "id": "CS.NL.1.75",
+       "name": "Sungro"
+      },
+      {
+       "id": "CS.NL.1.76",
+       "name": "Wokha Sadar"
+      },
+      {
+       "id": "CS.NL.1.77",
+       "name": "Wozhuro"
+      },
+      {
+       "id": "CS.NL.1.78",
+       "name": "Akuhaito"
+      },
+      {
+       "id": "CS.NL.1.79",
+       "name": "Asuto"
+      },
+      {
+       "id": "CS.NL.1.7A",
+       "name": "Ghathashi"
+      },
+      {
+       "id": "CS.NL.1.7B",
+       "name": "Saptiqa"
+      },
+      {
+       "id": "CS.NL.1.7C",
+       "name": "Satoi"
+      },
+      {
+       "id": "CS.NL.1.7D",
+       "name": "Suruhuto"
+      },
+      {
+       "id": "CS.NL.1.7E",
+       "name": "V K"
+      },
+      {
+       "id": "CS.NL.1.7F",
+       "name": "Zunheboto Sadar"
+      }
+     ]
+    },
+    {
+     "id": "CS.NL.2",
+     "name": "Dimapur",
+     "tehsils": [
+      {
+       "id": "CS.NL.2.1",
+       "name": "Aquqhnaqua"
+      },
+      {
+       "id": "CS.NL.2.2",
+       "name": "Chumukedima"
+      },
+      {
+       "id": "CS.NL.2.3",
+       "name": "Dhansiripar"
+      },
+      {
+       "id": "CS.NL.2.4",
+       "name": "Dimapur Sadar"
+      },
+      {
+       "id": "CS.NL.2.5",
+       "name": "Kuhoboto"
+      },
+      {
+       "id": "CS.NL.2.6",
+       "name": "Medziphema"
+      },
+      {
+       "id": "CS.NL.2.7",
+       "name": "Nihokhu"
+      },
+      {
+       "id": "CS.NL.2.8",
+       "name": "Niuland"
+      }
+     ]
+    },
+    {
+     "id": "CS.NL.3",
+     "name": "Kiphire",
+     "tehsils": [
+      {
+       "id": "CS.NL.3.1",
+       "name": "Amahator"
+      },
+      {
+       "id": "CS.NL.3.2",
+       "name": "Khongsa"
+      },
+      {
+       "id": "CS.NL.3.3",
+       "name": "Kiphire Sadar"
+      },
+      {
+       "id": "CS.NL.3.4",
+       "name": "Kiusam"
+      },
+      {
+       "id": "CS.NL.3.5",
+       "name": "Longmatra"
+      },
+      {
+       "id": "CS.NL.3.6",
+       "name": "Pungro"
+      },
+      {
+       "id": "CS.NL.3.7",
+       "name": "Seyochung"
+      },
+      {
+       "id": "CS.NL.3.8",
+       "name": "Sitimi"
+      }
+     ]
+    }
+   ]
+  },
+  "CS.AR": {
+   "id": "CS.AR",
+   "name": "Arunachal Pradesh",
+   "districts": [
+    {
+     "id": "CS.AR.1",
+     "name": "Arunachal West",
+     "tehsils": [
+      {
+       "id": "CS.AR.1.1",
+       "name": "Lumla"
+      },
+      {
+       "id": "CS.AR.1.2",
+       "name": "Tawang"
+      },
+      {
+       "id": "CS.AR.1.3",
+       "name": "Mukto"
+      },
+      {
+       "id": "CS.AR.1.4",
+       "name": "Dirang"
+      },
+      {
+       "id": "CS.AR.1.5",
+       "name": "Kalaktang"
+      },
+      {
+       "id": "CS.AR.1.6",
+       "name": "Thrizino-Buragaon"
+      },
+      {
+       "id": "CS.AR.1.7",
+       "name": "Bomdila"
+      },
+      {
+       "id": "CS.AR.1.8",
+       "name": "Bameng"
+      },
+      {
+       "id": "CS.AR.1.9",
+       "name": "Chayangtajo"
+      },
+      {
+       "id": "CS.AR.1.A",
+       "name": "Seppa East"
+      },
+      {
+       "id": "CS.AR.1.B",
+       "name": "Seppa West"
+      },
+      {
+       "id": "CS.AR.1.C",
+       "name": "Pakke-Kessang"
+      },
+      {
+       "id": "CS.AR.1.D",
+       "name": "Itanagar"
+      },
+      {
+       "id": "CS.AR.1.E",
+       "name": "Doimukh"
+      },
+      {
+       "id": "CS.AR.1.F",
+       "name": "Sagalee"
+      },
+      {
+       "id": "CS.AR.1.10",
+       "name": "Yachuli"
+      },
+      {
+       "id": "CS.AR.1.11",
+       "name": "Ziro-Hapoli"
+      },
+      {
+       "id": "CS.AR.1.12",
+       "name": "Palin"
+      },
+      {
+       "id": "CS.AR.1.13",
+       "name": "Nyapin"
+      },
+      {
+       "id": "CS.AR.1.14",
+       "name": "Tali"
+      },
+      {
+       "id": "CS.AR.1.15",
+       "name": "Koloriang"
+      },
+      {
+       "id": "CS.AR.1.16",
+       "name": "Nacho"
+      },
+      {
+       "id": "CS.AR.1.17",
+       "name": "Taliha"
+      },
+      {
+       "id": "CS.AR.1.18",
+       "name": "Daporijo"
+      },
+      {
+       "id": "CS.AR.1.19",
+       "name": "Raga"
+      },
+      {
+       "id": "CS.AR.1.1A",
+       "name": "Dumporijo"
+      },
+      {
+       "id": "CS.AR.1.1B",
+       "name": "Liromoba"
+      },
+      {
+       "id": "CS.AR.1.1C",
+       "name": "Likabali"
+      },
+      {
+       "id": "CS.AR.1.1D",
+       "name": "Basar"
+      },
+      {
+       "id": "CS.AR.1.1E",
+       "name": "Along West"
+      },
+      {
+       "id": "CS.AR.1.1F",
+       "name": "Along East"
+      },
+      {
+       "id": "CS.AR.1.20",
+       "name": "Rumgong"
+      },
+      {
+       "id": "CS.AR.1.21",
+       "name": "Mechuka"
+      },
+      {
+       "id": "CS.AR.1.22",
+       "name": "Dissing Passo"
+      },
+      {
+       "id": "CS.AR.1.23",
+       "name": "Gyawe Purang"
+      },
+      {
+       "id": "CS.AR.1.24",
+       "name": "Khenewa"
+      },
+      {
+       "id": "CS.AR.1.25",
+       "name": "Lada"
+      },
+      {
+       "id": "CS.AR.1.26",
+       "name": "Pakke Kessang"
+      },
+      {
+       "id": "CS.AR.1.27",
+       "name": "Pipu Dipu"
+      },
+      {
+       "id": "CS.AR.1.28",
+       "name": "Pizirang"
+      },
+      {
+       "id": "CS.AR.1.29",
+       "name": "Richukrong"
+      },
+      {
+       "id": "CS.AR.1.2A",
+       "name": "Sawa"
+      },
+      {
+       "id": "CS.AR.1.2B",
+       "name": "Seijosa"
+      },
+      {
+       "id": "CS.AR.1.2C",
+       "name": "Seppa"
+      },
+      {
+       "id": "CS.AR.1.2D",
+       "name": "Chambang"
+      },
+      {
+       "id": "CS.AR.1.2E",
+       "name": "Damin"
+      },
+      {
+       "id": "CS.AR.1.2F",
+       "name": "Gangte"
+      },
+      {
+       "id": "CS.AR.1.30",
+       "name": "Longding Koling"
+      },
+      {
+       "id": "CS.AR.1.31",
+       "name": "Parsi Parlo"
+      },
+      {
+       "id": "CS.AR.1.32",
+       "name": "Phassang"
+      },
+      {
+       "id": "CS.AR.1.33",
+       "name": "Sangram"
+      },
+      {
+       "id": "CS.AR.1.34",
+       "name": "Sarli"
+      },
+      {
+       "id": "CS.AR.1.35",
+       "name": "Tarak Lengdi"
+      },
+      {
+       "id": "CS.AR.1.36",
+       "name": "Yangte"
+      },
+      {
+       "id": "CS.AR.1.37",
+       "name": "Dollungmukh"
+      },
+      {
+       "id": "CS.AR.1.38",
+       "name": "Kamporijo"
+      },
+      {
+       "id": "CS.AR.1.39",
+       "name": "Old Ziro"
+      },
+      {
+       "id": "CS.AR.1.3A",
+       "name": "Pistana"
+      },
+      {
+       "id": "CS.AR.1.3B",
+       "name": "Yazali"
+      },
+      {
+       "id": "CS.AR.1.3C",
+       "name": "Ziro"
+      },
+      {
+       "id": "CS.AR.1.3D",
+       "name": "Balijan"
+      },
+      {
+       "id": "CS.AR.1.3E",
+       "name": "Banderdawa"
+      },
+      {
+       "id": "CS.AR.1.3F",
+       "name": "Gumto"
+      },
+      {
+       "id": "CS.AR.1.40",
+       "name": "Kakoi"
+      },
+      {
+       "id": "CS.AR.1.41",
+       "name": "Kimin"
+      },
+      {
+       "id": "CS.AR.1.42",
+       "name": "Leporiang"
+      },
+      {
+       "id": "CS.AR.1.43",
+       "name": "Mengio"
+      },
+      {
+       "id": "CS.AR.1.44",
+       "name": "Naharlagun"
+      },
+      {
+       "id": "CS.AR.1.45",
+       "name": "Parang"
+      },
+      {
+       "id": "CS.AR.1.46",
+       "name": "Sangdupota"
+      },
+      {
+       "id": "CS.AR.1.47",
+       "name": "Taraso"
+      },
+      {
+       "id": "CS.AR.1.48",
+       "name": "Toru"
+      },
+      {
+       "id": "CS.AR.1.49",
+       "name": "Bongkhar"
+      },
+      {
+       "id": "CS.AR.1.4A",
+       "name": "Dudunghar"
+      },
+      {
+       "id": "CS.AR.1.4B",
+       "name": "Jang"
+      },
+      {
+       "id": "CS.AR.1.4C",
+       "name": "Kitpi Circle"
+      },
+      {
+       "id": "CS.AR.1.4D",
+       "name": "Lhou"
+      },
+      {
+       "id": "CS.AR.1.4E",
+       "name": "Mukto Circle"
+      },
+      {
+       "id": "CS.AR.1.4F",
+       "name": "Tawang Circle"
+      },
+      {
+       "id": "CS.AR.1.50",
+       "name": "Thingbu"
+      },
+      {
+       "id": "CS.AR.1.51",
+       "name": "Zemithang"
+      },
+      {
+       "id": "CS.AR.1.52",
+       "name": "Geku"
+      },
+      {
+       "id": "CS.AR.1.53",
+       "name": "Gelling"
+      },
+      {
+       "id": "CS.AR.1.54",
+       "name": "Jengging"
+      },
+      {
+       "id": "CS.AR.1.55",
+       "name": "Katan"
+      },
+      {
+       "id": "CS.AR.1.56",
+       "name": "Mariyang"
+      },
+      {
+       "id": "CS.AR.1.57",
+       "name": "Migging"
+      },
+      {
+       "id": "CS.AR.1.58",
+       "name": "Mopom"
+      },
+      {
+       "id": "CS.AR.1.59",
+       "name": "Palling"
+      },
+      {
+       "id": "CS.AR.1.5A",
+       "name": "Singa"
+      },
+      {
+       "id": "CS.AR.1.5B",
+       "name": "Tuting"
+      },
+      {
+       "id": "CS.AR.1.5C",
+       "name": "Yingkiong"
+      },
+      {
+       "id": "CS.AR.1.5D",
+       "name": "Baririjo"
+      },
+      {
+       "id": "CS.AR.1.5E",
+       "name": "Chetam"
+      },
+      {
+       "id": "CS.AR.1.5F",
+       "name": "Giba"
+      },
+      {
+       "id": "CS.AR.1.60",
+       "name": "Gite Ripa"
+      },
+      {
+       "id": "CS.AR.1.61",
+       "name": "Gussar"
+      },
+      {
+       "id": "CS.AR.1.62",
+       "name": "Limeking"
+      },
+      {
+       "id": "CS.AR.1.63",
+       "name": "Maro"
+      },
+      {
+       "id": "CS.AR.1.64",
+       "name": "Payeng"
+      },
+      {
+       "id": "CS.AR.1.65",
+       "name": "Puchi Geko"
+      },
+      {
+       "id": "CS.AR.1.66",
+       "name": "Siyum"
+      },
+      {
+       "id": "CS.AR.1.67",
+       "name": "Taksing"
+      },
+      {
+       "id": "CS.AR.1.68",
+       "name": "Balemu"
+      },
+      {
+       "id": "CS.AR.1.69",
+       "name": "Bhalukpong"
+      },
+      {
+       "id": "CS.AR.1.6A",
+       "name": "Jamiri"
+      },
+      {
+       "id": "CS.AR.1.6B",
+       "name": "Kamengbari Doimara"
+      },
+      {
+       "id": "CS.AR.1.6C",
+       "name": "Nafra"
+      },
+      {
+       "id": "CS.AR.1.6D",
+       "name": "Rupa"
+      },
+      {
+       "id": "CS.AR.1.6E",
+       "name": "Shergaon"
+      },
+      {
+       "id": "CS.AR.1.6F",
+       "name": "Singchung"
+      },
+      {
+       "id": "CS.AR.1.70",
+       "name": "Thembang"
+      },
+      {
+       "id": "CS.AR.1.71",
+       "name": "Thrizino"
+      },
+      {
+       "id": "CS.AR.1.72",
+       "name": "Aalo"
+      },
+      {
+       "id": "CS.AR.1.73",
+       "name": "Bagra"
+      },
+      {
+       "id": "CS.AR.1.74",
+       "name": "Darak"
+      },
+      {
+       "id": "CS.AR.1.75",
+       "name": "Daring"
+      },
+      {
+       "id": "CS.AR.1.76",
+       "name": "Gensi"
+      },
+      {
+       "id": "CS.AR.1.77",
+       "name": "Jomlo Mobuk"
+      },
+      {
+       "id": "CS.AR.1.78",
+       "name": "Kamba"
+      },
+      {
+       "id": "CS.AR.1.79",
+       "name": "Kangku"
+      },
+      {
+       "id": "CS.AR.1.7A",
+       "name": "Kaying"
+      },
+      {
+       "id": "CS.AR.1.7B",
+       "name": "Monigong"
+      },
+      {
+       "id": "CS.AR.1.7C",
+       "name": "Payum"
+      },
+      {
+       "id": "CS.AR.1.7D",
+       "name": "Pidi"
+      },
+      {
+       "id": "CS.AR.1.7E",
+       "name": "Sibe"
+      },
+      {
+       "id": "CS.AR.1.7F",
+       "name": "Tato"
+      },
+      {
+       "id": "CS.AR.1.80",
+       "name": "Tirbin"
+      },
+      {
+       "id": "CS.AR.1.81",
+       "name": "Yomcha"
+      }
+     ]
+    },
+    {
+     "id": "CS.AR.2",
+     "name": "Arunachal East",
+     "tehsils": [
+      {
+       "id": "CS.AR.2.1",
+       "name": "Tuting-Yingkiong"
+      },
+      {
+       "id": "CS.AR.2.2",
+       "name": "Pangin"
+      },
+      {
+       "id": "CS.AR.2.3",
+       "name": "Nari-Koyu"
+      },
+      {
+       "id": "CS.AR.2.4",
+       "name": "Pasighat West"
+      },
+      {
+       "id": "CS.AR.2.5",
+       "name": "Pasighat East"
+      },
+      {
+       "id": "CS.AR.2.6",
+       "name": "Mebo"
+      },
+      {
+       "id": "CS.AR.2.7",
+       "name": "Mariyang-Geku"
+      },
+      {
+       "id": "CS.AR.2.8",
+       "name": "Anini"
+      },
+      {
+       "id": "CS.AR.2.9",
+       "name": "Dambuk"
+      },
+      {
+       "id": "CS.AR.2.A",
+       "name": "Roing"
+      },
+      {
+       "id": "CS.AR.2.B",
+       "name": "Tezu"
+      },
+      {
+       "id": "CS.AR.2.C",
+       "name": "Hayuliang"
+      },
+      {
+       "id": "CS.AR.2.D",
+       "name": "Chowkham"
+      },
+      {
+       "id": "CS.AR.2.E",
+       "name": "Namsai"
+      },
+      {
+       "id": "CS.AR.2.F",
+       "name": "Lekang"
+      },
+      {
+       "id": "CS.AR.2.10",
+       "name": "Bordumsa-Diyun"
+      },
+      {
+       "id": "CS.AR.2.11",
+       "name": "Miao"
+      },
+      {
+       "id": "CS.AR.2.12",
+       "name": "Nampong"
+      },
+      {
+       "id": "CS.AR.2.13",
+       "name": "Changlang South"
+      },
+      {
+       "id": "CS.AR.2.14",
+       "name": "Changlang North"
+      },
+      {
+       "id": "CS.AR.2.15",
+       "name": "Namsang"
+      },
+      {
+       "id": "CS.AR.2.16",
+       "name": "Khonsa East"
+      },
+      {
+       "id": "CS.AR.2.17",
+       "name": "Khonsa West"
+      },
+      {
+       "id": "CS.AR.2.18",
+       "name": "Borduria-Bagapani"
+      },
+      {
+       "id": "CS.AR.2.19",
+       "name": "Kanubari"
+      },
+      {
+       "id": "CS.AR.2.1A",
+       "name": "Longding-Pumao"
+      },
+      {
+       "id": "CS.AR.2.1B",
+       "name": "Pongchau-Wakka"
+      },
+      {
+       "id": "CS.AR.2.1C",
+       "name": "Chaglagam"
+      },
+      {
+       "id": "CS.AR.2.1D",
+       "name": "Goiliang"
+      },
+      {
+       "id": "CS.AR.2.1E",
+       "name": "Hawai"
+      },
+      {
+       "id": "CS.AR.2.1F",
+       "name": "Kibithoo"
+      },
+      {
+       "id": "CS.AR.2.20",
+       "name": "Manchal"
+      },
+      {
+       "id": "CS.AR.2.21",
+       "name": "Metengliang"
+      },
+      {
+       "id": "CS.AR.2.22",
+       "name": "Walong"
+      },
+      {
+       "id": "CS.AR.2.23",
+       "name": "Bordumsa"
+      },
+      {
+       "id": "CS.AR.2.24",
+       "name": "Changlang"
+      },
+      {
+       "id": "CS.AR.2.25",
+       "name": "Diyun"
+      },
+      {
+       "id": "CS.AR.2.26",
+       "name": "Jairampur"
+      },
+      {
+       "id": "CS.AR.2.27",
+       "name": "Kharsang"
+      },
+      {
+       "id": "CS.AR.2.28",
+       "name": "Khimiyong"
+      },
+      {
+       "id": "CS.AR.2.29",
+       "name": "Lyngok Longtoi"
+      },
+      {
+       "id": "CS.AR.2.2A",
+       "name": "Manmao"
+      },
+      {
+       "id": "CS.AR.2.2B",
+       "name": "Namtok"
+      },
+      {
+       "id": "CS.AR.2.2C",
+       "name": "Renuk"
+      },
+      {
+       "id": "CS.AR.2.2D",
+       "name": "Tikhak Rima Putok"
+      },
+      {
+       "id": "CS.AR.2.2E",
+       "name": "Vijoynagar"
+      },
+      {
+       "id": "CS.AR.2.2F",
+       "name": "Yatdam"
+      },
+      {
+       "id": "CS.AR.2.30",
+       "name": "Anelih"
+      },
+      {
+       "id": "CS.AR.2.31",
+       "name": "Etalin"
+      },
+      {
+       "id": "CS.AR.2.32",
+       "name": "Kronli"
+      },
+      {
+       "id": "CS.AR.2.33",
+       "name": "Mipi"
+      },
+      {
+       "id": "CS.AR.2.34",
+       "name": "Bilat"
+      },
+      {
+       "id": "CS.AR.2.35",
+       "name": "Boleng"
+      },
+      {
+       "id": "CS.AR.2.36",
+       "name": "Kebang"
+      },
+      {
+       "id": "CS.AR.2.37",
+       "name": "Kora"
+      },
+      {
+       "id": "CS.AR.2.38",
+       "name": "Koyu"
+      },
+      {
+       "id": "CS.AR.2.39",
+       "name": "Namsing"
+      },
+      {
+       "id": "CS.AR.2.3A",
+       "name": "Nari"
+      },
+      {
+       "id": "CS.AR.2.3B",
+       "name": "New Seren"
+      },
+      {
+       "id": "CS.AR.2.3C",
+       "name": "Pasighat"
+      },
+      {
+       "id": "CS.AR.2.3D",
+       "name": "Rebo Perging"
+      },
+      {
+       "id": "CS.AR.2.3E",
+       "name": "Riga"
+      },
+      {
+       "id": "CS.AR.2.3F",
+       "name": "Ruksin"
+      },
+      {
+       "id": "CS.AR.2.40",
+       "name": "Sille Oyan"
+      },
+      {
+       "id": "CS.AR.2.41",
+       "name": "Chongkham"
+      },
+      {
+       "id": "CS.AR.2.42",
+       "name": "Lathao"
+      },
+      {
+       "id": "CS.AR.2.43",
+       "name": "Piyong"
+      },
+      {
+       "id": "CS.AR.2.44",
+       "name": "Sunpura"
+      },
+      {
+       "id": "CS.AR.2.45",
+       "name": "Wakro"
+      },
+      {
+       "id": "CS.AR.2.46",
+       "name": "Desali"
+      },
+      {
+       "id": "CS.AR.2.47",
+       "name": "Hunli"
+      },
+      {
+       "id": "CS.AR.2.48",
+       "name": "Koronu"
+      },
+      {
+       "id": "CS.AR.2.49",
+       "name": "Tinali"
+      },
+      {
+       "id": "CS.AR.2.4A",
+       "name": "Dadam"
+      },
+      {
+       "id": "CS.AR.2.4B",
+       "name": "Khonsa"
+      },
+      {
+       "id": "CS.AR.2.4C",
+       "name": "Laju"
+      },
+      {
+       "id": "CS.AR.2.4D",
+       "name": "Lawnu"
+      },
+      {
+       "id": "CS.AR.2.4E",
+       "name": "Longding"
+      },
+      {
+       "id": "CS.AR.2.4F",
+       "name": "Pangchao"
+      },
+      {
+       "id": "CS.AR.2.50",
+       "name": "Pumao"
+      },
+      {
+       "id": "CS.AR.2.51",
+       "name": "Soha"
+      },
+      {
+       "id": "CS.AR.2.52",
+       "name": "Wakka"
+      }
+     ]
+    }
+   ]
+  },
+  "CS.JK": {
+   "id": "CS.JK",
+   "name": "Jammu and Kashmir",
+   "districts": [
+    {
+     "id": "CS.JK.1",
+     "name": "Baramulla",
+     "tehsils": [
+      {
+       "id": "CS.JK.1.1",
+       "name": "Karnah"
+      },
+      {
+       "id": "CS.JK.1.2",
+       "name": "Trehgam"
+      },
+      {
+       "id": "CS.JK.1.3",
+       "name": "Kupwara"
+      },
+      {
+       "id": "CS.JK.1.4",
+       "name": "Lolab"
+      },
+      {
+       "id": "CS.JK.1.5",
+       "name": "Handwara"
+      },
+      {
+       "id": "CS.JK.1.6",
+       "name": "Langate"
+      },
+      {
+       "id": "CS.JK.1.7",
+       "name": "Sopore"
+      },
+      {
+       "id": "CS.JK.1.8",
+       "name": "Rafiabad"
+      },
+      {
+       "id": "CS.JK.1.9",
+       "name": "Uri"
+      },
+      {
+       "id": "CS.JK.1.A",
+       "name": "Baramulla"
+      },
+      {
+       "id": "CS.JK.1.B",
+       "name": "Gulmarg"
+      },
+      {
+       "id": "CS.JK.1.C",
+       "name": "Wagoora-Kreeri"
+      },
+      {
+       "id": "CS.JK.1.D",
+       "name": "Pattan"
+      },
+      {
+       "id": "CS.JK.1.E",
+       "name": "Sonawari"
+      },
+      {
+       "id": "CS.JK.1.F",
+       "name": "Bandipora"
+      },
+      {
+       "id": "CS.JK.1.10",
+       "name": "Gurez"
+      },
+      {
+       "id": "CS.JK.1.11",
+       "name": "Budgam"
+      },
+      {
+       "id": "CS.JK.1.12",
+       "name": "Beerwah"
+      }
+     ]
+    },
+    {
+     "id": "CS.JK.2",
+     "name": "Srinagar",
+     "tehsils": [
+      {
+       "id": "CS.JK.2.1",
+       "name": "Kangan"
+      },
+      {
+       "id": "CS.JK.2.2",
+       "name": "Ganderbal"
+      },
+      {
+       "id": "CS.JK.2.3",
+       "name": "Hazratbal"
+      },
+      {
+       "id": "CS.JK.2.4",
+       "name": "Khanyar"
+      },
+      {
+       "id": "CS.JK.2.5",
+       "name": "Habba Kadal"
+      },
+      {
+       "id": "CS.JK.2.6",
+       "name": "Lal Chowk"
+      },
+      {
+       "id": "CS.JK.2.7",
+       "name": "Chanapora"
+      },
+      {
+       "id": "CS.JK.2.8",
+       "name": "Zadibal"
+      },
+      {
+       "id": "CS.JK.2.9",
+       "name": "Eidgah"
+      },
+      {
+       "id": "CS.JK.2.A",
+       "name": "Central Shalteng"
+      },
+      {
+       "id": "CS.JK.2.B",
+       "name": "Khan Sahib"
+      },
+      {
+       "id": "CS.JK.2.C",
+       "name": "Chrar-i-Sharief"
+      },
+      {
+       "id": "CS.JK.2.D",
+       "name": "Chadoora"
+      },
+      {
+       "id": "CS.JK.2.E",
+       "name": "Pampore"
+      },
+      {
+       "id": "CS.JK.2.F",
+       "name": "Tral"
+      },
+      {
+       "id": "CS.JK.2.10",
+       "name": "Pulwama"
+      },
+      {
+       "id": "CS.JK.2.11",
+       "name": "Rajpora"
+      },
+      {
+       "id": "CS.JK.2.12",
+       "name": "Shopian"
+      },
+      {
+       "id": "CS.JK.2.13",
+       "name": "Awantipora"
+      }
+     ]
+    },
+    {
+     "id": "CS.JK.3",
+     "name": "Anantnag-Rajouri",
+     "tehsils": [
+      {
+       "id": "CS.JK.3.1",
+       "name": "Zainapora"
+      },
+      {
+       "id": "CS.JK.3.2",
+       "name": "D. H. Pora"
+      },
+      {
+       "id": "CS.JK.3.3",
+       "name": "Kulgam"
+      },
+      {
+       "id": "CS.JK.3.4",
+       "name": "Devsar"
+      },
+      {
+       "id": "CS.JK.3.5",
+       "name": "Dooru"
+      },
+      {
+       "id": "CS.JK.3.6",
+       "name": "Kokernag"
+      },
+      {
+       "id": "CS.JK.3.7",
+       "name": "Anantnag West"
+      },
+      {
+       "id": "CS.JK.3.8",
+       "name": "Anantnag"
+      },
+      {
+       "id": "CS.JK.3.9",
+       "name": "Srigufwara-Bijbehara"
+      },
+      {
+       "id": "CS.JK.3.A",
+       "name": "Shangus-Anantnag East"
+      },
+      {
+       "id": "CS.JK.3.B",
+       "name": "Pahalgam"
+      },
+      {
+       "id": "CS.JK.3.C",
+       "name": "Nowshera"
+      },
+      {
+       "id": "CS.JK.3.D",
+       "name": "Rajouri"
+      },
+      {
+       "id": "CS.JK.3.E",
+       "name": "Budhal"
+      },
+      {
+       "id": "CS.JK.3.F",
+       "name": "Thannamandi"
+      },
+      {
+       "id": "CS.JK.3.10",
+       "name": "Surankote"
+      },
+      {
+       "id": "CS.JK.3.11",
+       "name": "Poonch Haveli"
+      },
+      {
+       "id": "CS.JK.3.12",
+       "name": "Mendhar"
+      },
+      {
+       "id": "CS.JK.3.13",
+       "name": "Srinagar"
+      }
+     ]
+    },
+    {
+     "id": "CS.JK.4",
+     "name": "Udhampur",
+     "tehsils": [
+      {
+       "id": "CS.JK.4.1",
+       "name": "Inderwal"
+      },
+      {
+       "id": "CS.JK.4.2",
+       "name": "Kishtwar"
+      },
+      {
+       "id": "CS.JK.4.3",
+       "name": "Padder-Nagseni"
+      },
+      {
+       "id": "CS.JK.4.4",
+       "name": "Bhadarwah"
+      },
+      {
+       "id": "CS.JK.4.5",
+       "name": "Doda"
+      },
+      {
+       "id": "CS.JK.4.6",
+       "name": "Doda West"
+      },
+      {
+       "id": "CS.JK.4.7",
+       "name": "Ramban"
+      },
+      {
+       "id": "CS.JK.4.8",
+       "name": "Banihal"
+      },
+      {
+       "id": "CS.JK.4.9",
+       "name": "Udhampur West"
+      },
+      {
+       "id": "CS.JK.4.A",
+       "name": "Udhampur East"
+      },
+      {
+       "id": "CS.JK.4.B",
+       "name": "Chenani"
+      },
+      {
+       "id": "CS.JK.4.C",
+       "name": "Ramnagar"
+      },
+      {
+       "id": "CS.JK.4.D",
+       "name": "Bani"
+      },
+      {
+       "id": "CS.JK.4.E",
+       "name": "Billawar"
+      },
+      {
+       "id": "CS.JK.4.F",
+       "name": "Basohli"
+      },
+      {
+       "id": "CS.JK.4.10",
+       "name": "Jasrota"
+      },
+      {
+       "id": "CS.JK.4.11",
+       "name": "Kathua"
+      },
+      {
+       "id": "CS.JK.4.12",
+       "name": "Hiranagar"
+      }
+     ]
+    },
+    {
+     "id": "CS.JK.5",
+     "name": "Jammu",
+     "tehsils": [
+      {
+       "id": "CS.JK.5.1",
+       "name": "Gulabgarh"
+      },
+      {
+       "id": "CS.JK.5.2",
+       "name": "Reasi"
+      },
+      {
+       "id": "CS.JK.5.3",
+       "name": "Shri Mata Vaishno Devi"
+      },
+      {
+       "id": "CS.JK.5.4",
+       "name": "Ramgarh"
+      },
+      {
+       "id": "CS.JK.5.5",
+       "name": "Samba"
+      },
+      {
+       "id": "CS.JK.5.6",
+       "name": "Vijaypur"
+      },
+      {
+       "id": "CS.JK.5.7",
+       "name": "Bishnah"
+      },
+      {
+       "id": "CS.JK.5.8",
+       "name": "Suchetgarh"
+      },
+      {
+       "id": "CS.JK.5.9",
+       "name": "R.S. Pura-Jammu South"
+      },
+      {
+       "id": "CS.JK.5.A",
+       "name": "Bahu"
+      },
+      {
+       "id": "CS.JK.5.B",
+       "name": "Jammu East"
+      },
+      {
+       "id": "CS.JK.5.C",
+       "name": "Nagrota"
+      },
+      {
+       "id": "CS.JK.5.D",
+       "name": "Jammu West"
+      },
+      {
+       "id": "CS.JK.5.E",
+       "name": "Jammu North"
+      },
+      {
+       "id": "CS.JK.5.F",
+       "name": "Marh"
+      },
+      {
+       "id": "CS.JK.5.10",
+       "name": "Akhnoor"
+      },
+      {
+       "id": "CS.JK.5.11",
+       "name": "Chhamb"
+      },
+      {
+       "id": "CS.JK.5.12",
+       "name": "Kalakote-Sunderbani"
+      },
+      {
+       "id": "CS.JK.5.13",
+       "name": "Jammu"
+      }
+     ]
+    }
+   ]
+  },
+  "ES.JH": {
+   "id": "ES.JH",
+   "name": "Jharkhand",
+   "districts": [
+    {
+     "id": "ES.JH.1",
+     "name": "Rajmahal",
+     "tehsils": [
+      {
+       "id": "ES.JH.1.1",
+       "name": "Rajmahal"
+      },
+      {
+       "id": "ES.JH.1.2",
+       "name": "Borio"
+      },
+      {
+       "id": "ES.JH.1.3",
+       "name": "Barhait"
+      },
+      {
+       "id": "ES.JH.1.4",
+       "name": "Litipara"
+      },
+      {
+       "id": "ES.JH.1.5",
+       "name": "Pakur"
+      },
+      {
+       "id": "ES.JH.1.6",
+       "name": "Maheshpur"
+      },
+      {
+       "id": "ES.JH.1.7",
+       "name": "Barharwa"
+      },
+      {
+       "id": "ES.JH.1.8",
+       "name": "Mandro"
+      },
+      {
+       "id": "ES.JH.1.9",
+       "name": "Pathna"
+      },
+      {
+       "id": "ES.JH.1.A",
+       "name": "Sahibganj"
+      },
+      {
+       "id": "ES.JH.1.B",
+       "name": "Taljhari"
+      },
+      {
+       "id": "ES.JH.1.C",
+       "name": "Udhwa"
+      }
+     ]
+    },
+    {
+     "id": "ES.JH.2",
+     "name": "Dumka",
+     "tehsils": [
+      {
+       "id": "ES.JH.2.1",
+       "name": "Sikaripara"
+      },
+      {
+       "id": "ES.JH.2.2",
+       "name": "Nala"
+      },
+      {
+       "id": "ES.JH.2.3",
+       "name": "Jamtara"
+      },
+      {
+       "id": "ES.JH.2.4",
+       "name": "Dumka"
+      },
+      {
+       "id": "ES.JH.2.5",
+       "name": "Jama"
+      },
+      {
+       "id": "ES.JH.2.6",
+       "name": "Sarath"
+      },
+      {
+       "id": "ES.JH.2.7",
+       "name": "GopikandarNoamundi"
+      },
+      {
+       "id": "ES.JH.2.8",
+       "name": "KathikundTonto"
+      },
+      {
+       "id": "ES.JH.2.9",
+       "name": "MasaliaBaharagora"
+      },
+      {
+       "id": "ES.JH.2.A",
+       "name": "RamgarhBoram"
+      },
+      {
+       "id": "ES.JH.2.B",
+       "name": "RanishwarChakulia"
+      },
+      {
+       "id": "ES.JH.2.C",
+       "name": "SaraiyahatDhalbhumgarh"
+      },
+      {
+       "id": "ES.JH.2.D",
+       "name": "Fatehpur"
+      },
+      {
+       "id": "ES.JH.2.E",
+       "name": "Karma Tanr Vidyasagar"
+      },
+      {
+       "id": "ES.JH.2.F",
+       "name": "Kundhit"
+      },
+      {
+       "id": "ES.JH.2.10",
+       "name": "Narayanpur"
+      }
+     ]
+    },
+    {
+     "id": "ES.JH.3",
+     "name": "Godda",
+     "tehsils": [
+      {
+       "id": "ES.JH.3.1",
+       "name": "Jarmundi"
+      },
+      {
+       "id": "ES.JH.3.2",
+       "name": "Madhupur"
+      },
+      {
+       "id": "ES.JH.3.3",
+       "name": "Deoghar"
+      },
+      {
+       "id": "ES.JH.3.4",
+       "name": "Poreyahat"
+      },
+      {
+       "id": "ES.JH.3.5",
+       "name": "Godda"
+      },
+      {
+       "id": "ES.JH.3.6",
+       "name": "Mahagama"
+      },
+      {
+       "id": "ES.JH.3.7",
+       "name": "DevipurPatan"
+      },
+      {
+       "id": "ES.JH.3.8",
+       "name": "KaronPipra"
+      },
+      {
+       "id": "ES.JH.3.9",
+       "name": "Margo MundaTarhasi"
+      },
+      {
+       "id": "ES.JH.3.A",
+       "name": "MohanpurUntari Road"
+      },
+      {
+       "id": "ES.JH.3.B",
+       "name": "PalojoriAnandpur"
+      },
+      {
+       "id": "ES.JH.3.C",
+       "name": "SarwanChaibasa"
+      },
+      {
+       "id": "ES.JH.3.D",
+       "name": "Sona Rai TharhiChakradharpur"
+      },
+      {
+       "id": "ES.JH.3.E",
+       "name": "Bashant RaiBorio"
+      },
+      {
+       "id": "ES.JH.3.F",
+       "name": "BoarijorMandro"
+      },
+      {
+       "id": "ES.JH.3.10",
+       "name": "MehermaSahibganj"
+      },
+      {
+       "id": "ES.JH.3.11",
+       "name": "PathargamaTaljhari"
+      },
+      {
+       "id": "ES.JH.3.12",
+       "name": "SundarpahariAdityapur"
+      },
+      {
+       "id": "ES.JH.3.13",
+       "name": "ThakurgangtiChandil"
+      }
+     ]
+    },
+    {
+     "id": "ES.JH.4",
+     "name": "Kodarma",
+     "tehsils": [
+      {
+       "id": "ES.JH.4.1",
+       "name": "Kodarma"
+      },
+      {
+       "id": "ES.JH.4.2",
+       "name": "Barkatha"
+      },
+      {
+       "id": "ES.JH.4.3",
+       "name": "Dhanwar"
+      },
+      {
+       "id": "ES.JH.4.4",
+       "name": "Bagodar"
+      },
+      {
+       "id": "ES.JH.4.5",
+       "name": "Jamua"
+      },
+      {
+       "id": "ES.JH.4.6",
+       "name": "Gandey"
+      },
+      {
+       "id": "ES.JH.4.7",
+       "name": "BengabadLapung"
+      },
+      {
+       "id": "ES.JH.4.8",
+       "name": "BirniMandar"
+      },
+      {
+       "id": "ES.JH.4.9",
+       "name": "DeoriNagri"
+      },
+      {
+       "id": "ES.JH.4.A",
+       "name": "GawanRatu"
+      },
+      {
+       "id": "ES.JH.4.B",
+       "name": "PirtanrTamar I"
+      },
+      {
+       "id": "ES.JH.4.C",
+       "name": "SariyaBarhait"
+      },
+      {
+       "id": "ES.JH.4.D",
+       "name": "TisriBarharwa"
+      }
+     ]
+    },
+    {
+     "id": "ES.JH.5",
+     "name": "Giridih",
+     "tehsils": [
+      {
+       "id": "ES.JH.5.1",
+       "name": "Giridih"
+      },
+      {
+       "id": "ES.JH.5.2",
+       "name": "Dumri"
+      },
+      {
+       "id": "ES.JH.5.3",
+       "name": "Gomia"
+      },
+      {
+       "id": "ES.JH.5.4",
+       "name": "Bermo"
+      },
+      {
+       "id": "ES.JH.5.5",
+       "name": "Tundi"
+      },
+      {
+       "id": "ES.JH.5.6",
+       "name": "Baghmara"
+      },
+      {
+       "id": "ES.JH.5.7",
+       "name": "ChandrapuraHiranpur"
+      },
+      {
+       "id": "ES.JH.5.8",
+       "name": "ChasLitipara"
+      },
+      {
+       "id": "ES.JH.5.9",
+       "name": "JaridihPakaur"
+      },
+      {
+       "id": "ES.JH.5.A",
+       "name": "KasmarPakuria"
+      },
+      {
+       "id": "ES.JH.5.B",
+       "name": "NawadihBishrampur"
+      },
+      {
+       "id": "ES.JH.5.C",
+       "name": "PeterwarChainpur"
+      },
+      {
+       "id": "ES.JH.5.D",
+       "name": "BaliapurGudri"
+      },
+      {
+       "id": "ES.JH.5.E",
+       "name": "GobindpurJagannathpur"
+      },
+      {
+       "id": "ES.JH.5.F",
+       "name": "Purbi TundiKumardungi"
+      },
+      {
+       "id": "ES.JH.5.10",
+       "name": "TopchanchiMajhgaon"
+      }
+     ]
+    },
+    {
+     "id": "ES.JH.6",
+     "name": "Dhanbad",
+     "tehsils": [
+      {
+       "id": "ES.JH.6.1",
+       "name": "Bokaro"
+      },
+      {
+       "id": "ES.JH.6.2",
+       "name": "Chandankiyari"
+      },
+      {
+       "id": "ES.JH.6.3",
+       "name": "Sindri"
+      },
+      {
+       "id": "ES.JH.6.4",
+       "name": "Nirsa"
+      },
+      {
+       "id": "ES.JH.6.5",
+       "name": "Dhanbad"
+      },
+      {
+       "id": "ES.JH.6.6",
+       "name": "Jharia"
+      }
+     ]
+    },
+    {
+     "id": "ES.JH.7",
+     "name": "Jamshedpur",
+     "tehsils": [
+      {
+       "id": "ES.JH.7.1",
+       "name": "Baharagora"
+      },
+      {
+       "id": "ES.JH.7.2",
+       "name": "Ghatsila"
+      },
+      {
+       "id": "ES.JH.7.3",
+       "name": "Potka"
+      },
+      {
+       "id": "ES.JH.7.4",
+       "name": "Jugsalai"
+      },
+      {
+       "id": "ES.JH.7.5",
+       "name": "Jamshedpur East"
+      },
+      {
+       "id": "ES.JH.7.6",
+       "name": "Jamshedpur West"
+      },
+      {
+       "id": "ES.JH.7.7",
+       "name": "Boram"
+      },
+      {
+       "id": "ES.JH.7.8",
+       "name": "Chakulia"
+      },
+      {
+       "id": "ES.JH.7.9",
+       "name": "Dhalbhumgarh"
+      },
+      {
+       "id": "ES.JH.7.A",
+       "name": "Dumaria"
+      },
+      {
+       "id": "ES.JH.7.B",
+       "name": "Gurbandha"
+      },
+      {
+       "id": "ES.JH.7.C",
+       "name": "Musabani"
+      },
+      {
+       "id": "ES.JH.7.D",
+       "name": "Patamda"
+      }
+     ]
+    },
+    {
+     "id": "ES.JH.8",
+     "name": "Singhbhum",
+     "tehsils": [
+      {
+       "id": "ES.JH.8.1",
+       "name": "Seraikella"
+      },
+      {
+       "id": "ES.JH.8.2",
+       "name": "Chaibasa"
+      },
+      {
+       "id": "ES.JH.8.3",
+       "name": "Majhgaon"
+      },
+      {
+       "id": "ES.JH.8.4",
+       "name": "Jaganathpur"
+      },
+      {
+       "id": "ES.JH.8.5",
+       "name": "Manoharpur"
+      },
+      {
+       "id": "ES.JH.8.6",
+       "name": "Chakradharpur"
+      },
+      {
+       "id": "ES.JH.8.7",
+       "name": "Anandpur"
+      },
+      {
+       "id": "ES.JH.8.8",
+       "name": "Bandgaon"
+      },
+      {
+       "id": "ES.JH.8.9",
+       "name": "Goilkera"
+      },
+      {
+       "id": "ES.JH.8.A",
+       "name": "Gudri"
+      },
+      {
+       "id": "ES.JH.8.B",
+       "name": "Hat Gamharia"
+      },
+      {
+       "id": "ES.JH.8.C",
+       "name": "Jhinkpani"
+      },
+      {
+       "id": "ES.JH.8.D",
+       "name": "Khuntpani"
+      },
+      {
+       "id": "ES.JH.8.E",
+       "name": "Kumardungi"
+      },
+      {
+       "id": "ES.JH.8.F",
+       "name": "Manjhari"
+      },
+      {
+       "id": "ES.JH.8.10",
+       "name": "Noamundi"
+      },
+      {
+       "id": "ES.JH.8.11",
+       "name": "Sonua"
+      },
+      {
+       "id": "ES.JH.8.12",
+       "name": "Tantnagar"
+      },
+      {
+       "id": "ES.JH.8.13",
+       "name": "Tonto"
+      },
+      {
+       "id": "ES.JH.8.14",
+       "name": "Adityapur"
+      },
+      {
+       "id": "ES.JH.8.15",
+       "name": "Chandil"
+      },
+      {
+       "id": "ES.JH.8.16",
+       "name": "Gobindpur"
+      },
+      {
+       "id": "ES.JH.8.17",
+       "name": "Kuchai"
+      },
+      {
+       "id": "ES.JH.8.18",
+       "name": "Kukru"
+      },
+      {
+       "id": "ES.JH.8.19",
+       "name": "Nimdih"
+      }
+     ]
+    },
+    {
+     "id": "ES.JH.9",
+     "name": "Khunti",
+     "tehsils": [
+      {
+       "id": "ES.JH.9.1",
+       "name": "Kharsawan"
+      },
+      {
+       "id": "ES.JH.9.2",
+       "name": "Tamar"
+      },
+      {
+       "id": "ES.JH.9.3",
+       "name": "Torpa"
+      },
+      {
+       "id": "ES.JH.9.4",
+       "name": "Khunti"
+      },
+      {
+       "id": "ES.JH.9.5",
+       "name": "Simdega"
+      },
+      {
+       "id": "ES.JH.9.6",
+       "name": "Kolebira"
+      },
+      {
+       "id": "ES.JH.9.7",
+       "name": "Bano"
+      },
+      {
+       "id": "ES.JH.9.8",
+       "name": "Bansjor"
+      },
+      {
+       "id": "ES.JH.9.9",
+       "name": "Bolba"
+      },
+      {
+       "id": "ES.JH.9.A",
+       "name": "Jaldega"
+      },
+      {
+       "id": "ES.JH.9.B",
+       "name": "Kersai"
+      },
+      {
+       "id": "ES.JH.9.C",
+       "name": "Kurdeg"
+      },
+      {
+       "id": "ES.JH.9.D",
+       "name": "Pakar Tanr"
+      },
+      {
+       "id": "ES.JH.9.E",
+       "name": "Thethaitangar"
+      }
+     ]
+    },
+    {
+     "id": "ES.JH.A",
+     "name": "Ranchi",
+     "tehsils": [
+      {
+       "id": "ES.JH.A.1",
+       "name": "Ichagarh"
+      },
+      {
+       "id": "ES.JH.A.2",
+       "name": "Silli"
+      },
+      {
+       "id": "ES.JH.A.3",
+       "name": "Khijri"
+      },
+      {
+       "id": "ES.JH.A.4",
+       "name": "Ranchi"
+      },
+      {
+       "id": "ES.JH.A.5",
+       "name": "Hatia"
+      },
+      {
+       "id": "ES.JH.A.6",
+       "name": "Kanke"
+      },
+      {
+       "id": "ES.JH.A.7",
+       "name": "Angara"
+      },
+      {
+       "id": "ES.JH.A.8",
+       "name": "Bero"
+      },
+      {
+       "id": "ES.JH.A.9",
+       "name": "Bundu"
+      },
+      {
+       "id": "ES.JH.A.A",
+       "name": "Burmu"
+      },
+      {
+       "id": "ES.JH.A.B",
+       "name": "Chanho"
+      },
+      {
+       "id": "ES.JH.A.C",
+       "name": "Itki"
+      },
+      {
+       "id": "ES.JH.A.D",
+       "name": "Khelari"
+      },
+      {
+       "id": "ES.JH.A.E",
+       "name": "Lapung"
+      },
+      {
+       "id": "ES.JH.A.F",
+       "name": "Nagri"
+      },
+      {
+       "id": "ES.JH.A.10",
+       "name": "Namkum"
+      },
+      {
+       "id": "ES.JH.A.11",
+       "name": "Ormanjhi"
+      },
+      {
+       "id": "ES.JH.A.12",
+       "name": "Rahe"
+      },
+      {
+       "id": "ES.JH.A.13",
+       "name": "Ratu"
+      },
+      {
+       "id": "ES.JH.A.14",
+       "name": "Sonahatu"
+      }
+     ]
+    },
+    {
+     "id": "ES.JH.B",
+     "name": "Lohardaga",
+     "tehsils": [
+      {
+       "id": "ES.JH.B.1",
+       "name": "Mandar"
+      },
+      {
+       "id": "ES.JH.B.2",
+       "name": "Sisai"
+      },
+      {
+       "id": "ES.JH.B.3",
+       "name": "Gumla"
+      },
+      {
+       "id": "ES.JH.B.4",
+       "name": "Bishunpur"
+      },
+      {
+       "id": "ES.JH.B.5",
+       "name": "Lohardaga"
+      },
+      {
+       "id": "ES.JH.B.6",
+       "name": "Albert EkkaGobindpur"
+      },
+      {
+       "id": "ES.JH.B.7",
+       "name": "BasiaIchagarh"
+      },
+      {
+       "id": "ES.JH.B.8",
+       "name": "ChainpurKuchai"
+      },
+      {
+       "id": "ES.JH.B.9",
+       "name": "DumriKukru"
+      },
+      {
+       "id": "ES.JH.B.A",
+       "name": "GhaghraNimdih"
+      },
+      {
+       "id": "ES.JH.B.B",
+       "name": "KamdaraBano"
+      },
+      {
+       "id": "ES.JH.B.C",
+       "name": "PalkotBansjor"
+      },
+      {
+       "id": "ES.JH.B.D",
+       "name": "RaidihBolba"
+      },
+      {
+       "id": "ES.JH.B.E",
+       "name": "VernoKersai"
+      }
+     ]
+    },
+    {
+     "id": "ES.JH.C",
+     "name": "Hazaribagh",
+     "tehsils": [
+      {
+       "id": "ES.JH.C.1",
+       "name": "Barhi"
+      },
+      {
+       "id": "ES.JH.C.2",
+       "name": "Barkagaon"
+      },
+      {
+       "id": "ES.JH.C.3",
+       "name": "Ramgarh"
+      },
+      {
+       "id": "ES.JH.C.4",
+       "name": "Mandu"
+      },
+      {
+       "id": "ES.JH.C.5",
+       "name": "Hazaribagh"
+      },
+      {
+       "id": "ES.JH.C.6",
+       "name": "BishungarhSimdega"
+      },
+      {
+       "id": "ES.JH.C.7",
+       "name": "ChalkusaThethaitangar"
+      },
+      {
+       "id": "ES.JH.C.8",
+       "name": "Chauparan"
+      },
+      {
+       "id": "ES.JH.C.9",
+       "name": "Churchu"
+      },
+      {
+       "id": "ES.JH.C.A",
+       "name": "Dadi"
+      },
+      {
+       "id": "ES.JH.C.B",
+       "name": "Daru"
+      },
+      {
+       "id": "ES.JH.C.C",
+       "name": "Ichak"
+      },
+      {
+       "id": "ES.JH.C.D",
+       "name": "Katamdag"
+      },
+      {
+       "id": "ES.JH.C.E",
+       "name": "Katkamsandi"
+      },
+      {
+       "id": "ES.JH.C.F",
+       "name": "Keredari"
+      },
+      {
+       "id": "ES.JH.C.10",
+       "name": "Padma"
+      },
+      {
+       "id": "ES.JH.C.11",
+       "name": "Tati Jhariya"
+      },
+      {
+       "id": "ES.JH.C.12",
+       "name": "Chitarpur"
+      },
+      {
+       "id": "ES.JH.C.13",
+       "name": "Dulmi"
+      },
+      {
+       "id": "ES.JH.C.14",
+       "name": "Gola"
+      },
+      {
+       "id": "ES.JH.C.15",
+       "name": "Patratu"
+      }
+     ]
+    },
+    {
+     "id": "ES.JH.D",
+     "name": "Chatra",
+     "tehsils": [
+      {
+       "id": "ES.JH.D.1",
+       "name": "Simaria"
+      },
+      {
+       "id": "ES.JH.D.2",
+       "name": "Chatra"
+      },
+      {
+       "id": "ES.JH.D.3",
+       "name": "Manika"
+      },
+      {
+       "id": "ES.JH.D.4",
+       "name": "Latehar"
+      },
+      {
+       "id": "ES.JH.D.5",
+       "name": "Panki"
+      },
+      {
+       "id": "ES.JH.D.6",
+       "name": "GidhaurHaidernagar"
+      },
+      {
+       "id": "ES.JH.D.7",
+       "name": "ItkhoriHariharganj"
+      },
+      {
+       "id": "ES.JH.D.8",
+       "name": "Kanha ChattiHussainabad"
+      },
+      {
+       "id": "ES.JH.D.9",
+       "name": "KundaManatu"
+      },
+      {
+       "id": "ES.JH.D.A",
+       "name": "LawalaungMedininagar"
+      },
+      {
+       "id": "ES.JH.D.B",
+       "name": "Mayur HandMohammad Ganj"
+      },
+      {
+       "id": "ES.JH.D.C",
+       "name": "PathalgoraNawa Bazar"
+      },
+      {
+       "id": "ES.JH.D.D",
+       "name": "PratappurNawadiha Bazar Nawadiha"
+      },
+      {
+       "id": "ES.JH.D.E",
+       "name": "Shaligram Ram NarayanpurNilambar Pitambarpur"
+      },
+      {
+       "id": "ES.JH.D.F",
+       "name": "TandwaPandu"
+      },
+      {
+       "id": "ES.JH.D.10",
+       "name": "Erki"
+      }
+     ]
+    },
+    {
+     "id": "ES.JH.E",
+     "name": "Palamu",
+     "tehsils": [
+      {
+       "id": "ES.JH.E.1",
+       "name": "Daltonganj"
+      },
+      {
+       "id": "ES.JH.E.2",
+       "name": "Bishrampur"
+      },
+      {
+       "id": "ES.JH.E.3",
+       "name": "Chhatarpur"
+      },
+      {
+       "id": "ES.JH.E.4",
+       "name": "Hussainabad"
+      },
+      {
+       "id": "ES.JH.E.5",
+       "name": "Garhwa"
+      },
+      {
+       "id": "ES.JH.E.6",
+       "name": "Bhawanathpur"
+      },
+      {
+       "id": "ES.JH.E.7",
+       "name": "BardihaGhatshila"
+      },
+      {
+       "id": "ES.JH.E.8",
+       "name": "BhandariaGolmuri Cum Jugsalai"
+      },
+      {
+       "id": "ES.JH.E.9",
+       "name": "BishunpuraMusabani"
+      },
+      {
+       "id": "ES.JH.E.A",
+       "name": "ChiniaPatamda"
+      },
+      {
+       "id": "ES.JH.E.B",
+       "name": "DandaPotka"
+      },
+      {
+       "id": "ES.JH.E.C",
+       "name": "DandaiChitarpur"
+      },
+      {
+       "id": "ES.JH.E.D",
+       "name": "DhurkiDulmi"
+      },
+      {
+       "id": "ES.JH.E.E",
+       "name": "KandiMandu"
+      },
+      {
+       "id": "ES.JH.E.F",
+       "name": "KetarPatratu"
+      },
+      {
+       "id": "ES.JH.E.10",
+       "name": "KharaundhiRamgarh"
+      },
+      {
+       "id": "ES.JH.E.11",
+       "name": "MajhiaonAngara"
+      },
+      {
+       "id": "ES.JH.E.12",
+       "name": "MeralBero"
+      },
+      {
+       "id": "ES.JH.E.13",
+       "name": "NagaruntariBundu"
+      },
+      {
+       "id": "ES.JH.E.14",
+       "name": "RamkandaBurmu"
+      },
+      {
+       "id": "ES.JH.E.15",
+       "name": "RamnaChanho"
+      },
+      {
+       "id": "ES.JH.E.16",
+       "name": "RankaItki"
+      },
+      {
+       "id": "ES.JH.E.17",
+       "name": "SagmaKanke"
+      }
+     ]
+    }
+   ]
+  },
+  "WS.CT": {
+   "id": "WS.CT",
+   "name": "Chhattisgarh",
+   "districts": [
+    {
+     "id": "WS.CT.1",
+     "name": "Bastar",
+     "tehsils": [
+      {
+       "id": "WS.CT.1.1",
+       "name": "Kondagaon"
+      },
+      {
+       "id": "WS.CT.1.2",
+       "name": "Narayanpur"
+      },
+      {
+       "id": "WS.CT.1.3",
+       "name": "Bastar"
+      },
+      {
+       "id": "WS.CT.1.4",
+       "name": "Jagdalpur"
+      },
+      {
+       "id": "WS.CT.1.5",
+       "name": "Chitrakot"
+      },
+      {
+       "id": "WS.CT.1.6",
+       "name": "Dantewara"
+      },
+      {
+       "id": "WS.CT.1.7",
+       "name": "Bijapur"
+      },
+      {
+       "id": "WS.CT.1.8",
+       "name": "Konta"
+      },
+      {
+       "id": "WS.CT.1.9",
+       "name": "Bade Rajpur"
+      },
+      {
+       "id": "WS.CT.1.A",
+       "name": "Bakavand"
+      },
+      {
+       "id": "WS.CT.1.B",
+       "name": "Bastanar"
+      },
+      {
+       "id": "WS.CT.1.C",
+       "name": "Darbha"
+      },
+      {
+       "id": "WS.CT.1.D",
+       "name": "Farasgaon"
+      },
+      {
+       "id": "WS.CT.1.E",
+       "name": "Keskal"
+      },
+      {
+       "id": "WS.CT.1.F",
+       "name": "Lohandiguda"
+      },
+      {
+       "id": "WS.CT.1.10",
+       "name": "Makdi"
+      },
+      {
+       "id": "WS.CT.1.11",
+       "name": "Tokapal"
+      },
+      {
+       "id": "WS.CT.1.12",
+       "name": "Bhairamgarh"
+      },
+      {
+       "id": "WS.CT.1.13",
+       "name": "Bhopalpattnam"
+      },
+      {
+       "id": "WS.CT.1.14",
+       "name": "Usur"
+      },
+      {
+       "id": "WS.CT.1.15",
+       "name": "Chhindgarh"
+      },
+      {
+       "id": "WS.CT.1.16",
+       "name": "Dantewada"
+      },
+      {
+       "id": "WS.CT.1.17",
+       "name": "Gidam"
+      },
+      {
+       "id": "WS.CT.1.18",
+       "name": "Katekalyan"
+      },
+      {
+       "id": "WS.CT.1.19",
+       "name": "Kuakonda"
+      },
+      {
+       "id": "WS.CT.1.1A",
+       "name": "Sukma"
+      },
+      {
+       "id": "WS.CT.1.1B",
+       "name": "Orchha"
+      }
+     ]
+    },
+    {
+     "id": "WS.CT.2",
+     "name": "Kanker",
+     "tehsils": [
+      {
+       "id": "WS.CT.2.1",
+       "name": "Sihawa"
+      },
+      {
+       "id": "WS.CT.2.2",
+       "name": "Sanjari-Balod"
+      },
+      {
+       "id": "WS.CT.2.3",
+       "name": "Dondi Lohara"
+      },
+      {
+       "id": "WS.CT.2.4",
+       "name": "Gunderdehi"
+      },
+      {
+       "id": "WS.CT.2.5",
+       "name": "Antagarh"
+      },
+      {
+       "id": "WS.CT.2.6",
+       "name": "Bhanupratappur"
+      },
+      {
+       "id": "WS.CT.2.7",
+       "name": "Kanker"
+      },
+      {
+       "id": "WS.CT.2.8",
+       "name": "Keshkal"
+      },
+      {
+       "id": "WS.CT.2.9",
+       "name": "Charama"
+      },
+      {
+       "id": "WS.CT.2.A",
+       "name": "Durgkondal"
+      },
+      {
+       "id": "WS.CT.2.B",
+       "name": "Narharpur"
+      },
+      {
+       "id": "WS.CT.2.C",
+       "name": "Pakhanjur"
+      }
+     ]
+    },
+    {
+     "id": "WS.CT.3",
+     "name": "Raipur",
+     "tehsils": [
+      {
+       "id": "WS.CT.3.1",
+       "name": "Baloda Bazar"
+      },
+      {
+       "id": "WS.CT.3.2",
+       "name": "Bhatapara"
+      },
+      {
+       "id": "WS.CT.3.3",
+       "name": "Dharsiwa"
+      },
+      {
+       "id": "WS.CT.3.4",
+       "name": "Raipur Rural"
+      },
+      {
+       "id": "WS.CT.3.5",
+       "name": "Raipur City West"
+      },
+      {
+       "id": "WS.CT.3.6",
+       "name": "Raipur City North"
+      },
+      {
+       "id": "WS.CT.3.7",
+       "name": "Raipur City South"
+      },
+      {
+       "id": "WS.CT.3.8",
+       "name": "Arang"
+      },
+      {
+       "id": "WS.CT.3.9",
+       "name": "Abhanpur"
+      },
+      {
+       "id": "WS.CT.3.A",
+       "name": "Bindranavagarh"
+      },
+      {
+       "id": "WS.CT.3.B",
+       "name": "Chhura"
+      },
+      {
+       "id": "WS.CT.3.C",
+       "name": "Deobhog"
+      },
+      {
+       "id": "WS.CT.3.D",
+       "name": "Mainpur"
+      },
+      {
+       "id": "WS.CT.3.E",
+       "name": "Palari"
+      },
+      {
+       "id": "WS.CT.3.F",
+       "name": "Raipur"
+      },
+      {
+       "id": "WS.CT.3.10",
+       "name": "Simga"
+      },
+      {
+       "id": "WS.CT.3.11",
+       "name": "Tilda"
+      }
+     ]
+    },
+    {
+     "id": "WS.CT.4",
+     "name": "Durg",
+     "tehsils": [
+      {
+       "id": "WS.CT.4.1",
+       "name": "Patan"
+      },
+      {
+       "id": "WS.CT.4.2",
+       "name": "Durg Rural"
+      },
+      {
+       "id": "WS.CT.4.3",
+       "name": "Durg City"
+      },
+      {
+       "id": "WS.CT.4.4",
+       "name": "Bhilai Nagar"
+      },
+      {
+       "id": "WS.CT.4.5",
+       "name": "Vaishali Nagar"
+      },
+      {
+       "id": "WS.CT.4.6",
+       "name": "Ahiwara"
+      },
+      {
+       "id": "WS.CT.4.7",
+       "name": "Saja"
+      },
+      {
+       "id": "WS.CT.4.8",
+       "name": "Bemetara"
+      },
+      {
+       "id": "WS.CT.4.9",
+       "name": "Navagarh"
+      },
+      {
+       "id": "WS.CT.4.A",
+       "name": "Balod"
+      },
+      {
+       "id": "WS.CT.4.B",
+       "name": "Berla"
+      },
+      {
+       "id": "WS.CT.4.C",
+       "name": "Dhamdha"
+      },
+      {
+       "id": "WS.CT.4.D",
+       "name": "Dondi"
+      },
+      {
+       "id": "WS.CT.4.E",
+       "name": "Dondi Luhara"
+      },
+      {
+       "id": "WS.CT.4.F",
+       "name": "Durg"
+      },
+      {
+       "id": "WS.CT.4.10",
+       "name": "Gurur"
+      },
+      {
+       "id": "WS.CT.4.11",
+       "name": "Nawagarh"
+      },
+      {
+       "id": "WS.CT.4.12",
+       "name": "Thanakhamria"
+      }
+     ]
+    },
+    {
+     "id": "WS.CT.5",
+     "name": "Rajnandgaon",
+     "tehsils": [
+      {
+       "id": "WS.CT.5.1",
+       "name": "Pandariya"
+      },
+      {
+       "id": "WS.CT.5.2",
+       "name": "Kawardha"
+      },
+      {
+       "id": "WS.CT.5.3",
+       "name": "Khairagarh"
+      },
+      {
+       "id": "WS.CT.5.4",
+       "name": "Dongargarh"
+      },
+      {
+       "id": "WS.CT.5.5",
+       "name": "Rajnandgaon"
+      },
+      {
+       "id": "WS.CT.5.6",
+       "name": "Dongargaon"
+      },
+      {
+       "id": "WS.CT.5.7",
+       "name": "Khujji"
+      },
+      {
+       "id": "WS.CT.5.8",
+       "name": "Mohla-Manpur"
+      },
+      {
+       "id": "WS.CT.5.9",
+       "name": "Bodla"
+      },
+      {
+       "id": "WS.CT.5.A",
+       "name": "Sahaspur Lohara"
+      },
+      {
+       "id": "WS.CT.5.B",
+       "name": "Ambagarh"
+      },
+      {
+       "id": "WS.CT.5.C",
+       "name": "Chhuikhadan"
+      },
+      {
+       "id": "WS.CT.5.D",
+       "name": "Chhuriya"
+      },
+      {
+       "id": "WS.CT.5.E",
+       "name": "Manpur"
+      },
+      {
+       "id": "WS.CT.5.F",
+       "name": "Mohla"
+      }
+     ]
+    },
+    {
+     "id": "WS.CT.6",
+     "name": "Mahasamund",
+     "tehsils": [
+      {
+       "id": "WS.CT.6.1",
+       "name": "Saraipali"
+      },
+      {
+       "id": "WS.CT.6.2",
+       "name": "Basna"
+      },
+      {
+       "id": "WS.CT.6.3",
+       "name": "Khallari"
+      },
+      {
+       "id": "WS.CT.6.4",
+       "name": "Mahasamund"
+      },
+      {
+       "id": "WS.CT.6.5",
+       "name": "Rajim"
+      },
+      {
+       "id": "WS.CT.6.6",
+       "name": "Bindrawagarh"
+      },
+      {
+       "id": "WS.CT.6.7",
+       "name": "Kurud"
+      },
+      {
+       "id": "WS.CT.6.8",
+       "name": "Dhamtari"
+      },
+      {
+       "id": "WS.CT.6.9",
+       "name": "Magarlod"
+      },
+      {
+       "id": "WS.CT.6.A",
+       "name": "Nagri"
+      },
+      {
+       "id": "WS.CT.6.B",
+       "name": "Bagbahra"
+      },
+      {
+       "id": "WS.CT.6.C",
+       "name": "Pithora"
+      }
+     ]
+    },
+    {
+     "id": "WS.CT.7",
+     "name": "Bilaspur",
+     "tehsils": [
+      {
+       "id": "WS.CT.7.1",
+       "name": "Kota"
+      },
+      {
+       "id": "WS.CT.7.2",
+       "name": "Lormi"
+      },
+      {
+       "id": "WS.CT.7.3",
+       "name": "Mungeli"
+      },
+      {
+       "id": "WS.CT.7.4",
+       "name": "Takhatpur"
+      },
+      {
+       "id": "WS.CT.7.5",
+       "name": "Bilha"
+      },
+      {
+       "id": "WS.CT.7.6",
+       "name": "Bilaspur"
+      },
+      {
+       "id": "WS.CT.7.7",
+       "name": "Beltara"
+      },
+      {
+       "id": "WS.CT.7.8",
+       "name": "Masturi"
+      },
+      {
+       "id": "WS.CT.7.9",
+       "name": "Pathariya"
+      },
+      {
+       "id": "WS.CT.7.A",
+       "name": "Pendra"
+      },
+      {
+       "id": "WS.CT.7.B",
+       "name": "Pendra Road Gorella"
+      }
+     ]
+    },
+    {
+     "id": "WS.CT.8",
+     "name": "Janjgir-Champa",
+     "tehsils": [
+      {
+       "id": "WS.CT.8.1",
+       "name": "Akaltara"
+      },
+      {
+       "id": "WS.CT.8.2",
+       "name": "Janjgir-Champa"
+      },
+      {
+       "id": "WS.CT.8.3",
+       "name": "Sakti"
+      },
+      {
+       "id": "WS.CT.8.4",
+       "name": "Chandrapur"
+      },
+      {
+       "id": "WS.CT.8.5",
+       "name": "Jaijaipur"
+      },
+      {
+       "id": "WS.CT.8.6",
+       "name": "Pamgarh"
+      },
+      {
+       "id": "WS.CT.8.7",
+       "name": "Bilaigarh"
+      },
+      {
+       "id": "WS.CT.8.8",
+       "name": "Kasdol"
+      },
+      {
+       "id": "WS.CT.8.9",
+       "name": "Baloda"
+      },
+      {
+       "id": "WS.CT.8.A",
+       "name": "Champa"
+      },
+      {
+       "id": "WS.CT.8.B",
+       "name": "Dabhra"
+      },
+      {
+       "id": "WS.CT.8.C",
+       "name": "Janjgir"
+      },
+      {
+       "id": "WS.CT.8.D",
+       "name": "Malkharoda"
+      },
+      {
+       "id": "WS.CT.8.E",
+       "name": "Nawagarh"
+      }
+     ]
+    },
+    {
+     "id": "WS.CT.9",
+     "name": "Korba",
+     "tehsils": [
+      {
+       "id": "WS.CT.9.1",
+       "name": "Bharatpur-Sonhat"
+      },
+      {
+       "id": "WS.CT.9.2",
+       "name": "Manendragarh"
+      },
+      {
+       "id": "WS.CT.9.3",
+       "name": "Baikunthpur"
+      },
+      {
+       "id": "WS.CT.9.4",
+       "name": "Rampur"
+      },
+      {
+       "id": "WS.CT.9.5",
+       "name": "Korba"
+      },
+      {
+       "id": "WS.CT.9.6",
+       "name": "Katghora"
+      },
+      {
+       "id": "WS.CT.9.7",
+       "name": "Pali-Tanakhar"
+      },
+      {
+       "id": "WS.CT.9.8",
+       "name": "Marwahi"
+      },
+      {
+       "id": "WS.CT.9.9",
+       "name": "Kartala"
+      },
+      {
+       "id": "WS.CT.9.A",
+       "name": "Pali"
+      },
+      {
+       "id": "WS.CT.9.B",
+       "name": "Poundi Uproda"
+      },
+      {
+       "id": "WS.CT.9.C",
+       "name": "Bharatpur"
+      },
+      {
+       "id": "WS.CT.9.D",
+       "name": "Khadganva"
+      },
+      {
+       "id": "WS.CT.9.E",
+       "name": "Sonhat"
+      }
+     ]
+    },
+    {
+     "id": "WS.CT.A",
+     "name": "Sarguja",
+     "tehsils": [
+      {
+       "id": "WS.CT.A.1",
+       "name": "Premnagar"
+      },
+      {
+       "id": "WS.CT.A.2",
+       "name": "Bhatgaon"
+      },
+      {
+       "id": "WS.CT.A.3",
+       "name": "Pratappur"
+      },
+      {
+       "id": "WS.CT.A.4",
+       "name": "Ramanujganj"
+      },
+      {
+       "id": "WS.CT.A.5",
+       "name": "Samri"
+      },
+      {
+       "id": "WS.CT.A.6",
+       "name": "Lundra"
+      },
+      {
+       "id": "WS.CT.A.7",
+       "name": "Ambikapur"
+      },
+      {
+       "id": "WS.CT.A.8",
+       "name": "Sitapur"
+      },
+      {
+       "id": "WS.CT.A.9",
+       "name": "Balrampur"
+      },
+      {
+       "id": "WS.CT.A.A",
+       "name": "Batouli"
+      },
+      {
+       "id": "WS.CT.A.B",
+       "name": "Bhaiyathan"
+      },
+      {
+       "id": "WS.CT.A.C",
+       "name": "Lakhanpur"
+      },
+      {
+       "id": "WS.CT.A.D",
+       "name": "Mainpat"
+      },
+      {
+       "id": "WS.CT.A.E",
+       "name": "Oudgi"
+      },
+      {
+       "id": "WS.CT.A.F",
+       "name": "Rajpur"
+      },
+      {
+       "id": "WS.CT.A.10",
+       "name": "Ramanujnagar"
+      },
+      {
+       "id": "WS.CT.A.11",
+       "name": "Shankargarh"
+      },
+      {
+       "id": "WS.CT.A.12",
+       "name": "Surajpur"
+      },
+      {
+       "id": "WS.CT.A.13",
+       "name": "Udaypur"
+      },
+      {
+       "id": "WS.CT.A.14",
+       "name": "Wadrafnagar"
+      }
+     ]
+    },
+    {
+     "id": "WS.CT.B",
+     "name": "Raigarh",
+     "tehsils": [
+      {
+       "id": "WS.CT.B.1",
+       "name": "Jashpur"
+      },
+      {
+       "id": "WS.CT.B.2",
+       "name": "Kunkuri"
+      },
+      {
+       "id": "WS.CT.B.3",
+       "name": "Pathalgaon"
+      },
+      {
+       "id": "WS.CT.B.4",
+       "name": "Lailunga"
+      },
+      {
+       "id": "WS.CT.B.5",
+       "name": "Raigarh"
+      },
+      {
+       "id": "WS.CT.B.6",
+       "name": "Sarangarh"
+      },
+      {
+       "id": "WS.CT.B.7",
+       "name": "Kharsia"
+      },
+      {
+       "id": "WS.CT.B.8",
+       "name": "Dharamjaigarh"
+      },
+      {
+       "id": "WS.CT.B.9",
+       "name": "Bagicha"
+      },
+      {
+       "id": "WS.CT.B.A",
+       "name": "Duldula"
+      },
+      {
+       "id": "WS.CT.B.B",
+       "name": "Farsabahar"
+      },
+      {
+       "id": "WS.CT.B.C",
+       "name": "Kansabel"
+      },
+      {
+       "id": "WS.CT.B.D",
+       "name": "Manora"
+      },
+      {
+       "id": "WS.CT.B.E",
+       "name": "Baramkela"
+      },
+      {
+       "id": "WS.CT.B.F",
+       "name": "Gharghoda"
+      },
+      {
+       "id": "WS.CT.B.10",
+       "name": "Pusour"
+      },
+      {
+       "id": "WS.CT.B.11",
+       "name": "Tamnar"
+      },
+      {
+       "id": "WS.CT.B.12",
+       "name": "Udaipur"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

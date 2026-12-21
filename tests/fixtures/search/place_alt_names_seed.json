@@ -1,0 +1,59 @@
+{
+ "_about": "SYNTHETIC fixture for tests/test_search.py: same shape as static/data/place_alt_names_seed.json, but every location_id points at a place in tests/fixtures/search/subcontinent_districts.json (or at a live country/state, which geography applies do not renumber).",
+ "names": [
+  {
+   "location_id": "ES.OR",
+   "name": "Orissa",
+   "kind": "former",
+   "note": "state Odisha"
+  },
+  {
+   "location_id": "WS.MH",
+   "name": "Bombay",
+   "kind": "former",
+   "note": "state Maharashtra"
+  },
+  {
+   "location_id": "WS.MH.34",
+   "name": "Bombay",
+   "kind": "former",
+   "note": "district Mumbai"
+  },
+  {
+   "location_id": "WS.MH.35",
+   "name": "Bombay",
+   "kind": "former",
+   "note": "district Mumbai Suburban"
+  },
+  {
+   "location_id": "NS.HR.9",
+   "name": "Gurugram",
+   "kind": "official",
+   "note": "district Gurgaon"
+  },
+  {
+   "location_id": "NS.HR.9.5",
+   "name": "Gurugram",
+   "kind": "official",
+   "note": "tehsil Gurgaon"
+  },
+  {
+   "location_id": "NS.UP",
+   "name": "UP",
+   "kind": "short",
+   "note": "state Uttar Pradesh"
+  },
+  {
+   "location_id": "O_AS_MMR",
+   "name": "Burma",
+   "kind": "former",
+   "note": "country Myanmar"
+  },
+  {
+   "location_id": "O_AS_IND",
+   "name": "Bharat",
+   "kind": "official",
+   "note": "country India"
+  }
+ ]
+}

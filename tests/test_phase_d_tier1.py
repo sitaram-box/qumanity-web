@@ -18,6 +18,9 @@ B = ROOT / "india-geo-audit" / "phaseD" / "batch"
 BUILD = B / "build_tier1_ops.py"
 RUN = ROOT / "india-geo-audit" / "phaseC" / "run_phase_c.py"
 VERIFY = ROOT / "india-geo-audit" / "phaseD" / "verify_phase_d.py"
+# Frozen pre-apply snapshot of the derived file (Tier 1 states only). The live static/data file was
+# rewritten by the Tier 1 apply, so reading it here would test the builder against post-apply ids.
+FROZEN = ROOT / "tests" / "fixtures" / "phase_d" / "tier1_derived_pre_apply.json"
 T1 = ["CS.LD", "CS.AN", "CS.CH", "CS.DN", "CS.DD", "CS.PY", "CS.LA", "WS.GA", "CS.SK"]
 fails = []
 sys.path.insert(0, str(ROOT))
@@ -31,7 +34,7 @@ def check(label, cond):
 
 
 def stand_in(tmp):
-    der = json.loads((ROOT / "static" / "data" / "india_districts_tehsils.json").read_text(encoding="utf-8"))["states"]
+    der = json.loads(FROZEN.read_text(encoding="utf-8"))["states"]
     states = []
     for st in T1:
         f = next(B.glob(f"??_{st}"))

@@ -22,12 +22,28 @@ os.close(_fd)
 os.environ["QM_DB_PATH"] = _DB_PATH
 os.environ["QM_DISABLE_SCHEDULER"] = "1"
 
+import account_core  # noqa: E402
 import app as appmod  # noqa: E402
 import db as dbmod  # noqa: E402
+import provisional_location_core  # noqa: E402
 import search_core  # noqa: E402
 import staff_core  # noqa: E402
 
-# Villages under real Tehsil ids from subcontinent_districts.json.
+# A small SYNTHETIC districts file and alternate-names seed (tests/fixtures/search/), not the live
+# static/data files: geography applies renumber live districts and tehsils, which used to break the
+# names and ids below. Countries, zones and states still come from the live world/states files,
+# which those applies do not change. Swapped in before the first read of either file.
+FIXTURES = os.path.join(ROOT, "tests", "fixtures", "search")
+FIXTURE_DISTRICTS = search_core.Path(FIXTURES) / "subcontinent_districts.json"
+FIXTURE_ALT_SEED = search_core.Path(FIXTURES) / "place_alt_names_seed.json"
+search_core.DISTRICTS_FILE = FIXTURE_DISTRICTS
+search_core.ALT_NAMES_SEED_FILE = FIXTURE_ALT_SEED
+account_core.SUBCONTINENT_DISTRICTS_FILE = FIXTURE_DISTRICTS
+appmod.SUBCONTINENT_DISTRICTS_FILE = FIXTURE_DISTRICTS
+provisional_location_core.SUBCONTINENT_DISTRICTS_FILE = FIXTURE_DISTRICTS
+FIXTURE_SEED_ROWS = len(__import__("json").loads(FIXTURE_ALT_SEED.read_text(encoding="utf-8"))["names"])
+
+# Villages under Tehsil ids from the synthetic districts fixture.
 VILLAGES = [
     ("CS.DL.3.4.1A", "CS.DL.3.4", "Rohini Sector 24"),
     ("CS.DL.3.4.1B", "CS.DL.3.4", "Rohini Sector 25"),
@@ -41,6 +57,9 @@ VILLAGES = [
     ("NS.PB.1.7.115", "NS.PB.1.7", "Purian Kalan"),
 ]
 _seed = dbmod.get_db()
+# Importing app already seeded place_alt_names from the live seed file into this throwaway database
+# (app's boot-time index check); start it again from the fixture seed only.
+_seed.execute("DELETE FROM place_alt_names")
 _seed.executemany("INSERT OR REPLACE INTO india_villages (id, tehsil_id, name) VALUES (?, ?, ?)", VILLAGES)
 _seed.commit()
 started = time.time()
@@ -234,7 +253,7 @@ code, r = search(q="UP")
 check("'UP' -> Uttar Pradesh first", first(r).get("name") == "Uttar Pradesh")
 conn = dbmod.get_db()
 seeded = conn.execute("SELECT COUNT(*) FROM place_alt_names WHERE source = 'seed'").fetchone()[0]
-check("the seed file filled place_alt_names", seeded >= 100)
+check("the seed file filled place_alt_names (every seed row loaded)", seeded == FIXTURE_SEED_ROWS)
 new_id = search_core.add_alt_name(conn, "NS.UP.8", "Zorbaville", "former", added_by=mentor["user_id"])
 check("add_alt_name: searchable at once, no rebuild",
       first(search_core.search(conn, "Zorbaville", None))["id"] == "NS.UP.8")

@@ -3,7 +3,7 @@
 scripts/edit_master_location.py reparent/merge, and scope checks that follow the real chain.
 
 Part 1  location_id_history rules (no reuse, no cycles, same level, approved-only, never deleted).
-Part 2  The live prefix bug, on today's data: Panipat Rural (NS.HR.I.2) holds villages whose ids
+Part 2  The live prefix bug, on pre-Phase-B data (frozen snapshot): Panipat Rural (NS.HR.I.2) holds villages whose ids
         start with NS.HR.3.6 (Karnal's old tehsil). Karnal's staff must NOT cover them.
 Part 3  Bahadurgarh end to end: tehsil NS.HR.8.5 moves from Rohtak (NS.HR.8) to Jhajjar (NS.HR.C)
         as NS.HR.C.3 through the edit tool (dry run first, then apply, then re-run). Its villages
@@ -109,12 +109,23 @@ except sqlite3.DatabaseError:
 check("rows can never be deleted", not deleted)
 
 # ------------------------------------------------------------------ shared fixtures
-DISTRICTS = json.loads(Path(search_core.DISTRICTS_FILE).read_text(encoding="utf-8"))
+# Parts 2-3 replay the Phase A scenario on Haryana as it was before Phase B/C, from a frozen snapshot.
+# The live derived file has since been rewritten by Phase C (Bahadurgarh really moved), so reading it here
+# would run the "before" half of the scenario on "after" data.
+PRE_PHASE_B = ROOT / "tests" / "fixtures" / "geography" / "haryana_pre_phase_b.json"
+DISTRICTS = json.loads(PRE_PHASE_B.read_text(encoding="utf-8"))
 hr = DISTRICTS["states"]["NS.HR"]["districts"]
-check("today's data: Bahadurgarh NS.HR.8.5 sits under Rohtak NS.HR.8",
+check("pre-Phase-B snapshot: Bahadurgarh NS.HR.8.5 sits under Rohtak NS.HR.8",
       any(t["id"] == "NS.HR.8.5" for d in hr if d["id"] == "NS.HR.8" for t in d["tehsils"]))
-check("today's data: Jhajjar NS.HR.C exists and has no NS.HR.C.3",
+check("pre-Phase-B snapshot: Jhajjar NS.HR.C exists and has no NS.HR.C.3",
       any(d["id"] == "NS.HR.C" and all(t["id"] != "NS.HR.C.3" for t in d["tehsils"]) for d in hr))
+
+# Today's live data, after Phase C: Bahadurgarh is NS.HR.C.3 under Jhajjar and NS.HR.8.5 is gone.
+live_hr = json.loads(Path(search_core.DISTRICTS_FILE).read_text(encoding="utf-8"))["states"]["NS.HR"]["districts"]
+check("today's data (post-Phase-C): Bahadurgarh NS.HR.C.3 sits under Jhajjar NS.HR.C",
+      any(t["id"] == "NS.HR.C.3" and t["name"] == "Bahadurgarh" for d in live_hr if d["id"] == "NS.HR.C" for t in d["tehsils"]))
+check("today's data (post-Phase-C): NS.HR.8.5 no longer exists anywhere in Haryana",
+      all(t["id"] != "NS.HR.8.5" for d in live_hr for t in d["tehsils"]))
 
 BAHADURGARH_VILLAGES = [("NS.HR.8.5.1", "Asanda"), ("NS.HR.8.5.2", "Kasar"), ("NS.HR.8.5.3", "Lagarpur")]
 PANIPAT_RURAL_VILLAGES = [("NS.HR.3.6.1", "Adiyana"), ("NS.HR.3.6.30", "Mahmadpur")]
@@ -134,10 +145,10 @@ def rebuild_index(districts_file):
     search_core._clear_caches()
 
 
-rebuild_index(search_core.DISTRICTS_FILE)
+rebuild_index(PRE_PHASE_B)
 
 # ------------------------------------------------------------------ Part 2
-print("\nPart 2: the prefix bug on today's data (Panipat Rural villages carry Karnal-style ids)")
+print("\nPart 2: the prefix bug on pre-Phase-B data (Panipat Rural villages carry Karnal-style ids)")
 check("Panipat district NS.HR.I covers Adiyana NS.HR.3.6.1", staff_core.location_covers("NS.HR.I", "NS.HR.3.6.1"))
 check("Karnal district NS.HR.3 does NOT cover Adiyana (prefix shortcut fixed)",
       not staff_core.location_covers("NS.HR.3", "NS.HR.3.6.1"))

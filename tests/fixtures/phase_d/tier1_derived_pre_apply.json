@@ -1,0 +1,731 @@
+{
+ "_frozen": "static/data/india_districts_tehsils.json at 43bb4c5 (last commit before the Tier 1 apply 1c90f39); only the Tier 1 states. Do not regenerate.",
+ "states": {
+  "CS.LD": {
+   "id": "CS.LD",
+   "name": "Lakshadweep",
+   "districts": [
+    {
+     "id": "CS.LD.1",
+     "name": "Lakshadweep",
+     "tehsils": [
+      {
+       "id": "CS.LD.1.1",
+       "name": "Kavaratti"
+      },
+      {
+       "id": "CS.LD.1.2",
+       "name": "Agatti"
+      },
+      {
+       "id": "CS.LD.1.3",
+       "name": "Amini"
+      },
+      {
+       "id": "CS.LD.1.4",
+       "name": "Andrott"
+      },
+      {
+       "id": "CS.LD.1.5",
+       "name": "Kadmat"
+      },
+      {
+       "id": "CS.LD.1.6",
+       "name": "Kalpeni"
+      },
+      {
+       "id": "CS.LD.1.7",
+       "name": "Kiltan"
+      },
+      {
+       "id": "CS.LD.1.8",
+       "name": "Chetlat"
+      },
+      {
+       "id": "CS.LD.1.9",
+       "name": "Bitra"
+      },
+      {
+       "id": "CS.LD.1.A",
+       "name": "Minicoy"
+      }
+     ]
+    }
+   ]
+  },
+  "CS.AN": {
+   "id": "CS.AN",
+   "name": "Andaman and Nicobar Islands",
+   "districts": [
+    {
+     "id": "CS.AN.1",
+     "name": "Andaman and Nicobar Islands",
+     "tehsils": [
+      {
+       "id": "CS.AN.1.1",
+       "name": "Port Blair"
+      },
+      {
+       "id": "CS.AN.1.2",
+       "name": "Ferrargunj"
+      },
+      {
+       "id": "CS.AN.1.3",
+       "name": "Little Andaman"
+      },
+      {
+       "id": "CS.AN.1.4",
+       "name": "Diglipur"
+      },
+      {
+       "id": "CS.AN.1.5",
+       "name": "Mayabunder"
+      },
+      {
+       "id": "CS.AN.1.6",
+       "name": "Rangat"
+      },
+      {
+       "id": "CS.AN.1.7",
+       "name": "Car Nicobar"
+      },
+      {
+       "id": "CS.AN.1.8",
+       "name": "Nancowry"
+      },
+      {
+       "id": "CS.AN.1.9",
+       "name": "Kamorta"
+      },
+      {
+       "id": "CS.AN.1.A",
+       "name": "Katchal"
+      },
+      {
+       "id": "CS.AN.1.B",
+       "name": "Teressa-Chowra"
+      },
+      {
+       "id": "CS.AN.1.C",
+       "name": "Great Nicobar"
+      },
+      {
+       "id": "CS.AN.1.D",
+       "name": "Nancowry"
+      }
+     ]
+    }
+   ]
+  },
+  "CS.CH": {
+   "id": "CS.CH",
+   "name": "Chandigarh",
+   "districts": [
+    {
+     "id": "CS.CH.1",
+     "name": "Chandigarh",
+     "tehsils": [
+      {
+       "id": "CS.CH.1.1",
+       "name": "SDM Central"
+      },
+      {
+       "id": "CS.CH.1.2",
+       "name": "SDM East"
+      },
+      {
+       "id": "CS.CH.1.3",
+       "name": "SDM South"
+      }
+     ]
+    }
+   ]
+  },
+  "CS.DN": {
+   "id": "CS.DN",
+   "name": "Dadra and Nagar Haveli",
+   "districts": [
+    {
+     "id": "CS.DN.1",
+     "name": "Dadra and Nagar Haveli",
+     "tehsils": [
+      {
+       "id": "CS.DN.1.1",
+       "name": "Dadra"
+      },
+      {
+       "id": "CS.DN.1.2",
+       "name": "Nagar Haveli"
+      }
+     ]
+    }
+   ]
+  },
+  "CS.DD": {
+   "id": "CS.DD",
+   "name": "Daman and Diu",
+   "districts": [
+    {
+     "id": "CS.DD.1",
+     "name": "Daman and Diu",
+     "tehsils": [
+      {
+       "id": "CS.DD.1.1",
+       "name": "Daman"
+      },
+      {
+       "id": "CS.DD.1.2",
+       "name": "Diu"
+      }
+     ]
+    }
+   ]
+  },
+  "CS.PY": {
+   "id": "CS.PY",
+   "name": "Puducherry",
+   "districts": [
+    {
+     "id": "CS.PY.1",
+     "name": "Puducherry",
+     "tehsils": [
+      {
+       "id": "CS.PY.1.1",
+       "name": "Mannadipet"
+      },
+      {
+       "id": "CS.PY.1.2",
+       "name": "Thirubhuvanai"
+      },
+      {
+       "id": "CS.PY.1.3",
+       "name": "Oussudu"
+      },
+      {
+       "id": "CS.PY.1.4",
+       "name": "Mangalam"
+      },
+      {
+       "id": "CS.PY.1.5",
+       "name": "Villianur"
+      },
+      {
+       "id": "CS.PY.1.6",
+       "name": "Ozhukarai"
+      },
+      {
+       "id": "CS.PY.1.7",
+       "name": "Kadirkamam"
+      },
+      {
+       "id": "CS.PY.1.8",
+       "name": "Indira Nagar"
+      },
+      {
+       "id": "CS.PY.1.9",
+       "name": "Thattanchavady"
+      },
+      {
+       "id": "CS.PY.1.A",
+       "name": "Kamaraj Nagar"
+      },
+      {
+       "id": "CS.PY.1.B",
+       "name": "Lawspet"
+      },
+      {
+       "id": "CS.PY.1.C",
+       "name": "Kalapet"
+      },
+      {
+       "id": "CS.PY.1.D",
+       "name": "Muthialpet"
+      },
+      {
+       "id": "CS.PY.1.E",
+       "name": "Raj Bhavan"
+      },
+      {
+       "id": "CS.PY.1.F",
+       "name": "Oupalam"
+      },
+      {
+       "id": "CS.PY.1.10",
+       "name": "Orleampeth"
+      },
+      {
+       "id": "CS.PY.1.11",
+       "name": "Nellithope"
+      },
+      {
+       "id": "CS.PY.1.12",
+       "name": "Mudaliarpet"
+      },
+      {
+       "id": "CS.PY.1.13",
+       "name": "Ariankuppam"
+      },
+      {
+       "id": "CS.PY.1.14",
+       "name": "Manavely"
+      },
+      {
+       "id": "CS.PY.1.15",
+       "name": "Embalam"
+      },
+      {
+       "id": "CS.PY.1.16",
+       "name": "Nettapakkam"
+      },
+      {
+       "id": "CS.PY.1.17",
+       "name": "Bahour"
+      },
+      {
+       "id": "CS.PY.1.18",
+       "name": "Nedungadu"
+      },
+      {
+       "id": "CS.PY.1.19",
+       "name": "Thirunallar"
+      },
+      {
+       "id": "CS.PY.1.1A",
+       "name": "Karaikal North"
+      },
+      {
+       "id": "CS.PY.1.1B",
+       "name": "Karaikal South"
+      },
+      {
+       "id": "CS.PY.1.1C",
+       "name": "Neravy - T.R. Pattinam"
+      },
+      {
+       "id": "CS.PY.1.1D",
+       "name": "Mahe"
+      },
+      {
+       "id": "CS.PY.1.1E",
+       "name": "Yanam"
+      },
+      {
+       "id": "CS.PY.1.1F",
+       "name": "Ozhukarai Taluk"
+      }
+     ]
+    },
+    {
+     "id": "CS.PY.2",
+     "name": "Mahe",
+     "tehsils": [
+      {
+       "id": "CS.PY.2.1",
+       "name": "Mahe Taluk"
+      }
+     ]
+    },
+    {
+     "id": "CS.PY.3",
+     "name": "Yanam",
+     "tehsils": [
+      {
+       "id": "CS.PY.3.1",
+       "name": "Yanam Taluk"
+      }
+     ]
+    }
+   ]
+  },
+  "CS.LA": {
+   "id": "CS.LA",
+   "name": "Ladakh",
+   "districts": [
+    {
+     "id": "CS.LA.1",
+     "name": "Ladakh",
+     "tehsils": [
+      {
+       "id": "CS.LA.1.1",
+       "name": "Leh"
+      },
+      {
+       "id": "CS.LA.1.2",
+       "name": "Khaltsi"
+      },
+      {
+       "id": "CS.LA.1.3",
+       "name": "Nyoma"
+      },
+      {
+       "id": "CS.LA.1.4",
+       "name": "Kharu"
+      },
+      {
+       "id": "CS.LA.1.5",
+       "name": "Diskit Nubra"
+      },
+      {
+       "id": "CS.LA.1.6",
+       "name": "Saspol"
+      },
+      {
+       "id": "CS.LA.1.7",
+       "name": "Durbuk"
+      },
+      {
+       "id": "CS.LA.1.8",
+       "name": "Sumoor"
+      },
+      {
+       "id": "CS.LA.1.9",
+       "name": "Drass"
+      },
+      {
+       "id": "CS.LA.1.A",
+       "name": "Kargil"
+      },
+      {
+       "id": "CS.LA.1.B",
+       "name": "Shargole"
+      },
+      {
+       "id": "CS.LA.1.C",
+       "name": "Shakar-Chiktan"
+      },
+      {
+       "id": "CS.LA.1.D",
+       "name": "Sankoo"
+      },
+      {
+       "id": "CS.LA.1.E",
+       "name": "Taisuru"
+      },
+      {
+       "id": "CS.LA.1.F",
+       "name": "Zanskar"
+      }
+     ]
+    }
+   ]
+  },
+  "WS.GA": {
+   "id": "WS.GA",
+   "name": "Goa",
+   "districts": [
+    {
+     "id": "WS.GA.1",
+     "name": "North Goa",
+     "tehsils": [
+      {
+       "id": "WS.GA.1.1",
+       "name": "Mandrem"
+      },
+      {
+       "id": "WS.GA.1.2",
+       "name": "Pernem"
+      },
+      {
+       "id": "WS.GA.1.3",
+       "name": "Bicholim"
+      },
+      {
+       "id": "WS.GA.1.4",
+       "name": "Tivim"
+      },
+      {
+       "id": "WS.GA.1.5",
+       "name": "Mapusa"
+      },
+      {
+       "id": "WS.GA.1.6",
+       "name": "Siolim"
+      },
+      {
+       "id": "WS.GA.1.7",
+       "name": "Saligao"
+      },
+      {
+       "id": "WS.GA.1.8",
+       "name": "Calangute"
+      },
+      {
+       "id": "WS.GA.1.9",
+       "name": "Porvorim"
+      },
+      {
+       "id": "WS.GA.1.A",
+       "name": "Aldona"
+      },
+      {
+       "id": "WS.GA.1.B",
+       "name": "Panaji"
+      },
+      {
+       "id": "WS.GA.1.C",
+       "name": "Taleigao"
+      },
+      {
+       "id": "WS.GA.1.D",
+       "name": "Santa Cruz"
+      },
+      {
+       "id": "WS.GA.1.E",
+       "name": "St. Andre"
+      },
+      {
+       "id": "WS.GA.1.F",
+       "name": "Cumbarjua"
+      },
+      {
+       "id": "WS.GA.1.10",
+       "name": "Maem"
+      },
+      {
+       "id": "WS.GA.1.11",
+       "name": "Sanquelim"
+      },
+      {
+       "id": "WS.GA.1.12",
+       "name": "Poriem"
+      },
+      {
+       "id": "WS.GA.1.13",
+       "name": "Valpoi"
+      },
+      {
+       "id": "WS.GA.1.14",
+       "name": "Priol"
+      }
+     ]
+    },
+    {
+     "id": "WS.GA.2",
+     "name": "South Goa",
+     "tehsils": [
+      {
+       "id": "WS.GA.2.1",
+       "name": "Ponda"
+      },
+      {
+       "id": "WS.GA.2.2",
+       "name": "Siroda"
+      },
+      {
+       "id": "WS.GA.2.3",
+       "name": "Marcaim"
+      },
+      {
+       "id": "WS.GA.2.4",
+       "name": "Mormugao"
+      },
+      {
+       "id": "WS.GA.2.5",
+       "name": "Vasco Da Gama"
+      },
+      {
+       "id": "WS.GA.2.6",
+       "name": "Dabolim"
+      },
+      {
+       "id": "WS.GA.2.7",
+       "name": "Cortalim"
+      },
+      {
+       "id": "WS.GA.2.8",
+       "name": "Nuvem"
+      },
+      {
+       "id": "WS.GA.2.9",
+       "name": "Curtorim"
+      },
+      {
+       "id": "WS.GA.2.A",
+       "name": "Fatorda"
+      },
+      {
+       "id": "WS.GA.2.B",
+       "name": "Margao"
+      },
+      {
+       "id": "WS.GA.2.C",
+       "name": "Benaulim"
+      },
+      {
+       "id": "WS.GA.2.D",
+       "name": "Navelim"
+      },
+      {
+       "id": "WS.GA.2.E",
+       "name": "Cuncolim"
+      },
+      {
+       "id": "WS.GA.2.F",
+       "name": "Velim"
+      },
+      {
+       "id": "WS.GA.2.10",
+       "name": "Quepem"
+      },
+      {
+       "id": "WS.GA.2.11",
+       "name": "Curchorem"
+      },
+      {
+       "id": "WS.GA.2.12",
+       "name": "Sanvordem"
+      },
+      {
+       "id": "WS.GA.2.13",
+       "name": "Sanguem"
+      },
+      {
+       "id": "WS.GA.2.14",
+       "name": "Canacona"
+      }
+     ]
+    }
+   ]
+  },
+  "CS.SK": {
+   "id": "CS.SK",
+   "name": "Sikkim",
+   "districts": [
+    {
+     "id": "CS.SK.1",
+     "name": "Sikkim",
+     "tehsils": [
+      {
+       "id": "CS.SK.1.1",
+       "name": "Yoksam-Tashiding"
+      },
+      {
+       "id": "CS.SK.1.2",
+       "name": "Yangthang"
+      },
+      {
+       "id": "CS.SK.1.3",
+       "name": "Maneybong-Dentam"
+      },
+      {
+       "id": "CS.SK.1.4",
+       "name": "Gyalshing-Barnyak"
+      },
+      {
+       "id": "CS.SK.1.5",
+       "name": "Rinchenpong"
+      },
+      {
+       "id": "CS.SK.1.6",
+       "name": "Daramdin"
+      },
+      {
+       "id": "CS.SK.1.7",
+       "name": "Soreng-Chakung"
+      },
+      {
+       "id": "CS.SK.1.8",
+       "name": "Salghari-Zoom"
+      },
+      {
+       "id": "CS.SK.1.9",
+       "name": "Barfung"
+      },
+      {
+       "id": "CS.SK.1.A",
+       "name": "Poklok-Kamrang"
+      },
+      {
+       "id": "CS.SK.1.B",
+       "name": "Namchi-Singhithang"
+      },
+      {
+       "id": "CS.SK.1.C",
+       "name": "Melli"
+      },
+      {
+       "id": "CS.SK.1.D",
+       "name": "Namthang-Rateypani"
+      },
+      {
+       "id": "CS.SK.1.E",
+       "name": "Temi-Namphing"
+      },
+      {
+       "id": "CS.SK.1.F",
+       "name": "Rangang-Yangang"
+      },
+      {
+       "id": "CS.SK.1.10",
+       "name": "Tumin-Lingee"
+      },
+      {
+       "id": "CS.SK.1.11",
+       "name": "Khamdong-Singtam"
+      },
+      {
+       "id": "CS.SK.1.12",
+       "name": "West Pendam"
+      },
+      {
+       "id": "CS.SK.1.13",
+       "name": "Rhenock"
+      },
+      {
+       "id": "CS.SK.1.14",
+       "name": "Chujachen"
+      },
+      {
+       "id": "CS.SK.1.15",
+       "name": "Gnathang-Machong"
+      },
+      {
+       "id": "CS.SK.1.16",
+       "name": "Namchaybong"
+      },
+      {
+       "id": "CS.SK.1.17",
+       "name": "Shyari"
+      },
+      {
+       "id": "CS.SK.1.18",
+       "name": "Martam-Rumtek"
+      },
+      {
+       "id": "CS.SK.1.19",
+       "name": "Upper Tadong"
+      },
+      {
+       "id": "CS.SK.1.1A",
+       "name": "Arithang"
+      },
+      {
+       "id": "CS.SK.1.1B",
+       "name": "Gangtok"
+      },
+      {
+       "id": "CS.SK.1.1C",
+       "name": "Upper Burtuk"
+      },
+      {
+       "id": "CS.SK.1.1D",
+       "name": "Kabi-Lungchok"
+      },
+      {
+       "id": "CS.SK.1.1E",
+       "name": "Djongu"
+      },
+      {
+       "id": "CS.SK.1.1F",
+       "name": "Lachen-Mangan"
+      },
+      {
+       "id": "CS.SK.1.20",
+       "name": "Sangha (non-territorial - Buddhist monks/nuns statewide, no fixed geographic boundary)"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

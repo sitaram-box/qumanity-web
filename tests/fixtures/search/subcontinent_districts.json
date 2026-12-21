@@ -1,0 +1,245 @@
+{
+ "_about": "SYNTHETIC fixture for tests/test_search.py (and the registration checks it makes). Not real geography: a small, hand-made subset in the shape of static/data/subcontinent_districts.json, so that geography applies to the live file can never change what this test sees. Edit by hand only when the test itself changes.",
+ "states": {
+  "CS.DL": {
+   "id": "CS.DL",
+   "name": "Delhi",
+   "districts": [
+    {
+     "id": "CS.DL.3",
+     "name": "North West Delhi",
+     "tehsils": [
+      {
+       "id": "CS.DL.3.1",
+       "name": "Narela"
+      },
+      {
+       "id": "CS.DL.3.4",
+       "name": "Bawana"
+      },
+      {
+       "id": "CS.DL.3.9",
+       "name": "Mangol Puri"
+      }
+     ]
+    }
+   ]
+  },
+  "ES.BH": {
+   "id": "ES.BH",
+   "name": "Bihar",
+   "districts": [
+    {
+     "id": "ES.BH.24",
+     "name": "Sasaram",
+     "tehsils": [
+      {
+       "id": "ES.BH.24.1",
+       "name": "Sasaram"
+      },
+      {
+       "id": "ES.BH.24.D",
+       "name": "Rampur"
+      }
+     ]
+    }
+   ]
+  },
+  "ES.OR": {
+   "id": "ES.OR",
+   "name": "Odisha",
+   "districts": [
+    {
+     "id": "ES.OR.D",
+     "name": "Puri",
+     "tehsils": [
+      {
+       "id": "ES.OR.D.1",
+       "name": "Puri"
+      },
+      {
+       "id": "ES.OR.D.2",
+       "name": "Puri Sadar"
+      },
+      {
+       "id": "ES.OR.D.3",
+       "name": "Pipili"
+      }
+     ]
+    },
+    {
+     "id": "ES.OR.13",
+     "name": "Kalahandi",
+     "tehsils": [
+      {
+       "id": "ES.OR.13.1",
+       "name": "Bhawanipatna"
+      },
+      {
+       "id": "ES.OR.13.E",
+       "name": "Madanpur Rampur"
+      }
+     ]
+    },
+    {
+     "id": "ES.OR.14",
+     "name": "Bolangir",
+     "tehsils": [
+      {
+       "id": "ES.OR.14.1",
+       "name": "Bolangir"
+      },
+      {
+       "id": "ES.OR.14.11",
+       "name": "Rampur"
+      }
+     ]
+    }
+   ]
+  },
+  "NS.HP": {
+   "id": "NS.HP",
+   "name": "Himachal Pradesh",
+   "districts": [
+    {
+     "id": "NS.HP.2",
+     "name": "Mandi",
+     "tehsils": [
+      {
+       "id": "NS.HP.2.1",
+       "name": "Mandi"
+      },
+      {
+       "id": "NS.HP.2.10",
+       "name": "Rampur"
+      }
+     ]
+    }
+   ]
+  },
+  "NS.HR": {
+   "id": "NS.HR",
+   "name": "Haryana",
+   "districts": [
+    {
+     "id": "NS.HR.9",
+     "name": "Gurgaon",
+     "tehsils": [
+      {
+       "id": "NS.HR.9.5",
+       "name": "Gurgaon"
+      },
+      {
+       "id": "NS.HR.9.6",
+       "name": "Sohna"
+      }
+     ]
+    }
+   ]
+  },
+  "NS.PB": {
+   "id": "NS.PB",
+   "name": "Punjab",
+   "districts": [
+    {
+     "id": "NS.PB.1",
+     "name": "Gurdaspur",
+     "tehsils": [
+      {
+       "id": "NS.PB.1.1",
+       "name": "Gurdaspur"
+      },
+      {
+       "id": "NS.PB.1.7",
+       "name": "Batala"
+      }
+     ]
+    }
+   ]
+  },
+  "NS.UP": {
+   "id": "NS.UP",
+   "name": "Uttar Pradesh",
+   "districts": [
+    {
+     "id": "NS.UP.1",
+     "name": "Saharanpur",
+     "tehsils": [
+      {
+       "id": "NS.UP.1.1",
+       "name": "Saharanpur"
+      },
+      {
+       "id": "NS.UP.1.5",
+       "name": "Rampur Maniharan"
+      }
+     ]
+    },
+    {
+     "id": "NS.UP.8",
+     "name": "Rampur",
+     "tehsils": [
+      {
+       "id": "NS.UP.8.3",
+       "name": "Bilaspur (Rampur)"
+      },
+      {
+       "id": "NS.UP.8.4",
+       "name": "Rampur"
+      }
+     ]
+    }
+   ]
+  },
+  "WS.CT": {
+   "id": "WS.CT",
+   "name": "Chhattisgarh",
+   "districts": [
+    {
+     "id": "WS.CT.9",
+     "name": "Korba",
+     "tehsils": [
+      {
+       "id": "WS.CT.9.1",
+       "name": "Korba"
+      },
+      {
+       "id": "WS.CT.9.4",
+       "name": "Rampur"
+      }
+     ]
+    }
+   ]
+  },
+  "WS.MH": {
+   "id": "WS.MH",
+   "name": "Maharashtra",
+   "districts": [
+    {
+     "id": "WS.MH.34",
+     "name": "Mumbai",
+     "tehsils": [
+      {
+       "id": "WS.MH.34.1",
+       "name": "Mumbai City"
+      }
+     ]
+    },
+    {
+     "id": "WS.MH.35",
+     "name": "Mumbai Suburban",
+     "tehsils": [
+      {
+       "id": "WS.MH.35.1",
+       "name": "Andheri"
+      },
+      {
+       "id": "WS.MH.35.2",
+       "name": "Borivali"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

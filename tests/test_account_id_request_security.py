@@ -45,7 +45,9 @@ import social_core  # noqa: E402
 # exercise, and a "real village, wrong stated parent" test has something to catch.
 _seed_conn = appmod.get_db()
 _seed_conn.execute("INSERT OR REPLACE INTO india_villages (id, tehsil_id, name) VALUES ('CS.DL.3.4.1A', 'CS.DL.3.4', 'Rohini Sector 24')")
-_seed_conn.execute("INSERT OR REPLACE INTO india_villages (id, tehsil_id, name) VALUES ('CS.AN.1.1.1', 'CS.AN.1.1', 'Bombooflat')")
+# Phase D Tier 1 (1c90f39) moved Port Blair from the old single district CS.AN.1 to South Andamans
+# CS.AN.4 as tehsil CS.AN.4.1; its villages kept their ids, so Bombooflat stays CS.AN.1.1.1.
+_seed_conn.execute("INSERT OR REPLACE INTO india_villages (id, tehsil_id, name) VALUES ('CS.AN.1.1.1', 'CS.AN.4.1', 'Bombooflat')")
 _seed_conn.commit()
 _seed_conn.close()
 
@@ -89,14 +91,14 @@ INDIA_LOC = {
     "village": {"id": "CS.DL.3.4.1A", "name": "Rohini Sector 24"},
 }
 # Bombooflat -- a second, genuinely different, fully self-consistent Indian village (Andaman and
-# Nicobar Islands / Port Blair tehsil), used for a legitimate same-classification move.
+# Nicobar Islands / South Andamans / Port Blair tehsil), used for a legitimate same-classification move.
 ANDAMAN_LOC = {
     "continent": {"id": "O_AS", "code": "AS", "name": "Asia"},
     "country": {"id": "O_AS_IND", "code": "IND", "name": "India"},
     "zone": {"id": "IND/CS", "name": "Central State"},
     "state": {"id": "CS.AN", "name": "Andaman and Nicobar Islands"},
-    "district": {"id": "CS.AN.1", "name": "Andaman and Nicobar Islands"},
-    "tehsil": {"id": "CS.AN.1.1", "name": "Port Blair"},
+    "district": {"id": "CS.AN.4", "name": "South Andamans"},
+    "tehsil": {"id": "CS.AN.4.1", "name": "Port Blair"},
     "village": {"id": "CS.AN.1.1.1", "name": "Bombooflat"},
 }
 
