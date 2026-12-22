@@ -74,7 +74,7 @@
   "board.test.final_score": "અંતિમ સ્કોર {score}",
   "board.test.frozen_ago": "ફ્રીઝ થયું {when}",
   "board.test.no_reward": "કોઈ ઇનામ મળ્યું નથી",
-  "board.test.reward_not_credited": "ઇનામ: ₹{inr} (પરીક્ષણ — જમા નથી)",
+  "board.test.reward_not_credited": "ઇનામ: {inr} Qoins (પરીક્ષણ — જમા નથી)",
   "board.test.voted_by_demo": "પરીક્ષણ માટે {n} ડેમો વપરાશકર્તાઓએ મત આપ્યો",
   "board.test.voting_window": "મતદાનનો સમય: {start} → {end}",
   "board.time.closing_now": "હમણાં બંધ થાય છે",

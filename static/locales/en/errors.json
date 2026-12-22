@@ -492,6 +492,7 @@
   "err.user.rating_must_number_1": "rating must be a number 1-5",
   "err.users.no_profile_picture": "No profile picture",
   "err.visibility.unknown_visibility_key": "Unknown visibility key.",
+  "err.wallet.mint_must_least_1": "A mint must be at least 1 Qoin",
   "err.wallet.qoin_not_found": "Qoin not found",
   "err.wallet.smallest_denomination_nothing_split": "This is already the smallest denomination -- nothing to split it into",
   "err.wallet.unknown_location_type": "Unknown location_type",

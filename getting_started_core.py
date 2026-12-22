@@ -116,7 +116,7 @@ def state(conn, user_id):
         )
         if cur.rowcount == 1:
             import wallet_core
-            wallet_core.credit_qoins(conn, "user", str(user_id), WELCOME_BONUS_QOINS, "welcome_bonus", related_user_id=user_id)
+            wallet_core.mint_qoins(conn, "user", str(user_id), WELCOME_BONUS_QOINS, "welcome_bonus", related_user_id=user_id)
             credited_now = True
         conn.commit()
 

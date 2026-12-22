@@ -621,6 +621,7 @@
   "dash.stats.n_qoins": "{n} Qoins",
   "dash.stats.older_weeks_hidden": "మరో {n} పాత వారం(లు) మండలి సభ్యులకు అందుబాటులో ఉన్నాయి.",
   "dash.stats.pending_strike": "⏳ పెండింగ్ (స్ట్రైక్ {n}: {level} మండలి)",
+  "dash.stats.qoin_value": "మొత్తం విలువ {n}",
   "dash.stats.temporary_member": "✅ తాత్కాలిక సభ్యుడు",
   "dash.subgroup_create.create": "సృష్టించు",
   "dash.subgroup_create.managed_by_e_g_rwa": "నిర్వహించేవారు, ఉదా. RWA కమిటీ లేదా పంచాయతీ",

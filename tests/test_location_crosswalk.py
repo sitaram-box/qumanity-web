@@ -348,9 +348,32 @@ conn.commit()
 code, out = run_tool("merge", "--category", "Tehsil", "--id", "NS.HR.8.3", "--into", "NS.HR.C.1",
                      "--evidence", "test", "--approved-by", "owner (test)",
                      "--master", str(master_path), "--db-path", _DB_PATH, "--apply")
-check("Qoins on both sides block a merge (needs a ledger transfer)", code != 0 and "ledger transfer" in out)
+# Single ledger (A0, 2026-12-22): council wallets on both sides now merge -- the retired place's
+# Qoins, history and mint log join the survivor's wallet -- but only when the retired wallet's
+# balance matches the Qoins it holds. These two were written straight into balance_qoins with no Qoins behind them (the
+# pre-A0 drift), so the merge must stop and touch nothing.
+check("a wallet whose balance has no Qoins behind it blocks a merge", code != 0 and "ledger check" in out)
 check("... and both balances are untouched",
       [r[0] for r in conn.execute("SELECT balance_qoins FROM wallets WHERE owner_id IN ('NS.HR.8.3', 'NS.HR.C.1') ORDER BY owner_id")] == [5, 9])
+import qoin_core  # noqa: E402
+for owner, bal in (("NS.HR.8.3", 5), ("NS.HR.C.1", 9)):
+    wid = conn.execute("SELECT id FROM wallets WHERE owner_type = 'tehsil' AND owner_id = ?", (owner,)).fetchone()[0]
+    for d in qoin_core.to_qoins(bal):
+        conn.execute("INSERT INTO qoins (wallet_id, denomination, created_at) VALUES (?, ?, '2026-12-22T00:00:00+00:00')", (wid, d))
+conn.commit()
+code, out = run_tool("merge", "--category", "Tehsil", "--id", "NS.HR.8.3", "--into", "NS.HR.C.1",
+                     "--evidence", "test", "--approved-by", "owner (test)",
+                     "--master", str(master_path), "--db-path", _DB_PATH, "--apply")
+check("with Qoins behind both balances the merge applies", code == 0)
+if code != 0:
+    print("    " + out.replace("\n", "\n    "))
+c4 = dbmod.get_db()
+bals = {r[0]: r[1] for r in c4.execute("SELECT owner_id, balance_qoins FROM wallets WHERE owner_id IN ('NS.HR.8.3', 'NS.HR.C.1')")}
+held = c4.execute("""SELECT COALESCE(SUM(q.denomination), 0) FROM qoins q JOIN wallets w ON w.id = q.wallet_id
+                     WHERE w.owner_type = 'tehsil' AND w.owner_id = 'NS.HR.C.1'""").fetchone()[0]
+check("... the survivor holds both councils' Qoins (5 + 9 = 14) and the retired wallet row is gone",
+      bals.get("NS.HR.C.1") == 14 and held == 14 and "NS.HR.8.3" not in bals)
+c4.close()
 # ------------------------------------------------------------------ Part 5
 print("\nPart 5: village reparent (id unchanged), e.g. Panipat Rural -> Matlauda")
 pm = {"name": "Earth", "id": "O", "Continents": [{"name": "Asia", "id": "O_AS", "Countries": [{

@@ -2170,7 +2170,7 @@
   "board.test.final_score": "آخری اسکور {score}",
   "board.test.frozen_ago": "منجمد {when}",
   "board.test.no_reward": "کوئی انعام نہیں ملا",
-  "board.test.reward_not_credited": "انعام: ₹{inr} (ٹیسٹ — جمع نہیں ہوا)",
+  "board.test.reward_not_credited": "انعام: {inr} Qoins (ٹیسٹ — جمع نہیں ہوا)",
   "board.test.voted_by_demo": "ٹیسٹ کے لیے {n} ڈیمو صارفین نے ووٹ دیا",
   "board.test.voting_window": "ووٹنگ کا وقت: {start} → {end}",
   "board.time.closing_now": "ابھی بند ہو رہی ہے",
@@ -3738,5 +3738,7 @@
   "office.qc.tab_test": "ٹیسٹ / ڈیمو اراکین",
   "office.qc.view_pdf": "PDF دیکھیں",
   "office.tools.admin_only": "صرف ایڈمن کے لیے۔",
-  "office.tools.back_office": "→ بیک آفس پر واپس"
+  "office.tools.back_office": "→ بیک آفس پر واپس",
+  "dash.stats.qoin_value": "کل مالیت {n}",
+  "err.wallet.mint_must_least_1": "A mint must be at least 1 Qoin"
 }

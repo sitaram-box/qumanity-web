@@ -74,7 +74,7 @@
   "board.test.final_score": "Final score {score}",
   "board.test.frozen_ago": "Frozen {when}",
   "board.test.no_reward": "No reward earned",
-  "board.test.reward_not_credited": "Reward: ₹{inr} (test — not credited)",
+  "board.test.reward_not_credited": "Reward: {inr} Qoins (test — not credited)",
   "board.test.voted_by_demo": "Voted by {n} demo users for testing purposes",
   "board.test.voting_window": "Voting window: {start} → {end}",
   "board.time.closing_now": "closing now",

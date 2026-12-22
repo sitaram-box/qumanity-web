@@ -621,6 +621,7 @@
   "dash.stats.n_qoins": "{n} Qoins",
   "dash.stats.older_weeks_hidden": "{n} ਪੁਰਾਣੇ ਹਫ਼ਤੇ ਪਰਿਸ਼ਦ ਮੈਂਬਰਾਂ ਲਈ ਉਪਲਬਧ।",
   "dash.stats.pending_strike": "⏳ ਬਾਕੀ (ਸਟ੍ਰਾਈਕ {n}: {level} ਪਰਿਸ਼ਦ)",
+  "dash.stats.qoin_value": "ਕੁੱਲ ਮੁੱਲ {n}",
   "dash.stats.temporary_member": "✅ ਆਰਜ਼ੀ ਮੈਂਬਰ",
   "dash.subgroup_create.create": "ਬਣਾਓ",
   "dash.subgroup_create.managed_by_e_g_rwa": "ਪ੍ਰਬੰਧ, ਜਿਵੇਂ RWA ਕਮੇਟੀ ਜਾਂ ਪੰਚਾਇਤ",

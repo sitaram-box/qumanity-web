@@ -621,6 +621,7 @@
   "dash.stats.n_qoins": "{n} Qoins",
   "dash.stats.older_weeks_hidden": "{n} જૂનાં અઠવાડિયાં પરિષદના સભ્યો માટે ઉપલબ્ધ.",
   "dash.stats.pending_strike": "⏳ બાકી (સ્ટ્રાઇક {n}: {level} પરિષદ)",
+  "dash.stats.qoin_value": "કુલ મૂલ્ય {n}",
   "dash.stats.temporary_member": "✅ કામચલાઉ સભ્ય",
   "dash.subgroup_create.create": "બનાવો",
   "dash.subgroup_create.managed_by_e_g_rwa": "સંચાલન, દા.ત. RWA સમિતિ કે પંચાયત",

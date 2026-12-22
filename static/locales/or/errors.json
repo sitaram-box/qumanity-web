@@ -492,6 +492,7 @@
   "err.user.rating_must_number_1": "ରେଟିଂ 1-5 ମଧ୍ୟରେ ଏକ ସଂଖ୍ୟା ହେବା ଆବଶ୍ୟକ",
   "err.users.no_profile_picture": "ପ୍ରୋଫାଇଲ୍ ଛବି ନାହିଁ",
   "err.visibility.unknown_visibility_key": "ଅଜଣା ଦୃଶ୍ୟତା କି।",
+  "err.wallet.mint_must_least_1": "A mint must be at least 1 Qoin",
   "err.wallet.qoin_not_found": "Qoin ମିଳିଲା ନାହିଁ",
   "err.wallet.smallest_denomination_nothing_split": "ଏହା ପୂର୍ବରୁ ସବୁଠାରୁ ଛୋଟ ମୂଲ୍ୟ -- ଆଉ ଭାଗ କରିହେବ ନାହିଁ",
   "err.wallet.unknown_location_type": "Unknown location_type",

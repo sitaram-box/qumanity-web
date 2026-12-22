@@ -987,13 +987,14 @@
         // only, and simply absent from this response for anyone else).
         // 2026-11-01: the always-on sidebar (qm-dg-stats/qm-dp-stats) now shows Qoins only, never
         // a currency figure -- that's what clicking it (openStatsModal) is for. showCurrency is
-        // true only there, and even then the ₹ value only appears when the server actually sent
+        // true only there, and even then the total value only appears when the server actually sent
         // balance_qoins (council/admin) -- never derived client-side from qoin_count, which would
-        // just be re-inventing the same leak this gate exists to prevent.
+        // just be re-inventing the same leak this gate exists to prevent. Qoin-only (2026-12-22):
+        // the value is a number of Qoins, never a rupee figure.
         var n = data.qoin_count || 0;
         el.textContent = T("dash.stats.n_qoins", "{n} Qoins", { n: n });
         if (showCurrency && data.balance_qoins !== undefined) {
-          el.textContent += " ≈ ₹" + N(data.balance_qoins) + ".00";
+          el.textContent += " · " + T("dash.stats.qoin_value", "total value {n}", { n: N(data.balance_qoins) });
         }
       })
       .catch(function (err) { console.error("Failed to load wallet balance for " + prefix, err); });

@@ -492,6 +492,7 @@
   "err.user.rating_must_number_1": "ریٹنگ 1-5 کا عدد ہونی چاہیے",
   "err.users.no_profile_picture": "کوئی پروفائل تصویر نہیں",
   "err.visibility.unknown_visibility_key": "نامعلوم مرئیت کلید۔",
+  "err.wallet.mint_must_least_1": "A mint must be at least 1 Qoin",
   "err.wallet.qoin_not_found": "Qoin نہیں ملا",
   "err.wallet.smallest_denomination_nothing_split": "یہ پہلے ہی سب سے چھوٹی مالیت ہے -- اسے توڑنے کو کچھ نہیں",
   "err.wallet.unknown_location_type": "Unknown location_type",

@@ -621,6 +621,7 @@
   "dash.stats.n_qoins": "{n} Qoins",
   "dash.stats.older_weeks_hidden": "{n} പഴയ ആഴ്ച(കൾ) സമിതി അംഗങ്ങൾക്ക് ലഭ്യമാണ്.",
   "dash.stats.pending_strike": "⏳ തീർപ്പാകാനുണ്ട് (സ്ട്രൈക്ക് {n}: {level} സമിതി)",
+  "dash.stats.qoin_value": "ആകെ മൂല്യം {n}",
   "dash.stats.temporary_member": "✅ താൽക്കാലിക അംഗം",
   "dash.subgroup_create.create": "ഉണ്ടാക്കുക",
   "dash.subgroup_create.managed_by_e_g_rwa": "നടത്തുന്നത്, ഉദാ. RWA കമ്മിറ്റി അല്ലെങ്കിൽ പഞ്ചായത്ത്",

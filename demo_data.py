@@ -79,14 +79,13 @@ DEMO_KARMA = {
 
 DEMO_QOINS = {
     "balance": 540,
-    "inr_equivalent": 540,
     "weekly_history": [
         {"week": "Demo Week 1", "change": "+120", "reason": "Registration bonus (demo)"},
         {"week": "Demo Week 2", "change": "+80", "reason": "Village post reached its vote threshold (demo)"},
         {"week": "Demo Week 3", "change": "-20", "reason": "Shared with a referred member (demo)"},
         {"week": "Demo Week 4", "change": "+360", "reason": "Community service recognised by the village (demo)"},
     ],
-    "explainer": "1 Qoin = ₹1. Qoins are Qumanity's ethical, service-backed economy — a separate system from Karma.",
+    "explainer": "Qoins are Qumanity's ethical, service-backed economy — a separate system from Karma.",
 }
 
 DEMO_FAMILY_MEMBERS = [

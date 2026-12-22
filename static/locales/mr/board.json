@@ -74,7 +74,7 @@
   "board.test.final_score": "अंतिम गुण {score}",
   "board.test.frozen_ago": "फ्रीज झाले {when}",
   "board.test.no_reward": "कोणतेही बक्षीस मिळाले नाही",
-  "board.test.reward_not_credited": "बक्षीस: ₹{inr} (चाचणी — जमा नाही)",
+  "board.test.reward_not_credited": "बक्षीस: {inr} Qoins (चाचणी — जमा नाही)",
   "board.test.voted_by_demo": "चाचणीसाठी {n} डेमो वापरकर्त्यांनी मत दिले",
   "board.test.voting_window": "मतदानाची वेळ: {start} → {end}",
   "board.time.closing_now": "आत्ता बंद होत आहे",

@@ -621,6 +621,7 @@
   "dash.stats.n_qoins": "{n} Qoins",
   "dash.stats.older_weeks_hidden": "ಇನ್ನೂ {n} ಹಳೆಯ ವಾರ(ಗಳು) ಪರಿಷತ್ ಸದಸ್ಯರಿಗೆ ಲಭ್ಯ.",
   "dash.stats.pending_strike": "⏳ ಬಾಕಿ (ಸ್ಟ್ರೈಕ್ {n}: {level} ಪರಿಷತ್)",
+  "dash.stats.qoin_value": "ಒಟ್ಟು ಮೌಲ್ಯ {n}",
   "dash.stats.temporary_member": "✅ ತಾತ್ಕಾಲಿಕ ಸದಸ್ಯ",
   "dash.subgroup_create.create": "ರಚಿಸಿ",
   "dash.subgroup_create.managed_by_e_g_rwa": "ನಿರ್ವಹಿಸುವವರು, ಉದಾ. RWA ಸಮಿತಿ ಅಥವಾ ಪಂಚಾಯಿತಿ",

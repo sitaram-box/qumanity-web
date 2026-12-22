@@ -219,6 +219,7 @@ REFERENCE_CATALOGUE = (
     ("subgroups", "location_id", "id"),
     ("subgroups", "village_id", "id"),
     ("wallets", "owner_id", "wallet"),
+    ("mint_log", "owner_id", "keep"),
     ("qpunch_addresses", "location_id", "keep"),
     ("qpunch_councils", "location_id", "id"),
     ("qpunch_people_votes", "location_id", "id"),
@@ -487,13 +488,19 @@ def repoint(conn, moves: dict, parents: dict | None = None, village_parent_moves
                 old_w = conn.execute(f'SELECT id, balance_qoins, owner_type FROM "{table}" WHERE "{col}" = ? '
                                      "AND owner_type NOT IN ('user', 'case')", (old,)).fetchall()
                 for wid, bal, otype in old_w:
-                    has_new = conn.execute(f'SELECT 1 FROM "{table}" WHERE owner_type = ? AND "{col}" = ?',
+                    has_new = conn.execute(f'SELECT id FROM "{table}" WHERE owner_type = ? AND "{col}" = ?',
                                            (otype, new)).fetchone()
-                    if has_new and bal:
-                        raise sqlite3.IntegrityError(
-                            f"wallet {otype}:{old} holds {bal} Qoins and {otype}:{new} already has a wallet; "
-                            "a ledger transfer is needed (not done by this tool)")
-                    if not has_new:
+                    if has_new:
+                        # both places have a council wallet: the retired one's Qoins, history and
+                        # mint log join the survivor's wallet and the retired row goes (single
+                        # ledger, A0, 2026-12-22; before A0 this stopped the run when it held Qoins)
+                        import wallet_core
+                        try:
+                            wallet_core.absorb_wallet(conn, wid, has_new[0])
+                        except ValueError as e:
+                            raise sqlite3.IntegrityError(f"wallet {otype}:{old}: {e}") from e
+                        n += 1
+                    else:
                         # same wallet, same balance and ledger: only its owner label follows the place
                         n += conn.execute(f'UPDATE "{table}" SET "{col}" = ? WHERE id = ?', (new, wid)).rowcount
             done[key] = n

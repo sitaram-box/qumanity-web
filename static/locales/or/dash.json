@@ -621,6 +621,7 @@
   "dash.stats.n_qoins": "{n} Qoins",
   "dash.stats.older_weeks_hidden": "{n} ପୁରୁଣା ସପ୍ତାହ ପରିଷଦ ସଦସ୍ୟଙ୍କ ପାଇଁ ଉପଲବ୍ଧ।",
   "dash.stats.pending_strike": "⏳ ବାକି (ଷ୍ଟ୍ରାଇକ୍ {n}: {level} ପରିଷଦ)",
+  "dash.stats.qoin_value": "ମୋଟ ମୂଲ୍ୟ {n}",
   "dash.stats.temporary_member": "✅ ଅସ୍ଥାୟୀ ସଦସ୍ୟ",
   "dash.subgroup_create.create": "ତିଆରି କରନ୍ତୁ",
   "dash.subgroup_create.managed_by_e_g_rwa": "ପରିଚାଳନା, ଯେପରି RWA କମିଟି କିମ୍ବା ପଞ୍ଚାୟତ",

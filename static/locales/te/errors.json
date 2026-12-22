@@ -492,6 +492,7 @@
   "err.user.rating_must_number_1": "రేటింగ్ 1-5 మధ్య సంఖ్య అయి ఉండాలి",
   "err.users.no_profile_picture": "ప్రొఫైల్ చిత్రం లేదు",
   "err.visibility.unknown_visibility_key": "తెలియని కనిపింపు కీ.",
+  "err.wallet.mint_must_least_1": "A mint must be at least 1 Qoin",
   "err.wallet.qoin_not_found": "Qoin కనబడలేదు",
   "err.wallet.smallest_denomination_nothing_split": "ఇది ఇప్పటికే అతి చిన్న విలువ -- ఇంకా విభజించలేరు",
   "err.wallet.unknown_location_type": "Unknown location_type",

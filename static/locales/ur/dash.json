@@ -621,6 +621,7 @@
   "dash.stats.n_qoins": "{n} Qoins",
   "dash.stats.older_weeks_hidden": "{n} پرانے ہفتے کونسل کے اراکین کے لیے دستیاب۔",
   "dash.stats.pending_strike": "⏳ زیرِ التوا (اسٹرائیک {n}: {level} کونسل)",
+  "dash.stats.qoin_value": "کل مالیت {n}",
   "dash.stats.temporary_member": "✅ عارضی رکن",
   "dash.subgroup_create.create": "بنائیں",
   "dash.subgroup_create.managed_by_e_g_rwa": "انتظام، مثلاً RWA کمیٹی یا پنچایت",

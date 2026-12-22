@@ -198,7 +198,7 @@ def create_post(conn, user_id, present_location, content, level="village", now=N
         balance = wallet_core.wallet_balance(conn, "user", str(user_id))
         if balance < price:
             raise ValueError(f"Posting here costs {price} Qoins and your wallet has {balance}")
-        wallet_core._credit(conn, "user", str(user_id), -price, f"Paid post at {LEVEL_LABEL[level]}")
+        wallet_core.debit_qoins(conn, "user", str(user_id), price, f"Paid post at {LEVEL_LABEL[level]}")
     pid = _open_window(conn, user_id, chain, idx, content, None, now, post_kind=post_kind, is_demo_post=is_demo_post, title=title,
                        lang_code=lang_code, lang_source=lang_source)
     conn.commit()
@@ -354,9 +354,8 @@ def settle(conn, now=None):
                 # no row at all).
                 conn.execute("UPDATE board_posts SET test_reward_inr = ? WHERE id = ?", (reward_inr, p["id"]))
             else:
-                wallet_core.credit_qoins(
-                    conn, "user", str(p["author_id"]), reward_inr, label,
-                    rupee_value=reward_inr, related_post_id=p["id"],
+                wallet_core.mint_qoins(
+                    conn, "user", str(p["author_id"]), reward_inr, label, related_post_id=p["id"],
                 )
                 if level == "village":
                     karma_core.add_individual_karma(conn, p["author_id"], "noncommercial", reward_inr, label)
@@ -556,7 +555,7 @@ def board_view(conn, user_id, present_location, level, now=None, is_admin=False)
         ):
             demo_voter_counts[r["post_id"]] = r["n"]
     # 2026-10-27 (Frozen Posts: the missing reward amount): a REAL (non-test) post's reward is
-    # never stored on the post row itself -- settle() just calls wallet_core.credit_qoins(),
+    # never stored on the post row itself -- settle() just calls wallet_core.mint_qoins(),
     # which writes it to wallet_transactions (related_post_id = this exact post's own id, one row
     # per level a post actually cleared, since elevation creates a NEW post row per level -- see
     # settle()'s own docstring). Batch-fetched once here, same shape as demo_voter_counts above,
@@ -566,10 +565,10 @@ def board_view(conn, user_id, present_location, level, now=None, is_admin=False)
     if settled_ids:
         qmarks = ",".join("?" * len(settled_ids))
         for r in conn.execute(
-            f"SELECT related_post_id, amount_qoins, rupee_value FROM wallet_transactions WHERE related_post_id IN ({qmarks})",
+            f"SELECT related_post_id, amount_qoins FROM wallet_transactions WHERE related_post_id IN ({qmarks})",
             settled_ids,
         ):
-            reward_by_post[r["related_post_id"]] = {"qoins": r["amount_qoins"], "inr": r["rupee_value"]}
+            reward_by_post[r["related_post_id"]] = {"qoins": r["amount_qoins"]}
     posts = []
     for p in rows:
         active = p["status"] == "active"
@@ -638,7 +637,6 @@ def board_view(conn, user_id, present_location, level, now=None, is_admin=False)
     # carry no body here -- it comes from POST /api/board/<id>/open. Off: unchanged.
     board_lock_core.withhold_bodies(posts)
     post_price = None if level not in PAID_LEVELS else qoin_core.post_price(level, "text")
-    currency_code, currency_symbol, currency_name = qoin_core.currency_for((present_location.get("country") or {}).get("code"))
     # 2026-10-28 ("first impression" upgrade, empty-state problem): a village with nobody posting
     # yet reads as broken, not quiet. Village-only (Tehsil+ is paid/elevation-only -- "be the
     # first" doesn't fit a page nobody free-posts to) and keyed on the same `active` set board.js
@@ -656,11 +654,11 @@ def board_view(conn, user_id, present_location, level, now=None, is_admin=False)
         "level": level, "label": LEVEL_LABEL[level], "group": g["name"], "group_id": g["id"],
         "members": member_count, "qoins": qoins, "empty_prompt": empty_prompt,
         "can_post": level == "village", "can_pay_post": level in PAID_LEVELS,
-        # A paid post is priced in local currency and paid in the Qoins that make it up (qoin_core.to_qoins) --
-        # the price shown to the user must always name BOTH, never a bare Qoin count (docs/qoins_wallet_system.md).
+        # A paid post's price is a number of Qoins (Qoin-only economy, 2026-12-22). post_price_qoins is
+        # the physical breakdown; the currency fields are kept only for older phone app builds.
         "post_price": post_price,
         "post_price_qoins": None if post_price is None else qoin_core.to_qoins(post_price),
-        "currency": currency_code, "currency_symbol": currency_symbol, "currency_name": currency_name,
+        **qoin_core.QOIN_UNIT,
         "threshold": THRESHOLD[level], "window_days": WINDOW_DAYS[level], "posts": posts, "stars": stars,
         "next": next((LEVEL_LABEL[c["level"]] for c in chain[chain.index(g) + 1: chain.index(g) + 2]), None),
     }

@@ -492,6 +492,7 @@
   "err.user.rating_must_number_1": "மதிப்பீடு 1-5 இடையிலான எண்ணாக இருக்க வேண்டும்",
   "err.users.no_profile_picture": "சுயவிவரப் படம் இல்லை",
   "err.visibility.unknown_visibility_key": "தெரியாத தெரிவுநிலைச் சாவி.",
+  "err.wallet.mint_must_least_1": "A mint must be at least 1 Qoin",
   "err.wallet.qoin_not_found": "Qoin கிடைக்கவில்லை",
   "err.wallet.smallest_denomination_nothing_split": "இது ஏற்கனவே மிகச் சிறிய மதிப்பு -- இதை மேலும் பிரிக்க முடியாது",
   "err.wallet.unknown_location_type": "Unknown location_type",

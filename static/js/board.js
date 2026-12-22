@@ -653,12 +653,9 @@
 
     function section(text, small) { var h = el("div", "bd-sec", text); if (small) h.appendChild(el("small", "", small)); return h; }
 
-    // A paid post's price is shown as "<currency symbol><amount> | <n> Qoin(s)" (2026-09-28) --
-    // the currency value on the left, a "|" separator, then the real number of Qoins that make it
-    // up (qoin_core.to_qoins: e.g. ₹1000 = two 500-value Qoins). No sentence.
+    // A paid post's price is a number of Qoins (Qoin-only economy, 2026-12-22). No currency.
     function priceLine(v) {
-      var n = v.post_price_qoins.length;
-      return v.currency_symbol + N(v.post_price) + " | " + (n === 1 ? T("board.one_qoin", "1 Qoin") : T("board.n_qoins", "{n} Qoins", { n: n }));
+      return v.post_price === 1 ? T("board.one_qoin", "1 Qoin") : T("board.n_qoins", "{n} Qoins", { n: N(v.post_price) });
     }
 
     function render(v) {
@@ -826,7 +823,7 @@
       box.appendChild(el("div", "bd-test-record-row", T("board.test.voting_window", "Voting window: {start} → {end}", { start: ago(tr.voting_start), end: ago(tr.voting_end) })));
       box.appendChild(el("div", "bd-test-record-row", T("board.test.final_score", "Final score {score}", { score: fmt(tr.final_score) })));
       box.appendChild(el("div", "bd-test-record-row", tr.reward_inr != null
-        ? T("board.test.reward_not_credited", "Reward: ₹{inr} (test — not credited)", { inr: tr.reward_inr })
+        ? T("board.test.reward_not_credited", "Reward: {inr} Qoins (test — not credited)", { inr: tr.reward_inr })
         : T("board.test.no_reward", "No reward earned")));
       box.appendChild(el("div", "bd-test-record-row", T("board.test.voted_by_demo", "Voted by {n} demo users for testing purposes", { n: tr.demo_voter_count })));
       box.appendChild(el("div", "bd-test-record-row", T("board.test.frozen_ago", "Frozen {when}", { when: ago(tr.voting_end) })));
@@ -841,8 +838,7 @@
       box.appendChild(el("div", "bd-test-record-row",
         T("board.voted_range", "Voted {start} – {end}", { start: fmtDate(p.created_at), end: fmtDate(p.voting_end) })));
       box.appendChild(el("div", "bd-test-record-row",
-        (p.reward.qoins === 1 ? T("board.reward_one", "Reward: 1 Qoin") : T("board.reward_many", "Reward: {n} Qoins", { n: N(p.reward.qoins) }))
-        + (p.reward.inr != null ? " (₹" + N(p.reward.inr) + ")" : "")));
+        p.reward.qoins === 1 ? T("board.reward_one", "Reward: 1 Qoin") : T("board.reward_many", "Reward: {n} Qoins", { n: N(p.reward.qoins) })));
       return box;
     }
 

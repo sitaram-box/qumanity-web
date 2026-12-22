@@ -621,6 +621,7 @@
   "dash.stats.n_qoins": "{n} Qoins",
   "dash.stats.older_weeks_hidden": "আরও {n} সপ্তাহের পুরনো তথ্য পরিষদ সদস্যদের জন্য আছে।",
   "dash.stats.pending_strike": "⏳ অপেক্ষমাণ (স্ট্রাইক {n}: {level} পরিষদ)",
+  "dash.stats.qoin_value": "মোট মূল্য {n}",
   "dash.stats.temporary_member": "✅ অস্থায়ী সদস্য",
   "dash.subgroup_create.create": "তৈরি করুন",
   "dash.subgroup_create.managed_by_e_g_rwa": "পরিচালনায়, যেমন RWA কমিটি বা পঞ্চায়েত",

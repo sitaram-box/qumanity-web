@@ -2170,7 +2170,7 @@
   "board.test.final_score": "അന്തിമ സ്കോർ {score}",
   "board.test.frozen_ago": "ഫ്രീസ് ചെയ്തത് {when}",
   "board.test.no_reward": "പ്രതിഫലമൊന്നും ലഭിച്ചില്ല",
-  "board.test.reward_not_credited": "പ്രതിഫലം: ₹{inr} (പരീക്ഷണം — ക്രെഡിറ്റ് ചെയ്തിട്ടില്ല)",
+  "board.test.reward_not_credited": "പ്രതിഫലം: {inr} Qoins (പരീക്ഷണം — ക്രെഡിറ്റ് ചെയ്തിട്ടില്ല)",
   "board.test.voted_by_demo": "പരീക്ഷണത്തിനായി {n} ഡെമോ ഉപയോക്താക്കൾ വോട്ട് ചെയ്തു",
   "board.test.voting_window": "വോട്ടിംഗ് സമയം: {start} → {end}",
   "board.time.closing_now": "ഇപ്പോൾ അവസാനിക്കുന്നു",
@@ -3738,5 +3738,7 @@
   "office.qc.tab_test": "ടെസ്റ്റ് / ഡെമോ അംഗങ്ങൾ",
   "office.qc.view_pdf": "PDF കാണുക",
   "office.tools.admin_only": "അഡ്മിന് മാത്രം.",
-  "office.tools.back_office": "← ബാക്ക് ഓഫീസിലേക്ക് മടങ്ങുക"
+  "office.tools.back_office": "← ബാക്ക് ഓഫീസിലേക്ക് മടങ്ങുക",
+  "dash.stats.qoin_value": "ആകെ മൂല്യം {n}",
+  "err.wallet.mint_must_least_1": "A mint must be at least 1 Qoin"
 }

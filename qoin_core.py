@@ -1,27 +1,18 @@
-"""Qoin denominations, currencies, top-up splits, post rewards and post prices (pure functions, no DB).
+"""Qoin denominations, post rewards and post prices (pure functions, no DB).
 
-Spec: docs/qoins_wallet_system.md (same file in Qumanity_App/docs). Amounts are whole numbers of the local
-currency; a Qoin is worth one of DENOMINATIONS only. A wallet stores an amount and shows it as the fewest Qoins
-(highest first), so 289 -> 200+50+20+10+5+2+2.
+Qoin-only economy (owner decision, 2026-12-22): a Qoin is its own unit. Amounts are whole
+numbers of Qoins; there is no rupee value, no currency conversion, no top-up and no way to buy
+Qoins. A wallet holds physical Qoins, each worth one of DENOMINATIONS, and an amount is shown as
+the fewest Qoins (highest first), so 289 -> 200+50+20+10+5+2+2.
 """
 from __future__ import annotations
 
 DENOMINATIONS = (1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000)
-MAX_DONATION = 200
 LEVELS = ("village", "tehsil", "district", "state", "zone", "country", "continent", "earth")
 
-# country code (as in the location data) -> (ISO currency, symbol, name)
-CURRENCY = {
-    "IND": ("INR", "₹", "Indian Rupee"), "NPL": ("NPR", "Rs", "Nepalese Rupee"), "BGD": ("BDT", "৳", "Bangladeshi Taka"),
-    "LKA": ("LKR", "Rs", "Sri Lankan Rupee"), "PAK": ("PKR", "Rs", "Pakistani Rupee"), "BAL": ("PKR", "Rs", "Pakistani Rupee"),
-    "BLC": ("PKR", "Rs", "Pakistani Rupee"), "BTN": ("BTN", "Nu.", "Bhutanese Ngultrum"), "MDV": ("MVR", "Rf", "Maldivian Rufiyaa"),
-    "AFG": ("AFN", "؋", "Afghan Afghani"), "MMR": ("MMK", "K", "Burmese Kyat"),
-}
-DEFAULT_CURRENCY = ("INR", "₹", "Indian Rupee")
-
-
-def currency_for(country_code: str):
-    return CURRENCY.get((country_code or "").upper(), DEFAULT_CURRENCY)
+# What older clients (phone app <= 1.0.7) read from the "currency" fields of /api/qoins/config
+# and the board payload. Qoins are the only unit, so the symbol is empty.
+QOIN_UNIT = {"currency": "QOIN", "currency_symbol": "", "currency_name": "Qoin"}
 
 
 def to_qoins(amount: int, denominations: tuple[int, ...] | None = None) -> list[int]:
@@ -46,27 +37,16 @@ def to_qoins(amount: int, denominations: tuple[int, ...] | None = None) -> list[
     return out
 
 
-def describe(amount: int, symbol: str = "₹") -> str:
+def describe(amount: int) -> str:
+    """289 -> "7 Qoins (200 + 50 + 20 + 10 + 5 + 2 + 2 = 289)"."""
     q = to_qoins(amount)
-    return f"{len(q)} Qoin{'s' if len(q) != 1 else ''} ({' + '.join(map(str, q))} = {symbol}{amount})" if q else f"0 Qoins ({symbol}0)"
+    return f"{len(q)} Qoin{'s' if len(q) != 1 else ''} ({' + '.join(map(str, q))} = {amount})" if q else "0 Qoins"
 
 
-# Independent visitor tops up (no referrer): amount -> (own wallet, own village wallet). Exactly as in the spec.
-TOPUP_SPLIT = {1: (1, 0), 2: (1, 1), 5: (3, 2), 10: (6, 4), 20: (12, 8), 50: (34, 16), 100: (68, 32), 200: (136, 64), 500: (372, 128)}
-
-
-def topup_split(amount: int) -> dict:
-    """Split a top-up between the user's wallet and their village wallet (60/40 for amounts not in the table)."""
-    amount = int(amount)
-    if amount < 1:
-        raise ValueError("Top-up must be at least 1")
-    own, village = TOPUP_SPLIT.get(amount, (round(amount * 0.6), amount - round(amount * 0.6)))
-    return {"own": own, "village": village, "own_qoins": to_qoins(own), "village_qoins": to_qoins(village)}
-
-
-# Rupee reward range per level (2026-10-17 design): every positive-score post at a level, in a
-# given lunar cycle, is ranked against its peers at that same (level, cycle) and paid somewhere in
-# this range. The top tier (top_tier_count(n) posts, below) always earns the maximum; every rank
+# Reward range per level, in Qoins (2026-10-17 design; Qoin-only since 2026-12-22): every
+# positive-score post at a level, in a given lunar cycle, is ranked against its peers at that same
+# (level, cycle) and paid somewhere in this range. (The _INR names are historical; the values are
+# Qoins.) The top tier (top_tier_count(n) posts, below) always earns the maximum; every rank
 # after that scales down linearly to the minimum, which only the single lowest-ranked positive
 # post actually receives. This REPLACES the old flat per-level FREEZE_REWARD/EARTH_WINNER/
 # EARTH_PARTICIPANT scheme (score-blind, and Earth's old winner-takes-500/participant-gets-200
@@ -93,7 +73,7 @@ def top_tier_count(n: int) -> int:
 
 
 def rank_reward_inr(rank: int, n: int, level: str) -> int:
-    """The rupee reward for the `rank`-th positive post (1 = highest score) out of `n` positive
+    """The Qoin reward for the `rank`-th positive post (1 = highest score) out of `n` positive
     posts settling at `level` in the same lunar cycle. The top `top_tier_count(n)` posts all earn
     the level's maximum; every rank after that is spread linearly down to the minimum, which only
     rank `n` (the single lowest-scoring positive post) receives exactly -- rank (k+1), the first
@@ -124,7 +104,7 @@ MAX_TEXT_CHARS = 1000
 
 
 def post_price(level: str, kind: str, minutes: int | None = None) -> int:
-    """Cost (in local currency, paid from the poster's Qoins) to post `kind` at `level`. Country..Earth cannot be posted to."""
+    """Cost in Qoins to post `kind` at `level`. Country..Earth cannot be posted to."""
     table = VILLAGE_PRICES if level == "village" else PAID_PRICES.get(level)
     if table is None:
         raise ValueError("Posts cannot be made on this page")

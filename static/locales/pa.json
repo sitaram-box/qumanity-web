@@ -2170,7 +2170,7 @@
   "board.test.final_score": "ਅੰਤਿਮ ਸਕੋਰ {score}",
   "board.test.frozen_ago": "ਫ੍ਰੀਜ਼ ਹੋਈ {when}",
   "board.test.no_reward": "ਕੋਈ ਇਨਾਮ ਨਹੀਂ ਮਿਲਿਆ",
-  "board.test.reward_not_credited": "ਇਨਾਮ: ₹{inr} (ਟੈਸਟ — ਜਮ੍ਹਾਂ ਨਹੀਂ)",
+  "board.test.reward_not_credited": "ਇਨਾਮ: {inr} Qoins (ਟੈਸਟ — ਜਮ੍ਹਾਂ ਨਹੀਂ)",
   "board.test.voted_by_demo": "ਟੈਸਟ ਲਈ {n} ਡੈਮੋ ਵਰਤੋਂਕਾਰਾਂ ਨੇ ਵੋਟ ਪਾਈ",
   "board.test.voting_window": "ਵੋਟਿੰਗ ਦਾ ਸਮਾਂ: {start} → {end}",
   "board.time.closing_now": "ਹੁਣੇ ਬੰਦ ਹੋ ਰਹੀ ਹੈ",
@@ -3738,5 +3738,7 @@
   "office.qc.tab_test": "ਟੈਸਟ / ਡੈਮੋ ਮੈਂਬਰ",
   "office.qc.view_pdf": "PDF ਵੇਖੋ",
   "office.tools.admin_only": "ਸਿਰਫ਼ ਐਡਮਿਨ ਲਈ।",
-  "office.tools.back_office": "← ਬੈਕ ਆਫ਼ਿਸ 'ਤੇ ਵਾਪਸ"
+  "office.tools.back_office": "← ਬੈਕ ਆਫ਼ਿਸ 'ਤੇ ਵਾਪਸ",
+  "dash.stats.qoin_value": "ਕੁੱਲ ਮੁੱਲ {n}",
+  "err.wallet.mint_must_least_1": "A mint must be at least 1 Qoin"
 }

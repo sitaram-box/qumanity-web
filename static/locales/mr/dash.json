@@ -621,6 +621,7 @@
   "dash.stats.n_qoins": "{n} Qoins",
   "dash.stats.older_weeks_hidden": "{n} जुने आठवडे परिषद सदस्यांना उपलब्ध.",
   "dash.stats.pending_strike": "⏳ प्रलंबित (स्ट्राइक {n}: {level} परिषद)",
+  "dash.stats.qoin_value": "एकूण मूल्य {n}",
   "dash.stats.temporary_member": "✅ तात्पुरता सदस्य",
   "dash.subgroup_create.create": "बनवा",
   "dash.subgroup_create.managed_by_e_g_rwa": "व्यवस्थापन, उदा. RWA समिती किंवा पंचायत",

@@ -74,7 +74,7 @@
   "board.test.final_score": "చివరి స్కోర్ {score}",
   "board.test.frozen_ago": "ఫ్రీజ్ అయింది {when}",
   "board.test.no_reward": "ఎలాంటి బహుమతి రాలేదు",
-  "board.test.reward_not_credited": "బహుమతి: ₹{inr} (పరీక్ష — జమ కాలేదు)",
+  "board.test.reward_not_credited": "బహుమతి: {inr} Qoins (పరీక్ష — జమ కాలేదు)",
   "board.test.voted_by_demo": "పరీక్ష కోసం {n} డెమో వినియోగదారులు ఓటు వేశారు",
   "board.test.voting_window": "ఓటింగ్ సమయం: {start} → {end}",
   "board.time.closing_now": "ఇప్పుడే ముగుస్తోంది",

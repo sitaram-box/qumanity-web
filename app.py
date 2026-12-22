@@ -4856,13 +4856,10 @@ def api_admin_panel_council_close(message_id):
 @app.route("/api/qoins/config")
 @login_required
 def api_qoins_config():
-    """Currency for the user's present country, the allowed Qoin values and every post price."""
-    conn = get_db()
-    user = _current_user_row(conn)
-    conn.close()
-    loc = json.loads(user["present_location_json"])
-    code, symbol, name = qoin_core.currency_for((loc.get("country") or {}).get("code"))
-    return jsonify({"currency": code, "symbol": symbol, "currency_name": name, "denominations": qoin_core.DENOMINATIONS,
+    """The allowed Qoin values and every post price, in Qoins (Qoin-only economy, 2026-12-22). The
+    currency fields stay for older phone app builds and always name the Qoin, never a rupee."""
+    return jsonify({"currency": qoin_core.QOIN_UNIT["currency"], "symbol": qoin_core.QOIN_UNIT["currency_symbol"],
+                    "currency_name": qoin_core.QOIN_UNIT["currency_name"], "denominations": qoin_core.DENOMINATIONS,
                     "village_prices": qoin_core.VILLAGE_PRICES, "paid_prices": qoin_core.PAID_PRICES})
 
 
@@ -7540,8 +7537,8 @@ def api_auth_register():
     conn.close()
 
     # ---- free registration Qoin mint (wallet_core.apply_free_registration) ----
-    # Registration is always free; there is no fee or payment step. A single ₹1-reference Qoin is
-    # still minted and shared 10 paise at a time (see wallet_core.apply_free_registration).
+    # Registration is always free; there is no fee or payment step. Whole Qoins are minted for the
+    # new member (locked), the referrer and the village council (see wallet_core.apply_free_registration).
     # the connection above was already closed once folder_connector had the user's data; reopen for this.
     conn = get_db()
     # The assisted flow (helper_user_id, "Register a new member" -- a logged-in member physically
@@ -9103,8 +9100,8 @@ def api_admin_rename_migrated_folders():
 
 
 # ---- Karma Qoins wallet API ----
-# Visibility rule (2026-10-17): the NUMBER of Qoins a wallet holds is public. The rupee VALUE
-# (balance_qoins, 1 Qoin = ₹1 today) is private -- visible only to the wallet's own owner, a
+# Visibility rule (2026-10-17): the NUMBER of Qoins a wallet holds is public. The total VALUE
+# (balance_qoins, the sum of the Qoins' denominations) is private -- visible only to the wallet's own owner, a
 # collective wallet's current council members, or an admin. A private-view caller gets the public
 # qoin_count too (it's a strict superset of what they're entitled to); a public caller never gets
 # balance_qoins at all -- not hidden client-side, simply never put in the response.
@@ -9148,6 +9145,23 @@ def api_wallet_location_balance(location_type, location_id):
     conn.close()
     return jsonify({"location_type": location_type, "location_id": location_id, "qoin_count": qoin_count})
 
+
+
+@app.route("/api/admin/ledger-check")
+@login_required
+def api_admin_ledger_check():
+    """Admin only: runs the single-ledger check now (A0) and returns any wallet whose balance
+    does not equal the Qoins it holds, plus the last nightly results."""
+    if not _is_admin():
+        return jsonify({"error": "Admin access required"}), 403
+    conn = get_db()
+    try:
+        result = wallet_core.record_ledger_check(conn)
+        recent = [dict(r) for r in conn.execute(
+            "SELECT checked_at, wallets, mismatch_count FROM ledger_check_runs ORDER BY id DESC LIMIT 7")]
+    finally:
+        conn.close()
+    return jsonify({**result, "recent": recent})
 
 # ---- Village elections API (piloted on election_core.PILOT_VILLAGE_ID) ----
 
@@ -10025,14 +10039,28 @@ def _run_scheduled_sync():
     print("[folder_sync] daily sync:", result)
 
 
+def _run_ledger_check():
+    """Nightly single-ledger check (A0): every wallet's balance cache must equal its Qoins."""
+    conn = get_db()
+    try:
+        result = wallet_core.record_ledger_check(conn)
+    finally:
+        conn.close()
+    if result["mismatches"]:
+        print(f"[ledger] MISMATCH in {len(result['mismatches'])} of {result['wallets']} wallet(s): {result['mismatches'][:5]}")
+    else:
+        print(f"[ledger] ok: {result['wallets']} wallet(s) consistent")
+
+
 def _start_scheduler():
-    """Daily DB -> folder export at midnight (Part 9). Guarded so Flask's
-    debug-mode reloader (which re-execs the process) doesn't register the
-    job twice."""
+    """Daily DB -> folder export at midnight (Part 9), and the single-ledger check at 00:30.
+    Guarded so Flask's debug-mode reloader (which re-execs the process) doesn't register the
+    jobs twice."""
     if os.environ.get("WERKZEUG_RUN_MAIN") == "true" or not app.debug:
         from apscheduler.schedulers.background import BackgroundScheduler
         scheduler = BackgroundScheduler()
         scheduler.add_job(_run_scheduled_sync, "cron", hour=0, minute=0)
+        scheduler.add_job(_run_ledger_check, "cron", hour=0, minute=30)
         scheduler.start()
 
 

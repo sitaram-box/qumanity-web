@@ -492,6 +492,7 @@
   "err.user.rating_must_number_1": "রেটিং ১-৫ এর মধ্যে একটি সংখ্যা হতে হবে",
   "err.users.no_profile_picture": "কোনো প্রোফাইল ছবি নেই",
   "err.visibility.unknown_visibility_key": "অজানা দৃশ্যমানতা কী।",
+  "err.wallet.mint_must_least_1": "A mint must be at least 1 Qoin",
   "err.wallet.qoin_not_found": "Qoin পাওয়া যায়নি",
   "err.wallet.smallest_denomination_nothing_split": "এটি আগেই সবচেয়ে ছোট মূল্যমান -- আর ভাগ করা যাবে না",
   "err.wallet.unknown_location_type": "Unknown location_type",

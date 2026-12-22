@@ -2170,7 +2170,7 @@
   "board.test.final_score": "இறுதி மதிப்பெண் {score}",
   "board.test.frozen_ago": "உறைந்தது {when}",
   "board.test.no_reward": "வெகுமதி எதுவும் பெறவில்லை",
-  "board.test.reward_not_credited": "வெகுமதி: ₹{inr} (சோதனை — வரவு வைக்கப்படவில்லை)",
+  "board.test.reward_not_credited": "வெகுமதி: {inr} Qoins (சோதனை — வரவு வைக்கப்படவில்லை)",
   "board.test.voted_by_demo": "சோதனைக்காக {n} டெமோ பயனர்கள் வாக்களித்தனர்",
   "board.test.voting_window": "வாக்களிப்பு நேரம்: {start} → {end}",
   "board.time.closing_now": "இப்போது மூடுகிறது",
@@ -3738,5 +3738,7 @@
   "office.qc.tab_test": "சோதனை / டெமோ உறுப்பினர்கள்",
   "office.qc.view_pdf": "PDF பார்",
   "office.tools.admin_only": "அட்மின் மட்டும்.",
-  "office.tools.back_office": "← பேக் ஆஃபீஸுக்குத் திரும்பு"
+  "office.tools.back_office": "← பேக் ஆஃபீஸுக்குத் திரும்பு",
+  "dash.stats.qoin_value": "மொத்த மதிப்பு {n}",
+  "err.wallet.mint_must_least_1": "A mint must be at least 1 Qoin"
 }

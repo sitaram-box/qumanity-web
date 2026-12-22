@@ -621,6 +621,7 @@
   "dash.stats.n_qoins": "{n} Qoins",
   "dash.stats.older_weeks_hidden": "மேலும் {n} பழைய வாரம்(கள்) மன்ற உறுப்பினர்களுக்குக் கிடைக்கும்.",
   "dash.stats.pending_strike": "⏳ நிலுவையில் (ஸ்ட்ரைக் {n}: {level} மன்றம்)",
+  "dash.stats.qoin_value": "மொத்த மதிப்பு {n}",
   "dash.stats.temporary_member": "✅ தற்காலிக உறுப்பினர்",
   "dash.subgroup_create.create": "உருவாக்கு",
   "dash.subgroup_create.managed_by_e_g_rwa": "நிர்வகிப்பவர், எ.கா. RWA குழு அல்லது பஞ்சாயத்து",

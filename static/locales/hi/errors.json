@@ -492,6 +492,7 @@
   "err.user.rating_must_number_1": "रेटिंग 1-5 की संख्या होनी चाहिए",
   "err.users.no_profile_picture": "प्रोफ़ाइल तस्वीर नहीं है",
   "err.visibility.unknown_visibility_key": "दिखने की सेटिंग अज्ञात है।",
+  "err.wallet.mint_must_least_1": "A mint must be at least 1 Qoin",
   "err.wallet.qoin_not_found": "Qoin नहीं मिला",
   "err.wallet.smallest_denomination_nothing_split": "यह पहले से सबसे छोटा मूल्य है -- इसे और नहीं तोड़ा जा सकता",
   "err.wallet.unknown_location_type": "Unknown location_type",

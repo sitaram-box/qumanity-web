@@ -621,6 +621,7 @@
   "dash.stats.n_qoins": "{n} Qoins",
   "dash.stats.older_weeks_hidden": "{n} টা পুৰণি সপ্তাহ পৰিষদৰ সদস্যৰ বাবে উপলব্ধ।",
   "dash.stats.pending_strike": "⏳ বাকী (ষ্ট্ৰাইক {n}: {level} পৰিষদ)",
+  "dash.stats.qoin_value": "মুঠ মূল্য {n}",
   "dash.stats.temporary_member": "✅ অস্থায়ী সদস্য",
   "dash.subgroup_create.create": "বনাওক",
   "dash.subgroup_create.managed_by_e_g_rwa": "পৰিচালনা, যেনে RWA কমিটি বা পঞ্চায়ত",

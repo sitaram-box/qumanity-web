@@ -141,7 +141,7 @@ check("the elevated village post carries its OWN earned reward", elevated_payloa
 if elevated_payload.get("reward"):
     check(f"reward.qoins == the author's credited balance (got {elevated_payload['reward']['qoins']})",
           elevated_payload["reward"]["qoins"] == bal)
-    check("reward.inr is present", elevated_payload["reward"]["inr"] is not None)
+    check("reward carries no rupee figure (Qoin-only)", "inr" not in elevated_payload["reward"])
 view_tehsil = board_core.board_view(conn, admin_id, LOCATION, "tehsil", now=NOW, is_admin=True)
 child_payload = next(p for p in view_tehsil["posts"] if p["id"] == row["elevated_to"])
 check("the NEW tehsil-level post shows its escalation origin", child_payload.get("origin") is not None)

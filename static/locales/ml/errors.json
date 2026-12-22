@@ -492,6 +492,7 @@
   "err.user.rating_must_number_1": "റേറ്റിംഗ് 1-5 ഇടയിലുള്ള ഒരു സംഖ്യ ആയിരിക്കണം",
   "err.users.no_profile_picture": "പ്രൊഫൈൽ ചിത്രം ഇല്ല",
   "err.visibility.unknown_visibility_key": "അറിയാത്ത ദൃശ്യതാ കീ.",
+  "err.wallet.mint_must_least_1": "A mint must be at least 1 Qoin",
   "err.wallet.qoin_not_found": "Qoin കണ്ടെത്തിയില്ല",
   "err.wallet.smallest_denomination_nothing_split": "ഇത് ഇതിനകം ഏറ്റവും ചെറിയ മൂല്യമാണ് -- ഇനി വിഭജിക്കാനാകില്ല",
   "err.wallet.unknown_location_type": "Unknown location_type",

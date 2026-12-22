@@ -621,6 +621,7 @@
   "dash.stats.n_qoins": "{n} Qoins",
   "dash.stats.older_weeks_hidden": "{n} older week(s) available to council members.",
   "dash.stats.pending_strike": "⏳ Pending (Strike {n}: {level} Council)",
+  "dash.stats.qoin_value": "total value {n}",
   "dash.stats.temporary_member": "✅ Temporary Member",
   "dash.subgroup_create.create": "Create",
   "dash.subgroup_create.managed_by_e_g_rwa": "Managed by, e.g. RWA Committee or Panchayat",

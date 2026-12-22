@@ -492,6 +492,7 @@
   "err.user.rating_must_number_1": "રેટિંગ 1-5 વચ્ચેની સંખ્યા હોવી જોઈએ",
   "err.users.no_profile_picture": "પ્રોફાઇલ ચિત્ર નથી",
   "err.visibility.unknown_visibility_key": "અજાણી દૃશ્યતા કી.",
+  "err.wallet.mint_must_least_1": "A mint must be at least 1 Qoin",
   "err.wallet.qoin_not_found": "Qoin મળ્યો નથી",
   "err.wallet.smallest_denomination_nothing_split": "આ પહેલેથી સૌથી નાનું મૂલ્ય છે -- હવે વહેંચી શકાશે નહીં",
   "err.wallet.unknown_location_type": "Unknown location_type",

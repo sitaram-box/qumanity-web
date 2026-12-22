@@ -4,9 +4,10 @@ ordinary registration form, and the weekly referral-volume bonus.
 Covers:
   - api_auth_register resolves `referred_by_public_id` (the 12-digit users.public_id_12) to a
     referrer_user_id when present and valid, feeding the EXISTING, UNCHANGED
-    wallet_core.apply_free_registration() split (80% location / 10% referrer / 10% new user).
-  - A blank or unrecognized Public ID is never an error -- the new user gets the full 20 paise
-    (10 location-referrer-fold-in + 10 own), exactly as when there is no referrer today.
+    wallet_core.apply_free_registration() mint (A0, owner decision A-D1, 2026-12-22): 1 locked
+    Qoin for the new member, 1 Qoin for the referrer, 1 Qoin for the village council.
+  - A blank or unrecognized Public ID is never an error -- the new member still gets their own
+    1 locked Qoin, and no referrer Qoin is minted.
   - wallet_core.check_and_award_bonus(): 3 referrals to the same referrer in the same ISO week
     awards tier 1 (+1 Qoin) exactly once, via the referral_bonus_awards table.
 
@@ -94,11 +95,20 @@ def search_code_for(user_id):
     return row["public_id_12"]
 
 
-def paisa_balance(owner_type, owner_id):
+def balance(owner_type, owner_id):
     conn = dbmod.get_db()
-    row = conn.execute("SELECT paisa_balance FROM wallets WHERE owner_type = ? AND owner_id = ?", (owner_type, owner_id)).fetchone()
+    b = wallet_core.wallet_balance(conn, owner_type, owner_id)
     conn.close()
-    return row["paisa_balance"] if row else 0
+    return b
+
+
+def locked_qoins(user_id):
+    conn = dbmod.get_db()
+    row = conn.execute(
+        """SELECT COALESCE(SUM(wt.amount_qoins), 0) FROM wallet_transactions wt JOIN wallets w ON w.id = wt.wallet_id
+           WHERE w.owner_type = 'user' AND w.owner_id = ? AND wt.locked = 1""", (str(user_id),)).fetchone()
+    conn.close()
+    return row[0]
 
 
 print("=" * 70)
@@ -114,10 +124,11 @@ conn = dbmod.get_db()
 row = conn.execute("SELECT referred_by_user_id FROM users WHERE id = ?", (new_user["user_id"],)).fetchone()
 conn.close()
 check("the new user's referred_by_user_id was set to the resolved referrer", row["referred_by_user_id"] == referrer["user_id"])
-# The referrer's own wallet already holds 20 paisa from ITS OWN registration (no referrer of its
-# own, so its self-share folded in) -- the referral credit adds another 10 on top of that.
-check("the referrer's wallet was credited another 10 paise (free_registration_referrer)", paisa_balance("user", str(referrer["user_id"])) == 30)
-check("the new user's own wallet got the plain 10 paise (not the 20-paise no-referrer fold-in)", paisa_balance("user", str(new_user["user_id"])) == 10)
+# The referrer's own registration Qoin is still locked (no vote yet), so its spendable balance is
+# exactly the 1 Qoin this referral minted.
+check("the referrer got 1 whole Qoin for the referral (free_registration_referrer)", balance("user", str(referrer["user_id"])) == 1)
+check("the new member's own 1 Qoin is minted locked, not in the balance",
+      locked_qoins(new_user["user_id"]) == 1 and balance("user", str(new_user["user_id"])) == 0)
 
 print()
 print("=" * 70)
@@ -129,14 +140,14 @@ conn = dbmod.get_db()
 row = conn.execute("SELECT referred_by_user_id FROM users WHERE id = ?", (solo_blank["user_id"],)).fetchone()
 conn.close()
 check("a blank Public ID leaves referred_by_user_id NULL", row["referred_by_user_id"] is None)
-check("the new user's own wallet got the full 20 paise (10 self + the folded-in referrer share)", paisa_balance("user", str(solo_blank["user_id"])) == 20)
+check("with no referrer the new member still gets exactly 1 locked Qoin (no fold-in)", locked_qoins(solo_blank["user_id"]) == 1)
 
 solo_bad = register("Solo Bad Code", referred_by_public_id="000000000000")
 conn = dbmod.get_db()
 row = conn.execute("SELECT referred_by_user_id FROM users WHERE id = ?", (solo_bad["user_id"],)).fetchone()
 conn.close()
 check("an unrecognized 12-digit Public ID is silently ignored, not an error", row["referred_by_user_id"] is None)
-check("...and still gets the full 20 paise", paisa_balance("user", str(solo_bad["user_id"])) == 20)
+check("...and still gets exactly 1 locked Qoin", locked_qoins(solo_bad["user_id"]) == 1)
 
 print()
 print("=" * 70)
@@ -148,12 +159,12 @@ bonus_code = search_code_for(bonus_referrer["user_id"])
 
 register("Bonus Target", referred_by_public_id=bonus_code)
 register("Bonus Target", referred_by_public_id=bonus_code)
-check("balance is still 0 Qoins after 2 referrals (below the 3-referral tier)",
-      wallet_core.wallet_balance(dbmod.get_db(), "user", str(bonus_referrer["user_id"])) == 0)
+check("balance is 2 Qoins after 2 referrals (1 each, below the 3-referral bonus tier)",
+      wallet_core.wallet_balance(dbmod.get_db(), "user", str(bonus_referrer["user_id"])) == 2)
 
 register("Bonus Target", referred_by_public_id=bonus_code)
-check("tier-1 bonus (+1 Qoin) landed after the 3rd referral this week",
-      wallet_core.wallet_balance(dbmod.get_db(), "user", str(bonus_referrer["user_id"])) == 1)
+check("tier-1 bonus (+1 Qoin) landed after the 3rd referral this week (3 referral Qoins + 1 bonus)",
+      wallet_core.wallet_balance(dbmod.get_db(), "user", str(bonus_referrer["user_id"])) == 4)
 
 conn = dbmod.get_db()
 award_rows = conn.execute(
@@ -165,8 +176,8 @@ check("it's tier 1, awarding 1 Qoin", award_rows[0]["tier"] == 1 and award_rows[
 
 # A 4th referral (still below tier 2's threshold of 7) must not re-award tier 1.
 register("Bonus Target", referred_by_public_id=bonus_code)
-check("a 4th referral (still below tier 2) does not re-award tier 1",
-      wallet_core.wallet_balance(dbmod.get_db(), "user", str(bonus_referrer["user_id"])) == 1)
+check("a 4th referral (still below tier 2) does not re-award tier 1 (only its own 1 Qoin is added)",
+      wallet_core.wallet_balance(dbmod.get_db(), "user", str(bonus_referrer["user_id"])) == 5)
 
 print()
 print("=" * 70)

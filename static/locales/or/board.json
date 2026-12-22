@@ -74,7 +74,7 @@
   "board.test.final_score": "ଅନ୍ତିମ ସ୍କୋର {score}",
   "board.test.frozen_ago": "ଫ୍ରିଜ୍ ହେଲା {when}",
   "board.test.no_reward": "କୌଣସି ପୁରସ୍କାର ମିଳିନାହିଁ",
-  "board.test.reward_not_credited": "ପୁରସ୍କାର: ₹{inr} (ପରୀକ୍ଷା — ଜମା ହୋଇନାହିଁ)",
+  "board.test.reward_not_credited": "ପୁରସ୍କାର: {inr} Qoins (ପରୀକ୍ଷା — ଜମା ହୋଇନାହିଁ)",
   "board.test.voted_by_demo": "ପରୀକ୍ଷା ପାଇଁ {n} ଜଣ ଡେମୋ ବ୍ୟବହାରକାରୀ ଭୋଟ୍ ଦେଇଛନ୍ତି",
   "board.test.voting_window": "ଭୋଟ୍ ସମୟ: {start} → {end}",
   "board.time.closing_now": "ଏବେ ବନ୍ଦ ହେଉଛି",
