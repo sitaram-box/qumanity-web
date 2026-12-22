@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="{{ url_for('static', filename='css/cosmic.css') }}" />
   <link rel="stylesheet" href="{{ static_versioned('css/explore.css') }}" />
   <link rel="stylesheet" href="{{ static_versioned('css/lang_picker.css') }}" />
-  <link rel="icon" type="image/svg+xml" href="{{ static_versioned('images/logo-qumanity-icon.svg') }}" />
+  {% include "partials/_q_favicon.html" %}
 </head>
 <!-- /explore/<Location ID> (2026-12-04, Search plan step 2): any place's Collective Board,
      read-only, with its level chain and statistics. Everything below is filled by explore.js

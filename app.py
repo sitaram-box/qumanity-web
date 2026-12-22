@@ -73,6 +73,7 @@ import qplay_core
 import board_core
 import case_core
 import karma_core
+import theme_core
 import notify_core
 import perception_core
 import provisional_location_core
@@ -220,6 +221,13 @@ def static_versioned(filename: str) -> str:
 
 
 app.jinja_env.globals["static_versioned"] = static_versioned
+
+
+# The Vedic black-and-white theme (2026-12-22, theme_core.py): templates/partials/_vedic_head.html
+# reads `theme`, and a page that has turned black-and-white puts {{ vedic_body_class() }} in its
+# <body> class. Both go quiet when QM_VEDIC_THEME=0.
+app.jinja_env.globals["theme"] = theme_core
+app.jinja_env.globals["vedic_body_class"] = lambda: "qm-vedic" if theme_core.enabled() else ""
 
 
 def login_required(view):
@@ -6062,6 +6070,21 @@ def office_page():
     if not viewer["roles"]:
         return redirect(url_for("dashboard"))
     return render_template("office.html", user_name=user["name"])
+
+
+@app.route("/office/theme")
+@login_required
+def office_theme_preview():
+    """Vedic black-and-white theme preview (2026-12-22, Phase 1): every colour, font, button,
+    field, status signal and motif of static/css/vedic.css on one page, so the owner can approve
+    the look before any member page turns black-and-white. Staff only, like /office."""
+    if not _has_staff_role():
+        return redirect(url_for("dashboard"))
+    samples = [{"code": code, "name": (i18n_core.language_info(code) or {}).get("native", code),
+                "motto": i18n_core.t(code, "home.main.the_world_is_one_family"),
+                "line": i18n_core.t(code, "home.page.quantum_humanity_one_open_record")}
+               for code in (i18n_core.DEFAULT_LANG,) + i18n_core.LANGS]
+    return render_template("vedic_preview.html", samples=samples)
 
 
 _EXPLORER_SOURCES = ("search", "location_id", "account_id", "chain", "breadcrumb")

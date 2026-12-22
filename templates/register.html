@@ -18,7 +18,7 @@
   <!-- Registration redesign (2026-12-02): the new top bar, stepper and form components. Loaded
        after cosmic.css; every rule is scoped to body.qm-cosmic-register or the step screens. -->
   <link rel="stylesheet" href="{{ url_for('static', filename='css/register_flow.css') }}" />
-  <link rel="icon" type="image/svg+xml" href="{{ static_versioned('images/logo-qumanity-icon.svg') }}" />
+  {% include "partials/_q_favicon.html" %}
 </head>
 <body class="qm-cosmic-register" data-logo-nav="confirm-exit" data-allow-provisional-locations="{{ 'true' if allow_provisional_locations else 'false' }}">
   <!-- Registration redesign, commit 1 (2026-12-02): dark top bar with the lockup logo and a

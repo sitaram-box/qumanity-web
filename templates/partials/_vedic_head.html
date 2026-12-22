@@ -1,0 +1,12 @@
+{#- The Vedic black-and-white theme (static/css/vedic.css). Include it AFTER the page's own
+    stylesheets, and put {{ vedic_body_class() }} in the page's <body> class. Never on Home or About.
+    Off entirely when QM_VEDIC_THEME=0 (theme_core.enabled). -#}
+{% if theme.enabled() %}
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="{{ theme.latin_font_url() }}" />
+{% set _lang_fonts = theme.lang_font_url(lang) %}{% if _lang_fonts %}<link rel="stylesheet" href="{{ _lang_fonts }}" />{% endif %}
+<link rel="stylesheet" href="{{ static_versioned('css/vedic.css') }}" />
+<link rel="stylesheet" href="{{ static_versioned('css/vedic_motifs.css') }}" />
+<script>window.QM_VEDIC_FONTS = {{ theme.all_lang_font_urls() | tojson }};</script>
+{% endif %}

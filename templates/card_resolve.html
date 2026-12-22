@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Qumanity Card</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
-  <link rel="icon" type="image/svg+xml" href="{{ static_versioned('images/logo-qumanity-icon.svg') }}" />
+  {% include "partials/_q_favicon.html" %}
   <style>
     .qcr-main { max-width: 440px; margin: 48px auto; padding: 0 20px; text-align: center; }
     .qcr-badge { font-size: 48px; margin-bottom: 8px; }
     .qcr-title { font-size: 22px; margin: 0 0 12px; }
-    .qcr-title.valid { color: var(--qm-green); }
-    .qcr-title.invalid { color: var(--qm-text-dim); }
+    .qcr-title.valid { color: var(--qm-status-ok, var(--qm-green)); }
+    .qcr-title.invalid { color: var(--qm-status-error, var(--qm-text-dim)); }
     .qcr-row { margin: 6px 0; color: var(--qm-text); }
     .qcr-sub { color: var(--qm-text-dim); font-size: 14px; }
   </style>
@@ -19,7 +19,7 @@
 <body>
   <header class="qm-header">
     <a href="{{ logo_href }}" style="display:contents">
-      <img class="qm-logo" src="{{ static_versioned('images/logo-qumanity-sm.svg') }}" alt="Qumanity" />
+      <img class="qm-logo" src="{{ static_versioned('images/q-v4/q-mark-black.svg') }}" alt="Qumanity" />
     </a>
   </header>
 

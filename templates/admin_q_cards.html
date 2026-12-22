@@ -6,7 +6,7 @@
   <title>{{ t("office.qc.page_title", "Qumanity — Q-Cards") }}</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
   <link rel="stylesheet" href="{{ static_versioned('css/lang_picker.css') }}" />
-  <link rel="icon" type="image/svg+xml" href="{{ static_versioned('images/logo-qumanity-icon.svg') }}" />
+  {% include "partials/_q_favicon.html" %}
   <style>
     .qcv-head-tools { margin-left: auto; display: flex; align-items: center; }
     .qcv-main { padding: 24px; max-width: 1100px; margin: 0 auto; }
@@ -21,7 +21,7 @@
     table.qcv-table th, table.qcv-table td { padding: 8px 12px; border-bottom: 1px solid var(--qm-border); text-align: left; color: var(--qm-text); }
     table.qcv-table th { background: var(--qm-input-bg); font-weight: 600; }
     .qcv-pill { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 12px; }
-    .qcv-pill.has-pdf { background: rgba(19, 136, 8, 0.15); color: var(--qm-green); }
+    .qcv-pill.has-pdf { background: var(--qm-status-ok-bg, rgba(19, 136, 8, 0.15)); color: var(--qm-status-ok, var(--qm-green)); }
     .qcv-pill.no-pdf { background: var(--qm-input-bg); color: var(--qm-text-dim); }
     .qcv-pill.issued-no-pdf { background: rgba(255, 153, 51, 0.18); color: var(--qm-gold-text); }
     .qcv-empty { color: var(--qm-text-dim); padding: 20px; }
@@ -31,7 +31,7 @@
 <body>
   <header class="qm-header">
     <a href="{{ logo_href }}" style="display:contents">
-      <img class="qm-logo" src="{{ static_versioned('images/logo-qumanity-sm.svg') }}" alt="Qumanity" />
+      <img class="qm-logo" src="{{ static_versioned('images/q-v4/q-mark-black.svg') }}" alt="Qumanity" />
     </a>
     <div class="qm-header-text">
       <h1>Q-Cards</h1>

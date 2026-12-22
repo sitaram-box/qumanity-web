@@ -23,7 +23,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" />
   <link rel="stylesheet" href="{{ url_for('static', filename='css/welcome.css') }}" />
   <link rel="stylesheet" href="{{ url_for('static', filename='css/getting_started.css') }}" />
-  <link rel="icon" type="image/svg+xml" href="{{ static_versioned('images/logo-qumanity-icon.svg') }}" />
+  {% include "partials/_q_favicon.html" %}
 </head>
 <body class="qm-cosmic-dashboard" data-logo-nav="dashboard-private">
   {#- A place's name in the page's language with its English name on hover (owner decision D6,

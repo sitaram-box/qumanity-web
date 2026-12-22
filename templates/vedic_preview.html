@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}" dir="{{ html_dir }}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>Vedic theme preview · Qumanity</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  {% include "partials/_q_favicon.html" %}
+  {% include "partials/_vedic_head.html" %}
+  {#- Every script's fonts, so each sample below shows its real face. -#}
+  {% for code, url in theme.all_lang_font_urls().items() %}<link rel="stylesheet" href="{{ url }}" />{% endfor %}
+  <style>
+    /* Layout of this review page only; every colour, font and rule comes from vedic.css. */
+    .vp-main { max-width: 1040px; margin: 0 auto; padding: 24px 20px 64px; }
+    .vp-section { margin: 0 0 40px; }
+    .vp-section > h2 { margin: 0; font-size: 1.6rem; }
+    .vp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; }
+    .vp-swatch { border: 1px solid var(--v-ink); padding: 0 0 8px; font-size: 0.85rem; }
+    .vp-swatch span { display: block; height: 56px; border-bottom: 1px solid var(--v-ink); margin-bottom: 8px; }
+    .vp-swatch b, .vp-swatch small { display: block; padding: 0 8px; }
+    .vp-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 12px 0; }
+    .vp-panel { background: var(--v-white); border: 3px double var(--v-ink); border-radius: 3px; padding: 20px; }
+    .vp-scripts { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+    .vp-script { border-top: 1px solid var(--v-ink); padding-top: 10px; }
+    .vp-script h3 { margin: 0 0 6px; font-size: 1.35rem; }
+    .vp-script p { margin: 0; }
+    .vp-script small { color: var(--v-grey-dark); font-family: var(--v-font-mono); }
+    .vp-field { display: flex; flex-direction: column; gap: 6px; max-width: 360px; margin: 10px 0; }
+    .vp-field input { min-height: 44px; padding: 8px 10px; font-size: 1rem; }
+    .vp-motifs { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 18px; }
+    .vp-motifs .vp-panel { min-height: 150px; }
+    .vp-motifs figcaption { margin-top: 10px; font-size: 0.85rem; color: var(--v-grey-dark); }
+    .vp-table { width: 100%; }
+    .vp-table :is(th, td) { padding: 8px 6px; }
+    @media (max-width: 520px) { .vp-main { padding: 16px 14px 48px; } }
+  </style>
+</head>
+<body class="{{ vedic_body_class() }}">
+  <header class="qm-header">
+    <a href="{{ logo_href }}" style="display:contents"><img class="qm-logo" src="{{ static_versioned('images/q-v4/q-mark-black.svg') }}" alt="Qumanity" /></a>
+    <div class="qm-header-text">
+      <h1>Qumanity</h1>
+      <p>Vedic black-and-white theme · Phase 1 preview (staff only)</p>
+    </div>
+  </header>
+
+  <main class="vp-main">
+    {% if not theme.enabled() %}<p class="qm-status-warn">The theme is switched off (QM_VEDIC_THEME=0), so this page shows the plain site styles.</p>{% endif %}
+
+    <section class="vp-section">
+      <h2>Palette</h2>
+      <span class="qm-v-divider is-start" aria-hidden="true"></span>
+      <p>Black, white and three greys for everything. Colour only for status signals.</p>
+      <div class="vp-grid">
+        <div class="vp-swatch"><span style="background:var(--v-ink)"></span><b>Ink</b><small>#111111 · text, rules</small></div>
+        <div class="vp-swatch"><span style="background:var(--v-grey-dark)"></span><b>Grey dark</b><small>#5E5E5E · secondary text</small></div>
+        <div class="vp-swatch"><span style="background:var(--v-grey-mid)"></span><b>Grey mid</b><small>#8C8C8C · borders only</small></div>
+        <div class="vp-swatch"><span style="background:var(--v-grey-light)"></span><b>Grey light</b><small>#E6E3DC · fills</small></div>
+        <div class="vp-swatch"><span style="background:var(--v-paper)"></span><b>Paper</b><small>#FBFAF6 · page</small></div>
+        <div class="vp-swatch"><span style="background:var(--v-white)"></span><b>White</b><small>#FFFFFF · panels</small></div>
+        <div class="vp-swatch"><span style="background:var(--qm-status-error)"></span><b class="qm-status-error">Error</b><small>#B3261E</small></div>
+        <div class="vp-swatch"><span style="background:var(--qm-status-ok)"></span><b class="qm-status-ok">Verified</b><small>#1E7B34</small></div>
+        <div class="vp-swatch"><span style="background:var(--qm-status-warn-fill)"></span><b class="qm-status-warn">Pending</b><small>#8A5A00 / #E8A200</small></div>
+      </div>
+    </section>
+
+    <section class="vp-section">
+      <h2>Type</h2>
+      <span class="qm-v-divider is-start" aria-hidden="true"></span>
+      <div class="vp-panel">
+        <h1 style="margin:0">Heading one · Tiro</h1>
+        <h2 style="margin:8px 0 0">Heading two</h2>
+        <h3 style="margin:8px 0 12px">Heading three</h3>
+        <p style="max-width:62ch">Body text is Noto Serif at a comfortable size. Every village and every member has a verified place on one open record. <a href="#">A text link</a> is underlined in ink.</p>
+        <p>Account ID <code class="qm-v-mono">O_AS_IND/ES.OR.A.6.12</code> · Public ID <code class="qm-v-mono">4821 0937 5512</code></p>
+      </div>
+    </section>
+
+    <section class="vp-section">
+      <h2>Thirteen languages</h2>
+      <span class="qm-v-divider is-start" aria-hidden="true"></span>
+      <div class="vp-scripts">
+        {% for s in samples %}
+        <div class="vp-script" lang="{{ s.code }}" dir="{{ 'rtl' if s.code == 'ur' else 'ltr' }}">
+          <h3>{{ s.motto }}</h3>
+          <p>{{ s.line }}</p>
+          <small dir="ltr">{{ s.code }} · {{ s.name }}</small>
+        </div>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="vp-section">
+      <h2>Buttons and fields</h2>
+      <span class="qm-v-divider is-start" aria-hidden="true"></span>
+      <div class="vp-row">
+        <button class="qm-btn qm-btn-primary" type="button">Primary</button>
+        <button class="qm-btn" type="button">Secondary</button>
+        <button class="qm-btn" type="button" disabled>Disabled</button>
+        <button class="qm-btn qm-btn-danger" type="button">Delete</button>
+        <a href="#">Text link</a>
+      </div>
+      <div class="vp-row">
+        <button class="qm-panel-tab is-active" type="button">Village</button>
+        <button class="qm-panel-tab" type="button">Tehsil</button>
+        <button class="qm-panel-tab" type="button">District</button>
+        <button class="dq-dot" type="button" aria-label="Search" style="width:40px;height:40px">&#x2315;</button>
+      </div>
+      <label class="vp-field">Name<input type="text" value="Asha Devi" /></label>
+      <label class="vp-field">Public ID<input type="text" value="4821 0937" aria-invalid="true" /><span class="qm-status-error">Enter all 12 digits.</span></label>
+      <label class="vp-field">Account ID<input type="text" value="O_AS_IND/ES.OR.A.6.12" /><span class="qm-status-ok">Verified</span></label>
+    </section>
+
+    <section class="vp-section">
+      <h2>Status signals</h2>
+      <span class="qm-v-divider is-start" aria-hidden="true"></span>
+      <p>Colour always comes with a mark and a word.</p>
+      <div class="vp-row">
+        <span class="qm-status-box is-ok" title="Done">&#x2713;</span>
+        <span class="qm-status-box is-warn" title="In progress">&hellip;</span>
+        <span class="qm-status-box is-error" title="Missing">!</span>
+        <span class="qm-status-box" title="Not started">&nbsp;</span>
+        <span>Tracker boxes: done, in progress, missing, not started</span>
+      </div>
+      <p><span class="qm-status-ok">Valid Qumanity Card</span> &nbsp; <span class="qm-status-error">This card could not be verified</span> &nbsp; <span class="qm-status-warn">Waiting for an agent's stamp</span></p>
+      <table class="vp-table">
+        <thead><tr><th>Member</th><th>Village</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>Asha Devi</td><td>Rohini Sector 24</td><td class="qm-status-ok">Verified</td></tr>
+          <tr><td>Bikram Sahu</td><td>Puri Sadar</td><td class="qm-status-warn">Pending</td></tr>
+          <tr><td>Imran Khan</td><td>Cuttack Sadar</td><td class="qm-status-error">Rejected</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="vp-section">
+      <h2>Motifs</h2>
+      <span class="qm-v-divider is-start" aria-hidden="true"></span>
+      <div class="vp-motifs">
+        <figure style="margin:0"><div class="vp-panel"><span class="qm-v-rosette" aria-hidden="true" style="font-size:40px"></span><ul class="qm-v-lotus-list"><li>Lotus list item</li><li>Another item</li></ul></div><figcaption>M1 Kamal rosette</figcaption></figure>
+        <figure style="margin:0"><div class="vp-panel qm-v-vine"><p style="margin:0">A panel with the vine border along its top edge.</p></div><figcaption>M2 Lata vine</figcaption></figure>
+        <figure style="margin:0"><div class="vp-panel qm-v-corners" style="padding:34px"><span class="qm-v-corner is-tl" aria-hidden="true"></span><span class="qm-v-corner is-tr" aria-hidden="true"></span><span class="qm-v-corner is-bl" aria-hidden="true"></span><span class="qm-v-corner is-br" aria-hidden="true"></span><p style="margin:0">Key panel with corners.</p></div><figcaption>M3 Kona corners</figcaption></figure>
+        <figure style="margin:0"><div class="vp-panel"><span class="qm-v-divider" aria-hidden="true"></span></div><figcaption>M4 Pushpika divider</figcaption></figure>
+        <figure style="margin:0"><div class="qm-v-pothi" style="background:var(--v-white);padding-block:20px;min-height:150px"><p style="margin:0">A reading column with manuscript double margins, as on a pothi leaf.</p></div><figcaption>M5 Pothi margins</figcaption></figure>
+        <figure style="margin:0"><div class="vp-panel" style="text-align:center"><span class="qm-v-bhupura"><img src="{{ static_versioned('images/q-v4/q-mark-black.svg') }}" alt="" /></span></div><figcaption>M6 Bhupura frame</figcaption></figure>
+        <figure style="margin:0"><div class="vp-panel qm-v-mandala" style="min-height:200px;display:flex;align-items:center;justify-content:center"><p style="margin:0;text-align:center">No messages yet.</p></div><figcaption>M7 Mandala watermark (empty state)</figcaption></figure>
+        <figure style="margin:0"><div class="vp-panel" style="text-align:center"><span class="qm-v-spinner" role="status" aria-label="Loading"></span></div><figcaption>M8 Chakra spinner (rim only)</figcaption></figure>
+      </div>
+    </section>
+  </main>
+
+  <footer class="qm-footer">qumanity.in</footer>
+</body>
+</html>

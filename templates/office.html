@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="{{ url_for('static', filename='css/cosmic.css') }}" />
   <link rel="stylesheet" href="{{ url_for('static', filename='css/office.css') }}" />
   <link rel="stylesheet" href="{{ static_versioned('css/lang_picker.css') }}" />
-  <link rel="icon" type="image/svg+xml" href="{{ static_versioned('images/logo-qumanity-icon.svg') }}" />
+  {% include "partials/_q_favicon.html" %}
 </head>
 <!-- Back Office (2026-12-03, plan step 5): one desk for every staff role. The sidebar is built
      from GET /api/office/me (staff_core.roles_for), so a Mentor, a Nayak/Nayika, a Manager and an

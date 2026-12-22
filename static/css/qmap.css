@@ -24,7 +24,7 @@
   background: var(--qm-panel-bg); color: var(--qm-text);
 }
 .qmap-status[hidden] { display: none; }
-.qmap-status-error { color: #b91c1c; }
+.qmap-status-error { color: var(--qm-status-error, #b91c1c); }
 .qmap-status-empty { background: rgba(5, 11, 20, 0.88); color: #f4d9a4; font-weight: 600; }
 
 .qmap-legend {

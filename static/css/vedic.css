@@ -1,0 +1,325 @@
+/* vedic.css -- the Vedic black-and-white theme (plan approved 2026-12-22).
+   =================================================================================
+   Opt-in per page: a page turns black-and-white by including partials/_vedic_head.html AFTER its
+   own stylesheets and adding `qm-vedic` to its <body> class. Home and About never do either, so
+   nothing here can reach them. Every rule below is scoped to body.qm-vedic, except the status
+   tokens in part 0, which are new names no other stylesheet declares.
+
+   The look: a printed pothi page. Warm paper, near-black ink, three greys, double-ruled margins,
+   lotus-and-vine motifs (vedic_motifs.css), a classical Indic serif. No gradients, no glow, no
+   shadow, no colour in the chrome. Colour only for status signals (part 0).
+
+   Parts: 0 status tokens . 1 palette + token remap . 2 fonts per language . 3 base elements .
+          4 shared components (style.css classes) . 5 status utilities . 6 neutralisers . 7 motion */
+
+/* ---------------------------------------------------------------------------------------------
+   0. STATUS TOKENS -- the owner's exception: these stay in colour and part 1 never redefines them.
+   Rules elsewhere read them as var(--qm-status-error, <old literal>), so pages that don't load
+   this file keep their old colour exactly.
+   --------------------------------------------------------------------------------------------- */
+:root {
+  --qm-status-error: #B3261E;        /* 6.3:1 on paper; white on it 6.5:1 */
+  --qm-status-error-bg: #FBE9E7;
+  --qm-status-ok: #1E7B34;           /* 5.1:1 on paper; white on it 5.3:1 */
+  --qm-status-ok-bg: #E6F2E8;
+  --qm-status-warn: #8A5A00;         /* text, 5.7:1 on paper */
+  --qm-status-warn-fill: #E8A200;    /* tracker box fill; ink on it 8.6:1 */
+  --qm-status-warn-bg: #FBF1DA;
+}
+
+/* ---------------------------------------------------------------------------------------------
+   1. PALETTE + REMAP. Doubled class so it beats body.qm-cosmic-dashboard (cosmic.css) in any order.
+   --------------------------------------------------------------------------------------------- */
+body.qm-vedic.qm-vedic {
+  --v-ink: #111111;          /* 18.1:1 on paper */
+  --v-grey-dark: #5E5E5E;    /* secondary text, 6.2:1 */
+  --v-grey-mid: #8C8C8C;     /* control borders and inactive icons only, never text (3.2:1) */
+  --v-grey-light: #E6E3DC;   /* fills, hover, zebra rows, decorative hairlines */
+  --v-paper: #FBFAF6;        /* page */
+  --v-white: #FFFFFF;        /* panels, inputs */
+
+  /* style.css light tokens */
+  --qm-bg: var(--v-paper);
+  --qm-panel-bg: var(--v-white);
+  --qm-text: var(--v-ink);
+  --qm-text-dim: var(--v-grey-dark);
+  --qm-border: var(--v-grey-mid);
+  --qm-input-bg: var(--v-white);
+  --qm-input-border: var(--v-grey-mid);
+  --qm-navy: var(--v-ink);
+  --qm-white: var(--v-white);
+  --qm-gold: var(--v-ink);
+  --qm-gold-text: var(--v-ink);
+  --qm-saffron: var(--v-ink);
+  --qm-green: var(--v-ink);
+  --qm-header-bg: var(--v-paper);
+  --qm-header-border: var(--v-ink);
+  --qm-header-text: var(--v-ink);
+  --qm-header-text-dim: var(--v-grey-dark);
+  --qm-header-input-bg: var(--v-white);
+  --qm-header-hover-bg: var(--v-grey-light);
+  --qm-header-gold-text: var(--v-ink);
+
+  /* cosmic.css tokens (Dashboard, Register, Explore, Back Office read these) */
+  --qm-bg-deep: var(--v-paper);
+  --qm-bg-mid: var(--v-paper);
+  --qm-accent-gold: var(--v-ink);
+  --qm-accent-saffron: var(--v-ink);
+  --qm-text-primary: var(--v-ink);
+  --qm-text-muted: var(--v-grey-dark);
+  --qm-surface-1: var(--v-white);
+  --qm-surface-2: var(--v-grey-light);
+  --qm-cosmic-border: var(--v-grey-mid);
+  --qm-cosmic-border-soft: var(--v-grey-light);
+  --qm-cosmic-highlight: var(--v-grey-light);
+  --qm-shadow-deep: none;
+  --qm-shadow-gold: none;
+  --qm-glow-gold: none;
+  --qm-glow-saffron: none;
+  --qm-radius-sm: 2px;
+  --qm-radius-md: 3px;
+  --qm-radius-lg: 4px;
+  --qm-radius-xl: 4px;
+  --qm-font-display: var(--v-font-display);
+  --qm-font-body: var(--v-font-body);
+
+  /* page-local token sets */
+  --rf-panel: var(--v-white);
+  --rf-line: var(--v-grey-light);
+  --rf-line-strong: var(--v-grey-mid);
+  --rf-field: var(--v-white);
+  --rf-ok: var(--qm-status-ok);
+  --rf-bad: var(--qm-status-error);
+  --rf-display: var(--v-font-display);
+  --rf-body: var(--v-font-body);
+  --qs-bg: var(--v-white);
+  --qs-bg-2: var(--v-paper);
+  --qs-ink: var(--v-ink);
+  --qs-mute: var(--v-grey-dark);
+  --qs-line: var(--v-grey-mid);
+  --qs-saffron: var(--v-ink);
+  --qs-gold: var(--v-ink);
+  --wel-ink: var(--v-ink);
+  --wel-muted: var(--v-grey-dark);
+  --wel-gold: var(--v-ink);
+  --wel-saffron: var(--v-ink);
+  --qplay-bg: var(--v-ink);
+  --qplay-border: var(--v-ink);
+  --qplay-text: var(--v-paper);
+  --qplay-text-dim: #D9D9D9;
+  --qplay-label-bg: var(--v-paper);
+  --qplay-label-text: var(--v-ink);
+  --qplay-announce-bg: #2A2A2A;
+  --qplay-btn-bg: rgba(255, 255, 255, 0.12);
+  --qplay-btn-text: #D9D9D9;
+}
+
+/* ---------------------------------------------------------------------------------------------
+   2. FONTS PER LANGUAGE (loaded by _vedic_head.html; qm_i18n.js loads the next language's set on a
+   live switch). Headings and buttons: Tiro Indic where a cut exists, Noto Serif otherwise. Body:
+   Noto Serif for the script. IDs: Noto Sans Mono. All SIL OFL 1.1.
+   --------------------------------------------------------------------------------------------- */
+body.qm-vedic {
+  --v-font-display: "Tiro Devanagari Sanskrit", "Noto Serif", Georgia, serif;
+  --v-font-body: "Noto Serif", Georgia, "Times New Roman", serif;
+  --v-font-mono: "Noto Sans Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+body.qm-vedic:lang(hi), body.qm-vedic [lang="hi"] { --v-font-display: "Tiro Devanagari Hindi", "Noto Serif Devanagari", serif; --v-font-body: "Noto Serif Devanagari", "Noto Serif", serif; }
+body.qm-vedic:lang(mr), body.qm-vedic [lang="mr"] { --v-font-display: "Tiro Devanagari Marathi", "Noto Serif Devanagari", serif; --v-font-body: "Noto Serif Devanagari", "Noto Serif", serif; }
+body.qm-vedic:lang(bn), body.qm-vedic [lang="bn"],
+body.qm-vedic:lang(as), body.qm-vedic [lang="as"] { --v-font-display: "Tiro Bangla", "Noto Serif Bengali", serif; --v-font-body: "Noto Serif Bengali", "Noto Serif", serif; }
+body.qm-vedic:lang(pa), body.qm-vedic [lang="pa"] { --v-font-display: "Tiro Gurmukhi", "Noto Serif Gurmukhi", serif; --v-font-body: "Noto Serif Gurmukhi", "Noto Serif", serif; }
+body.qm-vedic:lang(kn), body.qm-vedic [lang="kn"] { --v-font-display: "Tiro Kannada", "Noto Serif Kannada", serif; --v-font-body: "Noto Serif Kannada", "Noto Serif", serif; }
+body.qm-vedic:lang(ta), body.qm-vedic [lang="ta"] { --v-font-display: "Tiro Tamil", "Noto Serif Tamil", serif; --v-font-body: "Noto Serif Tamil", "Noto Serif", serif; }
+body.qm-vedic:lang(te), body.qm-vedic [lang="te"] { --v-font-display: "Tiro Telugu", "Noto Serif Telugu", serif; --v-font-body: "Noto Serif Telugu", "Noto Serif", serif; }
+body.qm-vedic:lang(gu), body.qm-vedic [lang="gu"] { --v-font-display: "Noto Serif Gujarati", "Noto Serif", serif; --v-font-body: "Noto Serif Gujarati", "Noto Serif", serif; }
+body.qm-vedic:lang(or), body.qm-vedic [lang="or"] { --v-font-display: "Noto Serif Oriya", "Noto Serif", serif; --v-font-body: "Noto Serif Oriya", "Noto Serif", serif; }
+body.qm-vedic:lang(ml), body.qm-vedic [lang="ml"] { --v-font-display: "Noto Serif Malayalam", "Noto Serif", serif; --v-font-body: "Noto Serif Malayalam", "Noto Serif", serif; }
+body.qm-vedic:lang(ur), body.qm-vedic [lang="ur"] { --v-font-display: "Noto Nastaliq Urdu", "Noto Serif", serif; --v-font-body: "Noto Nastaliq Urdu", "Noto Serif", serif; }
+
+/* An element marked with its own language (a board post, a sample) takes that script's fonts. */
+body.qm-vedic [lang]:not(html) { font-family: var(--v-font-body); }
+
+/* Scripts without case: no uppercase, small caps or letter-spacing outside English. Nastaliq is tall. */
+html:not([lang="en"]) body.qm-vedic * { text-transform: none !important; letter-spacing: normal !important; font-variant-caps: normal !important; }
+body.qm-vedic:lang(ur), body.qm-vedic [lang="ur"] { line-height: 2; }
+html:not([lang="en"]):not([lang="ur"]) body.qm-vedic { line-height: 1.6; }
+
+/* ---------------------------------------------------------------------------------------------
+   3. BASE ELEMENTS
+   --------------------------------------------------------------------------------------------- */
+html:has(body.qm-vedic) { background: var(--v-paper, #FBFAF6); }
+body.qm-vedic.qm-vedic {
+  background: var(--v-paper);
+  background-image: none;
+  color: var(--v-ink);
+  font-family: var(--v-font-body);
+  -webkit-font-smoothing: antialiased;
+}
+body.qm-vedic :is(h1, h2, h3, h4) {
+  font-family: var(--v-font-display);
+  font-weight: 400;          /* Tiro has one weight: emphasis comes from size and the divider */
+  color: var(--v-ink);
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  text-shadow: none;
+}
+body.qm-vedic :is(h1) { line-height: 1.2; }
+body.qm-vedic a { color: var(--v-ink); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+body.qm-vedic a:hover { text-decoration-thickness: 2px; }
+body.qm-vedic :is(code, kbd, samp, .qm-v-mono) { font-family: var(--v-font-mono); }
+body.qm-vedic hr { border: 0; border-top: 1px solid var(--v-ink); }
+body.qm-vedic ::selection { background: var(--v-ink); color: var(--v-paper); }
+
+/* Focus: one ink ring everywhere, with a paper halo so it shows on ink buttons too. */
+body.qm-vedic :is(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--v-ink);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--v-paper);
+}
+
+/* Form fields: white, grey-mid rule, ink on focus. Errors keep the status colour (part 5). */
+body.qm-vedic :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select, textarea) {
+  background: var(--v-white);
+  color: var(--v-ink);
+  border: 1px solid var(--v-grey-mid);
+  border-radius: 2px;
+  font-family: var(--v-font-body);
+}
+body.qm-vedic :is(input, select, textarea):focus { border-color: var(--v-ink); }
+body.qm-vedic ::placeholder { color: var(--v-grey-dark); opacity: 1; }
+body.qm-vedic :is(input[type="checkbox"], input[type="radio"]) { accent-color: var(--v-ink); }
+
+/* Tables: ruled like a ledger. */
+body.qm-vedic table { border-collapse: collapse; }
+body.qm-vedic :is(th, td) { border-bottom: 1px solid var(--v-grey-light); }
+body.qm-vedic th { font-family: var(--v-font-display); font-weight: 400; border-bottom: 1px solid var(--v-ink); text-align: start; }
+
+/* Member photos stay in colour (B/W portraits read as mourning); a thin grey ring, never a black frame. */
+body.qm-vedic :is(.qm-avatar-img, .pv-avatar img, img[data-member-photo]) { filter: none; box-shadow: 0 0 0 1px var(--v-grey-mid); }
+
+/* ---------------------------------------------------------------------------------------------
+   4. SHARED COMPONENTS (the style.css classes most pages use)
+   --------------------------------------------------------------------------------------------- */
+body.qm-vedic .qm-header {
+  background: var(--v-paper);
+  border-bottom: 3px double var(--v-ink);
+  box-shadow: none;
+}
+body.qm-vedic .qm-header-text h1 { color: var(--v-ink); letter-spacing: 0.02em; }
+body.qm-vedic .qm-header-text p { color: var(--v-grey-dark); }
+body.qm-vedic .qm-logo { filter: none; }
+body.qm-vedic .qm-footer { border-top: 3px double var(--v-ink); color: var(--v-grey-dark); }
+
+/* Buttons: 2 px corners, display serif. Primary = ink, hover inverts (the B/W-TV gesture).
+   Secondary = paper with a double ink rule. 44 px tall so they are easy to tap. */
+body.qm-vedic :is(.qm-btn, .qm-panel-tab, .dq-dot) {
+  font-family: var(--v-font-display);
+  font-weight: 400;
+  border-radius: 2px;
+  box-shadow: none;
+  transform: none;
+}
+body.qm-vedic .qm-btn {
+  min-height: 44px;
+  padding: 10px 18px;
+  font-size: 0.95rem;
+  background: var(--v-paper);
+  color: var(--v-ink);
+  border: 3px double var(--v-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+body.qm-vedic .qm-btn:hover { background: var(--v-ink); color: var(--v-paper); transform: none; }
+body.qm-vedic .qm-btn-primary,
+body.qm-vedic .qm-btn.qm-btn-primary {
+  background: var(--v-ink);
+  color: var(--v-paper);
+  border: 1px solid var(--v-ink);
+  font-weight: 400;
+}
+body.qm-vedic .qm-btn-primary:hover { background: var(--v-paper); color: var(--v-ink); }
+body.qm-vedic .qm-btn:disabled,
+body.qm-vedic .qm-btn:disabled:hover {
+  background: var(--v-paper);
+  color: var(--v-grey-dark);
+  border: 1px dashed var(--v-grey-mid);
+  opacity: 1;
+  cursor: not-allowed;
+}
+/* A destructive action: red label and rule on paper (a status signal, not a filled red block). */
+body.qm-vedic :is(.qm-btn-danger, .ex-danger) {
+  background: var(--v-paper);
+  color: var(--qm-status-error);
+  border: 1px solid var(--qm-status-error);
+}
+body.qm-vedic :is(.qm-btn-danger, .ex-danger):hover { background: var(--qm-status-error); color: var(--v-white); }
+
+/* Round header buttons (search, language, bell). */
+body.qm-vedic .dq-dot { background: var(--v-paper); border: 1px solid var(--v-ink); color: var(--v-ink); border-radius: 50%; }
+body.qm-vedic .dq-dot:hover,
+body.qm-vedic .dq-dot[aria-expanded="true"] { background: var(--v-ink); color: var(--v-paper); }
+
+/* Tabs: an inked tab for the active one. */
+body.qm-vedic .qm-panel-tab { background: var(--v-paper); color: var(--v-grey-dark); border: 1px solid var(--v-grey-mid); }
+body.qm-vedic .qm-panel-tab.is-active { background: var(--v-ink); color: var(--v-paper); border-color: var(--v-ink); }
+
+/* Panels and dialogs: pothi leaf -- a thin rule with a hairline inside it, no shadow. */
+body.qm-vedic :is(.qm-timeline-panel, .qm-confirm-box, .qm-country-picker, .qm-ss-panel) {
+  background: var(--v-white);
+  border: 3px double var(--v-ink);
+  border-radius: 3px;
+  box-shadow: none;
+}
+body.qm-vedic .qm-confirm-backdrop { background: rgba(17, 17, 17, 0.55); backdrop-filter: none; }
+body.qm-vedic .qm-panel-subhead { color: var(--v-grey-dark); }
+body.qm-vedic :is(.qm-ss-option:hover, .qm-ss-option.highlighted, .qm-picker-item:hover) { background: var(--v-grey-light); }
+body.qm-vedic .qm-ss-option.selected { background: var(--v-ink); color: var(--v-paper); }
+
+/* ---------------------------------------------------------------------------------------------
+   5. STATUS UTILITIES -- colour plus a mark and a word, never colour alone.
+   --------------------------------------------------------------------------------------------- */
+body.qm-vedic .qm-status-error { color: var(--qm-status-error); }
+body.qm-vedic .qm-status-ok { color: var(--qm-status-ok); }
+body.qm-vedic .qm-status-warn { color: var(--qm-status-warn); }
+body.qm-vedic .qm-status-error::before { content: "\2715\00a0"; }   /* cross */
+body.qm-vedic .qm-status-ok::before { content: "\2713\00a0"; }      /* tick */
+body.qm-vedic .qm-status-warn::before { content: "!\00a0"; font-weight: 700; }
+body.qm-vedic .qm-status-error.no-mark::before,
+body.qm-vedic .qm-status-ok.no-mark::before,
+body.qm-vedic .qm-status-warn.no-mark::before { content: none; }
+/* register.css is shared with the Homepage, so its error rule is recoloured here, not edited there. */
+body.qm-vedic .qm-summary-error { color: var(--qm-status-error); }
+body.qm-vedic :is(input, select, textarea)[aria-invalid="true"] { border-color: var(--qm-status-error); box-shadow: inset 3px 0 0 var(--qm-status-error); }
+
+/* Tracker boxes (the Q-Punch tracker builds on these): colour fill + a mark inside. */
+body.qm-vedic .qm-status-box {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 28px; height: 28px; padding: 0 6px; border-radius: 2px;
+  font: 700 0.85rem/1 var(--v-font-body);
+  border: 1px solid var(--v-ink); background: var(--v-paper); color: var(--v-ink);
+}
+body.qm-vedic .qm-status-box.is-error { background: var(--qm-status-error); border-color: var(--qm-status-error); color: var(--v-white); }
+body.qm-vedic .qm-status-box.is-warn { background: var(--qm-status-warn-fill); border-color: var(--qm-status-warn-fill); color: var(--v-ink); }
+body.qm-vedic .qm-status-box.is-ok { background: var(--qm-status-ok); border-color: var(--qm-status-ok); color: var(--v-white); }
+
+/* ---------------------------------------------------------------------------------------------
+   6. NEUTRALISERS -- named selectors whose glow, gradient or glass is switched off. Pages add
+   their own lines here in the phase that turns them B/W (no blanket * rule).
+   --------------------------------------------------------------------------------------------- */
+body.qm-vedic :is(.qm-earth-stage .qm-btn, .qm-earth-controls .qm-btn, .qm-zoom-nav .qm-btn, .qm-explore-btn) {
+  background: var(--v-paper);
+  color: var(--v-ink);
+  border: 1px solid var(--v-ink);
+  backdrop-filter: none;
+}
+body.qm-vedic :is(.qm-cosmic-bg, .qm-hero-stars, .hm-hero-stars) { display: none; }
+
+/* ---------------------------------------------------------------------------------------------
+   7. MOTION
+   --------------------------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  body.qm-vedic *, body.qm-vedic *::before, body.qm-vedic *::after { animation: none !important; transition: none !important; }
+}

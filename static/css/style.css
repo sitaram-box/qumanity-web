@@ -84,6 +84,8 @@ html, body {
 .qm-header .dq-dot:hover, .qm-header .dq-dot[aria-expanded="true"] { background: var(--qm-header-hover-bg); }
 
 .qm-logo { height: 60px; width: 60px; flex: 0 0 auto; filter: drop-shadow(0 4px 14px rgba(255, 153, 51, 0.3)); }
+/* Q icon v4 (2026-12-22): the black Q is ink on paper, so no saffron glow and no stretching. */
+.qm-logo[src*="/q-v4/"] { filter: none; object-fit: contain; }
 
 .qm-header-text h1 {
   margin: 0;

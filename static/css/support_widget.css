@@ -68,7 +68,7 @@
 .qs-msg { max-width: 86%; padding: 9px 13px; border-radius: 14px; font-size: 0.92rem; line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere; }
 .qs-msg.is-bot { align-self: flex-start; background: var(--qs-bg-2); border-radius: 4px 14px 14px 14px; }
 .qs-msg.is-user { align-self: flex-end; background: rgba(255, 153, 51, 0.18); border-radius: 14px 4px 14px 14px; }
-.qs-msg.is-error { border: 1px solid rgba(255, 128, 128, 0.5); }
+.qs-msg.is-error { border: 1px solid var(--qm-status-error, rgba(255, 128, 128, 0.5)); }
 .qs-msg.is-ref { border: 1px solid var(--qs-line); }
 .qs-msg.is-ref b { color: var(--qs-gold); font-size: 1.05rem; letter-spacing: 0.02em; }
 .qs-choices { align-self: flex-start; display: flex; flex-wrap: wrap; gap: 8px; }

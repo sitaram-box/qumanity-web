@@ -201,6 +201,19 @@
   // ---------- fonts ----------
   var fontLinks = {};
   function loadFont(code) {
+    // Vedic black-and-white pages (static/css/vedic.css) use serif faces per script, set as CSS
+    // variables there; _vedic_head.html lists their stylesheets in window.QM_VEDIC_FONTS.
+    var vedic = window.QM_VEDIC_FONTS && document.body && document.body.classList.contains("qm-vedic");
+    if (vedic) {
+      var url = window.QM_VEDIC_FONTS[code];
+      if (url && !document.querySelector('link[href="' + url + '"]')) {
+        var vlink = document.createElement("link");
+        vlink.rel = "stylesheet";
+        vlink.href = url;
+        document.head.appendChild(vlink);
+      }
+      return;
+    }
     var family = FONTS[code];
     if (!family || fontLinks[family]) return;
     var link = document.createElement("link");

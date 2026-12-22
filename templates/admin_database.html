@@ -6,7 +6,7 @@
   <title>{{ t("office.db.page_title", "Qumanity — Database Viewer") }}</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
   <link rel="stylesheet" href="{{ static_versioned('css/lang_picker.css') }}" />
-  <link rel="icon" type="image/svg+xml" href="{{ static_versioned('images/logo-qumanity-icon.svg') }}" />
+  {% include "partials/_q_favicon.html" %}
   <style>
     .dbv-head-tools { margin-left: auto; display: flex; align-items: center; }
     .dbv-main { display: flex; gap: 24px; align-items: flex-start; padding: 24px; max-width: 1400px; margin: 0 auto; }
@@ -37,7 +37,7 @@
 <body>
   <header class="qm-header">
     <a href="{{ logo_href }}" style="display:contents">
-      <img class="qm-logo" src="{{ static_versioned('images/logo-qumanity-sm.svg') }}" alt="Qumanity" />
+      <img class="qm-logo" src="{{ static_versioned('images/q-v4/q-mark-black.svg') }}" alt="Qumanity" />
     </a>
     <div class="qm-header-text">
       <h1>{{ t("office.db.title", "Database Viewer") }}</h1>

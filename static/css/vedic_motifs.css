@@ -1,0 +1,96 @@
+/* vedic_motifs.css -- the eight reusable motifs of the Vedic B/W theme (plan section B).
+   Drawn as black SVG masks (static/images/vedic/, q-v4/) filled with currentColor, so they always
+   take the ink of the text around them. All decorative: put them on empty elements with
+   aria-hidden="true", never as text a screen reader would read.
+
+   M1 .qm-v-rosette      8-petal lotus (the Q-Card border's flower)       an inline mark, 1em
+   M1 .qm-v-lotus-list   a <ul> whose bullets are rosettes                  decorative lists only
+   M2 .qm-v-vine         hairline vine with rosettes                        top edge of a panel/modal
+   M3 .qm-v-corners      quarter-rosette corners on a double rule           key panels
+   M4 .qm-v-divider      rule . double danda . lotus . double danda . rule  under titles, between sections
+   M5 .qm-v-pothi        manuscript double margins left and right           reading panels
+   M6 .qm-v-bhupura      square enclosure with four gates                   around the Q on sign-in helpers
+   M7 .qm-v-mandala      faint line mandala behind an empty state           empty states, header bands
+   M8 .qm-v-spinner      the Q's bladed rim, no face, turning               loading */
+
+body.qm-vedic {
+  --v-m1: url("../images/vedic/m1-rosette.svg");
+  --v-m2: url("../images/vedic/m2-vine.svg");
+  --v-m3: url("../images/vedic/m3-corner.svg");
+  --v-m4: url("../images/vedic/m4-divider.svg");
+  --v-m6: url("../images/vedic/m6-bhupura.svg");
+  --v-m7: url("../images/vedic/m7-mandala.svg");
+  --v-m8: url("../images/q-v4/q-chakra-rim.svg");
+}
+
+/* M1 */
+body.qm-vedic .qm-v-rosette {
+  display: inline-block; width: 1em; height: 1em; vertical-align: -0.12em;
+  background: currentColor; -webkit-mask: var(--v-m1) center / contain no-repeat; mask: var(--v-m1) center / contain no-repeat;
+}
+body.qm-vedic .qm-v-lotus-list { list-style: none; padding-inline-start: 1.4em; }
+body.qm-vedic .qm-v-lotus-list > li { position: relative; }
+body.qm-vedic .qm-v-lotus-list > li::before {
+  content: ""; position: absolute; inset-inline-start: -1.3em; top: 0.38em; width: 0.75em; height: 0.75em;
+  background: currentColor; -webkit-mask: var(--v-m1) center / contain no-repeat; mask: var(--v-m1) center / contain no-repeat;
+}
+
+/* M2 -- a 12 px band just inside a panel's top edge; rosettes every 24 px. */
+body.qm-vedic .qm-v-vine { position: relative; padding-top: 26px; }
+body.qm-vedic .qm-v-vine::before {
+  content: ""; position: absolute; left: 12px; right: 12px; top: 8px; height: 12px; pointer-events: none;
+  background: var(--v-ink);
+  -webkit-mask: var(--v-m2) left center / 24px 12px; mask: var(--v-m2) left center / 24px 12px;
+  -webkit-mask-repeat: round no-repeat; mask-repeat: round no-repeat;
+}
+
+/* M3 -- four corners from one SVG, mirrored. */
+body.qm-vedic .qm-v-corners { position: relative; }
+body.qm-vedic .qm-v-corners > .qm-v-corner {
+  position: absolute; width: 28px; height: 28px; background: var(--v-ink); pointer-events: none;
+  -webkit-mask: var(--v-m3) center / contain no-repeat; mask: var(--v-m3) center / contain no-repeat;
+}
+body.qm-vedic .qm-v-corner.is-tl { top: 4px; left: 4px; }
+body.qm-vedic .qm-v-corner.is-tr { top: 4px; right: 4px; transform: scaleX(-1); }
+body.qm-vedic .qm-v-corner.is-bl { bottom: 4px; left: 4px; transform: scaleY(-1); }
+body.qm-vedic .qm-v-corner.is-br { bottom: 4px; right: 4px; transform: scale(-1, -1); }
+
+/* M4 */
+body.qm-vedic .qm-v-divider {
+  display: block; width: min(240px, 80%); height: 24px; margin: 10px auto 18px; border: 0;
+  background: var(--v-ink); -webkit-mask: var(--v-m4) center / contain no-repeat; mask: var(--v-m4) center / contain no-repeat;
+}
+body.qm-vedic .qm-v-divider.is-start { margin-inline-start: 0; }
+
+/* M5 -- double rules down both sides of a reading column, like a manuscript leaf. */
+body.qm-vedic .qm-v-pothi {
+  border-inline: 3px double var(--v-ink);
+  padding-inline: clamp(14px, 3vw, 32px);
+}
+
+/* M6 */
+body.qm-vedic .qm-v-bhupura {
+  display: inline-flex; align-items: center; justify-content: center; position: relative;
+  width: 112px; height: 112px;
+}
+body.qm-vedic .qm-v-bhupura::before {
+  content: ""; position: absolute; inset: 0; background: var(--v-ink); pointer-events: none;
+  -webkit-mask: var(--v-m6) center / contain no-repeat; mask: var(--v-m6) center / contain no-repeat;
+}
+body.qm-vedic .qm-v-bhupura > img { width: 58%; height: auto; position: relative; }
+
+/* M7 -- about 4% ink, never behind dense text. */
+body.qm-vedic .qm-v-mandala { position: relative; isolation: isolate; }
+body.qm-vedic .qm-v-mandala::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0.06; pointer-events: none;
+  background: var(--v-ink); -webkit-mask: var(--v-m7) center / min(360px, 90%) no-repeat; mask: var(--v-m7) center / min(360px, 90%) no-repeat;
+}
+
+/* M8 -- the rim only, so the face is never spun. Still under reduced motion. */
+body.qm-vedic .qm-v-spinner {
+  display: inline-block; width: 2em; height: 2em; background: var(--v-ink);
+  -webkit-mask: var(--v-m8) center / contain no-repeat; mask: var(--v-m8) center / contain no-repeat;
+  animation: qm-v-turn 1.2s linear infinite;
+}
+@keyframes qm-v-turn { to { transform: rotate(-360deg); } }
+@media (prefers-reduced-motion: reduce) { body.qm-vedic .qm-v-spinner { animation: none; } }

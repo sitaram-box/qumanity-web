@@ -121,10 +121,10 @@ html.qm-wel-lock, html.qm-wel-lock body { overflow: hidden; }
   font: 700 1.9rem "Fraunces", Georgia, serif; letter-spacing: 0.5em; padding-left: 0.5em;
 }
 .qm-wel-last3:focus { outline: none; border-color: var(--wel-saffron); box-shadow: 0 0 0 3px rgba(255, 153, 51, 0.25); }
-.qm-wel-last3.is-ok { border-color: #3ecf8e; box-shadow: 0 0 0 3px rgba(62, 207, 142, 0.25); }
-.qm-wel-last3.is-bad { border-color: #ff7a7a; animation: qm-wel-shake 0.35s; }
+.qm-wel-last3.is-ok { border-color: var(--qm-status-ok, #3ecf8e); box-shadow: 0 0 0 3px var(--qm-status-ok-bg, rgba(62, 207, 142, 0.25)); }
+.qm-wel-last3.is-bad { border-color: var(--qm-status-error, #ff7a7a); animation: qm-wel-shake 0.35s; }
 @keyframes qm-wel-shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
-.qm-wel-err { margin: 8px 0 0; color: #ff9a9a; font-size: 0.88rem; }
+.qm-wel-err { margin: 8px 0 0; color: var(--qm-status-error, #ff9a9a); font-size: 0.88rem; }
 .qm-wel-err[hidden] { display: none; }
 
 .qm-wel-dots { position: relative; display: flex; gap: 8px; margin-top: 30px; }

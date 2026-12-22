@@ -188,7 +188,7 @@ span.qm-help-trigger { display: inline-flex; flex: 0 0 auto; align-items: center
 .pe-tag { font: 600 0.68rem "Inter", system-ui, sans-serif; font-style: normal; padding: 1px 8px; border-radius: 999px; white-space: nowrap; }
 .pe-tag-add { background: rgba(46, 160, 90, 0.16); color: #2e9a5a; }
 .pe-tag-change { background: rgba(255, 138, 31, 0.18); color: #c26a10; }
-.pe-tag-unverified { background: rgba(201, 150, 12, 0.16); color: #a07a08; }
+.pe-tag-unverified { background: var(--qm-status-warn-bg, rgba(201, 150, 12, 0.16)); color: var(--qm-status-warn, #a07a08); }
 .pe-current { display: block; margin-top: 4px; font-size: 0.75rem; color: var(--qm-text-dim); }
 .qm-edit-modal input.pe-input-add { border-color: #2e9a5a; }
 .qm-edit-modal input.pe-input-change { border-color: #ff8a1f; }
@@ -245,7 +245,7 @@ span.qm-help-trigger { display: inline-flex; flex: 0 0 auto; align-items: center
 .qp5-role { font-size: 0.8rem; color: var(--qm-gold-text); }
 .qp5-name { font-size: 0.85rem; color: var(--qm-text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .qp5-name--empty { color: var(--qm-text-dim); font-style: italic; }
-.qp5-badge { display: block; font-size: 0.68rem; color: #1a8a67; font-weight: 600; }
+.qp5-badge { display: block; font-size: 0.68rem; color: var(--qm-status-ok, #1a8a67); font-weight: 600; }
 .qp5-details-toggle {
   width: 100%; margin-top: 10px; padding: 7px; border-radius: 8px; border: 1px solid var(--qm-border);
   background: transparent; color: var(--qm-text-dim); font: 600 0.74rem "Inter", system-ui, sans-serif; cursor: pointer;
@@ -772,7 +772,7 @@ span.qm-help-trigger { display: inline-flex; flex: 0 0 auto; align-items: center
   border: 1px solid rgba(10, 25, 41, 0.15); background: #fff; font-size: 0.8rem; line-height: 1;
   display: grid; place-items: center; cursor: pointer; padding: 0;
 }
-.pv-avatar-error { display: block; position: absolute; top: 100%; left: 0; width: 160px; color: #c0392b; margin-top: 4px; }
+.pv-avatar-error { display: block; position: absolute; top: 100%; left: 0; width: 160px; color: var(--qm-status-error, #c0392b); margin-top: 4px; }
 .pv-hero-main { flex: 1 1 260px; min-width: 0; }
 .pv-name { margin: 0 0 6px; font-size: 1.35rem; color: var(--qm-text); }
 .pv-chips { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -836,7 +836,7 @@ span.qm-help-trigger { display: inline-flex; flex: 0 0 auto; align-items: center
 .qm-star.is-filled { color: #FFD700; }
 #rating-review-text { width: 100%; resize: vertical; font: inherit; }
 .qm-logout-btn { margin-left: 4px; }
-.qm-summary-error { color: #c82f2f; font-size: 0.85rem; margin-top: 6px; }
+.qm-summary-error { color: var(--qm-status-error, #c82f2f); font-size: 0.85rem; margin-top: 6px; }
 
 .pv-loc-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
 .pv-loc-table th, .pv-loc-table td { padding: 8px 10px; text-align: left; border-bottom: 1px solid rgba(10, 25, 41, 0.08); }
@@ -875,7 +875,7 @@ span.qm-help-trigger { display: inline-flex; flex: 0 0 auto; align-items: center
 /* 2026-12-02: was margin-bottom: 0 -- the now-removed .ca-type-choice block used to be what gave
    the textarea its breathing room before the error line/submit button below it. */
 .ca-textarea { width: 100%; resize: vertical; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--qm-input-border); background: var(--qm-panel-bg); color: var(--qm-text); font: inherit; box-sizing: border-box; margin-bottom: 14px; }
-.ca-error { color: #c0392b; font-size: 0.82rem; margin: 0 0 10px; }
+.ca-error { color: var(--qm-status-error, #c0392b); font-size: 0.82rem; margin: 0 0 10px; }
 .kd-body { display: grid; grid-template-columns: minmax(280px, 400px) 1fr; gap: 18px; align-items: start; }
 .kd-chart svg { width: 100%; height: auto; display: block; }
 .kd-tablewrap { overflow-x: auto; }
@@ -1260,16 +1260,16 @@ span.qm-help-trigger { display: inline-flex; flex: 0 0 auto; align-items: center
 .ap-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 12px; }
 .ap-reply-input { flex: 1; min-width: 160px; padding: 7px 10px; border-radius: 8px; border: 1px solid var(--qm-input-border); background: var(--qm-input-bg); color: var(--qm-text); font: inherit; }
 .ap-badge { align-self: flex-start; padding: 2px 8px; border-radius: 999px; font: 700 0.65rem "Inter", system-ui, sans-serif; text-transform: capitalize; background: rgba(10, 25, 41, 0.08); color: var(--qm-text-dim); }
-.ap-badge-open, .ap-badge-pending { background: rgba(255, 138, 31, 0.16); color: #B8860B; }
+.ap-badge-open, .ap-badge-pending { background: var(--qm-status-warn-bg, rgba(255, 138, 31, 0.16)); color: var(--qm-status-warn, #B8860B); }
 .ap-badge-answered, .ap-badge-matched, .ap-badge-in_progress { background: rgba(139, 123, 255, 0.16); color: #5a4bcf; }
-.ap-badge-escalated { background: rgba(220, 70, 70, 0.14); color: #c0392b; }
+.ap-badge-escalated { background: var(--qm-status-error-bg, rgba(220, 70, 70, 0.14)); color: var(--qm-status-error, #c0392b); }
 .ap-diff-wrap { overflow-x: auto; margin: 10px 0; }
 .ap-diff { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
 .ap-diff th, .ap-diff td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--qm-border); color: var(--qm-text); vertical-align: top; overflow-wrap: anywhere; }
 .ap-diff th { font-weight: 600; color: var(--qm-text-dim); font-size: 0.75rem; }
-.ap-diff-old { color: #c0392b !important; }
+.ap-diff-old { color: var(--qm-status-error, #c0392b) !important; }
 .ap-diff-new { color: #2e9a5a !important; font-weight: 600; }
-.ap-diff-stale { margin: 8px 0; padding: 8px 10px; border-radius: 8px; background: rgba(220, 70, 70, 0.12); color: #c0392b; font-size: 0.84rem; }
+.ap-diff-stale { margin: 8px 0; padding: 8px 10px; border-radius: 8px; background: var(--qm-status-error-bg, rgba(220, 70, 70, 0.12)); color: var(--qm-status-error, #c0392b); font-size: 0.84rem; }
 /* Staff and roles + Audit log (2026-12-03, Back Office step 4) */
 .ap-staff-id { display: block; color: var(--qm-text-dim); font-size: 0.72rem; }
 .ap-staff-fixed { color: var(--qm-text-dim); font-size: 0.75rem; }
@@ -1280,7 +1280,7 @@ span.qm-help-trigger { display: inline-flex; flex: 0 0 auto; align-items: center
 .ap-staff-field > span { display: block; margin-bottom: 3px; font-size: 0.75rem; color: var(--qm-text-dim); }
 .ap-staff-field input { width: 100%; box-sizing: border-box; }
 .ap-staff-status { margin-top: 8px; color: var(--qm-text); }
-.ap-staff-status.is-error { color: #c0392b; }
+.ap-staff-status.is-error { color: var(--qm-status-error, #c0392b); }
 .ap-audit-row { padding: 8px 0; border-bottom: 1px solid var(--qm-border); }
 .ap-audit-what { font-size: 0.88rem; color: var(--qm-text); text-transform: none; }
 .ap-audit-what::first-letter { text-transform: uppercase; }
@@ -1546,7 +1546,7 @@ span.qm-help-trigger { display: inline-flex; flex: 0 0 auto; align-items: center
 .ft-profile-headtext h3 { margin: 0; font-size: 1.1rem; color: var(--qm-gold-text); overflow-wrap: anywhere; }
 .ft-profile-relationship { font-size: 0.82rem; color: var(--qm-text-dim); font-weight: 600; }
 .ft-profile-badge { align-self: flex-start; font-size: 0.72rem; padding: 2px 9px; border-radius: 999px; background: var(--qm-border); color: var(--qm-text-dim); }
-.ft-profile-badge.is-claimed { background: rgba(26, 138, 103, 0.15); color: #1a8a67; font-weight: 600; }
+.ft-profile-badge.is-claimed { background: var(--qm-status-ok-bg, rgba(26, 138, 103, 0.15)); color: var(--qm-status-ok, #1a8a67); font-weight: 600; }
 .ft-profile-badge.is-unclaimed { background: rgba(255, 153, 51, 0.15); color: var(--qm-saffron); font-weight: 600; }
 
 .ft-profile-or { display: flex; align-items: center; gap: 10px; margin: 16px 0; color: var(--qm-text-dim); font-size: 0.78rem; font-weight: 700; }
@@ -1646,8 +1646,8 @@ span.qm-help-trigger { display: inline-flex; flex: 0 0 auto; align-items: center
 .qp-elec-head small, .qp-elec small { color: var(--qm-text-dim); }
 .qp-elec-weeks { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 8px; }
 .qp-elec-week { border: 1px solid var(--qm-input-border); border-radius: 8px; padding: 6px; display: flex; flex-direction: column; gap: 2px; font-size: 12px; color: var(--qm-text-dim); }
-.qp-elec-week.is-now { border-color: #B8860B; background: rgba(255, 200, 61, 0.15); color: var(--qm-text); }
-.qp-elec-week.is-done b { color: #1a8a67; }
+.qp-elec-week.is-now { border-color: var(--qm-status-warn-fill, #B8860B); background: var(--qm-status-warn-bg, rgba(255, 200, 61, 0.15)); color: var(--qm-text); }
+.qp-elec-week.is-done b { color: var(--qm-status-ok, #1a8a67); }
 .qp-elec-week small { font-size: 10.5px; }
 .qp-elec-text { font-size: 13px; color: var(--qm-text-dim); margin: 8px 0 0; }
 .qp-elec-guide { border: 1px solid var(--qm-input-border); border-radius: 8px; padding: 8px 10px; margin: 8px 0 0; background: var(--qm-panel-bg); font-size: 13px; }
@@ -2087,7 +2087,7 @@ span.qm-help-trigger { display: inline-flex; flex: 0 0 auto; align-items: center
 .bd-tr-link { padding: 0; border: 0; background: none; color: var(--qm-gold-text, #B8860B); font: 600 0.78rem "Inter", system-ui, sans-serif; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
 .bd-tr-link:hover, .bd-tr-link:focus-visible { color: #ffd24a; }
 .bd-tr-busy { font-style: italic; }
-.bd-tr-error { flex-basis: 100%; color: #e07a5f; }
+.bd-tr-error { flex-basis: 100%; color: var(--qm-status-error, #e07a5f); }
 .bd-read-min { position: absolute; top: 10px; right: 52px; width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--qm-input-border); background: var(--qm-input-bg); color: var(--qm-text); font-size: 1.3rem; line-height: 1; cursor: pointer; }
 .bd-read-min[hidden] { display: none; }
 
@@ -2105,7 +2105,7 @@ span.qm-help-trigger { display: inline-flex; flex: 0 0 auto; align-items: center
 .bd-vp-btn.is-support { background: #1f9d55; color: #fff; }
 .bd-vp-btn.is-neutral { background: #ffffff; color: #1a1f2b; border-color: #c9ced8; }
 .bd-vp-btn.is-oppose { background: #d64545; color: #fff; }
-.bd-vp-error { margin: 10px 0 0; color: #e07a5f; font-size: 0.85rem; }
+.bd-vp-error { margin: 10px 0 0; color: var(--qm-status-error, #e07a5f); font-size: 0.85rem; }
 .bd-vp-back { margin-top: 14px; }
 .bd-vp-keys { display: block; margin-top: 8px; font-size: 0.72rem; opacity: 0.7; }
 @media (max-width: 560px) {
