@@ -2066,6 +2066,7 @@
   "err.wallet.smallest_denomination_nothing_split": {"state": "machine", "en": "ff0fe4d84d"},
   "err.wallet.unknown_location_type": {"state": "todo", "en": "a7a7be5693"},
   "err.wallet.unknown_location_type_2": {"state": "todo", "en": "17614063d1"},
+  "err.wallet.wallet_balance_does_not": {"state": "todo", "en": "8004a767d5"},
   "err.zodiac.dob_must_iso_date": {"state": "machine", "en": "6029637434"},
   "explore.elements.current_phase": {"state": "machine", "en": "3468799392"},
   "explore.elements.empty": {"state": "machine", "en": "f9a9029a0c"},

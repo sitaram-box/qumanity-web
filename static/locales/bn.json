@@ -3740,5 +3740,6 @@
   "office.tools.admin_only": "শুধু অ্যাডমিনের জন্য।",
   "office.tools.back_office": "← ব্যাক অফিসে ফিরুন",
   "dash.stats.qoin_value": "মোট মূল্য {n}",
-  "err.wallet.mint_must_least_1": "A mint must be at least 1 Qoin"
+  "err.wallet.mint_must_least_1": "A mint must be at least 1 Qoin",
+  "err.wallet.wallet_balance_does_not": "wallet {from_wallet_id}: balance {cache} does not match its Qoins ({amount}); run the ledger check first"
 }

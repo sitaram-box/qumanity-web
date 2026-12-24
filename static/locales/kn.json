@@ -3740,5 +3740,6 @@
   "office.tools.admin_only": "ಅಡ್ಮಿನ್‌ಗೆ ಮಾತ್ರ.",
   "office.tools.back_office": "← ಬ್ಯಾಕ್ ಆಫೀಸ್‌ಗೆ ಹಿಂತಿರುಗಿ",
   "dash.stats.qoin_value": "ಒಟ್ಟು ಮೌಲ್ಯ {n}",
-  "err.wallet.mint_must_least_1": "A mint must be at least 1 Qoin"
+  "err.wallet.mint_must_least_1": "A mint must be at least 1 Qoin",
+  "err.wallet.wallet_balance_does_not": "wallet {from_wallet_id}: balance {cache} does not match its Qoins ({amount}); run the ledger check first"
 }

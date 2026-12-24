@@ -497,5 +497,6 @@
   "err.wallet.smallest_denomination_nothing_split": "ଏହା ପୂର୍ବରୁ ସବୁଠାରୁ ଛୋଟ ମୂଲ୍ୟ -- ଆଉ ଭାଗ କରିହେବ ନାହିଁ",
   "err.wallet.unknown_location_type": "Unknown location_type",
   "err.wallet.unknown_location_type_2": "Unknown location_type:",
+  "err.wallet.wallet_balance_does_not": "wallet {from_wallet_id}: balance {cache} does not match its Qoins ({amount}); run the ledger check first",
   "err.zodiac.dob_must_iso_date": "dob ଏକ ISO ତାରିଖ ହେବା ଆବଶ୍ୟକ (YYYY-MM-DD)"
 }

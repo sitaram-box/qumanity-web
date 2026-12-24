@@ -3740,5 +3740,6 @@
   "office.tools.admin_only": "അഡ്മിന് മാത്രം.",
   "office.tools.back_office": "← ബാക്ക് ഓഫീസിലേക്ക് മടങ്ങുക",
   "dash.stats.qoin_value": "ആകെ മൂല്യം {n}",
-  "err.wallet.mint_must_least_1": "A mint must be at least 1 Qoin"
+  "err.wallet.mint_must_least_1": "A mint must be at least 1 Qoin",
+  "err.wallet.wallet_balance_does_not": "wallet {from_wallet_id}: balance {cache} does not match its Qoins ({amount}); run the ledger check first"
 }
