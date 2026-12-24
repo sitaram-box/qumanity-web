@@ -110,7 +110,7 @@ def attach(conn) -> bool:
     return True
 
 # Bump when the index layout or the normalisation rules change, so every deploy rebuilds once.
-INDEX_VERSION = "2"
+INDEX_VERSION = "3"  # 3: alternate names follow the Location ID crosswalk (2026-12-22)
 
 LEVELS = ("earth", "continent", "country", "zone", "state", "district", "tehsil", "village")
 LEVEL_RANK = {lvl: i for i, lvl in enumerate(LEVELS)}  # smaller = bigger place
@@ -242,9 +242,21 @@ def _trigram_ok(conn) -> bool:
 
 # ---- alternate names (real data) ----
 
+def _current_place_id(conn, location_id: str) -> str:
+    """The ID a place has now: a retired ID (merged or moved place) follows the crosswalk
+    (location_history_core.resolve, approved rows only); any other ID comes back unchanged."""
+    import location_history_core
+    try:
+        return location_history_core.resolve(conn, location_id) or location_id
+    except Exception:
+        return location_id
+
+
 def ensure_alt_names(conn) -> int:
     """Create place_alt_names and add any seed rows it has never held (a row a Mentor removed is
-    never re-added, because removal only sets removed_at). Returns the number of rows added."""
+    never re-added, because removal only sets removed_at). A seed row on a retired Location ID is
+    added on the place that ID became, and counts as held if either ID already has the name, so a
+    merge never brings back a dead old-ID copy. Returns the number of rows added."""
     conn.executescript(ALT_SCHEMA)
     try:
         seed = json.loads(ALT_NAMES_SEED_FILE.read_text(encoding="utf-8")).get("names", [])
@@ -256,11 +268,13 @@ def ensure_alt_names(conn) -> int:
         key = norm(name)
         if not loc or not key or kind not in ALT_KINDS:
             continue
-        if conn.execute("SELECT 1 FROM place_alt_names WHERE location_id = ? AND name_key = ?", (loc, key)).fetchone():
+        current = _current_place_id(conn, loc)
+        if conn.execute("SELECT 1 FROM place_alt_names WHERE location_id IN (?, ?) AND name_key = ?",
+                        (loc, current, key)).fetchone():
             continue
         conn.execute(
             "INSERT INTO place_alt_names (location_id, name, name_key, kind, note, source) VALUES (?, ?, ?, ?, ?, 'seed')",
-            (loc, name, key, kind, entry.get("note")),
+            (current, name, key, kind, entry.get("note")),
         )
         added += 1
     conn.commit()
@@ -268,10 +282,11 @@ def ensure_alt_names(conn) -> int:
 
 
 def _index_alt_name(conn, alt_id, location_id, key) -> bool:
-    """Add one alternate name's terms to the derived index (if it is built). False when the
-    Location ID is not in the index."""
+    """Add one alternate name's terms to the derived index (if it is built), on the place the
+    Location ID is now (crosswalk). False when that place is not in the index."""
     if not attach(conn) or not index_ready(conn):
         return False
+    location_id = _current_place_id(conn, location_id)
     rows = conn.execute("SELECT rid, level_rank FROM place_search WHERE id = ?", (location_id,)).fetchall()
     for r in rows:
         for term, first in _terms(key):
@@ -321,6 +336,48 @@ def remove_alt_name(conn, alt_id: int, removed_by=None) -> bool:
         conn.execute("DELETE FROM place_search_terms WHERE alt_id = ?", (alt_id,))
     conn.commit()
     return bool(cur.rowcount)
+
+
+def tidy_alt_names(conn, apply: bool = True) -> dict:
+    """One-time clean-up after a merge left alternate names on retired Location IDs, or the same
+    name twice on one place (migrations/067). For every live row (removed_at IS NULL):
+      - on a current ID: the first row (lowest id) per place + name stays; any later copy is
+        marked removed ("duplicate");
+      - on a retired ID: if the place it became already has that name, the row is marked removed
+        ("same_name"); otherwise the row moves to the surviving ID ("moved").
+    Rows are never deleted: removed rows keep their old location_id as history. With apply=False
+    nothing is written and the report says what would change. Safe to run again: a second run
+    finds nothing to do. Returns {"moved": [...], "same_name": [...], "duplicate": [...]}, each
+    item (row id, name, from_id, to_id). The search index is not touched here: INDEX_VERSION 3
+    makes the next ensure_index() rebuild it from the tidied rows."""
+    report = {"moved": [], "same_name": [], "duplicate": []}
+    if not conn.execute("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'place_alt_names'").fetchone():
+        return report
+    rows = conn.execute("SELECT id, location_id, name, name_key FROM place_alt_names "
+                        "WHERE removed_at IS NULL ORDER BY id").fetchall()
+    kept, stale = {}, []
+    for alt_id, loc, name, key in rows:
+        current = _current_place_id(conn, loc)
+        if current != loc:
+            stale.append((alt_id, loc, name, key, current))
+        elif (loc, key) in kept:
+            report["duplicate"].append((alt_id, name, loc, loc))
+        else:
+            kept[(loc, key)] = alt_id
+    for alt_id, loc, name, key, current in stale:
+        if (current, key) in kept:
+            report["same_name"].append((alt_id, name, loc, current))
+        else:
+            kept[(current, key)] = alt_id
+            report["moved"].append((alt_id, name, loc, current))
+    if apply:
+        for alt_id, _name, _old, new in report["moved"]:
+            conn.execute("UPDATE place_alt_names SET location_id = ? WHERE id = ? AND removed_at IS NULL", (new, alt_id))
+        for alt_id, *_ in report["same_name"] + report["duplicate"]:
+            conn.execute("UPDATE place_alt_names SET removed_at = datetime('now') WHERE id = ? AND removed_at IS NULL",
+                         (alt_id,))
+        conn.commit()
+    return report
 
 
 def alt_names_for(conn, location_id: str) -> list:
@@ -457,8 +514,10 @@ def build_index(conn=None) -> int:
                     keys.add(key)
                     for term, first in _terms(key):
                         terms.append((rank, first, term, rid, variant(term), None))
-                for alt in main.execute("SELECT id, location_id, name_key FROM place_alt_names WHERE removed_at IS NULL"):
-                    for rid, rank in rid_of.get(alt[1], []):
+                alts = main.execute("SELECT id, location_id, name_key FROM place_alt_names WHERE removed_at IS NULL "
+                                    "ORDER BY id").fetchall()
+                for alt in alts:  # a row still on a retired ID indexes on the place that ID became
+                    for rid, rank in rid_of.get(alt[1]) or rid_of.get(_current_place_id(main, alt[1]), []):
                         keys.add(alt[2])
                         for term, first in _terms(alt[2]):
                             terms.append((rank, first, term, rid, variant(term), alt[0]))
