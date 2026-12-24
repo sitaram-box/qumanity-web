@@ -55,6 +55,7 @@
   "safety.report_intro": "Qumanity का एक Mentor इसे देखेगा। सदस्य को नहीं बताया जाएगा कि शिकायत किसने की।",
   "safety.report_received": "आपकी शिकायत {ref} Mentor तक पहुँच गई है।",
   "safety.report_title": "इसकी शिकायत करें",
+  "safety.rules_link": "समुदाय के नियम पढ़ें",
   "safety.send_report": "शिकायत भेजें",
   "safety.thanks": "धन्यवाद",
   "signin.failed": "साइन इन नहीं हो सका। कृपया फिर से कोशिश करें।",

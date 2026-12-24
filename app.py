@@ -642,6 +642,14 @@ def terms_of_service():
     return render_template("terms.html", updated=LEGAL_PAGES_UPDATED)
 
 
+@app.route("/community-rules")
+def community_rules():
+    """Public Community rules page + Grievance Officer (2026-12-24, launch items P1-6 / IT Rules
+    Rule 3(2)): owner-approved wording, static and hand-maintained like /terms. The Grievance
+    Officer block is a partial shared with /terms."""
+    return render_template("community_rules.html", updated=LEGAL_PAGES_UPDATED)
+
+
 @app.route("/copyright/gita-press")
 def copyright_gita_press():
     """Public transparency notice: the status of the Gita Press Hindi Vinaya Patrika translation

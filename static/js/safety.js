@@ -85,6 +85,10 @@
     dialog(function (box, close) {
       box.appendChild(el("h3", "", T("safety.report_title", "Report this")));
       box.appendChild(el("p", "qs-note", T("safety.report_intro", "A Qumanity Mentor will look at it. The member will not be told who reported them.")));
+      var rules = el("a", "qs-note", T("safety.rules_link", "Read the community rules"));
+      rules.href = "/community-rules"; rules.target = "_blank"; rules.rel = "noopener";
+      rules.style.display = "block"; rules.style.marginBottom = "8px";
+      box.appendChild(rules);
       var sel = el("select");
       sel.appendChild(new Option(T("safety.choose_reason", "Choose a reason"), ""));
       categories().forEach(function (c) { sel.appendChild(new Option(c[1], c[0])); });
