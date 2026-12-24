@@ -183,6 +183,8 @@
   "reg_type_search": "వెతకడానికి టైప్ చేయండి",
   "register.dob_field.day": "రోజు",
   "register.dob_field.month": "నెల",
+  "register.dob_field.pick_date_of_birth": "Pick date of birth",
+  "register.dob_field.placeholder": "Day, Month, Year",
   "register.dob_field.year": "సంవత్సరం",
   "register.field_religion.buddhist": "బౌద్ధం",
   "register.field_religion.christian": "క్రైస్తవం",

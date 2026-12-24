@@ -2,6 +2,8 @@
   "account_id": "अकाउंट आयडी",
   "common.language": "भाषा",
   "login": "लॉगिन",
+  "reg_dp_cancel": "Cancel",
+  "reg_dp_ok": "OK",
   "signin.failed": "साइन इन झाले नाही. पुन्हा प्रयत्न करा.",
   "signin.invalid": "Private ID किंवा PIN चुकीचा आहे",
   "signin.pin_format": "PIN 5 अक्षरांचा असावा. त्यात अंक, अक्षरे किंवा विशेष चिन्हे असू शकतात — पण सगळीच विशेष चिन्हे नकोत.",

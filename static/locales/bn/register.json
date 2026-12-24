@@ -183,6 +183,8 @@
   "reg_type_search": "খুঁজতে লিখুন",
   "register.dob_field.day": "দিন",
   "register.dob_field.month": "মাস",
+  "register.dob_field.pick_date_of_birth": "Pick date of birth",
+  "register.dob_field.placeholder": "Day, Month, Year",
   "register.dob_field.year": "বছর",
   "register.field_religion.buddhist": "বৌদ্ধ",
   "register.field_religion.christian": "খ্রিস্টান",

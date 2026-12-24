@@ -183,6 +183,8 @@
   "reg_type_search": "தேடத் தட்டச்சு செய்யுங்கள்",
   "register.dob_field.day": "நாள்",
   "register.dob_field.month": "மாதம்",
+  "register.dob_field.pick_date_of_birth": "Pick date of birth",
+  "register.dob_field.placeholder": "Day, Month, Year",
   "register.dob_field.year": "ஆண்டு",
   "register.field_religion.buddhist": "பௌத்தம்",
   "register.field_religion.christian": "கிறிஸ்தவம்",

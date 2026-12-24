@@ -2,6 +2,8 @@
   "account_id": "ఖాతా ఐడి",
   "common.language": "భాష",
   "login": "లాగిన్",
+  "reg_dp_cancel": "Cancel",
+  "reg_dp_ok": "OK",
   "signin.failed": "సైన్ ఇన్ కాలేదు. మళ్ళీ ప్రయత్నించండి.",
   "signin.invalid": "Private ID లేదా PIN తప్పు",
   "signin.pin_format": "PIN 5 అక్షరాలు ఉండాలి. అందులో అంకెలు, అక్షరాలు లేదా ప్రత్యేక గుర్తులు ఉండవచ్చు — కానీ అన్నీ ప్రత్యేక గుర్తులే కాకూడదు.",

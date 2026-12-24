@@ -183,6 +183,8 @@
   "reg_type_search": "शोधण्यासाठी लिहा",
   "register.dob_field.day": "दिवस",
   "register.dob_field.month": "महिना",
+  "register.dob_field.pick_date_of_birth": "Pick date of birth",
+  "register.dob_field.placeholder": "Day, Month, Year",
   "register.dob_field.year": "वर्ष",
   "register.field_religion.buddhist": "बौद्ध",
   "register.field_religion.christian": "ख्रिस्ती",

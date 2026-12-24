@@ -183,6 +183,8 @@
   "reg_type_search": "ಹುಡುಕಲು ಟೈಪ್ ಮಾಡಿ",
   "register.dob_field.day": "ದಿನ",
   "register.dob_field.month": "ತಿಂಗಳು",
+  "register.dob_field.pick_date_of_birth": "Pick date of birth",
+  "register.dob_field.placeholder": "Day, Month, Year",
   "register.dob_field.year": "ವರ್ಷ",
   "register.field_religion.buddhist": "ಬೌದ್ಧ",
   "register.field_religion.christian": "ಕ್ರೈಸ್ತ",

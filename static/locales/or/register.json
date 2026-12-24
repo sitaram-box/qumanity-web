@@ -183,6 +183,8 @@
   "reg_type_search": "ଖୋଜିବାକୁ ଲେଖନ୍ତୁ",
   "register.dob_field.day": "ଦିନ",
   "register.dob_field.month": "ମାସ",
+  "register.dob_field.pick_date_of_birth": "Pick date of birth",
+  "register.dob_field.placeholder": "Day, Month, Year",
   "register.dob_field.year": "ବର୍ଷ",
   "register.field_religion.buddhist": "ବୌଦ୍ଧ",
   "register.field_religion.christian": "ଖ୍ରୀଷ୍ଟିଆନ",

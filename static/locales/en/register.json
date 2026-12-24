@@ -183,6 +183,8 @@
   "reg_type_search": "Type to search",
   "register.dob_field.day": "Day",
   "register.dob_field.month": "Month",
+  "register.dob_field.pick_date_of_birth": "Pick date of birth",
+  "register.dob_field.placeholder": "Day, Month, Year",
   "register.dob_field.year": "Year",
   "register.field_religion.buddhist": "Buddhist",
   "register.field_religion.christian": "Christian",

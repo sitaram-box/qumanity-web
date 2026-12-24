@@ -3741,5 +3741,9 @@
   "office.tools.back_office": "← বেক অফিচলৈ উভতি যাওক",
   "dash.stats.qoin_value": "মুঠ মূল্য {n}",
   "err.wallet.mint_must_least_1": "A mint must be at least 1 Qoin",
-  "err.wallet.wallet_balance_does_not": "wallet {from_wallet_id}: balance {cache} does not match its Qoins ({amount}); run the ledger check first"
+  "err.wallet.wallet_balance_does_not": "wallet {from_wallet_id}: balance {cache} does not match its Qoins ({amount}); run the ledger check first",
+  "reg_dp_cancel": "Cancel",
+  "reg_dp_ok": "OK",
+  "register.dob_field.pick_date_of_birth": "Pick date of birth",
+  "register.dob_field.placeholder": "Day, Month, Year"
 }

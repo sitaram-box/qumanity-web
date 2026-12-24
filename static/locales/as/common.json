@@ -2,6 +2,8 @@
   "account_id": "একাউণ্ট আইডি",
   "common.language": "ভাষা",
   "login": "লগইন",
+  "reg_dp_cancel": "Cancel",
+  "reg_dp_ok": "OK",
   "signin.failed": "ছাইন ইন বিফল হ'ল। অনুগ্ৰহ কৰি আকৌ চেষ্টা কৰক।",
   "signin.invalid": "Private ID বা PIN ভুল",
   "signin.pin_format": "PIN ৫টা আখৰৰ হ'ব লাগিব। ইয়াত সংখ্যা, আখৰ বা বিশেষ চিহ্ন থাকিব পাৰে — কিন্তু সকলোবোৰ বিশেষ চিহ্ন হ'ব নোৱাৰে।",

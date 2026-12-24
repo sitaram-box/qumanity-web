@@ -2,6 +2,8 @@
   "account_id": "ಖಾತೆ ಐಡಿ",
   "common.language": "ಭಾಷೆ",
   "login": "ಲಾಗಿನ್",
+  "reg_dp_cancel": "Cancel",
+  "reg_dp_ok": "OK",
   "signin.failed": "ಸೈನ್ ಇನ್ ಆಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
   "signin.invalid": "Private ID ಅಥವಾ PIN ತಪ್ಪಾಗಿದೆ",
   "signin.pin_format": "PIN 5 ಅಕ್ಷರಗಳಿರಬೇಕು. ಅದರಲ್ಲಿ ಸಂಖ್ಯೆಗಳು, ಅಕ್ಷರಗಳು ಅಥವಾ ವಿಶೇಷ ಚಿಹ್ನೆಗಳು ಇರಬಹುದು — ಆದರೆ ಎಲ್ಲವೂ ವಿಶೇಷ ಚಿಹ್ನೆಗಳಾಗಿರಬಾರದು.",

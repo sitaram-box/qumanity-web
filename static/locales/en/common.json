@@ -2,6 +2,8 @@
   "account_id": "Account ID",
   "common.language": "Language",
   "login": "Sign in",
+  "reg_dp_cancel": "Cancel",
+  "reg_dp_ok": "OK",
   "signin.failed": "Sign-in failed. Please try again.",
   "signin.invalid": "Invalid Private ID or PIN",
   "signin.pin_format": "PIN must be 5 characters. It can include numbers, letters, or special characters — but not all special characters.",

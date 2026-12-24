@@ -183,6 +183,8 @@
   "reg_type_search": "തിരയാൻ ടൈപ്പ് ചെയ്യുക",
   "register.dob_field.day": "ദിവസം",
   "register.dob_field.month": "മാസം",
+  "register.dob_field.pick_date_of_birth": "Pick date of birth",
+  "register.dob_field.placeholder": "Day, Month, Year",
   "register.dob_field.year": "വർഷം",
   "register.field_religion.buddhist": "ബുദ്ധമതം",
   "register.field_religion.christian": "ക്രിസ്തുമതം",

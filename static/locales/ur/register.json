@@ -183,6 +183,8 @@
   "reg_type_search": "تلاش کے لیے لکھیں",
   "register.dob_field.day": "دن",
   "register.dob_field.month": "مہینہ",
+  "register.dob_field.pick_date_of_birth": "Pick date of birth",
+  "register.dob_field.placeholder": "Day, Month, Year",
   "register.dob_field.year": "سال",
   "register.field_religion.buddhist": "بدھ مت",
   "register.field_religion.christian": "عیسائی",

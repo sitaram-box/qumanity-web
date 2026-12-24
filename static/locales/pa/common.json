@@ -2,6 +2,8 @@
   "account_id": "ਖਾਤਾ ਆਈਡੀ",
   "common.language": "ਭਾਸ਼ਾ",
   "login": "ਲਾਗਇਨ",
+  "reg_dp_cancel": "Cancel",
+  "reg_dp_ok": "OK",
   "signin.failed": "ਸਾਈਨ ਇਨ ਨਹੀਂ ਹੋਇਆ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
   "signin.invalid": "Private ID ਜਾਂ PIN ਗਲਤ ਹੈ",
   "signin.pin_format": "PIN 5 ਅੱਖਰਾਂ ਦਾ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ। ਇਸ ਵਿੱਚ ਅੰਕ, ਅੱਖਰ ਜਾਂ ਖ਼ਾਸ ਚਿੰਨ੍ਹ ਹੋ ਸਕਦੇ ਹਨ — ਪਰ ਸਾਰੇ ਖ਼ਾਸ ਚਿੰਨ੍ਹ ਨਹੀਂ ਚੱਲਣਗੇ।",
