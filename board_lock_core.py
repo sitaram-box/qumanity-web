@@ -111,8 +111,11 @@ def votable(user_id, chain, post, now=None) -> bool:
 
 def lock_applies(conn, user_id, chain, post, now=None) -> bool:
     """True when this member must vote on `post` before opening another one: they could vote on
-    it, and they are not a demo account (B7)."""
-    return votable(user_id, chain, post, now) and not _is_demo(conn, user_id)
+    it, and they are not a demo account (B7). Never for a member under 18, who cannot vote on
+    the Board at all (minor_core)."""
+    import minor_core
+    return (votable(user_id, chain, post, now) and not _is_demo(conn, user_id)
+            and not minor_core.is_minor_id(conn, user_id))
 
 
 def _teaser(post) -> str:

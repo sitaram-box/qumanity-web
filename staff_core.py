@@ -276,6 +276,9 @@ def grant_role(conn, granter, target_user_id, role, location_level, location_id,
     target = conn.execute("SELECT id, name, is_removed FROM users WHERE id = ?", (target_user_id,)).fetchone()
     if not target or target["is_removed"]:
         raise StaffError("No member found with that Public ID")
+    import minor_core
+    if minor_core.is_minor_id(conn, target_user_id):   # owner policy 24 Dec 2026
+        raise StaffError(minor_core.MSG_ROLE)
     if not location_id or not location_level:
         raise StaffError("Choose the location this Manager looks after")
     if conn.execute(

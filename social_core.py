@@ -14,6 +14,7 @@ import account_core
 import cycle_middleware
 import notify_core
 import safety_core
+import minor_core
 
 CATEGORIES = ("private", "family", "friends", "business", "custom")  # "private" has no groups of its own -- it's the 1:1 chat list
 GROUP_CATEGORIES = ("family", "friends", "business", "custom")
@@ -680,6 +681,7 @@ def send_message_request(conn, from_user_id, to_user_id, text):
     text = (text or "").strip()
     if not text or len(text) > MAX_MESSAGE_CHARS:
         raise ValueError(f"Write your message (up to {MAX_MESSAGE_CHARS} characters)")
+    minor_core.require_contact(conn, from_user_id, to_user_id)   # members under 18 (M7)
     if safety_core.has_blocked(conn, to_user_id, from_user_id):
         return   # P0-2: they blocked the sender. Dropped quietly, so a block can't be detected.
     conn.execute("INSERT INTO people_requests (from_user_id, to_user_id, kind, first_message, created_at, cycle_id) VALUES (?, ?, 'message', ?, ?, ?)",
@@ -698,6 +700,7 @@ def send_group_invite(conn, owner_user_id, group_id, to_user_id):
     if conn.execute("SELECT 1 FROM people_requests WHERE from_user_id=? AND to_user_id=? AND group_id=? AND kind='group' AND status='pending'",
                      (owner_user_id, to_user_id, g["id"])).fetchone():
         raise ValueError("An invitation is already waiting for them")
+    minor_core.require_contact(conn, owner_user_id, to_user_id)
     if safety_core.has_blocked(conn, to_user_id, owner_user_id):
         return   # P0-2: dropped quietly, as for a message request
     conn.execute("INSERT INTO people_requests (from_user_id, to_user_id, kind, group_id, created_at, cycle_id) VALUES (?, ?, 'group', ?, ?, ?)",
@@ -804,6 +807,7 @@ def open_chat_with(conn, a_user_id: int, b_user_id: int) -> int:
         raise LookupError("Member not found")
     if not _shares_approved_group(conn, a_user_id, b_user_id):
         raise PermissionError("You can only open a direct chat with someone you already share a group with")
+    minor_core.require_contact(conn, a_user_id, b_user_id)
     return _open_chat(conn, a_user_id, b_user_id)
 
 
@@ -943,6 +947,9 @@ def send_chat_message(conn, user_id, chat_id, text):
         raise PermissionError("Not your chat")
     if row[_my_status_col(row, user_id)] == "left":
         raise PermissionError("You left this chat -- ask the other member to let you back in")
+    # A chat opened before 24 Dec 2026 between a minor and someone outside their family,
+    # guardians and council stays readable but takes no new messages (minor_core, M7).
+    minor_core.require_contact(conn, user_id, row["user_hi"] if row["user_lo"] == user_id else row["user_lo"])
     text = (text or "").strip()
     if not text or len(text) > MAX_MESSAGE_CHARS:
         raise ValueError(f"Write a message (up to {MAX_MESSAGE_CHARS} characters)")

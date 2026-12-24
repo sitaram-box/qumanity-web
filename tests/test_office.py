@@ -259,8 +259,8 @@ logout()
 login(head["private_code"])
 code, m = me()
 # "duplicates" (2026-12-24): a village council head reviews possible duplicate accounts in their village.
-check("Nayak: only own-village queues, no Mentor-only ones",
-      code == 200 and set(keys(m)) == {"all", "identity", "report", "council", "local_area", "case", "duplicates"})
+check("Nayak: only own-village queues (incl. Under-18 requests), no Mentor-only ones",
+      code == 200 and set(keys(m)) == {"all", "identity", "report", "council", "local_area", "case", "duplicates", "minor"})
 check("Nayak: Explorer tool, no Staff/Audit", "explorer" in tools(m) and "staff" not in tools(m) and "audit" not in tools(m))
 code, rows = queue("council")
 check("Nayak sees only village A's council message", code == 200 and [r["title"] for r in rows] == ["Road repair"])
@@ -274,8 +274,8 @@ logout()
 
 login(manager["private_code"])
 code, m = me()
-check("Manager: Cases (all + unassigned + escalated), the Location Explorer and the Agents tool",
-      set(keys(m)) == {"all", "case", "case_unassigned", "case_escalated"} and tools(m) == ["explorer", "agents", "stamps"])
+check("Manager: Cases (all + unassigned + escalated), Under-18 requests (stand-in), the Location Explorer and the Agents tool",
+      set(keys(m)) == {"all", "case", "case_unassigned", "case_escalated", "minor"} and tools(m) == ["explorer", "agents", "stamps"])
 code, rows = queue("case")
 check("Manager for District CS.DL.3 sees cases in both of its villages", sorted(r["id"] for r in rows) == sorted([case_a, case_b]))
 res = client.get(f"/api/office/cases/{case_a}")

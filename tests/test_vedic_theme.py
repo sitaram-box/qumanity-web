@@ -95,7 +95,7 @@ for name in ("explore.html", "office.html"):
           "css/vedic_dashboard.css" in PAGES[name]
           and "'images/q-v4/q-mark-black.svg' if theme.enabled() else 'images/logo-qumanity-icon.svg'" in PAGES[name])
 themed = {n for n, page in PAGES.items() if "vedic_body_class" in page}
-NEW_THEMED = {"my_data.html"}  # Your data and safety (P0-2/P0-3, 2026-12-24) was built in the theme from the start
+NEW_THEMED = {"my_data.html", "guardians.html"}  # Your data and safety (P0-2/P0-3) and Guardians and Qoins (under-18), 24 Dec 2026, were built in the theme from the start
 check("only the Phase 2 and 3 pages, new themed pages and the preview are black-and-white so far",
       themed == set(PHASE2) | PHASE3 | NEW_THEMED | {"vedic_preview.html"})
 for sheet in ("vedic_dashboard.css", "vedic_register.css", "vedic_tools.css"):

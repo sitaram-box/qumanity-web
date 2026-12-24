@@ -129,8 +129,17 @@ def _birth_zone_id(conn, user_id: int) -> str | None:
 
 # ---- Country Perception ----
 
+def _no_minors(conn, user_id) -> None:
+    """Perception votes are votes: they open at the Q-Punch voting age (minor_core.VOTING_AGE).
+    ValueError, because the routes show these as plain 400 messages."""
+    import minor_core
+    if not minor_core.can_vote_qpunch(minor_core._user(conn, user_id)):
+        raise ValueError(minor_core.vote_message())
+
+
 def cast_country_vote(conn, user_id: int, country_id: str, vote: str) -> dict:
     ensure_tables(conn)
+    _no_minors(conn, user_id)
     if country_id not in SUBCONTINENT_COUNTRY_IDS:
         raise ValueError("Perception voting is only open for the Sub-continent's 10 countries.")
     if vote not in ("pro", "anti"):
@@ -217,6 +226,7 @@ def country_results(conn, country_id: str, user_id: int | None = None) -> dict:
 
 def cast_zone_vote(conn, user_id: int, zone_id: str, vote: str) -> dict:
     ensure_tables(conn)
+    _no_minors(conn, user_id)
     if vote not in ("pro", "anti"):
         raise ValueError("Vote must be 'pro' or 'anti'.")
     window = current_window()

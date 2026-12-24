@@ -87,7 +87,10 @@
       profile_change: T("office.source.profile_change", "Profile change"), local_area: T("office.source.local_area", "Local Area move"),
       "case": T("office.source.case", "Service request"), compass: T("office.source.compass", "Compass task"),
       abuse: T("office.source.abuse", "Abuse report"), deletion: T("office.source.deletion", "Account deletion"),
-      duplicate: T("office.source.duplicate", "Possible duplicate") }[s];
+      duplicate: T("office.source.duplicate", "Possible duplicate") ,
+      minor_guardian: T("office.source.minor_guardian", "Guardian confirmation"),
+      minor_spend: T("office.source.minor_spend", "Spend request"),
+      minor_age_check: T("office.source.minor_age_check", "Date of birth: second approval") }[s];
   }
   function roleLabel(r) {
     if (r.role === "council") {
@@ -268,6 +271,9 @@
     else if (item.source === "abuse") apOpenAbuse(item.id);
     else if (item.source === "deletion") apOpenDeletion(item.id);
     else if (item.source === "duplicate") apOpenDuplicate(item.id);
+    else if (item.source === "minor_guardian") apOpenMinor("guardian", item.id);
+    else if (item.source === "minor_spend") apOpenMinor("spend", item.id);
+    else if (item.source === "minor_age_check") apOpenMinor("age_check", item.id);
   }
 
   // ---- Possible duplicates (2026-12-24, one person = one account): the village council of either
@@ -336,6 +342,77 @@
       }
       apDetail.appendChild(actions);
     }).catch(function (e) { apDetail.innerHTML = ""; apDetail.appendChild(apEl("p", "qm-dash-empty", e.message)); });
+  }
+
+  // ---- Under-18 requests (2026-12-24, minor_core): the village council confirms a guardian who
+  // is not verified close family, and decides spend requests of a minor with no guardian. Where no
+  // council sits, a covering Manager acts for it; the Mentor always can. Every decision is in the
+  // audit log. ----
+  function apOpenMinor(kind, id) {
+    apGet("/api/office/minor/" + kind + "/" + id).then(function (d) {
+      apDetail.innerHTML = "";
+      if (kind === "age_check") { apAgeCheckBody(d); }
+      else {
+      var title = kind === "guardian" ? T("office.source.minor_guardian", "Guardian confirmation") : T("office.source.minor_spend", "Spend request");
+      apDetail.appendChild(apEl("h3", "ap-detail-title", d.ref + " · " + title));
+      var minorLine = (d.minor ? d.minor.name : "—") + (d.minor && d.minor.public_id ? " · Public ID " + apSpacedId(d.minor.public_id) : "")
+        + " · " + T("office.minor.age", "age {age}", { age: d.minor_age });
+      apDetail.appendChild(apEl("p", "ap-detail-meta", T("office.minor.member", "Member under 18: {who}", { who: minorLine })
+        + " · " + T("office.asked", "asked {when}", { when: apAgo(d.created_at) })));
+      if (kind === "guardian") {
+        var g = d.guardian || {};
+        apDetail.appendChild(apEl("p", "ap-detail-body", T("office.minor.guardian_is", "Asked to be guardian: {name} (age {age})", { name: g.name || "—", age: d.guardian_age })
+          + (g.public_id ? " · Public ID " + apSpacedId(g.public_id) : "")));
+        apDetail.appendChild(apEl("p", "ap-detail-meta", d.relation
+          ? T("office.minor.relation", "In the member's Family Tree as: {relation}", { relation: d.relation })
+          : T("office.minor.no_relation", "Not in the member's Family Tree")));
+        apDetail.appendChild(apEl("p", "ap-detail-meta", d.basis === "close_family"
+          ? T("office.minor.unverified_link", "Close family, but the Family Tree link was not made with both people's agreement, so it needs your confirmation.")
+          : T("office.minor.chosen", "Not close family. Please check that this adult is someone the member knows and can trust before confirming.")));
+        (d.other_guardians || []).forEach(function (o) {
+          apDetail.appendChild(apEl("p", "ap-detail-meta", T("office.minor.other_guardian", "Other guardian: {name} ({status})", { name: o.guardian ? o.guardian.name : "—", status: statusLabel(o.status) })));
+        });
+        if (d.status !== "awaiting_council") { apDetail.appendChild(apEl("p", "ap-detail-meta", statusLabel(d.status))); return; }
+      } else {
+        apDetail.appendChild(apEl("p", "ap-detail-body", T("office.minor.spend_line", "{amount} Qoins for {purpose}", { amount: d.amount, purpose: d.purpose })));
+        if (d.note) apDetail.appendChild(apEl("p", "ap-detail-meta", T("office.note_is", "Note: {note}", { note: d.note })));
+        apDetail.appendChild(apEl("p", "ap-detail-meta", T("office.minor.limits", "Council limits: {per} Qoins a request, {month} a month. Approved this month: {used}.",
+          { per: d.council_request_limit, month: d.council_month_limit, used: d.council_month_total })));
+        if (d.status !== "pending") { apDetail.appendChild(apEl("p", "ap-detail-meta", statusLabel(d.status))); return; }
+      }
+      }
+      if (kind === "age_check" && d.status !== "pending") { apDetail.appendChild(apEl("p", "ap-detail-meta", statusLabel(d.status))); return; }
+      var actions = apEl("div", "ap-actions");
+      var note = document.createElement("input");
+      note.type = "text"; note.className = "ap-reply-input"; note.maxLength = 300;
+      note.placeholder = T("office.minor.note_ph", "Note (optional)");
+      var declineBtn = apEl("button", "qm-btn qm-btn-ghost", T("office.btn.decline", "Decline"));
+      var approveBtn = apEl("button", "qm-btn qm-btn-primary", T("office.btn.approve", "Approve"));
+      declineBtn.type = approveBtn.type = "button";
+      function decide(action) {
+        declineBtn.disabled = approveBtn.disabled = true;
+        apApi("/api/office/minor/" + kind + "/" + id + "/decide", { action: action, note: note.value.trim() })
+          .then(function () { apLoadFeed(); apOpenMinor(kind, id); })
+          .catch(function (e) { declineBtn.disabled = approveBtn.disabled = false; alert(e.message); });
+      }
+      declineBtn.addEventListener("click", function () { decide("decline"); });
+      approveBtn.addEventListener("click", function () { decide("approve"); });
+      actions.appendChild(note); actions.appendChild(declineBtn); actions.appendChild(approveBtn);
+      apDetail.appendChild(actions);
+    }).catch(function (e) { apDetail.innerHTML = ""; apDetail.appendChild(apEl("p", "qm-dash-empty", e.message)); });
+  }
+
+  // Second approval of a date-of-birth change across age 18 or 25 (M9). The first staff member
+  // approved it in Profile changes; approving here lets it be applied there.
+  function apAgeLines(lines) { return (lines || []).join(" " + T("office.pc.and", "and") + " "); }
+  function apAgeCheckBody(d) {
+    apDetail.appendChild(apEl("h3", "ap-detail-title", d.ref + " · " + T("office.source.minor_age_check", "Date of birth: second approval")));
+    apDetail.appendChild(apEl("p", "ap-detail-meta", T("office.age.member", "Member: {name}", { name: d.member ? d.member.name : "—" })
+      + " · " + T("office.asked", "asked {when}", { when: apAgo(d.created_at) })));
+    apDetail.appendChild(apEl("p", "ap-detail-body", T("office.age.change", "Date of birth {old} → {new} (age {from} → {to}), across age {lines}.",
+      { old: d.old_dob || "—", "new": d.new_dob, from: d.age_now, to: d.age_after, lines: apAgeLines(d.lines) })));
+    apDetail.appendChild(apEl("p", "ap-detail-meta", T("office.age.first", "First approval: {name}", { name: d.first_by || "—" })));
+    apDetail.appendChild(apEl("p", "ap-diff-stale", T("office.age.check", "Check the proof of the new date of birth. Approving here does not change the profile yet: it is applied when the change is approved again in Profile changes.")));
   }
 
   // ---- Account deletion (P0-3, 2026-12-24): Mentors only. Erasing anonymises the account
@@ -1316,6 +1393,25 @@
         var approveBtn = apEl("button", "qm-btn qm-btn-primary", T("office.btn.approve", "Approve"));
         rejectBtn.type = approveBtn.type = "button";
         approveBtn.disabled = t.stale.length > 0;
+        // Age lines (2026-12-24, M9): a date of birth that moves the member across 18 or 25 needs
+        // two different staff members.
+        if (t.age_change) {
+          var lines = t.age_change.lines || [];
+          var effects = [];
+          if (lines.indexOf(18) >= 0) effects.push(t.age_change.direction === "up"
+            ? T("office.pc.age_to_adult", "This change makes the member 18 or over: voting, the Board, business and free spending open for them at once.")
+            : T("office.pc.age_to_minor", "This change makes the member under 18: voting, the Board and business close, and spending will need a guardian's or the council's approval."));
+          if (lines.indexOf(25) >= 0) effects.push(t.age_change.direction === "up"
+            ? T("office.pc.age_to_25", "This change makes the member 25 or over: they may stand as a candidate and be a guardian.")
+            : T("office.pc.age_below_25", "This change makes the member under 25: they can no longer stand as a candidate or be a guardian."));
+          effects.forEach(function (e) { apDetail.appendChild(apEl("p", "ap-diff-stale", e)); });
+          var chk = t.age_check;
+          apDetail.appendChild(apEl("p", "ap-detail-meta", !chk
+            ? T("office.pc.age_two_staff", "Two different staff members must approve this change. Your approval is saved as the first one.")
+            : chk.status === "approved"
+              ? T("office.pc.age_second_done", "Second approval given by {name}. Approve to apply the change.", { name: chk.second_by || "—" })
+              : T("office.pc.age_waiting", "First approval by {name}. Waiting for a second staff member ({ref}).", { name: chk.first_by || "—", ref: chk.ref })));
+        }
         function decide(approve) {
           rejectBtn.disabled = approveBtn.disabled = true;
           apApi("/api/admin/profile-changes/" + id + "/decide", { approve: approve, note: note.value.trim() })

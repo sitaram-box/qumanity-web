@@ -237,6 +237,15 @@
     </section>
 
     <section class="qm-dash-panel" id="qm-dash-private">
+      {% if is_minor %}
+      <!-- Members under 18 (2026-12-24, owner's age ladder): the Board is view only until 18 and
+           Q-Punch voting opens at the voting age; the Kids games and learning section is not
+           switched on yet. -->
+      <div class="pv-field qm-minor-card" style="border:1px solid rgba(0,0,0,.15);border-radius:10px;padding:12px 14px;margin:0 0 14px;">
+        <p data-i18n="dash.minor_card" style="margin:0 0 8px;">Kids games and learning are coming soon. Until you turn 18 you can read the Board and Q-Punch results, earn and save Qoins, use your Family Tree and talk with your family. Voting, posting on the Board and business open at 18.</p>
+        <a data-i18n="dash.guardians_link" class="qm-btn qm-btn-ghost" href="{{ url_for('guardians_page') }}">🤝 Guardians and Qoins</a>
+      </div>
+      {% endif %}
       <div class="pv-hero">
         <div class="pv-avatar-wrap">
           <div class="pv-avatar" id="pv-avatar" aria-hidden="true"
@@ -483,6 +492,11 @@
             <div class="pv-field" style="margin-top:14px;">
               <a data-i18n="dash.my_data_link" class="qm-btn qm-btn-ghost" href="{{ url_for('my_data_page') }}">🛡️ Your data and safety</a>
             </div>
+            {% if show_guardians_link %}
+            <div class="pv-field" style="margin-top:14px;">
+              <a data-i18n="dash.guardians_link" class="qm-btn qm-btn-ghost" href="{{ url_for('guardians_page') }}">🤝 Guardians and Qoins</a>
+            </div>
+            {% endif %}
             <div class="pv-field" style="margin-top:14px;">
               <button type="button" class="qm-btn qm-btn-ghost qm-logout-btn" data-i18n="sign_out">🚪 Sign out</button>
             </div>

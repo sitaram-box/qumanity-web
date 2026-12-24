@@ -23,6 +23,7 @@ import json
 
 import board_lock_core
 import cycle_middleware
+import minor_core
 import post_lang_core
 import qoin_core
 
@@ -173,6 +174,7 @@ def create_post(conn, user_id, present_location, content, level="village", now=N
     lang_code (2026-12-06, board translation plan B4): the language the author says the post is
     in; None (every caller before this date) detects it from the script -- post_lang_core.resolve()."""
     import wallet_core
+    minor_core.require_adult_id(conn, user_id, minor_core.MSG_BOARD)   # owner policy 24 Dec 2026
     now = now or dt.datetime.now(dt.timezone.utc)
     content = (content or "").strip()
     title = (title or "").strip() or None
@@ -269,6 +271,7 @@ def create_council_update(conn, user_id, present_location, content, level="villa
     settle(), never freezes, never elevates, never gets a reward or a recognition star.
     voting_start/voting_end are NOT NULL columns on board_posts with no meaning for this
     post_kind -- set to `now` itself and never read for a council update."""
+    minor_core.require_adult_id(conn, user_id, minor_core.MSG_BOARD)
     now = now or dt.datetime.now(dt.timezone.utc)
     content = (content or "").strip()
     if not content:
@@ -431,6 +434,7 @@ def _is_resident(chain, post):
 
 
 def cast_vote(conn, user_id, present_location, post_id, value, now=None):
+    minor_core.require_adult_id(conn, user_id, minor_core.MSG_BOARD)
     now = now or dt.datetime.now(dt.timezone.utc)
     if value not in (-1, 0, 1):
         raise ValueError("A vote is +1, 0 or -1")
@@ -468,6 +472,7 @@ def cast_vote(conn, user_id, present_location, post_id, value, now=None):
 
 
 def add_comment(conn, user_id, present_location, post_id, text, now=None):
+    minor_core.require_adult_id(conn, user_id, minor_core.MSG_BOARD)
     now = now or dt.datetime.now(dt.timezone.utc)
     text = (text or "").strip()
     if not text:
@@ -846,6 +851,7 @@ def _subgroup(conn, sg_id):
 
 
 def request_join(conn, user_id, present_location, sg_id):
+    minor_core.require_adult_id(conn, user_id, minor_core.MSG_BOARD)
     g = _subgroup(conn, sg_id)
     if not _residency_matches(present_location, g["location_level"], g["location_id"]):
         raise PermissionError(f"Only people living in this {LEVEL_LABEL[g['location_level']].lower()} can ask to join")
@@ -944,6 +950,7 @@ def chat_messages(conn, user_id, sg_id, is_admin):
 
 
 def send_message(conn, user_id, sg_id, text, is_admin):
+    minor_core.require_adult_id(conn, user_id, minor_core.MSG_BOARD)
     _subgroup(conn, sg_id)
     if not _can_chat(conn, user_id, sg_id, is_admin):
         raise PermissionError("Ask the council to add you to this group")
@@ -956,6 +963,7 @@ def send_message(conn, user_id, sg_id, text, is_admin):
 
 
 def register_volunteer(conn, user_id, present_location, skill):
+    minor_core.require_qpunch_voter_id(conn, user_id)   # Q-Punch participation (age ladder)
     v = present_location.get("village")
     if not v or not v.get("id"):
         raise ValueError("Volunteering is open to people living in a village")
@@ -970,6 +978,7 @@ def register_volunteer(conn, user_id, present_location, skill):
 # ---- Referrers: village volunteers who hold a referral code, approved by a council member ----
 
 def apply_as_referrer(conn, user_id, note):
+    minor_core.require_adult_id(conn, user_id, minor_core.MSG_BUSINESS)
     if conn.execute("SELECT 1 FROM referrer_applications WHERE user_id=? AND status='pending'", (user_id,)).fetchone():
         raise ValueError("You already have an application waiting for review")
     if conn.execute("SELECT 1 FROM referrers WHERE user_id=?", (user_id,)).fetchone():

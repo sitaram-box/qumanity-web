@@ -24,6 +24,7 @@ import cycle_middleware
 import elemental_core
 import geography_core
 import id_generator
+import minor_core
 import karma_core
 import wallet_core
 from zodiac_core import ZODIAC_RANGES
@@ -504,6 +505,9 @@ def _age_years(dob_iso: str, today: dt.date) -> int:
 
 
 def nomination_eligible(conn, user_row, cycle: dict) -> tuple[bool, str]:
+    # Members under 18 never stand, at any level (owner policy 24 Dec 2026, minor_core.py).
+    if minor_core.is_minor(user_row):
+        return False, minor_core.MSG_NOMINATE
     level = cycle.get("level") or "village"
     if level != "village":
         # Q-Punch cascade, Phase 3: nomination above village is "are you a currently-serving
@@ -544,7 +548,13 @@ def nomination_eligible(conn, user_row, cycle: dict) -> tuple[bool, str]:
 
 def voting_eligible(conn, user_row, cycle: dict, today: dt.date | None = None) -> tuple[bool, str]:
     """Village cycles: residents born under THIS cycle's sign vote (docs/voting_logic.md) -- men for the
-    male seat, women for the female seat; third-gender members by their present gender."""
+    male seat, women for the female seat; third-gender members by their present gender.
+
+    Q-Punch voting opens at minor_core.VOTING_AGE on the day the ballot is cast, at every level
+    (owner's age ladder, 24 Dec 2026). Demo accounts are not people and keep the old age-5 rule
+    below, so the election simulator is unchanged."""
+    if not minor_core.can_vote_qpunch(user_row, today):
+        return False, minor_core.vote_message()
     level = cycle.get("level") or "village"
     if level != "village":
         # Q-Punch cascade, Phase 3: only the Lower House votes -- not the general public (that's
@@ -1142,6 +1152,7 @@ def cast_head_approval_vote(conn, user_row, council_id: int, approve: bool, toda
     same residency bar, and the same 51%-of-ballots-cast threshold, just asked automatically every
     quarter on this one specific question rather than called by the people themselves on whatever
     they choose to ask. This function's own mechanics are unchanged by that section's addition."""
+    minor_core.require_qpunch_voter(user_row, today)
     council = conn.execute("SELECT * FROM qpunch_councils WHERE id = ?", (council_id,)).fetchone()
     if not council:
         raise LookupError("Council not found")
@@ -1352,6 +1363,7 @@ def initiate_people_vote(conn, level: str, location_id: str, title: str, descrip
     ensure_qpunch_tables(conn)
     today = today or dt.date.today()
     initiator = conn.execute("SELECT * FROM users WHERE id = ?", (initiated_by_user_id,)).fetchone()
+    minor_core.require_qpunch_voter(initiator, today)
     if not initiator or not _present_location_matches(initiator, level, location_id):
         raise PermissionError(f"Only a member of this {level}'s own population can call a People's Vote here.")
     title = (title or "").strip()
@@ -1387,6 +1399,7 @@ def cast_people_vote(conn, vote_id: int, user_id: int, in_favour: bool, today: d
     if vote["status"] != "open" or today > dt.date.fromisoformat(vote["end_time"]):
         raise ValueError("This People's Vote is not open for voting.")
     user_row = conn.execute("SELECT * FROM users WHERE id = ?", (user_id,)).fetchone()
+    minor_core.require_qpunch_voter(user_row, today)
     if not user_row or not _present_location_matches(user_row, vote["level"], vote["location_id"]):
         raise PermissionError(f"Only a member of this {vote['level']}'s own population can vote here.")
     if conn.execute(
@@ -1592,6 +1605,8 @@ def save_party_history(conn, user_id: int, data: dict, country_code: str = "IND"
     "last") lock forever once saved -- a second attempt to change one is rejected outright,
     the whole save fails, and nothing is written. Only the upcoming slots (Lok Sabha's newest
     year, Vidhan Sabha's "next") can be changed and re-saved at any time."""
+    # Members under 18 don't record party votes (owner policy 24 Dec 2026, minor_core.py).
+    minor_core.require_adult_id(conn, user_id, minor_core.MSG_HISTORY)
     ensure_history_table(conn)
     valid = {code for code, _ in parties_for_country(country_code)}
     years = loksabha_years(conn, country_code)

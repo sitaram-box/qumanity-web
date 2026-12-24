@@ -124,3 +124,21 @@ KEYS.update({
     "office.qc.pay.paid": "paid",
     "office.qc.pay.free": "free",
 })
+
+# Members under 18 (2026-12-24, minor_core): the Under-18 requests queue.
+KEYS.update({
+    "office.queue.minor": "Under-18 requests",
+    "office.row.minor_guardian": "Confirm guardian: {guardian}",
+    "office.row.minor_spend": "Spend request: {amount} Qoins",
+    "office.source.minor_guardian": "Guardian confirmation",
+    "office.source.minor_spend": "Spend request",
+    "office.row.minor_age_check": "Date of birth change across age {lines}",
+    "office.source.minor_age_check": "Date of birth: second approval",
+    "office.audit.target.minor_age_check": "Date of birth second approval",
+    "office.audit.action.first_approve": "gave first approval",
+    "office.audit.target.minor_guardian": "Guardian link",
+    "office.audit.target.minor_spend": "Spend request",
+    "office.audit.action.approve": "approved",
+    "office.audit.action.decline": "declined",
+    "office.audit.action.end_guardian": "ended guardian link",
+})

@@ -675,6 +675,10 @@ def link_node_to_user(conn, user_id: int, node_id: int, target) -> dict:
         "SELECT 1 FROM family_nodes WHERE claimed_user_id = ?", (target_user_id,)
     ).fetchone())
     cascade_result = _relink_placeholder_to_user(conn, node_id, target_user_id, user_id)
+    # Members under 18 (2026-12-24): a link made without the person agreeing is recorded, so it
+    # never counts as proof of close family when a minor picks a guardian (minor_core).
+    import minor_core
+    minor_core.record_unilateral_link(conn, target_user_id, user_id, node_id)
     if had_existing_self_node:
         _notify_linked(conn, user_id, target_user_id)
     conn.commit()

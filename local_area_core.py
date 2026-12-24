@@ -232,7 +232,11 @@ def chat_messages(conn, user_id: int, local_area_id: int, is_admin: bool) -> dic
 
 
 def send_message(conn, user_id: int, local_area_id: int, text: str, is_admin: bool) -> None:
-    """Same membership gate as chat_messages() -- a left member or an outsider cannot post either."""
+    """Same membership gate as chat_messages() -- a left member or an outsider cannot post either.
+    Members under 18 don't post in Local Area chats, which are open to the whole neighbourhood
+    (owner policy 24 Dec 2026, recommendation M7)."""
+    import minor_core
+    minor_core.require_adult_id(conn, user_id, minor_core.MSG_CONTACT_MINOR)
     ensure_tables(conn)
     local_area = conn.execute("SELECT village_id FROM local_areas WHERE id = ?", (local_area_id,)).fetchone()
     if not local_area:

@@ -127,12 +127,18 @@ EXPORT_SOURCES = [
     ("blocks", "member_blocks", "blocker_user_id"),
     ("abuse_reports_filed", "abuse_reports", "reporter_user_id"),
     ("deletion_requests", "account_deletion_requests", "user_id"),
+    ("guardians", "minor_guardians", "minor_user_id"),
+    ("guardian_of", "minor_guardians", "guardian_user_id"),
+    ("qoin_spend_requests", "minor_spend_requests", "minor_user_id"),
 ]
 # Columns left out of particular sections: another member's identity, or staff-only notes.
 _SECTION_DROP = {
     "abuse_reports_filed": {"reported_user_id", "snapshot", "reviewed_by"},
     "deletion_requests": {"decided_by"},
     "profile_change_requests": {"decided_by"},
+    "guardians": {"decided_by"},
+    "guardian_of": {"decided_by"},
+    "qoin_spend_requests": {"decided_by"},
 }
 
 
@@ -361,6 +367,11 @@ def erase(conn, request_id, staff_user_id, note=None, now=None) -> dict:
                   "announcement_reads", "ugc_translation_member_hour", "qmail_drafts", "local_area_members",
                   "provisional_location_members", "device_links"):
         _exec_if(conn, t, table, ("user_id",), f"DELETE FROM {table} WHERE user_id = ?", (uid,))
+    # Under-18 records (minor_core): guardian links either way, and the member's spend requests.
+    _exec_if(conn, t, "minor_guardians", ("minor_user_id",),
+             "DELETE FROM minor_guardians WHERE minor_user_id = ? OR guardian_user_id = ?", (uid, uid))
+    _exec_if(conn, t, "minor_spend_requests", ("minor_user_id",),
+             "DELETE FROM minor_spend_requests WHERE minor_user_id = ?", (uid,))
     _exec_if(conn, t, "member_blocks", ("blocker_user_id",),
              "DELETE FROM member_blocks WHERE blocker_user_id = ? OR blocked_user_id = ?", (uid, uid))
     # Proof documents attached to their profile change requests.

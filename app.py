@@ -74,6 +74,7 @@ import safety_core
 import data_rights_core
 import duplicate_core
 import device_core
+import minor_core
 import search_core
 import explore_core
 import qplay_core
@@ -2585,6 +2586,11 @@ def api_qmail_compose():
             )
             attachment_kind = "council"
         else:
+            # Members under 18 (2026-12-24, recommendation M7): Q-Mail only between a minor and
+            # their family, guardians and council. Council addresses (above) are always open.
+            if not minor_core.contact_allowed(conn, session["user_id"], resolved["user_ids"][0]):
+                msg = minor_core.MSG_CONTACT_MINOR if minor_core.is_minor_id(conn, session["user_id"]) else minor_core.MSG_CONTACT_OTHER
+                return jsonify({"error": msg}), 403
             cur = conn.execute(
                 "INSERT INTO qmail_messages (from_user_id, to_user_id, subject, body, created_at) VALUES (?, ?, ?, ?, ?)",
                 (session["user_id"], resolved["user_ids"][0], subject, body, now),
@@ -5035,11 +5041,21 @@ def dashboard_for_account(account_id):
     # Founder" for every existing use (the test-cycle checkbox, etc.); the new Admin tab is
     # gated by the new, future-proof function (_is_admin_panel_user()) so a future Q-Punch
     # council role only has to change in one place.
+    # Members under 18 (2026-12-24): a short card on the Private tab, and the Guardians and Qoins
+    # link for a minor or a guardian. The Board stays visible (view only, owner's age ladder).
+    conn = get_db()
+    try:
+        me = _current_user_row(conn)
+        minor = minor_core.is_minor(me)
+        has_wards = bool(minor_core.links_for_guardian(conn, me["id"]))
+    finally:
+        conn.close()
     return render_template(
         "dashboard.html", profile=profile, all_languages=all_langs,
         is_admin=_is_admin(), is_admin_panel_user=_is_admin_panel_user(),
         is_staff=_has_staff_role(),
         qplay_level="village", qplay_location_id=qplay_location_id,
+        is_minor=minor, show_guardians_link=minor or has_wards,
     )
 
 
@@ -5101,6 +5117,9 @@ def api_me():
         conn.close()
     profile["board_pending"] = lock["pending"]
     profile["board_released"] = lock["released"]
+    # Members under 18 (2026-12-24): is_minor and adult_from (the 18th birthday) so the dashboard
+    # and the phone app can hide the Board and elections. Added fields only.
+    profile.update(minor_core.status_for(user))
     return jsonify(profile)
 
 
@@ -5710,6 +5729,11 @@ def api_admin_profile_change_detail(request_id):
             })
         present = json.loads(user["present_location_json"] or "{}") if user else {}
         stale = profile_edit_core.stale_fields(conn, row) if row["request_type"] == "edit" else []
+        # Age lines (2026-12-24, M9): a date-of-birth change that moves someone across 18 or 25
+        # needs two different staff members; age_check is the second-approval record, if any.
+        age_change = minor_core.dob_change_lines(user["dob"], fields["dob"]) if user and fields.get("dob") else None
+        age_check_row = minor_core.age_check_for(conn, row["id"]) if age_change else None
+        age_check = minor_core.public_age_check(conn, age_check_row) if age_check_row else None
         return jsonify({
             "id": row["id"],
             "ref": row["ref"] or (profile_edit_core.ref_for(row["id"]) if row["request_type"] == "edit" else None),
@@ -5724,6 +5748,8 @@ def api_admin_profile_change_detail(request_id):
             },
             "rows": rows,
             "stale": [_PROFILE_CHANGE_LABELS.get(f, f) for f in stale],
+            "age_change": age_change,
+            "age_check": age_check,
             "attachments": identity_core.attachments_for(conn, row["id"]),
         })
     finally:
@@ -5889,6 +5915,30 @@ def api_admin_profile_decide(request_id):
             except profile_edit_core.ProfileEditError as e:
                 conn.close()
                 return jsonify({"error": str(e)}), 409
+        # Age lines (2026-12-24, M9): moving someone across 18 or 25 changes what they may do
+        # (voting, the Board, spending, standing as a candidate, being a guardian), so it needs two
+        # different staff members. The first approval is recorded and the change waits; the second
+        # comes from another staff member here or in the Under-18 requests queue. Checked last, so
+        # a change that fails any check above never opens a second-approval request.
+        if pending_fields.get("dob"):
+            u_dob = conn.execute("SELECT dob FROM users WHERE id = ?", (row["user_id"],)).fetchone()
+            gate = minor_core.gate_dob_change(conn, request_id, row["user_id"], u_dob["dob"] if u_dob else None,
+                                              pending_fields["dob"], session["user_id"],
+                                              _actor_role(conn, session["user_id"]))
+            if not gate["proceed"]:
+                chk = gate["check"]
+                if gate.get("opened"):
+                    staff_core.log_action(conn, session["user_id"], _actor_role(conn, session["user_id"]), "first_approve",
+                                          "profile_change", request_id, target_ref=row["ref"], location_id=row["location_id"],
+                                          after={"age_check": chk["ref"], "lines": chk["lines"]}, note=decision_note, commit=False)
+                conn.commit()
+                conn.close()
+                return jsonify({"status": "awaiting_second", "age_check": chk,
+                                "message": ("Waiting for a second staff member to approve this change." if gate.get("already") else
+                                            "Saved as the first approval. This change moves the member across age 18 or 25, "
+                                            "so a second staff member must approve it too.")}), 202
+    else:
+        minor_core.void_age_checks(conn, request_id)
 
     conn.execute("UPDATE profile_change_requests SET status = ?, decided_by = ?, decided_at = CURRENT_TIMESTAMP, decision_note = ? WHERE id = ?",
                  ("approved" if approve else "rejected", session["user_id"], decision_note, request_id))
@@ -6492,6 +6542,182 @@ def _report_can_see_post(conn, user_id):
 def my_data_page():
     """Your data and safety (P0-2/P0-3): blocked members, and (P0-3) download or delete your data."""
     return render_template("my_data.html")
+
+
+# ---- Members under 18: guardians and Qoin spend approvals (2026-12-24, minor_core.py) ----
+
+@app.route("/me/guardians")
+@login_required
+def guardians_page():
+    """Guardians and Qoins: a minor's guardians and spend requests, and a guardian's wards."""
+    return render_template("guardians.html")
+
+
+@app.route("/api/minor/status")
+@login_required
+@_board_error
+def api_minor_status():
+    """Everything the Guardians and Qoins page shows for the signed-in member."""
+    conn = get_db()
+    try:
+        minor_core.ensure_tables(conn)
+        user = _current_user_row(conn)
+        out = minor_core.status_for(user)
+        out["guardians"] = minor_core.links_for_minor(conn, user["id"]) if out["is_minor"] else []
+        out["spend_requests"] = minor_core.spends_for_minor(conn, user["id"]) if out["is_minor"] else []
+        out["wards"] = minor_core.links_for_guardian(conn, user["id"])
+        out["ward_requests"] = minor_core.spends_for_guardian(conn, user["id"])
+        for w in out["wards"]:
+            w["balance"] = (minor_core.ward_balance(conn, user["id"], w["minor"]["user_id"])
+                            if w["status"] == "active" and minor_core.is_guardian_of(conn, user["id"], w["minor"]["user_id"]) else None)
+        out["open_cases"] = []
+        if out["is_minor"]:
+            case_core.ensure_tables(conn)
+            out["open_cases"] = [dict(r) for r in conn.execute(
+                """SELECT id, subject, status FROM qumanity_cases WHERE member_user_id = ? AND status = 'pending_payment'
+                   ORDER BY id DESC LIMIT 20""", (user["id"],))]
+        out["limits"] = {"max_guardians": minor_core.MAX_ACTIVE_GUARDIANS, "guardian_min_age": minor_core.GUARDIAN_MIN_AGE,
+                         "council_per_request": minor_core.COUNCIL_MAX_PER_REQUEST,
+                         "council_per_month": minor_core.COUNCIL_MAX_PER_MONTH, "expiry_days": minor_core.REQUEST_EXPIRY_DAYS}
+    finally:
+        conn.close()
+    return jsonify(out)
+
+
+@app.route("/api/minor/guardians", methods=["POST"])
+@login_required
+@_board_error
+def api_minor_guardian_invite():
+    data = request.get_json(silent=True) or {}
+    conn = get_db()
+    try:
+        link = minor_core.invite_guardian(conn, session["user_id"], data.get("public_id"))
+    finally:
+        conn.close()
+    return jsonify(link), 201
+
+
+@app.route("/api/minor/guardians/<int:link_id>/respond", methods=["POST"])
+@login_required
+@_board_error
+def api_minor_guardian_respond(link_id):
+    data = request.get_json(silent=True) or {}
+    conn = get_db()
+    try:
+        link = minor_core.respond_to_invite(conn, session["user_id"], link_id, data.get("action") == "accept")
+    finally:
+        conn.close()
+    return jsonify(link)
+
+
+@app.route("/api/minor/guardians/<int:link_id>/end", methods=["POST"])
+@login_required
+@_board_error
+def api_minor_guardian_end(link_id):
+    conn = get_db()
+    try:
+        user = _current_user_row(conn)
+        link = minor_core.end_link(conn, user, link_id)
+        if link["by"] not in ("minor", "guardian"):
+            staff_core.log_action(conn, user["id"], link["by"], "end_guardian", "minor_guardian", link_id,
+                                  target_ref=f"MG-{link_id:06d}", before=None, after={"status": "ended"})
+    finally:
+        conn.close()
+    return jsonify(link)
+
+
+@app.route("/api/minor/spend", methods=["POST"])
+@login_required
+@_board_error
+def api_minor_spend_request():
+    data = request.get_json(silent=True) or {}
+    conn = get_db()
+    try:
+        req = minor_core.request_spend(conn, session["user_id"], data.get("amount"), data.get("purpose"), data.get("note"))
+    finally:
+        conn.close()
+    return jsonify(req), 201
+
+
+@app.route("/api/minor/spend/<int:request_id>/decide", methods=["POST"])
+@login_required
+@_board_error
+def api_minor_spend_decide(request_id):
+    """A guardian decides a guardian-route request. Reviewers use /api/office/minor/... instead."""
+    data = request.get_json(silent=True) or {}
+    conn = get_db()
+    try:
+        user = _current_user_row(conn)
+        req = minor_core.decide_spend(conn, user, request_id, data.get("action") == "approve", data.get("note"))
+        if req["role"] != "guardian":
+            staff_core.log_action(conn, user["id"], req["role"], data.get("action"), "minor_spend", request_id,
+                                  target_ref=req["ref"], before={"status": "pending"}, after={"status": req["status"]},
+                                  note=data.get("note"))
+    finally:
+        conn.close()
+    return jsonify(req)
+
+
+@app.route("/api/minor/spend/<int:request_id>/cancel", methods=["POST"])
+@login_required
+@_board_error
+def api_minor_spend_cancel(request_id):
+    conn = get_db()
+    try:
+        req = minor_core.cancel_spend(conn, session["user_id"], request_id)
+    finally:
+        conn.close()
+    return jsonify(req)
+
+
+@app.route("/api/office/minor/<kind>/<int:item_id>")
+@login_required
+@_board_error
+def api_office_minor_detail(kind, item_id):
+    conn = get_db()
+    try:
+        user = _current_user_row(conn)
+        item = minor_core.review_detail(conn, user, kind, item_id)
+    finally:
+        conn.close()
+    return jsonify(item)
+
+
+@app.route("/api/office/minor/<kind>/<int:item_id>/decide", methods=["POST"])
+@login_required
+@_board_error
+def api_office_minor_decide(kind, item_id):
+    """The village council, or its stand-in (a covering Manager where no council sits; the Mentor
+    always), confirms a guardian, decides a council-route spend request, or gives the second
+    approval of a date-of-birth change across age 18 or 25. Audit-logged."""
+    data = request.get_json(silent=True) or {}
+    approve = data.get("action") == "approve"
+    if data.get("action") not in ("approve", "decline"):
+        return jsonify({"error": "Choose Approve or Decline"}), 400
+    conn = get_db()
+    try:
+        user = _current_user_row(conn)
+        if kind == "guardian":
+            item = minor_core.review_link(conn, user, item_id, approve, data.get("note"))
+            ref_ = f"MG-{item_id:06d}"
+            before = {"status": "awaiting_council"}
+        elif kind == "spend":
+            item = minor_core.decide_spend(conn, user, item_id, approve, data.get("note"))
+            if item["role"] == "guardian":
+                return jsonify({"error": "Use the Guardians and Qoins page for this request"}), 400
+            ref_ = item["ref"]
+            before = {"status": "pending"}
+        elif kind == "age_check":
+            item = minor_core.decide_age_check(conn, user, item_id, approve, data.get("note"))
+            ref_ = item["ref"]
+            before = {"status": "pending"}
+        else:
+            return jsonify({"error": "Unknown request kind"}), 404
+        staff_core.log_action(conn, user["id"], item["role"], data.get("action"), "minor_" + kind, item_id,
+                              target_ref=ref_, before=before, after={"status": item["status"]}, note=data.get("note"))
+    finally:
+        conn.close()
+    return jsonify(item)
 
 
 @app.route("/api/me/export")
@@ -9878,7 +10104,7 @@ def api_election_vote():
         user = _current_user_row(conn)
         try:
             election_core.cast_head_approval_vote(conn, user, int(data["council_id"]), bool(data.get("approve")))
-        except (ValueError, LookupError) as e:
+        except (ValueError, LookupError, PermissionError) as e:
             conn.close()
             return jsonify({"error": str(e)}), 400
         conn.close()
@@ -10636,7 +10862,20 @@ def _start_scheduler():
         scheduler.add_job(_run_scheduled_sync, "cron", hour=0, minute=0)
         scheduler.add_job(_run_ledger_check, "cron", hour=0, minute=30)
         scheduler.add_job(_run_qmail_purge, "cron", hour=0, minute=45)
+        scheduler.add_job(_run_minor_sweep, "cron", hour=0, minute=50)
         scheduler.start()
+
+
+def _run_minor_sweep():
+    """Daily: guardian links and open spend requests of members who turned 18 are closed
+    (minor_core.sweep). The rules themselves already lifted on the birthday."""
+    try:
+        with get_db() as conn:
+            result = minor_core.sweep(conn)
+        if any(result.values()):
+            print(f"[minors] sweep: {result}")
+    except Exception as e:
+        print(f"[minors] sweep failed: {e}")
 
 
 def _run_qmail_purge():

@@ -215,7 +215,8 @@ def credit_qoins(conn, owner_type: str, owner_id: str, amount: int, reason: str,
 
 
 def debit_qoins(conn, owner_type: str, owner_id: str, amount: int, reason: str,
-                 related_post_id: int | None = None, related_user_id: int | None = None) -> list[int]:
+                 related_post_id: int | None = None, related_user_id: int | None = None,
+                 spend_purpose: str | None = None) -> list[int]:
     """Removes `amount` worth of Qoins from a wallet. Lazy: first tries to assemble the exact
     amount from the wallet's EXISTING physical Qoins (greedy, largest-first over what's actually
     held) -- no rebalance at all if today's holdings already happen to cover it exactly. Only when
@@ -223,7 +224,12 @@ def debit_qoins(conn, owner_type: str, owner_id: str, amount: int, reason: str,
     (delete everything, re-materialize the paid-out amount and the remainder separately via
     qoin_core.to_qoins) -- still "split only when required", just a coarser fallback than a
     minimal single-Qoin split. Callers: escrow, Q-Play blessings, paid board posts.
-    Returns the denominations removed (what was "paid")."""
+    Returns the denominations removed (what was "paid").
+
+    Members under 18 (owner policy 24 Dec 2026): a debit from a minor's own wallet needs an
+    approved spend request for exactly this amount and `spend_purpose` (e.g. "case:42"), which is
+    used up in the same transaction -- minor_core.consume_spend_approval(), which raises
+    MinorNotAllowed otherwise and does nothing for an adult or any non-member wallet."""
     import qoin_core
     if amount == 0:
         return []
@@ -234,6 +240,10 @@ def debit_qoins(conn, owner_type: str, owner_id: str, amount: int, reason: str,
     total = sum(r["denomination"] for r in rows)
     if amount > total:
         raise ValueError("Not enough Qoins")
+    if owner_type == "user":
+        # After the balance check, so a refused debit never uses up an approval.
+        import minor_core
+        minor_core.consume_spend_approval(conn, owner_id, amount, spend_purpose)
 
     remaining = amount
     to_remove_ids = []
@@ -359,7 +369,8 @@ def lock_escrow(conn, case_id: int, member_user_id: int, amount: int,
     """Moves `amount` Qoins from the Member's own wallet into this Case's escrow wallet. Raises
     ValueError (propagated from debit_qoins) if the Member doesn't have enough -- the caller
     (case_core) must catch that and keep the Case in PENDING_PAYMENT rather than advancing it."""
-    debit_qoins(conn, "user", str(member_user_id), amount, reason, related_user_id=member_user_id)
+    debit_qoins(conn, "user", str(member_user_id), amount, reason, related_user_id=member_user_id,
+                spend_purpose=f"case:{case_id}")
     credit_qoins(conn, "case", str(case_id), amount, reason, related_user_id=member_user_id)
     conn.commit()
 

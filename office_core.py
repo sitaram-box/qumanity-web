@@ -23,6 +23,7 @@ import i18n_core
 import office_i18n
 import case_core
 import local_area_core
+import minor_core
 import recovery_core
 import data_rights_core
 import duplicate_core
@@ -208,6 +209,27 @@ def _duplicates(conn, v):
     } for f in duplicate_core.open_flags(conn, v)]
 
 
+def _minor(conn, v):
+    """Members under 18 (2026-12-24): guardians waiting for council confirmation, council-route
+    spend requests, and second approvals of date-of-birth changes across age 18 or 25. minor_core decides who may review each one (village heads; a covering Manager
+    where no council sits; the Mentor always)."""
+    user = conn.execute("SELECT * FROM users WHERE id = ?", (v["user_id"],)).fetchone()
+    rows = []
+    for item in minor_core.review_queue(conn, user):
+        if item["kind"] == "guardian":
+            title = _t("office.row.minor_guardian", guardian=item["guardian"]["name"])
+        elif item["kind"] == "spend":
+            title = _t("office.row.minor_spend", amount=item["amount"])
+        else:
+            title = _t("office.row.minor_age_check", lines=" / ".join(str(n) for n in item["lines"]))
+        rows.append({
+            "source": "minor_" + item["kind"], "id": item["id"], "ref": item["ref"], "title": title,
+            "requester": item["minor"]["name"], "location": None, "status": item["status"],
+            "created_at": item["created_at"], "extra": {"village_id": item.get("village_id")},
+        })
+    return rows
+
+
 def _support(conn, v):
     return [{
         "source": "query", "id": q["id"], "ref": admin_queries_core.ticket_ref(q["id"]),
@@ -378,6 +400,7 @@ QUEUES = {
     "abuse": ("Abuse reports", "Queues", _is_mentor, _abuse),
     "deletion": ("Account deletion", "Queues", _is_mentor, _deletion),
     "duplicates": ("Possible duplicates", "Queues", _is_mentor_or_head, _duplicates),
+    "minor": ("Under-18 requests", "Queues", lambda v: v["mentor"] or bool(v["village_heads"]) or bool(v["managers"]), _minor),
     "support": ("Support (QS)", "Queues", _is_mentor, _support),
     "recovery": ("Recovery", "Queues", _is_mentor, _recovery),
     "council": ("Council inbox", "Queues", _is_mentor_or_head, _council_inbox),
@@ -391,7 +414,7 @@ QUEUES = {
     "case_history": ("History", "Agent", lambda v: v["agent"], _cases_history),
 }
 # "All open" merges these (never the Agent views, which repeat Cases).
-ALL_OPEN_KEYS = ("profile_change", "identity", "report", "abuse", "deletion", "duplicates", "support", "recovery", "council", "local_area", "case")
+ALL_OPEN_KEYS = ("profile_change", "identity", "report", "abuse", "deletion", "duplicates", "minor", "support", "recovery", "council", "local_area", "case")
 
 
 def visible_queues(v) -> list:

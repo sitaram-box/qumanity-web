@@ -607,7 +607,10 @@ def attach_supplier(conn, case_id: int, supplier_user_id: int, actor_user_id: in
 def register_supplier(conn, user_id: int, service_category: str, location_id: str, location_level: str,
                        description: str | None = None, price_list: str | None = None) -> dict:
     """Get-or-create a member's own Supplier directory listing (Decision 2 -- every Supplier is
-    a registered Qumanity member; this IS their "extended user profile", not a new role column)."""
+    a registered Qumanity member; this IS their "extended user profile", not a new role column).
+    Supplying services is business activity, which opens at 18 (owner policy 24 Dec 2026)."""
+    import minor_core
+    minor_core.require_adult_id(conn, user_id, minor_core.MSG_BUSINESS)
     service_category = (service_category or "").strip()
     if not service_category:
         raise ValueError("A service_category is required")
