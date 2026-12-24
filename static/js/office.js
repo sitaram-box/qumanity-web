@@ -149,17 +149,18 @@
     officeShowList();
     apDetail.innerHTML = "";
     apDetail.appendChild(apEl("p", "qm-dash-empty", T("office.select_item", "Select an item from the list.")));
-    if (key === "staff" || key === "audit" || key === "agents" || key === "suppliers" || key === "explorer") {
+    if (key === "staff" || key === "audit" || key === "agents" || key === "suppliers" || key === "explorer" || key === "stamps") {
       shell.classList.add("is-tool");
       listTitle.textContent = { staff: T("office.tool.staff", "Staff and roles"), audit: T("office.tool.audit", "Audit log"),
         agents: T("office.tool.agents", "Agents"), suppliers: T("office.tool.suppliers", "Supplier directory"),
-        explorer: T("office.tool.explorer", "Location Explorer") }[key];
+        explorer: T("office.tool.explorer", "Location Explorer"), stamps: T("office.tool.stamps", "Stamps") }[key];
       listCount.textContent = "";
       apList.innerHTML = "";
       if (key === "staff") apOpenStaff();
       else if (key === "audit") apOpenAudit();
       else if (key === "suppliers") openSuppliers();
       else if (key === "explorer") openExplorer();
+      else if (key === "stamps") openStamps();
       else openAgents();
       officeShowDetail();
       return;
@@ -800,6 +801,283 @@
       .catch(function (e) { apDetail.appendChild(apEl("p", "qm-dash-empty", e.message)); });
   }
 
+  // ---- Stamps (council stamp system, 2026-12-24) ----
+  // Every staff role sees its own stamps and records the cards it stamps. The Founder, Mentors
+  // and Managers also issue, revoke and replace stamps in their area. A card only counts once
+  // its approval is recorded here: ink alone proves nothing.
+  var STAMP_ROLES = { agent: "Agent", manager: "Manager", nayak: "Nayak", nayika: "Nayika", mentor: "Mentor", founder: "Founder" };
+  var STAMP_INKS = { agent: "blue ink", manager: "violet ink", nayak: "green ink", nayika: "green ink", mentor: "saffron ink", founder: "kumkum red ink" };
+  var STAMP_STATUS = { active: "Approves cards", revoked: "Revoked", expired: "Term ended", role_ended: "Role ended" };
+  var STAMP_REASONS = { lost: "Lost", stolen: "Stolen", misuse: "Misuse", role_ended: "Role ended" };
+  var STAMP_VSTATUS = { active: "Current", superseded: "Replaced by a later check", flagged: "Flagged: stamp misused" };
+  function stampRole(r) { return T("office.stamps.role." + r, STAMP_ROLES[r] || r); }
+  function stampInk(r) { return T("office.stamps.ink." + r, STAMP_INKS[r] || ""); }
+  function stampStatus(s) { return T("office.stamps.status." + s, STAMP_STATUS[s] || s); }
+  function stampReason(r) { return T("office.stamps.reason." + r, STAMP_REASONS[r] || r); }
+  function stampOutcome(o) { return o === "rejected" ? T("office.stamps.outcome.rejected", "Turned down") : T("office.stamps.outcome.verified", "Verified"); }
+  function stampVStatus(s) { return T("office.stamps.vstatus." + s, STAMP_VSTATUS[s] || s); }
+
+  function stampField(form, label, placeholder, max) {
+    var l = apEl("label", "ap-staff-field");
+    l.appendChild(apEl("span", null, label));
+    var i = document.createElement("input");
+    i.type = "text"; i.placeholder = placeholder || ""; i.maxLength = max || 80; i.className = "ap-reply-input";
+    l.appendChild(i); form.appendChild(l);
+    return i;
+  }
+  function stampSelect(form, label, options) {
+    var l = apEl("label", "ap-staff-field");
+    l.appendChild(apEl("span", null, label));
+    var sel = document.createElement("select");
+    sel.className = "ap-reply-input";
+    options.forEach(function (o) { var op = document.createElement("option"); op.value = o[0]; op.textContent = o[1]; sel.appendChild(op); });
+    l.appendChild(sel); form.appendChild(l);
+    return sel;
+  }
+  function stampPlace(s) { return s.scope_location_id === "EARTH" ? T("office.level_plural.earth", "Earth") : levelLabel(s.scope_level) + " " + s.scope_location_id; }
+  function stampCodeCell(s) {
+    var td = apEl("td");
+    td.appendChild(apEl("div", "of-stamp-code of-stamp-" + s.role, s.stamp_code));
+    td.appendChild(apEl("small", "ap-staff-id", stampRole(s.role) + " · " + stampInk(s.role)));
+    return td;
+  }
+  function stampTable(rows, withHolder, onRow) {
+    var table = apEl("table", "ap-diff ap-staff-table");
+    var head = apEl("tr");
+    var cols = [T("office.stamps.code", "Stamp code")];
+    if (withHolder) cols.push(T("office.stamps.holder", "Holder"));
+    cols.push(T("office.stamps.place", "Place"), T("office.stamps.status", "Status"), T("office.stamps.approvals", "Cards approved"));
+    cols.forEach(function (h) { head.appendChild(apEl("th", null, h)); });
+    table.appendChild(head);
+    rows.forEach(function (s) {
+      var tr = apEl("tr", "of-stamp-row");
+      tr.appendChild(stampCodeCell(s));
+      if (withHolder) {
+        var who = apEl("td");
+        who.appendChild(apEl("div", null, s.holder.name || T("office.unknown", "Unknown")));
+        if (s.holder.public_id) who.appendChild(apEl("small", "ap-staff-id", "ID " + apSpacedId(s.holder.public_id)));
+        tr.appendChild(who);
+      }
+      tr.appendChild(apEl("td", null, stampPlace(s) + (s.valid_until ? " · " + T("office.stamps.until", "until {date}", { date: s.valid_until }) : "")));
+      tr.appendChild(apEl("td", s.status === "active" ? "of-stamp-ok" : "of-stamp-off",
+        stampStatus(s.status) + (s.revoke_reason ? " (" + stampReason(s.revoke_reason) + ")" : "") +
+        (s.replaced_by_code ? " → " + s.replaced_by_code : "")));
+      tr.appendChild(apEl("td", null, N(s.approvals)));
+      if (onRow) { tr.tabIndex = 0; tr.addEventListener("click", function () { onRow(s); }); }
+      table.appendChild(tr);
+    });
+    var wrap = apEl("div", "ap-diff-wrap"); wrap.appendChild(table);
+    return wrap;
+  }
+
+  function openStamps() {
+    apClearSelection();
+    apDetail.innerHTML = "";
+    apDetail.appendChild(apEl("h3", "ap-detail-title", T("office.tool.stamps", "Stamps")));
+    apDetail.appendChild(apEl("p", "ap-detail-meta", T("office.stamps.intro", "A card counts only after its stamp is recorded here. Ink on its own proves nothing.")));
+    apGet("/api/office/stamps").then(function (d) {
+      var active = d.mine.filter(function (s) { return s.status === "active"; });
+      apDetail.appendChild(apEl("h4", "ap-staff-sub", T("office.stamps.mine", "My stamps")));
+      if (d.mine.length) apDetail.appendChild(stampTable(d.mine, false, openStampCode));
+      else apDetail.appendChild(apEl("p", "ap-detail-meta", T("office.stamps.none_mine", "You have no stamp yet. The Founder, a Mentor or your Manager issues it.")));
+      if (active.length) apDetail.appendChild(stampVerifyForm(active));
+      apDetail.appendChild(stampLookupForm());
+      if (d.can_issue.length) {
+        apDetail.appendChild(stampIssueForm(d.can_issue));
+        apDetail.appendChild(apEl("h4", "ap-staff-sub", T("office.stamps.managed", "Stamps in your area")));
+        if (d.managed.length) apDetail.appendChild(stampTable(d.managed, true, openStampCode));
+        else apDetail.appendChild(apEl("p", "ap-detail-meta", T("office.stamps.none_managed", "No stamps issued yet.")));
+      }
+    }).catch(function (e) { apDetail.appendChild(apEl("p", "qm-dash-empty", e.message)); });
+  }
+
+  // Record a stamped card: check first (names the member and place), then confirm.
+  function stampVerifyForm(active) {
+    var form = apEl("div", "ap-staff-grant of-stamp-verify");
+    form.appendChild(apEl("h4", "ap-staff-sub", T("office.stamps.record", "Record a stamped card")));
+    form.appendChild(apEl("p", "ap-detail-meta", T("office.stamps.record_help", "Check the person in front of you, stamp the card, then record it here.")));
+    var code = stampSelect(form, T("office.stamps.code", "Stamp code"), active.map(function (s) { return [s.stamp_code, s.stamp_code + " · " + stampRole(s.role)]; }));
+    var pid = stampField(form, "Public ID", T("office.staff.pid_ph", "e.g. 0297 4666 7096"), 20);
+    var acc = stampField(form, T("office.stamps.account_id", "Account ID on the card (optional)"), "79A-RM-…", 80);
+    var band = stampField(form, T("office.stamps.band", "Location band set to"), T("office.stamps.band_ph", "e.g. ES.OR.D.12.3F"), 40);
+    var card = stampField(form, T("office.stamps.card_no", "Card number (optional)"), "QC-000123", 20);
+    var outcome = stampSelect(form, T("office.stamps.outcome", "Result"), [["verified", stampOutcome("verified")], ["rejected", stampOutcome("rejected")]]);
+    var note = stampField(form, T("office.note_optional", "Note (optional)"), "", 500);
+    function bandRole() { var s = active.filter(function (x) { return x.stamp_code === code.value; })[0]; return s && s.band; }
+    function syncBand() { band.parentNode.hidden = !bandRole(); }
+    code.addEventListener("change", syncBand); syncBand();
+    var status = apEl("p", "ap-detail-meta ap-staff-status");
+    var actions = apEl("div", "ap-actions");
+    var check = apEl("button", "qm-btn qm-btn-ghost", T("office.staff.check", "Check"));
+    var confirm = apEl("button", "qm-btn qm-btn-primary", T("office.stamps.confirm_record", "Record"));
+    check.type = confirm.type = "button"; confirm.hidden = true;
+    function reset() { confirm.hidden = true; status.textContent = ""; status.classList.remove("is-error"); }
+    [code, pid, acc, band, card, outcome].forEach(function (i) { i.addEventListener("input", reset); i.addEventListener("change", reset); });
+    function body(preview) {
+      return { stamp_code: code.value, public_id: pid.value.trim(), account_id: acc.value.trim(), location_band: band.value.trim(),
+               card_display_id: card.value.trim(), outcome: outcome.value, note: note.value.trim(), preview: preview };
+    }
+    check.addEventListener("click", function () {
+      reset(); check.disabled = true;
+      apApi("/api/office/verify", body(true)).then(function (p) {
+        status.textContent = T("office.stamps.confirm_q", "{outcome}: {name} (ID {id}), {place}, with {code}?", {
+          outcome: stampOutcome(p.outcome), name: p.member.name, id: apSpacedId(p.member.public_id), place: p.member.place, code: p.stamp_code });
+        confirm.hidden = false;
+      }).catch(function (e) { status.textContent = e.message; status.classList.add("is-error"); })
+        .then(function () { check.disabled = false; });
+    });
+    confirm.addEventListener("click", function () {
+      confirm.disabled = true;
+      apApi("/api/office/verify", body(false)).then(function (r) {
+        status.textContent = T("office.stamps.recorded", "Recorded for {name}.", { name: r.member.name });
+        confirm.hidden = true; confirm.disabled = false;
+        [pid, acc, band, card, note].forEach(function (i) { i.value = ""; });
+      }).catch(function (e) { confirm.disabled = false; status.textContent = e.message; status.classList.add("is-error"); });
+    });
+    actions.appendChild(check); actions.appendChild(confirm);
+    form.appendChild(actions); form.appendChild(status);
+    return form;
+  }
+
+  // Look up a code read off a card, or a member's approvals.
+  function stampLookupForm() {
+    var form = apEl("div", "ap-staff-grant of-stamp-lookup");
+    form.appendChild(apEl("h4", "ap-staff-sub", T("office.stamps.lookup", "Check a card")));
+    var code = stampField(form, T("office.stamps.code_on_card", "Stamp code on the card"), "QA-OR-0007", 20);
+    var pid = stampField(form, T("office.stamps.member_pid", "or the member's Public ID"), T("office.staff.pid_ph", "e.g. 0297 4666 7096"), 20);
+    var actions = apEl("div", "ap-actions");
+    var go = apEl("button", "qm-btn qm-btn-ghost", T("office.stamps.look_up", "Look up"));
+    go.type = "button";
+    var out = apEl("div", "of-stamp-out");
+    go.addEventListener("click", function () {
+      out.innerHTML = "";
+      if (pid.value.trim()) { showMember(pid.value.trim(), out); return; }
+      if (code.value.trim()) openStampCode({ stamp_code: code.value.trim() }, out);
+    });
+    actions.appendChild(go); form.appendChild(actions); form.appendChild(out);
+    return form;
+  }
+
+  function showMember(publicId, out) {
+    apGet("/api/office/members/" + encodeURIComponent(publicId.replace(/\s+/g, "")) + "/verification").then(function (d) {
+      out.innerHTML = "";
+      out.appendChild(apEl("p", "ap-detail-meta", d.member.name + " · ID " + apSpacedId(d.member.public_id) + " · " + (d.member.location_id || "")));
+      out.appendChild(apEl("p", d.card_valid ? "of-stamp-ok" : "of-stamp-off",
+        d.card_valid ? T("office.stamps.card_valid", "Card valid: approved with {code}", { code: d.current.stamp_code })
+                     : T("office.stamps.card_not_valid", "Card not valid yet")));
+      if (!d.history.length) return;
+      var table = apEl("table", "ap-diff ap-staff-table");
+      var head = apEl("tr");
+      [T("office.stamps.when", "When"), T("office.stamps.code", "Stamp code"), T("office.stamps.by", "By"), T("office.stamps.outcome", "Result"), T("office.stamps.status", "Status")]
+        .forEach(function (h) { head.appendChild(apEl("th", null, h)); });
+      table.appendChild(head);
+      d.history.forEach(function (h) {
+        var tr = apEl("tr");
+        tr.appendChild(apEl("td", null, String(h.verified_at).slice(0, 16)));
+        tr.appendChild(apEl("td", null, h.stamp_code));
+        tr.appendChild(apEl("td", null, (h.verifier || "") + " · " + stampRole(h.role)));
+        tr.appendChild(apEl("td", null, stampOutcome(h.outcome)));
+        tr.appendChild(apEl("td", null, stampVStatus(h.status)));
+        table.appendChild(tr);
+      });
+      var wrap = apEl("div", "ap-diff-wrap"); wrap.appendChild(table); out.appendChild(wrap);
+    }).catch(function (e) { out.innerHTML = ""; out.appendChild(apEl("p", "ap-diff-stale", e.message)); });
+  }
+
+  // One stamp: who holds it, where it works, and (for those who may) revoke or replace it.
+  function openStampCode(s, outEl) {
+    var out = outEl || apEl("div", "of-stamp-out");
+    if (!outEl) { apDetail.appendChild(out); }
+    apGet("/api/office/stamps/" + encodeURIComponent(s.stamp_code.replace(/\s+/g, ""))).then(function (d) {
+      out.innerHTML = "";
+      out.appendChild(apEl("h4", "ap-staff-sub", d.stamp_code + " · " + stampRole(d.role)));
+      out.appendChild(apEl("p", "ap-detail-meta", (d.holder.name || "") + (d.holder.public_id ? " · ID " + apSpacedId(d.holder.public_id) : "") + " · " + stampPlace(d)));
+      out.appendChild(apEl("p", d.status === "active" ? "of-stamp-ok" : "of-stamp-off",
+        stampStatus(d.status) + (d.revoke_reason ? " (" + stampReason(d.revoke_reason) + ")" : "") + (d.replaced_by_code ? " → " + d.replaced_by_code : "")));
+      out.appendChild(apEl("p", "ap-detail-meta", T("office.stamps.issued", "Issued {date} by {name}", { date: String(d.issued_at).slice(0, 10), name: d.issued_by_name || "—" }) +
+        " · " + T("office.stamps.approved_n", "{n} cards approved", { n: N(d.approvals) })));
+      if (d.can_revoke) out.appendChild(stampRevokeBox(d));
+      if (d.approved_members && d.approved_members.length) {
+        var table = apEl("table", "ap-diff ap-staff-table");
+        var head = apEl("tr");
+        [T("office.staff.person", "Person"), T("office.stamps.when", "When"), T("office.stamps.outcome", "Result"), T("office.stamps.status", "Status")]
+          .forEach(function (h) { head.appendChild(apEl("th", null, h)); });
+        table.appendChild(head);
+        d.approved_members.forEach(function (m) {
+          var tr = apEl("tr");
+          var who = apEl("td"); who.appendChild(apEl("div", null, m.name)); who.appendChild(apEl("small", "ap-staff-id", "ID " + apSpacedId(m.public_id)));
+          tr.appendChild(who);
+          tr.appendChild(apEl("td", null, String(m.verified_at).slice(0, 10)));
+          tr.appendChild(apEl("td", null, stampOutcome(m.outcome)));
+          tr.appendChild(apEl("td", null, stampVStatus(m.status)));
+          table.appendChild(tr);
+        });
+        var wrap = apEl("div", "ap-diff-wrap"); wrap.appendChild(table); out.appendChild(wrap);
+      }
+      out.scrollIntoView && out.scrollIntoView({ block: "nearest" });
+    }).catch(function (e) { out.innerHTML = ""; out.appendChild(apEl("p", "ap-diff-stale", e.message)); });
+  }
+
+  function stampRevokeBox(d) {
+    var box = apEl("div", "ap-staff-grant");
+    var reason = stampSelect(box, T("office.stamps.why", "Why"), ["lost", "stolen", "misuse", "role_ended"].map(function (r) { return [r, stampReason(r)]; }));
+    var note = stampField(box, T("office.note_optional", "Note (optional)"), "", 500);
+    var msg = apEl("p", "ap-detail-meta ap-staff-status");
+    var actions = apEl("div", "ap-actions");
+    var replace = apEl("button", "qm-btn qm-btn-primary", T("office.stamps.replace", "Replace (new code)"));
+    var revoke = apEl("button", "qm-btn qm-btn-ghost", T("office.stamps.revoke", "Revoke"));
+    replace.type = revoke.type = "button";
+    function sync() { replace.hidden = reason.value === "role_ended"; }
+    reason.addEventListener("change", sync); sync();
+    function act(btn, url) {
+      if (btn.dataset.confirm !== "1") { btn.dataset.confirm = "1"; btn.textContent = T("office.stamps.sure", "Sure? Click again"); return; }
+      btn.disabled = true;
+      apApi(url, { reason: reason.value, note: note.value.trim() }).then(openStamps)
+        .catch(function (e) { btn.disabled = false; msg.textContent = e.message; msg.classList.add("is-error"); });
+    }
+    replace.addEventListener("click", function () { act(replace, "/api/office/stamps/" + d.stamp_code + "/replace"); });
+    revoke.addEventListener("click", function () { act(revoke, "/api/office/stamps/" + d.stamp_code + "/revoke"); });
+    box.appendChild(apEl("p", "ap-detail-meta", T("office.stamps.misuse_help", "Misuse flags every card this stamp approved, so each member can be checked again.")));
+    actions.appendChild(replace); actions.appendChild(revoke);
+    box.appendChild(actions); box.appendChild(msg);
+    return box;
+  }
+
+  // Issue a stamp: check first (names the holder, place and the code it will get), then confirm.
+  function stampIssueForm(roles) {
+    var form = apEl("div", "ap-staff-grant of-stamp-issue");
+    form.appendChild(apEl("h4", "ap-staff-sub", T("office.stamps.issue", "Issue a stamp")));
+    var role = stampSelect(form, T("office.staff.role", "Role"), roles.map(function (r) { return [r, stampRole(r)]; }));
+    var pid = stampField(form, "Public ID", T("office.staff.pid_ph", "e.g. 0297 4666 7096"), 20);
+    var loc = stampField(form, T("office.stamps.loc_optional", "Location ID (only if they hold the role in two places)"), "", 40);
+    var note = stampField(form, T("office.note_optional", "Note (optional)"), "", 500);
+    var status = apEl("p", "ap-detail-meta ap-staff-status");
+    var actions = apEl("div", "ap-actions");
+    var check = apEl("button", "qm-btn qm-btn-ghost", T("office.staff.check", "Check"));
+    var confirm = apEl("button", "qm-btn qm-btn-primary", T("office.stamps.issue_btn", "Issue stamp"));
+    check.type = confirm.type = "button"; confirm.hidden = true;
+    function reset() { confirm.hidden = true; status.textContent = ""; status.classList.remove("is-error"); }
+    [role, pid, loc].forEach(function (i) { i.addEventListener("input", reset); i.addEventListener("change", reset); });
+    function body(preview) { return { role: role.value, public_id: pid.value.trim(), location_id: loc.value.trim(), note: note.value.trim(), preview: preview }; }
+    check.addEventListener("click", function () {
+      reset(); check.disabled = true;
+      apApi("/api/office/stamps", body(true)).then(function (p) {
+        status.textContent = T("office.stamps.issue_q", "Give {name} (ID {id}) stamp {code}, {role} for {place}, {ink}?", {
+          name: p.holder.name, id: apSpacedId(p.holder.public_id), code: p.stamp_code, role: stampRole(p.role), place: stampPlace(p), ink: stampInk(p.role) });
+        confirm.hidden = false;
+      }).catch(function (e) { status.textContent = e.message; status.classList.add("is-error"); })
+        .then(function () { check.disabled = false; });
+    });
+    confirm.addEventListener("click", function () {
+      confirm.disabled = true;
+      apApi("/api/office/stamps", body(false)).then(openStamps)
+        .catch(function (e) { confirm.disabled = false; status.textContent = e.message; status.classList.add("is-error"); });
+    });
+    actions.appendChild(check); actions.appendChild(confirm);
+    form.appendChild(actions); form.appendChild(status);
+    return form;
+  }
+
   // ---- detail renderers moved from dashboard.js's Admin Queue (unchanged behaviour) ----
   // Profile Changes (2026-12-03) -- and the Identity filter's tickets, which share the same
   // table and decide route but had no detail pane until now. Old vs new per field, reason,
@@ -979,10 +1257,11 @@
     profile_change: "Profile change", staff_role: "Staff role", case: "Case", query: "Support query",
     council_message: "Council message", report: "Citizen report", id_recovery: "ID recovery",
     account_recovery: "Account recovery", account_id_request: "Account ID", local_area_move: "Local Area move",
-    nomination: "Nomination", logout_review: "Review", q_card: "Q-Card",
+    nomination: "Nomination", logout_review: "Review", q_card: "Q-Card", stamp: "Stamp", member: "Member",
   };
   var AP_AUDIT_ACTIONS = { grant_role: "granted role", revoke_role: "removed role", reset_pin: "reset PIN", mark_paid: "marked paid",
-    mark_free: "marked free", mark_delivered: "marked delivered" };
+    mark_free: "marked free", mark_delivered: "marked delivered", issue_stamp: "issued stamp", revoke_stamp: "revoked stamp",
+    verify_member: "approved card", reject_member: "turned down card" };
   var AP_ROLE_NAMES = { mentor: "Mentor", manager: "Manager", council: "Council", agent: "Agent" };
   function auditTarget(t) { return AP_AUDIT_TARGETS[t] ? T("office.audit.target." + t, AP_AUDIT_TARGETS[t]) : t; }
   function auditAction(x) { return AP_AUDIT_ACTIONS[x] ? T("office.audit.action." + x, AP_AUDIT_ACTIONS[x]) : statusLabel(x); }

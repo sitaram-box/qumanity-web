@@ -419,6 +419,9 @@ def sidebar(conn, v) -> dict:
         ]
     if v["agent"]:
         tools.append({"key": "suppliers", "label": _t("office.tool.suppliers")})
+    if v["roles"]:
+        # Council stamp system (2026-12-24): every staff role holds or issues stamps.
+        tools.append({"key": "stamps", "label": _t("office.tool.stamps")})
     return {"sections": sections, "tools": tools}
 
 

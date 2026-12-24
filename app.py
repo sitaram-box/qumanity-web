@@ -54,6 +54,7 @@ import api_errors
 import identity_core
 import profile_edit_core
 import staff_core
+import stamp_core
 import office_core
 import kundali_analyser
 import local_area_core
@@ -6296,6 +6297,113 @@ def api_office_agents():
     finally:
         conn.close()
     return jsonify({"agents": agents})
+
+
+# ---- Council stamp system (2026-12-24): stamp codes, revocation, and the approval record that
+# makes a Q-Card valid. All rules live in stamp_core; these routes only translate its errors. ----
+
+def _stamp_call(fn):
+    """Runs fn(conn, user); maps stamp_core's errors to 400/403/404."""
+    conn = get_db()
+    try:
+        stamp_core.ensure_tables(conn)
+        user = _current_user_row(conn)
+        if not staff_core.roles_for(conn, user):
+            return jsonify({"error": "The Back Office is for staff"}), 403
+        return fn(conn, user)
+    except LookupError as e:
+        return jsonify({"error": str(e)}), 404
+    except PermissionError as e:
+        return jsonify({"error": str(e)}), 403
+    except ValueError as e:
+        return jsonify({"error": str(e)}), 400
+    finally:
+        conn.close()
+
+
+@app.route("/api/office/stamps")
+@login_required
+def api_office_stamps():
+    """My stamps, the stamps I look after (Founder, Mentor, Manager), and which roles I may issue."""
+    show_revoked = request.args.get("revoked") == "1"
+
+    def go(conn, user):
+        managed = stamp_core.list_stamps(conn, user, include_revoked=show_revoked) \
+            if stamp_core.issuable_roles(conn, user) else []
+        return jsonify({"mine": stamp_core.stamps_for_holder(conn, user["id"], include_revoked=show_revoked),
+                        "managed": managed, "can_issue": stamp_core.issuable_roles(conn, user),
+                        "revoke_reasons": list(stamp_core.REVOKE_REASONS),
+                        "replace_reasons": list(stamp_core.REPLACE_REASONS)})
+    return _stamp_call(go)
+
+
+@app.route("/api/office/stamps", methods=["POST"])
+@login_required
+def api_office_stamp_issue():
+    """Body: {role, public_id, location_id?, note?, preview?}. preview names the code it would get."""
+    data = request.get_json(silent=True) or {}
+
+    def go(conn, user):
+        out = stamp_core.issue_stamp(conn, user, str(data.get("role") or ""), data.get("public_id"),
+                                     data.get("location_id") or None, data.get("note"),
+                                     preview=bool(data.get("preview")))
+        return jsonify(out), (200 if out.get("preview") else 201)
+    return _stamp_call(go)
+
+
+@app.route("/api/office/stamps/<code>")
+@login_required
+def api_office_stamp_lookup(code):
+    """Look up a code read off a card: holder, role, place, and whether it approves cards today.
+    Revokers (and the holder) also get the members it approved."""
+    def go(conn, user):
+        stamp = stamp_core.get_stamp(conn, code)
+        if not stamp:
+            raise LookupError("No stamp has that code")
+        out = stamp_core._public(conn, stamp)
+        out["can_revoke"] = not stamp["revoked_at"] and stamp_core.can_revoke(conn, user, stamp)
+        if stamp_core.can_revoke(conn, user, stamp) or stamp["user_id"] == user["id"]:
+            out["approved_members"] = stamp_core.approvals_by_stamp(conn, user, code)
+        return jsonify(out)
+    return _stamp_call(go)
+
+
+@app.route("/api/office/stamps/<code>/revoke", methods=["POST"])
+@login_required
+def api_office_stamp_revoke(code):
+    data = request.get_json(silent=True) or {}
+    return _stamp_call(lambda conn, user: jsonify(
+        stamp_core.revoke_stamp(conn, user, code, str(data.get("reason") or ""), data.get("note"))))
+
+
+@app.route("/api/office/stamps/<code>/replace", methods=["POST"])
+@login_required
+def api_office_stamp_replace(code):
+    data = request.get_json(silent=True) or {}
+    return _stamp_call(lambda conn, user: (jsonify(
+        stamp_core.replace_stamp(conn, user, code, str(data.get("reason") or ""), data.get("note"))), 201))
+
+
+@app.route("/api/office/verify", methods=["POST"])
+@login_required
+def api_office_verify():
+    """The stamp's holder records a stamped card. Body: {stamp_code, public_id, account_id?,
+    location_band?, card_display_id?, outcome: verified|rejected, note?, preview?}."""
+    data = request.get_json(silent=True) or {}
+
+    def go(conn, user):
+        out = stamp_core.verify_member(
+            conn, user, data.get("stamp_code"), data.get("public_id"), account_id=data.get("account_id"),
+            location_band=data.get("location_band"), card_display_id=data.get("card_display_id"),
+            outcome=str(data.get("outcome") or "verified"), note=data.get("note"), preview=bool(data.get("preview")))
+        return jsonify(out), (200 if out.get("preview") else 201)
+    return _stamp_call(go)
+
+
+@app.route("/api/office/members/<public_id>/verification")
+@login_required
+def api_office_member_verification(public_id):
+    return _stamp_call(lambda conn, user: jsonify(stamp_core.member_record(conn, user, public_id)))
 
 def _move_location_element_counts(conn, old_location, old_element, new_location, new_element):
     """Shifts one user's element tally from every level of their old birth-location chain to their new one."""

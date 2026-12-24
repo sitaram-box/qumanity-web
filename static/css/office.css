@@ -127,3 +127,15 @@ html:has(> body.of-body) { background: #0d0b1e; }
   .of-shell:not(.is-detail) .of-detail { display: none; }
   .of-shell.is-detail:not(.is-tool) .of-back { display: inline-flex; }
 }
+
+/* Stamps tool (council stamp system, 2026-12-24). The code shows in its stamp's ink colour. */
+.of-stamp-code { font-family: "Noto Sans Mono", ui-monospace, monospace; font-weight: 700; letter-spacing: 0.02em; }
+.of-stamp-agent { color: #1F3FA6; }
+.of-stamp-manager { color: #5B2A86; }
+.of-stamp-nayak, .of-stamp-nayika { color: #1E7B34; }
+.of-stamp-mentor { color: #B85E05; }
+.of-stamp-founder { color: #B0122B; }
+.of-stamp-row { cursor: pointer; }
+.of-stamp-ok { color: var(--qm-status-ok, #1E7B34); font-weight: 600; }
+.of-stamp-off { color: var(--qm-status-error, #B3261E); font-weight: 600; }
+.of-stamp-out { margin-top: 0.75rem; }
