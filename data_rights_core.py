@@ -89,6 +89,7 @@ def _tables(conn) -> dict:
 # database (a feature never used) is skipped.
 EXPORT_SOURCES = [
     ("account_ids", "account_ids", "user_id"),
+    ("devices", "device_links", "user_id"),
     ("zodiac", "user_zodiac", "user_id"),
     ("elemental_profile", "user_elemental_profile", "user_id"),
     ("onboarding", "user_onboarding", "user_id"),
@@ -358,7 +359,7 @@ def erase(conn, request_id, staff_user_id, note=None, now=None) -> dict:
     for table in ("user_zodiac", "user_elemental_profile", "user_location_observations", "user_osm_proximity",
                   "osm_proximity_jobs", "otp_requests", "user_onboarding", "chat_hidden_conversations",
                   "announcement_reads", "ugc_translation_member_hour", "qmail_drafts", "local_area_members",
-                  "provisional_location_members"):
+                  "provisional_location_members", "device_links"):
         _exec_if(conn, t, table, ("user_id",), f"DELETE FROM {table} WHERE user_id = ?", (uid,))
     _exec_if(conn, t, "member_blocks", ("blocker_user_id",),
              "DELETE FROM member_blocks WHERE blocker_user_id = ? OR blocked_user_id = ?", (uid, uid))

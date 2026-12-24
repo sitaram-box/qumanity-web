@@ -86,7 +86,8 @@
       identity: T("office.source.identity", "Identity"), account_recovery: T("office.source.account_recovery", "Account recovery"),
       profile_change: T("office.source.profile_change", "Profile change"), local_area: T("office.source.local_area", "Local Area move"),
       "case": T("office.source.case", "Service request"), compass: T("office.source.compass", "Compass task"),
-      abuse: T("office.source.abuse", "Abuse report"), deletion: T("office.source.deletion", "Account deletion") }[s];
+      abuse: T("office.source.abuse", "Abuse report"), deletion: T("office.source.deletion", "Account deletion"),
+      duplicate: T("office.source.duplicate", "Possible duplicate") }[s];
   }
   function roleLabel(r) {
     if (r.role === "council") {
@@ -266,6 +267,75 @@
     else if (item.source === "compass") apOpenCompass(item);
     else if (item.source === "abuse") apOpenAbuse(item.id);
     else if (item.source === "deletion") apOpenDeletion(item.id);
+    else if (item.source === "duplicate") apOpenDuplicate(item.id);
+  }
+
+  // ---- Possible duplicates (2026-12-24, one person = one account): the village council of either
+  // person, or a Mentor, decides Different people or Same person. A Mentor then speaks to the member
+  // and keeps the account they choose; the other is retired. Nothing happens automatically, and the
+  // reviewer sees which signals matched, never the phone number, email or device value. ----
+  function dupSignal(s) {
+    return T("office.dup.sig." + s, { name: "Name", date_of_birth: "Date of birth", time_of_birth: "Time of birth (within 15 min)",
+      village: "Same village", phone_or_email: "Same phone or email", device: "Same device" }[s] || s);
+  }
+  function apOpenDuplicate(id) {
+    apGet("/api/office/duplicate/" + id).then(function (d) {
+      var f = d.flag;
+      apDetail.innerHTML = "";
+      apDetail.appendChild(apEl("h3", "ap-detail-title", f.ref + " · " + T("office.source.duplicate", "Possible duplicate")));
+      apDetail.appendChild(apEl("p", "ap-detail-meta", T("office.dup.strength." + f.strength, f.strength === "strong" ? "Strong match" : "Possible match") +
+        " · " + T("office.asked", "asked {when}", { when: apAgo(f.created_at) }) + " · " + statusLabel(f.status)));
+      apDetail.appendChild(apEl("p", "ap-detail-body", T("office.dup.matched", "What matched: {list}", { list: f.signals.map(dupSignal).join(", ") })));
+      if (f.low_priority) apDetail.appendChild(apEl("p", "ap-detail-meta", T("office.dup.both_stamped", "Both already have an in-person council stamp, so this is probably two different people.")));
+      var grid = apEl("div", "");
+      grid.style.cssText = "display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:10px 0";
+      f.people.forEach(function (p) {
+        var box = apEl("div", "");
+        box.style.cssText = "border:1px solid var(--qm-border, #ccc);border-radius:8px;padding:8px 12px";
+        box.appendChild(apEl("p", "ap-detail-body", (p.name || "—") + (p.public_id_12 ? " · Public ID " + apSpacedId(p.public_id_12) : "")));
+        box.appendChild(apEl("p", "ap-detail-meta", T("office.dup.person", "Born {year} · {village} · joined {when}", {
+          year: p.birth_year || "—", village: p.village_name || p.village_id || "—", when: String(p.joined || "").slice(0, 10) })));
+        if (p.stamped) box.appendChild(apEl("p", "ap-detail-meta", T("office.dup.stamped", "Has an in-person council stamp")));
+        if (p.retired) box.appendChild(apEl("p", "ap-diff-stale", T("office.dup.retired", "This account is retired")));
+        grid.appendChild(box);
+      });
+      apDetail.appendChild(grid);
+      apDetail.appendChild(apEl("p", "ap-detail-meta", T("office.dup.twins", "Twins and people with the same name are not duplicates. If you are not sure, ask an Agent to check in person with a card stamp.")));
+      if (f.council_note) apDetail.appendChild(apEl("p", "ap-detail-meta", T("office.dup.council_said", "Council: {note}", { note: f.council_note })));
+      if (f.mentor_note) apDetail.appendChild(apEl("p", "ap-detail-meta", T("office.dup.mentor_said", "Mentor: {note}", { note: f.mentor_note })));
+      if (f.status !== "open" && !f.can_resolve) return;
+      var actions = apEl("div", "ap-actions");
+      var note = document.createElement("input");
+      note.type = "text"; note.className = "ap-reply-input"; note.maxLength = 1000;
+      function send(body, btns) {
+        btns.forEach(function (b) { b.disabled = true; });
+        body.note = note.value.trim();
+        apApi("/api/office/duplicate/" + id + "/decide", body)
+          .then(function () { apLoadFeed(); apOpenDuplicate(id); })
+          .catch(function (e) { btns.forEach(function (b) { b.disabled = false; }); alert(e.message); });
+      }
+      var btns = [];
+      function btn(cls, label, body) {
+        var b = apEl("button", cls, label); b.type = "button";
+        b.addEventListener("click", function () { send(body, btns); });
+        btns.push(b); return b;
+      }
+      actions.appendChild(note);
+      if (f.status === "open") {
+        note.placeholder = T("office.dup.note_ph", "Note (needed for Same person)");
+        actions.appendChild(btn("qm-btn qm-btn-ghost", T("office.dup.different", "Different people"), { decision: "different" }));
+        actions.appendChild(btn("qm-btn qm-btn-primary", T("office.dup.same", "Same person"), { decision: "same" }));
+      } else {
+        note.placeholder = T("office.dup.member_said_ph", "What the member said (needed)");
+        actions.appendChild(btn("qm-btn qm-btn-ghost", T("office.dup.clear", "Two people after all"), { decision: "clear" }));
+        f.people.forEach(function (p) {
+          actions.appendChild(btn("qm-btn qm-btn-primary", T("office.dup.keep", "Keep {name}'s account {id}", { name: p.name, id: apSpacedId(p.public_id_12) }),
+            { decision: "keep", keep_user_id: p.user_id }));
+        });
+        apDetail.appendChild(apEl("p", "ap-detail-meta", T("office.dup.keep_explain", "Speak to the member first. The account they keep stays; the other is retired (it can no longer sign in) and its public records stay. Nothing is merged.")));
+      }
+      apDetail.appendChild(actions);
+    }).catch(function (e) { apDetail.innerHTML = ""; apDetail.appendChild(apEl("p", "qm-dash-empty", e.message)); });
   }
 
   // ---- Account deletion (P0-3, 2026-12-24): Mentors only. Erasing anonymises the account

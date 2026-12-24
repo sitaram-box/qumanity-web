@@ -19,6 +19,7 @@ KEYS = {
     "office.queue.case_mine": "My cases", "office.queue.case_unclaimed": "Unclaimed here",
     "office.queue.compass": "Compass", "office.queue.case_history": "History",
     "office.queue.abuse": "Abuse reports", "office.queue.deletion": "Account deletion",
+    "office.queue.duplicates": "Possible duplicates",
     "office.tool.explorer": "Location Explorer", "office.tool.agents": "Agents",
     "office.tool.staff": "Staff and roles", "office.tool.audit": "Audit log",
     "office.tool.q_cards": "Q-Cards", "office.tool.database": "Database",
@@ -48,6 +49,12 @@ KEYS = {
     "office.row.no_subject": "(no subject)",
     "office.row.abuse": "{category}: {kind}",
     "office.row.deletion": "Erase my account",
+    "office.row.duplicate": "Possible duplicate: {a} / {b}",
+    # Possible duplicates (2026-12-24): office.js builds these from the signals that matched.
+    "office.dup.sig.name": "Name", "office.dup.sig.date_of_birth": "Date of birth",
+    "office.dup.sig.time_of_birth": "Time of birth (within 15 min)", "office.dup.sig.village": "Same village",
+    "office.dup.sig.phone_or_email": "Same phone or email", "office.dup.sig.device": "Same device",
+    "office.dup.strength.strong": "Strong match", "office.dup.strength.possible": "Possible match",
     # Abuse reports (P0-2): office.js builds these from the report's category and kind.
     "office.abuse.cat.harassment": "Harassment or bullying", "office.abuse.cat.spam": "Spam",
     "office.abuse.cat.fake_account": "Fake account",
@@ -72,7 +79,7 @@ KEYS = {
 KEYS.update({f"office.status.{s}": s.replace("_", " ") for s in (
     "open", "pending", "closed", "created", "acknowledged", "needs_time", "resolved", "denied", "escalated",
     "comment", "sent", "rejected", "verified", "approved", "answered", "cancelled", "in_progress",
-    "agent_assigned", "matched", "submitted")})
+    "agent_assigned", "matched", "submitted", "cleared", "same_person")})
 KEYS.update({
     "office.role.mentor": "Mentor", "office.role.manager": "Manager", "office.role.council": "Council",
     "office.role.agent": "Agent", "office.role.member": "Member", "office.role.supplier": "Supplier",

@@ -72,6 +72,7 @@
   "legal.privacy.choice_qmail": "Delete a Q-Mail: it leaves your Inbox or Sent at once. When both the sender and the receiver have deleted it, it is kept for 90 days and then deleted for good.",
   "legal.privacy.choices_email": "You can also write to founder@qumanity.in to ask what data we hold about you, or for any of the above.",
   "legal.privacy.choices_page": "Signed in, open <strong>Your data and safety</strong> from the Private tab of your dashboard. There you can:",
+  "legal.privacy.collect_device": "A random device number our site or app stores on your device (the qm_device cookie), used only to help spot one person holding two accounts. It is not linked to your phone's hardware, we keep only a scrambled form of it, and it is never used for advertising or shared.",
   "legal.privacy.collect_safety": "Reports you make about other members' content, and the members you block.",
   "legal.privacy.one_identity": "Each person may hold only one account. Accounts that look like the same person are reviewed by people (the village council or Qumanity staff) before anything is done. No account is removed automatically, and twins or people who share a name are not treated as duplicates.",
   "legal.privacy.report": "You can report a member, a board post or comment, a Q-Mail sent to you, or a private chat. A Qumanity Mentor reviews it. A copy of what you reported is kept with the report. The member you report is not told who reported them; only staff can see that.",

@@ -25,6 +25,7 @@ import case_core
 import local_area_core
 import recovery_core
 import data_rights_core
+import duplicate_core
 import reports_core
 import safety_core
 import staff_core
@@ -193,6 +194,18 @@ def _deletion(conn, v):
         "requester": r["name"], "location": None, "status": r["status"], "created_at": r["created_at"],
         "extra": {"due_at": r["due_at"]},
     } for r in data_rights_core.pending_requests(conn)]
+
+
+def _duplicates(conn, v):
+    """Possible duplicate accounts (2026-12-24): council heads of either person's village, Mentors all.
+    Same-person pairs wait here for a Mentor; strong pairs first, both-stamped pairs last."""
+    return [{
+        "source": "duplicate", "id": f["id"], "ref": duplicate_core.ref(f["id"]),
+        "title": _t("office.row.duplicate", a=f["name_low"], b=f["name_high"]),
+        "requester": None, "location": _loc("village", f["village_low"]),
+        "status": f["status"], "created_at": f["created_at"],
+        "extra": {"strength": f["strength"], "low_priority": bool(f["low_priority"])},
+    } for f in duplicate_core.open_flags(conn, v)]
 
 
 def _support(conn, v):
@@ -364,6 +377,7 @@ QUEUES = {
     "report": ("Citizen reports", "Queues", _is_mentor_or_head, _reports),
     "abuse": ("Abuse reports", "Queues", _is_mentor, _abuse),
     "deletion": ("Account deletion", "Queues", _is_mentor, _deletion),
+    "duplicates": ("Possible duplicates", "Queues", _is_mentor_or_head, _duplicates),
     "support": ("Support (QS)", "Queues", _is_mentor, _support),
     "recovery": ("Recovery", "Queues", _is_mentor, _recovery),
     "council": ("Council inbox", "Queues", _is_mentor_or_head, _council_inbox),
@@ -377,7 +391,7 @@ QUEUES = {
     "case_history": ("History", "Agent", lambda v: v["agent"], _cases_history),
 }
 # "All open" merges these (never the Agent views, which repeat Cases).
-ALL_OPEN_KEYS = ("profile_change", "identity", "report", "abuse", "deletion", "support", "recovery", "council", "local_area", "case")
+ALL_OPEN_KEYS = ("profile_change", "identity", "report", "abuse", "deletion", "duplicates", "support", "recovery", "council", "local_area", "case")
 
 
 def visible_queues(v) -> list:
@@ -404,7 +418,7 @@ def rows_for(conn, v, key) -> list:
             row.setdefault("extra", {})
             row["queue"] = k
             out.append(row)
-    if keys != ["abuse"]:   # the Abuse reports queue keeps its own order: most urgent, then due soonest
+    if keys not in (["abuse"], ["duplicates"]):   # these keep their own order (most urgent / strongest first)
         out.sort(key=lambda r: r["created_at"] or "", reverse=True)
     return out
 

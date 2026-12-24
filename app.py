@@ -72,6 +72,8 @@ import q_card_core
 import reports_core
 import safety_core
 import data_rights_core
+import duplicate_core
+import device_core
 import search_core
 import explore_core
 import qplay_core
@@ -785,7 +787,27 @@ def verify_user_pin_and_login(conn, user, pin: str):
         print(f"[qmail] auto-activation on login failed for user_id={user['id']}: {e}")
     session["user_id"] = user["id"]
     session.pop("qm_checklist_skipped", None)  # a skipped Getting started checklist comes back at each sign-in
+    _record_device(conn, user["id"])
     return True, None
+
+
+def _record_device(conn, user_id):
+    """Random device number (device_core.py, duplicate check only): the qm_device cookie, or the
+    phone app's X-QM-Device install ID. Never fails a sign-in."""
+    try:
+        token = request.cookies.get(device_core.COOKIE) or request.headers.get(device_core.HEADER)
+        device_core.record(conn, user_id, token, app.secret_key)
+    except Exception as e:
+        print(f"[device] could not record for user_id={user_id}: {e}")
+
+
+@app.after_request
+def _device_cookie(response):
+    """Sets the random first-party qm_device cookie once (device_core.py). Not on static files."""
+    if not request.cookies.get(device_core.COOKIE) and not request.path.startswith("/static/"):
+        response.set_cookie(device_core.COOKIE, device_core.new_token(), max_age=device_core.MAX_AGE,
+                            httponly=True, samesite="Lax", secure=request.is_secure)
+    return response
 
 
 @app.route("/login", methods=["GET", "POST"])
@@ -5935,6 +5957,14 @@ def api_admin_profile_decide(request_id):
     )
     conn.commit()
     conn.close()
+    if approve and set(requested) & {"name", "dob", "tob", "email", "phone", "birth_location", "present_location"}:
+        # A changed name, birth date, village or contact can make a new possible duplicate.
+        try:
+            dconn = get_db()
+            duplicate_core.scan_user(dconn, row["user_id"])
+            dconn.close()
+        except Exception as e:
+            print(f"[duplicates] could not re-check user_id={row['user_id']}: {e}")
     return jsonify({"status": "ok"})
 
 
@@ -6568,6 +6598,50 @@ def api_office_deletion_decide(request_id):
         staff_core.log_action(conn, user["id"], "mentor", data.get("action"), "deletion_request", request_id,
                               target_ref=result["ref"], before={"status": "pending"}, after={"status": result["status"]},
                               note=result["decision_note"])
+    finally:
+        conn.close()
+    return jsonify({"status": result["status"]})
+
+
+@app.route("/api/office/duplicate/<int:flag_id>")
+@login_required
+@_board_error
+def api_office_duplicate(flag_id):
+    """A possible duplicate pair (2026-12-24): village council heads of either person, or a Mentor.
+    Shows which signals matched, never the phone number, email or device value."""
+    conn = get_db()
+    try:
+        _, viewer = _office_viewer(conn)
+        flag = duplicate_core.get_flag(conn, flag_id, viewer)
+    finally:
+        conn.close()
+    return jsonify({"flag": flag})
+
+
+@app.route("/api/office/duplicate/<int:flag_id>/decide", methods=["POST"])
+@login_required
+@_board_error
+def api_office_duplicate_decide(flag_id):
+    """decision = different | same (council head or Mentor, on an open pair); keep (Mentor, after a
+    council said same: keep_user_id stays, the other account is retired); clear (Mentor, a
+    same-person pair that turned out to be two people). Every decision is audit-logged."""
+    data = request.get_json(silent=True) or {}
+    decision = data.get("decision")
+    conn = get_db()
+    try:
+        user, viewer = _office_viewer(conn)
+        if decision in ("different", "same"):
+            result = duplicate_core.council_decide(conn, flag_id, viewer, decision, data.get("note"))
+        elif decision == "keep":
+            result = duplicate_core.mentor_resolve(conn, flag_id, viewer, data.get("keep_user_id"), data.get("note"))
+        elif decision == "clear":
+            result = duplicate_core.mentor_send_back(conn, flag_id, viewer, data.get("note"))
+        else:
+            return jsonify({"error": "Choose Different people or Same person"}), 400
+        staff_core.log_action(conn, user["id"], "mentor" if viewer["mentor"] else "council", decision,
+                              "duplicate_flag", flag_id, target_ref=result["ref"],
+                              after={k: v for k, v in result.items() if k in ("status", "kept_user_id", "retired_user_id")},
+                              note=result.get("note"))
     finally:
         conn.close()
     return jsonify({"status": result["status"]})
@@ -8058,6 +8132,21 @@ def api_auth_register():
         wconn.close()
     except Exception as e:
         print(f"[onboarding] could not mark the welcome for user_id={user_id}: {e}")
+
+    if not helper_user_id:  # an assisted sign-up happens on the helper's phone: not the new member's device
+        dvconn = get_db()
+        _record_device(dvconn, user_id)
+        dvconn.close()
+
+    # Possible duplicate accounts (2026-12-24, one person = one account): compare the new account
+    # with existing ones and queue likely pairs for the village council / a Mentor. Only ever opens
+    # a flag for people to review; never blocks, merges or retires anything, never fails registration.
+    try:
+        dconn = get_db()
+        duplicate_core.scan_user(dconn, user_id)
+        dconn.close()
+    except Exception as e:
+        print(f"[duplicates] could not check user_id={user_id}: {e}")
 
     if helper_user_id:
         # The helper stays signed in as themself; the new member signs in later with their own ID + PIN.
