@@ -1664,8 +1664,19 @@
       var btn = document.createElement("button");
       btn.type = "button";
       btn.className = "qm-member-row";
-      btn.innerHTML = m.name + ' <span class="qm-member-meta">(' + m.gender + ", " + m.age_category + ")</span>";
-      btn.addEventListener("click", function () { openMemberPopup(m); });
+      // textContent, not innerHTML: a name is member-typed text.
+      btn.textContent = m.name;
+      if (m.private) {
+        // A hidden member is "Private member", with no gender or age and no popup.
+        btn.disabled = true;
+      } else {
+        var meta = document.createElement("span");
+        meta.className = "qm-member-meta";
+        meta.textContent = "(" + m.gender + ", " + m.age_category + ")";
+        btn.appendChild(document.createTextNode(" "));
+        btn.appendChild(meta);
+        btn.addEventListener("click", function () { openMemberPopup(m); });
+      }
       li.appendChild(btn);
       list.appendChild(li);
     });

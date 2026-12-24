@@ -21,6 +21,7 @@ import json
 import os
 import re
 import secrets
+import sqlite3
 import sys
 import time
 from pathlib import Path
@@ -6930,42 +6931,90 @@ def api_location_stats_csv(level, location_id):
     )
 
 
+def _listed_neighbours(conn, village_id):
+    """Village IDs staff have listed as neighbours of village_id, both directions. Reads the
+    planned location_neighbours (village_a, village_b, ...) table (rollout build plan D7); until
+    that table exists, nobody is a listed neighbour and this returns an empty set."""
+    try:
+        rows = conn.execute(
+            "SELECT village_b FROM location_neighbours WHERE village_a = ? "
+            "UNION SELECT village_a FROM location_neighbours WHERE village_b = ?",
+            (village_id, village_id),
+        ).fetchall()
+    except sqlite3.OperationalError:  # no such table yet
+        return set()
+    return {r[0] for r in rows}
+
+
+def _village_tehsil_id(conn, village_id):
+    row = conn.execute("SELECT tehsil_id FROM india_villages WHERE id = ?", (village_id,)).fetchone()
+    return row["tehsil_id"] if row else None
+
+
 @app.route("/api/location/members/village/<path:village_id>")
 def api_location_members(village_id):
     """Village-only member directory for the dashboard's location explorer
-    (Phase 1 of docs/DASHBOARD_REDESIGN_PLAN.md) -- every other level already
-    has real aggregate stats (/api/location/stats above); only villages are
-    small/bounded enough for a browsable name list. Privacy-scoped per the
-    plan: name/gender/age category only, never private_id/email/phone/zodiac
-    -- `id` here is just the internal numeric user id, used only to key the
-    profile popup client-side, never displayed. The one exception: a
-    hide_identity member's "name" here IS their Account ID (see
-    social_core.display_identity) -- that's the whole point of the setting."""
-    conn = get_db()
-    rows = conn.execute(
-        "SELECT id, name, gender, dob, hide_identity, account_id FROM users "
-        "WHERE json_extract(present_location_json, '$.village.id') = ? AND is_demo = 0 AND is_removed = 0",
-        (village_id,),
-    ).fetchall()
+    (Phase 1 of docs/DASHBOARD_REDESIGN_PLAN.md). Name/gender/age category only, never
+    private_id/email/phone/zodiac -- `id` is the internal numeric user id, used only to key the
+    profile popup client-side, never displayed.
+
+    Owner rule (P0-4, 2026-12-24):
+      - signed out -> 401, nothing else;
+      - a LOCAL viewer -- lives in this village, in the same tehsil, or in a village staff listed
+        as its neighbour (see _listed_neighbours) -- gets the name list, where a hide_identity
+        member is "Private member" with no id, gender or age (their own Family, and they
+        themselves, still see the name: social_core.is_family_member); a village of 1-4 members
+        comes back as count "<5" with no list -- except to its own residents, who still see
+        each other's names (owner, 2026-12-24);
+      - any other signed-in viewer gets the count only ("<5" for 1-4), never names.
+    Always {"members": [...], "count": int | "<5", "names_shown": bool}."""
     viewer_id = session.get("user_id")
-    # A hide_identity member (e.g. the Founder's own account) still appears in their own
-    # village's list -- the village is already known from context, so there's no location to
-    # cap here -- but by Account ID, not name, unless the viewer is their own Family.
-    masked_names = {
-        r["id"]: (r["account_id"] if r["hide_identity"] and not social_core.is_family_member(conn, r["id"], viewer_id) else r["name"])
-        for r in rows
-    }
-    conn.close()
-    members = [
-        {
+    if not viewer_id:
+        return jsonify({"error": "Please sign in to see a village's members"}), 401
+    conn = get_db()
+    try:
+        viewer = conn.execute("SELECT present_location_json FROM users WHERE id = ?", (viewer_id,)).fetchone()
+        try:
+            viewer_loc = json.loads((viewer and viewer["present_location_json"]) or "{}") or {}
+        except (TypeError, ValueError):
+            viewer_loc = {}
+        viewer_village = (viewer_loc.get("village") or {}).get("id")
+        viewer_tehsil = (viewer_loc.get("tehsil") or {}).get("id")
+        village_tehsil = _village_tehsil_id(conn, village_id)
+        resident = bool(viewer_village) and viewer_village == village_id
+        local = resident or (bool(viewer_village) and (
+            (viewer_tehsil is not None and viewer_tehsil == village_tehsil)
+            or viewer_village in _listed_neighbours(conn, village_id)
+        ))
+        rows = conn.execute(
+            "SELECT id, name, gender, dob, hide_identity FROM users "
+            "WHERE json_extract(present_location_json, '$.village.id') = ? AND is_demo = 0 AND is_removed = 0",
+            (village_id,),
+        ).fetchall()
+        count = _suppress_small_count(len(rows))
+        # 1-4 members: the people who live there still see each other (owner, 2026-12-24);
+        # same-tehsil and neighbour viewers get "<5" with no list.
+        if not local or (count == "<5" and not resident):
+            return jsonify({"members": [], "count": count, "names_shown": False})
+        hidden = {
+            r["id"] for r in rows
+            if r["hide_identity"] and not social_core.is_family_member(conn, r["id"], viewer_id)
+        }
+    finally:
+        conn.close()
+    members = []
+    for r in rows:
+        if r["id"] in hidden:
+            members.append({"id": None, "name": explore_core.PRIVATE_NAME, "gender": None,
+                            "age_category": None, "private": True})
+            continue
+        members.append({
             "id": r["id"],
-            "name": masked_names[r["id"]],
+            "name": r["name"],
             "gender": r["gender"],
             "age_category": _AGE_CATEGORY_NAMES[id_generator.age_code(dt.date.fromisoformat(r["dob"]))],
-        }
-        for r in rows
-    ]
-    return jsonify({"members": members})
+        })
+    return jsonify({"members": members, "count": count, "names_shown": True})
 
 
 @app.route("/api/earth/stats")
