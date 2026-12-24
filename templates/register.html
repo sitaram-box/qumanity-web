@@ -87,9 +87,18 @@
             <div class="qm-f" id="dob-field">
               <span class="qm-f-label" id="dob-label" data-i18n="reg_dob">Date of birth</span>
               <div class="qm-dob" role="group" aria-labelledby="dob-label">
-                <select data-i18n-attr="aria-label:register.dob_field.day" class="qm-input" id="field-dob-day" aria-label="Day"><option data-i18n="register.dob_field.day" value="">Day</option></select>
-                <select data-i18n-attr="aria-label:register.dob_field.month" class="qm-input" id="field-dob-month" aria-label="Month"><option data-i18n="register.dob_field.month" value="">Month</option></select>
-                <select data-i18n-attr="aria-label:register.dob_field.year" class="qm-input" id="field-dob-year" aria-label="Year"><option data-i18n="register.dob_field.year" value="">Year</option></select>
+                <div class="qm-f-box qm-f-box-btn">
+                  <input data-i18n-attr="placeholder:register.dob_field.placeholder" class="qm-input" type="text" id="field-dob-display" readonly placeholder="Day, Month, Year" autocomplete="bday" />
+                  <button data-i18n-attr="title:register.dob_field.pick_date_of_birth|aria-label:register.dob_field.pick_date_of_birth" type="button" class="qm-f-iconbtn" id="field-dob-btn" title="Pick date of birth" aria-label="Pick date of birth"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><line x1="8" y1="3" x2="8" y2="7"/><line x1="16" y1="3" x2="16" y2="7"/><line x1="3" y1="10" x2="21" y2="10"/></svg></button>
+                </div>
+                <!-- The real Day/Month/Year menus (2026-12-20, wheel-picker redesign): same ids,
+                     same options, same "change" events as before -- just not shown. The wheel
+                     picker (dob_picker.js) reads/writes their .value and dispatches real "change"
+                     events, so every existing hook below (populateDobDays, syncDobHidden, draft
+                     save/restore, dobProblem validation, the review step) needed no changes. -->
+                <select data-i18n-attr="aria-label:register.dob_field.day" class="qm-input" id="field-dob-day" aria-label="Day" hidden><option data-i18n="register.dob_field.day" value="">Day</option></select>
+                <select data-i18n-attr="aria-label:register.dob_field.month" class="qm-input" id="field-dob-month" aria-label="Month" hidden><option data-i18n="register.dob_field.month" value="">Month</option></select>
+                <select data-i18n-attr="aria-label:register.dob_field.year" class="qm-input" id="field-dob-year" aria-label="Year" hidden><option data-i18n="register.dob_field.year" value="">Year</option></select>
               </div>
               <input type="hidden" id="field-dob" required />
               <p class="qm-f-error" hidden></p>
@@ -424,6 +433,7 @@
   <script src="{{ url_for('static', filename='js/register_combobox.js') }}"></script>
   <script src="{{ url_for('static', filename='js/register_map.js') }}"></script>
   <script src="{{ url_for('static', filename='js/time_picker.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/dob_picker.js') }}"></script>
   <script src="{{ url_for('static', filename='js/register.js') }}"></script>
   <script src="{{ url_for('static', filename='js/logo_nav.js') }}"></script>
   {% include "partials/_support_widget.html" %}

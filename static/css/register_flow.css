@@ -185,9 +185,9 @@ body.qm-cosmic-register {
 .qm-seg-btn.is-active { background: rgba(255, 153, 51, 0.18); color: var(--qm-text-primary); font-weight: 650; box-shadow: inset 0 -2px 0 var(--qm-accent-saffron); }
 .qm-seg-btn:focus-visible { outline: 2px solid var(--qm-accent-saffron); outline-offset: -2px; }
 
-/* Date of birth: three menus. */
-.qm-dob { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr) minmax(0, 1fr); gap: 8px; }
-#screen-private .qm-dob select.qm-input { padding: 0 24px 0 10px; background-position: calc(100% - 15px) 21px, calc(100% - 10px) 21px; }
+/* Date of birth: a single display field that opens the wheel picker (dob_picker.js); the three
+   real Day/Month/Year menus it reads/writes stay in the DOM, hidden (see register.html). */
+.qm-dob { display: block; }
 
 /* Checkbox lines. */
 .qm-check { display: flex; align-items: center; gap: 9px; margin: -6px 0 16px; font-size: 0.88rem; color: var(--qm-text-muted); cursor: pointer; width: fit-content; }

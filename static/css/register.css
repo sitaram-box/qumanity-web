@@ -666,6 +666,60 @@
 .qm-tp-hint { margin: 4px 0 8px; text-align: center; font-size: 0.72rem; color: #9fb0c3; }
 .qm-tp-actions { display: flex; justify-content: flex-end; gap: 8px; }
 
+/* Date-of-birth wheel picker (QMDobWheel, dob_picker.js) -- same modal/backdrop recipe as the
+   time-of-birth clock picker (.qm-tp-*) above, just with 3 scroll-snap columns instead of a dial. */
+.qm-dp-backdrop { position: fixed; inset: 0; z-index: 199; background: rgba(2, 6, 12, 0.6); backdrop-filter: blur(3px); }
+.qm-dp-backdrop[hidden] { display: none; }
+.qm-dp {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  max-height: calc(100vh - 24px);
+  z-index: 200;
+  width: 300px;
+  max-width: calc(100vw - 32px);
+  padding: 14px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #13243a, #0e1b2c);
+  border: 1px solid rgba(255, 215, 0, 0.35);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.6);
+}
+.qm-dp[hidden] { display: none; }
+.qm-dp-heads { display: flex; margin-bottom: 4px; }
+.qm-dp-heads span { flex: 1; text-align: center; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: #9fb0c3; }
+.qm-dp-wheels { position: relative; display: flex; gap: 4px; }
+.qm-dp-col {
+  flex: 1;
+  height: 132px;
+  overflow-y: auto;
+  scroll-snap-type: y mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 34%, #000 66%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 34%, #000 66%, transparent 100%);
+  scroll-behavior: smooth;
+}
+.qm-dp-col::-webkit-scrollbar { display: none; }
+.qm-dp-col:focus-visible { outline: 2px solid var(--qm-saffron); outline-offset: 2px; }
+.qm-dp-row, .qm-dp-pad {
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  scroll-snap-align: center;
+  font-size: 0.95rem;
+  color: #9fb0c3;
+  cursor: pointer;
+  user-select: none;
+}
+.qm-dp-row.is-center { color: #FFFFFF; font-weight: 700; font-size: 1.05rem; }
+.qm-dp-highlight { position: absolute; left: 0; right: 0; top: 44px; height: 44px; border-top: 1px solid rgba(255, 215, 0, 0.4); border-bottom: 1px solid rgba(255, 215, 0, 0.4); pointer-events: none; }
+.qm-dp-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px; }
+@media (prefers-reduced-motion: reduce) {
+  .qm-dp-col { scroll-behavior: auto; }
+}
+
 .qm-dropdown-field[hidden] { display: none; }
 .qm-idbox { margin: 4px 0 8px; padding: 14px 18px; border-radius: 12px; text-align: center; background: rgba(255, 210, 74, 0.12); border: 1px dashed rgba(201, 150, 12, 0.5); }
 .qm-idbox code { font: 700 1.7rem "Fraunces", Georgia, serif; letter-spacing: 0.18em; color: var(--qm-gold-text); }

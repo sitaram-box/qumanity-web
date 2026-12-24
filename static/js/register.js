@@ -163,6 +163,7 @@
   document.addEventListener("qm-lang", function () {
     var names = monthNames();
     Array.prototype.forEach.call(dobMonthSelect.options, function (o) { if (o.value) o.textContent = names[Number(o.value) - 1]; });
+    if (dobPicker) dobPicker.refreshMonthNames();
   });
   var todayISO = new Date().toISOString().slice(0, 10);
   var currentYear = new Date().getFullYear();
@@ -192,6 +193,18 @@
     if (currentDay && parseInt(currentDay, 10) <= daysInMonth) dobDaySelect.value = currentDay;
   }
   populateDobDays();
+
+  // The 3-column scroll-wheel picker (2026-12-20 redesign): the Day/Month/Year menus above stay
+  // exactly as they were -- same ids, same options, same "change" events -- just hidden; the
+  // wheel is the only thing a visitor actually sees and touches, and it writes back into these
+  // selects (dispatching real "change" events) the moment Cancel/OK is pressed. Everything below
+  // this point keeps reading dobDaySelect/dobMonthSelect/dobYearSelect/dobHidden exactly as before.
+  var dobPicker = QMDobWheel.create({
+    daySelect: dobDaySelect, monthSelect: dobMonthSelect, yearSelect: dobYearSelect,
+    displayInput: document.getElementById("field-dob-display"),
+    trigger: document.getElementById("field-dob-btn"),
+    host: document.getElementById("dob-field"),
+  });
 
   function syncDobHidden() {
     var d = dobDaySelect.value, m = dobMonthSelect.value, y = dobYearSelect.value;
@@ -313,6 +326,7 @@
     if (d.gender) genderButtons.forEach(function (b) { if (b.getAttribute("data-gender") === d.gender) b.click(); });
     if (d.dob && d.dob[1] && d.dob[2]) {
       dobYearSelect.value = d.dob[2]; dobMonthSelect.value = d.dob[1]; populateDobDays(); dobDaySelect.value = d.dob[0]; syncDobHidden();
+      dobPicker.syncDisplay();
     }
     if (d.tobUnknown) { document.getElementById("field-tob-unknown").checked = true; document.getElementById("field-tob-unknown").dispatchEvent(new Event("change")); }
     else if (/^\d{2}:\d{2}$/.test(d.tob || "")) {
