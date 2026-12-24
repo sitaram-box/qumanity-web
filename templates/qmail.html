@@ -9,8 +9,10 @@
   <link rel="stylesheet" href="{{ url_for('static', filename='css/qmail.css') }}" />
   <link rel="stylesheet" href="{{ static_versioned('css/lang_picker.css') }}" />
   {% include "partials/_q_favicon.html" %}
+  {% include "partials/_vedic_head.html" %}
+  {% if theme.enabled() %}<link rel="stylesheet" href="{{ static_versioned('css/vedic_tools.css') }}" />{% endif %}
 </head>
-<body data-logo-nav="dashboard-private">
+<body class="{{ vedic_body_class() }}" data-logo-nav="dashboard-private">
   <header class="qm-header">
     <a href="{{ logo_href }}" style="display:contents" title="Back to Dashboard" data-i18n-attr="title:chat.qmail.back_dashboard_title">
       <img class="qm-logo" src="{{ static_versioned('images/q-v4/q-mark-black.svg') }}" alt="Qumanity" />

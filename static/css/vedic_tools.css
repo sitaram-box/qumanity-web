@@ -1,0 +1,100 @@
+/* vedic_tools.css -- Vedic B/W theme, Phase 3 (2026-12-24): Q-Mail, Explore, Back Office, Admin
+   pages, Card page, Kundali, Elements. Loaded after vedic.css (and vedic_dashboard.css on Explore and
+   the Back Office, which reuse Dashboard components), only when the theme switch is on. Every rule is
+   scoped to body.qm-vedic. Status colours are not redefined here. */
+
+html:has(> body.qm-vedic) { background: var(--v-paper); }
+
+/* ---- Shared: selected rows and list items get an ink rule on the left, hover a grey wash ---- */
+body.qm-vedic :is(.qmail-folder, .of-nav-item) { border-radius: 2px; }
+body.qm-vedic :is(.qmail-folder:hover, .qmail-row:hover, .of-nav-item:hover, .of-row:hover, .of-history-line:hover,
+  .qmail-to-suggestion:hover, .qmail-fmt-btn:hover, .qmail-attach-btn:hover) { background: var(--v-grey-light); border-color: var(--v-grey-light); }
+body.qm-vedic :is(.qmail-folder.is-active, .of-nav-item.is-active) {
+  background: var(--v-ink); color: var(--v-paper); border-color: var(--v-ink); font-weight: 400;
+}
+body.qm-vedic :is(.qmail-row.is-selected, .of-row.is-selected) {
+  background: var(--v-white); border-color: var(--v-ink); box-shadow: inset 3px 0 0 var(--v-ink);
+}
+
+/* ---- Q-Mail ---- */
+body.qm-vedic .qmail-compose-btn {
+  background: var(--v-ink); color: var(--v-paper); border: 1px solid var(--v-ink); border-radius: 2px;
+  box-shadow: none; font-family: var(--v-font-display); font-weight: 400;
+}
+body.qm-vedic .qmail-compose-btn:hover { filter: none; background: var(--v-paper); color: var(--v-ink); }
+body.qm-vedic .qmail-reading-pane h2 { color: var(--v-ink); font-family: var(--v-font-display); font-weight: 400; }
+body.qm-vedic .qmail-attachment-link { color: var(--v-ink); text-decoration: underline; }
+body.qm-vedic .qmail-compose-overlay { background: var(--v-white); border: 3px double var(--v-ink); border-radius: 3px; box-shadow: none; }
+body.qm-vedic .qmail-compose-header { background: var(--v-ink); color: var(--v-paper); }
+body.qm-vedic .qmail-compose-close { color: var(--v-paper); }
+body.qm-vedic .qmail-compose-field input:focus { border-bottom-color: var(--v-ink); }
+body.qm-vedic .qmail-to-suggestions, body.qm-vedic .qmail-to-suggestion-list { box-shadow: none; border: 1px solid var(--v-ink); }
+body.qm-vedic .sg-btn { background: var(--v-paper); color: var(--v-ink); border: 1px solid var(--v-ink); border-radius: 2px; font-family: var(--v-font-display); font-weight: 400; }
+body.qm-vedic .sg-btn:hover:not(:disabled) { background: var(--v-ink); color: var(--v-paper); }
+
+/* ---- Explore and the Back Office ---- */
+html:has(> body.qm-vedic.ex-body), html:has(> body.qm-vedic.of-body) { background: var(--v-paper); }
+body.qm-vedic:is(.ex-body, .of-body) { background: var(--v-paper); color: var(--v-ink); }
+body.qm-vedic :is(.ex-brand, .of-brand) { color: var(--v-ink); font: 400 1.1rem var(--v-font-display); }
+body.qm-vedic .ex-crumb { color: var(--v-ink); }
+body.qm-vedic .ex-count { background: var(--v-paper); border: 1px solid var(--v-grey-mid); border-radius: 2px; color: var(--v-ink); }
+body.qm-vedic .ex-tab { border-radius: 2px; }
+body.qm-vedic .ex-tab.is-active { background: var(--v-ink); border-color: var(--v-ink); color: var(--v-paper); }
+body.qm-vedic a.ex-level:hover { border-color: var(--v-ink); background: var(--v-grey-light); }
+body.qm-vedic .ex-level { border-radius: 2px; }
+body.qm-vedic .ex-level.is-current { border: 3px double var(--v-ink); background: var(--v-white); }
+/* The "your village" / "visitor" banner is information, not a status: white leaf, ink rule. */
+body.qm-vedic .ex-banner, body.qm-vedic .ex-banner.is-home { background: var(--v-white); border: 1px solid var(--v-ink); border-radius: 2px; color: var(--v-ink); }
+body.qm-vedic .ex-banner a { color: var(--v-ink); text-decoration: underline; }
+body.qm-vedic .ex-section { color: var(--v-grey-dark); font-family: var(--v-font-body); }
+body.qm-vedic .ex-stat-total b { color: var(--v-ink); font-family: var(--v-font-display); font-weight: 400; }
+body.qm-vedic .ex-stat-bar { background: var(--v-grey-light); border-radius: 0; }
+body.qm-vedic .ex-stat-bar i { background: var(--v-ink); border-radius: 0; }
+body.qm-vedic .ex-modal { background: rgba(17, 17, 17, 0.55); }
+body.qm-vedic .ex-modal-card { background: var(--v-white); color: var(--v-ink); border: 3px double var(--v-ink); border-radius: 3px; }
+body.qm-vedic :is(.ex-modal-close, .ex-read-meta, .ex-comment small, .ex-mod-help) { color: var(--v-grey-dark); }
+body.qm-vedic .ex-staff { background: var(--v-paper); border-bottom: 1px solid var(--v-grey-light); }
+body.qm-vedic .ex-staff-label { color: var(--v-ink); font-family: var(--v-font-body); }
+body.qm-vedic .ex-input, body.qm-vedic .ex-modal-card .ex-input { background: var(--v-white); border-color: var(--v-grey-mid); color: var(--v-ink); border-radius: 2px; }
+body.qm-vedic .ex-notice { background: var(--v-white); border-left: 3px solid var(--v-ink); border-radius: 0; }
+/* Form errors and the "done" toast are status signals. */
+body.qm-vedic .ex-form-msg { color: var(--qm-status-error); }
+body.qm-vedic .ex-mod-btn:hover { background: var(--qm-status-error-bg); }
+body.qm-vedic .of-nav-count { background: var(--v-paper); color: var(--v-ink); border: 1px solid var(--v-grey-mid); border-radius: 2px; font-family: var(--v-font-mono); }
+body.qm-vedic .of-nav-item.is-active .of-nav-count { background: var(--v-ink); color: var(--v-paper); border-color: var(--v-paper); }
+/* An item waiting too long is a warning. */
+body.qm-vedic .of-row-age.is-old { color: var(--qm-status-warn); }
+body.qm-vedic :is(.of-ex-place:hover, .of-ex-place:focus-visible) { background: var(--v-grey-light); border-color: var(--v-ink); }
+body.qm-vedic .of-ex-place.is-group .of-ex-place-meta { color: var(--v-grey-dark); }
+body.qm-vedic .of-ex-frame { background: var(--v-paper); border-color: var(--v-ink); border-radius: 3px; }
+
+/* ---- Admin pages (Database viewer, Q-Cards; their rules live in the page's own <style>) ---- */
+body.qm-vedic :is(.dbv-tables a.is-active, .qcv-tab.is-active) { background: var(--v-ink); color: var(--v-paper); border-color: var(--v-ink); font-weight: 400; }
+body.qm-vedic .qcv-tab { border-radius: 2px; font-family: var(--v-font-display); }
+body.qm-vedic .dbv-tables a { border-radius: 2px; }
+body.qm-vedic .qcv-pill { border-radius: 2px; }
+/* "Issued, file missing" is a warning. */
+body.qm-vedic .qcv-pill.issued-no-pdf { background: var(--qm-status-warn-bg); color: var(--qm-status-warn); }
+
+/* ---- Elements: the five tattvas as shapes, not colours ---- */
+/* Prithvi (earth) a square, Jala (water) a crescent, Agni (fire) a triangle, Vayu (air) a ring,
+   Akasha (space) an oval. elements-dashboard.js draws <span class="el-dot dot--NAME">. */
+body.qm-vedic .el-stat-row .el-dot { width: 11px; height: 11px; background: var(--v-ink); border: 0; border-radius: 0; vertical-align: -1px; }
+body.qm-vedic .el-stat-row .el-dot.dot--earth { border-radius: 0; }
+body.qm-vedic .el-stat-row .el-dot.dot--fire { clip-path: polygon(50% 0, 100% 100%, 0 100%); border-radius: 0; }
+body.qm-vedic .el-stat-row .el-dot.dot--air { background: transparent; border: 2px solid var(--v-ink); border-radius: 50%; }
+body.qm-vedic .el-stat-row .el-dot.dot--water { background: transparent; border-radius: 50%; box-shadow: inset 3px -2px 0 0 var(--v-ink); transform: rotate(-30deg); }
+body.qm-vedic .el-stat-row .el-dot.dot--space { border-radius: 50%; transform: scaleX(0.7); }
+body.qm-vedic .el-card--target { border: 3px double var(--v-ink); box-shadow: none; }
+body.qm-vedic :is(.el-card h2, .el-card h3, .lunar-panel h2) { color: var(--v-ink); font-family: var(--v-font-display); font-weight: 400; }
+
+/* Phone header: the actions wrap under the title instead of running off the screen, and the
+   buttons there stay compact (main already overflows here at 375 px). */
+@media (max-width: 640px) {
+  body.qm-vedic .qm-header { flex-wrap: wrap; row-gap: 8px; }
+  body.qm-vedic .qm-header .qm-header-actions { flex-wrap: wrap; justify-content: flex-end; margin-left: auto; }
+  body.qm-vedic .qm-header .qm-btn { min-height: 36px; padding: 4px 12px; font-size: 0.88rem; }
+}
+@media (max-width: 640px) {
+  body.qm-vedic :is(.of-header-actions, .ex-header) .qm-btn { min-height: 34px; padding: 4px 10px; font-size: 0.84rem; border-width: 1px; border-style: solid; }
+}

@@ -227,11 +227,10 @@ body.qm-vedic .qm-btn {
   background: var(--v-paper);
   color: var(--v-ink);
   border: 3px double var(--v-ink);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
 }
+/* Links styled as buttons centre their label. Not set on <button>: pages hide some buttons with
+   their own display rules (.of-back, .qmail-back-btn), which this would override. */
+body.qm-vedic a.qm-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
 body.qm-vedic .qm-btn:hover { background: var(--v-ink); color: var(--v-paper); transform: none; }
 body.qm-vedic .qm-btn-primary,
 body.qm-vedic .qm-btn.qm-btn-primary {

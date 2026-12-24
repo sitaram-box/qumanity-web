@@ -33,8 +33,10 @@
     .dbv-empty { color: var(--qm-text-dim); padding: 20px; }
     @media (max-width: 720px) { .dbv-main { flex-direction: column; } .dbv-tables { flex: none; width: 100%; } }
   </style>
+  {% include "partials/_vedic_head.html" %}
+  {% if theme.enabled() %}<link rel="stylesheet" href="{{ static_versioned('css/vedic_tools.css') }}" />{% endif %}
 </head>
-<body>
+<body class="{{ vedic_body_class() }}">
   <header class="qm-header">
     <a href="{{ logo_href }}" style="display:contents">
       <img class="qm-logo" src="{{ static_versioned('images/q-v4/q-mark-black.svg') }}" alt="Qumanity" />

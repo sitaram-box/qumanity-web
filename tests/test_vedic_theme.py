@@ -81,10 +81,23 @@ for name, sheet in PHASE2.items():
     check(f"{name}: theme head, body class and its page sheet behind the switch",
           '{% include "partials/_vedic_head.html" %}' in page and "{{ vedic_body_class() }}" in page
           and "{% if theme.enabled() %}<link rel=\"stylesheet\" href=\"{{ static_versioned('" + sheet + "') }}\" />{% endif %}" in page)
+print("Phase 3 pages: Q-Mail, Explore, Back Office, Admin, Card, Kundali, Elements")
+PHASE3 = {"qmail.html", "explore.html", "office.html", "admin_database.html", "admin_q_cards.html",
+          "card_resolve.html", "kundali_view.html", "kundali_not_found.html", "elements.html"}
+for name in sorted(PHASE3):
+    page = PAGES[name]
+    check(f"{name}: theme head, body class and vedic_tools.css behind the switch",
+          '{% include "partials/_vedic_head.html" %}' in page and "{{ vedic_body_class() }}" in page
+          and "{% if theme.enabled() %}" in page and "css/vedic_tools.css" in page
+          and page.index('{% include "partials/_vedic_head.html" %}') > page.rfind("</style>"))
+for name in ("explore.html", "office.html"):
+    check(f"{name}: reuses the Dashboard sheet and swaps the header Q only when the switch is on",
+          "css/vedic_dashboard.css" in PAGES[name]
+          and "'images/q-v4/q-mark-black.svg' if theme.enabled() else 'images/logo-qumanity-icon.svg'" in PAGES[name])
 themed = {n for n, page in PAGES.items() if "vedic_body_class" in page}
-check("only the Phase 2 pages and the preview are black-and-white so far",
-      themed == set(PHASE2) | {"vedic_preview.html"})
-for sheet in ("vedic_dashboard.css", "vedic_register.css"):
+check("only the Phase 2 and 3 pages and the preview are black-and-white so far",
+      themed == set(PHASE2) | PHASE3 | {"vedic_preview.html"})
+for sheet in ("vedic_dashboard.css", "vedic_register.css", "vedic_tools.css"):
     page_css = read("static", "css", sheet)
     plain = re.sub(r"/\*.*?\*/", "", page_css, flags=re.S)
     sels = [sel.strip() for sel, _ in re.findall(r"([^{}]+)\{([^{}]*)\}", plain)]
@@ -160,6 +173,10 @@ reg = client.get("/register").get_data(as_text=True)
 check("Register is black-and-white with the Q v4 lockup",
       "css/vedic_register.css" in reg and "qm-cosmic-register qm-vedic" in reg
       and "q-v4/q-mark-black.svg" in reg and "logo-qumanity-lockup-dark.svg" not in reg)
+elements = client.get("/elements").get_data(as_text=True)
+check("Elements is black-and-white", "css/vedic_tools.css" in elements and 'class="qm-vedic"' in elements)
+card = client.get("/card/000000000000").get_data(as_text=True)
+check("Card page is black-and-white and keeps the status class for invalid", "css/vedic_tools.css" in card and "qcr-title invalid" in card)
 os.environ["QM_VEDIC_THEME"] = "0"
 reg_off = client.get("/register").get_data(as_text=True)
 check("with the switch off Register is as before",

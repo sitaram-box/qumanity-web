@@ -15,8 +15,10 @@
     .qcr-row { margin: 6px 0; color: var(--qm-text); }
     .qcr-sub { color: var(--qm-text-dim); font-size: 14px; }
   </style>
+  {% include "partials/_vedic_head.html" %}
+  {% if theme.enabled() %}<link rel="stylesheet" href="{{ static_versioned('css/vedic_tools.css') }}" />{% endif %}
 </head>
-<body>
+<body class="{{ vedic_body_class() }}">
   <header class="qm-header">
     <a href="{{ logo_href }}" style="display:contents">
       <img class="qm-logo" src="{{ static_versioned('images/q-v4/q-mark-black.svg') }}" alt="Qumanity" />

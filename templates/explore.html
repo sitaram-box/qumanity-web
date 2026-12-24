@@ -10,16 +10,18 @@
   <link rel="stylesheet" href="{{ static_versioned('css/explore.css') }}" />
   <link rel="stylesheet" href="{{ static_versioned('css/lang_picker.css') }}" />
   {% include "partials/_q_favicon.html" %}
+  {% include "partials/_vedic_head.html" %}
+  {% if theme.enabled() %}<link rel="stylesheet" href="{{ static_versioned('css/vedic_dashboard.css') }}" /><link rel="stylesheet" href="{{ static_versioned('css/vedic_tools.css') }}" />{% endif %}
 </head>
 <!-- /explore/<Location ID> (2026-12-04, Search plan step 2): any place's Collective Board,
      read-only, with its level chain and statistics. Everything below is filled by explore.js
      from GET /api/explore/<id>; nothing on this page can post, vote or comment as a member.
      Staff tools (Search plan step 5) appear only when /api/explore says this viewer may act. -->
-<body class="qm-cosmic-dashboard ex-body{% if embed %} ex-embed{% endif %}" data-location-id="{{ location_id }}"{% if embed %} data-embed="1"{% endif %}>
+<body class="{{ vedic_body_class() }} qm-cosmic-dashboard ex-body{% if embed %} ex-embed{% endif %}" data-location-id="{{ location_id }}"{% if embed %} data-embed="1"{% endif %}>
   {% if not embed %}
   <header class="ex-header">
     <a href="{{ url_for('dashboard') }}" class="ex-brand" data-i18n-attr="title:explore.page.back_to_dashboard" title="Back to Dashboard">
-      <img src="{{ static_versioned('images/logo-qumanity-icon.svg') }}" alt="" width="32" height="32" />
+      <img src="{{ static_versioned('images/q-v4/q-mark-black.svg' if theme.enabled() else 'images/logo-qumanity-icon.svg') }}" alt="" width="32" height="32" />
       <span data-i18n="explore.page.explore">Explore</span>
     </a>
     <nav class="ex-header-actions">
