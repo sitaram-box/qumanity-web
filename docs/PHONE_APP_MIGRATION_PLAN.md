@@ -429,6 +429,14 @@ text.
   switch to `/api/explore/<id>`.
 - The website dashboard URL is now `/dashboard/<account_id>`. That only matters to the app for
   links opened in a browser.
+- Ages (24 Dec 2026, `minor_core.py`): `GET /api/me` now carries `is_minor`, `adult_from`,
+  `can_vote_qpunch`, `qpunch_vote_from` and `voting_age`. When `is_minor` is true, show the Board
+  read-only (no post, comment or vote buttons) and hide business screens. When `can_vote_qpunch`
+  is false (under 18), hide Q-Punch voting and perception votes; standing as a candidate stays
+  25 to 60 as before. The server refuses these with
+  403 (400 for perception) and `error_code` `minor.*`. Qoin spending needs an approved request (`/api/minor/spend`), and
+  messages to anyone outside the member's family, guardians and council are refused. The website
+  page is `/me/guardians`; the app can link there until it has its own screen.
 
 ---
 

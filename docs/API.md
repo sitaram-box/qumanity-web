@@ -231,6 +231,34 @@ Added 25 October 2026. Stored as a BLOB on `users`, re-encoded server-side on ev
 | GET | `/api/perception/zone/<path:zone_id>` | Public |  | (built by a helper) |
 | POST | `/api/perception/zone/<path:zone_id>/vote` | Member | body: `vote` | (built by a helper) |
 
+### Members under 18: guardians and Qoin spend approvals
+
+Ages come from `users.dob`, computed on every request. Members under 18 can read the Board but
+get 403 from posting, commenting and voting on it, from referrer and supplier sign-up, and from
+message routes to anyone outside their family, guardians and council. Q-Punch voting (election,
+head-approval and people votes, volunteering, perception votes) opens at `minor_core.VOTING_AGE`
+(18, from the 18th birthday). Standing as a candidate stays 25 to 60.
+`GET /api/me` carries `is_minor`, `adult_from` (the 18th birthday), `can_vote_qpunch`,
+`qpunch_vote_from` and `voting_age`. See `minor_core.py`.
+
+A date-of-birth change that moves a member across age 18 or 25 needs two different staff members:
+`POST /api/admin/profile-changes/<id>/decide` answers 202 `{"status": "awaiting_second", "age_check": {...}}`
+on the first approval, and the change is applied once a second staff member has approved it (there,
+or in the Under-18 requests queue as `age_check`). `GET /api/admin/profile-changes/<id>` carries
+`age_change` (`lines`, `direction`) and `age_check`.
+
+| Method | Path | Access | Parameters | Response fields |
+|---|---|---|---|---|
+| GET | `/api/minor/status` | Member |  | `is_minor`, `adult_from`, `guardians`, `spend_requests`, `wards`, `ward_requests`, `open_cases`, `limits` |
+| POST | `/api/minor/guardians` | Member under 18 | body: `public_id` | the guardian link (`id`, `status`, `basis`, `relation`, `needs_council`, `minor`, `guardian`) |
+| POST | `/api/minor/guardians/<id>/respond` | The invited elder | body: `action` (`accept` or `decline`) | the guardian link |
+| POST | `/api/minor/guardians/<id>/end` | The minor, the guardian or a reviewer | | the guardian link, `by` |
+| POST | `/api/minor/spend` | Member under 18 | body: `amount`, `purpose` (`case:<id>`), `note` | the spend request (`id`, `ref` MS-000123, `route`, `status`, `expires_at`) |
+| POST | `/api/minor/spend/<id>/decide` | An active guardian | body: `action` (`approve` or `decline`), `note` | the spend request |
+| POST | `/api/minor/spend/<id>/cancel` | The minor | | the spend request |
+| GET | `/api/office/minor/<guardian\|spend\|age_check>/<id>` | Village heads; a covering Manager where no council sits; Mentor | | the item with ages, relation and council limits |
+| POST | `/api/office/minor/<guardian\|spend\|age_check>/<id>/decide` | Same | body: `action`, `note` | the item; written to the staff audit log |
+
 ### Citizen Reports, announcements and notifications
 
 | Method | Path | Access | Parameters | Response fields |
