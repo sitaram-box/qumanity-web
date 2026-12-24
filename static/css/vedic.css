@@ -257,6 +257,11 @@ body.qm-vedic :is(.qm-btn-danger, .ex-danger) {
 }
 body.qm-vedic :is(.qm-btn-danger, .ex-danger):hover { background: var(--qm-status-error); color: var(--v-white); }
 
+/* Support chat button (support_widget.css, also on the untouched Homepage, so only here): ink disc. */
+body.qm-vedic .qs-fab { background: var(--v-ink); box-shadow: none; border: 2px solid var(--v-paper); outline: 1px solid var(--v-ink); }
+body.qm-vedic .qs-fab:hover { transform: none; box-shadow: none; background: var(--v-grey-dark); }
+body.qm-vedic .qs-fab svg { stroke: var(--v-paper); }
+
 /* Round header buttons (search, language, bell). */
 body.qm-vedic .dq-dot { background: var(--v-paper); border: 1px solid var(--v-ink); color: var(--v-ink); border-radius: 50%; }
 body.qm-vedic .dq-dot:hover,

@@ -8,6 +8,8 @@
   <link rel="stylesheet" href="{{ url_for('static', filename='css/register.css') }}" />
   <link rel="stylesheet" href="{{ static_versioned('css/lang_picker.css') }}" />
   {% include "partials/_q_favicon.html" %}
+  {% include "partials/_vedic_head.html" %}
+  {% if theme.enabled() %}<link rel="stylesheet" href="{{ static_versioned('css/vedic_register.css') }}" />{% endif %}
   <style>
     /* Three-tab shell (2026-11-25) -- scoped to this page only, no new shared stylesheet for
        three buttons. Reuses style.css's existing --qm-* tokens, same as every other page here. */
@@ -22,7 +24,7 @@
     .ri-reveal { font-size: 1.3rem; font-weight: 700; letter-spacing: 0.04em; color: var(--qm-gold-text); }
   </style>
 </head>
-<body>
+<body class="{{ vedic_body_class() }}">
   <header class="qm-header">
     <a href="{{ logo_href }}" style="display:contents">
       <img data-i18n-attr="alt:auth.page.qumanity" class="qm-logo" src="{{ static_versioned('images/q-v4/q-mark-black.svg') }}" alt="Qumanity" />

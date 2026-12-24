@@ -24,8 +24,10 @@
   <link rel="stylesheet" href="{{ url_for('static', filename='css/welcome.css') }}" />
   <link rel="stylesheet" href="{{ url_for('static', filename='css/getting_started.css') }}" />
   {% include "partials/_q_favicon.html" %}
+  {% include "partials/_vedic_head.html" %}
+  {% if theme.enabled() %}<link rel="stylesheet" href="{{ static_versioned('css/vedic_dashboard.css') }}" />{% endif %}
 </head>
-<body class="qm-cosmic-dashboard" data-logo-nav="dashboard-private">
+<body class="qm-cosmic-dashboard {{ vedic_body_class() }}" data-logo-nav="dashboard-private">
   {#- A place's name in the page's language with its English name on hover (owner decision D6,
       localization Step 5): name_local comes from _profile_for(); English pages have none. -#}
   {%- macro place_name(node, fallback="—") -%}

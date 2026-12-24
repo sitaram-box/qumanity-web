@@ -1,0 +1,129 @@
+/* vedic_register.css -- Vedic B/W theme, Phase 2: Registration and the sign-in helpers
+   (Forgot PIN, Recover ID), 2026-12-22. Loaded after vedic.css, only when the theme switch is on.
+   vedic.css already remaps the tokens (--rf-*, --qm-accent-*); this file covers the hard-coded
+   colours in register_flow.css and recover_id.html. Validation colours (--rf-ok, --rf-bad) are
+   status signals and stay in colour through vedic.css. The Homepage loads none of this. */
+
+html:has(> body.qm-vedic) { background: var(--v-paper); }
+
+/* ---- Top bar: paper under a double rule, black Q v4 lockup ---- */
+body.qm-vedic .qm-reg-top { background: var(--v-paper); border-bottom: 3px double var(--v-ink); }
+body.qm-vedic .qm-reg-top-signin { color: var(--v-grey-dark); }
+body.qm-vedic .qm-reg-top-signin a { color: var(--v-ink); text-decoration: underline; font-weight: 400; font-family: var(--v-font-display); }
+body.qm-vedic .qm-reg-brand { text-decoration: none; }
+body.qm-vedic .qm-v-lockup { display: inline-flex; align-items: center; gap: 8px; color: var(--v-ink); line-height: 1; }
+body.qm-vedic .qm-v-lockup img { width: 40px; height: 40px; display: block; }
+body.qm-vedic .qm-v-wordmark { font: 400 1.5rem/1 var(--v-font-display); color: var(--v-ink); }
+body.qm-vedic .qm-v-wordmark small { font-size: 0.55em; color: var(--v-grey-dark); }
+
+/* ---- Stepper: ink bar for this step, grey for the rest, done steps a thin ink bar + check ---- */
+body.qm-vedic .qm-stepper-bar { background: var(--v-grey-light); border-radius: 0; }
+body.qm-vedic .qm-stepper-item.is-active .qm-stepper-bar { background: var(--v-ink); height: 4px; }
+body.qm-vedic .qm-stepper-item.is-done .qm-stepper-bar { background: var(--v-ink); height: 1px; margin: 1.5px 0; }
+body.qm-vedic .qm-stepper-item.is-done .qm-stepper-num::before { color: var(--v-ink); }
+body.qm-vedic .qm-stepper-label b { color: var(--v-grey-dark); font-family: var(--v-font-display); font-weight: 400; }
+body.qm-vedic .qm-stepper-label small { color: var(--v-grey-dark); }
+body.qm-vedic .qm-stepper-item.is-active .qm-stepper-label b,
+body.qm-vedic .qm-stepper-item.is-done .qm-stepper-label b { color: var(--v-ink); font-weight: 400; }
+body.qm-vedic .qm-stepper-item.is-reachable:hover .qm-stepper-label b { color: var(--v-ink); text-decoration: underline; }
+body.qm-vedic .qm-assist-bar { background: var(--v-white); border: 1px solid var(--v-ink); border-radius: 2px; color: var(--v-ink); }
+
+/* ---- Step screens ---- */
+body.qm-vedic :is(#screen-private, #screen-places, #screen-review, #screen-signin) h2.qm-flow-title { font-weight: 400; letter-spacing: 0; color: var(--v-ink); }
+body.qm-vedic .qm-flow-card { background: var(--v-white); border: 3px double var(--v-ink); border-radius: 3px; }
+/* The "please fix these" summary is an error signal: status red on its pale ground. */
+body.qm-vedic .qm-flow-summary { background: var(--qm-status-error-bg); border: 1px solid var(--qm-status-error); color: var(--qm-status-error); border-radius: 2px; }
+body.qm-vedic :is(#screen-private, #screen-places, #screen-signin, #screen-review) .qm-input { background-color: var(--v-white); border-color: var(--v-grey-mid); color: var(--v-ink); border-radius: 2px; }
+body.qm-vedic :is(#screen-private, #screen-places, #screen-signin, #screen-review) .qm-input:hover { border-color: var(--v-ink); }
+body.qm-vedic :is(#screen-private, #screen-places, #screen-signin, #screen-review) .qm-input:focus { border-color: var(--v-ink); box-shadow: 0 0 0 1px var(--v-ink); }
+body.qm-vedic :is(#screen-private, #screen-places, #screen-signin, #screen-review) .qm-input::placeholder { color: var(--v-grey-dark); }
+body.qm-vedic :is(#screen-private, #screen-places, #screen-signin, #screen-review) .qm-f.is-invalid :is(.qm-input, .qm-seg) { border-color: var(--qm-status-error); }
+body.qm-vedic .qm-f-note { background: var(--v-paper); border: 1px solid var(--v-grey-light); border-radius: 2px; color: var(--v-grey-dark); }
+body.qm-vedic .qm-f-note svg { stroke: var(--v-ink); }
+body.qm-vedic :is(.qm-f-iconbtn:hover, .qm-f-iconbtn.is-on) { color: var(--v-ink); background: var(--v-grey-light); }
+body.qm-vedic .qm-seg { border-color: var(--v-grey-mid); border-radius: 2px; }
+body.qm-vedic .qm-seg-btn { background: var(--v-white); color: var(--v-grey-dark); font-family: var(--v-font-body); }
+body.qm-vedic .qm-seg-btn:hover { background: var(--v-grey-light); color: var(--v-ink); }
+body.qm-vedic .qm-seg-btn.is-active { background: var(--v-ink); color: var(--v-paper); box-shadow: none; font-weight: 400; }
+body.qm-vedic .qm-check input { accent-color: var(--v-ink); }
+body.qm-vedic .qm-flow-consent a, body.qm-vedic .qm-flow-link { color: var(--v-ink); text-decoration: underline; }
+/* Continue / Create: an ink button, hover inverts. */
+body.qm-vedic :is(.qm-flow-btn, .qm-rv-create-btn) {
+  background: var(--v-ink); color: var(--v-paper); border: 1px solid var(--v-ink); border-radius: 2px;
+  box-shadow: none; font-family: var(--v-font-display); font-weight: 400;
+}
+body.qm-vedic :is(.qm-flow-btn, .qm-rv-create-btn):hover { filter: none; background: var(--v-paper); color: var(--v-ink); }
+body.qm-vedic :is(.qm-flow-btn, .qm-rv-create-btn):focus-visible { outline: 2px solid var(--v-ink); }
+body.qm-vedic :is(.qm-flow-back, .qm-flow-link) { font-family: var(--v-font-body); }
+body.qm-vedic .qm-flow-back { color: var(--v-grey-dark); }
+body.qm-vedic .qm-flow-back:hover { color: var(--v-ink); }
+
+/* ---- Places: the map and its chrome (greyscale tiles come in the Q-Map phase) ---- */
+body.qm-vedic .qm-map { background: var(--v-white); border: 1px solid var(--v-ink); border-radius: 3px; }
+body.qm-vedic :is(.qm-map-crumb, .qm-map-zoom, .qm-map-legend) { background: var(--v-white); border: 1px solid var(--v-ink); border-radius: 2px; color: var(--v-ink); }
+body.qm-vedic .qm-map-crumb button { color: var(--v-grey-dark); border-radius: 2px; font-family: var(--v-font-body); }
+body.qm-vedic .qm-map-crumb button.is-current { background: var(--v-ink); color: var(--v-paper); font-weight: 400; }
+body.qm-vedic .qm-map-zoom button { color: var(--v-ink); border-color: var(--v-grey-light); }
+body.qm-vedic .qm-map-zoom button:hover { background: var(--v-grey-light); }
+body.qm-vedic .qm-map-tip.leaflet-tooltip { background: var(--v-white); color: var(--v-ink); border-color: var(--v-ink); border-radius: 2px; }
+/* Birth = hollow ink pin, Present = solid ink pin (two shapes, so no colour is needed). */
+body.qm-vedic .qm-map-pin i { border: 2px solid var(--v-ink); box-shadow: none; }
+body.qm-vedic .qm-map-pin-birth i { background: var(--v-white); }
+body.qm-vedic .qm-map-pin-present i { background: var(--v-ink); border-color: var(--v-white); outline: 1px solid var(--v-ink); }
+body.qm-vedic .qm-map-legend i { box-shadow: none; border: 2px solid var(--v-ink); }
+body.qm-vedic .qm-who { background: var(--v-white); border: 1px solid var(--v-grey-mid); border-radius: 3px; }
+body.qm-vedic .qm-who[data-target="birth"] { --who: var(--v-ink); }
+body.qm-vedic .qm-who[data-target="present"] { --who: var(--v-ink); }
+body.qm-vedic .qm-who.is-open { border: 3px double var(--v-ink); box-shadow: none; }
+body.qm-vedic .qm-who-dot { box-shadow: none; }
+body.qm-vedic .qm-who[data-target="birth"] .qm-who-dot { background: var(--v-white); border: 2px solid var(--v-ink); }
+body.qm-vedic .qm-who-text b { color: var(--v-ink); font-family: var(--v-font-display); font-weight: 400; }
+body.qm-vedic .qm-who-text small { color: var(--v-grey-dark); }
+
+/* Search combos, language chips, GPS fold, provisional notes. */
+body.qm-vedic .qm-combo-list { background: var(--v-white); border: 1px solid var(--v-ink); border-radius: 2px; box-shadow: none; }
+body.qm-vedic .qm-combo-list li { color: var(--v-ink); }
+body.qm-vedic :is(.qm-combo-list li.is-active, .qm-combo-list li:hover, .qm-combo-list li.qm-combo-cant.is-active, .qm-combo-list li.qm-combo-cant:hover) { background: var(--v-grey-light); color: var(--v-ink); }
+body.qm-vedic .qm-tongue { background: var(--v-white); border: 1px solid var(--v-grey-mid); border-radius: 3px; }
+body.qm-vedic .qm-chip { background: var(--v-white); color: var(--v-ink); border: 1px solid var(--v-grey-mid); border-radius: 2px; }
+body.qm-vedic .qm-chip:hover { border-color: var(--v-ink); }
+body.qm-vedic .qm-chip.is-on { background: var(--v-ink); color: var(--v-paper); border-color: var(--v-ink); }
+body.qm-vedic .qm-gps-fold { background: var(--v-white); border: 1px solid var(--v-grey-mid); border-radius: 3px; }
+body.qm-vedic .qm-provisional-confirm-msg { color: var(--v-ink); }
+
+/* ---- Review ---- */
+body.qm-vedic .qm-rv-dot.is-birth { background: var(--v-white); box-shadow: inset 0 0 0 2px var(--v-ink); }
+body.qm-vedic .qm-rv-dot.is-present { background: var(--v-ink); }
+body.qm-vedic .qm-rv-badge { color: var(--v-ink) !important; background: var(--v-paper); border: 1px solid var(--v-ink); border-radius: 2px; }
+body.qm-vedic .qm-dup { background: var(--v-white); color: var(--v-ink); border: 3px double var(--v-ink); border-radius: 3px; }
+body.qm-vedic .qm-dup::backdrop { background: rgba(17, 17, 17, 0.55); }
+
+/* Phone: the sticky action bar is paper too. */
+@media (max-width: 640px) {
+  body.qm-vedic .qm-flow-actions { background: var(--v-paper); border-top: 3px double var(--v-ink); }
+}
+
+/* ---- Recover ID tabs (recover_id.html's own <style>) ---- */
+body.qm-vedic .ri-tab-btn { background: var(--v-paper); color: var(--v-grey-dark); border: 1px solid var(--v-grey-mid); border-radius: 2px; font-family: var(--v-font-display); font-weight: 400; }
+body.qm-vedic .ri-tab-btn.is-active { background: var(--v-ink); color: var(--v-paper); border-color: var(--v-ink); }
+body.qm-vedic .ri-reveal { color: var(--v-ink); font-family: var(--v-font-mono); }
+
+/* ---- Date-of-birth wheel (dob_picker.js) and time-of-birth clock: a white leaf with an ink rule ---- */
+body.qm-vedic :is(.qm-dp-backdrop, .qm-tp-backdrop) { background: rgba(17, 17, 17, 0.55); backdrop-filter: none; }
+body.qm-vedic :is(.qm-dp, .qm-tp) { background: var(--v-white); border: 3px double var(--v-ink); border-radius: 3px; box-shadow: none; color: var(--v-ink); }
+body.qm-vedic .qm-dp-heads span { color: var(--v-grey-dark); font-family: var(--v-font-body); letter-spacing: 0; }
+body.qm-vedic .qm-dp-row { color: var(--v-grey-dark); font-family: var(--v-font-body); }
+body.qm-vedic .qm-dp-row.is-center { color: var(--v-ink); font-weight: 600; }
+body.qm-vedic .qm-dp-highlight { border-color: var(--v-ink); }
+body.qm-vedic .qm-dp-col:focus-visible { outline-color: var(--v-ink); }
+body.qm-vedic :is(.qm-tp-colon, .qm-tp-hint) { color: var(--v-grey-dark); }
+body.qm-vedic .qm-tp-seg { background: var(--v-paper); color: var(--v-ink); border-radius: 2px; font-family: var(--v-font-mono); }
+body.qm-vedic .qm-tp-seg.is-active { background: var(--v-ink); border-color: var(--v-ink); color: var(--v-paper); }
+body.qm-vedic .qm-tp-ampm button { color: var(--v-grey-dark); border-color: var(--v-grey-mid); border-radius: 2px; }
+body.qm-vedic .qm-tp-ampm button.is-active { background: var(--v-ink); border-color: var(--v-ink); color: var(--v-paper); }
+body.qm-vedic .qm-tp-face { fill: var(--v-paper); stroke: var(--v-ink); }
+body.qm-vedic :is(.qm-tp-hand) { stroke: var(--v-ink); }
+body.qm-vedic :is(.qm-tp-pivot, .qm-tp-knob) { fill: var(--v-ink); }
+body.qm-vedic .qm-tp-tick { stroke: var(--v-grey-mid); }
+body.qm-vedic .qm-tp-num { fill: var(--v-ink); }
+body.qm-vedic .qm-tp-num.is-sel { fill: var(--v-paper); }

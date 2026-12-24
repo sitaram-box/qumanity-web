@@ -1,1 +1,5 @@
+{%- if theme.enabled() -%}
+<span class="qm-v-lockup"><img src="{{ static_versioned('images/q-v4/q-mark-black.svg') }}" alt="Qumanity" /><span class="qm-v-wordmark" aria-hidden="true">umanity<small>.in</small></span></span>
+{%- else -%}
 <img class="qm-dash-header-logo" src="{{ static_versioned('images/logo-qumanity-lockup-dark.svg') }}" alt="Qumanity" />
+{%- endif %}

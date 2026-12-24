@@ -73,10 +73,32 @@ check(":root declares the three status colours",
 check("no gradients in vedic.css or vedic_motifs.css",
       "gradient(" not in css and "gradient(" not in read("static", "css", "vedic_motifs.css"))
 
+print("Phase 2 pages: Dashboard, Register, Forgot PIN, Recover ID")
+PHASE2 = {"dashboard.html": "css/vedic_dashboard.css", "register.html": "css/vedic_register.css",
+          "forgot_pin.html": "css/vedic_register.css", "recover_id.html": "css/vedic_register.css"}
+for name, sheet in PHASE2.items():
+    page = PAGES[name]
+    check(f"{name}: theme head, body class and its page sheet behind the switch",
+          '{% include "partials/_vedic_head.html" %}' in page and "{{ vedic_body_class() }}" in page
+          and "{% if theme.enabled() %}<link rel=\"stylesheet\" href=\"{{ static_versioned('" + sheet + "') }}\" />{% endif %}" in page)
+themed = {n for n, page in PAGES.items() if "vedic_body_class" in page}
+check("only the Phase 2 pages and the preview are black-and-white so far",
+      themed == set(PHASE2) | {"vedic_preview.html"})
+for sheet in ("vedic_dashboard.css", "vedic_register.css"):
+    page_css = read("static", "css", sheet)
+    plain = re.sub(r"/\*.*?\*/", "", page_css, flags=re.S)
+    sels = [sel.strip() for sel, _ in re.findall(r"([^{}]+)\{([^{}]*)\}", plain)]
+    check(f"{sheet}: every rule is scoped to body.qm-vedic", sels and all("qm-vedic" in sel for sel in sels))
+    check(f"{sheet}: no gradients", "gradient(" not in plain)
+    check(f"{sheet}: never redefines a --qm-status-* token", not re.search(r"--qm-status-[\w-]+\s*:", plain))
+check("the dashboard lockup keeps the old logo when the switch is off",
+      "logo-qumanity-lockup-dark.svg" in read("templates", "partials", "_logo_inline.html")
+      and "{%- if theme.enabled() -%}" in read("templates", "partials", "_logo_inline.html"))
+
 print("Status tokens elsewhere keep their old colour as a fallback")
 bare = []
 for path in glob.glob(os.path.join(ROOT, "static", "css", "*.css")) + glob.glob(os.path.join(ROOT, "templates", "*.html")):
-    if path.endswith(("vedic.css", "vedic_preview.html")):  # these always load vedic.css
+    if os.path.basename(path).startswith("vedic"):  # vedic*.css and the preview always load vedic.css
         continue
     text = open(path, encoding="utf-8").read()
     for m in re.finditer(r"var\(--qm-status-[\w-]+\s*\)", text):
@@ -131,7 +153,44 @@ check("Future renders the Orbital favicon and no theme", "logo-qumanity-icon.svg
 check("About renders the Orbital favicon and no theme", "logo-qumanity-icon.svg" in about and "q-v4/" not in about and "vedic.css" not in about)
 forgot = client.get("/forgot-pin").get_data(as_text=True)
 check("Forgot PIN renders the new favicon and header Q", "q-v4/q-favicon.svg" in forgot and "q-v4/q-mark-black.svg" in forgot)
-check("Forgot PIN is not black-and-white yet (Phase 2)", "vedic.css" not in forgot and "qm-vedic" not in forgot)
+check("Forgot PIN is black-and-white (Phase 2)", "css/vedic.css" in forgot and "css/vedic_register.css" in forgot and 'class="qm-vedic"' in forgot)
+recover = client.get("/recover-id").get_data(as_text=True)
+check("Recover ID is black-and-white (Phase 2)", "css/vedic_register.css" in recover and 'class="qm-vedic"' in recover)
+reg = client.get("/register").get_data(as_text=True)
+check("Register is black-and-white with the Q v4 lockup",
+      "css/vedic_register.css" in reg and "qm-cosmic-register qm-vedic" in reg
+      and "q-v4/q-mark-black.svg" in reg and "logo-qumanity-lockup-dark.svg" not in reg)
+os.environ["QM_VEDIC_THEME"] = "0"
+reg_off = client.get("/register").get_data(as_text=True)
+check("with the switch off Register is as before",
+      "css/vedic" not in reg_off and "qm-vedic" not in reg_off and "logo-qumanity-lockup-dark.svg" in reg_off and "q-v4/q-mark-black.svg" not in reg_off)
+os.environ.pop("QM_VEDIC_THEME")
+
+# A real member for the Dashboard (registration checks the village exists).
+_c = appmod.get_db()
+_c.execute("INSERT OR REPLACE INTO india_villages (id, tehsil_id, name) VALUES ('CS.DL.3.4.1A', 'CS.DL.3.4', 'Rohini Sector 24')")
+_c.commit()
+_c.close()
+_loc = {"continent": {"id": "O_AS", "code": "AS", "name": "Asia"}, "country": {"id": "O_AS_IND", "code": "IND", "name": "India"},
+        "zone": {"id": "IND/CS", "name": "Central State"}, "state": {"id": "CS.DL", "name": "Delhi"},
+        "district": {"id": "CS.DL.3", "name": "North West Delhi"}, "tehsil": {"id": "CS.DL.3.4", "name": "Bawana"},
+        "village": {"id": "CS.DL.3.4.1A", "name": "Rohini Sector 24"}}
+_reg = appmod.app.test_client().post("/api/auth/register", json={
+    "name": "Theme Tester", "gender": "female", "dob": "1990-06-15", "tob": "06:00", "language": "English",
+    "email": "", "phone": "", "pin": "12345", "assisted": False, "present_location": _loc,
+    "birth_location": {k: _loc[k] for k in ("continent", "country", "zone", "state")}})
+check("test member registered", _reg.status_code == 201)
+member = appmod.app.test_client()
+member.post("/login", json={"private_id": _reg.get_json()["private_code"], "pin": "12345"})
+dash = member.get("/dashboard", follow_redirects=True).get_data(as_text=True)
+check("Dashboard is black-and-white with the Q v4 lockup",
+      "css/vedic_dashboard.css" in dash and "qm-cosmic-dashboard qm-vedic" in dash
+      and "qm-v-lockup" in dash and "logo-qumanity-lockup-dark.svg" not in dash)
+os.environ["QM_VEDIC_THEME"] = "0"
+dash_off = member.get("/dashboard", follow_redirects=True).get_data(as_text=True)
+check("with the switch off the Dashboard is as before",
+      "css/vedic" not in dash_off and "qm-vedic" not in dash_off and "logo-qumanity-lockup-dark.svg" in dash_off)
+os.environ.pop("QM_VEDIC_THEME")
 
 with client.session_transaction() as s:
     s["user_id"] = 1

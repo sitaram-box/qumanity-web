@@ -1,0 +1,185 @@
+/* vedic_dashboard.css -- Vedic B/W theme, Phase 2: the Dashboard (2026-12-22).
+   Loaded only by templates/dashboard.html, after vedic.css, and only when the theme switch is on.
+   vedic.css already remaps the shared tokens; this file covers the Dashboard's own hard-coded
+   colours (dashboard.css, cosmic.css, getting_started.css, welcome.css). Every rule is scoped to
+   body.qm-vedic, so the switch turns all of it off. Status colours are not touched here. */
+
+/* ---- Header: the black Q v4 mark + wordmark (partials/_logo_inline.html) ---- */
+body.qm-vedic .qm-v-lockup { display: inline-flex; align-items: center; gap: 10px; color: var(--v-ink); }
+body.qm-vedic .qm-v-lockup img { width: 56px; height: 56px; display: block; }
+body.qm-vedic .qm-v-wordmark { font: 400 1.9rem/1 var(--v-font-display); color: var(--v-ink); letter-spacing: 0; }
+body.qm-vedic .qm-v-wordmark small { font-size: 0.55em; color: var(--v-grey-dark); }
+@media (max-width: 640px) {
+  body.qm-vedic .qm-v-lockup img { width: 40px; height: 40px; }
+  body.qm-vedic .qm-v-wordmark { font-size: 1.4rem; }
+}
+
+/* The date/time pill: paper with an ink rule, ink text. */
+body.qm-vedic .qm-timebox-box { background: var(--v-paper); color: var(--v-ink); border: 1px solid var(--v-ink); border-radius: 2px; }
+body.qm-vedic .qm-timebox-box:hover { background: var(--v-ink); color: var(--v-paper); }
+body.qm-vedic .qm-timebox-box * { color: inherit; }
+
+/* ---- Bottom navigation: paper bar under a double rule; the active place is inked ---- */
+body.qm-vedic .qm-bottom-nav { background: var(--v-paper); border-top: 3px double var(--v-ink); box-shadow: none; }
+body.qm-vedic .qm-bottom-nav-btn { color: var(--v-grey-dark); font-family: var(--v-font-display); }
+body.qm-vedic .qm-bottom-nav-btn:hover { background: var(--v-grey-light); color: var(--v-ink); }
+body.qm-vedic .qm-bottom-nav-btn.is-active { background: var(--v-ink); color: var(--v-paper); }
+body.qm-vedic .qm-bottom-nav-btn span { filter: grayscale(1); }
+
+/* ---- Tab bands (Global/Public location tabs, Personal tabs, board heads) ---- */
+body.qm-vedic :is(.qm-dash-tabs, .qm-location-tabs-row) {
+  background: var(--v-paper); border: 1px solid var(--v-ink); border-radius: 2px; box-shadow: none;
+}
+body.qm-vedic .qm-ptab { color: var(--v-grey-dark); border-radius: 2px; font-family: var(--v-font-display); }
+body.qm-vedic .qm-ptab:hover:not(.is-active) { color: var(--v-ink); background: var(--v-grey-light); }
+body.qm-vedic .qm-ptab.is-active { background: var(--v-ink); color: var(--v-paper); box-shadow: none; }
+body.qm-vedic .qm-location-tabs-row .qm-panel-tab { border-color: transparent; box-shadow: none; }
+body.qm-vedic .qm-location-tabs-row .qm-panel-tab.is-active { background: var(--v-ink); color: var(--v-paper); }
+
+body.qm-vedic .bd-head { background: var(--v-paper); border-bottom: 3px double var(--v-ink); color: var(--v-ink); }
+body.qm-vedic .bd-head :is(h2, h3, .bd-title) { color: var(--v-ink); }
+body.qm-vedic :is(.bd-groups, .bd-stats, .bd-qp, .sg-btn, #private-code-btn, #account-history-btn) {
+  background: var(--v-paper); color: var(--v-ink); border: 1px solid var(--v-ink); border-radius: 2px;
+  font-family: var(--v-font-display); font-weight: 400;
+}
+body.qm-vedic :is(.bd-groups, .bd-stats, .bd-qp, .sg-btn, #private-code-btn, #account-history-btn):hover {
+  background: var(--v-ink); color: var(--v-paper); border-color: var(--v-ink);
+}
+body.qm-vedic .bd-sec { background: var(--v-paper); color: var(--v-grey-dark); border-color: var(--v-grey-light); }
+body.qm-vedic .bd-compose-bar { border-color: var(--v-grey-light); }
+
+/* Section titles in the stats column: grey small caps, not saffron. */
+body.qm-vedic .qm-stats-section-title { color: var(--v-grey-dark); }
+/* The stats pull-tab on the right edge. */
+body.qm-vedic .qm-stats-ribbon { background: var(--v-ink); color: var(--v-paper); box-shadow: none; border-radius: 2px 0 0 2px; }
+body.qm-vedic .qm-stats-ribbon:hover { filter: none; background: var(--v-grey-dark); }
+/* The little "?" help badges. */
+body.qm-vedic .qm-help-icon { background: var(--v-ink); color: var(--v-paper); box-shadow: none; }
+
+/* ---- Private tab: profile card, chips, avatar ---- */
+body.qm-vedic .pv-hero { background: var(--v-white); border: 3px double var(--v-ink); border-radius: 3px; }
+body.qm-vedic .pv-avatar { background-color: var(--v-grey-light); background-image: none; color: var(--v-ink); font-family: var(--v-font-display); }
+/* A real photo is set inline (dashboard.js), which beats this rule: photos stay in colour. */
+body.qm-vedic .pv-chip { color: var(--v-ink); background: var(--v-paper); border-color: var(--v-grey-mid); border-radius: 2px; }
+body.qm-vedic :is(.pv-chip-zodiac, .pv-chip-lang) { color: var(--v-ink); border-color: var(--v-grey-mid); }
+body.qm-vedic .qm-intro-card { background: var(--v-white); border: 1px solid var(--v-grey-mid); border-radius: 3px; }
+
+/* ---- Getting started checklist ---- */
+body.qm-vedic #gs-card { border-color: var(--v-ink); box-shadow: none; }
+body.qm-vedic .gs-bar { background: var(--v-grey-light); border-radius: 0; }
+body.qm-vedic .gs-bar i { background: var(--v-ink); border-radius: 0; }
+body.qm-vedic .gs-coin { background: var(--v-paper); color: var(--v-ink); border: 3px double var(--v-ink); box-shadow: none; font-family: var(--v-font-display); }
+body.qm-vedic .gs-list li + li { border-top-color: var(--v-grey-light); }
+body.qm-vedic .gs-task:hover:not(:disabled) .gs-label { color: var(--v-ink); text-decoration: underline; }
+body.qm-vedic .gs-check { border-color: var(--v-grey-mid); }
+body.qm-vedic .is-done .gs-check { border-color: var(--v-ink); background: var(--v-ink); color: var(--v-paper); }
+/* Timeline tags: one grey label; the words already say which timeline. */
+body.qm-vedic :is(.gs-tag-private, .gs-tag-personal, .gs-tag-public, .gs-tag-global) {
+  background: var(--v-paper); color: var(--v-grey-dark); border: 1px solid var(--v-grey-mid); border-radius: 2px;
+}
+
+/* ---- First-day welcome (welcome.js): a paper leaf with a mandala watermark, no night sky ---- */
+body.qm-vedic #qm-welcome {
+  --wel-ink: var(--v-ink); --wel-muted: var(--v-grey-dark); --wel-gold: var(--v-ink); --wel-saffron: var(--v-ink);
+  background: var(--v-paper); color: var(--v-ink); font-family: var(--v-font-body);
+}
+body.qm-vedic .qm-wel-sky {
+  inset: 0; opacity: 0.07; animation: none;
+  background: none; background-color: var(--v-ink);
+  -webkit-mask: url("../images/vedic/m7-mandala.svg") center / min(90vmin, 720px) no-repeat;
+          mask: url("../images/vedic/m7-mandala.svg") center / min(90vmin, 720px) no-repeat;
+}
+body.qm-vedic .qm-wel-horizon { display: none; }
+body.qm-vedic .qm-wel-title { font-family: var(--v-font-display); font-weight: 400; letter-spacing: 0; color: var(--v-ink); }
+body.qm-vedic .qm-wel-btn {
+  background: var(--v-ink); color: var(--v-paper); border: 1px solid var(--v-ink); border-radius: 2px;
+  box-shadow: none; font: 400 1.05rem var(--v-font-display);
+}
+body.qm-vedic .qm-wel-btn:hover { filter: none; background: var(--v-paper); color: var(--v-ink); }
+body.qm-vedic .qm-wel-btn:focus-visible { outline-color: var(--v-ink); }
+body.qm-vedic .qm-wel-coin {
+  background: var(--v-white); color: var(--v-ink); border: 3px double var(--v-ink); box-shadow: none; animation: none;
+}
+body.qm-vedic .qm-wel-coin::before {
+  inset: -22px; filter: none; z-index: -1; animation: none;
+  background: var(--v-ink); opacity: 0.18;
+  -webkit-mask: url("../images/vedic/m1-rosette.svg") center / contain no-repeat;
+          mask: url("../images/vedic/m1-rosette.svg") center / contain no-repeat;
+}
+body.qm-vedic :is(.qm-wel-coin-n, .qm-wel-idnum) { font-family: var(--v-font-display); font-weight: 400; }
+body.qm-vedic .qm-wel-idcard { background: var(--v-white); border: 3px double var(--v-ink); border-radius: 3px; box-shadow: none; }
+body.qm-vedic .qm-wel-idnum { font-family: var(--v-font-mono); color: var(--v-ink); }
+body.qm-vedic .qm-wel-link { color: var(--v-ink); text-decoration: underline; font-family: var(--v-font-body); }
+body.qm-vedic :is(.qm-wel-pin input, .qm-wel-last3) { background: var(--v-white); color: var(--v-ink); border: 1px solid var(--v-grey-mid); border-radius: 2px; }
+body.qm-vedic .qm-wel-last3 { font-family: var(--v-font-mono); }
+body.qm-vedic .qm-wel-last3:focus { border-color: var(--v-ink); box-shadow: none; }
+/* Keep-your-key warning: a status signal (warn), so it keeps the warn colour. */
+body.qm-vedic .qm-wel-warn { background: var(--qm-status-warn-bg); border: 1px solid var(--qm-status-warn); color: var(--v-ink); border-radius: 2px; }
+body.qm-vedic .qm-wel-dots i { background: var(--v-grey-light); border-radius: 0; }
+body.qm-vedic .qm-wel-dots i.is-on { background: var(--v-ink); }
+
+/* Emoji pictograms keep their shape but lose their colour on the chrome (not in posts or chat). */
+body.qm-vedic :is(.qm-dash-tab, .qm-panel-title, .pv-card-title, .qm-ptab, .qm-panel-tab) .qm-emoji { filter: grayscale(1); }
+
+@media (prefers-reduced-motion: reduce) {
+  body.qm-vedic .qm-wel-scene.is-in > * { animation: none; }
+}
+
+/* Corners: 3 px everywhere on the Dashboard's cards. */
+body.qm-vedic :is(.gs-card, .pv-card, .qm-panel, .bd, .qm-stats-col > *) { border-radius: 3px; }
+
+/* Phone header: the actions take their own row under the logo instead of running off the screen
+   (on main the row already overflows by ~78 px at 375 px wide). Buttons there stay compact. */
+@media (max-width: 640px) {
+  body.qm-vedic .qm-header { flex-wrap: wrap; row-gap: 8px; }
+  body.qm-vedic .qm-header .qm-header-actions { width: 100%; align-items: stretch; }
+  body.qm-vedic .qm-header .qm-header-actions-top { flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
+  body.qm-vedic .qm-header .qm-header-actions-bottom { align-self: flex-end; }
+  body.qm-vedic .qm-header .qm-btn { min-height: 36px; padding: 4px 12px; font-size: 0.88rem; }
+}
+
+/* ---- Board / chat feed (the .bd component: boards, Family Tree chat, group chats) ---- */
+body.qm-vedic :is(.bd-feed, .bd-foot) { background: var(--v-paper); }
+body.qm-vedic .bd-headtext :is(b, small, span) { color: var(--v-ink); }
+body.qm-vedic .bd-sub, body.qm-vedic .bd-sub * { color: var(--v-grey-dark); }
+body.qm-vedic .bd-empty-prompt { background: var(--v-white); border-color: var(--v-grey-mid); color: var(--v-grey-dark); }
+body.qm-vedic :is(.bd-post, .bd-msg) { background: var(--v-white); border-color: var(--v-grey-light); color: var(--v-ink); border-radius: 2px; }
+/* My own posts: a left rule instead of a saffron wash. */
+body.qm-vedic :is(.bd-post, .bd-msg).is-mine { background: var(--v-white); border-color: var(--v-grey-light); box-shadow: inset 3px 0 0 var(--v-ink); }
+body.qm-vedic .bd-toggle { background: var(--v-paper); color: var(--v-ink); border-color: var(--v-ink); border-radius: 2px; }
+body.qm-vedic .bd-toggle:hover { background: var(--v-ink); color: var(--v-paper); }
+body.qm-vedic .bd-meta, body.qm-vedic .bd-meta-timeline { color: var(--v-grey-dark); }
+
+/* Family Tree: the viewer's own node gets a double rule instead of a gold glow. */
+body.qm-vedic :is(.ft-single-rect.is-viewer, .ft-unit-rect.is-self) { filter: none; }
+body.qm-vedic .ft-svg-wrap { background: var(--v-white); border: 1px solid var(--v-grey-light); border-radius: 3px; }
+
+/* Dialogs (time box, groups, chats, reports): pothi leaf, no glow. */
+body.qm-vedic .dq-modal-box { background: var(--v-white); color: var(--v-ink); border: 3px double var(--v-ink); border-radius: 3px; box-shadow: none; }
+body.qm-vedic .dq-modal-box h3 { color: var(--v-ink); font-family: var(--v-font-display); font-weight: 400; }
+body.qm-vedic .dq-modal { background: rgba(17, 17, 17, 0.55); backdrop-filter: none; }
+body.qm-vedic .qm-dash-tab.is-active { text-shadow: none; }
+
+/* Post previews: white leaf; my own sits on the right with an ink rule (no green wash). */
+body.qm-vedic .bd-preview { background: var(--v-white); border: 1px solid var(--v-grey-light); border-radius: 2px; }
+body.qm-vedic .bd-preview:hover { border-color: var(--v-ink); box-shadow: none; }
+body.qm-vedic .bd-preview.is-mine { background: var(--v-white); border-color: var(--v-grey-light); box-shadow: inset -3px 0 0 var(--v-ink); }
+body.qm-vedic .bd-preview-who b { color: var(--v-ink); }
+body.qm-vedic .bd-preview-pid { color: var(--v-grey-dark); font-family: var(--v-font-mono); }
+/* Service Request (ask the Agent): an ink button. */
+body.qm-vedic .bd-contact-agent { background: var(--v-ink); color: var(--v-paper); border: 1px solid var(--v-ink); border-radius: 2px; font: 400 0.82rem var(--v-font-display); }
+body.qm-vedic .bd-contact-agent:hover { background: var(--v-paper); color: var(--v-ink); }
+/* Initials avatars (no photo): avatar.js paints a per-name colour inline, so !important is the
+   only way to grey them. Real photos are <img> elements and keep their colour. */
+body.qm-vedic .qm-avatar-fallback { background: var(--v-grey-light) !important; color: var(--v-ink); font-family: var(--v-font-display); }
+@media (max-width: 640px) {
+  body.qm-vedic .bd-head { flex-wrap: wrap; row-gap: 6px; }
+  body.qm-vedic .bd-head > .bd-headtext { order: -1; flex: 1 0 100%; text-align: center; }
+}
+
+/* Type: Dashboard components that name Inter or Arial directly take the theme's serif instead
+   (body font, set per language in vedic.css); IDs take the mono. */
+body.qm-vedic :is(.gs-skip, .gs-go, .gs-label, .gs-tag, .qm-timebox-box, .qm-timebox-box *, .qm-dash-brand-copy-icon,
+  .qm-help-icon, .bd-toggle, .bd-sec, .bd-compose-open, .bd-compose-open *, .qm-explorer-label, .qm-explorer-toggle,
+  .qm-stats-ribbon, .dr-close, .pv-avatar-upload-btn, .bd-headtext small, .bd-headtext span) { font-family: var(--v-font-body); }
+body.qm-vedic .qm-explorer-node-id { font-family: var(--v-font-mono); }

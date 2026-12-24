@@ -19,13 +19,15 @@
        after cosmic.css; every rule is scoped to body.qm-cosmic-register or the step screens. -->
   <link rel="stylesheet" href="{{ url_for('static', filename='css/register_flow.css') }}" />
   {% include "partials/_q_favicon.html" %}
+  {% include "partials/_vedic_head.html" %}
+  {% if theme.enabled() %}<link rel="stylesheet" href="{{ static_versioned('css/vedic_register.css') }}" />{% endif %}
 </head>
-<body class="qm-cosmic-register" data-logo-nav="confirm-exit" data-allow-provisional-locations="{{ 'true' if allow_provisional_locations else 'false' }}">
+<body class="qm-cosmic-register {{ vedic_body_class() }}" data-logo-nav="confirm-exit" data-allow-provisional-locations="{{ 'true' if allow_provisional_locations else 'false' }}">
   <!-- Registration redesign, commit 1 (2026-12-02): dark top bar with the lockup logo and a
        "Sign in" link -- the old light header, page title and slogan are gone. The logo keeps
        logo_nav.js's "Leave registration?" confirmation via data-logo-nav on <body>. -->
   <header class="qm-reg-top">
-    <a class="qm-reg-brand" href="{{ logo_href }}"><img data-i18n-attr="alt:register.page.qumanity" class="qm-logo" src="{{ static_versioned('images/logo-qumanity-lockup-dark.svg') }}" alt="Qumanity" /></a>
+    <a class="qm-reg-brand" href="{{ logo_href }}">{% if theme.enabled() %}<span class="qm-v-lockup"><img data-i18n-attr="alt:register.page.qumanity" src="{{ static_versioned('images/q-v4/q-mark-black.svg') }}" alt="Qumanity" /><span class="qm-v-wordmark" aria-hidden="true">umanity<small>.in</small></span></span>{% else %}<img data-i18n-attr="alt:register.page.qumanity" class="qm-logo" src="{{ static_versioned('images/logo-qumanity-lockup-dark.svg') }}" alt="Qumanity" />{% endif %}</a>
     <p class="qm-reg-top-signin"><span data-i18n="reg_already_member">Already a member?</span> <a href="{{ url_for('index') }}#hm-signin-slot" data-i18n="login">Sign in</a></p>
   </header>
 
