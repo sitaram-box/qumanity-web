@@ -1,5 +1,7 @@
 /* "Your data and safety" (/me/data), launch items P0-2 and P0-3 (2026-12-24).
  * Blocked members: GET /api/safety/blocks, POST /api/safety/unblock {user_id}.
+ * Download: a plain link to GET /api/me/export.
+ * Delete: GET/POST /api/me/delete-request {pin, reason}, POST /api/me/delete-request/cancel.
  */
 (function () {
   "use strict";
@@ -41,6 +43,37 @@
     }).catch(function (e) { list.innerHTML = ""; list.appendChild(el("li", "md-err", e.message)); });
   }
 
+  // ---- account deletion request ----
+  function showDelete(req) {
+    $("md-delete-form").hidden = !!req;
+    $("md-delete-pending").hidden = !req;
+    if (req) $("md-delete-meta").textContent = T("mydata.delete_meta", "Reference {ref}, sent {date}. It will be done by {due}.",
+      { ref: req.ref, date: String(req.created_at).slice(0, 10), due: String(req.due_at).slice(0, 10) });
+  }
+  function deleteError(msg) { var e = $("md-delete-err"); e.textContent = msg || ""; e.hidden = !msg; }
+  function loadDelete() {
+    if (!$("md-delete")) return;
+    api("/api/me/delete-request").then(function (d) { showDelete(d.request); }).catch(function (e) { deleteError(e.message); });
+  }
+  var delBtn = $("md-delete-btn");
+  if (delBtn) delBtn.addEventListener("click", function () {
+    deleteError("");
+    var pin = $("md-delete-pin").value.trim();
+    if (!pin) { deleteError(T("mydata.delete_need_pin", "Enter your PIN to confirm.")); return; }
+    if (!window.confirm(T("mydata.delete_confirm", "Ask a Mentor to erase your account? You can cancel until they do it."))) return;
+    delBtn.disabled = true;
+    api("/api/me/delete-request", { pin: pin, reason: $("md-delete-reason").value.trim() })
+      .then(function (d) { delBtn.disabled = false; $("md-delete-pin").value = ""; showDelete(d.request); })
+      .catch(function (e) { delBtn.disabled = false; deleteError(e.message); });
+  });
+  var cancelBtn = $("md-delete-cancel");
+  if (cancelBtn) cancelBtn.addEventListener("click", function () {
+    cancelBtn.disabled = true;
+    api("/api/me/delete-request/cancel", {}).then(function () { cancelBtn.disabled = false; showDelete(null); })
+      .catch(function (e) { cancelBtn.disabled = false; deleteError(e.message); });
+  });
+
   loadBlocks();
-  window.addEventListener("qm-lang", loadBlocks);
+  loadDelete();
+  window.addEventListener("qm-lang", function () { loadBlocks(); loadDelete(); });
 })();

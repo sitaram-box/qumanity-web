@@ -42,6 +42,8 @@
   "chat.qmail.close_title": "बंद करें (कुछ लिखा हो तो ड्राफ़्ट में सहेजा जाएगा)",
   "chat.qmail.compose": "नया संदेश लिखें",
   "chat.qmail.council": "परिषद",
+  "chat.qmail.delete": "हटाएँ",
+  "chat.qmail.delete_confirm": "यह संदेश अपने Q-Mail से हटाएँ? इसे वापस नहीं लाया जा सकता।",
   "chat.qmail.drafts": "ड्राफ़्ट",
   "chat.qmail.edit_draft": "ड्राफ़्ट बदलें",
   "chat.qmail.empty": "यहाँ अभी कुछ नहीं है।",

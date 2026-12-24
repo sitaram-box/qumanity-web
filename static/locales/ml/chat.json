@@ -42,6 +42,8 @@
   "chat.qmail.close_title": "അടയ്ക്കുക (ശൂന്യമല്ലെങ്കിൽ ഡ്രാഫ്റ്റായി സേവ് ചെയ്യും)",
   "chat.qmail.compose": "എഴുതുക",
   "chat.qmail.council": "സമിതി",
+  "chat.qmail.delete": "Delete",
+  "chat.qmail.delete_confirm": "Delete this message from your Q-Mail? You can't get it back.",
   "chat.qmail.drafts": "ഡ്രാഫ്റ്റുകൾ",
   "chat.qmail.edit_draft": "ഡ്രാഫ്റ്റ് തിരുത്തുക",
   "chat.qmail.empty": "ഇവിടെ ഇതുവരെ ഒന്നുമില്ല.",

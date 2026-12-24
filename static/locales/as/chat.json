@@ -42,6 +42,8 @@
   "chat.qmail.close_title": "বন্ধ কৰক (খালী নহ'লে খচৰা হিচাপে ৰখা হ'ব)",
   "chat.qmail.compose": "লিখক",
   "chat.qmail.council": "পৰিষদ",
+  "chat.qmail.delete": "Delete",
+  "chat.qmail.delete_confirm": "Delete this message from your Q-Mail? You can't get it back.",
   "chat.qmail.drafts": "খচৰা",
   "chat.qmail.edit_draft": "খচৰা সম্পাদনা",
   "chat.qmail.empty": "ইয়াত এতিয়ালৈকে একো নাই।",

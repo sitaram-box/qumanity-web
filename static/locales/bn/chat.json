@@ -42,6 +42,8 @@
   "chat.qmail.close_title": "বন্ধ করুন (খালি না হলে খসড়া হিসেবে রাখা হবে)",
   "chat.qmail.compose": "লিখুন",
   "chat.qmail.council": "পরিষদ",
+  "chat.qmail.delete": "Delete",
+  "chat.qmail.delete_confirm": "Delete this message from your Q-Mail? You can't get it back.",
   "chat.qmail.drafts": "খসড়া",
   "chat.qmail.edit_draft": "খসড়া সম্পাদনা",
   "chat.qmail.empty": "এখানে এখনও কিছু নেই।",

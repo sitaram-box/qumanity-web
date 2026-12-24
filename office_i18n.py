@@ -18,7 +18,7 @@ KEYS = {
     "office.queue.case_unassigned": "Unassigned", "office.queue.case_escalated": "Escalated",
     "office.queue.case_mine": "My cases", "office.queue.case_unclaimed": "Unclaimed here",
     "office.queue.compass": "Compass", "office.queue.case_history": "History",
-    "office.queue.abuse": "Abuse reports",
+    "office.queue.abuse": "Abuse reports", "office.queue.deletion": "Account deletion",
     "office.tool.explorer": "Location Explorer", "office.tool.agents": "Agents",
     "office.tool.staff": "Staff and roles", "office.tool.audit": "Audit log",
     "office.tool.q_cards": "Q-Cards", "office.tool.database": "Database",
@@ -47,6 +47,7 @@ KEYS = {
     "office.row.anonymous": "Anonymous Citizen",
     "office.row.no_subject": "(no subject)",
     "office.row.abuse": "{category}: {kind}",
+    "office.row.deletion": "Erase my account",
     # Abuse reports (P0-2): office.js builds these from the report's category and kind.
     "office.abuse.cat.harassment": "Harassment or bullying", "office.abuse.cat.spam": "Spam",
     "office.abuse.cat.fake_account": "Fake account",

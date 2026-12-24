@@ -71,6 +71,7 @@ import q_card_blank
 import q_card_core
 import reports_core
 import safety_core
+import data_rights_core
 import search_core
 import explore_core
 import qplay_core
@@ -2593,7 +2594,7 @@ def api_qmail_inbox():
                FROM qmail_messages m
                JOIN users u ON u.id = m.from_user_id
                LEFT JOIN qmail_addresses qa ON qa.user_id = m.from_user_id AND qa.is_current = 1
-               WHERE m.to_user_id = ? ORDER BY m.created_at DESC""",
+               WHERE m.to_user_id = ? AND m.deleted_by_recipient_at IS NULL ORDER BY m.created_at DESC""",
             (session["user_id"],),
         ).fetchall()
         messages = []
@@ -2640,6 +2641,20 @@ def api_qmail_mark_read(message_id):
     finally:
         conn.close()
     return jsonify({"status": "ok"})
+
+
+@app.route("/api/qmail/messages/<int:message_id>/delete", methods=["POST"])
+@login_required
+@_board_error
+def api_qmail_delete(message_id):
+    """Deletes the member's own copy of a Q-Mail (P0-3, 2026-12-24). It leaves their folder now;
+    once both copies are gone the message is purged after 90 days (data_rights_core)."""
+    conn = get_db()
+    try:
+        folder = data_rights_core.delete_qmail(conn, session["user_id"], message_id)
+    finally:
+        conn.close()
+    return jsonify({"status": "deleted", "folder": folder})
 
 
 @app.route("/api/qmail/attachments/<int:attachment_id>")
@@ -2770,7 +2785,7 @@ def api_qmail_sent():
                FROM qmail_messages m
                JOIN users u ON u.id = m.to_user_id
                LEFT JOIN qmail_addresses qa ON qa.user_id = m.to_user_id AND qa.is_current = 1
-               WHERE m.from_user_id = ? AND m.message_type = 'member'""",
+               WHERE m.from_user_id = ? AND m.message_type = 'member' AND m.deleted_by_sender_at IS NULL""",
             (session["user_id"],),
         ).fetchall()
         # message_type = 'member' excludes a system-generated family_recovery_request row: that
@@ -6433,6 +6448,115 @@ def _report_can_see_post(conn, user_id):
 def my_data_page():
     """Your data and safety (P0-2/P0-3): blocked members, and (P0-3) download or delete your data."""
     return render_template("my_data.html")
+
+
+@app.route("/api/me/export")
+@login_required
+def api_me_export():
+    """Download my data (P0-3): everything stored against the member's own account, as JSON."""
+    conn = get_db()
+    try:
+        bundle = data_rights_core.export_bundle(conn, session["user_id"])
+    finally:
+        conn.close()
+    body = json.dumps(bundle, ensure_ascii=False, indent=2, default=str)
+    name = f"qumanity-my-data-{dt.date.today().isoformat()}.json"
+    return Response(body, mimetype="application/json",
+                    headers={"Content-Disposition": f'attachment; filename="{name}"', "Cache-Control": "no-store"})
+
+
+def _deletion_public(req):
+    if not req:
+        return None
+    return {"ref": req["ref"], "status": req["status"], "created_at": req["created_at"], "due_at": req["due_at"],
+            "reason": req["reason"]}
+
+
+@app.route("/api/me/delete-request", methods=["GET", "POST"])
+@login_required
+def api_me_delete_request():
+    """Ask for the account to be erased (P0-3). POST {pin, reason?}: the PIN is checked like
+    sign-in (same 5-tries lock). A Mentor then erases it from the Back Office."""
+    conn = get_db()
+    try:
+        if request.method == "GET":
+            return jsonify({"request": _deletion_public(data_rights_core.pending_request(conn, session["user_id"]))})
+        data = request.get_json(silent=True) or {}
+        pin = str(data.get("pin") or "").strip()
+        user = conn.execute("SELECT id, pin_hash, pin_fails, pin_locked_until FROM users WHERE id = ? AND is_removed = 0",
+                            (session["user_id"],)).fetchone()
+        if not PIN_RE.fullmatch(pin):
+            return jsonify({"error": "Enter your 5-character PIN to confirm"}), 400
+        ok, error = verify_user_pin_and_login(conn, user, pin)
+        if not ok:
+            body, status_code = error
+            return jsonify(body), status_code
+        try:
+            req = data_rights_core.request_erasure(conn, session["user_id"], data.get("reason"))
+        except ValueError as e:
+            return jsonify({"error": str(e)}), 400
+    finally:
+        conn.close()
+    return jsonify({"request": _deletion_public(req)}), 201
+
+
+@app.route("/api/me/delete-request/cancel", methods=["POST"])
+@login_required
+def api_me_delete_request_cancel():
+    conn = get_db()
+    try:
+        cancelled = data_rights_core.cancel_request(conn, session["user_id"])
+    finally:
+        conn.close()
+    if not cancelled:
+        return jsonify({"error": "You have no deletion request waiting"}), 404
+    return jsonify({"status": "cancelled"})
+
+
+@app.route("/api/office/deletion/<int:request_id>")
+@login_required
+@_board_error
+def api_office_deletion(request_id):
+    conn = get_db()
+    try:
+        _mentor_viewer(conn)
+        req = data_rights_core.get_request(conn, request_id)
+        if not req:
+            return jsonify({"error": "Request not found"}), 404
+        warnings = data_rights_core.erase_warnings(conn, req["user_id"]) if req["status"] == "pending" else []
+    finally:
+        conn.close()
+    req.pop("present_location_json", None)
+    return jsonify({"request": req, "warnings": warnings})
+
+
+@app.route("/api/office/deletion/<int:request_id>/decide", methods=["POST"])
+@login_required
+@_board_error
+def api_office_deletion_decide(request_id):
+    """Mentor erases (anonymises) the account, or rejects the request with a reason. Erasing can't
+    be undone, so the body must also carry confirm = the request's DR- reference."""
+    data = request.get_json(silent=True) or {}
+    conn = get_db()
+    try:
+        user, _ = _mentor_viewer(conn)
+        req = data_rights_core.get_request(conn, request_id)
+        if not req:
+            return jsonify({"error": "Request not found"}), 404
+        if data.get("action") == "erase":
+            if str(data.get("confirm") or "").strip().upper() != req["ref"]:
+                return jsonify({"error": "Type the request's reference to confirm the erasure"}), 400
+            result = data_rights_core.erase(conn, request_id, user["id"], data.get("note"))
+        elif data.get("action") == "reject":
+            result = data_rights_core.reject(conn, request_id, user["id"], data.get("note"))
+        else:
+            return jsonify({"error": "Choose Erase or Reject"}), 400
+        staff_core.log_action(conn, user["id"], "mentor", data.get("action"), "deletion_request", request_id,
+                              target_ref=result["ref"], before={"status": "pending"}, after={"status": result["status"]},
+                              note=result["decision_note"])
+    finally:
+        conn.close()
+    return jsonify({"status": result["status"]})
 
 
 @app.route("/api/safety/report", methods=["POST"])
@@ -10408,7 +10532,19 @@ def _start_scheduler():
         scheduler = BackgroundScheduler()
         scheduler.add_job(_run_scheduled_sync, "cron", hour=0, minute=0)
         scheduler.add_job(_run_ledger_check, "cron", hour=0, minute=30)
+        scheduler.add_job(_run_qmail_purge, "cron", hour=0, minute=45)
         scheduler.start()
+
+
+def _run_qmail_purge():
+    """Daily: Q-Mail whose 90 days are up is purged (P0-3, data_rights_core.purge_due)."""
+    try:
+        with get_db() as conn:
+            n = data_rights_core.purge_due(conn)
+        if n:
+            print(f"[qmail] purged {n} message(s) past their 90 days")
+    except Exception as e:
+        print(f"[qmail] purge failed: {e}")
 
 
 # 2026-10-20 audit (docs/india_location_fix.md's Haryana/Rewari finding): India's real district

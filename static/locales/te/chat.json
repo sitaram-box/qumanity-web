@@ -42,6 +42,8 @@
   "chat.qmail.close_title": "మూసివేయి (ఖాళీగా లేకపోతే డ్రాఫ్ట్‌గా సేవ్ అవుతుంది)",
   "chat.qmail.compose": "రాయండి",
   "chat.qmail.council": "మండలి",
+  "chat.qmail.delete": "Delete",
+  "chat.qmail.delete_confirm": "Delete this message from your Q-Mail? You can't get it back.",
   "chat.qmail.drafts": "డ్రాఫ్ట్‌లు",
   "chat.qmail.edit_draft": "డ్రాఫ్ట్ సవరించు",
   "chat.qmail.empty": "ఇక్కడ ఇంకా ఏమీ లేదు.",

@@ -42,6 +42,8 @@
   "chat.qmail.close_title": "ବନ୍ଦ କରନ୍ତୁ (ଖାଲି ନ ହେଲେ ଡ୍ରାଫ୍ଟ ଭାବେ ସେଭ୍ ହେବ)",
   "chat.qmail.compose": "ଲେଖନ୍ତୁ",
   "chat.qmail.council": "ପରିଷଦ",
+  "chat.qmail.delete": "Delete",
+  "chat.qmail.delete_confirm": "Delete this message from your Q-Mail? You can't get it back.",
   "chat.qmail.drafts": "ଡ୍ରାଫ୍ଟ",
   "chat.qmail.edit_draft": "ଡ୍ରାଫ୍ଟ ସମ୍ପାଦନ",
   "chat.qmail.empty": "ଏଠାରେ ଏପର୍ଯ୍ୟନ୍ତ କିଛି ନାହିଁ।",

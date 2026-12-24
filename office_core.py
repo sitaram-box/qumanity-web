@@ -24,6 +24,7 @@ import office_i18n
 import case_core
 import local_area_core
 import recovery_core
+import data_rights_core
 import reports_core
 import safety_core
 import staff_core
@@ -183,6 +184,15 @@ def _abuse(conn, v):
         "created_at": r["created_at"],
         "extra": {"priority": r["priority"], "due_at": r["due_at"], "reported_name": r["reported_name"]},
     } for r in safety_core.open_reports(conn)]
+
+
+def _deletion(conn, v):
+    """Account deletion requests (P0-3, 2026-12-24): Mentors only, oldest first in the data."""
+    return [{
+        "source": "deletion", "id": r["id"], "ref": r["ref"], "title": _t("office.row.deletion"),
+        "requester": r["name"], "location": None, "status": r["status"], "created_at": r["created_at"],
+        "extra": {"due_at": r["due_at"]},
+    } for r in data_rights_core.pending_requests(conn)]
 
 
 def _support(conn, v):
@@ -353,6 +363,7 @@ QUEUES = {
     "identity": ("Identity", "Queues", _is_mentor_or_head, _identity),
     "report": ("Citizen reports", "Queues", _is_mentor_or_head, _reports),
     "abuse": ("Abuse reports", "Queues", _is_mentor, _abuse),
+    "deletion": ("Account deletion", "Queues", _is_mentor, _deletion),
     "support": ("Support (QS)", "Queues", _is_mentor, _support),
     "recovery": ("Recovery", "Queues", _is_mentor, _recovery),
     "council": ("Council inbox", "Queues", _is_mentor_or_head, _council_inbox),
@@ -366,7 +377,7 @@ QUEUES = {
     "case_history": ("History", "Agent", lambda v: v["agent"], _cases_history),
 }
 # "All open" merges these (never the Agent views, which repeat Cases).
-ALL_OPEN_KEYS = ("profile_change", "identity", "report", "abuse", "support", "recovery", "council", "local_area", "case")
+ALL_OPEN_KEYS = ("profile_change", "identity", "report", "abuse", "deletion", "support", "recovery", "council", "local_area", "case")
 
 
 def visible_queues(v) -> list:

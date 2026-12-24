@@ -42,6 +42,8 @@
   "chat.qmail.close_title": "بند کریں (خالی نہ ہو تو مسودے کے طور پر محفوظ ہوگا)",
   "chat.qmail.compose": "لکھیں",
   "chat.qmail.council": "کونسل",
+  "chat.qmail.delete": "Delete",
+  "chat.qmail.delete_confirm": "Delete this message from your Q-Mail? You can't get it back.",
   "chat.qmail.drafts": "مسودے",
   "chat.qmail.edit_draft": "مسودہ بدلیں",
   "chat.qmail.empty": "یہاں ابھی کچھ نہیں۔",

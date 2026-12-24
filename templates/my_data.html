@@ -38,11 +38,32 @@
     <article class="fm-article" id="md-root">
       <h2 data-i18n="mydata.title" class="fm-title">Your data and safety</h2>
 
+      <h3 data-i18n="mydata.download_title" class="fm-heading">Download your data</h3>
+      <p data-i18n="mydata.download_intro" class="fm-para">One file with everything Qumanity stores against your account: your profile, posts, comments, votes, Q-Mail, Family Tree entries, groups, requests and Karma. Your PIN and stored pictures are not included.</p>
+      <div class="md-box">
+        <a data-i18n="mydata.download_btn" class="qm-btn qm-btn-primary" href="{{ url_for('api_me_export') }}" download>⬇ Download my data</a>
+      </div>
+
       <h3 data-i18n="mydata.blocked_title" class="fm-heading">Members you have blocked</h3>
       <p data-i18n="mydata.blocked_intro" class="fm-para">Their board posts, comments and Q-Mail don't show for you, and they can't send you message requests. They are not told. To block someone, use the ⋯ button next to their post, comment, Q-Mail or chat.</p>
       <div class="md-box">
         <ul class="md-list" id="md-blocks"></ul>
         <p data-i18n="mydata.no_blocks" class="md-note" id="md-blocks-empty" hidden>You haven't blocked anyone.</p>
+      </div>
+
+      <h3 data-i18n="mydata.delete_title" class="fm-heading">Delete your account</h3>
+      <div class="md-box" id="md-delete">
+        <p data-i18n="mydata.delete_intro" class="fm-para">A Qumanity Mentor erases your account within 90 days of your request. Your name, contact details, PIN, picture, birth details and village are removed and you can no longer sign in. What you posted on public boards, your votes and election records stay as public record under the name "Former member". Your place in other members' Family Trees stays as an empty "Former member" place, so their trees don't break. Your Q-Mail is kept for 90 days and then purged. This cannot be undone.</p>
+        <div id="md-delete-form">
+          <p><label><span data-i18n="mydata.delete_reason">Why are you leaving? (optional)</span><br /><textarea id="md-delete-reason" maxlength="1000" rows="3" style="width:100%;box-sizing:border-box;"></textarea></label></p>
+          <p><label><span data-i18n="mydata.delete_pin">Your PIN, to confirm</span><br /><input id="md-delete-pin" type="password" maxlength="5" autocomplete="current-password" style="width:10em;" /></label></p>
+          <button data-i18n="mydata.delete_btn" type="button" class="qm-btn qm-btn-ghost" id="md-delete-btn">Ask to delete my account</button>
+        </div>
+        <div id="md-delete-pending" hidden>
+          <p class="fm-para"><b data-i18n="mydata.delete_pending">Your deletion request is waiting for a Mentor.</b> <span id="md-delete-meta"></span></p>
+          <button data-i18n="mydata.delete_cancel" type="button" class="qm-btn qm-btn-ghost" id="md-delete-cancel">Cancel my request</button>
+        </div>
+        <p class="md-err" id="md-delete-err" hidden></p>
       </div>
 
       <p class="fm-para md-note"><a data-i18n="mydata.read_policy" href="{{ url_for('privacy_policy') }}">Read the Privacy Policy</a> · <a data-i18n="mydata.read_terms" href="{{ url_for('terms_of_service') }}">Read the Terms</a></p>

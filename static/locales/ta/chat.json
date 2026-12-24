@@ -42,6 +42,8 @@
   "chat.qmail.close_title": "மூடு (காலியாக இல்லையெனில் வரைவாகச் சேமிக்கப்படும்)",
   "chat.qmail.compose": "எழுது",
   "chat.qmail.council": "மன்றம்",
+  "chat.qmail.delete": "Delete",
+  "chat.qmail.delete_confirm": "Delete this message from your Q-Mail? You can't get it back.",
   "chat.qmail.drafts": "வரைவுகள்",
   "chat.qmail.edit_draft": "வரைவைத் திருத்து",
   "chat.qmail.empty": "இங்கே இன்னும் எதுவும் இல்லை.",

@@ -42,6 +42,8 @@
   "chat.qmail.close_title": "बंद करा (रिकामे नसल्यास मसुदा म्हणून जतन होईल)",
   "chat.qmail.compose": "लिहा",
   "chat.qmail.council": "परिषद",
+  "chat.qmail.delete": "Delete",
+  "chat.qmail.delete_confirm": "Delete this message from your Q-Mail? You can't get it back.",
   "chat.qmail.drafts": "मसुदे",
   "chat.qmail.edit_draft": "मसुदा संपादित करा",
   "chat.qmail.empty": "इथे अजून काही नाही.",

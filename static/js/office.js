@@ -86,7 +86,7 @@
       identity: T("office.source.identity", "Identity"), account_recovery: T("office.source.account_recovery", "Account recovery"),
       profile_change: T("office.source.profile_change", "Profile change"), local_area: T("office.source.local_area", "Local Area move"),
       "case": T("office.source.case", "Service request"), compass: T("office.source.compass", "Compass task"),
-      abuse: T("office.source.abuse", "Abuse report") }[s];
+      abuse: T("office.source.abuse", "Abuse report"), deletion: T("office.source.deletion", "Account deletion") }[s];
   }
   function roleLabel(r) {
     if (r.role === "council") {
@@ -265,6 +265,47 @@
     else if (item.source === "case") apOpenCase(item.id);
     else if (item.source === "compass") apOpenCompass(item);
     else if (item.source === "abuse") apOpenAbuse(item.id);
+    else if (item.source === "deletion") apOpenDeletion(item.id);
+  }
+
+  // ---- Account deletion (P0-3, 2026-12-24): Mentors only. Erasing anonymises the account
+  // ("Former member"), keeps public records, de-identifies the Family Tree node and purges the
+  // person's Q-Mail after 90 days. It cannot be undone, so the reference must be typed. ----
+  function apOpenDeletion(id) {
+    apGet("/api/office/deletion/" + id).then(function (d) {
+      var r = d.request;
+      apDetail.innerHTML = "";
+      apDetail.appendChild(apEl("h3", "ap-detail-title", r.ref + " · " + T("office.source.deletion", "Account deletion")));
+      apDetail.appendChild(apEl("p", "ap-detail-meta", (r.name || "—") + (r.public_id_12 ? " · Public ID " + apSpacedId(r.public_id_12) : "") + " · " + T("office.asked", "asked {when}", { when: apAgo(r.created_at) }) + " · " + statusLabel(r.status)));
+      apDetail.appendChild(apEl("p", "ap-detail-meta", T("office.del.due", "Must be done by {date} (90 days, DPDP Rules 2025)", { date: String(r.due_at || "").slice(0, 10) })));
+      apDetail.appendChild(apEl("p", "ap-detail-body", T("office.del.reason", "Reason: {reason}", { reason: r.reason || T("office.pc.no_reason", "(none given)") })));
+      if (r.status !== "pending") {
+        if (r.decision_note) apDetail.appendChild(apEl("p", "ap-detail-meta", T("office.note_is", "Note: {note}", { note: r.decision_note })));
+        return;
+      }
+      (d.warnings || []).forEach(function (w) { apDetail.appendChild(apEl("p", "ap-diff-stale", w)); });
+      apDetail.appendChild(apEl("p", "ap-detail-meta", T("office.del.what", "Erasing removes their name, contact details, PIN, Private ID, picture, birth details (the year is kept) and village (the State is kept); ends their roles; turns their Family Tree place into an empty \"Former member\"; and purges their Q-Mail after 90 days. Posts, votes, election records, Karma and the Qoin ledger stay as \"Former member\". This cannot be undone.")));
+      var actions = apEl("div", "ap-actions");
+      var note = document.createElement("input");
+      note.type = "text"; note.className = "ap-reply-input"; note.maxLength = 1000;
+      note.placeholder = T("office.del.note_ph", "Note (needed to reject)");
+      var confirmIn = document.createElement("input");
+      confirmIn.type = "text"; confirmIn.className = "ap-reply-input"; confirmIn.maxLength = 20;
+      confirmIn.placeholder = T("office.del.confirm_ph", "Type {ref} to erase", { ref: r.ref });
+      var rejectBtn = apEl("button", "qm-btn qm-btn-ghost", T("office.btn.reject", "Reject"));
+      var eraseBtn = apEl("button", "qm-btn qm-btn-primary", T("office.del.erase", "Erase account"));
+      rejectBtn.type = eraseBtn.type = "button";
+      function decide(action) {
+        rejectBtn.disabled = eraseBtn.disabled = true;
+        apApi("/api/office/deletion/" + id + "/decide", { action: action, note: note.value.trim(), confirm: confirmIn.value.trim() })
+          .then(function () { apLoadFeed(); apOpenDeletion(id); })
+          .catch(function (e) { rejectBtn.disabled = eraseBtn.disabled = false; alert(e.message); });
+      }
+      rejectBtn.addEventListener("click", function () { decide("reject"); });
+      eraseBtn.addEventListener("click", function () { decide("erase"); });
+      actions.appendChild(note); actions.appendChild(confirmIn); actions.appendChild(rejectBtn); actions.appendChild(eraseBtn);
+      apDetail.appendChild(actions);
+    }).catch(function (e) { apDetail.innerHTML = ""; apDetail.appendChild(apEl("p", "qm-dash-empty", e.message)); });
   }
 
   // ---- Abuse reports (P0-2, 2026-12-24): Mentors only. Due times follow the IT Rules 2021 as

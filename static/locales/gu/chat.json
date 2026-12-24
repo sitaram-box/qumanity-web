@@ -42,6 +42,8 @@
   "chat.qmail.close_title": "બંધ કરો (ખાલી ન હોય તો ડ્રાફ્ટ તરીકે સાચવાશે)",
   "chat.qmail.compose": "લખો",
   "chat.qmail.council": "પરિષદ",
+  "chat.qmail.delete": "Delete",
+  "chat.qmail.delete_confirm": "Delete this message from your Q-Mail? You can't get it back.",
   "chat.qmail.drafts": "ડ્રાફ્ટ",
   "chat.qmail.edit_draft": "ડ્રાફ્ટ સુધારો",
   "chat.qmail.empty": "અહીં હજુ કંઈ નથી.",

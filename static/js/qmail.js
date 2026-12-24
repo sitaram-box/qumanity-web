@@ -158,6 +158,23 @@
       a.textContent = "📎 " + att.filename + " (" + kb(att.byte_size) + ")";
       readingContent.appendChild(a);
     });
+    // Delete my copy (P0-3): Inbox and Sent member messages. It leaves this folder now; once both
+    // copies are gone the message is purged after 90 days.
+    if ((item.folder === "inbox" || (item.folder === "sent" && item.kind === "member"))) {
+      var del = el("button", "qm-btn qm-btn-ghost qmail-delete-btn", "🗑 " + T("chat.qmail.delete", "Delete"));
+      del.type = "button";
+      del.addEventListener("click", function () {
+        if (!window.confirm(T("chat.qmail.delete_confirm", "Delete this message from your Q-Mail? You can't get it back."))) return;
+        del.disabled = true;
+        api("/api/qmail/messages/" + item.id + "/delete", {}).then(function () {
+          readingContent.innerHTML = "";
+          openItem = null;
+          if (shell) shell.classList.remove("is-reading");
+          loadFolder(currentFolder);
+        }).catch(function (e) { del.disabled = false; alert(e.message); });
+      });
+      readingContent.appendChild(del);
+    }
     if (shell) shell.classList.add("is-reading"); // only visually relevant at <=760px
 
     if (item.folder === "inbox" && item.unread) {
