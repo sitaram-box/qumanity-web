@@ -950,6 +950,12 @@
       who.appendChild(readWhoName);
       if (p.author_public_id) who.appendChild(el("div", "bd-preview-pid", T("board.id_prefix", "ID") + " " + p.author_public_id.replace(/(\d{4})(?=\d)/g, "$1 ")));
       readAuthorEl.appendChild(who);
+      // Report / Block (P0-2): on anyone else's post. Blocking closes the post and reloads the
+      // board, which then leaves that member's posts out.
+      if (!p.mine && window.QMSafety) readAuthorEl.appendChild(window.QMSafety.button({
+        kind: "board_post", target_id: p.id, user_id: p.author_id, name: p.author,
+        onBlocked: function () { closeReadModal(); load(); }
+      }));
       readMetaEl.textContent = ago(p.created_at) + (p.edited_at ? " · " + T("board.edited_ago", "edited {when}", { when: ago(p.edited_at) }) : "");
       readTitleEl.textContent = p.title || "";
       readTitleEl.hidden = !p.title;
@@ -1004,7 +1010,12 @@
         p.comments.forEach(function (c) {
           var r = el("div", "bd-comment");
           if (window.QMAvatar) r.appendChild(window.QMAvatar.render({ name: c.who, gender: c.gender, profile_picture_url: c.profile_picture_url }, 22));
-          r.appendChild(el("b", "", c.who)); r.appendChild(el("span", "", " " + c.text)); cm.appendChild(r);
+          r.appendChild(el("b", "", c.who)); r.appendChild(el("span", "", " " + c.text));
+          if (!c.mine && window.QMSafety) r.appendChild(window.QMSafety.button({
+            kind: "board_comment", target_id: c.id, user_id: c.user_id, name: c.who,
+            onBlocked: function () { closeReadModal(); load(); }
+          }));
+          cm.appendChild(r);
         });
         var f = el("form", "bd-cform"), i = el("input");
         f.hidden = p.status !== "freeze"; i.type = "text"; i.maxLength = 500; i.placeholder = T("board.comment_placeholder", "Write a comment…"); i.required = true;

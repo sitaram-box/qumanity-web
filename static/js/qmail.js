@@ -133,7 +133,16 @@
     if (item.folder === "sent" && item.kind === "council") { openThread("council", item.id); return; }
     readingContent.innerHTML = "";
     openItem = item; openKind = null;
-    readingContent.appendChild(el("h2", "", item.subject || noSubject()));
+    var heading = el("h2", "", item.subject || noSubject());
+    // Report / Block (P0-2): on a member's Q-Mail in the Inbox (never a Qumanity System notice).
+    if (item.folder === "inbox" && item.raw.from_user_id && window.QMSafety) {
+      heading.appendChild(document.createTextNode(" "));
+      heading.appendChild(window.QMSafety.button({
+        kind: "qmail", target_id: item.id, user_id: item.raw.from_user_id, name: item.who,
+        onBlocked: function () { readingContent.innerHTML = ""; if (shell) shell.classList.remove("is-reading"); loadFolder("inbox"); }
+      }));
+    }
+    readingContent.appendChild(heading);
     readingContent.appendChild(el("p", "qmail-reading-meta", item.folder === "inbox"
       ? T("chat.qmail.from_meta", "From {who} · {when}", { who: item.who, when: stamp(item.date) })
       : T("chat.qmail.to_meta", "To {who} · {when}", { who: item.who, when: stamp(item.date) })));

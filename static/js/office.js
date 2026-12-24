@@ -85,7 +85,8 @@
       query: T("office.source.query", "Support"), council: T("office.source.council", "Council inbox"),
       identity: T("office.source.identity", "Identity"), account_recovery: T("office.source.account_recovery", "Account recovery"),
       profile_change: T("office.source.profile_change", "Profile change"), local_area: T("office.source.local_area", "Local Area move"),
-      "case": T("office.source.case", "Service request"), compass: T("office.source.compass", "Compass task") }[s];
+      "case": T("office.source.case", "Service request"), compass: T("office.source.compass", "Compass task"),
+      abuse: T("office.source.abuse", "Abuse report") }[s];
   }
   function roleLabel(r) {
     if (r.role === "council") {
@@ -192,6 +193,11 @@
       return [it.ref, it.title, it.requester, it.location, it.assignee].some(function (v) { return v && String(v).toLowerCase().indexOf(q) >= 0; });
     });
     rows.sort(function (a, b) {
+      if (current === "abuse") {   // Abuse reports: most urgent first, then the one due soonest
+        var pa = ABUSE_RANK[(a.extra || {}).priority], pb = ABUSE_RANK[(b.extra || {}).priority];
+        if (pa !== pb) return pa - pb;
+        return (apUtcMs((a.extra || {}).due_at) || 0) - (apUtcMs((b.extra || {}).due_at) || 0);
+      }
       var x = apUtcMs(a.created_at) || 0, y = apUtcMs(b.created_at) || 0;
       return oldestFirst ? x - y : y - x;
     });
@@ -214,6 +220,7 @@
       foot.appendChild(apEl("span", "ap-badge ap-badge-" + it.status, statusLabel(it.status)));
       if (it.source === "case") foot.appendChild(apEl("span", "of-row-assignee", it.assignee ? T("office.agent_is", "Agent: {name}", { name: it.assignee }) : T("office.unassigned", "Unassigned")));
       if (it.source === "compass") foot.appendChild(apEl("span", "of-row-assignee", (it.extra && it.extra.due_at) ? T("office.due", "Due {date}", { date: it.extra.due_at }) : T("office.no_due", "No due date")));
+      if (it.source === "abuse") foot.appendChild(abuseDueBadge(it.extra || {}));
       if (it.source === "account_recovery") {
         var x = it.extra || {};
         var contact = contactLabel(x.contact_method);
@@ -257,6 +264,74 @@
     else if (item.source === "local_area") apOpenLocalArea(item);
     else if (item.source === "case") apOpenCase(item.id);
     else if (item.source === "compass") apOpenCompass(item);
+    else if (item.source === "abuse") apOpenAbuse(item.id);
+  }
+
+  // ---- Abuse reports (P0-2, 2026-12-24): Mentors only. Due times follow the IT Rules 2021 as
+  // amended from 20 Feb 2026: 2 hours (intimate images, impersonation), 36 hours (other unlawful
+  // content), 7 days (everything else). The reporter is shown here because this is staff-only. ----
+  var ABUSE_RANK = { urgent_2h: 0, urgent_36h: 1, normal: 2 };
+  function abuseCategory(c) {
+    return T("office.abuse.cat." + c, { harassment: "Harassment or bullying", spam: "Spam", fake_account: "Fake account",
+      disrespect: "Disrespecting a tradition or community", political: "Political campaigning", other: "Something else",
+      hate: "Hate or threats against a group", child_safety: "Puts a child at risk", violence: "Violence or threats",
+      intimate: "Intimate or sexual images", impersonation: "Pretending to be someone" }[c] || c);
+  }
+  function abuseKind(k) {
+    return T("office.abuse.kind." + k, { member: "Member profile", qmail: "Q-Mail message", board_post: "Board post",
+      board_comment: "Board comment", chat: "Private chat" }[k] || k);
+  }
+  function abuseDueBadge(x) {
+    var ms = apUtcMs(x.due_at) - Date.now();
+    var label;
+    if (isNaN(ms)) label = "";
+    else if (ms <= 0) label = T("office.abuse.overdue", "Overdue");
+    else if (ms < 3600 * 1000) label = T("office.abuse.due_min", "Due in {n} min", { n: N(Math.ceil(ms / 60000)) });
+    else if (ms < 48 * 3600 * 1000) label = T("office.abuse.due_h", "Due in {n} h", { n: N(Math.floor(ms / 3600000)) });
+    else label = T("office.abuse.due_d", "Due in {n} d", { n: N(Math.floor(ms / 86400000)) });
+    var b = apEl("span", "of-row-assignee" + (x.priority !== "normal" || ms <= 0 ? " is-urgent" : ""), label);
+    if (x.priority !== "normal" || ms <= 0) b.style.fontWeight = "700";
+    return b;
+  }
+  function apOpenAbuse(id) {
+    apGet("/api/office/abuse/" + id).then(function (d) {
+      var r = d.report;
+      apDetail.innerHTML = "";
+      apDetail.appendChild(apEl("h3", "ap-detail-title", r.ref + " · " + abuseCategory(r.category)));
+      apDetail.appendChild(apEl("p", "ap-detail-meta", abuseKind(r.target_kind) + " · " + T("office.asked", "asked {when}", { when: apAgo(r.created_at) }) + " · " + statusLabel(r.status)));
+      var due = abuseDueBadge({ due_at: r.due_at, priority: r.priority });
+      if (r.status === "open") apDetail.appendChild(due);
+      apDetail.appendChild(apEl("p", "ap-detail-meta", T("office.abuse.reported", "Reported member: {name}", { name: (r.reported_name || T("office.unknown", "Unknown")) + (r.reported_public_id ? " · Public ID " + apSpacedId(r.reported_public_id) : "") })));
+      var hist = r.reported_history || {};
+      var past = (hist.actioned || 0) + (hist.dismissed || 0) + (hist.open || 0);
+      if (past) apDetail.appendChild(apEl("p", "ap-detail-meta", T("office.abuse.history", "Other reports about this member: {open} open, {actioned} actioned, {dismissed} dismissed", { open: N(hist.open || 0), actioned: N(hist.actioned || 0), dismissed: N(hist.dismissed || 0) })));
+      apDetail.appendChild(apEl("p", "ap-detail-meta", T("office.abuse.reporter", "Reported by (staff only): {name}", { name: (r.reporter_name || "—") + (r.reporter_public_id ? " · Public ID " + apSpacedId(r.reporter_public_id) : "") })));
+      if (r.details) apDetail.appendChild(apEl("p", "ap-detail-body", T("office.abuse.details", "What the reporter said: {text}", { text: r.details })));
+      apDetail.appendChild(apEl("p", "ap-detail-meta", T("office.abuse.snapshot", "Copy of what was reported, taken when the report was made:")));
+      apDetail.appendChild(apEl("pre", "ap-detail-body", r.snapshot || "—"));
+      if (r.status !== "open") {
+        if (r.resolution_note) apDetail.appendChild(apEl("p", "ap-detail-meta", T("office.note_is", "Note: {note}", { note: r.resolution_note })));
+        return;
+      }
+      apDetail.appendChild(apEl("p", "ap-detail-meta", T("office.abuse.howto", "To take a board post or comment down, use Return or Hide on the board itself (Location Explorer). Then record what you did here.")));
+      var actions = apEl("div", "ap-actions");
+      var note = document.createElement("input");
+      note.type = "text"; note.className = "ap-reply-input"; note.maxLength = 1000;
+      note.placeholder = T("office.abuse.note_ph", "What was done (needed for Action taken)");
+      var dismiss = apEl("button", "qm-btn qm-btn-ghost", T("office.abuse.dismiss", "Dismiss"));
+      var act = apEl("button", "qm-btn qm-btn-primary", T("office.abuse.actioned", "Action taken"));
+      dismiss.type = act.type = "button";
+      function decide(resolution) {
+        dismiss.disabled = act.disabled = true;
+        apApi("/api/office/abuse/" + id + "/resolve", { resolution: resolution, note: note.value.trim() })
+          .then(function () { apLoadFeed(); apOpenAbuse(id); })
+          .catch(function (e) { dismiss.disabled = act.disabled = false; alert(e.message); });
+      }
+      dismiss.addEventListener("click", function () { decide("dismissed"); });
+      act.addEventListener("click", function () { decide("actioned"); });
+      actions.appendChild(note); actions.appendChild(dismiss); actions.appendChild(act);
+      apDetail.appendChild(actions);
+    }).catch(function (e) { apDetail.innerHTML = ""; apDetail.appendChild(apEl("p", "qm-dash-empty", e.message)); });
   }
 
   // ---- new in the Back Office: Local Area moves, Cases (read-only), Agents roster ----

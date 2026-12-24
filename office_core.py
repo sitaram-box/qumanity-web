@@ -25,6 +25,7 @@ import case_core
 import local_area_core
 import recovery_core
 import reports_core
+import safety_core
 import staff_core
 
 IDENTITY_TICKET_LABELS = {
@@ -169,6 +170,19 @@ def _reports(conn, v):
         "location": _report_place(r), "status": r["status"],
         "created_at": r["created_at"], "extra": {"sla_deadline": r.get("sla_deadline")},
     } for r in rows]
+
+
+def _abuse(conn, v):
+    """Abuse reports (P0-2, 2026-12-24): Mentors only, most urgent first (safety_core decides the
+    order). The reporter's name shows here because this is staff-only."""
+    return [{
+        "source": "abuse", "id": r["id"], "ref": safety_core.ref(r["id"]),
+        "title": _t("office.row.abuse", category=_t("office.abuse.cat." + r["category"]) if "office.abuse.cat." + r["category"] in KEYS else r["category"],
+                     kind=_t("office.abuse.kind." + r["target_kind"]) if "office.abuse.kind." + r["target_kind"] in KEYS else r["target_kind"]),
+        "requester": r["reporter_name"], "location": None, "status": r["status"],
+        "created_at": r["created_at"],
+        "extra": {"priority": r["priority"], "due_at": r["due_at"], "reported_name": r["reported_name"]},
+    } for r in safety_core.open_reports(conn)]
 
 
 def _support(conn, v):
@@ -338,6 +352,7 @@ QUEUES = {
     "profile_change": ("Profile changes", "Queues", _is_mentor, _profile_changes),
     "identity": ("Identity", "Queues", _is_mentor_or_head, _identity),
     "report": ("Citizen reports", "Queues", _is_mentor_or_head, _reports),
+    "abuse": ("Abuse reports", "Queues", _is_mentor, _abuse),
     "support": ("Support (QS)", "Queues", _is_mentor, _support),
     "recovery": ("Recovery", "Queues", _is_mentor, _recovery),
     "council": ("Council inbox", "Queues", _is_mentor_or_head, _council_inbox),
@@ -351,7 +366,7 @@ QUEUES = {
     "case_history": ("History", "Agent", lambda v: v["agent"], _cases_history),
 }
 # "All open" merges these (never the Agent views, which repeat Cases).
-ALL_OPEN_KEYS = ("profile_change", "identity", "report", "support", "recovery", "council", "local_area", "case")
+ALL_OPEN_KEYS = ("profile_change", "identity", "report", "abuse", "support", "recovery", "council", "local_area", "case")
 
 
 def visible_queues(v) -> list:
@@ -378,7 +393,8 @@ def rows_for(conn, v, key) -> list:
             row.setdefault("extra", {})
             row["queue"] = k
             out.append(row)
-    out.sort(key=lambda r: r["created_at"] or "", reverse=True)
+    if keys != ["abuse"]:   # the Abuse reports queue keeps its own order: most urgent, then due soonest
+        out.sort(key=lambda r: r["created_at"] or "", reverse=True)
     return out
 
 

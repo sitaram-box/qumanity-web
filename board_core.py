@@ -502,6 +502,10 @@ def board_view(conn, user_id, present_location, level, now=None, is_admin=False)
             "AND is_demo = 0 AND is_removed = 0", (g["id"],)
         ).fetchone()[0]
     import wallet_core
+    import safety_core
+    # Block (P0-2, 2026-12-24): posts, comments and stars by members this viewer has blocked are
+    # left out of what they see. Nothing is removed for anyone else.
+    blocked = safety_core.blocked_ids(conn, user_id)
     # Visibility rule (2026-10-17): a board's own header shows this location's COLLECTIVE wallet
     # to every viewer, so it must be the public qoin_count, never the private rupee balance --
     # that stays behind /api/wallet/balance/<level>/<id>, gated to council/admin in app.py.
@@ -517,6 +521,7 @@ def board_view(conn, user_id, present_location, level, now=None, is_admin=False)
                WHERE rs.location_id = ? AND rs.level = ? ORDER BY rs.id DESC LIMIT 25""",
             (g["id"], level),
         )
+        if s["author_id"] not in blocked
     ]
     # Visibility rule (2026-10-17, design doc Section 7): hide an is_test=1 post from everyone
     # except the Admin and demo viewers WHILE it's active; once it's frozen/elevated, p.status !=
@@ -534,6 +539,8 @@ def board_view(conn, user_id, present_location, level, now=None, is_admin=False)
            ORDER BY p.created_at DESC, p.id DESC LIMIT 100""",
         (user_id, g["id"], level, int(is_admin), int(is_demo_viewer)),
     ).fetchall()
+    if blocked:
+        rows = [p for p in rows if p["author_id"] not in blocked]
     # reaction_counts batch-fetched once for every council_update post in this result set --
     # reactions_core.counts_for() is already batch-shaped, same call board_core.py's own
     # chat_messages() uses for message reactions.
@@ -577,10 +584,11 @@ def board_view(conn, user_id, present_location, level, now=None, is_admin=False)
             # A comment hidden by staff (hidden_at set) is left out for everyone.
             comments = [{"id": c["id"], "who": c["name"], "user_id": c["user_id"], "gender": c["gender"],
                          "profile_picture_url": f"/api/users/{c['user_id']}/profile-picture" if c["has_picture"] else None,
-                         "text": c["text"], "at": c["created_at"]} for c in conn.execute(
+                         "text": c["text"], "at": c["created_at"], "mine": c["user_id"] == user_id} for c in conn.execute(
                 """SELECT c.id, c.text, c.created_at, c.user_id, u.name, u.gender, u.profile_picture IS NOT NULL AS has_picture
                    FROM board_comments c JOIN users u ON u.id = c.user_id
-                   WHERE c.post_id=? AND c.hidden_at IS NULL ORDER BY c.id LIMIT 50""", (p["id"],))]
+                   WHERE c.post_id=? AND c.hidden_at IS NULL ORDER BY c.id LIMIT 50""", (p["id"],))
+                if c["user_id"] not in blocked]
         origin = None
         if p["origin_post_id"]:
             o = conn.execute("SELECT level, score FROM board_posts WHERE id=?", (p["origin_post_id"],)).fetchone()

@@ -429,7 +429,17 @@
     $("qm-chat-feed-temp-badge").hidden = c.membership !== "temporary";
     $("qm-chat-messages").innerHTML = "<p class=\"qm-chat-empty\">" + T("dash.js.loading", "Loading…") + "</p>";
 
+    var oldSafety = document.getElementById("qm-chat-safety-btn");
+    if (oldSafety) oldSafety.parentNode.removeChild(oldSafety);
     chatApi(CHAT_ROUTE[c.kind](c.id)).then(function (r) {
+      // Report / Block (P0-2) on a one-to-one private chat. Blocking hides their lines from you.
+      if (c.kind === "private" && r.with_user_id && window.QMSafety && chatState.active === c) {
+        var sb = window.QMSafety.button({ kind: "chat", target_id: c.id, user_id: r.with_user_id, name: r.with,
+          onBlocked: function () { openConversation(c); } });
+        sb.id = "qm-chat-safety-btn";
+        var mb = $("qm-chat-members-btn");
+        mb.parentNode.insertBefore(sb, mb);
+      }
       chatState.activeMembers = (r.extra && r.extra.members) || [];
       $("qm-chat-members-count").textContent = chatState.activeMembers.length ? String(chatState.activeMembers.length) : "";
       renderChatMessages(r.messages || [], c.pane === "channel");

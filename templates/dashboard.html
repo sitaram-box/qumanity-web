@@ -481,6 +481,9 @@
             {% endif %}
 
             <div class="pv-field" style="margin-top:14px;">
+              <a data-i18n="dash.my_data_link" class="qm-btn qm-btn-ghost" href="{{ url_for('my_data_page') }}">🛡️ Your data and safety</a>
+            </div>
+            <div class="pv-field" style="margin-top:14px;">
               <button type="button" class="qm-btn qm-btn-ghost qm-logout-btn" data-i18n="sign_out">🚪 Sign out</button>
             </div>
           </div>
@@ -1681,6 +1684,7 @@
   <script src="{{ url_for('static', filename='js/getting_started.js') }}"></script>
   <script src="https://unpkg.com/quill@2.0.3/dist/quill.js"></script>
   <script src="{{ url_for('static', filename='js/board_editor.js') }}"></script>
+  <script src="{{ static_versioned('js/safety.js') }}"></script>
   <script src="{{ url_for('static', filename='js/board.js') }}"></script>
   <script src="{{ url_for('static', filename='js/social.js') }}"></script>
   <script src="{{ url_for('static', filename='js/family.js') }}"></script>

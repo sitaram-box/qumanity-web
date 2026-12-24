@@ -337,6 +337,7 @@
   "dash.level.zone": "Zone",
   "dash.logout_confirm_modal.are_you_sure_you_want": "Are you sure you want to Logout?",
   "dash.logout_confirm_modal.yes_logout": "Yes, Logout",
+  "dash.my_data_link": "🛡️ Your data and safety",
   "dash.notif.could_not_load": "Could not load announcements right now.",
   "dash.notif.no_unread_announcements": "No unread announcements",
   "dash.notif.nothing_new": "Nothing new",

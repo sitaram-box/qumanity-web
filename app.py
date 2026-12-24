@@ -70,6 +70,7 @@ import admin_queries_core
 import q_card_blank
 import q_card_core
 import reports_core
+import safety_core
 import search_core
 import explore_core
 import qplay_core
@@ -2596,7 +2597,12 @@ def api_qmail_inbox():
             (session["user_id"],),
         ).fetchall()
         messages = []
+        # Block (P0-2, 2026-12-24): member Q-Mail from someone this member blocked is kept but not
+        # listed. System notices (message_type != 'member') are never filtered.
+        blocked = safety_core.blocked_ids(conn, session["user_id"])
         for r in rows:
+            if blocked and r["message_type"] == "member" and r["from_user_id"] in blocked:
+                continue
             d = dict(r)
             d["attachments"] = qmail_core.attachments_for(conn, "member", d["id"])
             d["from_profile_picture_url"] = f"/api/users/{d['from_user_id']}/profile-picture" if d.pop("from_has_picture") else None
@@ -6404,6 +6410,124 @@ def api_office_verify():
 @login_required
 def api_office_member_verification(public_id):
     return _stamp_call(lambda conn, user: jsonify(stamp_core.member_record(conn, user, public_id)))
+
+
+# ---- Report abusive content + Block a member (launch item P0-2, 2026-12-24; safety_core.py) ----
+# Owner decisions L-2 (22 Dec 2026): reports go to a Mentor queue; a block hides the blocked
+# person's board content and Q-Mail from the blocker; the reporter is visible to staff only.
+
+def _report_can_see_post(conn, user_id):
+    """A member can report any board post they could read: every board is open to every member on
+    /explore, so this is the same rule minus posts that are hidden from everyone."""
+    is_demo = bool((conn.execute("SELECT is_demo FROM users WHERE id = ?", (user_id,)).fetchone() or [0])[0])
+
+    def can_see(post):
+        if post["status"] == "returned_to_author":
+            return False
+        return not (post["is_test"] and post["status"] == "active" and not is_demo and not _is_admin())
+    return can_see
+
+
+@app.route("/me/data")
+@login_required
+def my_data_page():
+    """Your data and safety (P0-2/P0-3): blocked members, and (P0-3) download or delete your data."""
+    return render_template("my_data.html")
+
+
+@app.route("/api/safety/report", methods=["POST"])
+@login_required
+@_board_error
+def api_safety_report():
+    data = request.get_json(silent=True) or {}
+    conn = get_db()
+    try:
+        result = safety_core.report(conn, session["user_id"], data.get("kind"), data.get("target_id"),
+                                    data.get("category"), data.get("details"),
+                                    can_see_post=_report_can_see_post(conn, session["user_id"]))
+    finally:
+        conn.close()
+    return jsonify({"status": "received", "ref": result["ref"], "already": result["already"]}), 200 if result["already"] else 201
+
+
+@app.route("/api/safety/blocks")
+@login_required
+def api_safety_blocks():
+    conn = get_db()
+    try:
+        blocks = safety_core.my_blocks(conn, session["user_id"])
+    finally:
+        conn.close()
+    return jsonify({"blocks": blocks})
+
+
+@app.route("/api/safety/block", methods=["POST"])
+@login_required
+@_board_error
+def api_safety_block():
+    data = request.get_json(silent=True) or {}
+    conn = get_db()
+    try:
+        safety_core.block(conn, session["user_id"], data.get("user_id"))
+    finally:
+        conn.close()
+    return jsonify({"status": "blocked"})
+
+
+@app.route("/api/safety/unblock", methods=["POST"])
+@login_required
+@_board_error
+def api_safety_unblock():
+    data = request.get_json(silent=True) or {}
+    conn = get_db()
+    try:
+        safety_core.unblock(conn, session["user_id"], data.get("user_id"))
+    finally:
+        conn.close()
+    return jsonify({"status": "unblocked"})
+
+
+def _mentor_viewer(conn):
+    user, viewer = _office_viewer(conn)
+    if not viewer["mentor"]:
+        raise PermissionError("Mentors only")
+    return user, viewer
+
+
+@app.route("/api/office/abuse/<int:report_id>")
+@login_required
+@_board_error
+def api_office_abuse_report(report_id):
+    conn = get_db()
+    try:
+        _mentor_viewer(conn)
+        report = safety_core.get_report(conn, report_id)
+    finally:
+        conn.close()
+    if not report:
+        return jsonify({"error": "Report not found"}), 404
+    return jsonify({"report": report})
+
+
+@app.route("/api/office/abuse/<int:report_id>/resolve", methods=["POST"])
+@login_required
+@_board_error
+def api_office_abuse_resolve(report_id):
+    """Mentor closes a report: "actioned" (with what was done) or "dismissed". Taking content
+    down still uses the board's own staff tools; this records the decision and audits it."""
+    data = request.get_json(silent=True) or {}
+    conn = get_db()
+    try:
+        user, viewer = _mentor_viewer(conn)
+        before = safety_core.get_report(conn, report_id)
+        report = safety_core.resolve(conn, report_id, user["id"], data.get("resolution"), data.get("note"))
+        staff_core.log_action(conn, user["id"], "mentor", data.get("resolution"), "abuse_report", report_id,
+                              target_ref=report["ref"], before={"status": before["status"] if before else None},
+                              after={"status": report["status"]}, note=report["resolution_note"])
+    finally:
+        conn.close()
+    return jsonify({"status": report["status"], "report": report})
+
 
 def _move_location_element_counts(conn, old_location, old_element, new_location, new_element):
     """Shifts one user's element tally from every level of their old birth-location chain to their new one."""

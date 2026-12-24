@@ -337,6 +337,7 @@
   "dash.level.zone": "জোন",
   "dash.logout_confirm_modal.are_you_sure_you_want": "আপনি কি সত্যিই লগআউট করতে চান?",
   "dash.logout_confirm_modal.yes_logout": "হ্যাঁ, লগআউট",
+  "dash.my_data_link": "🛡️ Your data and safety",
   "dash.notif.could_not_load": "এখন ঘোষণাগুলি লোড করা গেল না।",
   "dash.notif.no_unread_announcements": "কোনো অপঠিত ঘোষণা নেই",
   "dash.notif.nothing_new": "নতুন কিছু নেই",

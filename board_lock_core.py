@@ -141,6 +141,9 @@ def _release_reason(conn, user_id, chain, row, post, now) -> str | None:
         # a post returned by staff before its window ended is "gone".
         ended = board_core._parse(post["voting_end"]) <= now
         return "closed" if ended else "gone"
+    import safety_core
+    if safety_core.has_blocked(conn, user_id, post["author_id"]):
+        return "gone"                      # the member blocked its author (P0-2): it left their board
     if conn.execute("SELECT 1 FROM board_votes WHERE post_id = ? AND user_id = ?", (post["id"], user_id)).fetchone():
         return "voted"                     # voted from another device or an older client
     if post["status"] != "active" or board_core._parse(post["voting_end"]) <= now:
@@ -181,6 +184,9 @@ def visible_post(conn, user_id, chain, post_id, is_admin=False):
     # Same rule as board_view(): an active test post is shown only to the Admin and demo accounts.
     if post["is_test"] and post["status"] == "active" and not is_admin and not _is_demo(conn, user_id):
         raise LookupError("Post not found")
+    import safety_core
+    if safety_core.has_blocked(conn, user_id, post["author_id"]):
+        raise LookupError("Post not found")   # P0-2: a blocked member's post is hidden from the blocker
     return post
 
 

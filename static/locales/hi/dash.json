@@ -337,6 +337,7 @@
   "dash.level.zone": "ज़ोन",
   "dash.logout_confirm_modal.are_you_sure_you_want": "क्या आप सच में लॉग आउट करना चाहते हैं?",
   "dash.logout_confirm_modal.yes_logout": "हाँ, लॉग आउट करें",
+  "dash.my_data_link": "🛡️ आपका डेटा और सुरक्षा",
   "dash.notif.could_not_load": "घोषणाएँ अभी लोड नहीं हो सकीं।",
   "dash.notif.no_unread_announcements": "कोई बिना पढ़ी घोषणा नहीं",
   "dash.notif.nothing_new": "कुछ नया नहीं",

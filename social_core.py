@@ -13,6 +13,7 @@ import secrets
 import account_core
 import cycle_middleware
 import notify_core
+import safety_core
 
 CATEGORIES = ("private", "family", "friends", "business", "custom")  # "private" has no groups of its own -- it's the 1:1 chat list
 GROUP_CATEGORIES = ("family", "friends", "business", "custom")
@@ -635,6 +636,9 @@ def group_messages(conn, user_id, group_id):
         "SELECT m.id, m.text, m.created_at, m.user_id, u.name, u.gender, u.account_id, "
         "u.profile_picture IS NOT NULL AS has_picture FROM personal_messages m JOIN users u ON u.id = m.user_id "
         "WHERE m.group_id = ? ORDER BY m.id DESC LIMIT 200", (group_id,)).fetchall()))
+    blocked = safety_core.blocked_ids(conn, user_id)   # P0-2: a blocked member's lines are left out
+    if blocked:
+        rows = [r for r in rows if r["user_id"] not in blocked]
     # A personal group has exactly one admin -- its owner -- not the multi-admin model
     # family_groups uses; is_admin here is just "is this the owner", for a consistent member-dict
     # shape across both kinds of group list (see member_display_row()).
@@ -676,6 +680,8 @@ def send_message_request(conn, from_user_id, to_user_id, text):
     text = (text or "").strip()
     if not text or len(text) > MAX_MESSAGE_CHARS:
         raise ValueError(f"Write your message (up to {MAX_MESSAGE_CHARS} characters)")
+    if safety_core.has_blocked(conn, to_user_id, from_user_id):
+        return   # P0-2: they blocked the sender. Dropped quietly, so a block can't be detected.
     conn.execute("INSERT INTO people_requests (from_user_id, to_user_id, kind, first_message, created_at, cycle_id) VALUES (?, ?, 'message', ?, ?, ?)",
                  (from_user_id, to_user_id, text, _now(), cycle_middleware.get_active_cycle_id(conn)))
     conn.commit()
@@ -692,6 +698,8 @@ def send_group_invite(conn, owner_user_id, group_id, to_user_id):
     if conn.execute("SELECT 1 FROM people_requests WHERE from_user_id=? AND to_user_id=? AND group_id=? AND kind='group' AND status='pending'",
                      (owner_user_id, to_user_id, g["id"])).fetchone():
         raise ValueError("An invitation is already waiting for them")
+    if safety_core.has_blocked(conn, to_user_id, owner_user_id):
+        return   # P0-2: dropped quietly, as for a message request
     conn.execute("INSERT INTO people_requests (from_user_id, to_user_id, kind, group_id, created_at, cycle_id) VALUES (?, ?, 'group', ?, ?, ?)",
                  (owner_user_id, to_user_id, g["id"], _now(), cycle_middleware.get_active_cycle_id(conn)))
     conn.commit()
@@ -728,7 +736,9 @@ def inbox(conn, user_id):
     rows = conn.execute(
         f"""SELECT {_INBOX_COLUMNS} {_INBOX_JOINS}
            WHERE r.to_user_id = ? AND r.status IN ('pending', 'waiting') ORDER BY r.id DESC""", (user_id,)).fetchall()
-    return [_inbox_row_to_item(conn, r, user_id) for r in rows]
+    blocked = safety_core.blocked_ids(conn, user_id)
+    return [_inbox_row_to_item(conn, r, user_id) for r in rows
+            if not (r["from_user_id"] in blocked and r["kind"] in ("message", "group", "rejoin"))]
 
 
 def inbox_history(conn, user_id, limit: int = 100):
@@ -877,13 +887,18 @@ def my_chats(conn, user_id):
     rows = conn.execute(
         """SELECT c.*, CASE WHEN c.user_lo = ? THEN c.user_hi ELSE c.user_lo END AS other_id
            FROM private_chats c WHERE c.user_lo = ? OR c.user_hi = ?""", (user_id, user_id, user_id)).fetchall()
+    blocked = safety_core.blocked_ids(conn, user_id)
     out = []
     for r in rows:
         other = conn.execute(
             "SELECT name, gender, profile_picture IS NOT NULL AS has_picture FROM users WHERE id = ?", (r["other_id"],)
         ).fetchone()
         other_name = other["name"] if other else "Unknown"
-        last = conn.execute("SELECT text, created_at FROM private_messages WHERE chat_id = ? ORDER BY id DESC LIMIT 1", (r["id"],)).fetchone()
+        if r["other_id"] in blocked:
+            last = conn.execute("SELECT text, created_at FROM private_messages WHERE chat_id = ? AND user_id = ? ORDER BY id DESC LIMIT 1",
+                                (r["id"], user_id)).fetchone()
+        else:
+            last = conn.execute("SELECT text, created_at FROM private_messages WHERE chat_id = ? ORDER BY id DESC LIMIT 1", (r["id"],)).fetchone()
         out.append({
             "chat_id": r["id"], "name": r["name"] or other_name, "with": other_name,
             "with_user_id": r["other_id"], "with_gender": other["gender"] if other else None,
@@ -906,6 +921,10 @@ def chat_messages(conn, user_id, chat_id):
     left = row[_my_status_col(row, user_id)] == "left"
     # Visible while left (history stays readable) -- only sending and seeing NEW messages is blocked.
     msgs = conn.execute("SELECT text, created_at, user_id FROM private_messages WHERE chat_id = ? ORDER BY id", (chat_id,)).fetchall()
+    # P0-2: once this member has blocked the other, the other's lines are left out (kept, not deleted).
+    other_blocked = safety_core.has_blocked(conn, user_id, other_id)
+    if other_blocked:
+        msgs = [m for m in msgs if m["user_id"] == user_id]
     return {
         "name": row["name"] or other_name, "with": other_name,
         "with_user_id": other_id, "with_gender": other["gender"] if other else None,
@@ -913,6 +932,7 @@ def chat_messages(conn, user_id, chat_id):
         "is_owner": True,  # both members are admins
         "left": left, "other_left": row[_other_status_col(row, user_id)] == "left",
         "other_account_id": other["account_id"] if other else None,
+        "blocked": other_blocked,
         "messages": [{"mine": m["user_id"] == user_id, "text": m["text"], "at": m["created_at"]} for m in msgs],
     }
 
