@@ -44,6 +44,19 @@ OPERATIONS:
              A merged tehsil's villages move under the survivor with their ids unchanged; a merged
              village's row is removed and its id resolves to the survivor through the crosswalk.
 
+  batch    -- (2026-12-22, Phase E prerequisite) many VILLAGE adds and/or village reparents from one
+             CSV (header: op,category,id,name,parent,evidence; op = add | reparent, category =
+             Village). Every row is checked first (parent tehsil exists, id format, id not in use
+             and never retired, no same-name village under the target, no id twice), each row
+             against the master as it will be after the rows before it; a row already done (same
+             id under the same tehsil) is skipped, so a re-run after a stop continues. Then
+             india_villages rows for the adds and the re-pointing for the moves run in ONE database
+             transaction, the master is written ONCE, and the search index is rebuilt once. Any
+             refused row or database error -> nothing is written. Ids never change, so no crosswalk
+             row. Applying needs --approved-by and --evidence; --log writes one line per row.
+  add --category Village now goes through the same path with one row, so the new village also
+             gets its india_villages row (before 2026-12-22 only the master was written).
+
 reparent/merge never pick a survivor or an id for you, need --approved-by and --evidence to apply,
 refuse any id that is (or ever was) in location_id_history, refuse --apply while any column the
 reference catalogue does not know still holds the id (location_history_core.sweep_unlisted), and
@@ -60,6 +73,8 @@ Usage:
         --evidence "LGD village 59450, subdistrict Panipat 375" [--approved-by NAME --apply]
     python3 scripts/edit_master_location.py merge --category Tehsil --id CS.DL.7.14 --into CS.DL.7.4 \
         --evidence "same assembly seat imported twice" [--approved-by NAME --apply]
+    python3 scripts/edit_master_location.py batch --ops puri_villages.csv --log /tmp/puri_log.csv \
+        --evidence "LGD 2026-12-08, Phase E Puri" [--approved-by NAME --apply]
 
 Dry-run for reparent/merge also performs the database re-pointing inside a transaction and rolls
 it back, so the printed row counts are the exact ones --apply would change.
@@ -708,6 +723,334 @@ def run_structural(master: dict, master_path: Path, before_hash: str, db_path: P
     return 0
 
 
+# ---------------------------------------------------------------------------------------------
+# Village batch (2026-12-22, India geography Phase E prerequisite, owner decision PE-2).
+#
+# Phase E adds thousands of LGD villages and moves thousands of existing ones into newly added
+# sub-district tehsils. Running each of those through the single-record path above rewrites the
+# whole master and backs up the whole database once per village, and a village "add" there wrote
+# only the master: india_villages (registration, search, coverage) never learned of it. The batch
+# below does BOTH kinds of village op in one pass: every row is checked first against the master
+# as it will look after the rows before it, then the database step (india_villages rows +
+# catalogued re-pointing) runs in ONE transaction, then the master is written ONCE. Any failed
+# check or database error -> nothing is written. Village ids never change here, so no op in a
+# batch retires an id and none writes a crosswalk row.
+# ---------------------------------------------------------------------------------------------
+
+BATCH_FIELDS = ("op", "category", "id", "name", "parent", "evidence")
+_loose_name = lambda n: re.sub(r"[^0-9a-z]", "", audit.normalize_name(n or ""))  # noqa: E731
+
+
+def read_village_batch(path: Path) -> list:
+    """Rows of a village batch CSV (header: op,category,id,name,parent,evidence). Blank lines and
+    rows whose op starts with '#' are skipped. Values are stripped."""
+    import csv
+    rows = []
+    with open(path, encoding="utf-8", newline="") as f:
+        reader = csv.DictReader(f)
+        missing = [c for c in ("op", "category", "id", "parent") if c not in (reader.fieldnames or [])]
+        if missing:
+            raise ValueError(f"batch file {path} is missing column(s): {', '.join(missing)}")
+        for n, raw in enumerate(reader, 2):
+            row = {k: (raw.get(k) or "").strip() for k in BATCH_FIELDS}
+            if not row["op"] or row["op"].startswith("#"):
+                continue
+            row["line"] = n
+            rows.append(row)
+    return rows
+
+
+def _india_village_index(master: dict):
+    """tehsils: id -> (tehsil, district); villages: id -> (village, tehsil). One walk of the tree."""
+    tehsils, villages = {}, {}
+    india = _india_tree(master)
+    for zone in india.get("Zones", []):
+        for state in zone.get("States", []):
+            for d in state.get("Districts") or []:
+                for t in d.get("tehsils") or []:
+                    tehsils[t["id"]] = (t, d)
+                    for v in t.get("villages") or []:
+                        villages[v["id"]] = (v, t)
+    return tehsils, villages
+
+
+def _retired_ids(db_path) -> set:
+    """Every retired_id in location_id_history, any status (a rejected proposal still reserves
+    its id). Read-only; a database without the table has none."""
+    if not db_path or not Path(db_path).is_file():
+        return set()
+    conn = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
+    try:
+        if not lhc.table_exists(conn):
+            return set()
+        return {r[0] for r in conn.execute("SELECT retired_id FROM location_id_history")}
+    finally:
+        conn.close()
+
+
+def plan_village_batch(master: dict, rows: list, db_path) -> dict:
+    """Checks every row against the master as it will be after the rows before it. Returns
+    {"ok", "todo": [...], "done": [...], "blockers": [(line, id, reason)]}. Each todo entry carries
+    what the database and master steps need. Never writes."""
+    tehsils, villages = _india_village_index(master)
+    retired = _retired_ids(db_path)
+    names = {tid: {_loose_name(v.get("name")): v["id"] for v in (t.get("villages") or [])}
+             for tid, (t, _) in tehsils.items()}
+    where = {vid: t["id"] for vid, (v, t) in villages.items()}  # simulated parent of every village
+    seen, todo, done, blockers = set(), [], [], []
+
+    def block(row, reason):
+        blockers.append((row["line"], row["id"], reason))
+
+    for row in rows:
+        op, cat, vid, parent = row["op"], row["category"], row["id"], row["parent"]
+        if cat != "Village":
+            block(row, f"category {cat!r}: a batch holds Village rows only (tehsil ops keep the single-record path)")
+            continue
+        if op not in ("add", "reparent"):
+            block(row, f"op {op!r}: a batch supports add and reparent only")
+            continue
+        if vid in seen:
+            block(row, "the same village id appears twice in the batch")
+            continue
+        seen.add(vid)
+        if parent not in tehsils:
+            block(row, f"tehsil {parent!r} not found")
+            continue
+        if vid in retired:
+            block(row, "id is in location_id_history (retired ids are never reused or moved)")
+            continue
+        tehsil, district = tehsils[parent]
+        key = _loose_name(row["name"] if op == "add" else (villages[vid][0].get("name") if vid in villages else ""))
+        if op == "add":
+            if not row["name"]:
+                block(row, "add needs a name")
+                continue
+            if vid in villages:
+                v, t = villages[vid]
+                if t["id"] == parent and v.get("name") == row["name"]:
+                    done.append(row)  # already added by an earlier run
+                else:
+                    block(row, f"id already exists (as {v.get('name')!r} under {t['id']})")
+                continue
+            id_err = validate_id_format(vid, parent)
+            if id_err:
+                block(row, id_err)
+                continue
+            if not key:
+                block(row, "name has no letters or digits")
+                continue
+            if key in names[parent]:
+                block(row, f"a village named like {row['name']!r} already sits under {parent} "
+                           f"({names[parent][key]}); decide merge or separate first")
+                continue
+            names[parent][key] = vid
+            where[vid] = parent
+            todo.append({**row, "tehsil": (tehsil["id"], tehsil["name"]), "district": (district["id"], district["name"])})
+        else:
+            if vid not in where:
+                block(row, "village not found")
+                continue
+            if where[vid] == parent:
+                done.append(row)  # already under this tehsil
+                continue
+            if key in names[parent]:
+                block(row, f"a village named like {villages[vid][0].get('name')!r} already sits under {parent} "
+                           f"({names[parent][key]}); decide merge or separate first")
+                continue
+            names[where[vid]].pop(key, None)
+            names[parent][key] = vid
+            old = where[vid]
+            where[vid] = parent
+            todo.append({**row, "name": villages[vid][0].get("name"), "old_parent": old,
+                         "tehsil": (tehsil["id"], tehsil["name"]), "district": (district["id"], district["name"])})
+    return {"ok": not blockers, "todo": todo, "done": done, "blockers": blockers}
+
+
+def db_village_batch(db_path: Path, plan: dict, *, apply: bool) -> dict:
+    """india_villages rows for the adds + catalogued re-pointing for the moves, in ONE transaction.
+    Dry run: performed, counted, rolled back. Apply: the open connection is returned for the caller
+    to COMMIT once the master is safely written."""
+    conn = sqlite3.connect(str(db_path), isolation_level=None)
+    conn.execute("PRAGMA foreign_keys = ON")
+    report = {"added_rows": 0, "moved_rows": 0, "repointed": {}}
+    has_table = conn.execute("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'india_villages'").fetchone()
+    if not has_table:
+        conn.close()
+        report["error"] = "the database has no india_villages table (wrong database?)"
+        return report
+    cols = {r[1] for r in conn.execute("PRAGMA table_info(india_villages)")}
+    conn.execute("BEGIN IMMEDIATE")
+    try:
+        for item in plan["todo"]:
+            vid, (tid, tname), dist = item["id"], item["tehsil"], item["district"]
+            if item["op"] == "add":
+                row = conn.execute("SELECT tehsil_id FROM india_villages WHERE id = ?", (vid,)).fetchone()
+                if row is not None:
+                    raise sqlite3.IntegrityError(f"india_villages already has {vid} (under {row[0]}) but the master does not")
+                if "name" in cols:
+                    conn.execute("INSERT INTO india_villages (id, tehsil_id, name) VALUES (?, ?, ?)", (vid, tid, item["name"]))
+                else:
+                    conn.execute("INSERT INTO india_villages (id, tehsil_id) VALUES (?, ?)", (vid, tid))
+                report["added_rows"] += 1
+            else:
+                for k, n in lhc.repoint_village_parent(conn, vid, (tid, tname), dist).items():
+                    report["repointed"][k] = report["repointed"].get(k, 0) + n
+                report["moved_rows"] += 1
+    except Exception as exc:
+        conn.execute("ROLLBACK")
+        conn.close()
+        report["error"] = f"{type(exc).__name__}: {exc}"
+        return report
+    if not apply:
+        conn.execute("ROLLBACK")
+        conn.close()
+    else:
+        report["_conn"] = conn
+    return report
+
+
+def apply_village_batch(master: dict, plan: dict) -> None:
+    tehsils, villages = _india_village_index(master)
+    for item in plan["todo"]:
+        new_parent = tehsils[item["tehsil"][0]][0]
+        if item["op"] == "add":
+            new_parent.setdefault("villages", []).append({"id": item["id"], "name": item["name"]})
+        else:
+            rec, old_parent = villages[item["id"]]
+            old_parent["villages"].remove(rec)
+            new_parent.setdefault("villages", []).append(rec)
+            villages[item["id"]] = (rec, new_parent)
+
+
+def _check_written(reparsed: dict, plan: dict) -> list:
+    _, villages = _india_village_index(reparsed)
+    bad = []
+    for item in plan["todo"]:
+        got = villages.get(item["id"])
+        if got is None or got[1]["id"] != item["tehsil"][0]:
+            bad.append(item["id"])
+    return bad
+
+
+def run_village_batch(master: dict, master_path: Path, before_hash: str, db_path: Path, rows: list, args,
+                      *, single: bool = False) -> int:
+    """single=True is the one-row `add --category Village` path: it keeps that command's long-standing
+    behaviour (no --approved-by needed, exit 0 on a clean dry run) but now also writes india_villages."""
+    plan = plan_village_batch(master, rows, db_path)
+    adds = sum(1 for i in plan["todo"] if i["op"] == "add")
+    moves = len(plan["todo"]) - adds
+    print(f"\nVillage batch: {len(rows)} row(s): {adds} add, {moves} move, {len(plan['done'])} already done, "
+          f"{len(plan['blockers'])} refused")
+    for line, vid, reason in plan["blockers"][:50]:
+        print(f"BLOCKER: line {line} {vid}: {reason}")
+    if len(plan["blockers"]) > 50:
+        print(f"BLOCKER: ... and {len(plan['blockers']) - 50} more (see --log)")
+    if single and plan["done"]:
+        print(f"BLOCKER: id {rows[0]['id']!r} already exists")
+    log_path = getattr(args, "log", None)
+    if log_path:
+        import csv
+        with open(log_path, "w", encoding="utf-8", newline="") as f:
+            w = csv.writer(f)
+            w.writerow(["line", "op", "id", "name", "from_tehsil", "to_tehsil", "status"])
+            for i in plan["todo"]:
+                w.writerow([i["line"], i["op"], i["id"], i["name"], i.get("old_parent", ""), i["tehsil"][0], "todo"])
+            for r in plan["done"]:
+                w.writerow([r["line"], r["op"], r["id"], r["name"], "", r["parent"], "already done"])
+            for line, vid, reason in plan["blockers"]:
+                w.writerow([line, "", vid, "", "", "", "refused: " + reason])
+        print(f"Per-row log: {log_path}")
+    if not plan["ok"] or (single and plan["done"]):
+        print("\nNo file was modified.")
+        return 1
+    if not plan["todo"]:
+        print("\nNothing to do: every row is already done. No file was modified.")
+        return 0
+    for i in plan["todo"][:20]:
+        what = f"add {i['id']} {i['name']!r}" if i["op"] == "add" else f"move {i['id']} {i['name']!r} from {i['old_parent']}"
+        print(f"  {what} -> {i['tehsil'][0]} {i['tehsil'][1]!r} ({i['district'][0]})")
+    if len(plan["todo"]) > 20:
+        print(f"  ... {len(plan['todo']) - 20} more")
+    print("Crosswalk rows: none (village ids never change in a batch)")
+    if not db_path.is_file():
+        print(f"BLOCKER: database not found at {db_path}\n\nNo file was modified.")
+        return 2
+    report = db_village_batch(db_path, plan, apply=False)
+    print(f"\nDatabase: {db_path}")
+    if "error" in report:
+        print(f"BLOCKER: database step failed and was rolled back: {report['error']}\n\nNo file was modified.")
+        return 1
+    print(f"  india_villages rows added (dry run, rolled back): {report['added_rows']}")
+    print("  Re-pointed (dry run, rolled back): " +
+          (", ".join(f"{k}={v}" for k, v in report["repointed"].items() if v) or "nothing to re-point"))
+    blockers = []
+    if args.apply and not single and not args.approved_by:
+        blockers.append("--approved-by is required to apply a batch")
+    if args.apply and not single and not args.evidence:
+        blockers.append("--evidence is required to apply a batch (e.g. 'LGD 2026-12-08, Phase E <state>')")
+    if args.apply and not getattr(args, "_format_safe", True):
+        blockers.append("this master's formatting would change on write (not compact JSON); use splice_india.py")
+    for b in blockers:
+        print(f"BLOCKER: {b}")
+    if not args.apply:
+        print("\nDry-run complete (no --apply given). No file was modified and no database row was changed.")
+        return 1 if blockers else 0
+    if blockers:
+        print("\nNo file was modified.")
+        return 1
+
+    if sha256_of(master_path) != before_hash:
+        print("BLOCKER: master changed on disk since it was read -- refusing.", file=sys.stderr)
+        return 2
+    backup_path = master_path.with_name(
+        f"{master_path.stem}.before_edit_master_location_{datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')}{master_path.suffix}")
+    shutil.copy2(master_path, backup_path)
+    if sha256_of(backup_path) != before_hash:
+        print("BLOCKER: backup checksum mismatch -- refusing to proceed.", file=sys.stderr)
+        return 2
+    db_backup = _backup_db(db_path)
+    print(f"\nBackups: {backup_path}\n         {db_backup}")
+
+    apply_village_batch(master, plan)
+    tmp_path = master_path.with_suffix(master_path.suffix + ".tmp")
+    with open(tmp_path, "w", encoding="utf-8") as f:
+        f.write(json.dumps(master, ensure_ascii=False))
+    with open(tmp_path, encoding="utf-8") as f:
+        bad = _check_written(json.load(f), plan)
+    if bad:
+        tmp_path.unlink(missing_ok=True)
+        print(f"BLOCKER: re-parsed master does not show {len(bad)} change(s) (first: {bad[0]}) -- nothing written.",
+              file=sys.stderr)
+        return 2
+
+    report = db_village_batch(db_path, plan, apply=True)
+    if "error" in report:
+        tmp_path.unlink(missing_ok=True)
+        print(f"BLOCKER: database step failed and was rolled back: {report['error']}")
+        return 2
+    conn = report.pop("_conn")
+    conn.execute("COMMIT")
+    conn.close()
+    try:
+        tmp_path.replace(master_path)
+    except OSError as exc:
+        shutil.copy2(db_backup, db_path)
+        print(f"BLOCKER: could not replace the master ({exc}); database restored from {db_backup}.", file=sys.stderr)
+        return 2
+    print(f"Applied. SHA-256 after: {sha256_of(master_path)}")
+    print(f"  india_villages rows added: {report['added_rows']}; villages moved: {report['moved_rows']}")
+    print("  Re-pointed: " + (", ".join(f"{k}={v}" for k, v in report["repointed"].items() if v) or "nothing"))
+    try:
+        print("  " + _rebuild_search_index(db_path))
+    except Exception as exc:  # the change itself is done; say so plainly
+        print(f"WARNING: the villages are written, but the search index rebuild failed ({exc}); "
+              "restart the app or run search_core.build_index() before relying on search/coverage")
+    print("NOTE: regenerate static/data/subcontinent_districts.json and india_districts_tehsils.json if a "
+          "tehsil's village count is shown anywhere; tehsil and district ids did not change.")
+    return 0
+
+
 def apply_change(master: dict, plan: dict) -> None:
     if plan["op"] == "add":
         plan["parent"].setdefault(plan["parent_child_key"], []).append(plan["new_record"])
@@ -721,9 +1064,12 @@ def apply_change(master: dict, plan: dict) -> None:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("op", choices=["add", "rename", "remove", "reparent", "merge"])
-    ap.add_argument("--category", required=True, choices=["State", "District", "Tehsil", "Village"])
-    ap.add_argument("--id", required=True, help="The record's own dotted id (for 'add', the NEW id to create)")
+    ap.add_argument("op", choices=["add", "rename", "remove", "reparent", "merge", "batch"])
+    ap.add_argument("--category", choices=["State", "District", "Tehsil", "Village"],
+                    help="Required for every op except batch")
+    ap.add_argument("--id", help="The record's own dotted id (for 'add', the NEW id to create); not for batch")
+    ap.add_argument("--ops", help="batch: CSV of village rows (op,category,id,name,parent,evidence)")
+    ap.add_argument("--log", help="batch: write one line per row (todo / already done / refused) to this CSV")
     ap.add_argument("--name", help="Required for 'add' and 'rename'")
     ap.add_argument("--parent", help="Required for 'add' -- the immediate parent's own id")
     ap.add_argument("--master", help="Override the Master JSON path (for tests, point at a fixture file)")
@@ -735,6 +1081,13 @@ def main() -> int:
     ap.add_argument("--approved-by", help="reparent/merge: who approved it (required with --apply)")
     ap.add_argument("--apply", action="store_true", help="Write the change. Without this, dry-run only.")
     args = ap.parse_args()
+    if args.op == "batch":
+        if not args.ops:
+            print("BLOCKER: batch needs --ops <csv>", file=sys.stderr)
+            return 2
+    elif not (args.category and args.id):
+        print("BLOCKER: --category and --id are required", file=sys.stderr)
+        return 2
     if args.op == "reparent" and not (args.parent and (args.new_id or args.category == "Village")):
         print("BLOCKER: reparent needs --parent, and --new-id for a Tehsil", file=sys.stderr)
         return 2
@@ -772,6 +1125,19 @@ def main() -> int:
     db_path = Path(args.db_path) if args.db_path else Path(dbmod.DB_PATH)
     args._db_path = db_path
 
+    if args.op == "batch":
+        try:
+            rows = read_village_batch(Path(args.ops).expanduser())
+        except (OSError, ValueError) as exc:
+            print(f"BLOCKER: {exc}\n\nNo file was modified.")
+            return 2
+        return run_village_batch(master, master_path, before_hash, db_path, rows, args)
+    if args.op == "add" and args.category == "Village":
+        # 2026-12-22: a new village also needs its india_villages row (registration, search and
+        # coverage read that table), so it goes through the village batch with one row.
+        row = {"op": "add", "category": "Village", "id": args.id, "name": args.name.strip(),
+               "parent": args.parent, "evidence": args.evidence or "", "line": 0}
+        return run_village_batch(master, master_path, before_hash, db_path, [row], args, single=True)
     if args.op in ("reparent", "merge"):
         return run_structural(master, master_path, before_hash, db_path, args)
 
