@@ -218,7 +218,7 @@ REFERENCE_CATALOGUE = (
     ("volunteers", "group_id", "id"),
     ("subgroups", "location_id", "id"),
     ("subgroups", "village_id", "id"),
-    ("wallets", "owner_id", "wallet"),
+    ("wallets", "owner_id", "wallet"),         # a merged council wallet stays as balance-0 history (see count_references)
     ("mint_log", "owner_id", "keep"),
     ("qpunch_addresses", "location_id", "keep"),
     ("qpunch_councils", "location_id", "id"),
@@ -300,9 +300,13 @@ def count_references(conn, ids) -> dict:
                 for hit in _chain_hits(raw, ids):
                     counts[hit] = counts.get(hit, 0) + 1
         elif how == "wallet":
+            # a balance-0 council wallet holding no Qoins is the retired place's kept history row
+            # (absorb_wallet, owner decision 2026-12-22): resolved through the crosswalk, not counted
             for i in ids:
-                n = conn.execute(f'SELECT COUNT(*), COALESCE(SUM(balance_qoins), 0) FROM "{table}" WHERE "{col}" = ? '
-                                 "AND owner_type != 'user' AND owner_type != 'case'", (i,)).fetchone()
+                n = conn.execute(f'SELECT COUNT(*), COALESCE(SUM(balance_qoins), 0) FROM "{table}" w WHERE "{col}" = ? '
+                                 "AND owner_type != 'user' AND owner_type != 'case' "
+                                 "AND (balance_qoins != 0 OR EXISTS (SELECT 1 FROM qoins q WHERE q.wallet_id = w.id))",
+                                 (i,)).fetchone()
                 if n[0]:
                     counts[i] = n[0]
         else:
@@ -491,15 +495,15 @@ def repoint(conn, moves: dict, parents: dict | None = None, village_parent_moves
                     has_new = conn.execute(f'SELECT id FROM "{table}" WHERE owner_type = ? AND "{col}" = ?',
                                            (otype, new)).fetchone()
                     if has_new:
-                        # both places have a council wallet: the retired one's Qoins, history and
-                        # mint log join the survivor's wallet and the retired row goes (single
-                        # ledger, A0, 2026-12-22; before A0 this stopped the run when it held Qoins)
+                        # both places have a council wallet: the retired one's Qoins move to the
+                        # survivor's wallet; the retired row stays as a balance-0 history row with
+                        # its own past ledger and mint log (single ledger, A0, 2026-12-22)
                         import wallet_core
                         try:
-                            wallet_core.absorb_wallet(conn, wid, has_new[0])
+                            moved = wallet_core.absorb_wallet(conn, wid, has_new[0])
                         except ValueError as e:
                             raise sqlite3.IntegrityError(f"wallet {otype}:{old}: {e}") from e
-                        n += 1
+                        n += 1 if moved else 0
                     else:
                         # same wallet, same balance and ledger: only its owner label follows the place
                         n += conn.execute(f'UPDATE "{table}" SET "{col}" = ? WHERE id = ?', (new, wid)).rowcount

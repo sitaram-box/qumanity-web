@@ -349,7 +349,7 @@ code, out = run_tool("merge", "--category", "Tehsil", "--id", "NS.HR.8.3", "--in
                      "--evidence", "test", "--approved-by", "owner (test)",
                      "--master", str(master_path), "--db-path", _DB_PATH, "--apply")
 # Single ledger (A0, 2026-12-22): council wallets on both sides now merge -- the retired place's
-# Qoins, history and mint log join the survivor's wallet -- but only when the retired wallet's
+# Qoins join the survivor's wallet and the retired row stays as balance-0 history -- but only when the retired wallet's
 # balance matches the Qoins it holds. These two were written straight into balance_qoins with no Qoins behind them (the
 # pre-A0 drift), so the merge must stop and touch nothing.
 check("a wallet whose balance has no Qoins behind it blocks a merge", code != 0 and "ledger check" in out)
@@ -361,6 +361,9 @@ for owner, bal in (("NS.HR.8.3", 5), ("NS.HR.C.1", 9)):
     for d in qoin_core.to_qoins(bal):
         conn.execute("INSERT INTO qoins (wallet_id, denomination, created_at) VALUES (?, ?, '2026-12-22T00:00:00+00:00')", (wid, d))
 conn.commit()
+old_wid = conn.execute("SELECT id FROM wallets WHERE owner_type = 'tehsil' AND owner_id = 'NS.HR.8.3'").fetchone()[0]
+conn.execute("INSERT INTO wallet_transactions (wallet_id, amount_qoins, reason, locked) VALUES (?, 5, 'donation_location', 0)", (old_wid,))
+conn.commit()
 code, out = run_tool("merge", "--category", "Tehsil", "--id", "NS.HR.8.3", "--into", "NS.HR.C.1",
                      "--evidence", "test", "--approved-by", "owner (test)",
                      "--master", str(master_path), "--db-path", _DB_PATH, "--apply")
@@ -371,8 +374,18 @@ c4 = dbmod.get_db()
 bals = {r[0]: r[1] for r in c4.execute("SELECT owner_id, balance_qoins FROM wallets WHERE owner_id IN ('NS.HR.8.3', 'NS.HR.C.1')")}
 held = c4.execute("""SELECT COALESCE(SUM(q.denomination), 0) FROM qoins q JOIN wallets w ON w.id = q.wallet_id
                      WHERE w.owner_type = 'tehsil' AND w.owner_id = 'NS.HR.C.1'""").fetchone()[0]
-check("... the survivor holds both councils' Qoins (5 + 9 = 14) and the retired wallet row is gone",
-      bals.get("NS.HR.C.1") == 14 and held == 14 and "NS.HR.8.3" not in bals)
+check("... the survivor holds both councils' Qoins (5 + 9 = 14)", bals.get("NS.HR.C.1") == 14 and held == 14)
+check("... the retired wallet row is kept as balance-0 history, holding no Qoins",
+      bals.get("NS.HR.8.3") == 0
+      and c4.execute("SELECT COUNT(*) FROM qoins WHERE wallet_id = ?", (old_wid,)).fetchone()[0] == 0)
+check("... its past ledger row stays on it (history not rewritten) and the move is recorded on both sides",
+      [tuple(r) for r in c4.execute("SELECT amount_qoins, reason FROM wallet_transactions WHERE wallet_id = ? ORDER BY id", (old_wid,))]
+      == [(5, "donation_location"), (-5, "location_merge_out")]
+      and c4.execute("""SELECT COUNT(*) FROM wallet_transactions t JOIN wallets w ON w.id = t.wallet_id
+                        WHERE w.owner_id = 'NS.HR.C.1' AND t.reason = 'location_merge_in' AND t.amount_qoins = 5""").fetchone()[0] == 1)
+import wallet_core  # noqa: E402
+check("... and the ledger check passes for both wallets",
+      not [b for b in wallet_core.ledger_check(c4) if b["owner_id"] in ("NS.HR.8.3", "NS.HR.C.1")])
 c4.close()
 # ------------------------------------------------------------------ Part 5
 print("\nPart 5: village reparent (id unchanged), e.g. Panipat Rural -> Matlauda")

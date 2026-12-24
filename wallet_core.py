@@ -309,12 +309,19 @@ def merge_qoins(conn, owner_type: str, owner_id: str) -> list[int]:
 
 def absorb_wallet(conn, from_wallet_id: int, into_wallet_id: int) -> int:
     """A retired place's council wallet merges into the surviving place's wallet
-    (location_history_core.repoint, when both places already have one). The same physical Qoins,
-    the ledger history and the mint_log rows all move to the survivor's wallet, the survivor's
-    balance grows by the amount moved, and the emptied wallet row is deleted -- exactly what
-    happens when only the retired place has a wallet and it is simply relabelled. Not a mint and
-    not a transfer. Refuses (ValueError) if the retired wallet's balance does not match the Qoins
-    it holds. Returns the amount moved. Does not commit: the caller's merge is one transaction."""
+    (location_history_core.repoint, when both places already have one).
+
+    The physical Qoins move to the survivor's wallet and the survivor's balance grows by that
+    amount. The retired wallet row is KEPT (owner decision 2026-12-22) as a balance-0 historical
+    row under its retired Location ID, which the crosswalk (location_id_history) maps to the
+    survivor. Its past wallet_transactions and mint_log rows stay where they are -- history is
+    never rewritten (HANDOVER section 12). The move itself is recorded as a pair of ledger rows:
+    -amount 'location_merge_out' on the retired wallet and +amount 'location_merge_in' on the
+    survivor. Not a mint. Both wallets pass the ledger check afterwards.
+
+    Refuses (ValueError) if the retired wallet's balance does not match the Qoins it holds.
+    Returns the amount moved (0 = nothing to move, nothing written). Does not commit: the
+    caller's merge is one transaction."""
     if from_wallet_id == into_wallet_id:
         return 0
     amount = conn.execute("SELECT COALESCE(SUM(denomination), 0) FROM qoins WHERE wallet_id = ?",
@@ -322,13 +329,15 @@ def absorb_wallet(conn, from_wallet_id: int, into_wallet_id: int) -> int:
     cache = conn.execute("SELECT balance_qoins FROM wallets WHERE id = ?", (from_wallet_id,)).fetchone()[0]
     if cache != amount:
         raise ValueError(f"wallet {from_wallet_id}: balance {cache} does not match its Qoins ({amount}); run the ledger check first")
+    if amount == 0:
+        return 0
     conn.execute("UPDATE qoins SET wallet_id = ? WHERE wallet_id = ?", (into_wallet_id, from_wallet_id))
-    conn.execute("UPDATE wallet_transactions SET wallet_id = ? WHERE wallet_id = ?", (into_wallet_id, from_wallet_id))
-    if conn.execute("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'mint_log'").fetchone():
-        conn.execute("UPDATE mint_log SET wallet_id = ? WHERE wallet_id = ?", (into_wallet_id, from_wallet_id))
-    conn.execute("UPDATE wallets SET balance_qoins = balance_qoins + ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?",
-                 (amount, into_wallet_id))
-    conn.execute("DELETE FROM wallets WHERE id = ?", (from_wallet_id,))
+    for wid, signed, reason in ((from_wallet_id, -amount, "location_merge_out"),
+                                (into_wallet_id, amount, "location_merge_in")):
+        conn.execute("INSERT INTO wallet_transactions (wallet_id, amount_qoins, reason, locked) VALUES (?, ?, ?, 0)",
+                     (wid, signed, reason))
+        conn.execute("UPDATE wallets SET balance_qoins = balance_qoins + ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?",
+                     (signed, wid))
     return amount
 
 
