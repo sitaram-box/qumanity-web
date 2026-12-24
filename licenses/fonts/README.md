@@ -10,3 +10,10 @@ loaded from Google Fonts by `theme_core.py`; nothing is modified or renamed.
 | Body text (and headings for Gujarati, Odia, Malayalam) | Noto Serif, Noto Serif Devanagari, Noto Serif Bengali, Noto Serif Gurmukhi, Noto Serif Kannada, Noto Serif Tamil, Noto Serif Telugu, Noto Serif Gujarati, Noto Serif Oriya, Noto Serif Malayalam |
 | Urdu | Noto Nastaliq Urdu |
 | IDs and codes | Noto Sans Mono |
+
+## Fonts bundled for printed Q-Cards
+
+Two more OFL families are bundled as files (not loaded from Google Fonts) because the blank
+Standard Q-Card PDF is drawn on the server by `q_card_blank.py`: `static/fonts/NotoSansDevanagari.ttf`
+(Hindi cards) and `static/fonts/NotoSansOriya.ttf` (Odia cards), Noto version 2.007, unmodified.
+Licence text: `notosansdevanagari-OFL.txt` and `notosansoriya-OFL.txt`.

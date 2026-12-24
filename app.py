@@ -66,6 +66,7 @@ import lunar_core
 import logout_review_core
 import announcements_core
 import admin_queries_core
+import q_card_blank
 import q_card_core
 import reports_core
 import search_core
@@ -8841,7 +8842,9 @@ def admin_q_cards():
     user_type = request.args.get("type", "real")
     if user_type not in ("real", "test"):
         user_type = "real"
-    return render_template("admin_q_cards.html", user_type=user_type)
+    blank_states = sorted(q_card_blank.states().items(), key=lambda kv: kv[1])
+    return render_template("admin_q_cards.html", user_type=user_type, blank_states=blank_states,
+                           blank_langs=q_card_blank.CARD_LANG_NAMES, blank_max=q_card_blank.MAX_CARDS)
 
 
 @app.route("/admin/q-cards/data")
@@ -9074,6 +9077,46 @@ def admin_q_cards_bulk_issue_and_combine():
     writer.write(buf)
     buf.seek(0)
     return send_file(buf, mimetype="application/pdf", as_attachment=True, download_name="q_cards_combined.pdf")
+
+
+@app.route("/api/admin/q-cards/blank.pdf")
+def api_admin_q_cards_blank():
+    """Blank Standard Q-Cards for one state's sign-up drive (card layout v8A, q_card_blank.py):
+    ?state=<state id, e.g. ES.OR>&lang=<en|hi|or, default follows the state>&count=<1..1000, rounded
+    up to whole A4 sheets of 10>. Every write-in box is empty and no member data or q_cards row is
+    involved, but it stays Mentor (Admin) only like the other Q-Card tools, and every download is
+    written to the staff audit log (a GET, so the POST-only audit hook doesn't see it)."""
+    if not session.get("user_id"):
+        return jsonify({"error": "Please sign in again"}), 401
+    if not _is_admin():
+        return jsonify({"error": "Admin access required"}), 403
+    state = (request.args.get("state") or "").strip().upper()
+    if state not in q_card_blank.states():
+        return jsonify({"error": "Choose a state for this batch of cards"}), 400
+    lang = (request.args.get("lang") or "").strip().lower() or q_card_blank.default_lang(state)
+    if lang not in q_card_blank.CARD_LANGS:
+        return jsonify({"error": "Cards can't be printed in this language yet"}), 400
+    try:
+        count = int(request.args.get("count", q_card_blank.CARDS_PER_PAGE))
+    except (TypeError, ValueError):
+        count = 0
+    if not 1 <= count <= q_card_blank.MAX_CARDS:
+        return jsonify({"error": "Number of cards must be between 1 and 1000"}), 400
+    try:
+        pdf_bytes = q_card_blank.render_blank_sheet(state, lang, count)
+    except RuntimeError:
+        return jsonify({"error": "Hindi and Odia cards can't be printed on this server right now"}), 503
+    pages = q_card_blank.pages_for(count)
+    conn = get_db()
+    try:
+        uid = session["user_id"]
+        staff_core.log_action(conn, uid, _actor_role(conn, uid), "download_blank_standard", "q_card",
+                              location_id=state, after={"state": state, "lang": lang, "pages": pages,
+                                                        "cards": pages * q_card_blank.CARDS_PER_PAGE})
+    finally:
+        conn.close()
+    return send_file(io.BytesIO(pdf_bytes), mimetype="application/pdf", as_attachment=True,
+                     download_name=f"qumanity_blank_q_cards_{state}_{lang}_{pages * q_card_blank.CARDS_PER_PAGE}.pdf")
 
 
 @app.route("/api/admin/run-dob-migration", methods=["POST"])

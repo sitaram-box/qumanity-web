@@ -3746,5 +3746,21 @@
   "reg_dp_ok": "OK",
   "register.dob_field.pick_date_of_birth": "Pick date of birth",
   "register.dob_field.placeholder": "Day, Month, Year",
-  "err.location.sign_see_villages_members": "Please sign in to see a village's members"
+  "err.location.sign_see_villages_members": "Please sign in to see a village's members",
+  "err.admin.cards_cant_printed_language": "इस भाषा में अभी कार्ड नहीं छप सकते",
+  "err.admin.choose_state_batch_cards": "कार्ड के इस बैच के लिए राज्य चुनें",
+  "err.admin.hindi_odia_cards_cant": "हिंदी और ओड़िया कार्ड अभी इस सर्वर पर नहीं छप सकते",
+  "err.admin.number_cards_must_between": "कार्ड की संख्या 1 से 1000 के बीच होनी चाहिए",
+  "err.q_card_blank.card_language_not_available": "Card language '{lang}' is not available",
+  "err.q_card_blank.hindi_odia_cards_need": "Hindi and Odia cards need the uharfbuzz package to print correctly",
+  "err.q_card_blank.number_cards_must_between": "Number of cards must be between 1 and {max_cards}",
+  "err.q_card_blank.unknown_state": "Unknown state '{state_code}'",
+  "office.qc.blank.choose_state": "राज्य चुनें",
+  "office.qc.blank.count": "कार्ड की संख्या",
+  "office.qc.blank.download": "PDF डाउनलोड करें",
+  "office.qc.blank.hint": "हर A4 शीट पर 10 कार्ड, पूरी शीट तक बढ़ाकर। सभी खाने खाली हैं; राज्य का प्रीफ़िक्स छपा है। एक तरफ़ छापें और पीछे की तरफ़ खाली छोड़ें। ऐप और QR कोड पक्के होने तक इस्तेमाल के लिए न छापें।",
+  "office.qc.blank.lang_follows_state": "राज्य के अनुसार",
+  "office.qc.blank.language": "कार्ड की भाषा",
+  "office.qc.blank.state": "राज्य",
+  "office.qc.blank.title": "खाली स्टैंडर्ड Q-Card"
 }

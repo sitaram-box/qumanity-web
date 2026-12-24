@@ -3746,5 +3746,21 @@
   "reg_dp_ok": "OK",
   "register.dob_field.pick_date_of_birth": "Pick date of birth",
   "register.dob_field.placeholder": "Day, Month, Year",
-  "err.location.sign_see_villages_members": "Please sign in to see a village's members"
+  "err.location.sign_see_villages_members": "Please sign in to see a village's members",
+  "err.admin.cards_cant_printed_language": "ଏହି ଭାଷାରେ ଏବେ କାର୍ଡ ଛପା ଯାଇପାରିବ ନାହିଁ",
+  "err.admin.choose_state_batch_cards": "କାର୍ଡର ଏହି ବ୍ୟାଚ୍ ପାଇଁ ରାଜ୍ୟ ବାଛନ୍ତୁ",
+  "err.admin.hindi_odia_cards_cant": "ହିନ୍ଦୀ ଏବଂ ଓଡ଼ିଆ କାର୍ଡ ଏବେ ଏହି ସର୍ଭରରେ ଛପା ଯାଇପାରିବ ନାହିଁ",
+  "err.admin.number_cards_must_between": "କାର୍ଡ ସଂଖ୍ୟା 1 ରୁ 1000 ମଧ୍ୟରେ ହେବା ଦରକାର",
+  "err.q_card_blank.card_language_not_available": "Card language '{lang}' is not available",
+  "err.q_card_blank.hindi_odia_cards_need": "Hindi and Odia cards need the uharfbuzz package to print correctly",
+  "err.q_card_blank.number_cards_must_between": "Number of cards must be between 1 and {max_cards}",
+  "err.q_card_blank.unknown_state": "Unknown state '{state_code}'",
+  "office.qc.blank.choose_state": "ରାଜ୍ୟ ବାଛନ୍ତୁ",
+  "office.qc.blank.count": "କାର୍ଡ ସଂଖ୍ୟା",
+  "office.qc.blank.download": "PDF ଡାଉନଲୋଡ୍ କରନ୍ତୁ",
+  "office.qc.blank.hint": "ପ୍ରତି A4 ସିଟ୍‌ରେ 10ଟି କାର୍ଡ, ପୂରା ସିଟ୍ ପର୍ଯ୍ୟନ୍ତ ବଢ଼ାଇ। ସବୁ ଘର ଖାଲି; ରାଜ୍ୟ ପ୍ରିଫିକ୍ସ ଛପା ହୋଇଛି। ଗୋଟିଏ ପାଖରେ ଛାପନ୍ତୁ ଏବଂ ପଛ ପାଖ ଖାଲି ରଖନ୍ତୁ। ଆପ୍ ଏବଂ QR କୋଡ୍ ଚୂଡ଼ାନ୍ତ ନହେବା ପର୍ଯ୍ୟନ୍ତ ବ୍ୟବହାର ପାଇଁ ଛାପନ୍ତୁ ନାହିଁ।",
+  "office.qc.blank.lang_follows_state": "ରାଜ୍ୟ ଅନୁସାରେ",
+  "office.qc.blank.language": "କାର୍ଡର ଭାଷା",
+  "office.qc.blank.state": "ରାଜ୍ୟ",
+  "office.qc.blank.title": "ଖାଲି ଷ୍ଟାଣ୍ଡାର୍ଡ Q-Card"
 }

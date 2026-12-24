@@ -26,6 +26,10 @@
     .qcv-pill.issued-no-pdf { background: rgba(255, 153, 51, 0.18); color: var(--qm-gold-text); }
     .qcv-empty { color: var(--qm-text-dim); padding: 20px; }
     .qcv-btn-disabled { opacity: 0.5; pointer-events: none; }
+    .qcv-blank { flex-wrap: wrap; align-items: center; gap: 8px; }
+    .qcv-blank h2 { flex-basis: 100%; margin: 0; font-size: 16px; }
+    .qcv-blank .qcv-meta { flex-basis: 100%; margin: 0; }
+    .qcv-blank input[type=number] { width: 90px; }
   </style>
   {% include "partials/_vedic_head.html" %}
   {% if theme.enabled() %}<link rel="stylesheet" href="{{ static_versioned('css/vedic_tools.css') }}" />{% endif %}
@@ -55,6 +59,26 @@
       </label>
       <span id="qcv-combined-wrap"></span>
     </div>
+
+    <form class="qcv-toolbar qcv-blank" method="get" action="{{ url_for('api_admin_q_cards_blank') }}">
+      <h2>{{ t("office.qc.blank.title", "Blank Standard Q-Cards") }}</h2>
+      <label class="qcv-filter-label" for="qcv-blank-state">{{ t("office.qc.blank.state", "State") }}</label>
+      <select id="qcv-blank-state" name="state" class="qm-input" required>
+        <option value="">{{ t("office.qc.blank.choose_state", "Choose a state") }}</option>
+        {% for sid, sname in blank_states %}<option value="{{ sid }}">{{ sname }} ({{ sid }})</option>
+        {% endfor %}
+      </select>
+      <label class="qcv-filter-label" for="qcv-blank-lang">{{ t("office.qc.blank.language", "Card language") }}</label>
+      <select id="qcv-blank-lang" name="lang" class="qm-input">
+        <option value="">{{ t("office.qc.blank.lang_follows_state", "Follows the state") }}</option>
+        {% for code, lname in blank_langs.items() %}<option value="{{ code }}">{{ lname }}</option>
+        {% endfor %}
+      </select>
+      <label class="qcv-filter-label" for="qcv-blank-count">{{ t("office.qc.blank.count", "Number of cards") }}</label>
+      <input id="qcv-blank-count" name="count" type="number" class="qm-input" min="1" max="{{ blank_max }}" step="1" value="10" required />
+      <button type="submit" class="qm-btn qm-btn-primary">{{ t("office.qc.blank.download", "Download PDF") }}</button>
+      <p class="qcv-meta">{{ t("office.qc.blank.hint", "10 cards per A4 sheet, rounded up to whole sheets. Every box is empty; the state prefix is printed. Print single-sided and leave the back blank. Do not print for use until the app and the QR code are final.") }}</p>
+    </form>
 
     <p class="qcv-meta" id="qcv-meta"></p>
 

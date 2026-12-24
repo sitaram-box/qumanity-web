@@ -3746,5 +3746,21 @@
   "reg_dp_ok": "OK",
   "register.dob_field.pick_date_of_birth": "Pick date of birth",
   "register.dob_field.placeholder": "Day, Month, Year",
-  "err.location.sign_see_villages_members": "Please sign in to see a village's members"
+  "err.location.sign_see_villages_members": "Please sign in to see a village's members",
+  "err.admin.cards_cant_printed_language": "Cards can't be printed in this language yet",
+  "err.admin.choose_state_batch_cards": "Choose a state for this batch of cards",
+  "err.admin.hindi_odia_cards_cant": "Hindi and Odia cards can't be printed on this server right now",
+  "err.admin.number_cards_must_between": "Number of cards must be between 1 and 1000",
+  "err.q_card_blank.card_language_not_available": "Card language '{lang}' is not available",
+  "err.q_card_blank.hindi_odia_cards_need": "Hindi and Odia cards need the uharfbuzz package to print correctly",
+  "err.q_card_blank.number_cards_must_between": "Number of cards must be between 1 and {max_cards}",
+  "err.q_card_blank.unknown_state": "Unknown state '{state_code}'",
+  "office.qc.blank.choose_state": "Choose a state",
+  "office.qc.blank.count": "Number of cards",
+  "office.qc.blank.download": "Download PDF",
+  "office.qc.blank.hint": "10 cards per A4 sheet, rounded up to whole sheets. Every box is empty; the state prefix is printed. Print single-sided and leave the back blank. Do not print for use until the app and the QR code are final.",
+  "office.qc.blank.lang_follows_state": "Follows the state",
+  "office.qc.blank.language": "Card language",
+  "office.qc.blank.state": "State",
+  "office.qc.blank.title": "Blank Standard Q-Cards"
 }
