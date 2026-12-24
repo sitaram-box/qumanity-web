@@ -38,6 +38,22 @@ These were added in October 2026 and are documented in their own files:
   only their own village's council messages. See
   [docs/ADMIN_PANEL.md](docs/ADMIN_PANEL.md).
 
+## December 2026 additions
+
+- **Back Office** (`/office`): one staff desk for Mentors, Managers,
+  Councils and Agents, with roles decided on the server. See
+  `docs/HANDOVER.md` §23.1.
+- **Search & Explore**: one search box for places and people
+  (`/api/search`), and read-only boards for any place (`/explore`). See
+  `docs/HANDOVER.md` §23.2.
+- **12-language interface**: English plus 12 Indian languages, with a
+  language picker. Brand words (Qoin, Q-Card, Q-Mail, Karma) stay in
+  Latin script.
+- **India geography from LGD**: districts, tehsils and villages follow
+  the Government of India's Local Government Directory. Old IDs are kept
+  through a crosswalk table, so nothing a member holds breaks. See
+  `docs/HANDOVER.md` §24.
+
 Every route, module and table is listed in [docs/API.md](docs/API.md),
 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and
 [docs/DATA_MODEL.md](docs/DATA_MODEL.md).

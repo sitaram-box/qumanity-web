@@ -5,6 +5,10 @@
 **Updated 7 December 2026** with §7, board post language, translation and the voting lock
 (`a11cf36`, `54e0fde`, `4093e16`).
 
+**Status, 24 December 2026: done.** All 7 areas below are implemented in the app, in app commits
+`2550444`…`1b315e7`, shipped as app 1.0.7 (5–7 December 2026). Area 6 (Back Office) stays web-first
+by design, as planned. `QM_BOARD_STRICT_OPEN` is on by default (`3fcde2d`).
+
 This is the list of website API changes the phone app (`Qumanity_App`) needs to catch up with. Every
 route and response field below was checked against `app.py`, and the example responses were taken
 from a test server. The app's own code was not opened for this plan, so each item says what the

@@ -2,6 +2,8 @@
 
 Every JSON route in qumanity-web's `app.py`, read from the code on 11 October 2026, updated 14 October 2026, 17 October 2026 and 18 October 2026: 178 routes under `/api`, counted as rules in the Flask URL map at commit c09b91f. Seven of those rules accept two methods (shown as `GET/POST`), so the tables hold 185 method-and-path pairs; on 18 October 2026 the pairs in the tables were compared with the pairs in the URL map, and the two sets are identical. The website and the phone app call the same routes. `docs/phone_app_api.md` describes only the routes the phone app uses; this file covers all of them.
 
+**24 December 2026**: re-counted against `app.url_map` after the 24 December 2026 launch stack (on `d1df7ef`): 385 rules in all, 342 under `/api`, 355 method-and-path pairs under `/api` (HEAD and OPTIONS not counted). The tables below were last reconciled at 202 pairs (25 October 2026). Routes added since then, such as the Back Office, Search and Explore, onboarding, profile save, the board voting lock, council stamps, Report and Block, and Your data (download, delete Q-Mail, ask to erase), are described in `docs/phone_app_api.md`, `docs/PHONE_APP_MIGRATION_PLAN.md` and HANDOVER §23 until a full table pass is done.
+
 ## Conventions
 
 - **Base URL:** `https://qumanity.in` in production, `http://localhost:5000` locally.
@@ -27,7 +29,7 @@ One route still exposes member data without sign-in. It is marked ⚠ below and 
 
 | Route | Problem |
 |---|---|
-| `GET /api/location/members/village/<path:village_id>` | Public. Lists names, gender and age category of a village's members. |
+| `GET /api/location/members/village/<path:village_id>` | Member (signed out: 401). Since 24 December 2026 (P0-4): residents of the village see each other's names, gender and age category; same-tehsil viewers and staff see names too, but a village of 1–4 members shows `"<5"` with no list; other signed-in viewers get the count only; hidden members show as "Private member". |
 
 Closed on 14 October 2026:
 
@@ -75,7 +77,7 @@ Closed on 14 October 2026:
 | GET | `/api/continent/stats/<path:continent_id>` | Public |  | (built by a helper) |
 | GET | `/api/location/stats/<level>/<path:location_id>` | Public | query: `basis` | `level`, `location_id`, `basis`, `total_humans`, `gender`, `age_bands`, `elements`, `signs`, `karma_total`, `qoins_wallet_balance` (counts from 1 to 4 shown as `"<5"`) |
 | GET | `/api/location/stats/<level>/<path:location_id>.csv` | Public | query: `basis` | CSV with `metric,value` rows: the same fields and suppression |
-| GET | `/api/location/members/village/<path:village_id>` | Public ⚠ |  | `members` |
+| GET | `/api/location/members/village/<path:village_id>` | Member (residents see names; others see the count only; see above) |  | `members`, `count` |
 | GET | `/api/earth/stats` | Public |  | (built by a helper) |
 | GET | `/api/location/elements/<path:location_id>` | Public | query: `type` | `location_id`, `location_type`, `total_users`, `birth_users`, `<element>_count`, `<element>_percentage` (counts from 1 to 4 shown as `"<5"`, with the matching percentage `null`) |
 | GET | `/api/global/elements` | Public |  | `earth`, `all_locations` |

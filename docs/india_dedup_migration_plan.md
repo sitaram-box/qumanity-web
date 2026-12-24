@@ -1,6 +1,6 @@
 # India Location Duplicate Deduplication: Migration Plan
 
-**AWAITING APPROVAL — DO NOT EXECUTE.**
+**SUPERSEDED by India Geography Phases B–D (crosswalk-based, `location_id_history`), 15–21 December 2026. Do not execute.** Kept for history. See `docs/HANDOVER.md` §24.
 
 This is a future migration plan, not executable code. Nothing in this document has been run
 against `Qumanity_Master.json`, the derived JSON files, or the live database beyond the read-only

@@ -27,13 +27,12 @@ This describes the qumanity-web repository as of 11 October 2026, updated 14 Oct
                              v           v
                  Flask application (app.py, ~4,770 lines)
                  - page routes (/, /register, /dashboard, /qmail, ...)
-                 - JSON API (/api/..., 178 routes)
+                 - JSON API (/api/..., 342 rules*)
                  - business logic in the *_core.py modules
                              |
                              v
                  SQLite database (QM_DB_PATH)
-                 74 application tables created and migrated on
-                 boot, 2 more created on first use
+                 138 tables* on a freshly booted database
                              |
          +-------------------+---------------------+
          v                                         v
@@ -123,6 +122,8 @@ Added 25 October 2026. `window.QMAvatar.render(user, size)` is the one avatar re
 76 tables in a running database: 74 created on boot, and 2 that their module creates on first use (`chat_read_state` and `election_cycle_config`), plus SQLite's internal `sqlite_sequence`. Full list in `docs/DATA_MODEL.md`.
 
 *Corrected 18 October 2026: this section previously said 67 tables, and the diagram above said 64. Both were checked by building a fresh database: one built from commit c641f2c had 64 tables on boot. The 67 also counted the 2 tables created on first use and a legacy `election_history` table that no current code creates. Migrations 019–024 added 10 tables, so the totals are now 74 on boot and 76 in a running database.*
+
+*\* Re-counted 24 December 2026 after the 24 December 2026 launch stack (on `d1df7ef`): a freshly booted database has 138 tables (SQLite's `sqlite_sequence` not counted), and the Flask URL map has 342 rules under `/api`. Migrations are 001–003, 007–067 and 069–072 (68 files; 004–006 and 068 unused). The per-module table list in this file has not been redone.*
 
 | Subsystem | Tables | What they hold |
 |---|---|---|

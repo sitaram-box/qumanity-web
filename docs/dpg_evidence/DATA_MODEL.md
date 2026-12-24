@@ -8,7 +8,7 @@ There is no manual migration step. On every start, `ensure_database_ready()` in 
 1. Applies `db/schema.sql`, the base tables for members, zodiac, locations, wallets and elections.
 2. Seeds the zodiac reference data.
 3. Creates each `*_core.py` module's own tables.
-4. Runs the files in `migrations/` (001–003, 007–024; numbers 004–006 are unused) through `tools/run_migrations.py`.
+4. Runs the files in `migrations/` (001–003, 007–067, 069–072; numbers 004–006 and 068 are unused) through `tools/run_migrations.py`.
 5. Adds late columns to `users` (`_ensure_user_columns`).
 
 | Migration | Change |
@@ -38,6 +38,8 @@ Most activity tables carry `cycle_id` (the lunar cycle the row was written in) a
 76 application tables in a running database: 74 created on boot, and 2 that their module creates the first time it is used (`chat_read_state` and `election_cycle_config`). SQLite's internal `sqlite_sequence` is not counted. The list was first taken from the local development database on 11 October 2026, updated 17 October 2026, and checked on 18 October 2026 against a fresh database built from commit f1edd55. PK is the primary key and FK a declared foreign key. Many user references (`user_id`, `author_id` and so on) point to `users.id` by convention without a declared FK.
 
 *Corrected 18 October 2026: this line previously said 67 application tables. A fresh database built from commit c641f2c has 64 tables on boot. The 67 also counted the 2 tables created on first use and a legacy `election_history` table that no current code creates; that table is now removed from the list (see Elections and councils). Migrations 019–024 (18 October 2026) added the 10 tables in the Qmail, Council addresses and queue, and Admin Panel and export sections, which gives 74 on boot and 76 in a running database.*
+
+*Re-counted 24 December 2026 after the 24 December 2026 launch stack (on `d1df7ef`): a freshly booted database has 138 tables (`sqlite_sequence` not counted). The per-table list below has not been redone for the tables added since 18 October 2026.*
 
 The entries in the three sections added on 18 October 2026 also say who can read each table, because Document 07 (7.3) describes their access rules and this file must agree with it. The older entries do not have that column; their access rules are in Document 07.
 

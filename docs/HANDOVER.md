@@ -34,7 +34,8 @@ The website (`Qumanity_DPG`) is the single backend and business-logic source; th
 
 **B. Current website status.** Production: `https://web-production-126c3f.up.railway.app`,
 branch `main`. Latest known deployed/pushed commit at the time of this handover pass:
-`a3afcb4a161f981c073760ef01ac01cca28ab2f8` (§14 has the full commit history and the exact
+`a3afcb4a161f981c073760ef01ac01cca28ab2f8` (*24 December 2026: `main` is `d1df7ef` plus the launch stack; §24 records the
+India geography work of 14–21 December 2026*) (§14 has the full commit history and the exact
 verification evidence — don't assume this is still `HEAD` without re-checking `git log`/
 `git ls-remote`, since further approved work may have landed after this pass). Major implemented
 features: identity/registration (Public + Global Account, §9.3), Family Tree (§8,
@@ -59,7 +60,9 @@ geographical data-quality issue, deferred by explicit owner decision (2026-11-09
 both named "Tri Nagar" under district "Chandni Chowk" (`CS.DL.7.4`, 12 villages, and `CS.DL.7.14`,
 23 villages) are different, real administrative units that happen to share a display name — not a
 duplicate record. Both are retained unchanged; this is a known naming/data-quality issue, not a
-launch blocker, and is closed for this development phase.** Navi Mumbai (Ghansoli, Vashi, Nerul,
+launch blocker, and is closed for this development phase.** *Superseded 15 December 2026: Phase B
+merged the two Tri Nagar tehsils (`CS.DL.7.14` → `CS.DL.7.4`, with crosswalk rows), and the Ganesh
+Pura duplicate was fixed (`CS.DL.7.4.C` → `CS.DL.7.14.12`). See §24.* Navi Mumbai (Ghansoli, Vashi, Nerul,
 and 11 other nodes) is fully present in the master data, derived data, database, and registration
 API — confirmed live on production 2026-11-09, no further action needed.
 
@@ -272,6 +275,9 @@ State/Zone gracefully (`.get(level) or {}` throughout).
   DO NOT EXECUTE**. At least one open case (Tri Nagar) has real user references on both candidate
   survivor IDs, so the remaining groups cannot all be resolved the same way Bawana was. **No
   further deduplication is authorized.**
+  *Superseded 15–21 December 2026: done by other means. India Geography Phases B–D retired the
+  duplicates through the location ID crosswalk (`location_id_history`), so no ID is lost. The old
+  plan is not executed. See §24.*
 - `~/Desktop/0_Earth/` and its archived materials (`~/Desktop/0_Earth_Archive/`) have established
   preservation constraints — the live tree must never be restructured or deleted without being
   asked, and no filesystem changes were made to it during this documentation pass.
@@ -307,9 +313,9 @@ older summary.
 | Global Account (worldwide registration outside the 10 Public Account countries) | ✅ Implemented, tested, **committed and pushed to `origin/main`** (`a7d43a7`/`a157d7a`) | See §9.3 |
 | Perception Calculator | ✅ Implemented | 10 countries + an India zone, no State-level |
 | Notifications | ✅ Implemented, read-time aggregation only | `notify_core.py` synthesizes notifications by querying existing unread-message/reply state — there is no durable, independently-written notification log |
-| Report / Block member | ❌ Not built | Named gap; see §13 |
-| Privacy Policy / Terms of Service pages | ❌ Not built | Registration links to `#`; named gap, see §13 |
-| "Export my data" / "Delete my account" | ❌ Not built | Named gap; see §13 |
+| Report / Block member | ✅ Built 24 Dec 2026 (P0-2, migration 071) | Report on board posts, comments, Qmail and profiles goes to a Mentor queue; a block hides the blocked member's board content, Qmail and chat; the reporter is visible to staff only |
+| Privacy Policy / Terms of Service pages | ✅ Published at `/privacy` and `/terms` since `8951636` (11 Nov 2026) | Content brought up to date 24 Dec 2026 (P0-5): fixed "Last updated" date, staff access by role, Report/Block, Your data; open to every person of any age, one account per person |
+| "Export my data" / "Delete my account" | ✅ Built 24 Dec 2026 (P0-3, migration 072) | `GET /api/me/export`; delete own Qmail copies (purged after 90 days); ask to erase the account, reviewed by a Mentor, anonymised as "Former member" |
 
 ---
 
@@ -942,7 +948,7 @@ submission and approval; and `_present_village_id()` confirmed `None` throughout
 attempt — checked independently of the account's age/zodiac/voting-cycle state, so the earlier
 report's incidental zodiac mismatch is not what is protecting this path. Full regression:
 **33 test files, 1,370 checks, 0 failures** (re-run fresh this session, superseding the
-previously reported 1,380/30 figure above, which predates both the Phase 0–3 work and this fix).
+previously reported 1,380/30 figure above, which predates both the Phase 0–3 work and this fix). *(24 December 2026: now 106 test files, see §24.)*
 
 **Mobile UI exploitation surface (found during the independent post-fix audit, 2026-11-08):** the
 mobile app's own "Account IDs → request a new one" screen
@@ -988,7 +994,7 @@ deployment record was inspected and found healthy" — the two are different kin
 
 **Final regression at this release, re-run against the pushed `HEAD` (not assumed from an earlier
 report)**: full backend suite, every `tests/test_*.py` run individually — **33 files, 1,370
-checks, 0 failures**. The mobile app's cross-repo checker
+checks, 0 failures**. *(24 December 2026: now 106 test files, see §24.)* The mobile app's cross-repo checker
 (`Qumanity_App/tools/website-check/check_app_api.py`, against a disposable copy of the real
 database, never production) — **156 passed, 1 failed**. That one failure,
 `"board shows the post, score and vote state"`, is pre-existing and unrelated to Global Account or
@@ -1180,22 +1186,29 @@ future work, including the phone application:
 Not exhaustive — `docs/dpg_evidence/10_forward_plan.md` is the fuller tracked list. Headline items,
 re-confirmed against the code this session where practical:
 
-- **No Privacy Policy / Terms of Service pages published** — the registration link still goes to
-  `#`.
-- **No "export my data" / "delete my account" self-service** for a member.
-- **No Report / Block member mechanism anywhere** — a member can be messaged via Qmail with no
-  consent step and no reporting/blocking recourse.
-- **No published community rules, no named grievance contact.**
-- **No minimum-age or parental-consent gate** at registration.
-- **Village member names are visible without sign-in** on some public demographic routes.
+- ~~**No Privacy Policy / Terms of Service pages published**~~ *Published at `/privacy` and
+  `/terms` since `8951636` (11 Nov 2026); content brought up to date 24 December 2026 (P0-5).*
+- ~~**No "export my data" / "delete my account" self-service**~~ *Built 24 December 2026 (P0-3).*
+- ~~**No Report / Block member mechanism anywhere**~~ *Built 24 December 2026 (P0-2).*
+- **No published community rules, no named grievance contact.** *24 December 2026: draft texts
+  written (grievance: acknowledge within 24 hours, resolve within 7 days), awaiting owner approval;
+  not published.*
+- ~~**No minimum-age or parental-consent gate** at registration.~~ *Owner decision 24 December
+  2026: no age gate and no guardian consent to create an account; open to every person of any age,
+  one account per person. Planned, not built yet: duplicate-account detection with council
+  verification, and under-18 rules (no Q-Punch voting or nomination, no board posting, Qoin
+  spending only with a 25+ family-tree guardian's or the village council's approval). How this maps
+  to DPDP child-data consent is pending legal review.*
+- ~~**Village member names are visible without sign-in**~~ *Fixed 24 December 2026 (P0-4): the
+  village member list needs sign-in; only residents see names.*
 - **`dpg_evidence/ARCHITECTURE.md` has drifted from the main `docs/ARCHITECTURE.md`**, and Family
   Tree + the Referral Engine are undocumented in the evidence pack — see §10. Re-syncing the pack
   is recommended as its own task.
 - **`docs/API.md`/`ARCHITECTURE.md`/`DATA_MODEL.md` route/table counts are stale** relative to the
   current codebase (confirmed drifted in `docs/audit_dpg_unfinished_features_2026_11.md`).
-- **India location deduplication is proposal-only** — 73 of 74 Tehsil-level duplicate groups and
-  all 15 Village-level groups remain unresolved; do not execute `docs/india_dedup_migration_plan.md`
-  without separate, explicit approval.
+- ~~**India location deduplication is proposal-only**~~ *Done by other means, 15–21 December
+  2026: India Geography Phases B–D with a crosswalk (§24). `docs/india_dedup_migration_plan.md` is
+  superseded and must not be executed.*
 - **The OSM proximity worker's production-scale Overpass usage has not been load-tested against
   Overpass's fair-use policy** — flagged as an operational risk to revisit before this becomes a
   volume feature.
@@ -1240,6 +1253,8 @@ re-confirmed against the code this session where practical:
 
 ## 14. Git and release state
 
+- *24 December 2026: `main` is `d1df7ef` plus the launch stack. The rest of this section is a point-in-time record of the
+  November release.*
 - Branch `main`. Local `HEAD` = `origin/main` = **`a157d7af01e1e5791de6e2449cde2945652c8659`**
   (`a157d7a`), confirmed by a live `git ls-remote origin refs/heads/main` in this session (not a
   cached ref) immediately after the push, and re-confirmed again in the documentation-reconciliation
@@ -1322,7 +1337,7 @@ and Explore are web-first.*
   boundary lock in both directions.
 - Election/Q-Punch winner-tally correctness (Task 1B, §9.3): a closed cycle's winners are now
   always recomputed from current votes, not frozen at first observation.
-- All of the above verified by 1,370 passing backend checks (33 files) and the cross-repo checker
+- All of the above verified by 1,370 passing backend checks (33 files; *24 December 2026: now 106 test files, see §24*) and the cross-repo checker
   (156 passed, 1 pre-existing unrelated failure — see "Known API/test limitations" below), and
   confirmed live on production by direct, read-only inspection of the deployed `/register` page
   and `register.js` (§9.3, §14).
@@ -2690,8 +2705,8 @@ Test: `test_profile_add_vs_change`.
   first sees them complete. A guarded `UPDATE ... WHERE bonus_credited_at IS NULL` means a second
   credit can't happen. The response carries `bonus.status` (`held`/`credited`) and
   `credited_now`.
-- **Not done yet:** translations for the new `reg_*` and checklist keys have not been added to the
-  12 language files.
+- ~~**Not done yet:** translations for the new `reg_*` and checklist keys have not been added to the
+  12 language files.~~ *Done: the registration area is translated in all 12 languages (`582779f`).*
 
 Test: `test_getting_started`.
 
@@ -2734,6 +2749,68 @@ December work splits three ways:
 
 The full per-endpoint list, with request and response shapes and UI notes, is in
 `docs/PHONE_APP_MIGRATION_PLAN.md` (added 2026-12-04). Read that before changing the app.
+
+---
+
+## 24. India Geography Phases A–E: revenue districts, tehsils and villages — December 2026
+
+*Added 24 December 2026.* Between 14 and 21 December 2026 the India part of
+`Qumanity_Master.json` was converted, state by state, from the old mix of electoral units (Lok Sabha
+"districts", Vidhan Sabha "tehsils") to the real revenue geography: districts, sub-districts
+(tehsils) and villages as listed in the Government of India's Local Government Directory (LGD).
+The LGD data was read from the public `lgd-parquet-latest` release of `github.com/ramSeraph/opendata`.
+LGD is used for names and structure only; Qumanity's own dotted IDs are kept.
+
+**Rules that held throughout (and still hold):**
+- Geography IDs are stable. Nothing is renumbered. A unit that goes away (merged, or replaced by a
+  unit in another district) is **retired**, and every retirement writes one row to the crosswalk
+  table `location_id_history` (migration 064), so old IDs held by members, wallets, posts, Qmail
+  addresses and other references still resolve (`location_history_core.resolve`).
+- Moving a village to another tehsil keeps the village's ID (no crosswalk row); the member chains
+  that pass through it are repointed.
+- Duplicate merges: the side with members survives; if both or neither have members, the lower ID
+  survives. Merge only when the normalised names are identical, otherwise hold.
+- Production's master holds India plus global data; only the India bytes are ever replaced
+  (`india-geo-audit/phaseB/splice_india.py`), and the global part stays byte-identical. The edit tool refuses a
+  write that would change the file's formatting.
+- Every phase ran as: build the ops list → dry run → stop for the owner → apply → verify → splice →
+  India diff 0 → derived files rebuilt and pushed.
+
+**Phases.**
+
+| Phase | What | Commits |
+|---|---|---|
+| A (14–15 Dec) | Crosswalk table and resolver, reparent/merge in `scripts/edit_master_location.py`, chain-first `covers_id`; village reparent; Qmail delivery to retired council addresses (migration 065) | `58c8f7e`, `9e1bdb8`, `0c40f8f` |
+| B (15 Dec) | Delhi: 63 duplicate tehsil (Assembly seat) merges, incl. Tri Nagar `CS.DL.7.14` → `CS.DL.7.4` and Bawana `CS.DL.3.E` → `CS.DL.3.4`; collision rules for repointing (`8123020`); then 189 identical-name Delhi colony groups merged (192 crosswalk rows), incl. Ganesh Pura `CS.DL.7.4.C` → `CS.DL.7.14.12` | `fe74f27`, `c367074`, `8123020`, `a0aca74` |
+| C (15 Dec) | Haryana: Hansi district `NS.HR.10`, 31 tehsil moves, Panipat village merges; Haryana = 23 districts / 94 tehsils / 7,054 villages | `ef7e677` |
+| D (16–21 Dec) | Per state: Rajasthan `04d79b8`, Tamil Nadu `67739d2`, Uttar Pradesh `aa40de3`, Odisha `60538eb`, Bihar `7582fd1`, West Bengal `548b134`, Tier 1 (AN CH DN DD PY LA GA SK) `1c90f39`, Tier 2 (HP UT PB KL TR MI ME MN NL AR JK JH CT) `edd1c3e`, Tier 3 (AS KA GJ MP TS AP MH) `158350f` | as listed |
+
+**End state after Tier 3 (21 December 2026):** the derived file `static/data/india_districts_tehsils.json`
+has 784 districts and 6,265 tehsils; `india_villages` has 635,059 villages; production's crosswalk
+has 5,152 rows. The India master (sha256 `5ff777fb…`) is identical on production's India working
+copy and the owner's Mac.
+
+**Still open.**
+- **Delhi** is not converted yet. LGD gives Delhi 13 districts / 39 sub-districts / 353 revenue
+  villages, but no ward or colony mapping, and the MCD ward table (Gazette Table III) was not found
+  online. The owner chose a village-anchored method instead (21–22 December 2026), and Delhi
+  converts fully.
+- **Phase E** (missing villages and held units): tehsils held during Phase D, plus LGD sub-districts
+  that are not in the master yet (about 1,800, holding about 127,000 villages; exact numbers come
+  from each state's dry run). Village adds are reviewed per state. Order: the Puri slice first
+  (Puri, Odisha is the first Q-Punch pilot, January 2027), then Delhi, then the other states.
+- Units held for the owner's review: Panipat Rural's 18 unplaceable villages and Bhadaur, Rajasthan's
+  87 Bhilwara–Shahpura villages, Uttar Pradesh's 325 Azamgarh villages.
+- Old city names (Bombay, Madras, Calcutta and others): the bundled alternate-names seed listed
+  some retired IDs. Fixed in `803b158`: the seed now uses surviving IDs, search follows the
+  crosswalk, and migration 067 tidies production's copies on deploy (marks removed or moves; never
+  deletes). To check on production after deploy: searching "Bombay" finds Mumbai.
+
+**Tests.** Geography tests now read frozen fixtures under `tests/fixtures/` instead of the live
+derived files (`e81b20a`), so later geography edits don't break them. Qmail and Future tests were brought up to date
+in `431d195`. Full run on 24 December 2026, after the launch stack on
+`d1df7ef` (each `tests/test_*.py` run on its own): **106 files, 106 pass, 0 failures**, including
+Phase D Tier 2 and Tier 3.
 
 ---
 

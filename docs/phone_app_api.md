@@ -279,3 +279,19 @@ requester's identity.
 No raw PIN, revealed Private ID, or any other sensitive value is ever returned by this route, and
 nothing it returns requires the Phone App to know anything about `admin_queries`, ticket
 categories, or the Admin Panel.
+
+## December 2026 website changes the app follows — added 2026-12-22
+
+The full contract, with request and response examples, is in `docs/PHONE_APP_MIGRATION_PLAN.md`
+(written 4–7 December 2026). The app implemented all of it in app 1.0.7 (app commits
+`2550444`…`1b315e7`). In short:
+
+| Area | Routes | What the app must do |
+|---|---|---|
+| Public ID (`b162c90`) | `GET /api/people/me` → `public_id` | Show `public_id_12` (the 12-digit Q-Card number) as the member's Public ID. The old `account_ids.search_code` is still accepted when typed only until **2027-01-31**. Never put a 9-digit Private ID in a Public ID field. |
+| Onboarding (`121c904`, `728e850`) | `GET /api/onboarding`, `POST /api/onboarding/welcome`, `POST /api/onboarding/tour`, `GET`/`POST /api/onboarding/checklist` | Show the welcome while `welcome == "pending"`; read the 5-task checklist. The server holds and credits the 9-Qoin bonus; the app never credits anything. The website keeps "skip checklist" in its session cookie, so the app keeps its own flag. |
+| Profile add vs. change (`62cf9d3`, `e5916b2`) | `GET`/`POST /api/profile/save`, `POST /api/profile/save/cancel` | Adding a value saves at once; changing or clearing one opens a `PC-000123` ticket for a Mentor. |
+| Universal search (`ed32632`, `a5e6ff7`) | `GET /api/search?q=` | Same matching and ranking as the website; limited to 10 searches a second per member. |
+| Explore (`dabbce6`) | `GET /api/explore/<Location ID>` (`EARTH` for Earth) | Read-only boards for any place, with counts under 5 shown as `"<5"`. |
+| Board language and voting lock (`a11cf36`, `54e0fde`, `4093e16`) | `POST /api/board/<id>/open`, `POST /api/board/detect-language`, `GET /api/board/<level>` | Call `/open` before reading or voting. `QM_BOARD_STRICT_OPEN` is **on** by default since `3fcde2d`: a locked post has no body in the list, and a first vote without `/open` is refused (403 `board.open_first`). |
+| Back Office | `/office` and its staff routes | Website-only by design; no app work planned. |

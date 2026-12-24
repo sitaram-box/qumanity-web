@@ -1,5 +1,29 @@
 # Qumanity Master Status Tracker
 
+> **24 December 2026 update (`d1df7ef` plus the launch stack).** The tracker below is the 9 November 2026 snapshot;
+> for everything since, read `docs/HANDOVER.md` §23 (December 2026 features) and §24 (India
+> geography). Current status of the rows most out of date:
+>
+> | Subsystem | Status, 22 Dec 2026 |
+> |---|---|
+> | Back Office (`/office`, staff roles, staff actions on boards) | ✅ Pushed (`4d0f004`, `12d19c4`, `492caeb`); HANDOVER §23.1 |
+> | Search & Explore (`/api/search`, `/explore`) | ✅ Pushed (`ed32632` … `377c1e9`); HANDOVER §23.2 |
+> | 12-language interface | ✅ All 12 languages complete (`b89c03e`) |
+> | Board voting lock (`QM_BOARD_STRICT_OPEN`) | ✅ On by default since `3fcde2d` (set `0` to switch off) |
+> | India geography (Phases A–D) | ✅ Done outside Delhi: 784 districts / 6,265 tehsils / 635,059 villages, 5,152 crosswalk rows; Delhi and Phase E open. HANDOVER §24 |
+> | Wallet | ✅ Single ledger (`8b3f8b1`, migration 066): `qoins` rows are the truth, the balance is derived |
+> | Wallet: merged council wallets | ✅ A merged place's council wallet stays as a balance-0 history row; only its Qoins move to the survivor (`3de02e7`) |
+> | Old city names in search | ✅ Bombay, Madras and others follow merged places through the crosswalk (`803b158`, migration 067) |
+> | Theme | ✅ Vedic black-and-white: Phase 1 foundation (`e362783`), Phases 2 and 3 (launch stack) |
+> | Village member list | ✅ Sign-in required; residents see names, others the count only (P0-4) |
+> | Report / Block | ✅ Built (P0-2, migration 071) |
+> | Your data (download, delete Q-Mail, ask to erase) | ✅ Built (P0-3, migration 072) |
+> | Privacy Policy / Terms | ✅ Brought up to date (P0-5): any age, one account per person |
+> | Council stamps; blank Standard Q-Card PDF | ✅ Built (launch stack; migration 069) |
+> | Grievance page, community rules | 🟡 Drafts awaiting owner approval; not published |
+> | Duplicate-account detection; under-18 rules | 🔵 Planned, not built |
+> | Test suite | ✅ 106 test files after the launch stack: 106 pass, 0 failures (24 Dec 2026) |
+
 **Updated 2026-11-09**, from live inspection this session — `git log`, a live `git ls-remote`,
 `git status`, real file contents, and a fresh full test run. This is a concise, navigable status
 tracker, not a full technical reference. For implementation detail, see **`docs/HANDOVER.md`**
@@ -32,8 +56,8 @@ authentication was expired) — that remains an owner action.
 | OSM Pilot script (North West Delhi fetch) | ✅ Implemented & Committed | `scripts/fetch_north_west_delhi_osm.py`; its GeoJSON output is now also committed (via the Q-Map commit, for production deployment) |
 | Multi-religion Marquee | 🔴 **Discontinued 2026-11-08** (owner legal decision) | Entirely removed — see **Marquee** section below |
 | Family Tree (core model + cascade + grandparent backfill + Profile Card UI) | ✅ Implemented & Committed | Confirmed fully clean in `git status` this session — no longer split between committed backend / uncommitted frontend |
-| Location edit tool + crosswalk schema | ✅ Implemented & Committed | `scripts/edit_master_location.py`, `docs/location_id_crosswalk_schema.md` (schema only, not populated) |
-| India location deduplication (execution) | 🔵 Researched & Waiting — **not authorized** | 74 Tehsil + 15 Village duplicate groups nationally; only one pair (Bawana) resolved, in derived JSON only, not `Qumanity_Master.json`. `docs/india_dedup_migration_plan.md` is marked AWAITING APPROVAL — DO NOT EXECUTE |
+| Location edit tool + crosswalk schema | ✅ Implemented & Committed | `scripts/edit_master_location.py`, `docs/location_id_crosswalk_schema.md`. *22 Dec 2026: the crosswalk is live (`location_id_history`, migration 064, 5,152 rows on production) and the tool reparents and merges; see HANDOVER §24* |
+| India location deduplication (execution) | ✅ **Done by other means** (15–21 Dec 2026) | Retired through India Geography Phases B–D with the crosswalk; `docs/india_dedup_migration_plan.md` is superseded. See HANDOVER §24 |
 | DPG Documentation / evidence pack | ✅ Implemented & Committed & Pushed; 🟡 **known drift, uncorrected** | See **DPG evidence** section below |
 | Dashboard (multi-view, Stats Modal) | ✅ Implemented & Committed | Not touched this session |
 | Wallet / Qoins | ✅ Implemented & Committed | `wallet_core.py`, `qoin_core.py` |
