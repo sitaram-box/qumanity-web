@@ -70,6 +70,31 @@ def pdf_info(data: bytes):
     return reader, text, fonts, placements
 
 
+def drawn_strings(data: bytes):
+    """The Latin strings the card draws one by one (Tj operators in the card form), read from the
+    content stream itself. extract_text() lays the same strings out differently from one pypdf
+    version to the next (one line in 7.x, one string per line in 6.x), so order-sensitive checks
+    must not depend on it."""
+    from pypdf.generic import ContentStream
+    reader = PdfReader(io.BytesIO(data))
+    xobjs = reader.pages[0]["/Resources"]["/XObject"]
+    out = []
+    for name in xobjs:
+        xo = xobjs[name].get_object()
+        if xo.get("/Subtype") != "/Form":
+            continue
+        for operands, op in ContentStream(xo, reader).operations:
+            if op == b"Tj" and operands:
+                val = operands[0]
+                out.append(val.decode("latin-1") if isinstance(val, bytes) else str(val))
+    return out
+
+
+def has_run(items, run):
+    """True when `run` appears in `items` as consecutive entries."""
+    return any(items[i:i + len(run)] == run for i in range(len(items) - len(run) + 1))
+
+
 print("Renderer: sheets, state prefix, nothing filled in")
 pdf = q_card_blank.render_blank_sheet("ES.OR", count=10)
 reader, text, fonts, placements = pdf_info(pdf)
@@ -104,8 +129,12 @@ check("English labels need no Indic font", not any("Noto" in f for f in fonts_en
 check("English card label wording", "Agent stamp (valid only when stamped)" in text_en
       and "Referral / Volunteer ID" in text_en and "Scan to get started" in text_en)
 check("wordmark printed", "qumanity.in" in text_en)
-check("G / A / Z letters printed", "G A Z" in text_en)
-check("Account ID line: prefix, dash guide, state, slash guides", "O_AS_IND/ - ES.OR. / /" in text_en)
+drawn_en = drawn_strings(pdf_en)
+check("G / A / Z letters printed", has_run(drawn_en, ["G", "A", "Z"]))
+check("Account ID line: prefix, dash guide, state, slash guides",
+      has_run(drawn_en, ["O_AS_IND/", "-", "ES.OR.", "/", "/"]))
+check("Delhi batch prints the Delhi prefix on the Account ID line",
+      has_run(drawn_strings(pdf25), ["O_AS_IND/", "-", "CS.DL.", "/", "/"]))
 
 print("Languages follow the state")
 check("ES.OR -> or", q_card_blank.default_lang("ES.OR") == "or")
