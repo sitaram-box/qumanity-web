@@ -309,6 +309,7 @@
   "err.local_areas.village_id_required": "village_id தேவை",
   "err.location.no_data_yet_location": "இந்த இடத்துக்கு இன்னும் தரவு இல்லை",
   "err.location.provisional_location_id_must": "provisional_location_id must be a 'PROV-<n>' id",
+  "err.location.sign_see_villages_members": "Please sign in to see a village's members",
   "err.location.unknown_level": "Unknown level:",
   "err.locations.location_type_must_village": "location_type must be 'village' or 'tehsil'",
   "err.locations.provisional_tehsil_id_must": "provisional_tehsil_id must be a 'PROV-<n>' id",

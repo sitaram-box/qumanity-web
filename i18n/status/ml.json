@@ -1878,6 +1878,7 @@
   "err.local_areas.village_id_required": {"state": "machine", "en": "84338c5967"},
   "err.location.no_data_yet_location": {"state": "machine", "en": "7719ba673e"},
   "err.location.provisional_location_id_must": {"state": "todo", "en": "73e49c089e"},
+  "err.location.sign_see_villages_members": {"state": "todo", "en": "9810507e79"},
   "err.location.unknown_level": {"state": "todo", "en": "6fc52b7e5f"},
   "err.locations.location_type_must_village": {"state": "todo", "en": "7e62147e6b"},
   "err.locations.provisional_tehsil_id_must": {"state": "todo", "en": "8b0fbe722c"},

@@ -3745,5 +3745,6 @@
   "reg_dp_cancel": "Cancel",
   "reg_dp_ok": "OK",
   "register.dob_field.pick_date_of_birth": "Pick date of birth",
-  "register.dob_field.placeholder": "Day, Month, Year"
+  "register.dob_field.placeholder": "Day, Month, Year",
+  "err.location.sign_see_villages_members": "Please sign in to see a village's members"
 }
