@@ -213,7 +213,7 @@ def test_pages():
           'id="bd-vote-popup"' in html and 'data-i18n="board.support"' in html and 'data-i18n="board.oppose"' in html)
     check("dashboard has the waiting bar and the minimise button", 'id="bd-pending-bar"' in html and 'id="bd-read-min"' in html)
     page = appmod.app.test_client().get("/privacy").get_data(as_text=True)
-    check("Privacy page says post text goes to a translation service (B12)", "legal.page.board_translation" in page)
+    check("Privacy page says post text goes to a translation service (B12)", "legal.privacy.board_translation" in page)
 
 
 if __name__ == "__main__":
