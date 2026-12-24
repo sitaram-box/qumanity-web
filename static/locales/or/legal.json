@@ -78,6 +78,7 @@
   "legal.privacy.report": "You can report a member, a board post or comment, a Q-Mail sent to you, or a private chat. A Qumanity Mentor reviews it. A copy of what you reported is kept with the report. The member you report is not told who reported them; only staff can see that.",
   "legal.privacy.safety_title": "Reporting and blocking",
   "legal.privacy.staff_access": "Qumanity's staff work through a Back Office, and each person sees only what their role needs. Mentors can see full account records when needed to help you, look into a report, or answer a legal request. Managers and Agents see the service requests in their own area. Your elected village council sees the requests and reports sent to your village. What staff do there is written to an audit log.",
+  "legal.privacy.under_18": "18 ବର୍ଷରୁ କମ ସଦସ୍ୟଙ୍କ ପାଇଁ ଆମେ ତାଙ୍କ ଅଭିଭାବକଙ୍କ ରେକର୍ଡ ମଧ୍ୟ ରଖୁ (25 ବର୍ଷ ବା ତାଠାରୁ ଅଧିକ ବୟସର ସଦସ୍ୟ ଯାହାଙ୍କୁ ସେ କହିଥିଲେ ଓ ଯିଏ ରାଜି ହୋଇଛନ୍ତି, ବେଳେବେଳେ ଗ୍ରାମ ପରିଷଦର ପୁଷ୍ଟି ସହ), ଓ ପ୍ରତ୍ୟେକ Qoin ଖର୍ଚ୍ଚର ଯାହାକୁ ଅଭିଭାବକ ବା ପରିଷଦ ମଞ୍ଜୁର କିମ୍ବା ମନା କରିଛନ୍ତି। ତାଙ୍କ ଅଭିଭାବକ ଓ ତାଙ୍କ ଅନୁରୋଧ ଦେଖୁଥିବା ଲୋକମାନେ ଏହି ରେକର୍ଡ ଦେଖିପାରିବେ। ସେ କେବଳ ପରିବାର, ଅଭିଭାବକ ଓ ପରିଷଦକୁ ବାର୍ତ୍ତା ପଠାଇପାରିବେ। ଏହି ରେକର୍ଡ ଡାଟା ଡାଉନଲୋଡରେ ଅଛି ଓ ଆକାଉଣ୍ଟ ସହ ମିଟାଯାଏ।",
   "legal.rules.broken": "A Mentor reviews every report. They may remove the content, warn the member, pause the account, or close it for serious or repeated breaks. You can ask the Grievance Officer to review any decision about you.",
   "legal.rules.broken_title": "When a rule is broken",
   "legal.rules.intro": "Qumanity is a home for every human, of every age, faith and tradition. To keep it that way:",
@@ -98,5 +99,6 @@
   "legal.terms.one_account": "One person, one account: you may hold only one. Accounts that look like the same person are reviewed by the village council or Qumanity staff before any action is taken.",
   "legal.terms.posting": "You're responsible for what you post, message, or upload. Don't post anything illegal, harassing, or that isn't yours to share. Qumanity's Mentors and councils can remove content, and may close an account that breaks these rules.",
   "legal.terms.report_block": "You can report anything that breaks these rules, and block any member, with the ⋯ button next to their post, comment, Q-Mail or chat. See the <a href=\"/privacy\">Privacy Policy</a> for what happens next.",
-  "legal.terms.rules_link": "Everyone on Qumanity follows the <a href=\"/community-rules\">community rules</a>."
+  "legal.terms.rules_link": "Everyone on Qumanity follows the <a href=\"/community-rules\">community rules</a>.",
+  "legal.terms.under_18": "18 ବର୍ଷରୁ କମ ସଦସ୍ୟମାନେ ବୋର୍ଡ ଓ Q-Punch ପଢ଼ିପାରିବେ, Qoins ରୋଜଗାର ଓ ସଞ୍ଚୟ କରିପାରିବେ, ସେମାନଙ୍କ ପରିବାର ବୃକ୍ଷ ବ୍ୟବହାର କରିପାରିବେ ଓ ପରିବାର, ଅଭିଭାବକ ଓ ପରିଷଦକୁ ବାର୍ତ୍ତା ପଠାଇପାରିବେ। ଭୋଟ ଦେବା, ବୋର୍ଡରେ ପୋଷ୍ଟ କରିବା, ବ୍ୟବସାୟ ଓ ଷ୍ଟାଫ ଭୂମିକା 18 ବର୍ଷରେ ଖୋଲେ, ଆଉ ପରିଷଦ ପ୍ରାର୍ଥୀ ହେବା 25 ବର୍ଷରେ। 18 ପୂର୍ବରୁ Qoins ଖର୍ଚ୍ଚ କରିବାକୁ ଅଭିଭାବକଙ୍କ ମଞ୍ଜୁରି ଦରକାର (25 ବର୍ଷ ବା ତାଠାରୁ ଅଧିକ ବୟସର ସଦସ୍ୟ ଯିଏ ରାଜି ହୋଇଛନ୍ତି), ଅଭିଭାବକ ନ ଥିଲେ ଗ୍ରାମ ପରିଷଦର।"
 }

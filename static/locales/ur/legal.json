@@ -78,6 +78,7 @@
   "legal.privacy.report": "You can report a member, a board post or comment, a Q-Mail sent to you, or a private chat. A Qumanity Mentor reviews it. A copy of what you reported is kept with the report. The member you report is not told who reported them; only staff can see that.",
   "legal.privacy.safety_title": "Reporting and blocking",
   "legal.privacy.staff_access": "Qumanity's staff work through a Back Office, and each person sees only what their role needs. Mentors can see full account records when needed to help you, look into a report, or answer a legal request. Managers and Agents see the service requests in their own area. Your elected village council sees the requests and reports sent to your village. What staff do there is written to an audit log.",
+  "legal.privacy.under_18": "For a member under 18 we also keep a record of their guardians (members aged 25 or over whom they asked and who accepted, sometimes confirmed by the village council) and of each Qoin spend a guardian or the council approved or declined. Their guardians and the people who review their requests can see these records. They can message only their family, their guardians and their council. These records are part of the data download and are deleted with the account.",
   "legal.rules.broken": "A Mentor reviews every report. They may remove the content, warn the member, pause the account, or close it for serious or repeated breaks. You can ask the Grievance Officer to review any decision about you.",
   "legal.rules.broken_title": "When a rule is broken",
   "legal.rules.intro": "Qumanity is a home for every human, of every age, faith and tradition. To keep it that way:",
@@ -98,5 +99,6 @@
   "legal.terms.one_account": "One person, one account: you may hold only one. Accounts that look like the same person are reviewed by the village council or Qumanity staff before any action is taken.",
   "legal.terms.posting": "You're responsible for what you post, message, or upload. Don't post anything illegal, harassing, or that isn't yours to share. Qumanity's Mentors and councils can remove content, and may close an account that breaks these rules.",
   "legal.terms.report_block": "You can report anything that breaks these rules, and block any member, with the ⋯ button next to their post, comment, Q-Mail or chat. See the <a href=\"/privacy\">Privacy Policy</a> for what happens next.",
-  "legal.terms.rules_link": "Everyone on Qumanity follows the <a href=\"/community-rules\">community rules</a>."
+  "legal.terms.rules_link": "Everyone on Qumanity follows the <a href=\"/community-rules\">community rules</a>.",
+  "legal.terms.under_18": "Members under 18 can read the Board and Q-Punch, earn and save Qoins, use their Family Tree and message their family, guardians and council. Voting, posting on the Board, business and staff roles open at 18, and standing as a council candidate at 25. Spending Qoins before 18 needs a guardian's approval (a member aged 25 or over who accepts), or the village council's if there is no guardian."
 }
