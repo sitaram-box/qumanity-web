@@ -69,7 +69,7 @@ Two stray demo accounts (users 25 and 26) from earlier testing were retired on 1
 |---|---|---|---|
 | 1 | No step-by-step install guide | `docs/INSTALL.md` | Complete |
 | 2 | No environment variable reference; `QM_EARTH_ROOT` defaulted to the founder's Mac | `docs/ENVIRONMENT.md` and `.env.example`; the default is now `./0_Earth` | Complete |
-| 3 | The location dataset `Qumanity_Master.json` is not in the repository | `docs/INSTALL.md` documents the file, its source (Government of India administrative and census data) and where to place it. It is to be published as a GitHub Release asset | Pending: no Release exists yet (checked 17 October 2026) |
+| 3 | The location dataset `Qumanity_Master.json` is not in the repository | `docs/INSTALL.md` documents the file, its source (Government of India administrative and census data) and where to place it. It is to be published as a GitHub Release asset | Done, 2026-12-25: India-only release `data-india-2026.12.21` (https://github.com/sitaram-box/qumanity-web/releases/tag/data-india-2026.12.21) with SHA-256 checksums and `DATA_LICENCE.md` (CC BY 4.0; sources LGD under GODL-India and Census 2011). A full all-countries release will follow |
 | 4 | No database schema overview | `docs/DATA_MODEL.md` | Complete |
 | 5 | No complete API reference | `docs/API.md` | Complete |
 | 6 | No architecture overview | `docs/ARCHITECTURE.md` | Complete |

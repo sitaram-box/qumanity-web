@@ -41,7 +41,7 @@ The list was re-checked against the code on 18 October 2026 at commit c09b91f, a
 | 11 | No member-facing "hidden identity" switch | Doc 09, action 7 | Low | 30 Jun 2027 | Open |
 | 12 | CSV export for public stats not implemented | Doc 06, 6.5 #1 | Medium | 31 Mar 2027 | Done, 14 Oct 2026 |
 | 13 | `docs/INSTALL.md`, `ENVIRONMENT.md` and `.env.example` not yet created; `ARCHITECTURE.md`, `API.md` and `DATA_MODEL.md` drafted in the evidence pack, to be copied into the repo | Doc 05, 5.4 | Medium | 31 Mar 2027 | Done, 14 Oct 2026: all six files are in qumanity-web |
-| 14 | `Qumanity_Master.json` (village data) not yet published, for example as a Release asset, with its source and licence | Doc 05, 5.3 #3 | High | 31 Dec 2026 | Open, due 31 Dec 2026 (P1-5): India-only release first, full master later |
+| 14 | `Qumanity_Master.json` (village data) not yet published, for example as a Release asset, with its source and licence | Doc 05, 5.3 #3 | High | 31 Dec 2026 | Done, 2026-12-25: India-only release `data-india-2026.12.21` with source and licence (CC BY 4.0); full release to follow |
 | 15 | `QM_EARTH_ROOT` and other defaults point at the founder's Mac | Doc 05, 5.3 #2 | Medium | 31 Mar 2027 | Done, 14 Oct 2026: defaults are repo-relative (`./0_Earth`) |
 | 16 | Firebase tooling still in qumanity-app (`functions/`, `tools/ops`, `firebase/`, `firebase.json`, `.firebaserc`), unused by the app | Doc 04, 4.6 #1 | Medium | 31 Mar 2027 | Open |
 | 17 | Unreferenced images `earth3.jpeg` and `earth13.png` of unknown source | Doc 03, action 7 | Low | 30 Jun 2027 | Open |

@@ -102,19 +102,22 @@ truth for India's administrative geography in this app (see
 sourced village data from a *different*, incompatibly-numbered source and that
 regressed registration — don't reintroduce a second source).
 
-It's **not** in this repo. At ~115MB with no natural way to split it, it doesn't
+It's **not** in this repo. At ~120 MB in full (~28 MB for India alone), it doesn't
 belong in git history (GitHub itself warns past 50MB and hard-blocks past 100MB for a
 single file) — it's distributed as a GitHub Release asset instead, which has no
 practical size limit.
 
 ### Where to download it
 
-**[Download from the latest Release](https://github.com/sitaram-box/qumanity-web/releases)**
-— look for the asset named `Qumanity_Master.json` attached to the most recent release.
+**[Download from the India data release](https://github.com/sitaram-box/qumanity-web/releases/tag/data-india-2026.12.21)**:
+`Qumanity_Master_India.json` (28 MB) or `Qumanity_Master_India.json.gz` (4.5 MB).
+Check it with `sha256sum -c SHA256SUMS` from the same release. This release covers
+India only (37 states/UTs, 784 districts, 6,265 tehsils, 635,059 villages, as of
+21 December 2026); a release covering all countries will follow. The release notes say
+which conversion steps each file includes.
 
-*(If no release with this asset exists yet: a maintainer needs to create one —
-`gh release create data-v1 Qumanity_Master.json --title "Qumanity_Master.json v1" --notes "India location hierarchy, ~635K villages"`
-— from a machine that has the current file.)*
+The India-only file has the same shape as the full master, so the tools below read it
+as it is: point `MASTER_JSON_PATH` at it, or rename it to `Qumanity_Master.json`.
 
 ### Where to place it
 
@@ -148,7 +151,9 @@ single file this app has standardized on since `docs/india_location_fix.md`'s fi
 
 ### Licence
 
-Public domain — derived from Government of India administrative/census data, which
-carries no copyright restriction on reuse. This is independent of this repository's
-own licence (AGPL-3.0, see `LICENSE`), which covers the application code, not this
-data file.
+The data is licensed under CC BY 4.0, © 2026 Rohit Mudgal. It is derived from the
+Local Government Directory (Ministry of Panchayati Raj, Government of India, under the
+Government Open Data License – India, which requires attribution) and Census of India
+2011. See `DATA_LICENCE.md` in the release for the sources and the attribution text.
+This is independent of this repository's own licence (AGPL-3.0, see `LICENSE`), which
+covers the application code, not this data file.
