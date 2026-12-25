@@ -148,7 +148,7 @@ for key in ("board.frozen_posts_n", "board.compose.placeholder", "board.compose.
 board_src = read("static", "js", "board.js")
 check("board redraws on qm-lang", board_src.count('addEventListener("qm-lang"') >= 2)
 check("no hard-coded 'Frozen posts (' left in board.js", '"Frozen posts ("' not in board_src)
-check("home hero headline tagged", 'data-i18n="hero_title_short"' in read("templates", "home.html"))
+check("home tagline tagged", 'data-i18n="hero_chip"' in read("templates", "home.html"))
 qm = read("static", "js", "qm_i18n.js")
 check("qm_i18n leaves script-written text to the script (ownedByScript)", "function ownedByScript" in qm)
 

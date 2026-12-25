@@ -164,7 +164,7 @@ for path in ("/about", "/register", "/founders-message", "/privacy", "/terms", "
     check(f"{path} has the chat button", r.status_code == 200 and 'id="qs-fab"' in html and html.count('id="qs-fab"') == 1)
 r = client.get("/", follow_redirects=False)
 html = r.get_data(as_text=True)
-check("/ has the chat button once", 'id="qs-fab"' in html and html.count('id="qs-fab"') == 1)
+check("/ has no chat button (UI/UX Phase 1 D4: the Contact icon replaces it on the homepage only)", 'id="qs-fab"' not in html and "_support_widget" not in open(os.path.join(ROOT, "templates", "home.html"), encoding="utf-8").read())
 check("/ no longer has the old modal", 'id="hm-support-modal"' not in html)
 check("/ old icon row (About / Contact Support / Statistics) is gone", "hm-actions-section" not in html and "hm-action-support" not in html)
 for tpl in ("dashboard", "admin_database", "admin_q_cards", "agent", "qmail", "kundali_view"):

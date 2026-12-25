@@ -2,480 +2,224 @@
 <html lang="{{ lang }}" dir="{{ html_dir }}">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title data-i18n="home.page.qumanity_quantum_humanity">Qumanity — Quantum + Humanity</title>
-  <meta name="description" content="Qumanity — quantum plus humanity: a nested, transparent ledger of Space, Time and Consciousness. Verified identity, zodiac-rotating governance and an ethical Qoin economy, live across 10 countries of the Indian Sub-continent." />
-  <meta name="theme-color" content="#0A1929" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap" />
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <meta name="description" content="Qumanity — quantum plus humanity: one open record of people and places, village by village, across the Indian Sub-continent. Sign in with your Private ID and PIN, or create your account." />
+  <meta name="theme-color" content="#FBFAF6" />
+  {# UI/UX Phase 1 (2026-12-26, owner decisions D1-D11): the homepage is one still screen, black
+       and white, and it IS the sign-in. Statistics, Contact and About sit behind the icons at the
+       top right; the old hero map, Journey sections, Live stats and Founder teaser are gone from
+       here (Statistics panel below, Founder's Message to About). No cosmic.css, no Leaflet on load. #}
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/register.css') }}" />
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}" />
-  <!-- Phase A, 2026-11-03: the Cosmic Homepage & Mandala Portal design system. Loaded last so it
-       can scope-override home.css's own tokens for body.hm only -- see cosmic.css's own header
-       comment for why this never touches any other page. -->
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/cosmic.css') }}" />
-  <link rel="icon" type="image/svg+xml" href="{{ static_versioned('images/logo-qumanity-icon.svg') }}" />
+  <link rel="stylesheet" href="{{ static_versioned('css/lang_picker.css') }}" />
+  {% include "partials/_vedic_head.html" %}
+  <link rel="stylesheet" href="{{ static_versioned('css/home.css') }}" />
+  {% include "partials/_q_favicon.html" %}
 </head>
-<body class="hm">
-  <!-- Phase A cosmic particle field (static/js/cosmic.js) -- decorative only, aria-hidden, never
-       intercepts pointer events, sits behind every other element via cosmic.css's z-index rules. -->
-  <canvas id="qm-cosmic-canvas" class="qm-cosmic-canvas" aria-hidden="true"></canvas>
-  <a data-i18n="home.page.skip_to_content" class="hm-skip" href="#main">Skip to content</a>
+<body class="hm {{ vedic_body_class() }}">
+  <a data-i18n="home.page.skip_to_content" class="hm-skip" href="#hm-signin-slot">Skip to content</a>
+  <div class="hm-earth" aria-hidden="true"></div>
 
-  <!-- ============ Navigation ============ -->
-  <header class="hm-nav" id="hm-nav">
-    <div class="hm-nav-inner">
-      <a data-i18n-attr="aria-label:home.hm_nav.qumanity_home" class="hm-brand" href="{{ logo_href }}" aria-label="Qumanity home">
-        <img data-i18n-attr="alt:home.hm_nav.qumanity" src="{{ static_versioned('images/logo-qumanity-lockup-dark.svg') }}" alt="Qumanity" />
-      </a>
-      <!-- 2026-12-02 (homepage redesign Step 3, owner decision): the seven About-page links fold
-           into one "About" menu; "Live stats", "Future" and "Sign in" join the bar. On screens
-           under 900px the burger menu lists the same items, About's links shown indented. -->
-      <nav data-i18n-attr="aria-label:home.hm_nav.primary" class="hm-links" id="hm-links" aria-label="Primary">
-        <div class="hm-navdrop" id="hm-about-drop">
-          <button type="button" class="hm-navdrop-btn" id="hm-about-btn" aria-expanded="false" aria-controls="hm-about-menu">
-            <span data-i18n="nav_about">About</span>
-            <svg viewBox="0 0 12 8" aria-hidden="true" focusable="false"><path d="M1 1l5 5 5-5"/></svg>
-          </button>
-          <div class="hm-navdrop-menu" id="hm-about-menu" hidden>
-            <a href="{{ url_for('about') }}#why" data-i18n="nav_vision">Vision</a>
-            <a href="{{ url_for('about') }}#triune" data-i18n="nav_how">How it works</a>
-            <a href="{{ url_for('about') }}#account" data-i18n="nav_identity">Identity</a>
-            <a href="{{ url_for('about') }}#punch" data-i18n="nav_governance">Governance</a>
-            <a href="{{ url_for('about') }}#qoins" data-i18n="nav_qoins">Qoins</a>
-            <a href="{{ url_for('about') }}#roadmap" data-i18n="nav_roadmap">Roadmap</a>
-            <a href="{{ url_for('about') }}" class="hm-navdrop-all" data-i18n="nav_about_qumanity">About Qumanity</a>
-          </div>
-        </div>
-        <a href="#live" data-i18n="nav_live_stats">Live stats</a>
-        <a href="{{ url_for('future_page') }}" data-i18n="nav_future">Future</a>
-        <a href="#hm-signin-slot" class="hm-links-signin" data-i18n="login">Sign in</a>
-      </nav>
-      <div class="hm-nav-cta">
-        {% with picker_btn_class="hm-lang-btn" %}{% include "partials/_lang_picker.html" %}{% endwith %}
-        <a class="qm-btn qm-btn-ghost hm-nav-signin" href="#hm-signin-slot" data-i18n="login">Sign in</a>
-        <a class="qm-btn qm-btn-primary" href="{{ url_for('register') }}" data-i18n="register">Register</a>
-        <button data-i18n-attr="aria-label:home.hm_nav.menu" class="hm-burger" id="hm-burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="hm-links"><span></span><span></span><span></span></button>
+  <header class="hm-top">
+    <a class="hm-lockup" href="{{ logo_href }}" data-i18n-attr="aria-label:home.hm_nav.qumanity_home" aria-label="Qumanity home">
+      <img src="{{ static_versioned('images/q-v4/q-mark-black.svg') }}" alt="" width="40" height="40" />
+      <span class="hm-wordmark" aria-hidden="true">umanity<small>.in</small></span>
+    </a>
+    <nav class="hm-icons" data-i18n-attr="aria-label:home.hm_nav.primary" aria-label="Primary">
+      <div class="hm-icon hm-icon-lang">
+        {% with picker_btn_class="hm-icon-btn", picker_icon="अA" %}{% include "partials/_lang_picker.html" %}{% endwith %}
+        <span class="hm-icon-label" data-i18n="common.language" aria-hidden="true">Language</span>
       </div>
-    </div>
+      <a class="hm-icon" href="{{ url_for('about') }}">
+        <span class="hm-icon-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 5c3-1 6-1 9 1v14c-3-2-6-2-9-1z"/><path d="M21 5c-3-1-6-1-9 1v14c3-2 6-2 9-1z"/></svg></span>
+        <span class="hm-icon-label" data-i18n="nav_about">About</span>
+      </a>
+      <a class="hm-icon" href="#stats" id="hm-stats-open" aria-controls="hm-stats" aria-haspopup="dialog">
+        <span class="hm-icon-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>
+        <span class="hm-icon-label" data-i18n="home.icons.statistics">Statistics</span>
+      </a>
+      <a class="hm-icon" href="#contact" id="hm-contact-open" aria-controls="hm-contact" aria-haspopup="dialog">
+        <span class="hm-icon-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 6l9 7 9-7"/></svg></span>
+        <span class="hm-icon-label" data-i18n="home.icons.contact">Contact</span>
+      </a>
+    </nav>
   </header>
 
-  <main id="main">
+  {# Clock and Today's Panchang (owner 2026-12-26): a real clock in India Standard Time, and under it
+       three icons. The chart opens the Today's Panchang pop-up. The Sun and Moon are drawn in the
+       colour of the element of the sign they are in today and, on hover, focus or tap, only show
+       that sign, element and house (no pop-up). Data: /api/home/almanac
+       (timebox_core.home_almanac, Swiss Ephemeris, Lahiri) for New Delhi. Filled by home_clock.js;
+       without JavaScript it stays hidden. #}
+  <aside class="hm-time" id="hm-time" hidden data-i18n-attr="aria-label:home.almanac.aria" aria-label="Clock and today's Panchang">
+    <svg class="hm-dial" viewBox="0 0 100 100" role="img" id="hm-dial" aria-label="">
+      <circle cx="50" cy="50" r="48" class="hm-dial-rim"/>
+      <circle cx="50" cy="50" r="44.5" class="hm-dial-inner"/>
+      {%- for i in range(60) %}
+      <line x1="50" y1="{{ 6.5 if i % 5 == 0 else 7.5 }}" x2="50" y2="{{ 12 if i % 5 == 0 else 9.5 }}" class="{{ 'hm-tick-h' if i % 5 == 0 else 'hm-tick-m' }}" transform="rotate({{ i * 6 }} 50 50)"/>
+      {%- endfor %}
+      {%- for n, x, y in ((12, 50, 22), (3, 79, 53.5), (6, 50, 84), (9, 21, 53.5)) %}
+      <text x="{{ x }}" y="{{ y }}" class="hm-dial-num">{{ n }}</text>
+      {%- endfor %}
+      <line x1="50" y1="55" x2="50" y2="27" class="hm-hand-h" data-hand="h"/>
+      <line x1="50" y1="56" x2="50" y2="13" class="hm-hand-m" data-hand="m"/>
+      <line x1="50" y1="60" x2="50" y2="10" class="hm-hand-s" data-hand="s"/>
+      <circle cx="50" cy="50" r="2.6" class="hm-dial-hub"/>
+    </svg>
+    <p class="hm-time-digital"><span id="hm-time-digital">--:--:--</span> <small data-i18n="home.almanac.ist">IST</small></p>
+    <div class="hm-sky-icons">
+      <button type="button" class="hm-sky-btn" id="hm-sky-chart" aria-haspopup="dialog" aria-controls="hm-sky" data-i18n-attr="title:home.almanac.open_chart|aria-label:home.almanac.open_chart" title="Today's Panchang and chart" aria-label="Today's Panchang and chart">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19"/><path d="M2.5 2.5l19 19M21.5 2.5l-19 19M12 2.5L2.5 12 12 21.5 21.5 12z"/></svg>
+      </button>
+      <button type="button" class="hm-sky-btn hm-sky-sun" id="hm-sky-sun" aria-expanded="false" aria-describedby="hm-sky-sun-tip" data-i18n-attr="aria-label:home.almanac.sun" aria-label="Sun">
+        <span class="hm-sky-tip" id="hm-sky-sun-tip" role="tooltip"></span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.6" class="hm-sky-fill"/><path d="M12 1.8v3M12 19.2v3M1.8 12h3M19.2 12h3M4.8 4.8l2.1 2.1M17.1 17.1l2.1 2.1M4.8 19.2l2.1-2.1M17.1 6.9l2.1-2.1"/></svg>
+      </button>
+      <button type="button" class="hm-sky-btn hm-sky-moon" id="hm-sky-moon" aria-expanded="false" aria-describedby="hm-sky-moon-tip" data-i18n-attr="aria-label:home.almanac.moon" aria-label="Moon">
+        <span class="hm-sky-tip" id="hm-sky-moon-tip" role="tooltip"></span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 3.2a9 9 0 1 0 5.3 13.6A7.2 7.2 0 0 1 15.5 3.2z" class="hm-sky-fill"/></svg>
+      </button>
+    </div>
+  </aside>
 
-    <!-- ============ HERO ============ -->
-    <section class="hm-hero">
-      <div class="hm-hero-glow" aria-hidden="true"></div>
-
-      <!-- 2026-10-28 (homepage redesign): the "spiritual and emotional anchor" -- Qumanity's own
-           wordmark in English + Hindi, over a layered CSS/SVG scene (no binary image asset
-           needed: a starfield + slow-drifting orbit ring, same saffron/gold palette as the rest
-           of this page, GPU-cheap). Purely decorative -- aria-hidden, the real heading for
-           assistive tech is the h1 a few lines down, unchanged in meaning. -->
-      <div class="hm-hero-scene" aria-hidden="true">
-        <div class="hm-hero-stars"></div>
-        <div class="hm-hero-orbit"></div>
+  <dialog class="hm-dialog hm-sky" id="hm-sky" aria-labelledby="hm-sky-title">
+    <form method="dialog" class="hm-dialog-x-form"><button class="hm-dialog-x" value="close" data-i18n-attr="aria-label:home.dialog.close" aria-label="Close">×</button></form>
+    <h2 id="hm-sky-title" data-i18n="home.almanac.title">Today's Panchang</h2>
+    <p class="hm-sky-when" id="hm-sky-when"></p>
+    <div class="hm-sky-grid">
+      <figure class="hm-sky-chart">
+        <svg viewBox="0 0 400 400" id="hm-chart" role="img" aria-label=""></svg>
+        <figcaption data-i18n="home.almanac.chart_caption_fixed">Universal chart, North Indian style: House 1 (top) is always Aries and House 12 Pisces, so a planet's house is the sign it is in. Sidereal (Lahiri). ℞ = retrograde. Your own Kundali on the dashboard starts from your birth chart.</figcaption>
+      </figure>
+      <div>
+        <ul class="hm-sky-elements" id="hm-sky-elements"></ul>
+        <dl class="hm-pan">
+          <div><dt data-i18n="home.almanac.day">Day</dt><dd id="hm-pan-day"></dd></div>
+          <div><dt data-i18n="home.almanac.tithi">Tithi</dt><dd id="hm-pan-tithi"></dd></div>
+          <div><dt data-i18n="home.almanac.cycle">Moon cycle</dt><dd id="hm-pan-cycle"></dd></div>
+          <div><dt data-i18n="home.almanac.nakshatra">Nakshatra</dt><dd id="hm-pan-nak"></dd></div>
+          <div><dt data-i18n="home.almanac.sun">Sun</dt><dd id="hm-pan-sun" class="hm-pan-rs"></dd></div>
+          <div><dt data-i18n="home.almanac.moon">Moon</dt><dd id="hm-pan-moon" class="hm-pan-rs"></dd></div>
+          <div><dt data-i18n="home.almanac.solar_month">Solar month</dt><dd id="hm-pan-solar"></dd></div>
+          <div><dt data-i18n="home.almanac.lunar_month">Lunar month</dt><dd id="hm-pan-lunar"></dd></div>
+          <div><dt data-i18n="home.almanac.year">Year</dt><dd id="hm-pan-year"></dd></div>
+        </dl>
       </div>
+    </div>
+    <h3 data-i18n="home.almanac.planets_title">Planets today</h3>
+    <div class="hm-sky-table-wrap">
+      <table class="hm-sky-table">
+        <thead><tr>
+          <th data-i18n="home.almanac.col_planet">Planet</th><th data-i18n="home.almanac.col_sign">Sign</th>
+          <th data-i18n="home.almanac.col_degree">Degree</th><th data-i18n="home.almanac.col_nakshatra">Nakshatra</th>
+          <th data-i18n="home.almanac.col_house">House</th><th data-i18n="home.almanac.col_motion">Motion</th>
+        </tr></thead>
+        <tbody id="hm-sky-planets"></tbody>
+      </table>
+    </div>
+    <p class="hm-fine" data-i18n="home.almanac.place">Times for New Delhi, India Standard Time. Updated every minute.</p>
+  </dialog>
 
-      <div class="hm-wrap hm-hero-inner">
-        <!-- 2026-12-02 (homepage redesign Step 2): ONE compact headline band across the top, then
-             the live map (left) beside the sign-in card (right). Replaces the four-line headline,
-             the in-hero logo lockup (the nav already shows it) and the 60-word lead, which now
-             opens the Journey section below. New i18n keys (hero_title_short / hero_lead_short)
-             so the old, longer translations of hero_title/hero_lead can't overwrite the new
-             English; translations come later. -->
-        <div class="hm-hero-band">
-          <div class="hm-hero-head">
-            <p class="hm-chip"><span class="hm-chip-dot"></span> <span data-i18n="hero_chip">Quantum&nbsp;+&nbsp;Humanity</span></p>
-            <h1><span data-i18n="hero_title_short">One Humanity. Infinite Possibilities.</span></h1>
-            <p class="hm-lead hm-hero-lead" data-i18n="hero_lead_short">Every village and every member has a verified place on one open record.</p>
-          </div>
-          <div class="hm-cta-row hm-hero-ctas">
-            <a class="qm-btn qm-btn-primary qm-btn-lg" href="{{ url_for('register') }}"><span data-i18n="hero_cta">Create your account</span> <span aria-hidden="true">→</span></a>
-            <!-- 2026-11-09: moved out of the top nav (owner request) -- still the same route. -->
-            <a data-i18n="home.main.explore_the_future" class="qm-btn qm-btn-ghost qm-btn-lg" href="{{ url_for('future_page') }}">Explore the Future →</a>
-          </div>
+  <main class="hm-main" id="main">
+    <h1 class="hm-sr-only" data-i18n="home.page.qumanity_quantum_humanity">Qumanity — Quantum + Humanity</h1>
+    <div class="hm-q" id="hm-q">{% include "partials/_q_eyes.svg.html" %}</div>
+    <p class="hm-tagline" data-i18n="hero_chip">Quantum + Humanity</p>
+
+    {# Sign-in. Same POST /login contract and field ids as before (home_signin.js). Without
+         JavaScript the two inputs are ordinary visible fields; with it they are drawn as 9 slots
+         and 5 boxes over the same real inputs, so paste, autofill and screen readers still work. #}
+    <section class="hm-signin" id="hm-signin-slot" aria-labelledby="hm-signin-title">
+      <h2 class="hm-sr-only" id="hm-signin-title" data-i18n="home.page.sign_in">Sign in</h2>
+      <p class="hm-after" id="hm-after" hidden><span data-i18n="home.signin.after_assist">After you sign in, you will register the new member.</span> <button type="button" class="hm-link" id="hm-after-cancel" data-i18n="home.signin.after_cancel">Cancel</button></p>
+      <p class="hm-error" id="hm-login-error" role="alert" dir="auto" hidden></p>
+      <form id="hm-login-form" class="hm-form" novalidate>
+        <label class="hm-field hm-field-id" for="hm-field-private-id">
+          <span class="hm-label" data-i18n="home.signin.id_label">Your 9-digit Private ID</span>
+          <span class="hm-slots" aria-hidden="true">
+            <span class="hm-grp"><i></i><i></i><i></i></span><span class="hm-grp"><i></i><i></i><i></i></span><span class="hm-grp"><i></i><i></i><i></i></span>
+          </span>
+          <input type="text" id="hm-field-private-id" name="private_id" required inputmode="numeric" pattern="[0-9]{9}" maxlength="11" autocomplete="username" autocorrect="off" autocapitalize="off" spellcheck="false" />
+        </label>
+        <div class="hm-pin-wrap" id="hm-pin-wrap">
+          <label class="hm-field hm-field-pin" for="hm-field-pin">
+            <span class="hm-label" data-i18n="home.signin.pin_label">5-character PIN</span>
+            <span class="hm-boxes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+            <input type="password" id="hm-field-pin" name="pin" required pattern="(?=.*[A-Za-z0-9])[A-Za-z0-9!@#$%^&amp;*()_+\-=\[\]{}|;:'&quot;,.&lt;&gt;/?]{5}" maxlength="5" autocomplete="current-password" autocorrect="off" autocapitalize="off" spellcheck="false" />
+          </label>
+          <button type="button" class="hm-pin-eye" id="hm-pin-eye" aria-pressed="false" aria-controls="hm-field-pin" data-i18n-attr="aria-label:home.signin.show_pin|title:home.signin.show_pin" aria-label="Show PIN" title="Show PIN">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="hm-eye-slash" d="M4 20L20 4"/></svg>
+          </button>
+          <button data-i18n="home.hm_login_form.sign_in" type="submit" class="hm-btn hm-btn-solid hm-submit">Sign in →</button>
         </div>
-
-        <div class="hm-hero-grid">
-
-          <!-- LEFT: the live map. home_hero_map.js draws it (Leaflet, no tiles) and fills the
-               tiles from GET /api/home/stats?scope=..., which counts by BIRTH location and
-               suppresses every count from 1 to 4 as "<5". -->
-          <section class="hm-map-card" aria-labelledby="hm-map-title">
-            <header class="hm-map-head">
-              <h2 class="hm-map-title" id="hm-map-title"><span data-i18n="home.main.connected_communities">Connected Communities</span> <span class="hm-live-pill"><i class="hm-live-dot" aria-hidden="true"></i> <span data-i18n="home.hm_map_title.live">Live</span></span></h2>
-              <label class="hm-scope">
-                <span data-i18n="home.main.show">Show</span>
-                <select data-i18n-attr="aria-label:home.main.choose_the_area_shown_on" id="hm-scope" aria-label="Choose the area shown on the map">
-                  <option data-i18n="home.hm_scope.india" value="india" selected>India</option>
-                  <option data-i18n="home.hm_scope.sub_continent" value="subcontinent">Sub-continent</option>
-                  <option data-i18n="home.hm_scope.continent_asia" value="continent">Continent (Asia)</option>
-                  <option data-i18n="home.hm_scope.earth" value="earth">Earth</option>
-                </select>
-              </label>
-            </header>
-            <div data-i18n-attr="aria-label:home.hero.map_label" class="hm-map" id="hm-hero-map" role="img" aria-label="Map of India, coloured by zone"></div>
-            <ul data-i18n-attr="aria-label:home.main.map_key" class="hm-map-legend" id="hm-map-legend" aria-label="Map key"></ul>
-            <div class="hm-tiles" id="hm-hero-tiles" data-count="3">
-              <div class="hm-tile hm-tile-main"><b class="is-loading">…</b><span data-i18n="home.hm_hero_tiles.humans_born_in_india">Humans born in India</span></div>
-              <div class="hm-tile"><b class="is-loading">…</b><span data-i18n="home.hm_hero_tiles.zones">Zones</span></div>
-              <div class="hm-tile"><b class="is-loading">…</b><span data-i18n="home.hm_hero_tiles.states_uts">States &amp; UTs</span></div>
-            </div>
-            <p class="hm-map-foot">
-              <a href="#live"><span data-i18n="home.main.full_breakdown">Full breakdown</span> <span aria-hidden="true">↓</span></a>
-              <span data-i18n="home.main.members_registered_on_qumanity_by">Members registered on Qumanity, by place of birth. Not census figures. Counts under 5 show as "&lt;5".</span>
-            </p>
-            <p class="hm-sr-only" id="hm-map-status" aria-live="polite"></p>
-          </section>
-
-          <!-- RIGHT: the Mandala Portal. Same #hm-signin-slot id, same #hm-login-form markup,
-               same field ids, same POST /login contract (home_signin.js, unchanged) -- only the
-               presentation around it is new. Decorative SVG rings sit behind the glass panel and
-               never intercept clicks (pointer-events: none, aria-hidden). -->
-          <div class="qm-mandala-portal-wrap">
-            <div class="qm-mandala-rings" aria-hidden="true">
-              <svg viewBox="0 0 400 400" focusable="false">
-                <g class="qm-cosmic-spin">
-                  <circle class="qm-orbit-ring" cx="200" cy="200" r="190"/>
-                  <circle class="qm-orbit-ring" cx="200" cy="200" r="190" stroke-dasharray="2 14"/>
-                </g>
-                <g class="qm-cosmic-spin is-reverse">
-                  <circle class="qm-orbit-ring is-saffron" cx="200" cy="200" r="150"/>
-                  <polygon class="qm-orbit-ring" points="200,70 310,135 310,265 200,330 90,265 90,135" />
-                </g>
-                <g class="qm-cosmic-spin">
-                  <polygon class="qm-orbit-ring is-saffron" points="200,110 280,155 280,245 200,290 120,245 120,155" transform="rotate(30 200 200)"/>
-                </g>
-                <circle class="qm-orbit-ring" cx="200" cy="200" r="108"/>
-                <g class="qm-cosmic-pulse">
-                  <circle class="qm-orbit-dot" cx="200" cy="10" r="4"/>
-                  <circle class="qm-orbit-dot" cx="390" cy="200" r="3"/>
-                  <circle class="qm-orbit-dot" cx="200" cy="390" r="4"/>
-                  <circle class="qm-orbit-dot" cx="10" cy="200" r="3"/>
-                </g>
-              </svg>
-            </div>
-
-            <div class="hm-signin-wrap qm-mandala-panel qm-glass-panel" id="hm-signin-slot">
-              <div class="hm-panel hm-glass hm-signin-panel">
-                <div class="qm-mandala-badge"><img data-i18n-attr="alt:home.hm_nav.qumanity" src="{{ static_versioned('images/logo-qumanity-sm-dark.svg') }}" alt="Qumanity" width="56" height="56" /></div>
-                <h3 data-i18n="home.hm_signin_slot.already_a_member_sign_in" class="hm-signin-title qm-mandala-title">Already a member? Sign in</h3>
-                <form id="hm-login-form" class="qm-form" novalidate>
-                  <label class="qm-field">
-                    <span data-i18n="home.hm_login_form.9_digit_private_id">🔢 9-digit Private ID</span>
-                    <input data-i18n-attr="placeholder:home.signin.private_id_example" type="text" id="hm-field-private-id" required inputmode="numeric" pattern="[0-9]{9}" maxlength="9" autocomplete="off" autocorrect="off" autocapitalize="off" placeholder="e.g. 583294017" />
-                  </label>
-                  <label class="qm-field">
-                    <span data-i18n="home.hm_login_form.5_character_pin">🔑 5-character PIN</span>
-                    <input type="password" id="hm-field-pin" required pattern="(?=.*[A-Za-z0-9])[A-Za-z0-9!@#$%^&amp;*()_+\-=\[\]{}|;:'&quot;,.&lt;&gt;/?]{5}" maxlength="5" autocomplete="current-password" placeholder="•••••" />
-                  </label>
-                  <button data-i18n="home.hm_login_form.sign_in" type="submit" class="qm-btn qm-btn-primary qm-form-submit">Sign in →</button>
-                </form>
-                <p class="qm-summary-error" id="hm-login-error" dir="auto" hidden></p>
-                <div class="hm-signin-actions">
-                  <a data-i18n="home.hm_signin_slot.new_here_register" class="qm-btn qm-btn-ghost" href="{{ url_for('register') }}">New here? Register</a>
-                  <button data-i18n="home.hm_signin_slot.forgot_private_id_or_pin" type="button" class="hm-signin-forgot-btn" id="hm-forgot-btn" aria-expanded="false">Forgot Private ID or PIN?</button>
-                  <div class="hm-signin-forgot-links" id="hm-forgot-links" hidden>
-                    <a data-i18n="home.hm_forgot_links.forgot_your_pin" href="{{ url_for('forgot_pin_page') }}">Forgot your PIN?</a>
-                    <a data-i18n="home.hm_forgot_links.forgot_your_private_id" href="{{ url_for('recover_id_page') }}">Forgot your Private ID?</a>
-                  </div>
-                </div>
-                <ul class="hm-trust hm-signin-trust">
-                  <li><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/></svg><span data-i18n="home.hm_signin_slot.built_and_stewarded_by_one">Built and stewarded by one founder</span></li>
-                  <li><svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span data-i18n="home.hm_signin_slot.open_auditable">Open &amp; auditable</span></li>
-                  <li><svg viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg><span data-i18n="home.hm_signin_slot.voluntary_by_design">Voluntary by design</span></li>
-                </ul>
-              </div>
-            </div>
-          </div>
-
-        </div>
-      </div>
-
-      <div data-i18n-attr="aria-label:home.main.ways_to_contribute" class="hm-marquee" aria-label="Ways to contribute">
-        <div class="hm-marquee-track">
-          <span data-i18n="home.main.plant_a_tree">🌱 Plant a tree</span><span data-i18n="home.main.teach_an_hour">📚 Teach an hour</span><span data-i18n="home.main.care_for_an_elder">👵 Care for an elder</span><span data-i18n="home.main.restore_water">💧 Restore water</span>
-          <span data-i18n="home.main.farm_regeneratively">🌾 Farm regeneratively</span><span data-i18n="home.main.preserve_a_tradition">🎭 Preserve a tradition</span><span data-i18n="home.main.mediate_a_dispute">🤝 Mediate a dispute</span><span data-i18n="home.main.serve_on_a_council">🏛️ Serve on a council</span>
-          <span data-i18n="home.main.plant_a_tree" aria-hidden="true">🌱 Plant a tree</span><span data-i18n="home.main.teach_an_hour" aria-hidden="true">📚 Teach an hour</span><span data-i18n="home.main.care_for_an_elder" aria-hidden="true">👵 Care for an elder</span><span data-i18n="home.main.restore_water" aria-hidden="true">💧 Restore water</span>
-          <span data-i18n="home.main.farm_regeneratively" aria-hidden="true">🌾 Farm regeneratively</span><span data-i18n="home.main.preserve_a_tradition" aria-hidden="true">🎭 Preserve a tradition</span><span data-i18n="home.main.mediate_a_dispute" aria-hidden="true">🤝 Mediate a dispute</span><span data-i18n="home.main.serve_on_a_council" aria-hidden="true">🏛️ Serve on a council</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ THE JOURNEY: Earth -> India -> Village -> Individual (Phase A, 2026-11-03) ===
-         Pure visual storytelling -- no new data, no new routes, no change to the geography
-         hierarchy or any location ID. State and District are represented narratively inside the
-         India section, matching the brief's "five principal sections" structure. Each section is
-         semantic (<section>, one <h2>), reveals once via cosmic.js's IntersectionObserver (already
-         fully visible without JS / under prefers-reduced-motion), and never traps scroll. -->
-
-    <!-- 2026-12-02 (Step 2): the hero's full lead paragraph, moved here when the hero headline was
-         shortened -- same words, same hero_lead i18n key, so every existing translation still applies. -->
-    <section class="hm-section hm-intro">
-      <div class="hm-wrap">
-        <p class="hm-intro-line" data-i18n="hero_lead">Every village and every member has a verified place on one open record — where you live now, not just where you were born. Build your family tree and connect with your lineage. Elections rotate by the zodiac calendar. Service is logged and, in time, rewarded. Nothing here needs to be re-verified, and nothing can quietly disappear.</p>
-      </div>
-    </section>
-
-    <!-- EARTH -->
-    <section class="qm-section-cosmic qm-reveal-el" id="journey-earth" aria-labelledby="journey-earth-h">
-      <div class="hm-wrap qm-section-grid">
-        <div class="qm-section-copy">
-          <p data-i18n="home.hm_scope.earth" class="qm-section-kicker">Earth</p>
-          <h2 data-i18n="home.journey_earth.humanity_as_one_connected_system" id="journey-earth-h">Humanity as One Connected System.</h2>
-          <p data-i18n="home.journey_earth.qumanity_s_vision_begins_at">Qumanity's vision begins at the whole-planet scale: every community, everywhere,
-            sharing one common structure for being seen, heard, and counted. The Indian
-            Sub-continent is where that structure is live today — the long-term vision reaches
-            further, place by place, as the platform grows.</p>
-        </div>
-        <div class="qm-section-visual" aria-hidden="true">
-          <svg viewBox="0 0 400 400" focusable="false">
-            <circle class="qm-orbit-ring qm-cosmic-spin" cx="200" cy="200" r="170"/>
-            <circle class="qm-orbit-ring is-saffron qm-cosmic-spin is-reverse" cx="200" cy="200" r="130"/>
-            <circle class="qm-orbit-ring" cx="200" cy="200" r="90" stroke-dasharray="3 10"/>
-            <circle cx="200" cy="200" r="58" fill="url(#journeyEarthGlow)"/>
-            <defs>
-              <radialGradient id="journeyEarthGlow" cx="50%" cy="50%" r="50%">
-                <stop offset="0" stop-color="#d4af37" stop-opacity="0.35"/>
-                <stop offset="1" stop-color="#d4af37" stop-opacity="0"/>
-              </radialGradient>
-            </defs>
-            <g class="qm-cosmic-pulse">
-              <circle class="qm-orbit-node" cx="140" cy="140" r="4"/>
-              <circle class="qm-orbit-node" cx="270" cy="150" r="3"/>
-              <circle class="qm-orbit-node" cx="230" cy="280" r="4"/>
-              <circle class="qm-orbit-node" cx="120" cy="250" r="3"/>
-              <circle class="qm-orbit-node" cx="290" cy="240" r="3"/>
-            </g>
-          </svg>
-        </div>
-      </div>
-    </section>
-
-    <!-- INDIA (State + District represented narratively within this section) -->
-    <section class="qm-section-cosmic qm-reveal-el" id="journey-india" aria-labelledby="journey-india-h">
-      <div class="hm-wrap qm-section-grid qm-reverse">
-        <div class="qm-section-copy">
-          <p data-i18n="home.hm_scope.india" class="qm-section-kicker">India</p>
-          <h2 data-i18n="home.journey_india.a_connected_structure_for_country" id="journey-india-h">A Connected Structure for Country-Level Governance.</h2>
-          <p data-i18n="home.journey_india.beneath_country_sits_a_nested">Beneath Country sits a nested structure built for real administrative geography —
-            Zone, State, District, Tehsil, down to the Village itself. Each level connects local
-            participation upward, so what happens in one village is never disconnected from the
-            larger structures that govern it.</p>
-        </div>
-        <div class="qm-section-visual" aria-hidden="true">
-          <svg viewBox="0 0 400 400" focusable="false">
-            <polygon class="qm-orbit-ring qm-cosmic-spin" points="200,40 340,120 340,280 200,360 60,280 60,120"/>
-            <polygon class="qm-orbit-ring is-saffron" points="200,100 290,150 290,250 200,300 110,250 110,150"/>
-            <polygon class="qm-orbit-ring qm-cosmic-spin is-reverse" points="200,150 250,180 250,220 200,250 150,220 150,180"/>
-            <circle class="qm-orbit-dot" cx="200" cy="200" r="5"/>
-          </svg>
-        </div>
-      </div>
-    </section>
-
-    <!-- VILLAGE -->
-    <section class="qm-section-cosmic qm-reveal-el" id="journey-village" aria-labelledby="journey-village-h">
-      <div class="hm-wrap qm-section-grid">
-        <div class="qm-section-copy">
-          <p data-i18n="home.journey_village.village" class="qm-section-kicker">Village</p>
-          <h2 data-i18n="home.journey_village.real_change_begins_at_the" id="journey-village-h">Real Change Begins at the Local Level.</h2>
-          <p data-i18n="home.journey_village.this_is_where_qumanity_feels">This is where Qumanity feels most human: neighbors recognizing each other's work,
-            local knowledge finding a permanent record, and shared civic needs finding a shared
-            space to be raised. Not every village has an active council yet — participation grows
-            one community at a time.</p>
-        </div>
-        <div class="qm-section-visual" aria-hidden="true">
-          <svg viewBox="0 0 400 400" focusable="false">
-            <g class="qm-cosmic-pulse">
-              <circle class="qm-orbit-node" cx="200" cy="200" r="7"/>
-              <circle class="qm-orbit-node" cx="110" cy="140" r="5"/>
-              <circle class="qm-orbit-node" cx="290" cy="140" r="5"/>
-              <circle class="qm-orbit-node" cx="120" cy="270" r="5"/>
-              <circle class="qm-orbit-node" cx="280" cy="270" r="5"/>
-              <circle class="qm-orbit-node" cx="200" cy="320" r="5"/>
-            </g>
-            <line class="qm-orbit-line" x1="200" y1="200" x2="110" y2="140"/>
-            <line class="qm-orbit-line" x1="200" y1="200" x2="290" y2="140"/>
-            <line class="qm-orbit-line" x1="200" y1="200" x2="120" y2="270"/>
-            <line class="qm-orbit-line" x1="200" y1="200" x2="280" y2="270"/>
-            <line class="qm-orbit-line" x1="200" y1="200" x2="200" y2="320"/>
-            <circle class="qm-orbit-ring" cx="200" cy="200" r="150" stroke-dasharray="2 12"/>
-          </svg>
-        </div>
-      </div>
-    </section>
-
-    <!-- INDIVIDUAL -->
-    <section class="qm-section-cosmic qm-reveal-el" id="journey-individual" aria-labelledby="journey-individual-h">
-      <div class="hm-wrap qm-section-grid qm-reverse">
-        <div class="qm-section-copy">
-          <p data-i18n="home.journey_individual.individual" class="qm-section-kicker">Individual</p>
-          <h2 data-i18n="home.journey_individual.your_role_in_the_whole" id="journey-individual-h">Your Role in the Whole.</h2>
-          <p data-i18n="home.journey_individual.no_one_here_is_a">No one here is a number on a dashboard. Every member keeps a verified identity, a
-            place on the record that's truly their own, and a direct line from their own daily
-            participation up through Village, District, State, Country, all the way to Earth.</p>
-          <div class="hm-cta-row">
-            <a class="qm-btn qm-btn-primary qm-btn-lg" href="{{ url_for('register') }}"><span data-i18n="home.journey_individual.become_part_of_qumanity">Become Part of Qumanity</span> <span aria-hidden="true">→</span></a>
-          </div>
-        </div>
-        <div class="qm-section-visual" aria-hidden="true">
-          <svg viewBox="0 0 400 400" focusable="false">
-            <circle class="qm-orbit-ring qm-cosmic-spin" cx="200" cy="200" r="160"/>
-            <circle class="qm-orbit-ring is-saffron" cx="200" cy="200" r="110"/>
-            <circle class="qm-orbit-ring" cx="200" cy="200" r="60" stroke-dasharray="2 8"/>
-            <circle class="qm-orbit-dot qm-cosmic-pulse" cx="200" cy="200" r="10"/>
-          </svg>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ THE PROBLEM, IN ONE LINE ============ -->
-    <section class="hm-section hm-problem">
-      <div class="hm-wrap">
-        <p data-i18n="home.main.work_goes_unrecognized_voices_go" class="hm-problem-line">Work goes unrecognized, voices go unheard, and the record of it quietly disappears.</p>
-      </div>
-    </section>
-
-    <!-- ============ THE LIVE DATA (detailed breakdown + India Scoreboard) ============
-         The detailed breakdown of whatever area the hero map shows. home_live_breakdown.js listens
-         for home_hero_map.js's "qm:hero-scope" event, so the hero dropdown and the "Area" dropdown
-         here always show the same area (changing this one moves the map too). Same suppressed
-         /api/home/stats payload as the hero: any count of 1-4 arrives as "<5". -->
-    <section class="hm-section hm-live" id="live">
-      <div class="hm-wrap">
-        <p data-i18n="home.live.live_from_qumanity" class="hm-kicker">Live from Qumanity</p>
-        <h2 data-i18n="home.live.who_is_here_right_now">Who is here, right now.</h2>
-        <p data-i18n="home.live.a_closer_look_at_the" class="hm-sub">
-          A closer look at the people counted on the map above, by gender, age, element and zodiac sign.
-          Change the area here or on the map; both stay in step.
+      </form>
+      <div class="hm-forgot">
+        <button data-i18n="home.hm_signin_slot.forgot_private_id_or_pin" type="button" class="hm-link" id="hm-forgot-btn" aria-expanded="false" aria-controls="hm-forgot-links">Forgot Private ID or PIN?</button>
+        <p class="hm-forgot-links" id="hm-forgot-links" hidden>
+          <a data-i18n="home.hm_forgot_links.forgot_your_pin" href="{{ url_for('forgot_pin_page') }}">Forgot your PIN?</a>
+          <span aria-hidden="true">·</span>
+          <a data-i18n="home.hm_forgot_links.forgot_your_private_id" href="{{ url_for('recover_id_page') }}">Forgot your Private ID?</a>
         </p>
-        <p data-i18n="home.live.live_from_qumanity_s_own" class="hm-fine">Live from Qumanity’s own data — not population or census figures.</p>
-
-        <div class="hm-panel hm-glass hm-stats-panel" id="hm-breakdown">
-          <div class="hm-bd-head">
-            <h3 class="hm-viewtitle" id="hm-bd-title">India</h3>
-            <label class="hm-select hm-bd-scope">
-              <span data-i18n="home.hm_breakdown.area">Area</span>
-              <select data-i18n-attr="aria-label:home.hm_breakdown.choose_the_area_for_the" id="hm-bd-scope" aria-label="Choose the area for the detailed breakdown">
-                <option data-i18n="home.hm_scope.india" value="india" selected>India</option>
-                <option data-i18n="home.hm_scope.sub_continent" value="subcontinent">Sub-continent</option>
-                <option data-i18n="home.hm_scope.continent_asia" value="continent">Continent (Asia)</option>
-                <option data-i18n="home.hm_scope.earth" value="earth">Earth</option>
-              </select>
-            </label>
-          </div>
-          <div aria-live="polite">
-            <div class="hm-bignum"><b id="hm-bd-total">…</b><span id="hm-bd-total-label" dir="auto">registered humans born in India</span></div>
-            <div class="hm-statgrid">
-              <section><h4 data-i18n="home.hm_breakdown.gender">Gender</h4><div id="hm-bd-gender" class="hm-bars"></div></section>
-              <section><h4 data-i18n="home.hm_breakdown.age">Age</h4><div id="hm-bd-age" class="hm-bars"></div></section>
-              <section><h4 data-i18n="home.hm_breakdown.elements">Elements</h4><div id="hm-bd-element" class="hm-bars"></div></section>
-              <section><h4 data-i18n="home.hm_breakdown.zodiac_signs">Zodiac signs</h4><div id="hm-bd-sign" class="hm-bars hm-bars-2col"></div></section>
-            </div>
-            <p data-i18n="home.hm_breakdown.no_one_born_here_has" class="hm-fine" id="hm-bd-empty" hidden>No one born here has registered yet.</p>
-          </div>
-          <p data-i18n="home.hm_breakdown.5_means_fewer_than_five" class="hm-fine hm-bd-note">“&lt;5” means fewer than five people. Small groups are hidden so that no one can be picked out.</p>
-        </div>
-
-        <!-- India Scoreboard -- a different view of the same data this section already shows, so it
-             lives here, not as a section of its own. Unchanged from its original behaviour. -->
-        <div class="hm-sb-wrap" id="scoreboard">
-          <details class="hm-sb-details">
-            <summary><span data-i18n="home.scoreboard.india_live_scoreboard" class="hm-kicker">🇮🇳 India · Live Scoreboard</span> <span data-i18n="home.scoreboard.every_zone_and_state_ranked">— every Zone and State, ranked</span></summary>
-            <div class="hm-sb-body">
-              <p data-i18n="home.scoreboard.live_member_counts_ranked_tap" class="hm-sub">Live member counts, ranked — tap any row to see that place on the Elemental Dashboard.</p>
-              <div class="hm-panel hm-glass hm-sb-panel">
-                <div class="hm-sb-total">
-                  <b id="sb-total-count">0</b>
-                  <span data-i18n="home.scoreboard.total_members_in_india">Total Members in India</span>
-                </div>
-                <div class="hm-sb-cols">
-                  <div class="hm-sb-col">
-                    <h3 data-i18n="home.scoreboard.zones_ranked">🏆 Zones (Ranked)</h3>
-                    <ol class="hm-sb-list" id="sb-zones-list"></ol>
-                  </div>
-                  <div class="hm-sb-col">
-                    <h3 data-i18n="home.scoreboard.top_states">🏆 Top States</h3>
-                    <ol class="hm-sb-list" id="sb-states-list"></ol>
-                    <p class="hm-fine" id="sb-states-more" hidden></p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </details>
-        </div>
       </div>
     </section>
 
-    <!-- ============ THE FOUNDER'S VOICE ============ -->
-    <section class="hm-section hm-founder-section" id="founder-message">
-      <div class="hm-wrap">
-        <div class="hm-panel hm-glass hm-founder-panel">
-          <p data-i18n="home.founder_message.the_founder_s_voice" class="hm-kicker">The founder's voice</p>
-          <h2 data-i18n="founder_msg_title">Qumanity Story</h2>
-          <p data-i18n="home.founder_message.this_is_the_story_of" class="hm-founder-preview">This is the story of Qumanity — a story about an idea that started small and grew into something much bigger. All over the world, people often feel unseen: work goes unrecognized, voices go unheard, and the trust between people and the systems meant to serve them keeps quietly breaking down.</p>
-          <a class="qm-btn qm-btn-primary" href="{{ url_for('founders_message') }}" data-i18n="read_full_message">Read Full Message</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ THE INVITATION ============ -->
-    <section class="hm-final">
-      <div class="hm-final-glow" aria-hidden="true"></div>
-      <div class="hm-wrap">
-        <h2 data-i18n="home.main.there_is_a_place_for">There is a place for you here.</h2>
-        <p data-i18n="home.main.thinkers_engineers_farmers_teachers_drea">Thinkers, engineers, farmers, teachers, dreamers — Qumanity is built one village, one member, at a time.</p>
-        <blockquote class="hm-final-quote">
-          <span data-i18n="home.main.qumanity_is_not_a_product">“Qumanity is not a product. It is a promise — that technology can serve people, not use them.”</span>
-          <cite data-i18n="home.main.stewarded_by_its_founder">Stewarded by its founder</cite>
-        </blockquote>
-        <div class="hm-cta-row hm-cta-center">
-          <a class="qm-btn qm-btn-primary qm-btn-lg" href="{{ url_for('register') }}"><span data-i18n="home.main.create_your_account">Create your account</span> <span aria-hidden="true">→</span></a>
-          <a data-i18n="home.main.read_the_full_story" class="qm-btn qm-btn-ghost qm-btn-lg" href="{{ url_for('about') }}">Read the full story</a>
-        </div>
-        <p data-i18n="home.main.the_world_is_one_family" class="hm-vasu">वसुधैव कुटुम्बकम् — the world is one family</p>
-      </div>
-    </section>
+    <div class="hm-new">
+      <span class="hm-new-q" data-i18n="home.new.new_here">New here?</span>
+      <a class="hm-btn hm-btn-line" id="hm-new-open" href="{{ url_for('register') }}" aria-haspopup="dialog" data-i18n="home.main.create_your_account">Create your account</a>
+    </div>
   </main>
 
-  <!-- ============ FOOTER ============ -->
-  <footer class="hm-footer">
-    <div class="hm-wrap hm-foot-grid">
-      <div>
-        <a class="hm-brand" href="{{ logo_href }}"><img data-i18n-attr="alt:home.hm_nav.qumanity" src="{{ static_versioned('images/logo-qumanity-lockup-dark.svg') }}" alt="Qumanity" /></a>
-        <p data-i18n="home.page.quantum_humanity_one_open_record">Quantum + Humanity. One open record of people and places — kept honest, kept permanent.</p>
-      </div>
-      <div><h4 data-i18n="home.page.explore">Explore</h4><a data-i18n="home.page.vision" href="{{ url_for('about') }}#why">Vision</a><a data-i18n="home.page.how_it_works" href="{{ url_for('about') }}#triune">How it works</a><a data-i18n="home.page.governance" href="{{ url_for('about') }}#punch">Governance</a><a data-i18n="home.page.qoins" href="{{ url_for('about') }}#qoins">Qoins</a><a data-i18n="home.page.roadmap" href="{{ url_for('about') }}#roadmap">Roadmap</a><a data-i18n="home.page.every_module" href="{{ url_for('about') }}#services">Every module</a></div>
-      <div><h4 data-i18n="home.page.account">Account</h4><a data-i18n="home.page.register" href="{{ url_for('register') }}">Register</a><a data-i18n="home.page.sign_in" href="#hm-signin-slot">Sign in</a><a data-i18n="home.hm_breakdown.elements" href="{{ url_for('elements_dashboard') }}">Elements</a><a data-i18n="home.page.q_map" href="{{ url_for('qmap_page') }}">Q-Map</a></div>
-      <div><h4 data-i18n="home.page.learn_more">Learn more</h4><a data-i18n="home.page.about_qumanity" href="{{ url_for('about') }}">About Qumanity</a><a data-i18n="home.page.questions_answers" href="{{ url_for('about') }}#faq">Questions &amp; answers</a><a data-i18n="home.page.about_the_founder" href="{{ url_for('about') }}#people">About the Founder</a></div>
-    </div>
-    <div class="hm-wrap hm-foot-base">
-      <span data-i18n="home.page.2026_rohit_mudgal">© 2026 Rohit Mudgal</span>
-      <span data-i18n="home.page.a_working_prototype_the_full">A working prototype — the full design is described in the About section.</span>
-      <span><a data-i18n="home.page.licensed_under_agpl_3_0" href="https://github.com/sitaram-box/qumanity-web" style="color:inherit">Licensed under AGPL-3.0</a></span>
-      <span><a data-i18n="home.page.copyright_licensing_notices" href="{{ url_for('copyright_gita_press') }}" style="color:inherit">Copyright &amp; licensing notices</a></span>
-      <span><a data-i18n="home.page.religious_text_rights_permissions" href="{{ url_for('copyright_religious_texts') }}" style="color:inherit">Religious Text Rights &amp; Permissions</a></span>
-    </div>
+  <footer class="hm-foot">
+    <a href="{{ url_for('future_page') }}" data-i18n="home.foot.explore_future">Explore the Future</a>
+    <a href="{{ url_for('privacy_policy') }}" data-i18n="home.foot.privacy">Privacy</a>
+    <a href="{{ url_for('terms_of_service') }}" data-i18n="home.foot.terms">Terms</a>
+    <a href="{{ url_for('community_rules') }}" data-i18n="home.foot.community_rules">Community rules</a>
+    <a href="{{ url_for('terms_of_service') }}#grievance" data-i18n="home.foot.grievance">Grievance Officer</a>
+    <a href="{{ url_for('copyright_gita_press') }}" data-i18n="home.page.copyright_licensing_notices">Copyright &amp; licensing notices</a>
+    <a href="{{ url_for('copyright_religious_texts') }}" data-i18n="home.page.religious_text_rights_permissions">Religious Text Rights &amp; Permissions</a>
+    <span><span data-i18n="home.page.2026_rohit_mudgal">© 2026 Rohit Mudgal</span> · <a href="https://github.com/sitaram-box/qumanity-web" data-i18n="home.foot.agpl">AGPL-3.0</a></span>
   </footer>
 
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <!-- 2026-12-02 (Step 2): the hero's map + live stat tiles. Needs only Leaflet (above).
-       Step 3: home_live_breakdown.js fills #live from the same data, in step with the hero dropdown. -->
-  <script src="{{ static_versioned('js/home_hero_map.js') }}"></script>
-  <script src="{{ static_versioned('js/home_live_breakdown.js') }}"></script>
-  <script src="{{ url_for('static', filename='js/home.js') }}"></script>
-  <!-- Phase A: particle field + journey-section reveal. Self-contained, only queries
-       #qm-cosmic-canvas and .qm-reveal-el, so it cannot collide with any other script's state. -->
-  <script src="{{ url_for('static', filename='js/cosmic.js') }}"></script>
-  <script src="{{ url_for('static', filename='js/home_signin.js') }}"></script>
-  <script src="{{ url_for('static', filename='js/scoreboard.js') }}"></script>
+  {# ============ Create your account: own or someone else's (home_newuser.js) ============
+       The numbers below are the live rewards (wallet_core REGISTRATION_*_QOINS = 1,
+       getting_started_core.WELCOME_BONUS_QOINS = 9); tests/test_home_phase1.py fails if the
+       constants change and this text does not. Partners' 10 Qoins are not built yet. #}
+  <dialog class="hm-dialog hm-new-dialog" id="hm-new" aria-labelledby="hm-new-title">
+    <form method="dialog" class="hm-dialog-x-form"><button class="hm-dialog-x" value="close" data-i18n-attr="aria-label:home.dialog.close" aria-label="Close">×</button></form>
+    <img class="hm-divider" src="{{ static_versioned('images/vedic/m4-divider.svg') }}" alt="" width="180" height="18" />
+    <h2 id="hm-new-title" data-i18n="home.new.title">Create an account</h2>
+    <p class="hm-dialog-sub" data-i18n="home.new.question">Are you creating your own account, or someone else's?</p>
+    <div class="hm-choice" role="group" data-i18n-attr="aria-label:home.new.title" aria-label="Create an account">
+      <a class="hm-opt" id="hm-new-own" href="{{ url_for('register') }}">
+        <b data-i18n="home.new.own">My own account</b>
+        <span data-i18n="home.new.own_hint">I am the person joining. It takes about 5 minutes.</span>
+      </a>
+      <button type="button" class="hm-opt" id="hm-new-other" aria-expanded="false" aria-controls="hm-new-guide">
+        <b data-i18n="home.new.other">Someone else's</b>
+        <span data-i18n="home.new.other_hint">I am helping a family member, neighbour or friend to join.</span>
+      </button>
+    </div>
+    <div class="hm-guide" id="hm-new-guide" hidden>
+      <p data-i18n-html="home.new.thanks"><b>Thank you for helping.</b> To get your referral Qoin:</p>
+      <ol>
+        <li data-i18n="home.new.step1">Fill in their details with them, using their name and birth details.</li>
+        <li data-i18n-html="home.new.step2">In the <b>Referred by</b> box, enter your own 12-digit Public ID. It is on your Q-Card.</li>
+      </ol>
+      <ul class="hm-rewards">
+        <li data-i18n-html="home.new.reward_referrer"><b>1 Qoin</b> goes to you, the referrer, when their account is created. Approved partners will get <b>10 Qoins</b> once the partner programme opens.</li>
+        <li data-i18n-html="home.new.reward_member">The new member gets their own welcome Qoins: <b>1 Qoin</b> at once (it unlocks at their first vote) and <b>9 Qoins</b> when they finish Getting started.</li>
+      </ul>
+      <div class="hm-dialog-acts">
+        <a class="hm-btn hm-btn-solid" id="hm-new-continue" href="{{ url_for('register') }}?helper=1" data-i18n="home.new.continue">Continue to registration →</a>
+        <button type="button" class="hm-btn hm-btn-line" id="hm-new-signin" data-i18n="home.new.signin_first">I'm a member: sign in first</button>
+      </div>
+      <p class="hm-fine" data-i18n="home.new.signin_hint">Signing in first is easier: after you sign in, the form for a new member opens, you are recorded as their referrer automatically, and you stay signed in to your own account.</p>
+    </div>
+  </dialog>
+
   {% with i18n_areas="common home" %}{% include "partials/_i18n.html" %}{% endwith %}
+  <script src="{{ static_versioned('js/home_signin.js') }}"></script>
+  <script src="{{ static_versioned('js/home_clock.js') }}"></script>
+  <script src="{{ static_versioned('js/home_newuser.js') }}"></script>
   <script src="{{ url_for('static', filename='js/logo_nav.js') }}"></script>
-  <!-- Floating Qumanity Support chat (2026-12-02) -- replaces the old bottom-of-page modal. -->
-  {% include "partials/_support_widget.html" %}
 </body>
 </html>

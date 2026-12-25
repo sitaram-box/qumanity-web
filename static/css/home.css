@@ -1,322 +1,363 @@
-/* Qumanity homepage — warm paper, navy text, saffron/gold accents: the same light design
-   language as about.css and style.css, extended for a landing page.
-   - Ground: the shared --qm-bg (warm paper) and --qm-panel-bg (white) tokens from style.css.
-   - Accent: the shared --qm-saffron / --qm-gold / --qm-gold-text tokens. No other accent colors.
-   - Dark anchor: the nav and footer stay navy (--qm-navy), the one deliberate dark note on an
-     otherwise light page — mirrors about.css's own sticky header.
-   - Type: Fraunces (display serif) for headings only; body text uses the same system-ui stack as
-     every other page, for consistency and because it ships with zero extra network request.
-   - Motion: a soft scroll reveal and the marquee's scroll — all
-     disabled under prefers-reduced-motion. No cursor-follow effects (phone-first audience). */
+/* home.css -- the homepage (UI/UX Phase 1, 2026-12-26; owner decisions D1-D11).
+   =================================================================================
+   One still screen, black and white: the Q icon v4 in the middle, the Private ID line and PIN
+   under it, "Create your account", four round icons at the top right, a legal footer line.
+   Background: the blank Q-Card's faint Earth (static/images/vedic/earth-subcontinent.svg).
 
-:root {
-  --hm-radius: 18px;
-  --hm-shadow: 0 18px 40px rgba(10, 25, 41, 0.10);
-  --hm-shadow-sm: 0 8px 20px rgba(10, 25, 41, 0.08);
-  --hm-display: "Fraunces", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
-}
+   Loaded after vedic.css (partials/_vedic_head.html), whose body.qm-vedic tokens it reads. Every
+   var() keeps a literal fallback so the page still looks right with QM_VEDIC_THEME=0.
+   Replaces the old cosmic homepage styles (cosmic.css is no longer loaded on /).
 
-html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+   Parts: 1 tokens + page frame . 2 top bar + icons + language menu . 3 Q icon + eyes .
+          4 sign-in (slots, boxes, errors) . 5 new-user button . 6 footer . 7 dialogs .
+          8 small screens . 9 motion */
+
+/* ---- 1. Tokens + page frame ---- */
 body.hm {
-  height: auto;
-  min-height: 100%;
-  background: var(--qm-bg);
-  color: var(--qm-text);
-  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
-  line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
-}
-:where(.hm) a { color: inherit; }
-:root { --hm-gutter: clamp(20px, 3.2vw, 64px); }
-.hm-wrap { width: calc(100% - 2 * var(--hm-gutter)); max-width: 1200px; margin: 0 auto; }
-.hm-skip { position: absolute; left: -999px; top: 8px; z-index: 200; background: var(--qm-gold); color: var(--qm-navy); padding: 8px 14px; border-radius: 8px; }
-.hm-skip:focus { left: 12px; }
-:focus-visible { outline: 2px solid var(--qm-saffron); outline-offset: 3px; border-radius: 6px; }
+  --h-ink: var(--v-ink, #111111);
+  --h-grey-dark: var(--v-grey-dark, #5E5E5E);
+  --h-grey-mid: var(--v-grey-mid, #8C8C8C);
+  --h-grey-light: var(--v-grey-light, #E6E3DC);
+  --h-paper: var(--v-paper, #FBFAF6);
+  --h-white: var(--v-white, #FFFFFF);
+  --h-error: var(--qm-status-error, #B3261E);
+  --h-error-bg: var(--qm-status-error-bg, #FBE9E7);
+  --h-display: var(--v-font-display, "Tiro Devanagari Sanskrit", "Noto Serif", Georgia, serif);
+  --h-body: var(--v-font-body, "Noto Serif", Georgia, serif);
+  --h-mono: var(--v-font-mono, "Noto Sans Mono", ui-monospace, Menlo, monospace);
 
-/* ---------- Nav (the one dark anchor at the top) ---------- */
-.hm-live-dot, .hm-dot-live { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--qm-green); box-shadow: 0 0 0 0 rgba(19, 136, 8, 0.6); animation: hm-pulse 2s infinite; }
-@keyframes hm-pulse { 70% { box-shadow: 0 0 0 9px rgba(19, 136, 8, 0); } 100% { box-shadow: 0 0 0 0 rgba(19, 136, 8, 0); } }
-
-.hm-nav {
-  position: sticky; top: 0; z-index: 100;
-  background: rgba(10, 25, 41, 0.92);
-  backdrop-filter: blur(12px) saturate(140%);
-  -webkit-backdrop-filter: blur(12px) saturate(140%);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;              /* the homepage does not scroll (owner brief); see part 8 */
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  background: var(--h-paper);
+  color: var(--h-ink);
+  font-family: var(--h-body);
+  font-size: 15px;
+  line-height: 1.5;
 }
-.hm-nav-inner { width: calc(100% - 2 * var(--hm-gutter)); max-width: 1200px; margin: 0 auto; display: flex; align-items: center; gap: 28px; height: 76px; }
-.hm-brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
-.hm-brand img { height: 48px; width: 48px; flex: 0 0 auto; }
-/* Nav bar and footer (2026-11-29): both now use the full lockup (icon + wordmark baked into one
-   SVG) in place of the old icon + separate <span>Qumanity</span> pairing, so .hm-brand img needs
-   its own wide aspect ratio per context instead of the square icon size above. The old
-   .hm-brand span rules this replaced are gone -- nothing renders a <span> inside .hm-brand
-   anymore on this page. */
-.hm-nav .hm-brand img { height: 40px; width: auto; }
-.hm-links { display: flex; gap: 4px; margin-left: 12px; }
-.hm-links a { padding: 8px 12px; border-radius: 999px; font-size: 0.9rem; color: rgba(255, 255, 255, 0.78); text-decoration: none; transition: color 0.15s, background 0.15s; }
-.hm-links a:hover { color: #fff; background: rgba(255, 255, 255, 0.08); }
-.hm-links a.is-active { color: var(--qm-gold); background: rgba(255, 153, 51, 0.16); }
-/* "About" dropdown (2026-12-02, Step 3). Styled like the .hm-links pills; the menu reuses the
-   language menu's (.dq-menu) dark panel. Inside the phone burger it becomes an indented list. */
-.hm-navdrop { position: relative; }
-.hm-navdrop-btn {
-  display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border: 0; border-radius: 999px; cursor: pointer;
-  background: transparent; color: rgba(255, 255, 255, 0.78); font: inherit; font-size: 0.9rem; line-height: inherit; transition: color 0.15s, background 0.15s;
-}
-.hm-navdrop-btn:hover, .hm-navdrop-btn[aria-expanded="true"] { color: #fff; background: rgba(255, 255, 255, 0.08); }
-.hm-navdrop-btn svg { width: 10px; height: 7px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.15s; }
-.hm-navdrop-btn[aria-expanded="true"] svg { transform: rotate(180deg); }
-.hm-navdrop-menu {
-  position: absolute; left: 0; top: calc(100% + 8px); z-index: 60; min-width: 210px; padding: 6px;
-  display: flex; flex-direction: column;
-  background: #0b1626; border: 1px solid rgba(255, 215, 0, 0.5); border-radius: 14px; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
-}
-.hm-navdrop-menu[hidden] { display: none; }
-.hm-links .hm-navdrop-menu a { border-radius: 9px; padding: 9px 12px; color: #f4ead0; }
-.hm-links .hm-navdrop-menu a:hover { background: rgba(255, 153, 51, 0.18); color: #fff; }
-.hm-links .hm-navdrop-menu .hm-navdrop-all { margin-top: 4px; border-top: 1px solid rgba(255, 255, 255, 0.1); border-radius: 0; color: var(--qm-gold); }
-/* Sign in sits as a button in the bar on wide screens; inside the burger on narrow ones. */
-.hm-links .hm-links-signin { display: none; }
-.hm-nav-cta { margin-left: auto; display: flex; align-items: center; gap: 10px; }
-.dq-pop { position: relative; }
-.hm-lang-btn {
-  height: 34px; width: 34px; border-radius: 999px; cursor: pointer; font-size: 1rem;
-  border: 1.5px solid rgba(255, 255, 255, 0.18); background: rgba(255, 255, 255, 0.06); color: #fff;
-  display: inline-grid; place-items: center;
-}
-.hm-lang-btn:hover, .hm-lang-btn[aria-expanded="true"] { border-color: var(--qm-gold); }
-.dq-menu {
-  position: absolute; right: 0; top: calc(100% + 8px); z-index: 60; min-width: 200px; max-height: 60vh; overflow-y: auto;
-  margin: 0; padding: 6px; list-style: none;
-  background: #0b1626; border: 1px solid rgba(255, 215, 0, 0.5); border-radius: 14px; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
-}
-.dq-menu[hidden] { display: none; }
-.dq-menu button {
-  display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; padding: 9px 12px; border: 0; border-radius: 9px;
-  background: transparent; color: #f4ead0; cursor: pointer; text-align: left; font: 500 0.92rem "Segoe UI", system-ui, "Noto Sans Bengali", "Noto Sans Devanagari", sans-serif;
-}
-.dq-menu button i { display: none; font-style: normal; font-weight: 800; }
-.dq-menu button:hover { background: rgba(255, 153, 51, 0.18); }
-.dq-menu button.is-active { background: linear-gradient(120deg, var(--qm-saffron), var(--qm-gold)); color: var(--qm-navy); font-weight: 700; }
-.dq-menu button.is-active i { display: inline; }
-.hm-burger { display: none; width: 42px; height: 42px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.18); background: rgba(255, 255, 255, 0.06); cursor: pointer; padding: 0; }
-.hm-burger span { display: block; width: 18px; height: 2px; margin: 4px auto; background: #fff; border-radius: 2px; transition: transform 0.2s, opacity 0.2s; }
-.hm-burger[aria-expanded="true"] span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
-.hm-burger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
-.hm-burger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+body.hm a { color: var(--h-ink); }
+body.hm :focus-visible { outline: 2px solid var(--h-ink); outline-offset: 3px; }
+.hm-sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.hm-skip { position: absolute; left: 12px; top: -60px; z-index: 50; background: var(--h-ink); color: var(--h-white) !important; padding: 8px 14px; text-decoration: none; }
+.hm-skip:focus { top: 10px; }
 
-/* ---------- Glow washes (hero + final — the only decorative gradients) ---------- */
-.hm-hero-glow, .hm-final-glow {
-  position: absolute; inset: 0; overflow: hidden; pointer-events: none;
-  background:
-    radial-gradient(900px 420px at 15% 0%, rgba(255, 153, 51, 0.14), transparent 60%),
-    radial-gradient(800px 420px at 90% 10%, rgba(255, 215, 0, 0.09), transparent 60%);
+/* The Q-Card's Earth, centred so the sub-continent sits just above the icon. Purely decorative. */
+.hm-earth {
+  position: fixed; left: 50%; top: 52%; z-index: 0; pointer-events: none;
+  width: min(118vh, 118vw); aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  background: url("../images/vedic/earth-subcontinent.svg") center / contain no-repeat;
 }
+.hm-top, .hm-main, .hm-foot, .hm-time { position: relative; z-index: 1; }
 
-/* ---------- Hero ---------- */
-.hm-hero { position: relative; overflow: hidden; padding: 72px 0 0; }
-.hm-hero-inner { position: relative; max-width: 760px; text-align: center; padding-bottom: 48px; }
-.hm-chip { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 20px; padding: 7px 14px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--qm-gold-text); background: rgba(255, 153, 51, 0.1); border: 1px solid var(--qm-border); }
-.hm-chip-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--qm-saffron); box-shadow: 0 0 10px rgba(255, 153, 51, 0.6); }
-.hm-hero h1 { margin: 0 0 20px; font-family: var(--hm-display); font-weight: 600; font-size: clamp(2.1rem, 4.6vw, 3.4rem); line-height: 1.12; letter-spacing: -0.015em; color: var(--qm-text); }
-.hm-lead { max-width: 640px; margin: 0 auto 28px; font-size: 1.1rem; line-height: 1.7; color: var(--qm-text); }
-.hm-cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
-.hm-cta-center { justify-content: center; }
-.hm-trust { list-style: none; margin: 30px 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 22px; }
-.hm-trust li { display: inline-flex; align-items: center; gap: 8px; font-size: 0.86rem; color: var(--qm-text-dim); }
-.hm-trust svg { width: 18px; height: 18px; fill: none; stroke: var(--qm-green); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+/* ---- 2. Top bar ---- */
+.hm-top { display: flex; justify-content: space-between; align-items: flex-start; padding: 20px 32px 0; }
+.hm-lockup { display: inline-flex; align-items: center; text-decoration: none; }
+.hm-lockup img { width: 40px; height: 40px; display: block; }
+.hm-wordmark { font-family: var(--h-display); font-size: 24px; line-height: 1; margin: 7px 0 0 -2px; letter-spacing: 0.01em; }
+.hm-wordmark small { font-size: 14px; color: var(--h-grey-dark); }
 
-/* ---------- Hero scene + wordmark (2026-10-28) ---------- */
-.hm-hero-scene { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
-.hm-hero-stars {
-  position: absolute; inset: 0;
-  background-image:
-    radial-gradient(1.5px 1.5px at 10% 20%, rgba(10, 25, 41, 0.25), transparent),
-    radial-gradient(1.5px 1.5px at 80% 15%, rgba(10, 25, 41, 0.2), transparent),
-    radial-gradient(1px 1px at 60% 35%, rgba(10, 25, 41, 0.18), transparent),
-    radial-gradient(1.5px 1.5px at 30% 45%, rgba(10, 25, 41, 0.15), transparent),
-    radial-gradient(1px 1px at 90% 50%, rgba(10, 25, 41, 0.15), transparent);
-  background-size: 100% 100%;
-  opacity: 0.5;
+.hm-icons { display: flex; gap: 14px; align-items: flex-start; }
+.hm-icon { display: flex; flex-direction: column; align-items: center; gap: 5px; text-decoration: none; color: var(--h-grey-dark) !important; }
+.hm-icon-btn, .hm-icons .qm-lang-pop .hm-icon-btn {
+  width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; padding: 0; cursor: pointer;
+  border: 1.5px solid var(--h-ink); background: var(--h-white); color: var(--h-ink); font: inherit;
+  transition: background-color 0.15s, color 0.15s;
 }
-.hm-hero-orbit {
-  position: absolute; left: 50%; top: 10%; width: 620px; height: 620px; margin-left: -310px;
-  border-radius: 50%; border: 1.5px dashed rgba(255, 153, 51, 0.25);
-  animation: hm-orbit-spin 60s linear infinite;
+.hm-icon-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.hm-icon:hover .hm-icon-btn, .hm-icon-btn[aria-expanded="true"], .hm-icon[aria-expanded="true"] .hm-icon-btn { background: var(--h-ink); color: var(--h-white); }
+.hm-icon-label { font-size: 11px; letter-spacing: 0.03em; line-height: 1.2; }
+.qm-lang-icon { font-family: var(--h-display); font-size: 14px; font-weight: 600; line-height: 1; }
+
+/* Language menu (partials/_lang_picker.html), black and white here. */
+.hm-icons .qm-lang-pop { position: relative; display: block; }
+.hm-icons .qm-lang-menu {
+  position: absolute; right: 0; top: calc(100% + 8px); z-index: 60; min-width: 210px; max-height: 62vh; overflow-y: auto;
+  margin: 0; padding: 6px; list-style: none; text-align: left;
+  background: var(--h-white); border: 1px solid var(--h-ink); outline: 1px solid var(--h-ink); outline-offset: 2px; border-radius: 2px;
 }
-.hm-hero-orbit::before, .hm-hero-orbit::after {
-  content: ""; position: absolute; width: 10px; height: 10px; border-radius: 50%;
-  background: radial-gradient(circle, var(--qm-gold), var(--qm-saffron)); box-shadow: 0 0 14px rgba(255, 215, 0, 0.6);
+.hm-icons .qm-lang-menu[hidden] { display: none; }
+.hm-icons .qm-lang-menu button {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; padding: 8px 10px; border: 0; border-radius: 0;
+  background: transparent; color: var(--h-ink); cursor: pointer; text-align: start; font: 0.92rem var(--h-body);
 }
-.hm-hero-orbit::before { top: -5px; left: 50%; margin-left: -5px; }
-.hm-hero-orbit::after { bottom: 8%; right: 6%; }
-@keyframes hm-orbit-spin { to { transform: rotate(360deg); } }
-.hm-hero-wordmark { position: relative; z-index: 1; text-align: center; padding-top: 12px; }
-.hm-hero-inner { position: relative; z-index: 1; }
-@media (prefers-reduced-motion: reduce) { .hm-hero-orbit { animation: none; } }
+.hm-icons .qm-lang-menu button:hover { background: var(--h-grey-light); }
+.hm-icons .qm-lang-menu button i { display: none; font-style: normal; }
+.hm-icons .qm-lang-menu button.is-active { background: var(--h-ink); color: var(--h-white); }
+.hm-icons .qm-lang-menu button.is-active i { display: inline; }
 
-/* Hero sign-in box — the natural next step, directly beneath the CTA, not a competing panel */
-.hm-signin-wrap { margin: 36px auto 0; max-width: 420px; }
-.hm-signin-panel { text-align: left; }
-.hm-signin-title { margin: 0 0 18px; font-family: var(--hm-display); font-size: 1.2rem; color: var(--qm-text); }
-.hm-signin-actions { margin-top: 16px; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
-.hm-signin-actions .qm-btn { width: 100%; justify-content: center; }
-.hm-signin-forgot-btn { background: none; border: none; padding: 0; font-size: 0.85rem; color: var(--qm-text-dim); text-decoration: underline; cursor: pointer; }
-.hm-signin-forgot-btn:hover { color: var(--qm-gold-text); }
-.hm-signin-forgot-links:not([hidden]) { display: flex; flex-direction: column; gap: 6px; font-size: 0.85rem; }
-.hm-signin-forgot-links a { color: var(--qm-gold-text); }
+/* ---- 3. Q icon + eyes ---- */
+.hm-main { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 20px; text-align: center; }
+.hm-q { width: 210px; margin-bottom: 4px; }
+.hm-q .qe { display: block; width: 100%; height: auto; overflow: visible; }
+.hm-tagline { margin: 0 0 22px; font-family: var(--h-display); font-size: 17px; color: var(--h-grey-dark); letter-spacing: 0.06em; }
 
-/* Marquee */
-.hm-marquee { position: relative; overflow: hidden; padding: 16px 0; margin-top: 44px; border-top: 1px solid var(--qm-border); background: var(--qm-panel-bg); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
-.hm-marquee-track { display: flex; gap: 14px; width: max-content; animation: hm-scroll 42s linear infinite; }
-.hm-marquee:hover .hm-marquee-track { animation-play-state: paused; }
-.hm-marquee span { flex: 0 0 auto; padding: 8px 16px; border-radius: 999px; font-size: 0.86rem; color: var(--qm-text); background: var(--qm-input-bg); border: 1px solid var(--qm-border); white-space: nowrap; }
-@keyframes hm-scroll { to { transform: translateX(-50%); } }
+/* home_signin.js sets --qe-x / --qe-y (user units of the icon drawing; y is up inside it) so the
+   pupils look towards the field being typed in, and .is-closed while the PIN box has focus. */
+.qe .qe-pupil { transform: translate(var(--qe-x, 0px), var(--qe-y, 0px)); transition: transform 0.35s ease; }
+.qe .qe-eye { transform-box: fill-box; transform-origin: center; transition: transform 0.18s ease; }
+.qe.is-closed .qe-eye { transform: scaleY(0.07); }
 
-/* ---------- Sections ---------- */
-.hm-section { position: relative; padding: 88px 0; }
-.hm-kicker { margin: 0 0 12px; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--qm-saffron); }
-.hm-section h2 { margin: 0 0 16px; font-family: var(--hm-display); font-weight: 600; font-size: clamp(1.8rem, 3.4vw, 2.6rem); line-height: 1.15; letter-spacing: -0.01em; color: var(--qm-text); }
-.hm-sub { margin: 0 0 12px; font-size: 1.02rem; color: var(--qm-text-dim); max-width: 680px; }
-.hm-fine { font-size: 0.82rem; color: var(--qm-text-dim); }
+/* ---- 4. Sign-in ---- */
+.hm-signin { display: flex; flex-direction: column; align-items: center; }
+.hm-form { display: flex; flex-direction: column; align-items: center; margin: 0; }
+.hm-field { display: flex; flex-direction: column; align-items: center; position: relative; margin: 0 0 16px; cursor: text; }
+.hm-label { display: block; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--h-grey-dark); margin-bottom: 6px; }
 
-/* The problem, in one line */
-.hm-problem { padding: 56px 0; }
-.hm-problem-line { max-width: 680px; margin: 0 auto; text-align: center; font-family: var(--hm-display); font-weight: 500; font-style: italic; font-size: clamp(1.25rem, 2.6vw, 1.7rem); line-height: 1.45; color: var(--qm-text); }
-
-/* Panels */
-.hm-panel { padding: 24px; border-radius: var(--hm-radius); background: var(--qm-panel-bg); border: 1px solid var(--qm-border); box-shadow: var(--hm-shadow-sm); }
-.hm-glass { /* kept as a class hook from the original markup; this is now simply the panel style above */ }
-
-/* ---------- Live data (#live breakdown, Step 3) ---------- */
-/* Stats panel */
-.hm-stats-panel { max-width: 820px; margin: 0 auto 32px; }
-.hm-select { display: block; margin-bottom: 20px; }
-.hm-select span { display: block; margin-bottom: 6px; font-size: 0.74rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--qm-text-dim); }
-.hm-select select { width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--qm-input-border); background: var(--qm-input-bg); color: var(--qm-text); font: 500 0.95rem inherit; }
-.hm-bd-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; }
-.hm-bd-head .hm-select { margin: 0; min-width: 220px; }
-.hm-bd-note { margin: 18px 0 0; }
-.hm-stats-panel[aria-busy="true"] .hm-statgrid, .hm-stats-panel[aria-busy="true"] .hm-bignum { opacity: 0.55; transition: opacity 0.2s; }
-.hm-viewtitle { margin: 0 0 6px; font-family: var(--hm-display); font-size: 1.4rem; color: var(--qm-gold-text); }
-.hm-bignum { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin-bottom: 20px; }
-.hm-bignum b { font-family: var(--hm-display); font-size: 3rem; line-height: 1; color: var(--qm-gold-text); }
-.hm-bignum span { font-size: 0.9rem; color: var(--qm-text-dim); }
-.hm-statgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 28px; }
-.hm-statgrid h4 { margin: 0 0 10px; font-size: 0.74rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--qm-saffron); }
-.hm-statgrid section:nth-child(n+3) { grid-column: 1 / -1; }
-.hm-statgrid section:nth-child(3) .hm-bars { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 28px; }
-.hm-bars { display: grid; gap: 8px; }
-.hm-bars-2col { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 28px; }
-.hm-bar { display: grid; grid-template-columns: 96px minmax(0, 1fr) 34px; align-items: center; gap: 10px; font-size: 0.82rem; }
-.hm-bar-label { color: var(--qm-text-dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.hm-bar-track { height: 8px; border-radius: 999px; background: var(--qm-input-bg); overflow: hidden; }
-.hm-bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--qm-saffron), var(--qm-gold)); transition: width 0.9s cubic-bezier(0.2, 0.8, 0.2, 1); }
-.hm-bar-value { text-align: right; font-weight: 700; color: var(--qm-text); }
-
-/* ---------- India Scoreboard (collapsible, folded into Live data) ---------- */
-.hm-sb-wrap { max-width: 820px; margin: 0 auto; }
-.hm-sb-panel { padding: 28px; }
-.hm-sb-total { text-align: center; margin-bottom: 26px; padding-bottom: 22px; border-bottom: 1px solid var(--qm-border); }
-.hm-sb-total b { display: block; font-family: var(--hm-display); font-size: clamp(2.2rem, 5vw, 3.4rem); line-height: 1; color: var(--qm-gold-text); }
-.hm-sb-total span { display: block; margin-top: 8px; font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--qm-text-dim); }
-.hm-sb-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
-.hm-sb-details summary { cursor: pointer; list-style: none; padding: 16px 20px; border-radius: 16px; background: var(--qm-panel-bg); border: 1px solid var(--qm-border); font-size: 0.95rem; color: var(--qm-text-dim); box-shadow: var(--hm-shadow-sm); }
-.hm-sb-details summary::-webkit-details-marker { display: none; }
-.hm-sb-details summary .hm-kicker { margin: 0 8px 0 0; }
-.hm-sb-details summary::after { content: "▾"; float: right; color: var(--qm-gold-text); }
-.hm-sb-details[open] summary::after { content: "▴"; }
-.hm-sb-details .hm-sb-body { padding-top: 18px; }
-.hm-sb-col h3 { margin: 0 0 14px; font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--qm-saffron); }
-.hm-sb-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-.hm-sb-link {
-  display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; align-items: center; gap: 12px;
-  padding: 10px 12px; border-radius: 10px; text-decoration: none; color: inherit;
-  background: var(--qm-input-bg); border: 1px solid transparent; transition: background 0.2s, border-color 0.2s, transform 0.2s;
-}
-.hm-sb-link:hover { background: rgba(255, 153, 51, 0.1); border-color: var(--qm-border); transform: translateX(2px); }
-.hm-sb-row:first-child .hm-sb-link { background: rgba(255, 215, 0, 0.14); border-color: rgba(255, 215, 0, 0.4); }
-.hm-sb-rank { font-family: var(--hm-display); font-weight: 700; font-size: 1.05rem; color: var(--qm-text-dim); text-align: center; }
-.hm-sb-row:first-child .hm-sb-rank { color: var(--qm-gold-text); }
-.hm-sb-mid { min-width: 0; display: flex; flex-direction: column; gap: 5px; }
-.hm-sb-name { font-size: 0.92rem; font-weight: 600; color: var(--qm-text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.hm-sb-track { height: 6px; border-radius: 999px; background: var(--qm-input-bg); overflow: hidden; }
-.hm-sb-fill { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--qm-saffron), var(--qm-gold)); transition: width 0.9s cubic-bezier(0.2, 0.8, 0.2, 1); }
-.hm-sb-count { font-size: 0.82rem; font-weight: 700; color: var(--qm-text); white-space: nowrap; }
-@media (max-width: 760px) {
-  .hm-sb-cols { grid-template-columns: 1fr; }
+/* Without JavaScript: plain visible inputs, no slots. */
+.hm-slots, .hm-boxes, .hm-pin-eye { display: none; }
+.hm-field input {
+  width: 15ch; height: 44px; padding: 0 10px; text-align: center; letter-spacing: 0.25em;
+  font: 500 20px var(--h-mono); color: var(--h-ink); background: var(--h-white);
+  border: 1.5px solid var(--h-grey-mid); border-radius: 2px;
 }
 
-/* ---------- Founder's Message ---------- */
-.hm-founder-panel { padding: 40px; text-align: center; max-width: 720px; margin: 0 auto; }
-.hm-founder-panel h2 { margin: 0 0 18px; font-family: var(--hm-display); font-size: 1.7rem; color: var(--qm-text); }
-.hm-founder-preview { font-size: 1.05rem; line-height: 1.7; color: var(--qm-text); font-style: italic; margin: 0 0 24px; }
+/* With JavaScript (.js-slots on the form): the real input lies, invisible, over the drawn slots. */
+.hm-form.js-slots .hm-slots, .hm-form.js-slots .hm-boxes { display: flex; }
+.hm-form.js-slots .hm-pin-eye { display: grid; }
+.hm-form.js-slots .hm-field input {
+  position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 44px; padding: 0;
+  opacity: 0; border: 0; background: transparent; color: transparent; caret-color: transparent; letter-spacing: 0; font-size: 16px;
+}
+.hm-slots { gap: 16px; direction: ltr; }
+.hm-grp { display: flex; gap: 6px; }
+.hm-slots i, .hm-boxes i { font-style: normal; display: block; text-align: center; color: var(--h-ink); position: relative; }
+.hm-slots i { width: 26px; height: 40px; line-height: 40px; font: 500 26px/40px var(--h-mono); border-bottom: 2px solid var(--h-grey-mid); }
+.hm-slots i.is-filled { border-bottom-color: var(--h-ink); }
+.hm-boxes { gap: 8px; direction: ltr; }
+.hm-boxes i { width: 34px; height: 42px; line-height: 40px; font: 500 22px/40px var(--h-mono); border: 1.5px solid var(--h-grey-mid); background: var(--h-white); border-radius: 2px; }
+.hm-boxes i.is-filled { border-color: var(--h-ink); }
+/* The caret: a thin ink bar in the next empty slot, only while the field has focus. */
+.hm-field.is-focus i.is-next::after { content: ""; position: absolute; left: 50%; top: 9px; width: 1.5px; height: 22px; background: var(--h-ink); animation: hm-caret 1.05s steps(1) infinite; }
+.hm-field.is-focus .hm-slots i.is-next { border-bottom: 3px solid var(--h-ink); }
+.hm-field.is-focus .hm-boxes i.is-next { border-color: var(--h-ink); outline: 1px solid var(--h-ink); }
+@keyframes hm-caret { 50% { opacity: 0; } }
 
-/* ---------- Final (the invitation) ---------- */
-.hm-final { position: relative; overflow: hidden; padding: 100px 0; text-align: center; border-top: 1px solid var(--qm-border); }
-.hm-final .hm-wrap { position: relative; }
-.hm-final h2 { margin: 0 0 14px; font-family: var(--hm-display); font-weight: 600; font-size: clamp(1.9rem, 4vw, 2.8rem); line-height: 1.15; letter-spacing: -0.015em; color: var(--qm-text); }
-.hm-final p { margin: 0 0 28px; font-size: 1.08rem; color: var(--qm-text-dim); }
-.hm-final-quote { max-width: 720px; margin: 0 auto 32px; padding-left: 20px; border-left: 3px solid var(--qm-saffron); text-align: left; font-family: var(--hm-display); font-style: italic; font-size: clamp(1.1rem, 2.1vw, 1.35rem); line-height: 1.5; color: var(--qm-text); }
-.hm-final-quote cite { display: block; margin-top: 10px; font-family: inherit; font-style: normal; font-size: 0.85rem; color: var(--qm-text-dim); }
-.hm-vasu { margin-top: 34px !important; margin-bottom: 0 !important; font-size: 1.05rem !important; color: var(--qm-gold-text) !important; letter-spacing: 0.04em; }
+.hm-pin-wrap { display: grid; grid-template-columns: auto auto; column-gap: 8px; align-items: end; justify-items: center; }
+.hm-pin-wrap .hm-field-pin { grid-column: 1; margin-left: 42px; }  /* keep the boxes centred under the ID despite the eye */
+.hm-pin-wrap .hm-submit { grid-column: 1 / -1; }
+.hm-pin-eye { width: 34px; height: 34px; margin-bottom: 20px; place-items: center; padding: 0; cursor: pointer; border: 0; background: transparent; color: var(--h-grey-dark); }
+.hm-pin-eye svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+.hm-pin-eye[aria-pressed="false"] .hm-eye-slash { display: none; }
+.hm-pin-eye:hover { color: var(--h-ink); }
+/* JS hides the PIN until the 9th digit is in (or a remembered ID is filled). */
+.hm-form.js-slots.pin-later .hm-pin-wrap { display: none; }
 
-/* ---------- Footer ---------- */
-.hm-footer .hm-brand img { height: 38px; width: auto; }
-.hm-footer { padding: 56px 0 24px; background: var(--qm-navy); color: rgba(255, 255, 255, 0.72); border-top: 1px solid rgba(255, 255, 255, 0.08); }
-.hm-foot-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 40px; }
-.hm-foot-grid p { margin: 14px 0 0; max-width: 340px; font-size: 0.88rem; color: rgba(255, 255, 255, 0.55); }
-.hm-foot-grid h4 { margin: 0 0 12px; font-size: 0.74rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--qm-gold); }
-.hm-foot-grid a:not(.hm-brand) { display: block; padding: 4px 0; font-size: 0.9rem; color: rgba(255, 255, 255, 0.68); text-decoration: none; }
-.hm-foot-grid a:not(.hm-brand):hover { color: var(--qm-gold); }
-.hm-foot-base { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 40px; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, 0.1); font-size: 0.8rem; color: rgba(255, 255, 255, 0.45); }
+.hm-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 24px;
+  font: 600 15px var(--h-body); text-decoration: none; cursor: pointer; border-radius: 2px; border: 1.5px solid var(--h-ink);
+}
+.hm-btn-solid { background: var(--h-ink); color: var(--h-white) !important; }
+.hm-btn-solid:hover { background: #2b2b2b; }
+.hm-btn-line { background: var(--h-white); color: var(--h-ink) !important; }
+.hm-btn-line:hover { background: var(--h-grey-light); }
+.hm-submit { margin-bottom: 4px; }
 
-/* The fixed Shivalinga chip sits over this footer's bottom-left corner on scroll-to-end;
-   reserve space so it never covers the copyright line instead of just hoping it fits. */
-.hm-footer { padding-bottom: 110px; }
-@media (max-width: 620px) {
-  .hm-footer { padding-bottom: 96px; }
+.hm-error {
+  display: flex; align-items: center; gap: 8px; max-width: 380px; margin: 0 0 12px; padding: 8px 12px;
+  background: var(--h-error-bg); color: var(--h-error); border-left: 3px solid var(--h-error); font-size: 14px; text-align: start;
+}
+.hm-error[hidden] { display: none; }
+.hm-after { max-width: 380px; margin: 0 0 12px; padding: 6px 12px; font-size: 13px; border: 1px dashed var(--h-ink); background: var(--h-white); }
+.hm-after[hidden] { display: none; }
+.hm-forgot { margin-top: 6px; font-size: 13.5px; }
+.hm-link { background: none; border: 0; padding: 2px 0; font: inherit; color: var(--h-ink); text-decoration: underline; cursor: pointer; }
+.hm-forgot-links { margin: 6px 0 0; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.hm-forgot-links[hidden] { display: none; }
+.hm-forgot-links span { color: var(--h-grey-mid); }
+
+/* ---- 5. New user ---- */
+.hm-new { margin-top: 24px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.hm-new-q { font-size: 13px; color: var(--h-grey-dark); }
+
+/* ---- 6. Footer ---- */
+.hm-foot {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 16px; padding: 10px 20px 12px;
+  padding-bottom: max(12px, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--h-grey-light); background: rgba(251, 250, 246, 0.88);
+  font-size: 12px; color: var(--h-grey-dark);
+}
+.hm-foot a { color: var(--h-grey-dark) !important; text-decoration: none; }
+.hm-foot a:hover { color: var(--h-ink) !important; text-decoration: underline; }
+
+/* ---- 7. Dialogs (native <dialog>) ---- */
+.hm-dialog {
+  width: min(560px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); overflow: auto; padding: 26px 30px 24px;
+  color: var(--h-ink); background: var(--h-white); font-family: var(--h-body);
+  border: 1px solid var(--h-ink); outline: 1px solid var(--h-ink); outline-offset: 3px; border-radius: 2px;
+}
+.hm-dialog::backdrop { background: rgba(251, 250, 246, 0.82); }
+.hm-dialog h2 { font-family: var(--h-display); font-weight: 400; font-size: 26px; text-align: center; margin: 6px 0 4px; }
+.hm-dialog-x-form { margin: 0; }
+.hm-dialog-x { position: absolute; right: 12px; top: 8px; width: 36px; height: 36px; border: 0; background: none; font-size: 24px; line-height: 1; cursor: pointer; color: var(--h-ink); }
+.hm-divider { display: block; margin: 0 auto; width: 180px; height: 18px; }
+.hm-dialog-sub { text-align: center; color: var(--h-grey-dark); font-size: 14px; margin: 0 0 18px; }
+.hm-choice { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.hm-opt {
+  display: flex; flex-direction: column; gap: 4px; padding: 16px; text-align: start; text-decoration: none; cursor: pointer;
+  background: var(--h-white); color: var(--h-ink) !important; border: 1.5px solid var(--h-ink); border-radius: 2px; font: inherit;
+}
+.hm-opt b { font-family: var(--h-display); font-weight: 400; font-size: 19px; }
+.hm-opt span { font-size: 13px; color: var(--h-grey-dark); }
+.hm-opt:hover { background: var(--h-paper); }
+.hm-opt[aria-expanded="true"] { outline: 2px solid var(--h-ink); outline-offset: 2px; }
+.hm-guide { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--h-grey-light); font-size: 14px; }
+.hm-guide[hidden] { display: none; }
+.hm-guide p { margin: 0 0 6px; }
+.hm-guide ol { margin: 6px 0 10px; padding-inline-start: 22px; }
+.hm-guide li { margin: 4px 0; }
+.hm-rewards { list-style: none; margin: 10px 0 14px; padding: 10px 14px; background: var(--h-paper); border: 1px solid var(--h-grey-light); font-size: 13.5px; }
+.hm-rewards li { position: relative; padding-inline-start: 24px; margin: 4px 0; }
+.hm-rewards li::before { /* a small Qoin: ink ring, ink dot */
+  content: ""; position: absolute; inset-inline-start: 0; top: 4px; width: 13px; height: 13px; border-radius: 50%;
+  border: 1.5px solid var(--h-ink); background: radial-gradient(circle, var(--h-ink) 0 2px, var(--h-white) 2.5px);
+}
+.hm-rewards b { font-family: var(--h-mono); font-weight: 500; }
+.hm-dialog-acts { display: flex; gap: 10px; flex-wrap: wrap; }
+.hm-fine { font-size: 12px; color: var(--h-grey-dark); margin: 10px 0 0 !important; }
+
+
+/* ---- 7b. Clock and Today's Panchang (owner 2026-12-26) ----
+   The page shows only the clock and three icons under it; everything else is in the pop-up.
+   Wide screens: under the top-right icons, outside the centre column. Narrow screens: one row
+   under the header. Sun and Moon take the approved tattva colours of their sign's element. */
+.hm-time { z-index: 2; --el-fire: #D2582A; --el-earth: #C9A227; --el-air: #4C78A8; --el-water: #7E95A8; }
+.hm-time[hidden] { display: none; }
+.hm-dial-rim { fill: var(--h-white); stroke: var(--h-ink); stroke-width: 1.6; }
+.hm-dial-inner { fill: none; stroke: var(--h-grey-light); stroke-width: 0.6; }
+.hm-tick-h { stroke: var(--h-ink); stroke-width: 1.6; stroke-linecap: round; }
+.hm-tick-m { stroke: var(--h-grey-mid); stroke-width: 0.6; }
+.hm-dial-num { font-family: var(--h-display); font-size: 9px; fill: var(--h-ink); text-anchor: middle; }
+.hm-hand-h, .hm-hand-m, .hm-hand-s { stroke-linecap: round; }
+.hm-hand-h { stroke: var(--h-ink); stroke-width: 3.4; }
+.hm-hand-m { stroke: var(--h-ink); stroke-width: 2; }
+.hm-hand-s { stroke: var(--h-grey-dark); stroke-width: 0.8; }
+.hm-dial-hub { fill: var(--h-ink); }
+.hm-dial { display: block; }
+.hm-time-digital { margin: 0; font-family: var(--h-mono); font-size: 14px; letter-spacing: 0.06em; white-space: nowrap; }
+.hm-time-digital small { font-family: var(--h-body); font-size: 10.5px; color: var(--h-grey-dark); letter-spacing: 0.08em; }
+.hm-sky-icons { display: flex; gap: 8px; }
+.hm-sky-btn {
+  width: 34px; height: 34px; display: grid; place-items: center; padding: 0; cursor: pointer;
+  border: 1px solid var(--h-ink); border-radius: 50%; background: var(--h-white); color: var(--h-ink);
+}
+.hm-sky-btn:hover, .hm-sky-btn:focus-visible { background: var(--h-grey-light); }
+.hm-sky-btn { position: relative; }
+.hm-sky-tip {
+  position: absolute; top: calc(100% + 8px); left: 50%; transform: translateX(-50%); z-index: 5;
+  display: none; flex-direction: column; align-items: center; gap: 1px; white-space: nowrap; pointer-events: none;
+  background: var(--h-ink); color: var(--h-white); padding: 5px 10px 6px; border-radius: 2px;
+  font: 12.5px/1.3 var(--h-body);
+}
+.hm-sky-tip::before { content: ""; position: absolute; bottom: 100%; left: 50%; margin-left: -5px; border: 5px solid transparent; border-bottom-color: var(--h-ink); }
+.hm-sky-tip b { font-weight: 600; }
+.hm-sky-tip span { font-size: 11px; color: var(--h-grey-light); }
+.hm-sky-btn:hover .hm-sky-tip, .hm-sky-btn:focus-visible .hm-sky-tip, .hm-sky-btn.is-tip .hm-sky-tip { display: flex; }
+.hm-sky-tip:empty { display: none !important; }
+.hm-sky-btn svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.hm-sky-btn .hm-sky-fill { fill: var(--sky-el, var(--h-white)); stroke: var(--h-ink); }
+.hm-sky-btn[data-el="Fire"] { --sky-el: var(--el-fire); }
+.hm-sky-btn[data-el="Earth"] { --sky-el: var(--el-earth); }
+.hm-sky-btn[data-el="Air"] { --sky-el: var(--el-air); }
+.hm-sky-btn[data-el="Water"] { --sky-el: var(--el-water); }
+
+@media (min-width: 1100px) {
+  .hm-time { position: absolute; top: 100px; right: 32px; width: 220px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .hm-dial { width: 132px; height: 132px; }
+}
+@media (min-width: 1100px) and (max-height: 720px) { .hm-dial { width: 100px; height: 100px; } }
+@media (max-width: 1099px) {
+  .hm-time { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 8px 14px 0; }
+  .hm-dial { width: 36px; height: 36px; }
+  .hm-dial .hm-dial-num, .hm-dial .hm-tick-m { display: none; }
+  .hm-dial .hm-hand-h { stroke-width: 5.5; }
+  .hm-dial .hm-hand-m { stroke-width: 3.6; }
+  .hm-dial .hm-hand-s { stroke-width: 1.6; }
+  .hm-dial .hm-dial-rim { stroke-width: 3.5; }
+  .hm-dial .hm-tick-h { stroke-width: 3.5; }
+  .hm-sky-btn { width: 30px; height: 30px; }
+  .hm-sky-btn svg { width: 17px; height: 17px; }
+}
+.hm-time[hidden] { display: none !important; }
+@media (min-width: 601px) and (max-width: 1099px) { .hm-time { justify-content: flex-end; padding: 6px 32px 0; } }
+
+/* The pop-up */
+.hm-sky { width: min(860px, calc(100vw - 24px)); --el-fire: #D2582A; --el-earth: #C9A227; --el-air: #4C78A8; --el-water: #7E95A8; }
+.hm-sky-when { text-align: center; color: var(--h-grey-dark); font-size: 14px; margin: 0 0 16px; }
+.hm-sky-grid { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 24px; align-items: start; }
+.hm-sky-chart { margin: 0; }
+.hm-sky-chart svg { width: 100%; height: auto; display: block; }
+.hm-sky-chart figcaption { font-size: 11.5px; color: var(--h-grey-dark); margin-top: 6px; line-height: 1.4; }
+.hm-chart-line { stroke: var(--h-ink); stroke-width: 1.2; fill: none; }
+.hm-chart-num { font-family: var(--h-mono); font-size: 12px; fill: var(--h-grey-dark); text-anchor: middle; }
+.hm-chart-sign { font-family: var(--h-body); font-size: 12.5px; fill: var(--h-grey-dark); text-anchor: middle; }
+.hm-chart-pl { font-family: var(--h-body); font-size: 14px; font-weight: 600; fill: var(--h-ink); text-anchor: middle; }
+.hm-chart-asc { fill: var(--h-grey-light); }
+.hm-chart-glyph { font-family: "DejaVu Sans", "Noto Sans Symbols", sans-serif; font-size: 13px; }
+.hm-sky-elements { list-style: none; margin: 0 0 12px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; }
+.hm-sky-elements li { display: inline-flex; align-items: center; gap: 6px; }
+.hm-sky-elements svg { width: 14px; height: 14px; }
+.hm-pan { margin: 0; border-top: 1px solid var(--h-grey-light); }
+.hm-pan div { display: grid; grid-template-columns: 104px 1fr; gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--h-grey-light); }
+.hm-pan dt { font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--h-grey-dark); padding-top: 3px; }
+.hm-pan dd { margin: 0; font-size: 14px; line-height: 1.4; }
+.hm-pan dd small { display: block; font-size: 12px; color: var(--h-grey-dark); }
+.hm-pan-rs { font-family: var(--h-mono); font-size: 13px !important; display: flex; gap: 16px; }
+.hm-pan-rs i { font-style: normal; color: var(--h-grey-dark); margin-right: 3px; }
+.hm-sky h3 { font-family: var(--h-display); font-weight: 400; font-size: 19px; margin: 20px 0 6px; }
+.hm-sky-table-wrap { overflow-x: auto; }
+.hm-sky-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.hm-sky-table th { text-align: start; font-weight: 400; font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--h-grey-dark); border-bottom: 1px solid var(--h-ink); padding: 4px 8px 4px 0; }
+.hm-sky-table td { border-bottom: 1px solid var(--h-grey-light); padding: 5px 8px 5px 0; white-space: nowrap; }
+.hm-sky-table td.num { font-family: var(--h-mono); font-size: 12.5px; }
+.hm-sky-table .is-retro { font-weight: 600; }
+.hm-el-dot { display: inline-block; width: 9px; height: 9px; margin-right: 6px; vertical-align: 1px; }
+@media (max-width: 700px) {
+  .hm-sky-grid { grid-template-columns: 1fr; }
+  .hm-sky-chart { max-width: 320px; margin: 0 auto; }
 }
 
-/* ---------- Reveal ---------- */
-.hm-reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.6s ease, transform 0.6s ease; }
-.hm-reveal.is-in { opacity: 1; transform: none; }
+/* ---- 8. Small screens ---- */
+@media (max-width: 600px) {
+  .hm-earth { top: 47%; width: 152vw; }
+  .hm-top { padding: 14px 14px 0; }
+  .hm-lockup img { width: 32px; height: 32px; }
+  .hm-wordmark { font-size: 19px; }
+  .hm-icons { gap: 8px; }
+  .hm-icon-label { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .hm-icon-btn, .hm-icons .qm-lang-pop .hm-icon-btn { width: 38px; height: 38px; }
+  .hm-icon-btn svg { width: 17px; height: 17px; }
+  .hm-q { width: 132px; }
+  .hm-tagline { font-size: 15px; margin-bottom: 10px; }
+  .hm-slots { gap: 10px; }
+  .hm-grp { gap: 4px; }
+  .hm-slots i { width: 22px; height: 34px; font-size: 21px; line-height: 34px; }
+  .hm-boxes i { width: 32px; height: 40px; }
+  .hm-new { margin-top: 16px; }
+  .hm-foot { font-size: 11px; gap: 2px 10px; padding: 8px 10px 10px; }
+  /* While the PIN or an error shows, the tagline goes and the icon shrinks so nothing scrolls. */
+  body.hm.is-pin .hm-tagline, body.hm.is-error .hm-tagline { display: none; }
+  body.hm.is-pin .hm-q, body.hm.is-error .hm-q { width: 100px; margin-bottom: 10px; }
+  body.hm.is-pin .hm-new, body.hm.is-error .hm-new { margin-top: 10px; }
+  .hm-choice { grid-template-columns: 1fr; }
+  .hm-dialog { padding: 22px 18px 18px; }
+}
+/* Too short for one screen (a phone on its side, a tiny window): let it scroll rather than cut. */
+@media (max-height: 600px) {
+  body.hm { height: auto; overflow-x: hidden; overflow-y: auto; }
+  .hm-main { padding: 12px 20px 20px; }
+}
+@media (max-height: 600px) and (min-width: 601px) { .hm-q { width: 130px; } }
 
+/* ---- 9. Motion: the eyes and the caret are still for anyone who asks for less motion ---- */
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after { animation: none !important; transition: none !important; }
-  .hm-reveal { opacity: 1; transform: none; }
-}
-
-/* ---------- Responsive ---------- */
-@media (max-width: 900px) {
-  .hm-links { position: absolute; left: 0; right: 0; top: 76px; flex-direction: column; margin: 0; padding: 12px 24px 18px; background: var(--qm-navy); border-bottom: 1px solid rgba(255, 255, 255, 0.1); display: none; }
-  .hm-links.is-open { display: flex; }
-  .hm-links a { padding: 12px 14px; }
-  .hm-burger { display: block; }
-  .hm-nav-cta .qm-btn-ghost { display: none; }
-  .hm-links .hm-links-signin { display: block; }
-  .hm-navdrop-btn { width: 100%; justify-content: space-between; padding: 12px 14px; }
-  .hm-navdrop-menu { position: static; min-width: 0; margin: 2px 0 6px 14px; padding: 0 0 0 8px; background: none; border: 0; border-left: 1px solid rgba(255, 255, 255, 0.14); border-radius: 0; box-shadow: none; }
-  .hm-links .hm-navdrop-menu a { padding: 10px 12px; }
-  .hm-foot-grid { grid-template-columns: 1fr 1fr; }
-}
-@media (max-width: 620px) {
-  .hm-section { padding: 60px 0; }
-  .hm-problem { padding: 44px 0; }
-  .hm-nav-inner { gap: 10px; height: 68px; }
-  .hm-links { top: 68px; }
-  .hm-brand img { height: 40px; width: 40px; }
-  .hm-nav .hm-brand img { height: 32px; width: auto; }
-  .hm-nav-cta { gap: 6px; }
-  .hm-hero { padding-top: 40px; }
-  .hm-statgrid, .hm-bars-2col, .hm-statgrid section:nth-child(3) .hm-bars { grid-template-columns: minmax(0, 1fr); }
-  .hm-foot-grid { grid-template-columns: minmax(0, 1fr); }
-  .hm-bignum b { font-size: 2.4rem; }
-  .hm-nav-cta .qm-btn-primary { padding: 8px 14px; }
-  .hm-final-quote { padding-left: 14px; }
-  .hm-signin-wrap { margin: 18px auto 28px; }
-  .hm-bd-head .hm-select { min-width: 0; width: 100%; }
+  .qe .qe-pupil, .qe .qe-eye { transition: none; transform: none !important; }
+  .hm-field.is-focus i.is-next::after { animation: none; }
+  .hm-icon-btn { transition: none; }
 }

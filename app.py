@@ -7725,6 +7725,27 @@ def _home_village_count(conn):
     return cache["value"]
 
 
+_HOME_ALMANAC_CACHE = {"bucket": None, "data": None}
+
+
+@app.route("/api/home/almanac")
+def api_home_almanac():
+    """The homepage clock's Panchang (UI/UX Phase 1, 2026-12-26): day, tithi, the current lunar
+    cycle and next Purnima/Amavasya, Moon nakshatra, sunrise/sunset, moonrise/moonset, solar month
+    and Vikram Samvat year, for New Delhi in IST (the homepage is only seen signed out). Public, no
+    personal data; computed once a minute at most and shared by every visitor. now_ms lets the
+    page set its clock hands from the server's time instead of a possibly wrong device clock."""
+    now = dt.datetime.now(dt.timezone.utc)
+    bucket = int(now.timestamp() // 60)
+    if _HOME_ALMANAC_CACHE["bucket"] != bucket:
+        _HOME_ALMANAC_CACHE["data"] = timebox_core.home_almanac(now)
+        _HOME_ALMANAC_CACHE["bucket"] = bucket
+    data = dict(_HOME_ALMANAC_CACHE["data"], now_ms=int(now.timestamp() * 1000))
+    resp = jsonify(data)
+    resp.headers["Cache-Control"] = "no-store"
+    return resp
+
+
 @app.route("/api/home/stats")
 def api_home_stats():
     """One call per hero dropdown choice: ?scope=india (default) | subcontinent | continent |

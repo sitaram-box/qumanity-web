@@ -151,34 +151,17 @@ check("villages tile shown", facts.get("villages") == 635123)
 code, j = get("earth")
 check("not on Earth", "villages" not in {f["key"] for f in j["facts"]})
 
-print("Homepage hero markup")
+print("Homepage (UI/UX Phase 1: one still screen; the map and breakdown move to the Statistics panel)")
 html = client.get("/").get_data(as_text=True)
-check("map, dropdown and tiles present", all(s in html for s in ('id="hm-hero-map"', 'id="hm-scope"', 'id="hm-hero-tiles"')))
-check("four dropdown choices", all(f'value="{v}"' in html for v in ("india", "subcontinent", "continent", "earth")))
-check("short headline", "One Humanity. Infinite Possibilities.</span></h1>" in html)
-check("sign-in form unchanged", 'id="hm-login-form"' in html and 'id="hm-field-private-id"' in html)
-check("hero map script loaded after Leaflet", html.index("leaflet@1.9.4/dist/leaflet.js") < html.index("js/home_hero_map.js"))
-check("old hero lockup and grid gone", "qm-hero-logo-lockup" not in html and "qm-cosmic-hero-grid" not in html)
-check("full lead paragraph kept, below the hero", 'class="hm-intro-line" data-i18n="hero_lead"' in html)
-
-print("Step 3: below-the-fold cleanup and new nav")
-check("carousel, globe and icon row gone", all(s not in html for s in (
-    'id="hm-stats"', "hm-carousel", "hm-actions-section", 'id="earth-canvas"', "hm-globe", 'id="global-timeline-panel"')))
+check("sign-in form keeps its ids", 'id="hm-login-form"' in html and 'id="hm-field-private-id"' in html and 'id="hm-field-pin"' in html)
+check("no hero map, Leaflet or breakdown scripts on load", all(s not in html for s in (
+    'id="hm-hero-map"', "leaflet@1.9.4", "js/home_hero_map.js", "js/home_live_breakdown.js", 'id="live"')))
 check("old globe/carousel scripts not loaded", all(s not in html for s in (
     "js/earth.js", "js/earth-globe.js", "js/subcontinent.js", "js/india_map.js", "js/home_stats_carousel.js", "css/india_map.css")))
-check("#live breakdown present", all(s in html for s in (
-    'id="live"', 'id="hm-breakdown"', 'id="hm-bd-scope"', 'id="hm-bd-total"', 'id="hm-bd-gender"',
-    'id="hm-bd-age"', 'id="hm-bd-element"', 'id="hm-bd-sign"')))
-check("#live dropdown has the same four choices", html.count('value="subcontinent"') == 2 and html.count('value="earth"') == 2)
-check("breakdown script after the hero map script", html.index("js/home_hero_map.js") < html.index("js/home_live_breakdown.js"))
-check("scoreboard kept", 'id="sb-total-count"' in html)
-# The tag also carries data-i18n-attr since localization Step 3, so find it by its class.
-_nav_at = re.search(r'<nav[^>]*\sclass="hm-links"', html).start()
-nav = html[_nav_at:html.index("</nav>", _nav_at)]
-check("nav: About dropdown, Live stats, Future, Sign in", all(s in nav for s in (
-    'id="hm-about-btn"', 'data-i18n="nav_about"', 'href="#live" data-i18n="nav_live_stats"', 'data-i18n="nav_future"', 'data-i18n="login"')))
-check("nav: About links moved into the dropdown", nav.index('id="hm-about-menu"') < nav.index('data-i18n="nav_vision"') < nav.index('data-i18n="nav_roadmap"'))
-check("Register and Sign in buttons in the bar", 'hm-nav-signin' in html and 'data-i18n="register"' in html)
+check("old nav bar, scoreboard and hero grid gone", all(s not in html for s in (
+    'class="hm-links"', 'id="sb-total-count"', "qm-cosmic-hero-grid", "hm-carousel")))
+check("Statistics icon opens #stats", 'href="#stats" id="hm-stats-open"' in html)
+# The 12 flat locale files still carry the old nav labels (used by other pages and the app).
 for code in ("hi", "bn", "ur", "mr", "te", "ta", "gu", "kn", "or", "ml", "pa", "as"):
     with open(os.path.join(ROOT, "static", "locales", f"{code}.json"), encoding="utf-8") as fh:
         loc = json.load(fh)

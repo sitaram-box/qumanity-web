@@ -1,10 +1,22 @@
 /**
- * home_signin.js — the homepage's inline sign-in box (hero right column).
+ * home_signin.js — the homepage sign-in (UI/UX Phase 1, 2026-12-26).
  *
- * This is the only sign-in entry point on the site now (the nav/footer "Login"
- * links are gone) -- reuses /login's own validation and POST /login call
- * almost verbatim, just against this box's own field ids, plus a small
- * expand/collapse for the "Forgot Private ID or PIN?" button.
+ * The homepage IS the sign-in. Same contract as before: POST /login with
+ * {private_id, pin}, then go where the server says (the Dashboard). New here:
+ *   - the 9-digit Private ID and the 5-character PIN are drawn as slots and boxes over the
+ *     same real inputs (.js-slots on the form; without JavaScript they are plain fields);
+ *   - the PIN appears once 9 digits are in, or straight away for a remembered Private ID;
+ *   - a show/hide eye for the PIN (owner decision D7);
+ *   - after a wrong PIN (401) or the 5-try lock (429) both Forgot links open at once. The message
+ *     never says which half was wrong, same as the server;
+ *   - the Q icon's pupils look towards the field being typed in and its eyes close while the PIN
+ *     box has focus (not for prefers-reduced-motion).
+ * The remembered Private ID (localStorage qm_last_private_id) is the same as before.
+ *
+ * "I'm a member: sign in first" in the Create-account dialog (home_newuser.js) sets
+ * sessionStorage qm_after_signin = "assist": after a good sign-in the member goes to
+ * /register?assist=1 (Register a new member: they are recorded as the referrer and stay signed
+ * in) instead of the Dashboard. Only that one fixed path is ever used, never a stored URL.
  */
 (function () {
   "use strict";
@@ -12,7 +24,20 @@
   var form = document.getElementById("hm-login-form");
   if (!form) return;
   var errorEl = document.getElementById("hm-login-error");
-  var privateIdField = document.getElementById("hm-field-private-id");
+  var idField = document.getElementById("hm-field-private-id");
+  var pinField = document.getElementById("hm-field-pin");
+  var pinWrap = document.getElementById("hm-pin-wrap");
+  var eyeBtn = document.getElementById("hm-pin-eye");
+  var forgotBtn = document.getElementById("hm-forgot-btn");
+  var forgotLinks = document.getElementById("hm-forgot-links");
+  var idLabel = idField.closest(".hm-field");
+  var pinLabel = pinField.closest(".hm-field");
+  var slots = idLabel.querySelectorAll(".hm-slots i");
+  var boxes = pinLabel.querySelectorAll(".hm-boxes i");
+  var q = document.querySelector("#hm-q .qe");
+  var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var body = document.body;
+
   // Messages come from the catalog (signin.*). The server's English error is not shown: its HTTP
   // status says which message fits (401 wrong ID or PIN, 429 too many tries).
   function T(key, fallback) { return window.QM && QM.i18n ? QM.i18n.t(key, fallback) : fallback; }
@@ -22,58 +47,185 @@
     return T("signin.failed", "Sign-in failed. Please try again.");
   }
   var PIN_RE = /^(?=.*[A-Za-z0-9])[A-Za-z0-9!@#$%^&*()_+\-=\[\]{}|;:'",.<>/?]{5}$/;
-  // Remembered Private ID (2026-12-01, Layout & Flow fixes): shared with the About page's Sign In
-  // popup (about_signin.js), same localStorage key -- a successful sign-in from EITHER one fills
-  // the other's Private ID field automatically next time.
   var REMEMBER_KEY = "qm_last_private_id";
-  try {
-    var remembered = localStorage.getItem(REMEMBER_KEY);
-    if (remembered) privateIdField.value = remembered;
-  } catch (e) {
-    // Private browsing / blocked storage -- sign-in still works, just without prefill.
+  var AFTER_KEY = "qm_after_signin";
+  var afterNote = document.getElementById("hm-after");
+  var afterCancel = document.getElementById("hm-after-cancel");
+  function afterAssist() { try { return sessionStorage.getItem(AFTER_KEY) === "assist"; } catch (e) { return false; } }
+  function drawAfter() { if (afterNote) afterNote.hidden = !afterAssist(); }
+  if (afterCancel) afterCancel.addEventListener("click", function () {
+    try { sessionStorage.removeItem(AFTER_KEY); } catch (e) { /* storage off */ }
+    drawAfter();
+  });
+  document.addEventListener("qm:after-signin", drawAfter);
+  drawAfter();
+
+  form.classList.add("js-slots");
+  idField.setAttribute("maxlength", "11");  // "583 294 017" pasted with spaces still fits
+
+  // ---- drawing the slots and boxes ----
+  var showPin = false;
+  function digits() { return idField.value.replace(/\D/g, "").slice(0, 9); }
+  function drawId() {
+    var d = digits();
+    if (idField.value !== d) idField.value = d;
+    for (var i = 0; i < slots.length; i++) {
+      slots[i].textContent = d.charAt(i);
+      slots[i].classList.toggle("is-filled", i < d.length);
+      slots[i].classList.toggle("is-next", i === Math.min(d.length, 8) && d.length < 9);
+    }
+    if (d.length === 9) revealPin(document.activeElement === idField);
+    look();
+  }
+  function drawPin() {
+    var v = pinField.value;
+    for (var i = 0; i < boxes.length; i++) {
+      boxes[i].textContent = i < v.length ? (showPin ? v.charAt(i) : "•") : "";
+      boxes[i].classList.toggle("is-filled", i < v.length);
+      boxes[i].classList.toggle("is-next", i === Math.min(v.length, 4) && v.length < 5);
+    }
+    look();
+  }
+  function revealPin(focusIt) {
+    if (!form.classList.contains("pin-later")) return;
+    form.classList.remove("pin-later");
+    body.classList.add("is-pin");
+    if (focusIt) pinField.focus();
   }
 
+  // ---- the eyes ----
+  function look() {
+    if (!q || still) return;
+    var active = document.activeElement;
+    var x = 0, y = 0;
+    if (active === idField) { x = -16 + 32 * (digits().length / 9); y = -12; }
+    else if (active === pinField) { x = -10 + 20 * (pinField.value.length / 5); y = -16; }
+    q.style.setProperty("--qe-x", x.toFixed(1) + "px");
+    q.style.setProperty("--qe-y", y.toFixed(1) + "px");
+    q.classList.toggle("is-closed", active === pinField && !showPin);
+  }
+
+  [[idField, idLabel], [pinField, pinLabel]].forEach(function (pair) {
+    pair[0].addEventListener("focus", function () { pair[1].classList.add("is-focus"); look(); });
+    pair[0].addEventListener("blur", function () { pair[1].classList.remove("is-focus"); look(); });
+  });
+  idField.addEventListener("input", drawId);
+  pinField.addEventListener("input", function () {
+    if (pinField.value.length > 5) pinField.value = pinField.value.slice(0, 5);
+    drawPin();
+  });
+  // Backspace in an empty PIN goes back to the Private ID.
+  pinField.addEventListener("keydown", function (e) {
+    if (e.key === "Backspace" && !pinField.value) { idField.focus(); }
+  });
+  // The cursor always sits at the end: the slots show one string, not an editable middle.
+  [idField, pinField].forEach(function (f) {
+    f.addEventListener("click", function () { var n = f.value.length; try { f.setSelectionRange(n, n); } catch (e) { /* type=password */ } });
+  });
+
+  if (eyeBtn) {
+    eyeBtn.addEventListener("click", function () {
+      showPin = !showPin;
+      eyeBtn.setAttribute("aria-pressed", showPin ? "true" : "false");
+      var key = showPin ? "home.signin.hide_pin" : "home.signin.show_pin";
+      var label = showPin ? T("home.signin.hide_pin", "Hide PIN") : T("home.signin.show_pin", "Show PIN");
+      eyeBtn.setAttribute("aria-label", label);
+      eyeBtn.setAttribute("title", label);
+      eyeBtn.setAttribute("data-i18n-attr", "aria-label:" + key + "|title:" + key);
+      pinField.type = showPin ? "text" : "password";
+      drawPin();
+      pinField.focus();
+    });
+  }
+
+  // ---- start ----
+  var remembered = null;
+  try { remembered = localStorage.getItem(REMEMBER_KEY); } catch (e) { /* private browsing */ }
+  if (remembered && /^\d{9}$/.test(remembered)) {
+    idField.value = remembered;
+    body.classList.add("is-pin");
+  } else {
+    form.classList.add("pin-later");
+  }
+  drawId();
+  drawPin();
+  // Focus the first empty field on a desktop only: on a phone it would throw the keyboard up
+  // over the page before the visitor has chosen to sign in.
+  if (window.matchMedia && window.matchMedia("(pointer: fine)").matches && !location.hash.replace("#hm-signin-slot", "")) {
+    (digits().length === 9 ? pinField : idField).focus({ preventScroll: true });
+  }
+
+  // ---- errors and the Forgot links ----
+  function setForgot(open) {
+    if (!forgotLinks) return;
+    forgotLinks.hidden = !open;
+    if (forgotBtn) forgotBtn.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+  if (forgotBtn) forgotBtn.addEventListener("click", function () { setForgot(forgotLinks.hidden); });
+  function showError(msg, openForgot) {
+    errorEl.textContent = msg;
+    errorEl.hidden = false;
+    body.classList.add("is-error");
+    if (openForgot) {
+      setForgot(true);
+      if (forgotBtn) forgotBtn.hidden = true;
+    }
+  }
+  function clearError() {
+    errorEl.hidden = true;
+    body.classList.remove("is-error");
+  }
+
+  // ---- submit: the same POST /login as always ----
+  var busy = false;
   form.addEventListener("submit", function (e) {
     e.preventDefault();
-    errorEl.hidden = true;
-    var privateId = privateIdField.value.trim();
-    var pin = document.getElementById("hm-field-pin").value;
-    if (!PIN_RE.test(pin)) {
-      errorEl.textContent = T("signin.pin_format", "PIN must be 5 characters. It can include numbers, letters, or special characters — but not all special characters.");
-      errorEl.hidden = false;
+    if (busy) return;
+    clearError();
+    var privateId = digits();
+    var pin = pinField.value;
+    if (privateId.length !== 9) {
+      showError(T("home.signin.id_format", "Your Private ID has 9 digits."), false);
+      idField.focus();
       return;
     }
+    if (!PIN_RE.test(pin)) {
+      revealPin(false);
+      showError(T("signin.pin_format", "PIN must be 5 characters. It can include numbers, letters, or special characters — but not all special characters."), false);
+      pinField.focus();
+      return;
+    }
+    busy = true;
+    form.setAttribute("aria-busy", "true");
     fetch("/login", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ private_id: privateId, pin: pin.trim() }),
     })
       .then(function (res) {
-        return res.json().then(function (body) { return { ok: res.ok, status: res.status, body: body }; });
+        return res.json().then(function (b) { return { ok: res.ok, status: res.status, body: b }; });
       })
       .then(function (result) {
-        if (!result.ok) { var err = new Error(failMessage(result.status)); err.fromServer = true; throw err; }
-        try {
-          localStorage.setItem(REMEMBER_KEY, privateId);
-        } catch (e) {
-          // Storage unavailable -- sign-in itself still succeeds, just nothing to prefill next time.
+        if (!result.ok) { var err = new Error(failMessage(result.status)); err.fromServer = true; err.status = result.status; throw err; }
+        try { localStorage.setItem(REMEMBER_KEY, privateId); } catch (e2) { /* storage off: sign-in still works */ }
+        var next = result.body.redirect;
+        if (afterAssist()) {
+          try { sessionStorage.removeItem(AFTER_KEY); } catch (e3) { /* storage off */ }
+          next = "/register?assist=1";
         }
-        window.location.href = result.body.redirect;
+        window.location.href = next;
       })
       .catch(function (err) {
+        busy = false;
+        form.removeAttribute("aria-busy");
         // A network or parse failure has no status of its own: show the general message.
-        errorEl.textContent = err && err.fromServer ? err.message : failMessage(0);
-        errorEl.hidden = false;
+        showError(err && err.fromServer ? err.message : failMessage(0), !!(err && err.fromServer));
+        pinField.value = "";
+        drawPin();
+        pinField.focus();
       });
   });
 
-  var forgotBtn = document.getElementById("hm-forgot-btn");
-  var forgotLinks = document.getElementById("hm-forgot-links");
-  if (forgotBtn && forgotLinks) {
-    forgotBtn.addEventListener("click", function () {
-      var opening = forgotLinks.hidden;
-      forgotLinks.hidden = !opening;
-      forgotBtn.setAttribute("aria-expanded", opening ? "true" : "false");
-    });
-  }
+  // Coming back with the browser's Back button (page restored from cache): the form is usable again.
+  window.addEventListener("pageshow", function () { busy = false; form.removeAttribute("aria-busy"); });
 })();

@@ -130,3 +130,105 @@ def timebox(present_location: dict, now_utc: dt.datetime | None = None):
         **_rise_set(local.date(), lat, lng, tz), "panchang": panchang(now_utc, tz), "sky": sky_now(now_utc, lat, lng),
         "note": "Location is the country's reference point until village coordinates are stored.",
     }
+
+
+# ---- Homepage clock and Panchang (UI/UX Phase 1, 2026-12-26) ----
+# The homepage is only ever seen signed out, so it uses one fixed reference place: New Delhi, in
+# India Standard Time -- the same point lunar_core uses for eclipse visibility. Rise and set use
+# the disc centre with refraction, like _rise_set() above.
+HOME_PLACE = {"name": "New Delhi", "lat": 28.6139, "lng": 77.2090, "timezone": "Asia/Kolkata"}
+_MONTH_ORDER = ["Chaitra", "Vaishakha", "Jyeshtha", "Ashadha", "Shravana", "Bhadrapada",
+                "Ashwin", "Kartika", "Margashirsha", "Pausha", "Magha", "Phalguna"]
+
+
+def _body_rise_set(local_date: dt.date, body, lat, lng, tz):
+    """Rise and set of `body` on the local calendar day (None when it doesn't happen that day,
+    which is normal for the Moon about once a month)."""
+    start = dt.datetime.combine(local_date, dt.time(0, 0), tzinfo=tz).astimezone(dt.timezone.utc)
+    jd0, jd_end = _jd(start), _jd(start) + 1
+    out = {}
+    for key, flag in (("rise", swe.CALC_RISE), ("set", swe.CALC_SET)):
+        try:
+            res, tret = swe.rise_trans(jd0, body, flag | swe.BIT_DISC_CENTER | swe.FLG_MOSEPH, (lng, lat, 0), 1013.25, 15)
+            out[key] = _hm(tret[0], tz) if res == 0 and tret[0] < jd_end else None
+        except Exception:
+            out[key] = None
+    return out
+
+
+def vikram_samvat(local_date: dt.date, amanta_month: str) -> int:
+    """Vikram Samvat year. It turns at Chaitra Shukla Pratipada (March/April), so the months
+    Pausha, Magha and Phalguna that fall early in a Gregorian year still belong to the old year."""
+    i = _MONTH_ORDER.index(amanta_month)
+    return local_date.year + (56 if i >= 9 and local_date.month <= 4 else 57)
+
+
+def home_almanac(now_utc: dt.datetime | None = None) -> dict:
+    """Everything the homepage clock shows, as English names (the page translates them)."""
+    import lunar_calendar  # local import: keeps timebox_core's import cost unchanged for the dashboard
+
+    now_utc = now_utc or dt.datetime.now(dt.timezone.utc)
+    tz = ZoneInfo(HOME_PLACE["timezone"])
+    local = now_utc.astimezone(tz)
+    lat, lng = HOME_PLACE["lat"], HOME_PLACE["lng"]
+    jd = _jd(now_utc)
+    sun, moon = _lon(jd, swe.SUN), _lon(jd, swe.MOON)
+    n = int(((moon - sun) % 360) // 12)
+    amanta = CHANDRA_MAAS[RASHI[int(_lon(_last_new_moon(jd), swe.SUN) // 30)]]
+
+    start_jd, mid_jd, end_jd = lunar_calendar._amavasya_window(now_utc)
+    cycle_start = lunar_calendar._month_for_purnima(mid_jd)
+    cycle_end = lunar_calendar.get_vedic_month_name(lunar_calendar._jd_to_utc(end_jd) + dt.timedelta(days=1))
+    nxt = lunar_calendar.upcoming_events(1, now_utc)[0]
+    fix = lambda m: "Kartika" if m == "Kartik" else m  # lunar_calendar spells it Kartik
+
+    sun_rs = _body_rise_set(local.date(), swe.SUN, lat, lng, tz)
+    moon_rs = _body_rise_set(local.date(), swe.MOON, lat, lng, tz)
+    return {
+        "place": HOME_PLACE["name"], "timezone": HOME_PLACE["timezone"], "tz_label": "IST",
+        "now_ms": int(now_utc.timestamp() * 1000), "date": local.date().isoformat(),
+        "weekday": local.strftime("%A"), "vaar": VAAR[local.weekday()].split(" ")[0],
+        "elongation": round((moon - sun) % 360, 1),
+        "tithi": {"paksha": "Shukla" if n < 15 else "Krishna",
+                  "name": "Purnima" if n == 14 else "Amavasya" if n == 29 else TITHIS[n % 15], "number": n % 15 + 1},
+        "cycle": {"start_month": fix(cycle_start), "end_month": fix(cycle_end),
+                  "year": lunar_calendar._jd_to_utc(mid_jd).astimezone(tz).year},
+        "next_phase": {"phase": nxt["phase"], "at": nxt["datetime"]},
+        "nakshatra": {"name": NAKSHATRAS[int(moon // (360 / 27))], "pada": int((moon % (360 / 27)) // (360 / 108)) + 1},
+        "sun": {"rise": sun_rs["rise"], "set": sun_rs["set"]},
+        "moon": {"rise": moon_rs["rise"], "set": moon_rs["set"]},
+        "solar_month": {"rashi": RASHI[int(sun // 30)], "sign": SIGNS[int(sun // 30)]},
+        "lunar_month": amanta,
+        "year": {"vikram_samvat": vikram_samvat(local.date(), amanta), "ce": local.year},
+        "sky": home_sky(now_utc),
+    }
+
+
+ELEMENT_OF_SIGN = {s: e for e, signs in (("Fire", ("Aries", "Leo", "Sagittarius")), ("Earth", ("Taurus", "Virgo", "Capricorn")),
+                                        ("Air", ("Gemini", "Libra", "Aquarius")), ("Water", ("Cancer", "Scorpio", "Pisces")))
+                   for s in signs}
+
+
+def home_sky(now_utc: dt.datetime) -> dict:
+    """Today's sidereal sky for the homepage (owner 2026-12-26): the homepage uses one universal
+    chart where House 1 is always Aries and House 12 Pisces, so a graha's house is simply its sign's
+    number (Sagittarius = 9, Cancer = 4). A member's own Kundali on the dashboard keeps its own
+    first house. Also returns each graha's degree, nakshatra and whether it is retrograde (Rahu and
+    Ketu, the mean nodes, always are), and, for information only, the sign rising at HOME_PLACE now."""
+    jd = _jd(now_utc)
+    _c, ascmc = swe.houses_ex(jd, HOME_PLACE["lat"], HOME_PLACE["lng"], b"P", flags=swe.FLG_SIDEREAL)
+    asc = ascmc[0] % 360
+    a = int(asc // 30)
+    out = []
+    for name, body in list(PLANETS.items()) + [("Rahu", swe.MEAN_NODE)]:
+        pos = swe.calc_ut(jd, body, _FLAGS | swe.FLG_SPEED)[0]
+        out.append((name, pos[0] % 360, pos[3] < 0 or name == "Rahu"))
+    out.append(("Ketu", (out[-1][1] + 180) % 360, True))
+    planets = []
+    for name, lon, retro in out:
+        si = int(lon // 30)
+        planets.append({"name": name, "sign": SIGNS[si], "rashi": RASHI[si], "element": ELEMENT_OF_SIGN[SIGNS[si]],
+                        "degree": round(lon % 30, 2), "nakshatra": NAKSHATRAS[int(lon // (360 / 27))],
+                        "house": si + 1, "retrograde": bool(retro)})
+    return {"ascendant": {"sign": SIGNS[a], "rashi": RASHI[a], "degree": round(asc % 30, 2), "element": ELEMENT_OF_SIGN[SIGNS[a]]},
+            "houses": [{"n": h, "sign": SIGNS[h - 1]} for h in range(1, 13)], "planets": planets}

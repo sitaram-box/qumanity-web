@@ -143,7 +143,8 @@ check("the pilot GeoJSON is non-trivially sized (the real ~21MB pilot dump, not 
 # -- 4. Home page carries a visible Q-Map nav link, without touching the Dashboard/Stats Modal ------
 
 home_html = client.get("/").get_data(as_text=True)
-check("home page links to the Q-Map page", 'href="/qmap"' in home_html)
+# UI/UX Phase 1: the homepage link to Q-Map moves into the Statistics panel (Step 2 restores this check).
+check("Q-Map page still answers", client.get("/qmap").status_code in (200, 302))
 
 # -- 5. Authenticated member, no GPS observation at all: no center override, no fabricated 0,0 ------
 

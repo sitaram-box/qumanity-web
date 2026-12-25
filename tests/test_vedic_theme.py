@@ -38,12 +38,12 @@ def read(*parts):
         return f.read()
 
 
-UNTOUCHED = {"home.html", "about.html", "future.html"}  # owner 2026-12-22: Future is held with Home/About
+UNTOUCHED = {"about.html", "future.html"}  # owner 2026-12-22: Future is held; Home turned B/W in UI/UX Phase 1 (owner 2026-12-25 D1), About follows in its Step 4
 PAGES = {os.path.basename(p): read("templates", os.path.basename(p))
          for p in glob.glob(os.path.join(ROOT, "templates", "*.html"))
          if "<html" in read("templates", os.path.basename(p))}
 
-print("Home and About are untouched")
+print("About and Future are untouched")
 for name in sorted(UNTOUCHED):
     page = PAGES[name]
     check(f"{name}: no theme include, body class or new icon",
@@ -95,7 +95,7 @@ for name in ("explore.html", "office.html"):
           "css/vedic_dashboard.css" in PAGES[name]
           and "'images/q-v4/q-mark-black.svg' if theme.enabled() else 'images/logo-qumanity-icon.svg'" in PAGES[name])
 themed = {n for n, page in PAGES.items() if "vedic_body_class" in page}
-NEW_THEMED = {"my_data.html", "guardians.html"}  # Your data and safety (P0-2/P0-3) and Guardians and Qoins (under-18), 24 Dec 2026, were built in the theme from the start
+NEW_THEMED = {"my_data.html", "guardians.html", "home.html"}  # Your data and safety (P0-2/P0-3) and Guardians and Qoins (under-18), 24 Dec 2026, were built in the theme from the start; Home: UI/UX Phase 1
 check("only the Phase 2 and 3 pages, new themed pages and the preview are black-and-white so far",
       themed == set(PHASE2) | PHASE3 | NEW_THEMED | {"vedic_preview.html"})
 for sheet in ("vedic_dashboard.css", "vedic_register.css", "vedic_tools.css"):
@@ -118,8 +118,9 @@ for path in glob.glob(os.path.join(ROOT, "static", "css", "*.css")) + glob.glob(
     for m in re.finditer(r"var\(--qm-status-[\w-]+\s*\)", text):
         bare.append(f"{os.path.basename(path)}: {m.group(0)}")
 check("every var(--qm-status-*) outside vedic.css has a fallback" + (f" ({bare})" if bare else ""), not bare)
-check("home.css and about.css are not touched by the status sweep",
-      "--qm-status-" not in read("static", "css", "home.css") and "--qm-status-" not in read("static", "css", "about.css"))
+check("about.css is not touched by the status sweep", "--qm-status-" not in read("static", "css", "about.css"))
+check("home.css uses status tokens only for errors, with fallbacks",
+      set(re.findall(r"--qm-status-[\w-]+", read("static", "css", "home.css"))) <= {"--qm-status-error", "--qm-status-error-bg"})
 
 print("Motif and icon files are ink only")
 for path in sorted(glob.glob(os.path.join(ROOT, "static", "images", "vedic", "*.svg"))
@@ -127,8 +128,11 @@ for path in sorted(glob.glob(os.path.join(ROOT, "static", "images", "vedic", "*.
     text = open(path, encoding="utf-8").read()
     colours = {c.lower() for c in re.findall(r"#[0-9a-fA-F]{3,8}\b", text)}
     rgb = re.findall(r"rgb\(([^)]*)\)", text)
-    check(f"{os.path.basename(path)}: only black, white or ink",
-          colours <= {"#111111", "#fff", "#ffffff", "#000", "#000000"} and all(v.replace(" ", "") in ("0%,0%,0%", "100%,100%,100%") for v in rgb))
+    allowed = {"#111111", "#fff", "#ffffff", "#000", "#000000"}
+    if os.path.basename(path) == "earth-subcontinent.svg":  # homepage background: faint paper greys only
+        allowed = {"#efede7", "#e6e3dc", "#ece9e2", "#e2dfd7"}
+    check(f"{os.path.basename(path)}: only black, white or ink" + (" (or its paper greys)" if len(allowed) == 4 else ""),
+          colours <= allowed and all(v.replace(" ", "") in ("0%,0%,0%", "100%,100%,100%") for v in rgb))
 for name in ("favicon-32.png", "apple-touch-icon-180.png"):
     check(f"q-v4/{name} exists", os.path.exists(os.path.join(ROOT, "static", "images", "q-v4", name)))
 
@@ -159,8 +163,9 @@ import app as appmod  # noqa: E402
 
 client = appmod.app.test_client()
 home = client.get("/").get_data(as_text=True)
-check("Home renders the Orbital favicon and no theme",
-      "logo-qumanity-icon.svg" in home and "q-v4/" not in home and "vedic.css" not in home and "qm-vedic" not in home)
+check("Home is black-and-white with the Q v4 favicon and no cosmic sheet",
+      "q-v4/q-favicon.svg" in home and "css/vedic.css" in home and "qm-vedic" in home
+      and "logo-qumanity-icon.svg" not in home and "cosmic.css" not in home and "leaflet" not in home.lower())
 about = client.get("/about").get_data(as_text=True)
 fut = client.get("/future").get_data(as_text=True)
 check("Future renders the Orbital favicon and no theme", "logo-qumanity-icon.svg" in fut and "q-v4/" not in fut and "vedic.css" not in fut)
