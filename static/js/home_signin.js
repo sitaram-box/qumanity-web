@@ -102,13 +102,48 @@
     else if (active === pinField) { x = -10 + 20 * (pinField.value.length / 5); y = -16; }
     q.style.setProperty("--qe-x", x.toFixed(1) + "px");
     q.style.setProperty("--qe-y", y.toFixed(1) + "px");
-    q.classList.toggle("is-closed", active === pinField && !showPin);
+    // The eyes stay open while the PIN is typed too (owner 2026-12-25: closed eyes read as unclear).
+    q.classList.remove("is-closed");
   }
 
   [[idField, idLabel], [pinField, pinLabel]].forEach(function (pair) {
     pair[0].addEventListener("focus", function () { pair[1].classList.add("is-focus"); look(); });
     pair[0].addEventListener("blur", function () { pair[1].classList.remove("is-focus"); look(); });
   });
+  // ---- typing on a touch screen (phones, tablets, the app) ----
+  // The on-screen keyboard covers roughly the bottom 45% of the screen. While the ID or PIN has
+  // focus on a touch device, body.hm-typing lifts the sign-in into the top part of the screen
+  // (Q beside the fields on a landscape screen, a small Q above them on a portrait one) and hides
+  // what is not needed for typing. The screen's own shape decides, not the viewport's, because
+  // the keyboard can make a portrait viewport look landscape.
+  var coarse = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
+  var signinSlot = document.getElementById("hm-signin-slot");
+  var typingTimer = 0;
+  function setTyping(on) {
+    clearTimeout(typingTimer);
+    if (on) {
+      body.classList.add("hm-typing");
+      body.classList.toggle("hm-typing-wide", screen.width > screen.height);
+      return;
+    }
+    // Wait a moment: focus may be moving to the PIN or the Sign in button, and the layout must
+    // not jump under a finger that is about to tap.
+    typingTimer = setTimeout(function () {
+      if (signinSlot && signinSlot.contains(document.activeElement)) return;
+      body.classList.remove("hm-typing", "hm-typing-wide");
+    }, 200);
+  }
+  if (coarse) {
+    [idField, pinField].forEach(function (f) {
+      f.addEventListener("focus", function () { setTyping(true); });
+      f.addEventListener("blur", function () { setTyping(false); });
+    });
+    if (signinSlot) signinSlot.addEventListener("focusout", function () { setTyping(false); });
+    window.addEventListener("orientationchange", function () {
+      if (body.classList.contains("hm-typing")) setTimeout(function () { setTyping(true); }, 300);
+    });
+  }
+
   idField.addEventListener("input", drawId);
   pinField.addEventListener("input", function () {
     if (pinField.value.length > 5) pinField.value = pinField.value.slice(0, 5);

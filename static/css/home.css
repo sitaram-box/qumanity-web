@@ -99,10 +99,9 @@ body.hm :focus-visible { outline: 2px solid var(--h-ink); outline-offset: 3px; }
 .hm-tagline { margin: 0 0 22px; font-family: var(--h-display); font-size: 17px; color: var(--h-grey-dark); letter-spacing: 0.06em; }
 
 /* home_signin.js sets --qe-x / --qe-y (user units of the icon drawing; y is up inside it) so the
-   pupils look towards the field being typed in, and .is-closed while the PIN box has focus. */
+   pupils look towards the field being typed in. The eyes stay open, also during the PIN. */
 .qe .qe-pupil { transform: translate(var(--qe-x, 0px), var(--qe-y, 0px)); transition: transform 0.35s ease; }
 .qe .qe-eye { transform-box: fill-box; transform-origin: center; transition: transform 0.18s ease; }
-.qe.is-closed .qe-eye { transform: scaleY(0.07); }
 
 /* ---- 4. Sign-in ---- */
 .hm-signin { display: flex; flex-direction: column; align-items: center; }
@@ -353,7 +352,82 @@ body.hm :focus-visible { outline: 2px solid var(--h-ink); outline-offset: 3px; }
   body.hm { height: auto; overflow-x: hidden; overflow-y: auto; }
   .hm-main { padding: 12px 20px 20px; }
 }
-@media (max-height: 600px) and (min-width: 601px) { .hm-q { width: 130px; } }
+
+/* ---- 8b. Android tablets, 8 to 11 inch (owner 2026-12-25) ----
+   Portrait (about 600-800 wide, 960-1340 tall): the full clock stands in the right corner and the
+   sign-in grows, so the screen is not half empty. Landscape (about 960-1340 wide, 600-800 tall,
+   less the browser bar): everything tightens so the footer never meets the button. */
+@media (min-width: 700px) and (max-width: 1099px) and (min-height: 1000px) {
+  .hm-time { position: absolute; top: 100px; right: 32px; width: 170px; padding: 0; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .hm-dial { width: 124px; height: 124px; }
+  .hm-dial .hm-dial-num, .hm-dial .hm-tick-m { display: inline; }
+  .hm-dial .hm-hand-h { stroke-width: 3.4; }
+  .hm-dial .hm-hand-m { stroke-width: 2; }
+  .hm-dial .hm-hand-s { stroke-width: 0.8; }
+  .hm-dial .hm-dial-rim, .hm-dial .hm-tick-h { stroke-width: 1.6; }
+  .hm-sky-btn { width: 36px; height: 36px; }
+  .hm-q { width: 250px; }
+  .hm-tagline { font-size: 19px; margin-bottom: 28px; }
+  .hm-slots i { width: 30px; height: 46px; font-size: 30px; line-height: 46px; }
+  .hm-boxes i { width: 40px; height: 48px; line-height: 46px; font-size: 24px; }
+  .hm-new { margin-top: 26px; }
+}
+@media (min-width: 601px) and (max-height: 760px) {
+  .hm-q { width: 150px; margin-bottom: 0; }
+  .hm-tagline { margin-bottom: 12px; }
+  .hm-field { margin-bottom: 10px; }
+  .hm-new { margin-top: 12px; }
+  .hm-foot { padding-top: 6px; padding-bottom: 8px; }
+  body.hm.is-pin .hm-q, body.hm.is-error .hm-q { width: 112px; }
+  body.hm.is-pin .hm-tagline, body.hm.is-error .hm-tagline { display: none; }
+}
+/* 8-inch portrait (about 600 x 960): wide enough to keep tablet sizes, not the phone ones. */
+@media (min-width: 560px) and (max-width: 600px) and (min-height: 900px) {
+  .hm-top { padding: 20px 24px 0; }
+  .hm-icon-label { position: static !important; width: auto; height: auto; overflow: visible; clip: auto; }
+  .hm-icon-btn, .hm-icons .qm-lang-pop .hm-icon-btn { width: 42px; height: 42px; }
+  .hm-q, body.hm.is-pin .hm-q, body.hm.is-error .hm-q { width: 190px; }
+  body.hm.is-pin .hm-tagline, body.hm.is-error .hm-tagline { display: block; }
+  .hm-slots i { width: 26px; height: 40px; font-size: 26px; line-height: 40px; }
+  .hm-boxes i { width: 36px; height: 44px; }
+  .hm-new { margin-top: 20px; }
+  .hm-foot { font-size: 12px; }
+  .hm-time { justify-content: flex-end; padding: 6px 24px 0; }
+}
+/* Landscape tablet with the browser bar showing (about 520-600 tall). */
+@media (min-width: 601px) and (max-height: 600px) {
+  .hm-main { padding-top: 0; padding-bottom: 2px; }
+  .hm-q { width: 116px; }
+  body.hm.is-pin .hm-q, body.hm.is-error .hm-q { width: 84px; }
+  .hm-label { margin-bottom: 4px; }
+  .hm-new { margin-top: 8px; }
+  .hm-foot { font-size: 11px; padding-top: 4px; padding-bottom: 6px; }
+  .hm-top { padding-top: 12px; }
+  .hm-icon-label { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .hm-time { padding-top: 4px; }
+}
+
+/* ---- 8c. Typing on a touch screen (home_signin.js sets body.hm-typing) ----
+   The on-screen keyboard takes about the bottom 45%, so the sign-in moves into the top part. */
+body.hm.hm-typing .hm-foot, body.hm.hm-typing .hm-time, body.hm.hm-typing .hm-tagline,
+body.hm.hm-typing .hm-new { display: none; }
+body.hm.hm-typing .hm-icon-label { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+body.hm.hm-typing .hm-top { padding-top: 10px; padding-bottom: 0; }
+body.hm.hm-typing .hm-main { justify-content: flex-start; padding-top: 6px; }
+body.hm.hm-typing .hm-q, body.hm.hm-typing.is-pin .hm-q, body.hm.hm-typing.is-error .hm-q { width: min(200px, 16vh); margin-bottom: 8px; }
+body.hm.hm-typing .hm-field { margin-bottom: 10px; }
+@media (max-width: 600px) {
+  body.hm.hm-typing .hm-q, body.hm.hm-typing.is-pin .hm-q, body.hm.hm-typing.is-error .hm-q { width: min(110px, 15vh); margin-bottom: 4px; }
+}
+/* Landscape screen: Q on the left, ID and PIN on the right, both near the top. */
+body.hm.hm-typing.hm-typing-wide .hm-main {
+  display: grid; grid-template-columns: auto auto; justify-content: center; align-content: start;
+  align-items: center; column-gap: 56px; padding-top: 10px;
+}
+body.hm.hm-typing.hm-typing-wide .hm-q, body.hm.hm-typing.hm-typing-wide.is-pin .hm-q,
+body.hm.hm-typing.hm-typing-wide.is-error .hm-q { grid-column: 1; grid-row: 1; width: min(220px, 34vh); margin: 0; }
+body.hm.hm-typing.hm-typing-wide .hm-signin { grid-column: 2; grid-row: 1; }
+@media (min-height: 700px) { body.hm.hm-typing.hm-typing-wide .hm-main { padding-top: 28px; } }
 
 /* ---- 9. Motion: the eyes and the caret are still for anyone who asks for less motion ---- */
 @media (prefers-reduced-motion: reduce) {
