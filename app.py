@@ -7484,7 +7484,30 @@ def _suppress_registered_user_stats(stats):
     }
 
 
-def _location_stats_payload(conn, level, location_id, basis):
+_STATS_CHILD_LEVEL = {"earth": "continent", "continent": "country", "country": "zone", "zone": "state",
+                      "state": "district", "district": "tehsil", "tehsil": "village"}
+
+
+def _location_stats_children(conn, level, column, where, params):
+    """Members per place one level down (UI/UX Phase 1 Statistics panel ranking), biggest first,
+    every count through _suppress_small_count. Places with no members are simply absent. Names come
+    from the members' own location records (the same names they chose at registration)."""
+    child = _STATS_CHILD_LEVEL.get(level)
+    if not child:
+        return []
+    rows = conn.execute(
+        f"""SELECT json_extract(u.{column}, '$.{child}.id') AS id,
+                   MAX(json_extract(u.{column}, '$.{child}.name')) AS name, COUNT(*) AS n
+            FROM users u JOIN user_zodiac z ON z.user_id = u.id
+            WHERE u.is_demo = 0 AND u.is_removed = 0 {where}
+              AND json_extract(u.{column}, '$.{child}.id') IS NOT NULL
+            GROUP BY 1 ORDER BY n DESC, name""",
+        params,
+    ).fetchall()
+    return [{"level": child, "id": r["id"], "name": r["name"] or r["id"], "count": _suppress_small_count(r["n"])} for r in rows]
+
+
+def _location_stats_payload(conn, level, location_id, basis, with_children=False):
     """Shared aggregation behind both /api/location/stats/<level>/<id> (JSON) and its
     .csv sibling below -- same query, same small-count suppression (see
     _suppress_small_count), same fields, just two different response formats.
@@ -7495,12 +7518,13 @@ def _location_stats_payload(conn, level, location_id, basis):
     summing it for a 1-4-person location would reveal those few members' own money,
     even though the person-count fields around it are suppressed."""
     column = "present_location_json" if basis == "present" else "birth_location_json"
+    # level "earth" (UI/UX Phase 1 Statistics panel) has no location filter at all.
+    where, params = ("", []) if level == "earth" else (f"AND json_extract(u.{column}, ?) = ?", ["$." + level + ".id", location_id])
     rows = conn.execute(
         f"""SELECT u.id, u.gender, u.dob, z.sun_sign, z.sun_element
            FROM users u JOIN user_zodiac z ON z.user_id = u.id
-           WHERE json_extract(u.{column}, ?) = ?
-             AND u.is_demo = 0 AND u.is_removed = 0""",
-        ("$." + level + ".id", location_id),
+           WHERE u.is_demo = 0 AND u.is_removed = 0 {where}""",
+        params,
     ).fetchall()
     stats = elemental_core.registered_user_stats_from_rows(rows)
     raw_total_humans = stats["total_humans"]
@@ -7511,6 +7535,12 @@ def _location_stats_payload(conn, level, location_id, basis):
         "basis": basis,
         **_suppress_registered_user_stats(stats),
     }
+
+    if with_children:
+        payload["children"] = _location_stats_children(conn, level, column, where, params)
+
+    if level == "earth":
+        return payload  # Earth-wide money/karma sums were never public (/api/earth/stats has none)
 
     if not (0 < raw_total_humans < 5):
         user_ids = [row["id"] for row in rows]
@@ -7545,11 +7575,12 @@ def api_location_stats(level, location_id):
     used by the homepage and registration wizard). Every person-count field
     (total_humans, gender, age_bands, elements, signs) has small-count
     suppression applied -- see _suppress_small_count."""
-    if level not in _LOCATION_STATS_LEVELS:
+    if level not in _LOCATION_STATS_LEVELS and level != "earth":
         return jsonify({"error": "Unknown level: " + level}), 404
     basis = request.args.get("basis", "present")
     conn = get_db()
-    payload = _location_stats_payload(conn, level, location_id, basis)
+    # ?children=1 (UI/UX Phase 1 Statistics panel): also members per place one level down.
+    payload = _location_stats_payload(conn, level, location_id, basis, with_children=request.args.get("children") == "1")
     conn.close()
     return jsonify(payload)
 

@@ -183,6 +183,61 @@
        The numbers below are the live rewards (wallet_core REGISTRATION_*_QOINS = 1,
        getting_started_core.WELCOME_BONUS_QOINS = 9); tests/test_home_phase1.py fails if the
        constants change and this text does not. Partners' 10 Qoins are not built yet. #}
+  {# ============ Statistics panel (UI/UX Phase 1 Step 2, owner decisions D3) ============
+       Opens over the homepage at /#stats (the browser's Back button closes it) and scrolls inside
+       itself. Path Earth > Continent > Country > Zone > State > District > Tehsil > Village; count
+       by birth place (recorded down to State) or where people live now. Numbers come from
+       /api/location/stats/<level>/<id>?basis=&children=1, every count 1-4 shown as "<5".
+       Filled by home_stats.js; the map is drawn as plain SVG from the site's own GeoJSON files. #}
+  <dialog class="hm-panel" id="hm-stats" aria-labelledby="hm-stats-title">
+    <div class="hm-panel-in">
+      <header class="hm-panel-head">
+        <p class="hm-eyebrow" data-i18n="home.stats.eyebrow">Live from Qumanity · not census figures</p>
+        <h2 id="hm-stats-title" data-i18n="home.stats.title">Qumanity statistics</h2>
+        <button type="button" class="hm-dialog-x" id="hm-stats-close" data-i18n-attr="aria-label:home.dialog.close" aria-label="Close">×</button>
+      </header>
+      <nav class="hm-path" id="hm-path" data-i18n-attr="aria-label:home.stats.path_aria" aria-label="Choose a place"></nav>
+      <div class="hm-basis-row">
+        <span class="hm-basis-label" id="hm-basis-label" data-i18n="home.stats.count_by">Count people by</span>
+        <div class="hm-seg" role="group" aria-labelledby="hm-basis-label">
+          <button type="button" class="hm-seg-btn" data-basis="birth" aria-pressed="true" data-i18n="home.stats.birth">Birth place</button>
+          <button type="button" class="hm-seg-btn" data-basis="present" aria-pressed="false" data-i18n="home.stats.present">Where they live now</button>
+        </div>
+        <p class="hm-basis-note" id="hm-basis-note" data-i18n="home.stats.small_note">“&lt;5” means fewer than five people, hidden so no one can be picked out.</p>
+      </div>
+      <div class="hm-stats-grid">
+        <figure class="hm-map" id="hm-map-box">
+          <svg id="hm-map" viewBox="0 0 600 600" role="img" aria-label=""></svg>
+          <figcaption id="hm-map-cap"></figcaption>
+        </figure>
+        <section class="hm-stats-side" aria-live="polite">
+          <div class="hm-tabs" role="tablist">
+            <button type="button" role="tab" class="hm-tab" id="hm-tab-bd" aria-selected="true" aria-controls="hm-bd" data-i18n="home.stats.tab_breakdown">Breakdown</button>
+            <button type="button" role="tab" class="hm-tab" id="hm-tab-rank" aria-selected="false" aria-controls="hm-rank"></button>
+          </div>
+          <div id="hm-bd" role="tabpanel" aria-labelledby="hm-tab-bd">
+            <p class="hm-total"><b id="hm-total">—</b> <span id="hm-total-label"></span></p>
+            <p class="hm-stats-msg" id="hm-stats-msg" hidden></p>
+            <div class="hm-bd-grid">
+              <div><h3 data-i18n="home.stats.gender">Gender</h3><div id="hm-bd-gender"></div></div>
+              <div><h3 data-i18n="home.stats.age">Age</h3><div id="hm-bd-age"></div></div>
+              <div><h3 data-i18n="home.stats.elements">Elements</h3><div id="hm-bd-element"></div></div>
+              <div><h3 data-i18n="home.stats.signs">Zodiac signs</h3><div id="hm-bd-sign" class="hm-bd-signs"></div></div>
+            </div>
+          </div>
+          <div id="hm-rank" role="tabpanel" aria-labelledby="hm-tab-rank" hidden>
+            <ol class="hm-rank-list" id="hm-rank-list"></ol>
+            <p class="hm-fine" data-i18n="home.stats.rank_note">Places with no members yet are not listed.</p>
+          </div>
+        </section>
+      </div>
+      <footer class="hm-panel-foot">
+        <a href="/qmap" class="hm-link" data-i18n="home.stats.qmap">Open the Q-Map →</a>
+        <span data-i18n="home.stats.foot_note">Members only, counted live. Demo and removed accounts are left out.</span>
+      </footer>
+    </div>
+  </dialog>
+
   <dialog class="hm-dialog hm-new-dialog" id="hm-new" aria-labelledby="hm-new-title">
     <form method="dialog" class="hm-dialog-x-form"><button class="hm-dialog-x" value="close" data-i18n-attr="aria-label:home.dialog.close" aria-label="Close">×</button></form>
     <img class="hm-divider" src="{{ static_versioned('images/vedic/m4-divider.svg') }}" alt="" width="180" height="18" />
@@ -219,6 +274,7 @@
   {% with i18n_areas="common home" %}{% include "partials/_i18n.html" %}{% endwith %}
   <script src="{{ static_versioned('js/home_signin.js') }}"></script>
   <script src="{{ static_versioned('js/home_clock.js') }}"></script>
+  <script src="{{ static_versioned('js/home_stats.js') }}"></script>
   <script src="{{ static_versioned('js/home_newuser.js') }}"></script>
   <script src="{{ url_for('static', filename='js/logo_nav.js') }}"></script>
 </body>
