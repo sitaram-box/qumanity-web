@@ -533,3 +533,26 @@ body.qm-vedic .bd-empty { padding: 28px 12px; }
   body.qm-vedic #pv-identity-card .pv-mini > div + div { border-left: 0; padding-left: 0; }
   body.qm-vedic #pv-identity-card .pv-mini > div:nth-child(3) { padding-left: 16px; border-left: 1px solid var(--v-grey-light); }
 }
+
+/* ---------- Owner 26 Dec 07:35 IST: the top section ----------
+   Yellow header; the Q icon stays as it is, "umanity.in" in red and closer to the icon; the
+   member's name in red and the 12-digit Public ID in black; the round icons and their names red
+   (white circles with a red ring, so they still read as buttons on yellow). The almanac strip
+   under it stays on paper. */
+body.qm-vedic .qm-header { background: var(--qm-v2-yellow, #FFCC00); padding-bottom: 0; }
+body.qm-vedic .qm-header .qm-header-actions-bottom { background: var(--v-paper); }
+body.qm-vedic .qm-header .qm-v-lockup { gap: 2px; }
+body.qm-vedic .qm-header .qm-v-wordmark, body.qm-vedic .qm-header .qm-v-wordmark small { color: var(--qm-v2-hi-fg, #A52019); }
+body.qm-vedic .qm-header .qm-dash-brand-id { border-left-color: var(--qm-v2-hi-fg, #A52019); }
+body.qm-vedic .qm-header .qm-dash-brand-name { color: var(--qm-v2-hi-fg, #A52019); font-weight: 700; }
+body.qm-vedic .qm-header .qm-dash-brand-pid, body.qm-vedic .qm-header .qm-dash-brand-pid * { color: var(--v-ink); }
+body.qm-vedic .qm-header .dq-dot.dq-dot-icon,
+body.qm-vedic .qm-header .dq-lab > .dq-dot { border-color: var(--qm-v2-hi-fg, #A52019); color: var(--qm-v2-hi-fg, #A52019); background: var(--v-white); }
+body.qm-vedic .qm-header .dq-dot-icon svg { stroke: var(--qm-v2-hi-fg, #A52019); }
+body.qm-vedic .qm-header .dq-lab > small,
+body.qm-vedic .qm-header .dq-dot-lang .qm-lang-under { color: var(--qm-v2-hi-fg, #A52019); font-weight: 600; }
+/* Pressed or open on yellow: the circle fills red with a white symbol. */
+body.qm-vedic .qm-header .dq-dot-icon:hover,
+body.qm-vedic .qm-header .dq-dot-icon[aria-expanded="true"],
+body.qm-vedic .qm-header a.dq-lab:hover > .dq-dot { background: var(--qm-v2-hi-fg, #A52019); color: #FFFFFF; }
+body.qm-vedic .qm-header .dq-dot-icon:hover svg, body.qm-vedic .qm-header .dq-dot-icon[aria-expanded="true"] svg { stroke: #FFFFFF; }

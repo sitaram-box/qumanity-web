@@ -119,6 +119,9 @@ check("owner 26 Dec 07:10: no black boxes - the open tab and filled buttons are 
       and ".qm-panel-tab.is-active :is(.qm-lvl, .qm-lvl-name) { color: var(--qm-v2-hi-fg)" in css)
 check("UI/UX pass: red on yellow meets AA (4.9:1) and one read-first reminder per list",
       "--qm-v2-hi-fg: #A52019;" in css and '"bd-feed-hint"' in js and '"bd-card-vote-hint"' not in js)
+check("owner 26 Dec 07:35: newest post on top, yellow header with red name and wordmark",
+      "live.forEach(function (p) { feed.appendChild(" in js and "feed.scrollTop = 0;" in js
+      and ".qm-header { background: var(--qm-v2-yellow, #FFCC00)" in css and ".qm-header .qm-dash-brand-name { color: var(--qm-v2-hi-fg" in css)
 print("2. Who lives here and 3. Where members live")
 page = adult.get("/dashboard", follow_redirects=True).get_data(as_text=True)
 check("the side panel has the Who lives here card", 'id="qm-dp-stats-who"' in page and 'data-i18n="dash.v2.who_lives_here"' in page)

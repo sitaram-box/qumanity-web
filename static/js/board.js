@@ -702,13 +702,10 @@
           else feed.appendChild(el("p", "bd-empty", v.can_post ? T("board.nothing_voted_start", "Nothing is being voted on — start the conversation below.")
             : T("board.nothing_open_level", "Nothing is open for voting at this level.")));
         }
-        // Chat-style order (2026-12-01): v.posts arrives newest-first (board_core.py's own
-        // created_at DESC) -- reversed here so the OLDEST live post is at the top and the newest
-        // is at the bottom, then scrolled to that bottom below so the newest is what's actually on
-        // screen first, same as any chat thread. The frozen/elevated list below keeps its own
-        // best-score-first order; reversing by time wouldn't mean anything there.
-        live.slice().reverse().forEach(function (p) { feed.appendChild(p.post_kind === "council_update" ? bubble(p, v) : previewCard(p, v)); });
-        feed.scrollTop = feed.scrollHeight;
+        // Newest post on top (owner 26 Dec 2026; was chat order with the newest at the bottom,
+        // which left the top card half cut off). v.posts already arrives newest first.
+        live.forEach(function (p) { feed.appendChild(p.post_kind === "council_update" ? bubble(p, v) : previewCard(p, v)); });
+        feed.scrollTop = 0;
       } else {
         feed.appendChild(section(T("board.frozen_and_elevated", "❄️ Frozen & elevated posts"), T("board.best_scores_first", "best scores first · comments open")));
         if (!done.length) feed.appendChild(el("p", "bd-empty", T("board.no_closed_posts", "No closed posts yet.")));
