@@ -9,6 +9,13 @@
 `2550444`…`1b315e7`, shipped as app 1.0.7 (5–7 December 2026). Area 6 (Back Office) stays web-first
 by design, as planned. `QM_BOARD_STRICT_OPEN` is on by default (`3fcde2d`).
 
+**Superseded for new work, 26 December 2026: app 2.0.0 is a shell that shows the website's own
+pages** (owner: "Phone App should work exactly same as website. No differences please."). The app
+adds `QumanityApp/<version>` to the WebView user agent, plus ` QumanityTablet` on 8-11 inch tablets
+(`app_shell_core.py`). A phone stays signed in for 30 days without opening the app; a browser or a
+tablet keeps the browser-session cookie. Every website page and route reaches the app with no app
+change, so the per-area list below is history for the 1.0.x native app.
+
 This is the list of website API changes the phone app (`Qumanity_App`) needs to catch up with. Every
 route and response field below was checked against `app.py`, and the example responses were taken
 from a test server. The app's own code was not opened for this plan, so each item says what the

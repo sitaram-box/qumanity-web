@@ -71,6 +71,7 @@ import q_card_blank
 import q_card_core
 import reports_core
 import safety_core
+import app_shell_core
 import data_rights_core
 import duplicate_core
 import device_core
@@ -203,6 +204,8 @@ _BOOT_TIME = dt.datetime.now(dt.timezone.utc).isoformat()
 # silently shipping sessions signed with a key anyone can read in this file.
 _INSECURE_DEFAULT_SECRET = "dev-insecure-secret-change-me"
 app.secret_key = os.environ.get("QM_SECRET_KEY", _INSECURE_DEFAULT_SECRET)
+# Only the phone app's sessions are marked permanent (see _app_shell_stays_signed_in).
+app.permanent_session_lifetime = app_shell_core.session_lifetime()
 if os.environ.get("RAILWAY_ENVIRONMENT") and app.secret_key == _INSECURE_DEFAULT_SECRET:
     raise RuntimeError("QM_SECRET_KEY must be set to a real secret before deploying (Railway environment detected).")
 
@@ -352,6 +355,19 @@ def _set_request_language():
     g.lang_param = i18n_core.normalize(param) if user is None else None
     g.lang_signed_in = user is not None
     return None
+
+
+@app.after_request
+def _app_shell_stays_signed_in(response):
+    """Phone app 2.0.0 shows these pages in a WebView (app_shell_core). On a phone the sign-in
+    outlasts closing the app (30 days without opening it); a browser or a shared tablet keeps the
+    usual sign-out when it closes. Only touches a signed-in session, and only flips the flag when
+    it changes, so a signed-out visitor never gets a session cookie from this."""
+    if session.get("user_id") is not None:
+        want = app_shell_core.keep_signed_in(request.headers.get("User-Agent", ""))
+        if session.permanent != want:
+            session.permanent = want
+    return response
 
 
 @app.after_request
