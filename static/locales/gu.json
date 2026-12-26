@@ -4414,5 +4414,6 @@
   "dash.v2.who_lives_here": "Who lives here",
   "err.location.children_must_level_below": "children must be a level below",
   "board.switch_frozen": "Frozen posts",
-  "board.switch_live": "Live voting"
+  "board.switch_live": "Live voting",
+  "home.signin.remember_id": "Remember my ID on this device"
 }

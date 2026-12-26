@@ -3116,6 +3116,7 @@
   "home.signin.id_label": {"state": "machine", "en": "5e1eb04827"},
   "home.signin.pin_label": {"state": "machine", "en": "3fa8177306"},
   "home.signin.private_id_example": {"state": "machine", "en": "30c3122d85"},
+  "home.signin.remember_id": {"state": "machine", "en": "b77a7e7396"},
   "home.signin.show_pin": {"state": "machine", "en": "6ffbe763b7"},
   "home.stats.age": {"state": "machine", "en": "ff9f1ff321"},
   "home.stats.birth": {"state": "machine", "en": "f1756ba64c"},

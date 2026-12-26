@@ -11,7 +11,12 @@
  *     never says which half was wrong, same as the server;
  *   - the Q icon's pupils look towards the field being typed in and its eyes close while the PIN
  *     box has focus (not for prefers-reduced-motion).
- * The remembered Private ID (localStorage qm_last_private_id) is the same as before.
+ * The Private ID is remembered (localStorage qm_last_private_id) only when the member ticks
+ * "Remember my ID on this device" (off by default; shared tablets, owner 2026-12-26). The tick
+ * itself is kept in qm_remember_id. An ID saved by the old always-remember code, without that
+ * tick, is cleared on the first visit. The same tick also saves the member's name, Public ID and
+ * Account ID for Registration's "Referred by" list (qm_referrers.js); signing in without it
+ * removes them.
  *
  * "I'm a member: sign in first" in the Create-account dialog (home_newuser.js) sets
  * sessionStorage qm_after_signin = "assist": after a good sign-in the member goes to
@@ -48,6 +53,8 @@
   }
   var PIN_RE = /^(?=.*[A-Za-z0-9])[A-Za-z0-9!@#$%^&*()_+\-=\[\]{}|;:'",.<>/?]{5}$/;
   var REMEMBER_KEY = "qm_last_private_id";
+  var REMEMBER_OK_KEY = "qm_remember_id";
+  var rememberBox = document.getElementById("hm-remember");
   var AFTER_KEY = "qm_after_signin";
   var afterNote = document.getElementById("hm-after");
   var afterCancel = document.getElementById("hm-after-cancel");
@@ -175,7 +182,11 @@
 
   // ---- start ----
   var remembered = null;
-  try { remembered = localStorage.getItem(REMEMBER_KEY); } catch (e) { /* private browsing */ }
+  try {
+    if (localStorage.getItem(REMEMBER_OK_KEY) === "1") remembered = localStorage.getItem(REMEMBER_KEY);
+    else localStorage.removeItem(REMEMBER_KEY);
+  } catch (e) { /* private browsing */ }
+  if (rememberBox) rememberBox.checked = !!remembered;
   if (remembered && /^\d{9}$/.test(remembered)) {
     idField.value = remembered;
     body.classList.add("is-pin");
@@ -235,14 +246,27 @@
     fetch("/login", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ private_id: privateId, pin: pin.trim() }),
+      body: JSON.stringify({ private_id: privateId, pin: pin.trim(), referrer_card: true }),
     })
       .then(function (res) {
         return res.json().then(function (b) { return { ok: res.ok, status: res.status, body: b }; });
       })
       .then(function (result) {
         if (!result.ok) { var err = new Error(failMessage(result.status)); err.fromServer = true; err.status = result.status; throw err; }
-        try { localStorage.setItem(REMEMBER_KEY, privateId); } catch (e2) { /* storage off: sign-in still works */ }
+        try {
+          var card = result.body.referrer_card;
+          if (rememberBox && rememberBox.checked) {
+            localStorage.setItem(REMEMBER_KEY, privateId);
+            localStorage.setItem(REMEMBER_OK_KEY, "1");
+            // Also keep this member's name, Public ID and Account ID for Registration's
+            // "Referred by" list (static/js/qm_referrers.js). Never the Private ID or PIN.
+            if (card && window.QMReferrers) window.QMReferrers.save(card);
+          } else {
+            localStorage.removeItem(REMEMBER_KEY);
+            localStorage.removeItem(REMEMBER_OK_KEY);
+            if (card && window.QMReferrers) window.QMReferrers.remove(card.public_id);
+          }
+        } catch (e2) { /* storage off: sign-in still works */ }
         var next = result.body.redirect;
         if (afterAssist()) {
           try { sessionStorage.removeItem(AFTER_KEY); } catch (e3) { /* storage off */ }

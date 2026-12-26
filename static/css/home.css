@@ -143,6 +143,10 @@ body.hm :focus-visible { outline: 2px solid var(--h-ink); outline-offset: 3px; }
 .hm-pin-wrap { display: grid; grid-template-columns: auto auto; column-gap: 8px; align-items: end; justify-items: center; }
 .hm-pin-wrap .hm-field-pin { grid-column: 1; margin-left: 42px; }  /* keep the boxes centred under the ID despite the eye */
 .hm-pin-wrap .hm-submit { grid-column: 1 / -1; }
+.hm-pin-wrap .hm-remember { grid-column: 1 / -1; }
+.hm-remember { display: inline-flex; align-items: center; gap: 8px; min-height: 30px; font-size: 13.5px; color: var(--h-grey-dark); cursor: pointer; }
+.hm-remember input { width: 18px; height: 18px; margin: 0; accent-color: var(--h-ink, #111); }
+@media (max-height: 660px) { .hm-remember { min-height: 22px; font-size: 13px; } .hm-remember input { width: 16px; height: 16px; } }
 .hm-pin-eye { width: 34px; height: 34px; margin-bottom: 20px; place-items: center; padding: 0; cursor: pointer; border: 0; background: transparent; color: var(--h-grey-dark); }
 .hm-pin-eye svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
 .hm-pin-eye[aria-pressed="false"] .hm-eye-slash { display: none; }
@@ -585,3 +589,6 @@ body.hm.hm-typing.hm-typing-wide .hm-signin { grid-column: 2; grid-row: 1; }
   .hm-field.is-focus i.is-next::after { animation: none; }
   .hm-icon-btn { transition: none; }
 }
+
+/* Remember-my-ID tick box (shared tablets, 2026-12-26): win back its height on short landscape tablets. */
+@media (min-width: 601px) and (max-height: 660px) { .hm-remember { min-height: 20px; margin: -2px 0 -2px; } .hm-forgot { margin-top: 0; } .hm-new { margin-top: 6px; } body.hm.is-pin .hm-q, body.hm.is-error .hm-q { width: 100px; } }

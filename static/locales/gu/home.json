@@ -268,6 +268,7 @@
   "home.signin.id_label": "Your 9-digit Private ID",
   "home.signin.pin_label": "5-character PIN",
   "home.signin.private_id_example": "દા.ત. 583294017",
+  "home.signin.remember_id": "Remember my ID on this device",
   "home.signin.show_pin": "Show PIN",
   "home.stats.age": "Age",
   "home.stats.birth": "Birth place",

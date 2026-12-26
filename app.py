@@ -882,8 +882,15 @@ def login():
         conn.close()
         body, status_code = error
         return jsonify(body), status_code
-    conn.close()
     body = {"status": "success", "redirect": url_for("dashboard")}
+    # Homepage "Remember my ID on this device" (owner, 2026-12-26): the browser that has just
+    # proved the PIN gets this member's own name, Public ID and Account ID, so it can offer them
+    # in Registration's "Referred by" list. Never the Private ID or the PIN.
+    if data.get("referrer_card"):
+        card = conn.execute("SELECT name, public_id_12, account_id FROM users WHERE id = ?", (user["id"],)).fetchone()
+        if card and card["public_id_12"]:
+            body["referrer_card"] = {"name": card["name"], "public_id": card["public_id_12"], "account_id": card["account_id"] or ""}
+    conn.close()
     if data.get("client") == "app":
         body["token"] = _issue_app_token(user["id"], user["pin_hash"])
     return jsonify(body)

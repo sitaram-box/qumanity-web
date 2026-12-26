@@ -150,6 +150,11 @@
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="hm-eye-slash" d="M4 20L20 4"/></svg>
           </button>
           <button data-i18n="home.hm_login_form.sign_in" type="submit" class="hm-btn hm-btn-solid hm-submit">Sign in →</button>
+          {# Shared tablets (owner, 2026-12-26): the ID is kept only when the member ticks this; off by default. #}
+          <label class="hm-remember" for="hm-remember">
+            <input type="checkbox" id="hm-remember" />
+            <span data-i18n="home.signin.remember_id">Remember my ID on this device</span>
+          </label>
         </div>
       </form>
       <div class="hm-forgot">
@@ -304,6 +309,7 @@
   </dialog>
 
   {% with i18n_areas="common home" %}{% include "partials/_i18n.html" %}{% endwith %}
+  <script src="{{ static_versioned('js/qm_referrers.js') }}"></script>
   <script src="{{ static_versioned('js/home_signin.js') }}"></script>
   <script src="{{ static_versioned('js/home_clock.js') }}"></script>
   <script src="{{ static_versioned('js/home_stats.js') }}"></script>

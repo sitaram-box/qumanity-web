@@ -4414,5 +4414,6 @@
   "dash.v2.who_lives_here": "यहाँ कौन रहता है",
   "err.location.children_must_level_below": "children must be a level below",
   "board.switch_frozen": "बंद पोस्ट",
-  "board.switch_live": "चालू वोटिंग"
+  "board.switch_live": "चालू वोटिंग",
+  "home.signin.remember_id": "इस डिवाइस पर मेरी ID याद रखें"
 }
