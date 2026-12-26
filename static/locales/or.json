@@ -4484,6 +4484,9 @@
   "dash.kundali.chart_aria_lagna": "12 ଭାବରେ ଆପଣଙ୍କ ଜନ୍ମ କୁଣ୍ଡଳୀ, ଭାବ 1 ଆପଣଙ୍କ ଉଦୟ ରାଶି",
   "dash.kundali.chart_aria_surya": "12 ଭାବରେ ଆପଣଙ୍କ ଜନ୍ମ କୁଣ୍ଡଳୀ, ଭାବ 1 ଆପଣଙ୍କ ସୂର୍ଯ୍ୟଙ୍କ ରାଶି",
   "dash.kundali.lagna_needs_time": "ଜନ୍ମ ସମୟ ଦରକାର",
-  "dash.kundali.no_birth_time": "ଆପଣଙ୍କ ଜନ୍ମ ସମୟ ଲେଖା ନାହିଁ, ତେଣୁ ଉଦୟ ରାଶି (ଲଗ୍ନ) ଜଣା ନାହିଁ ଏବଂ ଲଗ୍ନ କୁଣ୍ଡଳୀ ଦେଖାଯାଇନାହିଁ। ଚନ୍ଦ୍ରଙ୍କ ଅଂଶ, ନକ୍ଷତ୍ର ଓ ପାଦ ଆନୁମାନିକ (≈), ଦଶାର ତାରିଖ ମଧ୍ୟ। ପ୍ରୋଫାଇଲ ସମ୍ପାଦନା ରୁ ଜନ୍ମ ସମୟ ଯୋଡ଼ିପାରିବେ।",
-  "err.brand.brand_mantra_needs_uharfbuzz": "The brand mantra needs the uharfbuzz package to print correctly"
+  "dash.kundali.no_birth_time": "ଆପଣଙ୍କ ଜନ୍ମ ସମୟ ଲେଖା ନାହିଁ, ତେଣୁ ଆପଣଙ୍କ ଲଗ୍ନ (ଉଦୟ ରାଶି) ବାକି ଅଛି ଏବଂ ଲଗ୍ନ କୁଣ୍ଡଳୀ ଦେଖାଯାଇନାହିଁ। ଚନ୍ଦ୍ରଙ୍କ ଅଂଶ, ନକ୍ଷତ୍ର ଓ ପାଦ ଆନୁମାନିକ (≈), ଦଶାର ତାରିଖ ମଧ୍ୟ।",
+  "err.brand.brand_mantra_needs_uharfbuzz": "The brand mantra needs the uharfbuzz package to print correctly",
+  "dash.kundali.add_birth_time": "ଜନ୍ମ ସମୟ ଯୋଡ଼ନ୍ତୁ",
+  "dash.kundali.basis_lagna_pending": "ଲଗ୍ନ: ଜନ୍ମ ସମୟ ଯୋଡ଼ନ୍ତୁ",
+  "dash.kundali.lagna_pending_row": "ବାକି: ଆପଣଙ୍କ ଲଗ୍ନ ଦେଖିବା ପାଇଁ ଜନ୍ମ ସମୟ ଯୋଡ଼ନ୍ତୁ"
 }

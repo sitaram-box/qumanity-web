@@ -4484,6 +4484,9 @@
   "dash.kundali.chart_aria_lagna": "12 گھروں میں آپ کا زائچہ، گھر 1 آپ کا طالع برج ہے",
   "dash.kundali.chart_aria_surya": "12 گھروں میں آپ کا زائچہ، گھر 1 آپ کے سورج کا برج ہے",
   "dash.kundali.lagna_needs_time": "پیدائش کا وقت درکار ہے",
-  "dash.kundali.no_birth_time": "آپ کی پیدائش کا وقت درج نہیں، اس لیے طالع برج (لگن) معلوم نہیں اور لگن زائچہ نہیں دکھایا گیا۔ چاند کے درجے، نکشتر اور پد اندازاً (≈) ہیں، اور دشا کی تاریخیں بھی۔ آپ پروفائل میں ترمیم سے پیدائش کا وقت شامل کر سکتے ہیں۔",
-  "err.brand.brand_mantra_needs_uharfbuzz": "The brand mantra needs the uharfbuzz package to print correctly"
+  "dash.kundali.no_birth_time": "آپ کی پیدائش کا وقت درج نہیں، اس لیے آپ کا لگن (طالع برج) باقی ہے اور لگن زائچہ نہیں دکھایا گیا۔ چاند کے درجے، نکشتر اور پد اندازاً (≈) ہیں، اور دشا کی تاریخیں بھی۔",
+  "err.brand.brand_mantra_needs_uharfbuzz": "The brand mantra needs the uharfbuzz package to print correctly",
+  "dash.kundali.add_birth_time": "پیدائش کا وقت شامل کریں",
+  "dash.kundali.basis_lagna_pending": "لگن: پیدائش کا وقت شامل کریں",
+  "dash.kundali.lagna_pending_row": "باقی: اپنا لگن دیکھنے کے لیے پیدائش کا وقت شامل کریں"
 }

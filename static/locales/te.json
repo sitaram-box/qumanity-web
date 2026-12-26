@@ -4484,6 +4484,9 @@
   "dash.kundali.chart_aria_lagna": "12 భావాల్లో మీ జన్మ కుండలి, భావం 1 మీ ఉదయ రాశి",
   "dash.kundali.chart_aria_surya": "12 భావాల్లో మీ జన్మ కుండలి, భావం 1 మీ సూర్యుని రాశి",
   "dash.kundali.lagna_needs_time": "జన్మ సమయం కావాలి",
-  "dash.kundali.no_birth_time": "మీ జన్మ సమయం నమోదు కాలేదు, కాబట్టి ఉదయ రాశి (లగ్నం) తెలియదు, లగ్న చక్రం చూపబడదు. చంద్రుని అంశాలు, నక్షత్రం, పాదం సుమారుగా (≈) ఉన్నాయి, దశ తేదీలు కూడా. ప్రొఫైల్ సవరించండి ద్వారా జన్మ సమయం జోడించవచ్చు.",
-  "err.brand.brand_mantra_needs_uharfbuzz": "The brand mantra needs the uharfbuzz package to print correctly"
+  "dash.kundali.no_birth_time": "మీ జన్మ సమయం నమోదు కాలేదు, కాబట్టి మీ లగ్నం (ఉదయ రాశి) పెండింగ్‌లో ఉంది, లగ్న చక్రం చూపబడదు. చంద్రుని అంశాలు, నక్షత్రం, పాదం సుమారుగా (≈) ఉన్నాయి, దశ తేదీలు కూడా.",
+  "err.brand.brand_mantra_needs_uharfbuzz": "The brand mantra needs the uharfbuzz package to print correctly",
+  "dash.kundali.add_birth_time": "జన్మ సమయం జోడించండి",
+  "dash.kundali.basis_lagna_pending": "లగ్నం: జన్మ సమయం జోడించండి",
+  "dash.kundali.lagna_pending_row": "పెండింగ్: మీ లగ్నం చూడటానికి జన్మ సమయం జోడించండి"
 }

@@ -4484,6 +4484,9 @@
   "dash.kundali.chart_aria_lagna": "12 भावों में आपकी जन्म कुंडली, भाव 1 आपकी उदय राशि है",
   "dash.kundali.chart_aria_surya": "12 भावों में आपकी जन्म कुंडली, भाव 1 आपके सूर्य की राशि है",
   "dash.kundali.lagna_needs_time": "जन्म का समय चाहिए",
-  "dash.kundali.no_birth_time": "आपके जन्म का समय दर्ज नहीं है, इसलिए आपकी उदय राशि (लग्न) पता नहीं है और लग्न कुंडली नहीं दिखाई गई है। चंद्रमा के अंश, नक्षत्र और पद अनुमानित (≈) हैं, और दशा की तारीखें भी। आप प्रोफ़ाइल संपादित करें से जन्म का समय जोड़ सकते हैं।",
-  "err.brand.brand_mantra_needs_uharfbuzz": "The brand mantra needs the uharfbuzz package to print correctly"
+  "dash.kundali.no_birth_time": "आपके जन्म का समय दर्ज नहीं है, इसलिए आपका लग्न (उदय राशि) बाकी है और लग्न कुंडली नहीं दिखाई गई है। चंद्रमा के अंश, नक्षत्र और पद अनुमानित (≈) हैं, और दशा की तारीखें भी।",
+  "err.brand.brand_mantra_needs_uharfbuzz": "The brand mantra needs the uharfbuzz package to print correctly",
+  "dash.kundali.add_birth_time": "जन्म का समय जोड़ें",
+  "dash.kundali.basis_lagna_pending": "लग्न: जन्म समय जोड़ें",
+  "dash.kundali.lagna_pending_row": "बाकी: अपना लग्न देखने के लिए जन्म का समय जोड़ें"
 }

@@ -464,9 +464,14 @@
       var missing = bases.indexOf(b.getAttribute("data-basis")) < 0;
       var locked = missing && noTime && b.getAttribute("data-basis") === "lagna";
       b.hidden = missing && !locked;
-      b.disabled = locked;
-      if (locked) b.title = T("dash.kundali.lagna_needs_time", "Needs your birth time");
-      else b.removeAttribute("title");
+      b.classList.toggle("is-pending", locked);
+      if (locked) {
+        b.textContent = T("dash.kundali.basis_lagna_pending", "Lagna: add birth time");
+        b.title = T("dash.kundali.lagna_needs_time", "Needs your birth time");
+      } else if (b.getAttribute("data-basis") === "lagna") {
+        b.textContent = T("dash.kundali.basis_lagna", "Lagna (rising sign)");
+        b.removeAttribute("title");
+      }
       b.classList.toggle("is-active", on);
       b.setAttribute("aria-checked", on ? "true" : "false");
       b.tabIndex = on ? 0 : -1;
@@ -475,7 +480,8 @@
       box.__wired = true;
       box.addEventListener("click", function (e) {
         var b = e.target.closest("[data-basis]");
-        if (!b || b.disabled || b.getAttribute("data-basis") === kBasis) return;
+        if (b && b.classList.contains("is-pending")) { addBirthTime(); return; }
+        if (!b || b.getAttribute("data-basis") === kBasis) return;
         kBasis = b.getAttribute("data-basis");
         buildKundali();
         var now = box.querySelector('[data-basis="' + kBasis + '"]'); if (now) now.focus();
@@ -483,13 +489,26 @@
       // Arrow keys move along the switch, as in any radio group.
       box.addEventListener("keydown", function (e) {
         if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
-        var items = Array.prototype.filter.call(box.querySelectorAll("[data-basis]"), function (x) { return !x.hidden && !x.disabled; });
+        var items = Array.prototype.filter.call(box.querySelectorAll("[data-basis]"), function (x) { return !x.hidden && !x.classList.contains("is-pending"); });
         var i = items.findIndex(function (x) { return x.getAttribute("data-basis") === kBasis; });
         var next = items[(i + (e.key === "ArrowRight" ? 1 : items.length - 1)) % items.length];
         if (next) { e.preventDefault(); next.click(); }
       });
     }
   }
+  // Owner 2026-12-26: a member without a birth time sees the Lagna as pending, with a button that
+  // goes straight to adding it. The "Birth date and time" form and its saving rules belong to
+  // thread "Limit birth date and time changes" (window.QM_openBirthDetails / #birth-details-btn);
+  // until it is there, Edit Profile opens. Once the time is saved, "qm-birth-time-saved" reloads
+  // the page so the server's Lagna chart appears.
+  function addBirthTime() {
+    if (kModal) closeModal(kModal);
+    if (typeof window.QM_openBirthDetails === "function") window.QM_openBirthDetails();
+    else if ($("birth-details-btn")) $("birth-details-btn").click();
+    else if ($("edit-profile-btn")) $("edit-profile-btn").click();
+    document.dispatchEvent(new CustomEvent("qm-add-birth-time"));
+  }
+  document.addEventListener("qm-birth-time-saved", function () { window.location.reload(); });
   function buildKundali() {
     var k = window.QM_KUNDALI;
     if (!kBasis || !(k.charts && k.charts[kBasis])) kBasis = k.basis || "chandra";
@@ -498,7 +517,9 @@
     var note = $("kd-basis-note");
     if (note) {
       note.hidden = k.birth_time_known !== false;
-      note.textContent = T("dash.kundali.no_birth_time", "Your birth time is not recorded, so your rising sign (Lagna) is not known and the Lagna chart is not shown. The Moon's degree, nakshatra and pada are approximate (≈), and so are the Dasha dates. You can add your birth time with Edit Profile.");
+      var nb = $("kd-add-birth-time");
+      if (nb && !nb.__wired) { nb.__wired = true; nb.addEventListener("click", addBirthTime); }
+      $("kd-basis-text").textContent = T("dash.kundali.no_birth_time", "Your birth time is not recorded, so your Lagna (rising sign) is pending and the Lagna chart is not shown. The Moon's degree, nakshatra and pada are approximate (≈), and so are the Dasha dates.");
     }
     // The coloured chart drawn here (qm_kundali_chart.js) from the houses the server worked out;
     // the server's own SVG stays as the fallback.
@@ -531,6 +552,16 @@
 
     var tb = $("kundali-rows");
     tb.innerHTML = "";
+    if (k.birth_time_known === false) {
+      // Where the Lagna row would be: pending, with the same button.
+      var pr = document.createElement("tr"); pr.className = "kd-row-pending";
+      var c0 = document.createElement("td"); c0.textContent = planetLabel("Ascendant");
+      var c1 = document.createElement("td"); c1.colSpan = 6;
+      var pb = document.createElement("button"); pb.type = "button"; pb.className = "kd-pending-link";
+      pb.textContent = T("dash.kundali.lagna_pending_row", "Pending: add your birth time to see your Lagna");
+      pb.addEventListener("click", addBirthTime);
+      c1.appendChild(pb); pr.appendChild(c0); pr.appendChild(c1); tb.appendChild(pr);
+    }
     v.table.forEach(function (r) {
       var tr_ = document.createElement("tr");
       if (r.point === "Ascendant") tr_.className = "is-asc";

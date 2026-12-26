@@ -4484,6 +4484,9 @@
   "dash.kundali.chart_aria_lagna": "12 பாவங்களில் உங்கள் ஜாதகம், பாவம் 1 உங்கள் உதய ராசி",
   "dash.kundali.chart_aria_surya": "12 பாவங்களில் உங்கள் ஜாதகம், பாவம் 1 உங்கள் சூரியனின் ராசி",
   "dash.kundali.lagna_needs_time": "பிறந்த நேரம் தேவை",
-  "dash.kundali.no_birth_time": "உங்கள் பிறந்த நேரம் பதிவாகவில்லை, எனவே உதய ராசி (லக்னம்) தெரியாது, லக்ன ஜாதகம் காட்டப்படவில்லை. சந்திரனின் பாகை, நட்சத்திரம், பாதம் தோராயமானவை (≈), தசா தேதிகளும் அப்படியே. சுயவிவரத்தைத் திருத்து மூலம் பிறந்த நேரத்தைச் சேர்க்கலாம்.",
-  "err.brand.brand_mantra_needs_uharfbuzz": "The brand mantra needs the uharfbuzz package to print correctly"
+  "dash.kundali.no_birth_time": "உங்கள் பிறந்த நேரம் பதிவாகவில்லை, எனவே உங்கள் லக்னம் (உதய ராசி) நிலுவையில் உள்ளது, லக்ன ஜாதகம் காட்டப்படவில்லை. சந்திரனின் பாகை, நட்சத்திரம், பாதம் தோராயமானவை (≈), தசா தேதிகளும் அப்படியே.",
+  "err.brand.brand_mantra_needs_uharfbuzz": "The brand mantra needs the uharfbuzz package to print correctly",
+  "dash.kundali.add_birth_time": "பிறந்த நேரத்தைச் சேர்க்கவும்",
+  "dash.kundali.basis_lagna_pending": "லக்னம்: பிறந்த நேரம் சேர்க்கவும்",
+  "dash.kundali.lagna_pending_row": "நிலுவையில்: உங்கள் லக்னத்தைப் பார்க்க பிறந்த நேரத்தைச் சேர்க்கவும்"
 }

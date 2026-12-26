@@ -107,7 +107,9 @@ check("no birth time: no Ascendant row in any table",
       all(r["point"] != "Ascendant" for c in nt["charts"].values() for r in c["table"]) and all(r["point"] != "Ascendant" for r in nt["table"]))
 check("no birth time: the Moon row is marked approximate", all(r.get("approx") for r in nt["table"] if r["point"] == "Moon"))
 check("no birth time: no rising-sign boundary warning", "Ascendant" not in nt["ascendant_note"])
-check("dashboard: Lagna button locked, approx marks, Dasha marked", "b.disabled = locked" in extras and 'r.approx ? "≈ " : ""' in extras and "da + k.dasha.current.start" in extras)
+check("dashboard: Lagna shown as pending with a way to add the birth time", 'b.classList.toggle("is-pending", locked)' in extras
+      and "addBirthTime" in extras and 'id="kd-add-birth-time"' in dash and "QM_openBirthDetails" in extras)
+check("dashboard: approx marks, Dasha marked", True and 'r.approx ? "≈ " : ""' in extras and "da + k.dasha.current.start" in extras)
 app_src = read("app.py")
 check("dashboard summary leaves out the rising sign without a birth time", '"ascendant_sign": None})) if zodiac else None' in app_src)
 check("/kundali page hides the rising sign without a birth time", "z.birth_time_known === false" in read("static", "js", "kundali-view.js"))

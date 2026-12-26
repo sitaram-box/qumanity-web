@@ -4484,6 +4484,9 @@
   "dash.kundali.chart_aria_lagna": "12টি ভাবে আপনার জন্মকুণ্ডলী, ভাব 1 আপনার উদিত রাশি",
   "dash.kundali.chart_aria_surya": "12টি ভাবে আপনার জন্মকুণ্ডলী, ভাব 1 আপনার সূর্যের রাশি",
   "dash.kundali.lagna_needs_time": "জন্মের সময় দরকার",
-  "dash.kundali.no_birth_time": "আপনার জন্মের সময় লেখা নেই, তাই উদিত রাশি (লগ্ন) জানা নেই এবং লগ্ন কুণ্ডলী দেখানো হয়নি। চাঁদের অংশ, নক্ষত্র ও পদ আনুমানিক (≈), দশার তারিখগুলোও। প্রোফাইল সম্পাদনা থেকে জন্মের সময় যোগ করতে পারেন।",
-  "err.brand.brand_mantra_needs_uharfbuzz": "The brand mantra needs the uharfbuzz package to print correctly"
+  "dash.kundali.no_birth_time": "আপনার জন্মের সময় লেখা নেই, তাই আপনার লগ্ন (উদিত রাশি) বাকি এবং লগ্ন কুণ্ডলী দেখানো হয়নি। চাঁদের অংশ, নক্ষত্র ও পদ আনুমানিক (≈), দশার তারিখগুলোও।",
+  "err.brand.brand_mantra_needs_uharfbuzz": "The brand mantra needs the uharfbuzz package to print correctly",
+  "dash.kundali.add_birth_time": "জন্মের সময় যোগ করুন",
+  "dash.kundali.basis_lagna_pending": "লগ্ন: জন্মের সময় যোগ করুন",
+  "dash.kundali.lagna_pending_row": "বাকি: আপনার লগ্ন দেখতে জন্মের সময় যোগ করুন"
 }
