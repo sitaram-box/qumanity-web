@@ -750,3 +750,40 @@
 .qm-gps-hint { font-size: 0.8rem; opacity: 0.8; margin: 4px 0 10px; }
 #gps-status-text:empty { display: none; }
 
+/* Homepage helper hook (UI/UX Phase 1, 2026-12-26): /register?helper=1 marks "Referred by". */
+.qm-f.qm-f-helper { outline: 2px solid currentColor; outline-offset: 6px; }
+.qm-f-helper-note { margin: 0 0 8px; font-size: 0.9rem; font-weight: 600; line-height: 1.45; }
+/* Members saved on this device for Referred by (2026-12-26). Ink only. */
+.qm-ref-saved { margin: 4px 0 10px; }
+.qm-ref-saved-title { margin: 0 0 6px; font-size: 0.85rem; }
+.qm-ref-saved ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.qm-ref-saved li { display: flex; align-items: stretch; gap: 6px; }
+.qm-ref-pick { flex: 1 1 auto; min-width: 0; min-height: 48px; display: grid; grid-template-columns: 1fr auto; column-gap: 10px; align-items: center;
+  padding: 8px 12px; text-align: left; font: inherit; color: inherit; background: transparent; border: 1px solid currentColor; border-radius: 0; cursor: pointer; }
+.qm-ref-pick[aria-pressed="true"] { box-shadow: inset 0 0 0 2px currentColor; }
+.qm-ref-pick[aria-pressed="true"] .qm-ref-name::before { content: "✓ "; }
+.qm-ref-name { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.qm-ref-pid { font-family: "Noto Sans Mono", ui-monospace, monospace; font-size: 0.9rem; white-space: nowrap; }
+.qm-ref-acc { grid-column: 1 / -1; font-family: "Noto Sans Mono", ui-monospace, monospace; font-size: 0.78rem; opacity: 0.75; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.qm-ref-x { flex: 0 0 44px; min-height: 48px; font-size: 1.3rem; line-height: 1; color: inherit; background: transparent; border: 1px solid currentColor; border-radius: 0; cursor: pointer; }
+
+@media (max-width: 480px) { .qm-ref-pick { grid-template-columns: 1fr; } .qm-ref-name { white-space: normal; } }
+
+/* Hand-over screen after a helper creates an account (2026-12-26). Ink only, square corners. */
+.qm-handover { max-width: 560px; margin: 0 auto; padding: 24px 16px 32px; text-align: center; }
+.qm-handover[hidden] { display: none; }
+.qm-ho-q { width: 84px; height: auto; display: block; margin: 0 auto 8px; }
+.qm-handover h2 { margin: 0 0 4px; font-size: 1.9rem; font-weight: 500; }
+.qm-ho-place { margin: 0 0 18px; }
+.qm-ho-label { margin: 0 0 6px; font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; }
+.qm-ho-code { margin: 0; padding: 16px 8px; border: 1px solid currentColor; font-family: "Noto Sans Mono", ui-monospace, monospace;
+  font-size: clamp(2rem, 9vw, 2.6rem); letter-spacing: 0.08em; user-select: all; }
+.qm-ho-note { margin: 8px 0 18px; font-size: 0.9rem; }
+.qm-ho-ids { margin: 0 0 22px; padding: 8px 16px; border: 3px double currentColor; text-align: left; }
+.qm-ho-ids div { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px dotted; }
+.qm-ho-ids div:last-child { border-bottom: 0; }
+.qm-ho-ids div[hidden] { display: none; }
+.qm-ho-ids dt { margin: 0; }
+.qm-ho-ids dd { margin: 0; font-family: "Noto Sans Mono", ui-monospace, monospace; text-align: right; overflow-wrap: anywhere; }
+.qm-ho-done { width: 100%; min-height: 52px; }
+body.qm-ho-open #qs-root { display: none; }

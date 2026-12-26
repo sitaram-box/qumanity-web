@@ -87,6 +87,7 @@
 
     if (stepName === "places") enterPlacesStep();
     if (stepName === "review") renderReview();
+    if (stepName === "signin") { showHelperHook(); renderSavedReferrers(); }
     saveDraft();
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
@@ -320,7 +321,7 @@
     document.getElementById("field-tob-unknown").dispatchEvent(new Event("change"));
   }
   window.addEventListener("pageshow", function (e) {
-    if (e.persisted && state.currentStep === "private") clearForms();
+    if (e.persisted && state.currentStep === "private") { clearForms(); applyRefParam(); }
   });
   function restoreAbout(d) {
     draftFields.forEach(function (id) { if (d[id]) document.getElementById(id).value = d[id]; });
@@ -1215,7 +1216,6 @@
     setText("rv-religion", rel.value ? t("reg_path_is", "Spiritual path: {p}").replace("{p}", rel.options[rel.selectedIndex].textContent.trim())
       : t("reg_path_none", "Spiritual path not answered"));
 
-    $id("review-result").hidden = true;
     $id("review-submit-actions").hidden = false;
     Array.prototype.forEach.call(document.querySelectorAll("#review-cards [data-edit]"), function (btn) { btn.hidden = false; });
     $id("review-error").hidden = true;
@@ -1315,13 +1315,10 @@
         if (window.QMGpsConsent && !result.body.assisted) {
           window.QMGpsConsent.submitAfterRegistration({ village: state.presentPublic.village && state.presentPublic.village.id });
         }
-        if (result.body.assisted) {
-          $id("review-private-id").textContent = result.body.private_code.replace(/(\d{3})(\d{3})(\d{3})/, "$1 $2 $3");
-          $id("review-account-id").textContent = result.body.account_id;
-          $id("review-submit-actions").hidden = true;
-          $id("review-result").hidden = false;
-          // The account exists now: its details can no longer be edited from here.
-          Array.prototype.forEach.call(document.querySelectorAll("#review-cards [data-edit]"), function (btn) { btn.hidden = true; });
+        // A helper (signed in with ?assist=1, or "Someone else's" from the homepage) gets the
+        // hand-over screen; someone registering their own account goes on to their Dashboard.
+        if (result.body.assisted || helperMode) {
+          showHandover(result.body);
           return;
         }
         // A new member goes straight to their Dashboard: the welcome, their Private ID ("Keep
@@ -1356,15 +1353,66 @@
     submitRegistration(true);
   });
 
-  $id("review-copy-private-btn").addEventListener("click", function () {
-    if (state.registeredResult) copyToClipboard(state.registeredResult.private_code);
-  });
-  $id("review-copy-account-btn").addEventListener("click", function () {
-    if (state.registeredResult) copyToClipboard(state.registeredResult.account_id);
-  });
-  $id("review-go-dashboard-btn").addEventListener("click", function () {
+  // ---- Hand-over screen (owner, 2026-12-26) ----
+  // Shows the new member's Private ID once, then "Done · register the next person": the code is
+  // wiped from the page, the draft is cleared, a signed-out helper's browser is signed out of the
+  // new member's account (registration signed it in), and a fresh form opens with the same
+  // referrer already chosen (?ref=, still easy to change). A signed-in helper stays signed in.
+  var handoverRef = "";
+  var handoverSignOut = null;
+  function showHandover(body) {
+    // Registration signed this browser in as the new member. A signed-out helper's tablet is
+    // signed out again at once, so the new account is never left open if the screen is abandoned.
+    if (!hasHelper) {
+      handoverSignOut = fetch("/logout", { credentials: "same-origin" }).catch(function () {});
+    }
+    var form = state.form || {};
+    var refDigits = hasHelper ? "" : String(form.referredByPublicId || "").replace(/\D/g, "");
+    handoverRef = /^\d{12}$/.test(refDigits) ? refDigits : "";
+    $id("ho-name").textContent = firstNameEl.value.trim() || String(form.name || "").trim().split(" ")[0] || "";
+    var village = state.presentPublic && state.presentPublic.village;
+    $id("ho-place").textContent = village && village.name ? village.name : "";
+    $id("ho-code").textContent = String(body.private_code || "").replace(/(\d{3})(\d{3})(\d{3})/, "$1 $2 $3");
+    $id("ho-public").textContent = body.public_id ? groupDigits(body.public_id) : "";
+    $id("ho-account").textContent = body.account_id || "";
+    var refRow = $id("ho-ref-row");
+    if (body.referred && (hasHelper || handoverRef)) {
+      var who = "";
+      if (handoverRef && window.QMReferrers) {
+        window.QMReferrers.list().forEach(function (c) { if (c.public_id === handoverRef) who = c.name; });
+      }
+      $id("ho-ref").textContent = hasHelper
+        ? t("reg_ho_ref_you", "+1 Qoin to you")
+        : t("reg_ho_ref_to", "+1 Qoin to {who}").replace("{who}", who || groupDigits(handoverRef));
+      refRow.hidden = false;
+    } else {
+      refRow.hidden = true;
+    }
     try { sessionStorage.removeItem(DRAFT_KEY); } catch (e) {}
-    window.location.href = "/register?assist=1";
+    draftPaused = true;   // nothing about this person is saved again
+    Object.keys(screens).forEach(function (name) { screens[name].classList.remove("is-active"); });
+    ["qm-steps"].forEach(function (id) { var el = $id(id); if (el) el.hidden = true; });
+    Array.prototype.forEach.call(document.querySelectorAll(".qm-stepper-compact, .qm-assist-bar"), function (el) { el.hidden = true; });
+    $id("reg-handover").hidden = false;
+    // The Support chat bubble is hidden here so it never sits over the Done button on a phone.
+    document.body.classList.add("qm-ho-open");
+    window.scrollTo({ top: 0 });
+    $id("ho-done").focus({ preventScroll: true });
+  }
+  function wipeHandoverCode() { var c = $id("ho-code"); if (c) c.textContent = ""; }
+  // Leaving the page by any way (Back, a link, closing the tab) also hides the code.
+  window.addEventListener("pagehide", wipeHandoverCode);
+  $id("ho-done").addEventListener("click", function () {
+    var btn = this;
+    btn.disabled = true;
+    wipeHandoverCode();
+    try { sessionStorage.removeItem(DRAFT_KEY); sessionStorage.removeItem("qm_welcome_code"); } catch (e) {}
+    if (hasHelper) { window.location.replace("/register?assist=1"); return; }
+    var next = "/register?helper=1" + (handoverRef ? "&ref=" + handoverRef : "");
+    // Make sure the sign-out started with the hand-over has finished (or try once more).
+    (handoverSignOut || fetch("/logout", { credentials: "same-origin" }))
+      .catch(function () { /* the next page still opens; /register works signed out */ })
+      .then(function () { window.location.replace(next); });
   });
 
   // There is no referral code to type any more -- "is there a referrer" is simply "is this an
@@ -1389,6 +1437,122 @@
     var stepper = document.getElementById("qm-steps");
     if (stepper) stepper.parentNode.insertBefore(banner, stepper.nextSibling);
   }
+
+  // ---- Homepage helper hook (UI/UX Phase 1, owner decision 9, 2026-12-26) ----
+  // /register?helper=1 comes from the homepage's "Someone else's" choice: a member helping a
+  // family member, neighbour or friend to join without signing in first. Their reward depends on
+  // typing their own Public ID in "Referred by", so that box is marked and explained when the
+  // Sign-in screen opens. /register?ref=<12 digits> fills the box (an empty box only, never over
+  // something already typed). Neither applies to ?assist=1, which records the helper by itself.
+  var hookParams = new URLSearchParams(location.search);
+  var helperMode = !hasHelper && hookParams.get("helper") === "1";
+  var refParam = hookParams.get("ref") || "";
+  function applyRefParam() {
+    var input = document.getElementById("field-referred-by");
+    if (hasHelper || !input || !/^\d{12}$/.test(refParam) || input.value.trim()) return;
+    input.value = refParam;
+    saveDraft();
+  }
+  function showHelperHook() {
+    var wrap = document.getElementById("field-referred-by-wrap");
+    if (!helperMode || !wrap || wrap.hidden) return;
+    wrap.classList.add("qm-f-helper");
+    var note = document.getElementById("field-referred-by-helper");
+    if (!note) {
+      note = document.createElement("p");
+      note.id = "field-referred-by-helper";
+      note.className = "qm-f-helper-note";
+      wrap.insertBefore(note, wrap.firstChild);
+    }
+    updateHelperNote();
+  }
+  // The note's wording follows what is on screen: tap a saved name, or type the Public ID.
+  function updateHelperNote() {
+    var note = document.getElementById("field-referred-by-helper");
+    if (!note) return;
+    var saved = window.QMReferrers && window.QMReferrers.list().length;
+    if (saved) {
+      note.setAttribute("data-i18n", "reg_helper_note_saved");
+      note.textContent = t("reg_helper_note_saved", "Helping someone join? Tap your own name below, or type your own 12-digit Public ID, to get your referral Qoin.");
+    } else {
+      note.setAttribute("data-i18n", "reg_helper_note");
+      note.textContent = t("reg_helper_note", "Helping someone join? Type your own 12-digit Public ID here (it is on your Q-Card) to get your referral Qoin.");
+    }
+  }
+
+  // ---- Members saved on this device (owner, 2026-12-26) ----
+  // People who ticked "Remember my ID on this device" when signing in on the homepage are kept by
+  // static/js/qm_referrers.js (name, Public ID, Account ID -- never a Private ID or PIN). Listed
+  // here so a helper registering people back to back taps their own name instead of typing their
+  // Public ID every time. Typing still works; each card can be removed from this device. The server
+  // checks the Public ID as it always has. Not shown for ?assist=1 (the box itself is hidden there).
+  function groupDigits(pid) { return String(pid).replace(/(\d{4})(\d{4})(\d{4})/, "$1 $2 $3"); }
+  function renderSavedReferrers() {
+    var wrap = document.getElementById("field-referred-by-wrap");
+    var input = document.getElementById("field-referred-by");
+    var box = document.getElementById("field-referred-by-saved");
+    var cards = window.QMReferrers ? window.QMReferrers.list() : [];
+    if (!wrap || !input || wrap.hidden || hasHelper || !cards.length) { if (box) box.remove(); updateHelperNote(); return; }
+    if (!box) {
+      box = document.createElement("div");
+      box.id = "field-referred-by-saved";
+      box.className = "qm-ref-saved";
+      var fieldBox = wrap.querySelector(".qm-f-box");
+      wrap.insertBefore(box, fieldBox || null);
+    }
+    box.textContent = "";
+    var title = document.createElement("p");
+    title.className = "qm-ref-saved-title";
+    title.setAttribute("data-i18n", "reg_ref_saved_title");
+    title.textContent = t("reg_ref_saved_title", "Saved on this device: tap your own name");
+    box.appendChild(title);
+    var ul = document.createElement("ul");
+    var current = input.value.replace(/\D/g, "");
+    cards.forEach(function (c) {
+      var li = document.createElement("li");
+      var pick = document.createElement("button");
+      pick.type = "button";
+      pick.className = "qm-ref-pick";
+      pick.setAttribute("aria-pressed", c.public_id === current ? "true" : "false");
+      var nm = document.createElement("span"); nm.className = "qm-ref-name"; nm.textContent = c.name || groupDigits(c.public_id);
+      var pid = document.createElement("span"); pid.className = "qm-ref-pid"; pid.textContent = groupDigits(c.public_id);
+      pick.appendChild(nm); pick.appendChild(pid);
+      if (c.account_id) {
+        var acc = document.createElement("span"); acc.className = "qm-ref-acc"; acc.textContent = c.account_id;
+        pick.appendChild(acc);
+      }
+      pick.addEventListener("click", function () {
+        input.value = c.public_id;
+        input.dispatchEvent(new Event("input", { bubbles: true }));
+        saveDraft();
+        renderSavedReferrers();
+      });
+      var del = document.createElement("button");
+      del.type = "button";
+      del.className = "qm-ref-x";
+      var delLabel = t("reg_ref_saved_remove", "Remove {name} from this device").replace("{name}", c.name || groupDigits(c.public_id));
+      del.setAttribute("aria-label", delLabel);
+      del.title = delLabel;
+      del.textContent = "×";
+      del.addEventListener("click", function () {
+        window.QMReferrers.remove(c.public_id);
+        if (input.value.replace(/\D/g, "") === c.public_id) { input.value = ""; saveDraft(); }
+        renderSavedReferrers();
+      });
+      li.appendChild(pick); li.appendChild(del);
+      ul.appendChild(li);
+    });
+    box.appendChild(ul);
+  }
+  (function () {
+    var input = document.getElementById("field-referred-by");
+    if (input) input.addEventListener("input", function () {
+      var current = input.value.replace(/\D/g, "");
+      Array.prototype.forEach.call(document.querySelectorAll("#field-referred-by-saved .qm-ref-pick"), function (b) {
+        b.setAttribute("aria-pressed", b.querySelector(".qm-ref-pid").textContent.replace(/\D/g, "") === current ? "true" : "false");
+      });
+    });
+  })();
 
   // ==================== Init ====================
   function loadData() {
@@ -1471,7 +1635,7 @@
 
   Promise.all([loadData(), wordsReady]).then(function () {
     var d = readDraft();
-    if (!d) { clearForms(); suggestPageLanguage(); draftPaused = false; goToStep("private"); return; }
+    if (!d) { clearForms(); suggestPageLanguage(); draftPaused = false; applyRefParam(); goToStep("private"); return; }
     restoreAbout(d);
     collectAbout();
     if (d.requestKey) state.requestKey = d.requestKey;  // a Create that may already have gone through
@@ -1481,6 +1645,7 @@
       state.maxStepIndex = Math.max(STEP_ORDER.indexOf("places"), Math.min(d.maxStep || 0, STEP_ORDER.indexOf("signin")));
       var step = d.step === "review" ? "signin" : d.step;
       draftPaused = false;
+      applyRefParam();
       afterPlaceChange("present", { quiet: true, restoring: true });
       goToStep(step);
       if (step === "signin" && d.step !== "places") {

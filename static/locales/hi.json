@@ -4415,5 +4415,17 @@
   "err.location.children_must_level_below": "children must be a level below",
   "board.switch_frozen": "बंद पोस्ट",
   "board.switch_live": "चालू वोटिंग",
-  "home.signin.remember_id": "इस डिवाइस पर मेरी ID याद रखें"
+  "home.signin.remember_id": "इस डिवाइस पर मेरी ID याद रखें",
+  "reg_helper_note": "किसी को जुड़ने में मदद कर रहे हैं? अपना रेफ़रल Qoin पाने के लिए यहाँ अपनी 12 अंकों की Public ID लिखें (यह आपके Q-Card पर है)।",
+  "reg_helper_note_saved": "किसी को जुड़ने में मदद कर रहे हैं? अपना रेफ़रल Qoin पाने के लिए नीचे अपने नाम पर टैप करें, या अपनी 12 अंकों की Public ID लिखें।",
+  "reg_ho_done": "हो गया · अगले व्यक्ति का पंजीकरण करें",
+  "reg_ho_label": "उनकी Private ID · इसे उनके कार्ड पर लिखें",
+  "reg_ho_note": "यह एक ही बार दिखती है। हो गया दबाने पर छिप जाती है। इसे निजी रखें: यह उनकी साइन-इन ID है।",
+  "reg_ho_public": "Public ID",
+  "reg_ho_ref_to": "{who} को +1 Qoin",
+  "reg_ho_ref_you": "आपको +1 Qoin",
+  "reg_ho_referral": "रेफ़रल",
+  "reg_ho_welcome": "स्वागत है,",
+  "reg_ref_saved_remove": "{name} को इस डिवाइस से हटाएँ",
+  "reg_ref_saved_title": "इस डिवाइस पर सहेजे गए: अपने नाम पर टैप करें"
 }

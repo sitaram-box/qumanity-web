@@ -4415,5 +4415,17 @@
   "err.location.children_must_level_below": "children must be a level below",
   "board.switch_frozen": "ବନ୍ଦ ପୋଷ୍ଟ",
   "board.switch_live": "ଚାଲୁ ଭୋଟିଂ",
-  "home.signin.remember_id": "ଏହି ଡିଭାଇସରେ ମୋ ID ମନେରଖନ୍ତୁ"
+  "home.signin.remember_id": "ଏହି ଡିଭାଇସରେ ମୋ ID ମନେରଖନ୍ତୁ",
+  "reg_helper_note": "କାହାକୁ ଯୋଗଦେବାରେ ସାହାଯ୍ୟ କରୁଛନ୍ତି କି? ଆପଣଙ୍କ ରେଫରାଲ୍ Qoin ପାଇବା ପାଇଁ ଏଠାରେ ଆପଣଙ୍କ ନିଜ 12 ଅଙ୍କର Public ID ଲେଖନ୍ତୁ (ଏହା ଆପଣଙ୍କ Q-Card ଉପରେ ଅଛି)।",
+  "reg_helper_note_saved": "କାହାକୁ ଯୋଗଦେବାରେ ସାହାଯ୍ୟ କରୁଛନ୍ତି କି? ଆପଣଙ୍କ ରେଫରାଲ୍ Qoin ପାଇବା ପାଇଁ ତଳେ ନିଜ ନାମ ଉପରେ ଟ୍ୟାପ୍ କରନ୍ତୁ, ବା ନିଜ 12 ଅଙ୍କର Public ID ଲେଖନ୍ତୁ।",
+  "reg_ho_done": "ହୋଇଗଲା · ପରବର୍ତ୍ତୀ ବ୍ୟକ୍ତିଙ୍କ ପଞ୍ଜୀକରଣ କରନ୍ତୁ",
+  "reg_ho_label": "ତାଙ୍କ Private ID · ଏହାକୁ ତାଙ୍କ କାର୍ଡରେ ଲେଖନ୍ତୁ",
+  "reg_ho_note": "ଏହା ଥରେ ମାତ୍ର ଦେଖାଯାଏ। ହୋଇଗଲା ଦବାଇଲେ ଲୁଚିଯାଏ। ଏହାକୁ ଗୋପନ ରଖନ୍ତୁ: ଏହା ତାଙ୍କ ସାଇନ୍-ଇନ୍ ID।",
+  "reg_ho_public": "Public ID",
+  "reg_ho_ref_to": "{who}ଙ୍କୁ +1 Qoin",
+  "reg_ho_ref_you": "ଆପଣଙ୍କୁ +1 Qoin",
+  "reg_ho_referral": "ରେଫରାଲ୍",
+  "reg_ho_welcome": "ସ୍ୱାଗତ,",
+  "reg_ref_saved_remove": "{name}ଙ୍କୁ ଏହି ଡିଭାଇସରୁ ହଟାନ୍ତୁ",
+  "reg_ref_saved_title": "ଏହି ଡିଭାଇସରେ ସଞ୍ଚିତ: ନିଜ ନାମ ଉପରେ ଟ୍ୟାପ୍ କରନ୍ତୁ"
 }

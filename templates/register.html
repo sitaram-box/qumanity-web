@@ -398,17 +398,6 @@
           <button type="button" class="qm-flow-back" id="review-back-btn" data-i18n="reg_back">Back</button>
         </div>
 
-        <!-- Assisted sign-up only (a member registering someone else stays signed in as
-             themself, so the new member's IDs are shown here instead of on a Dashboard). -->
-        <div class="qm-rv-assisted" id="review-result" hidden>
-          <h3 data-i18n="reg_assisted_done">Account created</h3>
-          <p data-i18n="reg_assisted_tell">Give these to the new member. They sign in with the Private ID and the PIN they chose.</p>
-          <div class="qm-rv-ids">
-            <p><small data-i18n="private_id">Private ID</small><code id="review-private-id"></code><button type="button" class="qm-rv-edit" id="review-copy-private-btn" data-i18n="reg_copy">Copy</button></p>
-            <p><small data-i18n="account_id">Account ID</small><code id="review-account-id"></code><button type="button" class="qm-rv-edit" id="review-copy-account-btn" data-i18n="reg_copy">Copy</button></p>
-          </div>
-          <button type="button" class="qm-flow-btn" id="review-go-dashboard-btn" data-i18n="reg_register_another">Register another member</button>
-        </div>
       </div>
     </section>
 
@@ -424,6 +413,26 @@
       </div>
     </dialog>
 
+    {# Hand-over (owner, 2026-12-26; tablet mockup reg_phone_handover): after a helper creates an
+       account -- a signed-in member (?assist=1) or someone who chose "Someone else's" on the
+       homepage (?helper=1) -- the new member's Private ID is shown once to copy onto their card.
+       "Done" hides it, leaves the tablet out of the new member's account and opens a fresh form
+       with the same referrer chosen. Someone registering their own account never sees this. #}
+    <section class="qm-handover" id="reg-handover" hidden aria-labelledby="ho-title">
+      <img class="qm-ho-q" src="{{ static_versioned('images/q-v4/q-mark-color.svg' if theme.enabled() else 'images/logo-qumanity-icon.svg') }}" alt="" />
+      <h2 id="ho-title"><span data-i18n="reg_ho_welcome">Welcome,</span> <span id="ho-name"></span></h2>
+      <p class="qm-ho-place" id="ho-place"></p>
+      <p class="qm-ho-label" data-i18n="reg_ho_label">Their Private ID · write it on their card</p>
+      <p class="qm-ho-code" id="ho-code" dir="ltr"></p>
+      <p class="qm-ho-note" data-i18n="reg_ho_note">Shown once. It hides when you press Done. Keep it private: it is their sign-in ID.</p>
+      <dl class="qm-ho-ids">
+        <div><dt data-i18n="reg_ho_public">Public ID</dt><dd id="ho-public" dir="ltr"></dd></div>
+        <div><dt data-i18n="account_id">Account ID</dt><dd id="ho-account" dir="ltr"></dd></div>
+        <div id="ho-ref-row" hidden><dt data-i18n="reg_ho_referral">Referral</dt><dd id="ho-ref"></dd></div>
+      </dl>
+      <button type="button" class="qm-flow-btn qm-ho-done" id="ho-done" data-i18n="reg_ho_done">Done · register the next person</button>
+    </section>
+
   </main>
 
   <footer class="qm-footer qm-reg-foot">
@@ -436,6 +445,7 @@
   <script src="{{ url_for('static', filename='js/register_map.js') }}"></script>
   <script src="{{ url_for('static', filename='js/time_picker.js') }}"></script>
   <script src="{{ url_for('static', filename='js/dob_picker.js') }}"></script>
+  <script src="{{ static_versioned('js/qm_referrers.js') }}"></script>
   <script src="{{ url_for('static', filename='js/register.js') }}"></script>
   <script src="{{ url_for('static', filename='js/logo_nav.js') }}"></script>
   {% include "partials/_support_widget.html" %}

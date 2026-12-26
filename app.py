@@ -8089,14 +8089,14 @@ def _registration_replay(data, request_key):
         if user_id is None:
             return None
         user = conn.execute(
-            "SELECT id, private_id_9digit, account_id FROM users WHERE id = ? AND is_removed = 0", (user_id,)
+            "SELECT id, private_id_9digit, account_id, public_id_12, referred_by_user_id FROM users WHERE id = ? AND is_removed = 0", (user_id,)
         ).fetchone()
     finally:
         conn.close()
     if not user:
         return None
     body = {"user_id": user["id"], "private_code": user["private_id_9digit"], "account_id": user["account_id"],
-            "replayed": True}
+            "public_id": user["public_id_12"], "referred": user["referred_by_user_id"] is not None, "replayed": True}
     if helper_user_id:
         body.update({"token": None, "assisted": True, "redirect": url_for("register")})
         return jsonify(body), 201
@@ -8534,6 +8534,8 @@ def api_auth_register():
         return jsonify({
             "user_id": user_id, "private_code": private_code, "token": None, "assisted": True,
             "account_id": account_id, "zodiac": zodiac_row, "redirect": url_for("register"),
+            # The hand-over screen (2026-12-26): the new member's Public ID, and whether a referrer was recorded.
+            "public_id": public_id_12, "referred": referrer_user_id is not None,
         }), 201
 
     session["user_id"] = user_id
@@ -8548,6 +8550,8 @@ def api_auth_register():
         "private_code": private_code,
         "token": app_token,
         "account_id": account_id,
+        "public_id": public_id_12,
+        "referred": referrer_user_id is not None,
         "zodiac": zodiac_row,
         "kundali": kundali,
         "kundali_summary": kundali_summary,

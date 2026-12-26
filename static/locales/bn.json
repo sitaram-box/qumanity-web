@@ -4415,5 +4415,17 @@
   "err.location.children_must_level_below": "children must be a level below",
   "board.switch_frozen": "Frozen posts",
   "board.switch_live": "Live voting",
-  "home.signin.remember_id": "Remember my ID on this device"
+  "home.signin.remember_id": "Remember my ID on this device",
+  "reg_helper_note": "Helping someone join? Type your own 12-digit Public ID here (it is on your Q-Card) to get your referral Qoin.",
+  "reg_helper_note_saved": "Helping someone join? Tap your own name below, or type your own 12-digit Public ID, to get your referral Qoin.",
+  "reg_ho_done": "Done · register the next person",
+  "reg_ho_label": "Their Private ID · write it on their card",
+  "reg_ho_note": "Shown once. It hides when you press Done. Keep it private: it is their sign-in ID.",
+  "reg_ho_public": "Public ID",
+  "reg_ho_ref_to": "+1 Qoin to {who}",
+  "reg_ho_ref_you": "+1 Qoin to you",
+  "reg_ho_referral": "Referral",
+  "reg_ho_welcome": "Welcome,",
+  "reg_ref_saved_remove": "Remove {name} from this device",
+  "reg_ref_saved_title": "Saved on this device: tap your own name"
 }
