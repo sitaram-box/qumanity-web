@@ -1,5 +1,10 @@
 {
   "account_id": "अकाउंट आयडी",
+  "common.chart.asc_key": "लग्न: पूर्वेला उगवणारी रास",
+  "common.chart.house_title": "भाव {n}: {sign} ({element}). {planets}",
+  "common.chart.no_planet": "एकही ग्रह नाही",
+  "common.chart.number_key": "प्रत्येक भावातील अंक हा त्याच्या राशीचा अंक आहे (मेष 1 ते मीन 12).",
+  "common.chart.retro_key": "वक्री (उलटी गती)",
   "common.language": "भाषा",
   "common.vedic.adhika": "अधिक {month}",
   "common.vedic.ayana_dakshinayana": "दक्षिणायन",

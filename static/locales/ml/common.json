@@ -1,5 +1,10 @@
 {
   "account_id": "അക്കൗണ്ട് ഐഡി",
+  "common.chart.asc_key": "ലഗ്നം: കിഴക്ക് ഉദിക്കുന്ന രാശി",
+  "common.chart.house_title": "ഭാവം {n}: {sign} ({element}). {planets}",
+  "common.chart.no_planet": "ഗ്രഹമില്ല",
+  "common.chart.number_key": "ഓരോ ഭാവത്തിലെയും സംഖ്യ അതിന്റെ രാശിയുടെ സംഖ്യയാണ് (മേടം 1 മുതൽ മീനം 12 വരെ).",
+  "common.chart.retro_key": "വക്രം (പിന്നോട്ടുള്ള ചലനം)",
   "common.language": "ഭാഷ",
   "common.vedic.adhika": "അധിക {month}",
   "common.vedic.ayana_dakshinayana": "ദക്ഷിണായനം",

@@ -68,7 +68,7 @@
       Air: T("home.almanac.el_air_short", "Air"), Water: T("home.almanac.el_water_short", "Water") };
     return names[e] || e;
   }
-  var EL_COLOUR = { Fire: "#D2582A", Earth: "#C9A227", Air: "#4C78A8", Water: "#7E95A8" };
+  var EL_COLOUR = { Fire: "#D2582A", Earth: "#C9A227", Air: "#A8D08D", Water: "#3D7FD1" };
   // Tattva shapes: Agni triangle, Prithvi square, Vayu circle, Jala crescent.
   function tattva(e) {
     var svg = document.createElementNS(SVGNS, "svg");
@@ -106,69 +106,16 @@
     });
   }
 
-  // ---- North Indian chart: fixed house cells, House 1 at the top, counted anticlockwise ----
-  var CELLS = {
-    1: [[200, 0], [300, 100], [200, 200], [100, 100]], 2: [[200, 0], [0, 0], [100, 100]], 3: [[0, 0], [0, 200], [100, 100]],
-    4: [[0, 200], [100, 100], [200, 200], [100, 300]], 5: [[0, 400], [0, 200], [100, 300]], 6: [[0, 400], [100, 300], [200, 400]],
-    7: [[200, 400], [300, 300], [200, 200], [100, 300]], 8: [[200, 400], [300, 300], [400, 400]], 9: [[400, 400], [300, 300], [400, 200]],
-    10: [[400, 200], [300, 100], [200, 200], [300, 300]], 11: [[400, 200], [400, 0], [300, 100]], 12: [[400, 0], [200, 0], [300, 100]],
-  };
-  // Label points per house (same construction as kundali_analyser._NUMBER_POS, mirrored because
-  // this chart counts houses anticlockwise).
-  var LABEL_AT = { 1: [200, 30], 2: [100, 22], 3: [30, 72], 4: [34, 204], 5: [30, 336], 6: [100, 392],
-    7: [200, 384], 8: [300, 392], 9: [370, 336], 10: [366, 204], 11: [370, 72], 12: [300, 22] };
-  // The top and bottom corner triangles are wide and flat: their planets go just inside the label.
-  var PLANETS_AT = { 2: [100, 58], 12: [300, 58], 6: [100, 350], 8: [300, 350] };
-  var ABBR = { Sun: "Su", Moon: "Mo", Mars: "Ma", Mercury: "Me", Jupiter: "Ju", Venus: "Ve", Saturn: "Sa", Rahu: "Ra", Ketu: "Ke" };
-  var SIGN_GLYPH = { Aries: "♈", Taurus: "♉", Gemini: "♊", Cancer: "♋", Leo: "♌", Virgo: "♍", Libra: "♎",
-    Scorpio: "♏", Sagittarius: "♐", Capricorn: "♑", Aquarius: "♒", Pisces: "♓" };
-  var SIGN_EL = { Aries: "Fire", Leo: "Fire", Sagittarius: "Fire", Taurus: "Earth", Virgo: "Earth", Capricorn: "Earth",
-    Gemini: "Air", Libra: "Air", Aquarius: "Air", Cancer: "Water", Scorpio: "Water", Pisces: "Water" };
-  function svgEl(tag, attrs, text) {
-    var e = document.createElementNS(SVGNS, tag);
-    for (var k in attrs) e.setAttribute(k, attrs[k]);
-    if (text !== undefined) e.textContent = text;
-    return e;
-  }
+  // ---- The chart: the shared North Indian chart (qm_kundali_chart.js), each house in its sign's
+  // element colour, planets named in full. Universal here: House 1 is always Aries. ----
   function drawChart(sky) {
-    var svg = $("hm-chart");
-    while (svg.firstChild) svg.removeChild(svg.firstChild);
-    svg.appendChild(svgEl("polygon", { points: CELLS[1].join(" "), class: "hm-chart-asc" }));
-    svg.appendChild(svgEl("rect", { x: 1, y: 1, width: 398, height: 398, class: "hm-chart-line" }));
-    [[0, 0, 400, 400], [400, 0, 0, 400], [200, 0, 0, 200], [200, 0, 400, 200], [400, 200, 200, 400], [0, 200, 200, 400]].forEach(function (l) {
-      svg.appendChild(svgEl("line", { x1: l[0], y1: l[1], x2: l[2], y2: l[3], class: "hm-chart-line" }));
+    if (!(window.QM && QM.kundaliChart)) return;
+    QM.kundaliChart.draw($("hm-chart"), {
+      houses: sky.houses,
+      planets: sky.planets.map(function (p) { return { name: p.name, house: p.house, retro: p.retrograde }; }),
+      aria: T("home.almanac.chart_aria_fixed", "Today's chart, House 1 Aries to House 12 Pisces"),
     });
-    var byHouse = {};
-    sky.planets.forEach(function (p) { (byHouse[p.house] = byHouse[p.house] || []).push(p); });
-    sky.houses.forEach(function (h) {
-      var c = CELLS[h.n], cx = 0, cy = 0;
-      c.forEach(function (pt) { cx += pt[0] / c.length; cy += pt[1] / c.length; });
-      if (PLANETS_AT[h.n]) { cx = PLANETS_AT[h.n][0]; cy = PLANETS_AT[h.n][1]; }
-      var kite = c.length === 4;
-      // House number (= sign number on this universal chart) and the sign's glyph in its element
-      // colour, in the free corner of each cell (outer tip of a kite, outer corner of a triangle),
-      // clear of the chart's lines; the planets sit at the cell's centre.
-      var lp = LABEL_AT[h.n];
-      var lab = svgEl("text", { x: lp[0], y: lp[1], class: "hm-chart-num" });
-      var gl = svgEl("tspan", { class: "hm-chart-glyph", fill: EL_COLOUR[SIGN_EL[h.sign]] }, SIGN_GLYPH[h.sign] + "\uFE0E");
-      var title = svgEl("title", {}, term("sign", h.sign));
-      lab.appendChild(gl); lab.appendChild(document.createTextNode(" " + num(h.n))); lab.appendChild(title);
-      svg.appendChild(lab);
-      var pls = byHouse[h.n] || [];
-      var lines = [];
-      for (var i = 0; i < pls.length; i += 2) lines.push(pls.slice(i, i + 2));
-      var y0 = cy - (lines.length - 1) * 8 + (kite ? -6 : 0);
-      lines.forEach(function (row, r) {
-        var t = svgEl("text", { x: cx.toFixed(1), y: (y0 + r * 17 + 5).toFixed(1), class: "hm-chart-pl" });
-        row.forEach(function (p, j) {
-          if (j) t.appendChild(document.createTextNode(" "));
-          var ts = svgEl("tspan", {}, T("home.almanac.abbr_" + p.name.toLowerCase(), ABBR[p.name]) + (p.retrograde ? "℞" : ""));
-          t.appendChild(ts);
-        });
-        svg.appendChild(t);
-      });
-    });
-    svg.setAttribute("aria-label", T("home.almanac.chart_aria_fixed", "Today's chart, House 1 Aries to House 12 Pisces"));
+    QM.kundaliChart.legend($("hm-chart-key"));
   }
 
   function planetRows(sky) {
@@ -177,7 +124,7 @@
     sky.planets.forEach(function (p) {
       var tr = document.createElement("tr");
       if (p.retrograde) tr.className = "is-retro";
-      var c1 = document.createElement("td"); c1.textContent = planetName(p.name);
+      var c1 = document.createElement("td"); c1.className = "hm-pl-name"; c1.textContent = planetName(p.name);
       var c2 = document.createElement("td");
       var dot = document.createElement("i"); dot.className = "hm-el-dot"; dot.style.background = EL_COLOUR[p.element]; dot.setAttribute("title", elementName(p.element));
       c2.appendChild(dot); c2.appendChild(document.createTextNode(signRashi(p.sign, p.rashi)));

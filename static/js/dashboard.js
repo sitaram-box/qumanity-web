@@ -735,7 +735,7 @@
     : { female: "#E85D9E", male: "#4FA3E0", both: "#B08BF0" };
 
   var ELEMENT_ORDER = ["Fire", "Earth", "Air", "Water"];
-  var ELEMENT_COLORS = VEDIC ? { Fire: "#D2582A", Earth: "#C9A227", Air: "#4C78A8", Water: "#7E95A8" }  // Agni, Prithvi, Vayu, Jala
+  var ELEMENT_COLORS = VEDIC ? { Fire: "#D2582A", Earth: "#C9A227", Air: "#A8D08D", Water: "#3D7FD1" }  // Agni, Prithvi, Vayu, Jala
     : { Fire: "#FF5B45", Earth: "#5FB85C", Air: "#4FC3D9", Water: "#4A7FE0" };
 
   // Canonical Aries->Pisces wheel order and element groupings, matching zodiac_core.py's own

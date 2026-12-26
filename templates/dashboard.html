@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
   <link rel="stylesheet" href="{{ url_for('static', filename='css/register.css') }}" />
   <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}" />
+  <link rel="stylesheet" href="{{ static_versioned('css/qm_kundali_chart.css') }}" />
   <!-- Birth-location picker only (Update Birth Location, Settings tab): the same India/
        Sub-continent wizard the registration page and the /location-select demo already use. -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
@@ -1456,6 +1457,14 @@
     <div class="dq-modal-box dq-modal-wide">
       <button data-i18n-attr="aria-label:dash.qm_dash_home.close" type="button" class="dq-modal-close" data-close aria-label="Close">×</button>
       <h3 id="kundali-title">🪐 <span data-i18n="kundali_title">Your Vedic Birth Chart (Kundali)</span></h3>
+      {# Owner 2026-12-26: chart type switch (dash_extras.js BASIS_INFO). Lagna first; Moon first
+           when no birth time is recorded (kd-basis-note says why). #}
+      <div class="kd-basis" id="kd-basis" role="radiogroup" data-i18n-attr="aria-label:dash.kundali.basis_label" aria-label="Chart type" hidden>
+        <button type="button" role="radio" data-basis="lagna" aria-checked="false" data-i18n="dash.kundali.basis_lagna">Lagna (rising sign)</button>
+        <button type="button" role="radio" data-basis="chandra" aria-checked="false" data-i18n="dash.kundali.basis_chandra">Chandra (Moon)</button>
+        <button type="button" role="radio" data-basis="surya" aria-checked="false" data-i18n="dash.kundali.basis_surya">Surya (Sun)</button>
+      </div>
+      <p class="kd-basis-note" id="kd-basis-note" hidden></p>
       <div class="kd-body">
         <div class="kd-chart" id="kundali-chart"></div>
         <div class="kd-tablewrap">
@@ -1741,6 +1750,7 @@
   <script src="{{ url_for('static', filename='js/india_map.js') }}"></script>
   <script src="{{ url_for('static', filename='js/location_select.js') }}"></script>
   <script src="{{ static_versioned('js/qm_vedic_date.js') }}"></script>
+  <script src="{{ static_versioned('js/qm_kundali_chart.js') }}"></script>
   <script src="{{ url_for('static', filename='js/dash_extras.js') }}"></script>
   <script src="{{ url_for('static', filename='js/tutorial.js') }}"></script>
   <!-- First-day welcome (2026-12-02): opens once for a new member, before the tour. -->

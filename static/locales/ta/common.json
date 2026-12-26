@@ -1,5 +1,10 @@
 {
   "account_id": "கணக்கு ஐடி",
+  "common.chart.asc_key": "லக்னம்: கிழக்கில் உதிக்கும் ராசி",
+  "common.chart.house_title": "பாவம் {n}: {sign} ({element}). {planets}",
+  "common.chart.no_planet": "கிரகம் இல்லை",
+  "common.chart.number_key": "ஒவ்வொரு பாவத்திலும் உள்ள எண் அதன் ராசியின் எண் (மேஷம் 1 முதல் மீனம் 12).",
+  "common.chart.retro_key": "வக்ரம் (பின்னோக்கி நகர்வு)",
   "common.language": "மொழி",
   "common.vedic.adhika": "அதிக {month}",
   "common.vedic.ayana_dakshinayana": "தட்சிணாயனம்",

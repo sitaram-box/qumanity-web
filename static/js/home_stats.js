@@ -30,7 +30,7 @@
   var BELOW_BIRTH = { district: 1, tehsil: 1, village: 1 };   // birth place stops at State
   var INDIA = "O_AS_IND";
   var ZONE_ORDER = ["IND/CS", "IND/ES", "IND/NS", "IND/SS", "IND/WS"];
-  var EL_COLOUR = { Fire: "#D2582A", Earth: "#C9A227", Air: "#4C78A8", Water: "#7E95A8" };
+  var EL_COLOUR = { Fire: "#D2582A", Earth: "#C9A227", Air: "#A8D08D", Water: "#3D7FD1" };
   var SIGN_EL = { Aries: "Fire", Leo: "Fire", Sagittarius: "Fire", Taurus: "Earth", Virgo: "Earth", Capricorn: "Earth",
     Gemini: "Air", Libra: "Air", Aquarius: "Air", Cancer: "Water", Scorpio: "Water", Pisces: "Water" };
   var SIGN_GLYPH = { Aries: "♈", Taurus: "♉", Gemini: "♊", Cancer: "♋", Leo: "♌", Virgo: "♍", Libra: "♎",

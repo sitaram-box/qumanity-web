@@ -1,5 +1,10 @@
 {
   "account_id": "એકાઉન્ટ આઈડી",
+  "common.chart.asc_key": "લગ્ન: પૂર્વમાં ઉદય પામતી રાશિ",
+  "common.chart.house_title": "ભાવ {n}: {sign} ({element}). {planets}",
+  "common.chart.no_planet": "કોઈ ગ્રહ નથી",
+  "common.chart.number_key": "દરેક ભાવમાંનો અંક તેની રાશિનો અંક છે (મેષ 1 થી મીન 12).",
+  "common.chart.retro_key": "વક્રી (ઊલટી ગતિ)",
   "common.language": "ભાષા",
   "common.vedic.adhika": "અધિક {month}",
   "common.vedic.ayana_dakshinayana": "દક્ષિણાયન",

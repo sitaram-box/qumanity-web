@@ -1,5 +1,10 @@
 {
   "account_id": "ଆକାଉଣ୍ଟ ଆଇଡି",
+  "common.chart.asc_key": "ଲଗ୍ନ: ପୂର୍ବରେ ଉଦୟ ହେଉଥିବା ରାଶି",
+  "common.chart.house_title": "ଭାବ {n}: {sign} ({element})। {planets}",
+  "common.chart.no_planet": "କୌଣସି ଗ୍ରହ ନାହିଁ",
+  "common.chart.number_key": "ପ୍ରତ୍ୟେକ ଭାବରେ ଲେଖାଥିବା ସଂଖ୍ୟା ତାହାର ରାଶିର ସଂଖ୍ୟା (ମେଷ 1 ରୁ ମୀନ 12)।",
+  "common.chart.retro_key": "ବକ୍ରୀ (ଓଲଟା ଗତି)",
   "common.language": "ଭାଷା",
   "common.vedic.adhika": "ଅଧିକ {month}",
   "common.vedic.ayana_dakshinayana": "ଦକ୍ଷିଣାୟନ",

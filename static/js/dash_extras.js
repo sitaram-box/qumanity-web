@@ -436,11 +436,92 @@
   var kundaliBuilt = false;
   // Draws the Kundali modal's chart notes, table and analysis from window.QM_KUNDALI. Planet,
   // sign and element names go through the catalog; it is drawn again after a language switch.
+  // Owner 2026-12-26: three chart types, picked with the switch above the chart. Lagna (House 1 =
+  // rising sign) opens first; without a recorded birth time the Moon chart opens instead (the
+  // server sets k.basis). Houses in the chart, the table, House strength and Drishti all follow
+  // the chart shown. More types can be added to BASIS_INFO once the server sends them in k.charts.
+  var BASIS_INFO = {
+    lagna: { caption: function () { return T("dash.kundali.caption_lagna", "North Indian style · House 1 (top) is your rising sign at birth (Lagna)."); },
+             aria: function () { return T("dash.kundali.chart_aria_lagna", "Your birth chart in 12 houses, House 1 is your rising sign"); } },
+    chandra: { caption: function () { return T("dash.kundali.chart_caption", "North Indian style · House 1 (top) is the sign the Moon occupies (Chandra Lagna)."); },
+               aria: function () { return T("dash.kundali.chart_aria", "Your birth chart in 12 houses, House 1 is the sign of your Moon"); } },
+    surya: { caption: function () { return T("dash.kundali.caption_surya", "North Indian style · House 1 (top) is the sign the Sun occupies (Surya Lagna)."); },
+             aria: function () { return T("dash.kundali.chart_aria_surya", "Your birth chart in 12 houses, House 1 is the sign of your Sun"); } },
+  };
+  var kBasis = null;
+  function kView(k, basis) { return (k.charts && k.charts[basis]) || k; }
+  function drawBasisSwitch(k) {
+    var box = $("kd-basis");
+    if (!box) return;
+    var bases = k.charts ? Object.keys(BASIS_INFO).filter(function (b) { return k.charts[b]; }) : [];
+    box.hidden = bases.length < 2;
+    // No recorded birth time: the server sends no Lagna chart. Its button stays in view but cannot
+    // be picked, and says why, so members see that the chart exists once a birth time is added.
+    var noTime = k.birth_time_known === false;
+    if (noTime && bases.length) box.hidden = false;
+    Array.prototype.forEach.call(box.querySelectorAll("[data-basis]"), function (b) {
+      var on = b.getAttribute("data-basis") === kBasis;
+      var missing = bases.indexOf(b.getAttribute("data-basis")) < 0;
+      var locked = missing && noTime && b.getAttribute("data-basis") === "lagna";
+      b.hidden = missing && !locked;
+      b.disabled = locked;
+      if (locked) b.title = T("dash.kundali.lagna_needs_time", "Needs your birth time");
+      else b.removeAttribute("title");
+      b.classList.toggle("is-active", on);
+      b.setAttribute("aria-checked", on ? "true" : "false");
+      b.tabIndex = on ? 0 : -1;
+    });
+    if (!box.__wired) {
+      box.__wired = true;
+      box.addEventListener("click", function (e) {
+        var b = e.target.closest("[data-basis]");
+        if (!b || b.disabled || b.getAttribute("data-basis") === kBasis) return;
+        kBasis = b.getAttribute("data-basis");
+        buildKundali();
+        var now = box.querySelector('[data-basis="' + kBasis + '"]'); if (now) now.focus();
+      });
+      // Arrow keys move along the switch, as in any radio group.
+      box.addEventListener("keydown", function (e) {
+        if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+        var items = Array.prototype.filter.call(box.querySelectorAll("[data-basis]"), function (x) { return !x.hidden && !x.disabled; });
+        var i = items.findIndex(function (x) { return x.getAttribute("data-basis") === kBasis; });
+        var next = items[(i + (e.key === "ArrowRight" ? 1 : items.length - 1)) % items.length];
+        if (next) { e.preventDefault(); next.click(); }
+      });
+    }
+  }
   function buildKundali() {
     var k = window.QM_KUNDALI;
-    $("kundali-chart").innerHTML = k.chart_svg;
+    if (!kBasis || !(k.charts && k.charts[kBasis])) kBasis = k.basis || "chandra";
+    var v = kView(k, kBasis);
+    drawBasisSwitch(k);
+    var note = $("kd-basis-note");
+    if (note) {
+      note.hidden = k.birth_time_known !== false;
+      note.textContent = T("dash.kundali.no_birth_time", "Your birth time is not recorded, so your rising sign (Lagna) is not known and the Lagna chart is not shown. The Moon's degree, nakshatra and pada are approximate (≈), and so are the Dasha dates. You can add your birth time with Edit Profile.");
+    }
+    // The coloured chart drawn here (qm_kundali_chart.js) from the houses the server worked out;
+    // the server's own SVG stays as the fallback.
+    var ascRow = v.table.filter(function (r) { return r.point === "Ascendant"; })[0];
+    if (window.QM && QM.kundaliChart && v.houses) {
+      $("kundali-chart").innerHTML = "";
+      var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      $("kundali-chart").appendChild(svg);
+      var houses = [], pls = [];
+      for (var hn = 1; hn <= 12; hn++) {
+        var hh = v.houses[hn] || v.houses[String(hn)];
+        houses.push({ n: hn, sign: hh.sign });
+        hh.points.forEach(function (name) { pls.push({ name: name, house: hn, retro: false }); });
+      }
+      QM.kundaliChart.draw(svg, { houses: houses, planets: pls, ascHouse: ascRow ? ascRow.house : null,
+        aria: (BASIS_INFO[kBasis] || BASIS_INFO.chandra).aria() });
+      var key = document.createElement("div");
+      $("kundali-chart").appendChild(key);
+      // The birth data holds no retrograde flag, so the ℞ line is left out of this key.
+      QM.kundaliChart.legend(key, { asc: !!ascRow, retro: false });
+    } else $("kundali-chart").innerHTML = k.chart_svg;
     var cap = document.createElement("p"); cap.className = "qm-timeline-note";
-    cap.textContent = T("dash.kundali.chart_caption", "North Indian style · House 1 (top) is the sign the Moon occupies (Chandra Lagna).");
+    cap.textContent = (BASIS_INFO[kBasis] || BASIS_INFO.chandra).caption();
     $("kundali-chart").appendChild(cap);
     if (k.ascendant_note) {
       var ascNote = document.createElement("p"); ascNote.className = "qm-timeline-note";
@@ -450,10 +531,13 @@
 
     var tb = $("kundali-rows");
     tb.innerHTML = "";
-    k.table.forEach(function (r) {
+    v.table.forEach(function (r) {
       var tr_ = document.createElement("tr");
-      [planetLabel(r.point), signLabel(r.sign), elementLabel(r.element), r.degree, zodiacTerm("nakshatra", r.nakshatra), N(r.pada), N(r.house)].forEach(function (v) {
-        var td = document.createElement("td"); td.textContent = v; tr_.appendChild(td);
+      if (r.point === "Ascendant") tr_.className = "is-asc";
+      // "≈": worked out from 12:00 noon because no birth time is recorded.
+      var ap = r.approx ? "≈ " : "";
+      [planetLabel(r.point), signLabel(r.sign), elementLabel(r.element), ap + r.degree, ap + zodiacTerm("nakshatra", r.nakshatra), ap + N(r.pada), N(r.house)].forEach(function (val) {
+        var td = document.createElement("td"); td.textContent = val; tr_.appendChild(td);
       });
       tb.appendChild(tr_);
     });
@@ -468,6 +552,8 @@
         ? T("dash.kundali.element_dominant", "{element} (dominant)", { element: elementLabel(name) }) : elementLabel(name)));
       var track = el("div", "kd-el-track");
       var fill = el("div", "kd-el-fill"); fill.style.width = Math.round(100 * count / maxEl) + "%";
+      // 2026-12-26: each bar in its element's colour, as in the chart above.
+      if (window.QM && QM.kundaliChart && QM.kundaliChart.TONE[name]) fill.style.background = QM.kundaliChart.TONE[name].base;
       track.appendChild(fill); row.appendChild(track);
       row.appendChild(el("span", "kd-el-count", N(count)));
       elWrap.appendChild(row);
@@ -476,7 +562,7 @@
     var housesWrap = $("kd-houses");
     housesWrap.innerHTML = "";
     for (var n = 1; n <= 12; n++) {
-      var h = k.house_strength[n];
+      var h = v.house_strength[n] || v.house_strength[String(n)];
       var card = el("div", "kd-house kd-house--" + h.status);
       card.appendChild(el("b", "", T("dash.kundali.house_n", "House {n}", { n: n }) + " · " + signLabel(h.sign)));
       var status = T("dash.house_status." + h.status, h.status.charAt(0).toUpperCase() + h.status.slice(1));
@@ -486,11 +572,11 @@
 
     var aspWrap = $("kd-aspects");
     aspWrap.innerHTML = "";
-    Object.keys(k.aspects).forEach(function (planet) {
+    Object.keys(v.aspects).forEach(function (planet) {
       var row = el("p", "kd-aspect-row");
       row.appendChild(el("b", "", planetLabel(planet) + ": "));
-      var houses = k.aspects[planet].map(N).join(", ");
-      row.appendChild(document.createTextNode(k.aspects[planet].length > 1
+      var houses = v.aspects[planet].map(N).join(", ");
+      row.appendChild(document.createTextNode(v.aspects[planet].length > 1
         ? T("dash.kundali.views_houses", "views houses {houses}", { houses: houses })
         : T("dash.kundali.views_house", "views house {houses}", { houses: houses })));
       aspWrap.appendChild(row);
@@ -498,15 +584,17 @@
 
     var dashaWrap = $("kd-dasha");
     dashaWrap.innerHTML = "";
+    // Without a birth time the Moon's degree, and so every Dasha date, is approximate.
+    var da = k.birth_time_known === false ? "≈ " : "";
     if (k.dasha.current) {
       dashaWrap.appendChild(el("p", "kd-dasha-current", T("dash.kundali.current_mahadasha", "Current Mahadasha: {lord} ({start} → {end})",
-        { lord: planetLabel(k.dasha.current.lord), start: k.dasha.current.start, end: k.dasha.current.end })));
+        { lord: planetLabel(k.dasha.current.lord), start: da + k.dasha.current.start, end: da + k.dasha.current.end })));
     }
     if (k.dasha.upcoming.length) {
       dashaWrap.appendChild(el("p", "qm-dash-empty", T("dash.kundali.upcoming_periods", "Upcoming periods:")));
       var list = el("ul", "kd-dasha-list");
       k.dasha.upcoming.forEach(function (p) {
-        list.appendChild(el("li", "", planetLabel(p.lord) + ": " + p.start + " → " + p.end));
+        list.appendChild(el("li", "", planetLabel(p.lord) + ": " + da + p.start + " → " + da + p.end));
       });
       dashaWrap.appendChild(list);
     }
@@ -785,6 +873,23 @@
     top.appendChild(el("span", "", localDate(d)));
     tBody.appendChild(top);
     tBody.appendChild(el("p", "tb-place", "📍 " + d.place + " · " + d.timezone + " (" + d.tz_abbr + ")"));
+    tBody.appendChild(el("div", "tb-sec", T("dash.timebox.planets_today", "Planets today · 12 houses (rising sign {sign})", { sign: signLabel(d.sky.ascendant) })));
+    // Owner 2026-12-26: the coloured North Indian chart (qm_kundali_chart.js), right under the
+    // clock so a phone shows it before any scrolling. Houses are counted from the sign rising at
+    // the member's place now; the degrees stay in the list further down.
+    if (window.QM && QM.kundaliChart) {
+      var fig = el("figure", "tb-chart");
+      var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      fig.appendChild(svg);
+      var key = el("div", "");
+      fig.appendChild(key);
+      tBody.appendChild(fig);
+      var pls = [];
+      d.sky.houses.forEach(function (h) { h.planets.forEach(function (x) { pls.push({ name: x.planet, house: h.n, retro: !!x.retro }); }); });
+      QM.kundaliChart.draw(svg, { houses: d.sky.houses, planets: pls, ascHouse: 1,
+        aria: T("dash.timebox.chart_aria", "Planets today in 12 houses, House 1 is the sign rising at your place ({sign})", { sign: signLabel(d.sky.ascendant) }) });
+      QM.kundaliChart.legend(key, { asc: true });
+    }
     var row = el("div", "tb-row");
     var wx = tile(T("dash.timebox.weather", "Weather"), T("dash.js.loading", "Loading…")); wx.id = "tb-weather"; row.appendChild(wx);
     row.appendChild(tile(T("dash.timebox.sunrise", "🌅 Sunrise"), d.sunrise)); row.appendChild(tile(T("dash.timebox.sunset", "🌇 Sunset"), d.sunset));
@@ -798,12 +903,12 @@
      [T("dash.timebox.chandra_rashi", "Chandra Rashi"), rashiLabel(p.chandra_rashi)]].forEach(function (x) { vr.appendChild(tile(x[0], x[1])); });
     tBody.appendChild(vr);
 
-    tBody.appendChild(el("div", "tb-sec", T("dash.timebox.planets_today", "Planets today · 12 houses (rising sign {sign})", { sign: signLabel(d.sky.ascendant) })));
+    tBody.appendChild(el("div", "tb-sec", T("dash.timebox.degrees_by_house", "Planets by house, with degrees")));
     var hs = el("div", "tb-houses");
     d.sky.houses.forEach(function (h) {
       var b = el("div", "tb-house" + (h.planets.length ? " has" : ""));
       b.appendChild(el("b", "", N(h.n) + ". " + signLabel(h.sign) + (h.asc ? " ↑" : "")));
-      if (h.planets.length) h.planets.forEach(function (x) { b.appendChild(el("em", "", planetLabel(x.planet) + " " + x.text)); });
+      if (h.planets.length) h.planets.forEach(function (x) { b.appendChild(el("em", "", planetLabel(x.planet) + " " + x.text + (x.retro ? " ℞" : ""))); });
       hs.appendChild(b);
     });
     tBody.appendChild(hs);

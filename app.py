@@ -5433,13 +5433,22 @@ def _profile_for(user_id):
         "daily_language": user["daily_language"] or "",
         "languages": _user_languages(user),
         "preferred_language": user["preferred_language"] or "",
-        "kundali_view": kundali_analyser.analyse(user["dob"], json.loads(zodiac["birth_chart"])) if zodiac and zodiac["birth_chart"] else None,
+        # Owner 2026-12-26: the dashboard Kundali opens on the Lagna chart (House 1 = rising sign);
+        # without a recorded birth time the rising sign is a guess, so it opens on the Moon chart.
+        "kundali_view": kundali_analyser.analyse(
+            user["dob"], json.loads(zodiac["birth_chart"]),
+            basis="lagna" if user["birth_time_known"] else "chandra",
+            birth_time_known=bool(user["birth_time_known"])) if zodiac and zodiac["birth_chart"] else None,
         "sun_sign": zodiac["sun_sign"] if zodiac else None,
         "sun_element": zodiac["sun_element"] if zodiac else None,
         "moon_sign": zodiac["moon_sign"] if zodiac else None,
         "moon_nakshatra": zodiac["moon_nakshatra"] if zodiac else None,
         "ascendant_sign": zodiac["ascendant_sign"] if zodiac else None,
-        "kundali_summary": zodiac["kundali_summary"] if zodiac else None,
+        # Without a recorded birth time the stored summary's rising sign came from 12:00 noon, so
+        # the dashboard shows the summary without it (owner 2026-12-26).
+        "kundali_summary": (zodiac["kundali_summary"] if user["birth_time_known"] else zodiac_core.generate_kundali_summary(
+            {"sun_sign": zodiac["sun_sign"], "sun_element": zodiac["sun_element"], "moon_sign": zodiac["moon_sign"],
+             "moon_nakshatra": zodiac["moon_nakshatra"], "ascendant_sign": None})) if zodiac else None,
         "planets": planets,
         "elemental_balance": dict(elemental) if elemental else None,
         "element_bars": element_bars,
@@ -8599,15 +8608,21 @@ def api_user_zodiac(user_id):
         return jsonify({"error": "Forbidden"}), 403
     conn = get_db()
     row = conn.execute("SELECT * FROM user_zodiac WHERE user_id = ?", (user_id,)).fetchone()
-    dob_row = conn.execute("SELECT dob FROM users WHERE id = ?", (user_id,)).fetchone()
+    dob_row = conn.execute("SELECT dob, birth_time_known FROM users WHERE id = ?", (user_id,)).fetchone()
     conn.close()
     if not row:
         return jsonify({"error": "Not found"}), 404
     result = dict(row)
     result["birth_chart"] = json.loads(result["birth_chart"]) if result["birth_chart"] else None
     result["planetary_positions"] = json.loads(result["planetary_positions"]) if result["planetary_positions"] else None
+    # Without a recorded birth time the rising sign came from 12:00 noon: not sent (owner 2026-12-26).
+    time_known = bool(dob_row["birth_time_known"]) if dob_row else True
+    result["birth_time_known"] = time_known
+    if not time_known:
+        result["ascendant_sign"] = None
     if result["birth_chart"] and dob_row:
-        result["moon_based_analysis"] = kundali_analyser.analyse(dob_row["dob"], result["birth_chart"])
+        result["moon_based_analysis"] = kundali_analyser.analyse(dob_row["dob"], result["birth_chart"],
+                                                                 birth_time_known=time_known)
     return jsonify(result)
 
 
@@ -8619,11 +8634,12 @@ def api_me_kundali():
     app needing (or ever seeing) a numeric user id."""
     conn = get_db()
     row = conn.execute("SELECT birth_chart FROM user_zodiac WHERE user_id = ?", (session["user_id"],)).fetchone()
-    dob_row = conn.execute("SELECT dob FROM users WHERE id = ?", (session["user_id"],)).fetchone()
+    dob_row = conn.execute("SELECT dob, birth_time_known FROM users WHERE id = ?", (session["user_id"],)).fetchone()
     conn.close()
     if not row or not row["birth_chart"] or not dob_row:
         return jsonify({"error": "No birth chart"}), 404
-    return jsonify(kundali_analyser.analyse(dob_row["dob"], json.loads(row["birth_chart"])))
+    return jsonify(kundali_analyser.analyse(dob_row["dob"], json.loads(row["birth_chart"]),
+                                            birth_time_known=bool(dob_row["birth_time_known"])))
 
 
 @app.route("/api/user/kundali/summary/<int:user_id>")

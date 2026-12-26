@@ -77,11 +77,23 @@ def _chart_points(kundali: dict) -> dict:
     return points
 
 
-def moon_based_houses(kundali: dict) -> dict:
-    """House 1 = the Moon's own sign (Chandra Lagna), houses then run forward through the
-    zodiac. Returns {house_num (1-12): {"sign": ..., "points": [point names occupying it]}}."""
+# Chart types (owner 2026-12-26): which sign is House 1. "lagna" = the rising sign (the usual
+# birth chart), "chandra" = the Moon's sign, "surya" = the Sun's sign. Divisional charts such as
+# Navamsa need each planet's sign recomputed from its degree, so they are not a House 1 choice.
+BASES = ("lagna", "chandra", "surya")
+_BASIS_POINT = {"lagna": "ascendant", "chandra": "moon", "surya": "sun"}
+
+
+def first_index(kundali: dict, basis: str = "chandra") -> int:
+    """Index in SIDEREAL_SIGNS of House 1's sign for this chart type."""
+    return SIDEREAL_SIGNS.index(kundali[_BASIS_POINT[basis]]["sign"])
+
+
+def chart_houses(kundali: dict, basis: str = "chandra") -> dict:
+    """House 1 = the sign of the chart type's point (see BASES), houses then run forward through
+    the zodiac. Returns {house_num (1-12): {"sign": ..., "points": [point names occupying it]}}."""
     points = _chart_points(kundali)
-    moon_index = SIDEREAL_SIGNS.index(kundali["moon"]["sign"])
+    moon_index = first_index(kundali, basis)
     houses = {}
     for house_num in range(1, 13):
         sign = SIDEREAL_SIGNS[(moon_index + house_num - 1) % 12]
@@ -90,15 +102,20 @@ def moon_based_houses(kundali: dict) -> dict:
     return houses
 
 
+def moon_based_houses(kundali: dict) -> dict:
+    """House 1 = the Moon's own sign (Chandra Lagna). Kept for the existing callers."""
+    return chart_houses(kundali, "chandra")
+
+
 def _house_of_sign(sign: str, moon_index: int) -> int:
     return (SIDEREAL_SIGNS.index(sign) - moon_index) % 12 + 1
 
 
-def planetary_table(kundali: dict) -> list[dict]:
-    """One row per chart point, in POINT_ORDER, with sign/element/nakshatra/degree/Moon-based
-    house -- the detailed table shown below the chart image."""
+def planetary_table(kundali: dict, basis: str = "chandra") -> list[dict]:
+    """One row per chart point, in POINT_ORDER, with sign/element/nakshatra/degree/house (houses
+    of the chart type, Moon-based by default) -- the detailed table shown below the chart image."""
     points = _chart_points(kundali)
-    moon_index = SIDEREAL_SIGNS.index(kundali["moon"]["sign"])
+    moon_index = first_index(kundali, basis)
     rows = []
     for name in POINT_ORDER:
         p = points[name]
@@ -112,26 +129,28 @@ def planetary_table(kundali: dict) -> list[dict]:
     return rows
 
 
-def aspects(kundali: dict) -> dict:
-    """{point name: [house numbers it aspects]} -- Drishti, Moon-based houses. Ascendant (a
-    point, not a planet) casts no aspect."""
+def aspects(kundali: dict, basis: str = "chandra") -> dict:
+    """{point name: [house numbers it aspects]} -- Drishti, houses of the chart type (Moon-based
+    by default). Ascendant (a point, not a planet) casts no aspect."""
     points = _chart_points(kundali)
-    moon_index = SIDEREAL_SIGNS.index(kundali["moon"]["sign"])
+    moon_index = first_index(kundali, basis)
     out = {}
     for name in POINT_ORDER:
         if name == "Ascendant":
             continue
         own_house = _house_of_sign(points[name]["sign"], moon_index)
         offsets = (7,) + SPECIAL_ASPECTS.get(name, ())
-        out[name] = sorted({((own_house - 1 + off) % 12) + 1 for off in offsets})
+        # "The 7th house from itself" counts the planet's own house as the 1st, so it is
+        # own_house + 6. (Fixed 2026-12-26: this used own_house + 7, one house too far.)
+        out[name] = sorted({((own_house - 1 + off - 1) % 12) + 1 for off in offsets})
     return out
 
 
-def house_strength(kundali: dict) -> dict:
+def house_strength(kundali: dict, basis: str = "chandra") -> dict:
     """{house_num: {"occupants": [...], "status": "strong"|"weak"|"neutral"|"empty"}} --
     benefic occupants (Jupiter/Venus/Mercury/Moon) make a house strong, malefic occupants
     (Saturn/Mars/Rahu/Ketu) or no occupants make it weak; Sun-only or mixed stays neutral."""
-    houses = moon_based_houses(kundali)
+    houses = chart_houses(kundali, basis)
     out = {}
     for n, h in houses.items():
         occupants = h["points"]
@@ -247,10 +266,10 @@ def _centroid(poly: list[tuple[float, float]]) -> tuple[float, float]:
     return sum(p[0] for p in poly) / n, sum(p[1] for p in poly) / n
 
 
-def chart_svg(kundali: dict, width: int = 360) -> str:
+def chart_svg(kundali: dict, width: int = 360, basis: str = "chandra") -> str:
     """A self-contained North Indian style SVG: 12 houses, each labelled with its sign and the
-    points occupying it, House 1 = the Moon's sign."""
-    houses = moon_based_houses(kundali)
+    points occupying it, House 1 = the chart type's sign (the Moon's by default)."""
+    houses = chart_houses(kundali, basis)
     scale = width / _W
     lines = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {width}" width="{width}" height="{width}" role="img" aria-label="Vedic birth chart">']
     lines.append(f'<rect x="1" y="1" width="{width-2}" height="{width-2}" fill="#0b1220" stroke="#e8b23d" stroke-width="2"/>')
@@ -281,7 +300,7 @@ SIGNS_SHORT = {
 }
 
 
-def _ascendant_note(kundali: dict) -> str:
+def _ascendant_note(kundali: dict, with_ascendant: bool = True) -> str:
     """One-line clarification shown under the chart: this Kundali is sidereal (Lahiri), while
     the profile's own "Sun Sign" badge elsewhere in the app is tropical -- the two legitimately
     differ by design (see zodiac_core.py's own module docstring), and without this note a user
@@ -292,21 +311,47 @@ def _ascendant_note(kundali: dict) -> str:
     note = ('Vedic Kundali uses sidereal (Lahiri); Qumanity profile "Sun Sign" uses tropical. '
             "Both are correct for their purpose.")
     deg = (kundali.get("ascendant") or {}).get("degree")
-    if deg is not None and (deg < 1.0 or deg > 29.0):
+    if with_ascendant and deg is not None and (deg < 1.0 or deg > 29.0):
         note += (" Your Ascendant sits very close to a sign boundary, so this result is "
                   "unusually sensitive to your exact recorded birth minute.")
     return note
 
 
-def analyse(dob_iso: str, kundali: dict, today: dt.date | None = None) -> dict:
-    """Everything the Private Account's Kundali Analysis section needs, in one call."""
+def chart_view(kundali: dict, basis: str) -> dict:
+    """The parts of the analysis that depend on which sign is House 1."""
+    return {"houses": chart_houses(kundali, basis), "table": planetary_table(kundali, basis),
+            "aspects": aspects(kundali, basis), "house_strength": house_strength(kundali, basis)}
+
+
+def analyse(dob_iso: str, kundali: dict, today: dt.date | None = None, basis: str = "chandra",
+            birth_time_known: bool | None = None) -> dict:
+    """Everything the Private Account's Kundali Analysis section needs, in one call.
+
+    basis picks House 1 for the top-level houses/table/aspects/house_strength (Moon-based by
+    default, as the API has always returned). "charts" holds the same four parts for every chart
+    type in BASES, so the dashboard can switch between them without another request (owner
+    2026-12-26: Lagna by default, Moon and Sun charts one tap away)."""
+    if basis not in BASES:
+        basis = "chandra"
+    no_time = birth_time_known is False
+    # Without a birth time the chart was cast for 12:00 noon: the rising sign is a guess, so no
+    # Lagna chart and no Ascendant row are sent at all, and the Moon's degree, nakshatra and pada
+    # (it moves about 13 degrees a day) are marked approximate (owner 2026-12-26).
+    bases = tuple(b for b in BASES if not (no_time and b == "lagna"))
+    if basis not in bases:
+        basis = "chandra"
+    charts = {b: chart_view(kundali, b) for b in bases}
+    if no_time:
+        for view in charts.values():
+            view["table"] = [dict(r, approx=True) if r["point"] == "Moon" else r
+                             for r in view["table"] if r["point"] != "Ascendant"]
     return {
-        "chart_svg": chart_svg(kundali),
-        "houses": moon_based_houses(kundali),
-        "table": planetary_table(kundali),
-        "aspects": aspects(kundali),
-        "house_strength": house_strength(kundali),
+        "chart_svg": chart_svg(kundali, basis=basis),
+        "basis": basis,
+        "birth_time_known": birth_time_known,
+        "charts": charts,
+        **charts[basis],
         "elemental_balance": elemental_balance(kundali),
         "dasha": vimshottari_dasha(dob_iso, kundali, today),
-        "ascendant_note": _ascendant_note(kundali),
+        "ascendant_note": _ascendant_note(kundali, with_ascendant=not no_time),
     }

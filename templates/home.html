@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="{{ static_versioned('css/lang_picker.css') }}" />
   {% include "partials/_vedic_head.html" %}
   <link rel="stylesheet" href="{{ static_versioned('css/home.css') }}" />
+  <link rel="stylesheet" href="{{ static_versioned('css/qm_kundali_chart.css') }}" />
   {% include "partials/_q_favicon.html" %}
 </head>
 <body class="hm {{ vedic_body_class() }}">
@@ -90,7 +91,8 @@
     <p class="hm-vedic" id="hm-vedic"><span id="hm-vedic-line"></span> <small id="hm-vedic-since"></small></p>
     <div class="hm-sky-grid">
       <figure class="hm-sky-chart">
-        <svg viewBox="0 0 400 400" id="hm-chart" role="img" aria-label=""></svg>
+        <svg viewBox="-6 -6 412 412" id="hm-chart" role="img" aria-label=""></svg>
+        <div id="hm-chart-key"></div>
         <figcaption data-i18n="home.almanac.chart_caption_fixed">Universal chart, North Indian style: House 1 (top) is always Aries and House 12 Pisces, so a planet's house is the sign it is in. Sidereal (Lahiri). ℞ = retrograde. Your own Kundali on the dashboard starts from your birth chart.</figcaption>
       </figure>
       <div>
@@ -317,6 +319,7 @@
   <script src="{{ static_versioned('js/qm_referrers.js') }}"></script>
   <script src="{{ static_versioned('js/home_signin.js') }}"></script>
   <script src="{{ static_versioned('js/qm_vedic_date.js') }}"></script>
+  <script src="{{ static_versioned('js/qm_kundali_chart.js') }}"></script>
   <script src="{{ static_versioned('js/home_clock.js') }}"></script>
   <script src="{{ static_versioned('js/home_earth.js') }}"></script>
   <script src="{{ static_versioned('js/home_stats.js') }}"></script>

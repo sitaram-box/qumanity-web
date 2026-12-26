@@ -1,5 +1,10 @@
 {
   "account_id": "ಖಾತೆ ಐಡಿ",
+  "common.chart.asc_key": "ಲಗ್ನ: ಪೂರ್ವದಲ್ಲಿ ಉದಯಿಸುವ ರಾಶಿ",
+  "common.chart.house_title": "ಭಾವ {n}: {sign} ({element}). {planets}",
+  "common.chart.no_planet": "ಯಾವುದೇ ಗ್ರಹವಿಲ್ಲ",
+  "common.chart.number_key": "ಪ್ರತಿ ಭಾವದಲ್ಲಿನ ಸಂಖ್ಯೆ ಅದರ ರಾಶಿಯ ಸಂಖ್ಯೆ (ಮೇಷ 1 ರಿಂದ ಮೀನ 12).",
+  "common.chart.retro_key": "ವಕ್ರ (ಹಿಮ್ಮುಖ ಚಲನೆ)",
   "common.language": "ಭಾಷೆ",
   "common.vedic.adhika": "ಅಧಿಕ {month}",
   "common.vedic.ayana_dakshinayana": "ದಕ್ಷಿಣಾಯನ",

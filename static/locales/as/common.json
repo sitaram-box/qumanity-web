@@ -1,5 +1,10 @@
 {
   "account_id": "একাউণ্ট আইডি",
+  "common.chart.asc_key": "লগ্ন: পূব দিশত উদয় হোৱা ৰাশি",
+  "common.chart.house_title": "ভাব {n}: {sign} ({element})। {planets}",
+  "common.chart.no_planet": "কোনো গ্ৰহ নাই",
+  "common.chart.number_key": "প্ৰতিটো ভাৱৰ সংখ্যাটো তাৰ ৰাশিৰ সংখ্যা (মেষ 1ৰ পৰা মীন 12)।",
+  "common.chart.retro_key": "বক্ৰী (ওলোটা গতি)",
   "common.language": "ভাষা",
   "common.vedic.adhika": "অধিক {month}",
   "common.vedic.ayana_dakshinayana": "দক্ষিণায়ন",

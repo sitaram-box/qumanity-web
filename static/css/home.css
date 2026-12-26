@@ -239,7 +239,7 @@ body.hm :focus-visible { outline: 2px solid var(--h-ink); outline-offset: 3px; }
    The page shows only the clock and three icons under it; everything else is in the pop-up.
    Wide screens: under the top-right icons, outside the centre column. Narrow screens: one row
    under the header. Sun and Moon take the approved tattva colours of their sign's element. */
-.hm-time { z-index: 2; --el-fire: #D2582A; --el-earth: #C9A227; --el-air: #4C78A8; --el-water: #7E95A8; }
+.hm-time { z-index: 2; --el-fire: #D2582A; --el-earth: #C9A227; --el-air: #A8D08D; --el-water: #3D7FD1; }
 .hm-time[hidden] { display: none; }
 .hm-dial-rim { fill: var(--h-white); stroke: var(--h-ink); stroke-width: 1.6; }
 .hm-dial-inner { fill: none; stroke: var(--h-grey-light); stroke-width: 0.6; }
@@ -300,18 +300,13 @@ body.hm :focus-visible { outline: 2px solid var(--h-ink); outline-offset: 3px; }
 @media (min-width: 601px) and (max-width: 1099px) { .hm-time { justify-content: flex-end; padding: 6px 32px 0; } }
 
 /* The pop-up */
-.hm-sky { width: min(860px, calc(100vw - 24px)); --el-fire: #D2582A; --el-earth: #C9A227; --el-air: #4C78A8; --el-water: #7E95A8; }
+.hm-sky { width: min(940px, calc(100vw - 24px)); --el-fire: #D2582A; --el-earth: #C9A227; --el-air: #A8D08D; --el-water: #3D7FD1; }
 .hm-sky-when { text-align: center; color: var(--h-grey-dark); font-size: 14px; margin: 0 0 16px; }
-.hm-sky-grid { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 24px; align-items: start; }
+.hm-sky-grid { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 24px; align-items: start; }
 .hm-sky-chart { margin: 0; }
 .hm-sky-chart svg { width: 100%; height: auto; display: block; }
+.hm-sky-table td.hm-pl-name { color: #7B1E1E; font-weight: 700; }
 .hm-sky-chart figcaption { font-size: 11.5px; color: var(--h-grey-dark); margin-top: 6px; line-height: 1.4; }
-.hm-chart-line { stroke: var(--h-ink); stroke-width: 1.2; fill: none; }
-.hm-chart-num { font-family: var(--h-mono); font-size: 12px; fill: var(--h-grey-dark); text-anchor: middle; }
-.hm-chart-sign { font-family: var(--h-body); font-size: 12.5px; fill: var(--h-grey-dark); text-anchor: middle; }
-.hm-chart-pl { font-family: var(--h-body); font-size: 14px; font-weight: 600; fill: var(--h-ink); text-anchor: middle; }
-.hm-chart-asc { fill: var(--h-grey-light); }
-.hm-chart-glyph { font-family: "DejaVu Sans", "Noto Sans Symbols", sans-serif; font-size: 13px; }
 .hm-sky-elements { list-style: none; margin: 0 0 12px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; }
 .hm-sky-elements li { display: inline-flex; align-items: center; gap: 6px; }
 .hm-sky-elements svg { width: 14px; height: 14px; }
@@ -339,7 +334,7 @@ body.hm :focus-visible { outline: 2px solid var(--h-ink); outline-offset: 3px; }
    Full-screen over the homepage, scrolls inside itself. Map zones in light greys, the chosen place
    in ink; bars are thin ink on light grey; elements and signs take the tattva colours (D2). */
 .hm-panel {
-  --el-fire: #D2582A; --el-earth: #C9A227; --el-air: #4C78A8; --el-water: #7E95A8;
+  --el-fire: #D2582A; --el-earth: #C9A227; --el-air: #A8D08D; --el-water: #3D7FD1;
   width: min(1320px, calc(100vw - 24px)); height: calc(100dvh - 24px); max-width: none; max-height: none;
   margin: auto; padding: 0; border: 1px solid var(--h-ink); outline: 1px solid var(--h-ink); outline-offset: 3px;
   background: var(--h-paper); color: var(--h-ink); font-family: var(--h-body); overflow: auto;

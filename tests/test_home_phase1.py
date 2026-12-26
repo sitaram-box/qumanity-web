@@ -175,7 +175,7 @@ check("only the chart icon opens the pop-up; Sun and Moon show a tip instead",
       and 'aria-controls="hm-sky"' not in html[html.index('id="hm-sky-sun"') - 120:html.index('id="hm-sky-moon-tip"')])
 check("Sun and Moon icons take their sign's element", 'sunBtn.setAttribute("data-el", sun.element)' in js and 'moonBtn.setAttribute("data-el", moon.element)' in js)
 css = read("static", "css", "home.css")
-check("element colours are the approved tattva colours", all(c in css for c in ("#D2582A", "#C9A227", "#4C78A8", "#7E95A8")))
+check("element colours are the approved tattva colours (Air sage green, Water clear blue, owner 2026-12-26)", all(c in css for c in ("#D2582A", "#C9A227", "#A8D08D", "#3D7FD1")))
 
 os.remove(_DB_PATH)
 print()

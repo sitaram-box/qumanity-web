@@ -1,5 +1,10 @@
 {
   "account_id": "ఖాతా ఐడి",
+  "common.chart.asc_key": "లగ్నం: తూర్పున ఉదయించే రాశి",
+  "common.chart.house_title": "భావం {n}: {sign} ({element}). {planets}",
+  "common.chart.no_planet": "గ్రహం లేదు",
+  "common.chart.number_key": "ప్రతి భావంలోని సంఖ్య దాని రాశి సంఖ్య (మేషం 1 నుండి మీనం 12).",
+  "common.chart.retro_key": "వక్రం (వెనుకకు కదలిక)",
   "common.language": "భాష",
   "common.vedic.adhika": "అధిక {month}",
   "common.vedic.ayana_dakshinayana": "దక్షిణాయనం",

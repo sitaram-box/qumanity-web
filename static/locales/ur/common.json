@@ -1,5 +1,10 @@
 {
   "account_id": "اکاؤنٹ آئی ڈی",
+  "common.chart.asc_key": "لگن: مشرق میں طلوع ہوتا برج",
+  "common.chart.house_title": "گھر {n}: {sign} ({element})۔ {planets}",
+  "common.chart.no_planet": "کوئی سیارہ نہیں",
+  "common.chart.number_key": "ہر گھر میں لکھا نمبر اس کے برج کا نمبر ہے (حمل 1 سے حوت 12)۔",
+  "common.chart.retro_key": "وکری (الٹی چال)",
   "common.language": "زبان",
   "common.vedic.adhika": "ادھک {month}",
   "common.vedic.ayana_dakshinayana": "دکشناین",

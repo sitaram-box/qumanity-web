@@ -1,5 +1,10 @@
 {
   "account_id": "অ্যাকাউন্ট আইডি",
+  "common.chart.asc_key": "লগ্ন: পূর্ব দিগন্তে উদিত রাশি",
+  "common.chart.house_title": "ভাব {n}: {sign} ({element})। {planets}",
+  "common.chart.no_planet": "কোনো গ্রহ নেই",
+  "common.chart.number_key": "প্রতিটি ভাবের সংখ্যাটি তার রাশির সংখ্যা (মেষ 1 থেকে মীন 12)।",
+  "common.chart.retro_key": "বক্রী (উল্টো গতি)",
   "common.language": "ভাষা",
   "common.vedic.adhika": "অধিক {month}",
   "common.vedic.ayana_dakshinayana": "দক্ষিণায়ন",

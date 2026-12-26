@@ -38,6 +38,8 @@
     document.getElementById("k-moon-sign").textContent = term("sign", z.moon_sign);
     document.getElementById("k-moon-nakshatra").textContent = term("nakshatra", z.moon_nakshatra);
     document.getElementById("k-ascendant").textContent = term("sign", z.ascendant_sign);
+    // No recorded birth time: the rising sign is not known, so its line is hidden (2026-12-26).
+    document.getElementById("k-ascendant").parentNode.hidden = z.birth_time_known === false;
     document.getElementById("k-summary-text").textContent = z.sun_sign ? summary(z) : (z.kundali_summary || "");
 
     var list = document.getElementById("k-planetary-list");

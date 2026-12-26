@@ -110,13 +110,20 @@ def sky_now(now_utc: dt.datetime, lat, lng):
     jd = _jd(now_utc)
     _c, ascmc = swe.houses_ex(jd, lat, lng, b"P", flags=swe.FLG_SIDEREAL)
     asc = ascmc[0] % 360
-    pts = {name: _lon(jd, body) for name, body in PLANETS.items()}
+    pts, retro = {}, {}
+    for name, body in PLANETS.items():
+        pos = swe.calc_ut(jd, body, _FLAGS | swe.FLG_SPEED)[0]
+        pts[name], retro[name] = pos[0] % 360, pos[3] < 0
+    # Rahu and Ketu (mean nodes) always move backwards.
     rahu = _lon(jd, swe.MEAN_NODE); pts["Rahu"] = rahu; pts["Ketu"] = (rahu + 180) % 360
+    retro["Rahu"] = retro["Ketu"] = True
     a = int(asc // 30)
     houses = []
     for h in range(1, 13):
         si = (a + h - 1) % 12
-        occ = [{"planet": p, "text": f"{int(l % 30)}°{int(round((l % 30 % 1) * 60)):02d}′"} for p, l in pts.items() if int(l // 30) == si]
+        # "retro" added 2026-12-26 for the dashboard's coloured chart (qm_kundali_chart.js).
+        occ = [{"planet": p, "text": f"{int(l % 30)}°{int(round((l % 30 % 1) * 60)):02d}′", "retro": bool(retro[p])}
+               for p, l in pts.items() if int(l // 30) == si]
         houses.append({"n": h, "sign": SIGNS[si], "asc": h == 1, "planets": occ})
     return {"ascendant": f"{SIGNS[a]} {int(asc % 30)}°", "houses": houses}
 

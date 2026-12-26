@@ -16,7 +16,7 @@ body.ab-pothi {
   --b-display: var(--v-font-display, "Tiro Devanagari Sanskrit", "Noto Serif", Georgia, serif);
   --b-body: var(--v-font-body, "Noto Serif", Georgia, serif);
   --b-mono: var(--v-font-mono, "Noto Sans Mono", ui-monospace, Menlo, monospace);
-  --t-prithvi: #C9A227; --t-jala: #7E95A8; --t-agni: #D2582A; --t-vayu: #4C78A8; --t-akasha: #3E3A78;
+  --t-prithvi: #C9A227; --t-jala: #3D7FD1; --t-agni: #D2582A; --t-vayu: #A8D08D; --t-akasha: #3E3A78;
   background: var(--b-paper); color: var(--b-ink); font-family: var(--b-body);
   overflow-x: clip;
 }

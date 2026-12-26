@@ -1,5 +1,10 @@
 {
   "account_id": "ਖਾਤਾ ਆਈਡੀ",
+  "common.chart.asc_key": "ਲਗਨ: ਪੂਰਬ ਵਿੱਚ ਚੜ੍ਹਦੀ ਰਾਸ਼ੀ",
+  "common.chart.house_title": "ਭਾਵ {n}: {sign} ({element})। {planets}",
+  "common.chart.no_planet": "ਕੋਈ ਗ੍ਰਹਿ ਨਹੀਂ",
+  "common.chart.number_key": "ਹਰ ਭਾਵ ਵਿੱਚ ਲਿਖਿਆ ਅੰਕ ਉਸਦੀ ਰਾਸ਼ੀ ਦਾ ਅੰਕ ਹੈ (ਮੇਖ 1 ਤੋਂ ਮੀਨ 12)।",
+  "common.chart.retro_key": "ਵਕਰੀ (ਉਲਟੀ ਚਾਲ)",
   "common.language": "ਭਾਸ਼ਾ",
   "common.vedic.adhika": "ਅਧਿਕ {month}",
   "common.vedic.ayana_dakshinayana": "ਦੱਖਣਾਇਣ",

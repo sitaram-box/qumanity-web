@@ -876,13 +876,27 @@ span.qm-help-trigger { display: inline-flex; flex: 0 0 auto; align-items: center
    the textarea its breathing room before the error line/submit button below it. */
 .ca-textarea { width: 100%; resize: vertical; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--qm-input-border); background: var(--qm-panel-bg); color: var(--qm-text); font: inherit; box-sizing: border-box; margin-bottom: 14px; }
 .ca-error { color: var(--qm-status-error, #c0392b); font-size: 0.82rem; margin: 0 0 10px; }
+/* Kundali chart type switch (owner 2026-12-26): square ruled boxes, open one haldi gold + kumkum. */
+.kd-basis { display: flex; flex-wrap: wrap; gap: 0; margin: 0 0 10px; border: 1px solid #111; width: max-content; max-width: 100%; }
+.kd-basis[hidden] { display: none; }
+.kd-basis button { min-height: 44px; padding: 8px 14px; border: 0; border-right: 1px solid #111; background: #fff; color: #111; font: inherit; font-size: 0.92rem; cursor: pointer; }
+.kd-basis button:last-child { border-right: 0; }
+.kd-basis button[hidden] { display: none; }
+.kd-basis button.is-active { background: #F2B705; color: #7B1E1E; font-weight: 700; }
+.kd-basis button:disabled { background: #F2F0EA; color: #8C8C8C; cursor: not-allowed; text-decoration: line-through; }
+.kd-basis button:focus-visible { outline: 3px solid #7B1E1E; outline-offset: -3px; }
+.kd-basis-note { margin: 0 0 10px; padding: 8px 12px; border-left: 3px solid #A52019; background: #FBF3E6; font-size: 0.88rem; color: #3a2a1a; }
+.kd-basis-note[hidden] { display: none; }
+@media (max-width: 480px) { .kd-basis { width: 100%; } .kd-basis button { flex: 1 1 0; padding: 8px 6px; font-size: 0.85rem; } }
 .kd-body { display: grid; grid-template-columns: minmax(280px, 400px) 1fr; gap: 18px; align-items: start; }
 .kd-chart svg { width: 100%; height: auto; display: block; }
 .kd-tablewrap { overflow-x: auto; }
 .kd-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
 .kd-table th { text-align: left; padding: 6px 8px; font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--qm-text-dim); border-bottom: 1px solid rgba(201, 150, 12, 0.35); }
 .kd-table td { padding: 7px 8px; border-bottom: 1px solid rgba(10, 25, 41, 0.08); color: var(--qm-text); white-space: nowrap; }
-.kd-table tr:first-child td { color: var(--qm-gold-text); font-weight: 600; }
+/* The Ascendant row (first when the birth time is known; absent otherwise). */
+.kd-table tr.is-asc td { color: var(--qm-gold-text); font-weight: 600; }
+.kd-table td:first-child { color: #7B1E1E; font-weight: 700; }
 
 /* ---- Guided tutorial (spotlight tour over the real dashboard) ---- */
 .qm-tour-overlay { position: fixed; inset: 0; z-index: 400; background: rgba(10, 17, 28, 0.45); pointer-events: none; }
@@ -941,6 +955,7 @@ span.qm-help-trigger { display: inline-flex; flex: 0 0 auto; align-items: center
 .tb-tile label { display: block; font-size: 0.66rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--qm-text-dim); }
 .tb-tile b { color: var(--qm-text); font-size: 0.95rem; }
 .tb-sec { margin: 14px 0 6px; font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--qm-saffron); font-weight: 700; }
+.tb-chart { margin: 6px 0 12px; }
 .tb-houses { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 6px; }
 .tb-house { padding: 6px 10px; border-radius: 10px; background: var(--qm-input-bg); font-size: 0.8rem; color: var(--qm-text-dim); }
 .tb-house b { color: var(--qm-text); } .tb-house.has { background: rgba(255, 138, 31, 0.1); }
