@@ -325,6 +325,7 @@
   "err.local_area.youre_not_currently_local": "நீங்கள் இப்போது எந்த உள்ளூர் பகுதியிலும் இல்லை",
   "err.local_area.youve_been_local_area": "நீங்கள் முன்பு ஒரு உள்ளூர் பகுதியில் இருந்தீர்கள் — மீண்டும் சேர கிராம Q-Punch-இன் ஒப்புதல் தேவை; அதற்குப் பதில் \"இடமாற்றக் கோரிக்கை\" பயன்படுத்தவும்",
   "err.local_areas.village_id_required": "village_id தேவை",
+  "err.location.children_must_level_below": "children must be a level below",
   "err.location.no_data_yet_location": "இந்த இடத்துக்கு இன்னும் தரவு இல்லை",
   "err.location.provisional_location_id_must": "provisional_location_id must be a 'PROV-<n>' id",
   "err.location.sign_see_villages_members": "Please sign in to see a village's members",

@@ -325,6 +325,7 @@
   "err.local_area.youre_not_currently_local": "మీరు ప్రస్తుతం ఏ స్థానిక ప్రాంతంలోనూ లేరు",
   "err.local_area.youve_been_local_area": "మీరు గతంలో ఒక స్థానిక ప్రాంతంలో ఉన్నారు — మళ్ళీ చేరడానికి గ్రామ Q-Punch ఆమోదం అవసరం; బదులుగా \"మార్పు అభ్యర్థన\" వాడండి",
   "err.local_areas.village_id_required": "village_id అవసరం",
+  "err.location.children_must_level_below": "children must be a level below",
   "err.location.no_data_yet_location": "ఈ ప్రాంతానికి ఇంకా డేటా లేదు",
   "err.location.provisional_location_id_must": "provisional_location_id must be a 'PROV-<n>' id",
   "err.location.sign_see_villages_members": "Please sign in to see a village's members",

@@ -66,7 +66,7 @@ check("each level tab keeps the place name in its own span (hidden on phones; th
       page.count('class="qm-lvl-name"') >= 6)
 _css = open(os.path.join(ROOT, "static", "css", "dashboard_v2.css"), encoding="utf-8").read()
 check("the open level tab: black ground, bold white name, yellow level word",
-      ".qm-panel-tab.is-active .qm-lvl-name { color: #FFFFFF; font-weight: 700; }" in _css and ".qm-panel-tab.is-active .qm-lvl { color: #F2C230" in _css)
+      ".qm-panel-tab.is-active .qm-lvl-name { color: #FFFFFF; font-weight: 700; }" in _css and ".qm-panel-tab.is-active .qm-lvl { color: var(--qm-v2-yellow" in _css)
 check("sign out is still the logout button", 'id="logout-btn"' in page and "qm-logout-btn" in page)
 check("the strip has room for the tithi and the lunar month", 'id="tb-inline-tithi"' in page and 'id="tb-inline-maas"' in page)
 

@@ -325,6 +325,7 @@
   "err.local_area.youre_not_currently_local": "آپ ابھی کسی لوکل ایریا میں نہیں ہیں",
   "err.local_area.youve_been_local_area": "آپ پہلے کسی لوکل ایریا میں رہ چکے ہیں — دوبارہ شامل ہونے کے لیے گاؤں کے Q-Punch کی منظوری چاہیے؛ اس کی بجائے منتقلی کی درخواست استعمال کریں",
   "err.local_areas.village_id_required": "village_id ضروری ہے",
+  "err.location.children_must_level_below": "children must be a level below",
   "err.location.no_data_yet_location": "اس جگہ کا ابھی کوئی ڈیٹا نہیں",
   "err.location.provisional_location_id_must": "provisional_location_id must be a 'PROV-<n>' id",
   "err.location.sign_see_villages_members": "Please sign in to see a village's members",

@@ -535,6 +535,25 @@
         <div class="qm-road-bar" aria-hidden="true"><i id="{{ prefix }}-road-fill"></i></div>
         <p class="qm-road-note" id="{{ prefix }}-road-note"></p>
       </section>
+      {#- Where members live (dashboard v2 mockup): India's states shaded by members living there,
+          from /api/location/stats/country/<id>?children=state (the same public, rounded counts;
+          1-4 shows "<5"). Country level, India only (the map file is India's). renderWhere(). -#}
+      <section class="qm-v2-frame qm-where" id="{{ prefix }}-where" hidden>
+        <p class="qm-v2-kicker" data-i18n="dash.v2.where_members_live">Where members live</p>
+        <div class="qm-where-map" id="{{ prefix }}-where-map" role="img" data-i18n-attr="aria-label:dash.v2.where_members_live" aria-label="Where members live"></div>
+        <p class="qm-where-note" data-i18n="dash.v2.where_note">Counts under 5 show as &lt;5</p>
+        <div class="qm-where-top" id="{{ prefix }}-where-top"></div>
+      </section>
+      {#- Who lives here (dashboard v2 mockup): women and men, the four age groups and the four
+          elements in one card, from the same stats answer (so the same public, rounded figures).
+          Hidden at 1-4 members, like every breakdown. Filled by dashboard.js renderWho(). -#}
+      <section class="qm-v2-frame qm-who" id="{{ prefix }}-who" hidden>
+        <p class="qm-v2-kicker" data-i18n="dash.v2.who_lives_here">Who lives here</p>
+        <div class="qm-who-sex"><span id="{{ prefix }}-who-sex-label"></span><b id="{{ prefix }}-who-sex-n"></b></div>
+        <div class="qm-who-split" aria-hidden="true"><i id="{{ prefix }}-who-split-f"></i><i id="{{ prefix }}-who-split-m"></i></div>
+        <div class="qm-who-ages" id="{{ prefix }}-who-ages"></div>
+        <div class="qm-who-els" id="{{ prefix }}-who-els"></div>
+      </section>
       <div class="qm-stats-location-header">
         <h2 data-i18n="dash.page.statistics" id="{{ prefix }}-heading">Statistics</h2>
       </div>
@@ -625,13 +644,18 @@
              render() only when this board is actually showing a village. -->
         <button data-i18n-attr="title:dash.page.ask_your_village_s_agent" type="button" class="bd-contact-agent" title="Ask your village's Agent for help" hidden><svg class="qm-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4M6 4h11l-2 4 2 4H6"/></svg> <span data-i18n="dash.page.service_request">Service Request</span></button>
       </header>
+      {#- Live / Frozen switch (owner 26 Dec 2026): under the heading bar instead of a "Frozen
+          posts" button at the bottom. Live is the default; board.js fills the counts. -#}
+      <div class="bd-switch" role="tablist" data-i18n-attr="aria-label:dash.page.switch_between_live_voting_and" aria-label="Switch between live voting and frozen posts">
+        <button type="button" class="bd-switch-btn is-active" data-bd-view="live" role="tab" aria-selected="true"><span data-i18n="board.switch_live">Live voting</span> <small class="bd-switch-n"></small></button>
+        <button type="button" class="bd-switch-btn" data-bd-view="frozen" role="tab" aria-selected="false"><span data-i18n="board.switch_frozen">Frozen posts</span> <small class="bd-switch-n"></small></button>
+      </div>
       <div class="bd-announce-banner" hidden>
         <span class="bd-announce-banner-icon">📢</span>
         <span class="bd-announce-banner-text"></span>
         <div class="bd-announce-banner-full" hidden></div>
       </div>
       <div class="bd-feed" aria-live="polite"></div>
-      <div class="bd-foot"><button data-i18n-attr="title:dash.page.switch_between_live_voting_and" type="button" class="bd-toggle" title="Switch between live voting and frozen posts">❄️ <span data-i18n="dash.page.frozen_posts">Frozen posts</span></button></div>
       <!-- Compose trigger bar (2026-12-01, LinkedIn-style redesign): a slim always-visible row,
            not a full inline editor -- clicking it opens #bd-compose-modal (below, shared across
            every board on the page) with the real Title input + Quill editor at a proper reading

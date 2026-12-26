@@ -325,6 +325,7 @@
   "err.local_area.youre_not_currently_local": "तुम्ही सध्या कोणत्याही लोकल एरियामध्ये नाही",
   "err.local_area.youve_been_local_area": "तुम्ही आधी एका लोकल एरियामध्ये होता — पुन्हा सामील होण्यासाठी गावाच्या Q-Punch ची मंजुरी लागेल; त्याऐवजी \"स्थलांतर विनंती\" वापरा",
   "err.local_areas.village_id_required": "village_id आवश्यक आहे",
+  "err.location.children_must_level_below": "children must be a level below",
   "err.location.no_data_yet_location": "या ठिकाणाची अजून माहिती नाही",
   "err.location.provisional_location_id_must": "provisional_location_id must be a 'PROV-<n>' id",
   "err.location.sign_see_villages_members": "Please sign in to see a village's members",

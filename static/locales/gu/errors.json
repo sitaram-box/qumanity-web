@@ -325,6 +325,7 @@
   "err.local_area.youre_not_currently_local": "તમે હાલમાં કોઈ લોકલ એરિયામાં નથી",
   "err.local_area.youve_been_local_area": "તમે પહેલાં એક લોકલ એરિયામાં હતા — ફરી જોડાવા ગામના Q-Punch ની મંજૂરી જોઈશે; તેના બદલે \"સ્થળાંતર વિનંતી\" વાપરો",
   "err.local_areas.village_id_required": "village_id જરૂરી છે",
+  "err.location.children_must_level_below": "children must be a level below",
   "err.location.no_data_yet_location": "આ સ્થળ માટે હજી કોઈ માહિતી નથી",
   "err.location.provisional_location_id_must": "provisional_location_id must be a 'PROV-<n>' id",
   "err.location.sign_see_villages_members": "Please sign in to see a village's members",

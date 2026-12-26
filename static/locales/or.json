@@ -4407,5 +4407,12 @@
   "dash.v2.road_title": "ସକ୍ରିୟ ହେବାର ବାଟ",
   "dash.v2.search": "ଖୋଜନ୍ତୁ",
   "dash.v2.sign_out": "ସାଇନ୍ ଆଉଟ୍",
-  "dash.v2.to_go": "ଆଉ {n}"
+  "dash.v2.to_go": "ଆଉ {n}",
+  "board.read_then_vote": "ପ୍ରଥମେ ପୋଷ୍ଟ ଖୋଲି ପଢ଼ନ୍ତୁ, ତାପରେ ଭୋଟ୍ ଦିଅନ୍ତୁ।",
+  "dash.v2.where_members_live": "ସଦସ୍ୟମାନେ କେଉଁଠି ରହନ୍ତି",
+  "dash.v2.where_note": "5 ରୁ କମ୍ ସଂଖ୍ୟା <5 ଭାବେ ଦେଖାଯାଏ",
+  "dash.v2.who_lives_here": "ଏଠାରେ କିଏ ରହନ୍ତି",
+  "err.location.children_must_level_below": "children must be a level below",
+  "board.switch_frozen": "ବନ୍ଦ ପୋଷ୍ଟ",
+  "board.switch_live": "ଚାଲୁ ଭୋଟିଂ"
 }

@@ -619,7 +619,8 @@
     var composeOpenBtn = composeBar.querySelector(".bd-compose-open");
     var composeOpenText = composeBar.querySelector(".bd-compose-open-text");
     var view = "live";                     // "live" (default) or "frozen" — each fills the whole board
-    var toggle = root.querySelector(".bd-toggle"), foot = root.querySelector(".bd-foot"), lastView = null;
+    // Live / Frozen switch under the heading bar (owner 26 Dec 2026; was a button at the bottom).
+    var switchBtns = Array.prototype.slice.call(root.querySelectorAll(".bd-switch-btn")), lastView = null;
     var self = {};
     var announceBanner = root.querySelector(".bd-announce-banner");
     var announceBannerText = announceBanner.querySelector(".bd-announce-banner-text");
@@ -683,9 +684,13 @@
       window.QMBoardLastView[root.id] = v;
       var live = v.posts.filter(function (p) { return p.status === "active"; });
       var done = v.posts.filter(function (p) { return p.status !== "active"; }).sort(function (a, b) { return b.score - a.score; });
-      foot.hidden = false;
+      switchBtns.forEach(function (b) {
+        var on = b.getAttribute("data-bd-view") === view;
+        b.classList.toggle("is-active", on);
+        b.setAttribute("aria-selected", on ? "true" : "false");
+        b.querySelector(".bd-switch-n").textContent = "(" + N(b.getAttribute("data-bd-view") === "live" ? live.length : done.length) + ")";
+      });
       if (view === "live") {
-        toggle.querySelector("span").textContent = T("board.frozen_posts_n", "Frozen posts ({n})", { n: done.length });
         feed.appendChild(section(T("board.open_for_live_voting", "🗳️ Open for live voting"),
           live.length === 1 ? T("board.one_post", "1 post") : T("board.n_posts", "{n} posts", { n: live.length })));
         if (!live.length) {
@@ -701,7 +706,6 @@
         live.slice().reverse().forEach(function (p) { feed.appendChild(p.post_kind === "council_update" ? bubble(p, v) : previewCard(p, v)); });
         feed.scrollTop = feed.scrollHeight;
       } else {
-        toggle.querySelector("span").textContent = T("board.back_to_live", "← Back to live voting");
         feed.appendChild(section(T("board.frozen_and_elevated", "❄️ Frozen & elevated posts"), T("board.best_scores_first", "best scores first · comments open")));
         if (!done.length) feed.appendChild(el("p", "bd-empty", T("board.no_closed_posts", "No closed posts yet.")));
         done.forEach(function (p, i) { feed.appendChild(p.post_kind === "council_update" ? bubble(p, v, i) : previewCard(p, v, i)); });
@@ -900,6 +904,36 @@
       statusLine.appendChild(el("span", "", status));
       statusLine.appendChild(el("span", "", (p.status === "active" ? T("board.score", "Score") : T("board.final_score", "Final score")) + " " + fmt(p.score)));
       b.appendChild(statusLine);
+      // Support / Neutral / Oppose on the card (dashboard v2 mockup). The server's rules still
+      // decide: can_vote is false for the author, a member under 18 and a closed post. With the
+      // open-before-vote rule on (locked_body), a first vote needs the post read, so the buttons
+      // open it and the member votes there; a vote already cast can be changed from the card.
+      if (p.status === "active" && p.can_vote) {
+        var vrow = el("div", "bd-card-votes");
+        [[1, "+1", "board.support", "Support"], [0, "0", "board.neutral", "Neutral"], [-1, "−1", "board.oppose", "Oppose"]].forEach(function (x) {
+          var vb = el("button", "bd-card-vote" + (p.my_vote === x[0] ? " is-on" : ""));
+          vb.type = "button";
+          vb.setAttribute("aria-pressed", p.my_vote === x[0] ? "true" : "false");
+          // Small round button with only the number (owner 26 Dec); the word stays for screen
+          // readers and as the hover tip.
+          vb.setAttribute("aria-label", x[1] + " " + T(x[2], x[3]));
+          vb.title = T(x[2], x[3]);
+          vb.appendChild(el("span", "bd-card-vote-mark", x[1]));
+          vb.addEventListener("click", function (e) {
+            e.stopPropagation();
+            if (p.locked_body) { openReadModal(p, v); return; }
+            vb.disabled = true;
+            api("/api/board/vote", { post_id: p.id, value: x[0] }).then(function () { Lock.voted(p.id); })
+              .catch(function (er) { vb.disabled = false; alert(er.message); });
+          });
+          vrow.appendChild(vb);
+        });
+        var vbar = el("div", "bd-bar bd-card-bar"), vfill = el("i");
+        vfill.style.width = Math.max(0, Math.min(100, Math.round(100 * p.score / (p.threshold || 1)))) + "%";
+        vbar.appendChild(vfill); vrow.appendChild(vbar);
+        b.appendChild(vrow);
+        if (p.locked_body) b.appendChild(el("small", "bd-card-vote-hint", T("board.read_then_vote", "Open the post to read it, then vote.")));
+      }
       if (p.edited_at) b.appendChild(el("small", "bd-preview-edited", T("board.edited", "edited")));
       // Stage 1 (board translation Step 4): heading line in the reader's mother tongue.
       if (p.translate_to) {
@@ -987,7 +1021,8 @@
       else if (p.status !== "active") readVotingEl.appendChild(el("div", "bd-meta-timeline", T("board.voted_range", "Voted {start} – {end}", { start: fmtDate(p.created_at), end: fmtDate(p.voting_end) })));
       if (p.can_vote) {
         var votes = el("div", "bd-votes");
-        [[1, "👍 +1"], [0, "➖ 0"], [-1, "👎 −1"]].forEach(function (x) {
+        // Same words as the card and the vote popup: +1 Support, 0 Neutral, −1 Oppose.
+        [[1, "+1 " + T("board.support", "Support")], [0, "0 " + T("board.neutral", "Neutral")], [-1, "−1 " + T("board.oppose", "Oppose")]].forEach(function (x) {
           var btn = el("button", "bd-vote" + (p.my_vote === x[0] ? " is-on" : ""), x[1]); btn.type = "button";
           btn.addEventListener("click", function () {
             api("/api/board/vote", { post_id: p.id, value: x[0] }).then(function () { Lock.voted(p.id); load(); }).catch(function (e) { alert(e.message); });
@@ -1183,7 +1218,14 @@
       });
     }
     composeOpenBtn.addEventListener("click", function () { if (lastView) openComposeModal(lastView, level, load); });
-    toggle.addEventListener("click", function () { view = view === "live" ? "frozen" : "live"; if (lastView) render(lastView); feed.scrollTop = 0; });
+    switchBtns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        var want = b.getAttribute("data-bd-view");
+        if (want === view) return;
+        view = want; if (lastView) render(lastView);
+        if (view === "frozen") feed.scrollTop = 0;
+      });
+    });
     // Live language switch: redraw this board's feed from the cached view (no refetch).
     document.addEventListener("qm-lang", function () { if (lastView) render(lastView); });
     self.setLevel = function (l) { view = "live"; level = l; root.setAttribute("data-level", l); return load(); };

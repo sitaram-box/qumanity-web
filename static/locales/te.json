@@ -4407,5 +4407,12 @@
   "dash.v2.road_title": "Road to activation",
   "dash.v2.search": "Search",
   "dash.v2.sign_out": "Sign out",
-  "dash.v2.to_go": "{n} to go"
+  "dash.v2.to_go": "{n} to go",
+  "board.read_then_vote": "Open the post to read it, then vote.",
+  "dash.v2.where_members_live": "Where members live",
+  "dash.v2.where_note": "Counts under 5 show as <5",
+  "dash.v2.who_lives_here": "Who lives here",
+  "err.location.children_must_level_below": "children must be a level below",
+  "board.switch_frozen": "Frozen posts",
+  "board.switch_live": "Live voting"
 }

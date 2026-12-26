@@ -4407,5 +4407,12 @@
   "dash.v2.road_title": "सक्रिय होने की राह",
   "dash.v2.search": "खोजें",
   "dash.v2.sign_out": "साइन आउट",
-  "dash.v2.to_go": "{n} बाक़ी"
+  "dash.v2.to_go": "{n} बाक़ी",
+  "board.read_then_vote": "पहले पोस्ट खोलकर पढ़ें, फिर वोट करें।",
+  "dash.v2.where_members_live": "सदस्य कहाँ रहते हैं",
+  "dash.v2.where_note": "5 से कम की गिनती <5 दिखती है",
+  "dash.v2.who_lives_here": "यहाँ कौन रहता है",
+  "err.location.children_must_level_below": "children must be a level below",
+  "board.switch_frozen": "बंद पोस्ट",
+  "board.switch_live": "चालू वोटिंग"
 }

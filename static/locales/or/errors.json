@@ -325,6 +325,7 @@
   "err.local_area.youre_not_currently_local": "ଆପଣ ଏବେ କୌଣସି ଲୋକାଲ୍ ଏରିଆରେ ନାହାନ୍ତି",
   "err.local_area.youve_been_local_area": "ଆପଣ ପୂର୍ବରୁ ଏକ ଲୋକାଲ୍ ଏରିଆରେ ଥିଲେ — ପୁଣି ଯୋଗଦେବାକୁ ଗାଁର Q-Punch ଙ୍କ ଅନୁମୋଦନ ଦରକାର; ତା ବଦଳରେ \"ସ୍ଥାନାନ୍ତର ଅନୁରୋଧ\" ବ୍ୟବହାର କରନ୍ତୁ",
   "err.local_areas.village_id_required": "village_id ଆବଶ୍ୟକ",
+  "err.location.children_must_level_below": "children must be a level below",
   "err.location.no_data_yet_location": "ଏହି ସ୍ଥାନ ପାଇଁ ଏଯାଏଁ କୌଣସି ତଥ୍ୟ ନାହିଁ",
   "err.location.provisional_location_id_must": "provisional_location_id must be a 'PROV-<n>' id",
   "err.location.sign_see_villages_members": "Please sign in to see a village's members",

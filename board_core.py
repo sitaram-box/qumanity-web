@@ -511,6 +511,9 @@ def board_view(conn, user_id, present_location, level, now=None, is_admin=False)
     # Block (P0-2, 2026-12-24): posts, comments and stars by members this viewer has blocked are
     # left out of what they see. Nothing is removed for anyone else.
     blocked = safety_core.blocked_ids(conn, user_id)
+    # A member under 18 reads the Board but never votes on it (owner's age ladder, 24 Dec 2026):
+    # cast_vote() refuses them, so the feed and the read view show them no vote buttons either.
+    viewer_minor = minor_core.is_minor_id(conn, user_id)
     # Visibility rule (2026-10-17): a board's own header shows this location's COLLECTIVE wallet
     # to every viewer, so it must be the public qoin_count, never the private rupee balance --
     # that stays behind /api/wallet/balance/<level>/<id>, gated to council/admin in app.py.
@@ -625,7 +628,7 @@ def board_view(conn, user_id, present_location, level, now=None, is_admin=False)
             # flag just never matched it, which is exactly why an escalated test post couldn't be
             # voted on at its new level: the vote buttons were hidden client-side even though the
             # backend would have accepted the vote). Also now excludes the post's own author.
-            "can_vote": active and p["post_kind"] in ("member", "test") and p["author_id"] != user_id,
+            "can_vote": active and p["post_kind"] in ("member", "test") and p["author_id"] != user_id and not viewer_minor,
             "can_comment": not active, "post_kind": p["post_kind"],
             "is_demo_post": bool(p["is_demo_post"]),
             "can_edit": within_edit_window, "can_delete": within_edit_window,

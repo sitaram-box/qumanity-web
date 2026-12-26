@@ -7528,11 +7528,13 @@ _STATS_CHILD_LEVEL = {"earth": "continent", "continent": "country", "country": "
                       "state": "district", "district": "tehsil", "tehsil": "village"}
 
 
-def _location_stats_children(conn, level, column, where, params):
+def _location_stats_children(conn, level, column, where, params, child=None):
     """Members per place one level down (UI/UX Phase 1 Statistics panel ranking), biggest first,
     every count through _suppress_small_count. Places with no members are simply absent. Names come
-    from the members' own location records (the same names they chose at registration)."""
-    child = _STATS_CHILD_LEVEL.get(level)
+    from the members' own location records (the same names they chose at registration).
+    child: a deeper level instead of the next one (the dashboard's "Where members live" map asks a
+    country for its states)."""
+    child = child or _STATS_CHILD_LEVEL.get(level)
     if not child:
         return []
     rows = conn.execute(
@@ -7547,7 +7549,7 @@ def _location_stats_children(conn, level, column, where, params):
     return [{"level": child, "id": r["id"], "name": r["name"] or r["id"], "count": _suppress_small_count(r["n"])} for r in rows]
 
 
-def _location_stats_payload(conn, level, location_id, basis, with_children=False):
+def _location_stats_payload(conn, level, location_id, basis, with_children=False, child_level=None):
     """Shared aggregation behind both /api/location/stats/<level>/<id> (JSON) and its
     .csv sibling below -- same query, same small-count suppression (see
     _suppress_small_count), same fields, just two different response formats.
@@ -7577,7 +7579,7 @@ def _location_stats_payload(conn, level, location_id, basis, with_children=False
     }
 
     if with_children:
-        payload["children"] = _location_stats_children(conn, level, column, where, params)
+        payload["children"] = _location_stats_children(conn, level, column, where, params, child=child_level)
 
     if level == "earth":
         return payload  # Earth-wide money/karma sums were never public (/api/earth/stats has none)
@@ -7620,7 +7622,19 @@ def api_location_stats(level, location_id):
     basis = request.args.get("basis", "present")
     conn = get_db()
     # ?children=1 (UI/UX Phase 1 Statistics panel): also members per place one level down.
-    payload = _location_stats_payload(conn, level, location_id, basis, with_children=request.args.get("children") == "1")
+    # ?children=<level> (dashboard v2 "Where members live" map): per place at that deeper level,
+    # e.g. a country's states. Same suppression either way.
+    want = request.args.get("children")
+    if want in ("", "0"):
+        want = None
+    child_level = None
+    if want and want != "1":
+        order = ("earth",) + _LOCATION_STATS_LEVELS
+        if want not in _LOCATION_STATS_LEVELS or order.index(want) <= order.index(level):
+            conn.close()
+            return jsonify({"error": "children must be a level below " + level}), 400
+        child_level = want
+    payload = _location_stats_payload(conn, level, location_id, basis, with_children=bool(want), child_level=child_level)
     conn.close()
     return jsonify(payload)
 

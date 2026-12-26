@@ -325,6 +325,7 @@
   "err.local_area.youre_not_currently_local": "ನೀವು ಈಗ ಯಾವುದೇ ಸ್ಥಳೀಯ ಪ್ರದೇಶದಲ್ಲಿಲ್ಲ",
   "err.local_area.youve_been_local_area": "ನೀವು ಹಿಂದೆ ಒಂದು ಸ್ಥಳೀಯ ಪ್ರದೇಶದಲ್ಲಿದ್ದಿರಿ — ಮತ್ತೆ ಸೇರಲು ಹಳ್ಳಿಯ Q-Punch ಅನುಮೋದನೆ ಬೇಕು; ಬದಲಾಗಿ \"ಸ್ಥಳಾಂತರ ವಿನಂತಿ\" ಬಳಸಿ",
   "err.local_areas.village_id_required": "village_id ಬೇಕು",
+  "err.location.children_must_level_below": "children must be a level below",
   "err.location.no_data_yet_location": "ಈ ಸ್ಥಳಕ್ಕೆ ಇನ್ನೂ ಮಾಹಿತಿ ಇಲ್ಲ",
   "err.location.provisional_location_id_must": "provisional_location_id must be a 'PROV-<n>' id",
   "err.location.sign_see_villages_members": "Please sign in to see a village's members",

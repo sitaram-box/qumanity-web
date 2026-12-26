@@ -978,8 +978,93 @@
       : T("dash.v2.road_note", "The village council opens at {goal} members, with at least 5 men and 5 women for each sign.", { goal: N(VILLAGE_GOAL) });
   }
 
+  // Who lives here (dashboard v2 mockup): one compact card from the same stats answer as the
+  // charts below it, so its numbers are the same public (rounded, "<5") figures.
+  var AGE_KEYS = { A1: "dash.age_short.balak", A2: "dash.age_short.yuvak", A3: "dash.age_short.vridh", A4: "dash.age_short.mentor" };
+  var AGE_EN = { A1: "Balak", A2: "Yuvak", A3: "Vridh", A4: "Mentor" };
+  function renderWho(prefix, stats) {
+    var box = document.getElementById(prefix + "-who");
+    if (!box) return;
+    var total = stats.total_humans;
+    box.hidden = !total || isSuppressed(total) || !stats.gender;
+    if (box.hidden) return;
+    var f = stats.gender.female, m = stats.gender.male;
+    document.getElementById(prefix + "-who-sex-label").textContent = genderLabel("female") + " · " + genderLabel("male");
+    document.getElementById(prefix + "-who-sex-n").textContent = formatCount(f) + " · " + formatCount(m);
+    document.getElementById(prefix + "-who-split-f").style.width = (sliceFraction(f, total) * 100) + "%";
+    document.getElementById(prefix + "-who-split-m").style.width = (sliceFraction(m, total) * 100) + "%";
+    var ages = document.getElementById(prefix + "-who-ages"); ages.innerHTML = "";
+    (stats.age_bands || []).forEach(function (band) {
+      var row = el("div", "qm-who-row");
+      row.appendChild(el("span", "", T(AGE_KEYS[band.code] || "", AGE_EN[band.code] || band.label) + " (" + band.label + ")"));
+      row.appendChild(el("b", "", formatCount(band.count)));
+      ages.appendChild(row);
+    });
+    var els = document.getElementById(prefix + "-who-els"); els.innerHTML = "";
+    ELEMENT_ORDER.forEach(function (name) {
+      var cell = el("div", "qm-who-el");
+      var mark = el("span", "qm-legend-swatch qm-tattva qm-tattva-" + name.toLowerCase()); mark.style.background = ELEMENT_COLORS[name];
+      cell.appendChild(mark);
+      cell.appendChild(el("b", "", formatCount((stats.elements || {})[name])));
+      cell.appendChild(el("small", "", elementLabel(name)));
+      els.appendChild(cell);
+    });
+  }
+
+  // Where members live (dashboard v2 mockup): India's states shaded by members living there.
+  // Counts come from the stats API (children=state), already suppressed/rounded there: "<5" gets
+  // the lightest grey, never a number. Drawn as plain SVG from static/data/india_states.geojson.
+  var INDIA_ID = "O_AS_IND", whereShapes = null;
+  function whereStateShapes() {
+    if (!whereShapes) whereShapes = fetch("/static/data/india_states.geojson").then(function (r) { return r.json(); });
+    return whereShapes;
+  }
+  function renderWhere(prefix, level, id) {
+    var box = document.getElementById(prefix + "-where");
+    if (!box) return;
+    box.hidden = true;
+    if (level !== "country" || id !== INDIA_ID) return;
+    Promise.all([whereStateShapes(), fetch("/api/location/stats/country/" + encodeURIComponent(id) + "?basis=present&children=state").then(function (r) { return r.json(); })])
+      .then(function (res) {
+        var geo = res[0], counts = {}, max = 0;
+        (res[1].children || []).forEach(function (c) { counts[c.id] = c; if (typeof c.count === "number" && c.count > max) max = c.count; });
+        var minX = 999, maxX = -999, minY = 999, maxY = -999, K = Math.cos(22 * Math.PI / 180);
+        function each(geom, fn) {
+          var polys = geom.type === "Polygon" ? [geom.coordinates] : geom.type === "MultiPolygon" ? geom.coordinates : [];
+          polys.forEach(function (poly) { poly.forEach(function (ring) { fn(ring); }); });
+        }
+        geo.features.forEach(function (f) { each(f.geometry, function (ring) { ring.forEach(function (pt) {
+          var x = pt[0] * K, y = -pt[1]; if (x < minX) minX = x; if (x > maxX) maxX = x; if (y < minY) minY = y; if (y > maxY) maxY = y; }); }); });
+        var W = 300, S = W / (maxX - minX), H = Math.round((maxY - minY) * S);
+        var NS = "http://www.w3.org/2000/svg", svg = document.createElementNS(NS, "svg");
+        svg.setAttribute("viewBox", "0 0 " + W + " " + H); svg.setAttribute("class", "qm-where-svg");
+        geo.features.forEach(function (f) {
+          var d = "";
+          each(f.geometry, function (ring) {
+            ring.forEach(function (pt, i) { d += (i ? "L" : "M") + ((pt[0] * K - minX) * S).toFixed(1) + "," + ((-pt[1] - minY) * S).toFixed(1); });
+            d += "Z";
+          });
+          var c = counts[f.properties.qm_state_id], n = c ? c.count : 0;
+          var fill = isSuppressed(n) ? "#DEDAD1" : (typeof n === "number" && n > 0)
+            ? "rgb(" + [0, 1, 2].map(function () { return Math.round(190 - 173 * (n / (max || 1))); }).join(",") + ")" : "#F4F1EA";
+          var path = document.createElementNS(NS, "path");
+          path.setAttribute("d", d); path.setAttribute("fill", fill);
+          var t = document.createElementNS(NS, "title"); t.textContent = f.properties.name + ": " + formatCount(n); path.appendChild(t);
+          svg.appendChild(path);
+        });
+        var map = document.getElementById(prefix + "-where-map"); map.innerHTML = ""; map.appendChild(svg);
+        var top = document.getElementById(prefix + "-where-top"); top.innerHTML = "";
+        (res[1].children || []).slice(0, 3).forEach(function (c) {
+          var row = el("div", "qm-who-row"); row.appendChild(el("span", "", c.name)); row.appendChild(el("b", "", formatCount(c.count))); top.appendChild(row);
+        });
+        box.hidden = false;
+      })
+      .catch(function (err) { console.error("Where members live: could not draw the map", err); });
+  }
+
   function renderRegisteredStats(prefix, stats) {
     renderRoad(prefix, stats);
+    renderWho(prefix, stats);
     var totalEl = document.getElementById(prefix + "-total");
     if (!totalEl) return;
     totalEl.textContent = formatCount(stats.total_humans);
@@ -1578,6 +1663,7 @@
     var panel = document.getElementById(prefix + "-content");
     if (panel) { panel.dataset.level = level; panel.dataset.locationId = id; panel.dataset.name = name || ""; }
     loadStatsFor(prefix, "/api/location/stats/" + level + "/" + encodeURIComponent(id) + "?basis=present");
+    renderWhere(prefix, level, id);
     loadWalletBalanceFor(prefix, level, id);
     loadCollectiveKarmaFor(prefix, level, id);
     if (tab === "public") {
