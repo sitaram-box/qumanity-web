@@ -24,6 +24,9 @@ body.hm {
   --h-error-bg: var(--qm-status-error-bg, #FBE9E7);
   --h-ok: var(--qm-status-ok, #1E7B34);
   --h-ok-bg: var(--qm-status-ok-bg, #E6F2E8);
+  --h-hl: #F2B705;        /* highlight yellow (same as the dashboard) */
+  --h-hl-press: #DDA600;  /* hover / pressed */
+  --h-hl-fg: #7B1E1E;     /* deep red text and symbols on the yellow */
   --h-display: var(--v-font-display, "Tiro Devanagari Sanskrit", "Noto Serif", Georgia, serif);
   --h-body: var(--v-font-body, "Noto Serif", Georgia, serif);
   --h-mono: var(--v-font-mono, "Noto Sans Mono", ui-monospace, Menlo, monospace);
@@ -158,8 +161,12 @@ body.hm :focus-visible { outline: 2px solid var(--h-ink); outline-offset: 3px; }
   display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 24px;
   font: 600 15px var(--h-body); text-decoration: none; cursor: pointer; border-radius: 2px; border: 1.5px solid var(--h-ink);
 }
-.hm-btn-solid { background: var(--h-ink); color: var(--h-white) !important; }
-.hm-btn-solid:hover { background: #2b2b2b; }
+/* Owner 26 Dec 2026 ("yellow and red everywhere", matching the dashboard): filled buttons are bright
+   haldi gold with bold kumkum-maroon text (#7B1E1E on #F2B705 = 5.6:1, WCAG AA), ink border. */
+.hm-btn-solid { background: var(--h-hl); color: var(--h-hl-fg) !important; border-color: var(--h-ink); font-weight: 700; }
+.hm-btn-solid:hover, .hm-btn-solid:active { background: var(--h-hl-press); }
+.hm-btn-solid svg { stroke: currentColor; }
+.hm-btn-solid:focus-visible { outline: 3px solid var(--h-ink); outline-offset: 2px; box-shadow: 0 0 0 5px var(--h-hl); }
 .hm-btn-line { background: var(--h-white); color: var(--h-ink) !important; }
 .hm-btn-line:hover { background: var(--h-grey-light); }
 .hm-submit { margin-bottom: 4px; }

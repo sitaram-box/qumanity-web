@@ -130,3 +130,24 @@ body.qm-vedic .qm-tp-num.is-sel { fill: var(--v-paper); }
 /* UI/UX pass, 26 Dec 2026: the "enter your PIN again" reminder after a restored draft is a
    calm note, not a red error (it was alarming people before they had typed anything). */
 body.qm-vedic .qm-flow-summary.is-info { background: var(--v-white); color: var(--v-ink); border: 1px solid var(--v-grey-light); border-left: 4px solid #F2B705; }
+
+/* Owner 26 Dec 2026 ("yellow and red everywhere", matching the dashboard): no black boxes on the
+   sign-up pages. Continue / Review / Create / Done and every chosen option (gender, chips, tabs,
+   time picker, map path) are haldi gold with bold kumkum maroon text (#7B1E1E on #F2B705 = 5.6:1,
+   WCAG AA), ink border. Selection follows the click: only the chosen one is yellow. */
+body.qm-vedic {
+  --qm-reg-hl: #F2B705;
+  --qm-reg-hl-press: #DDA600;
+  --qm-reg-hl-fg: #7B1E1E;
+}
+body.qm-vedic :is(.qm-flow-btn, .qm-rv-create-btn, .qm-btn-primary.qm-form-submit,
+  .qm-seg-btn.is-active, .qm-chip.is-on, .ri-tab-btn.is-active, .qm-tp-seg.is-active,
+  .qm-tp-ampm button.is-active, .qm-map-crumb button.is-current) {
+  background: var(--qm-reg-hl); color: var(--qm-reg-hl-fg); border-color: var(--v-ink); font-weight: 700;
+}
+body.qm-vedic :is(.qm-flow-btn, .qm-rv-create-btn, .qm-btn-primary.qm-form-submit):is(:hover, :active) { background: var(--qm-reg-hl-press); color: var(--qm-reg-hl-fg); }
+body.qm-vedic :is(.qm-flow-btn, .qm-rv-create-btn) svg { stroke: currentColor; }
+body.qm-vedic :is(.qm-flow-btn, .qm-rv-create-btn, .qm-btn-primary.qm-form-submit):focus-visible {
+  outline: 3px solid var(--v-ink); outline-offset: 2px; box-shadow: 0 0 0 5px var(--qm-reg-hl);
+}
+body.qm-vedic :is(.qm-flow-btn, .qm-rv-create-btn):disabled { background: var(--v-grey-light); color: var(--v-grey-dark); border-color: var(--v-grey-mid); }
