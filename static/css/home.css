@@ -693,3 +693,111 @@ body.hm.hm-typing .hm-band { display: none; }
 .hm-vedic { margin: 4px 0 14px; padding: 10px 12px; border: 1px solid var(--h-ink); border-left: 4px solid var(--h-red); font-size: 15px; line-height: 1.55; color: var(--h-ink); }
 .hm-vedic small { font-size: 12px; color: var(--h-grey-dark); white-space: nowrap; }
 
+
+/* ---- 12. Ocean, Earth and glass (owner 27 Dec 2026) ----
+   A dark, calm deep ocean behind everything (no light in the depths, no creatures), two slow wave
+   layers, the Earth's own ocean fading into it at the edge, and every card as dark ocean glass:
+   Private ID, PIN dots and the clock time in yellow, all other text bright white with a soft glow,
+   "Quantum + Humanity" and the mantra in shining yellow, the new-user button plain yellow.
+   Ocean colours are the homepage's background only; other pages keep the Vedic black and white. */
+body.hm {
+  --oc-glass: rgba(8, 36, 66, 0.55);
+  --oc-glass-solid: rgba(8, 36, 66, 0.94);
+  --oc-edge: rgba(160, 205, 240, 0.28);
+  --oc-white: #FFFFFF;
+  --oc-yellow: #FFD54A;
+  --oc-glow: 0 0 6px rgba(255, 255, 255, 0.45), 0 0 14px rgba(170, 215, 255, 0.25);
+  --oc-glow-yellow: 0 0 6px rgba(255, 213, 74, 0.6), 0 0 16px rgba(255, 200, 60, 0.35);
+  background: #04182E;
+  color: var(--oc-white);
+}
+html:has(body.hm) { background: #04182E; }
+body.hm::before {
+  content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(90% 60% at 50% 30%, rgba(30, 80, 130, 0.45) 0%, rgba(10, 40, 75, 0.15) 50%, transparent 75%),
+    linear-gradient(180deg, #0C2D52 0%, #082440 35%, #051A31 65%, #020D1B 100%);
+}
+.hm-waves { position: fixed; left: 0; right: 0; bottom: 0; height: 58vh; z-index: 0; pointer-events: none; overflow: hidden; }
+.hm-waves i { position: absolute; inset: 0 auto 0 0; width: 200%; background-repeat: repeat-x; background-size: 50% 100%; will-change: transform; }
+.hm-waves .hm-wave-a { background-image: url("../images/vedic/ocean-waves-a.svg"); opacity: 0.55; animation: hm-wave 38s linear infinite; }
+.hm-waves .hm-wave-b { background-image: url("../images/vedic/ocean-waves-b.svg"); opacity: 0.4; animation: hm-wave 61s linear infinite reverse; }
+@keyframes hm-wave { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+/* The Earth's ocean dissolves into the page's ocean: no rim, no halo. */
+.hm-earth {
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 52%, rgba(0, 0, 0, 0.6) 62%, transparent 71%);
+          mask-image: radial-gradient(circle at 50% 50%, #000 52%, rgba(0, 0, 0, 0.6) 62%, transparent 71%);
+  filter: saturate(0.95) brightness(0.9);
+}
+
+/* Glass cards */
+body.hm .hm-top, body.hm .hm-time, body.hm .hm-signin, body.hm .hm-new, body.hm .hm-foot {
+  background: var(--oc-glass);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2);
+  border: 1px solid var(--oc-edge);
+  color: var(--oc-white);
+}
+body.hm .hm-signin, body.hm .hm-new, body.hm .hm-time { box-shadow: 0 10px 36px rgba(0, 8, 20, 0.35); }
+body.hm .hm-top { border-width: 0 0 1px; padding-bottom: 10px; }
+body.hm .hm-foot { border-width: 1px 0 0; }
+body.hm .hm-time { padding: 12px 16px; }            /* the clock and icons never touch the card's edges */
+body.hm .hm-signin { padding: 16px 26px 12px; }
+/* "New here?" and the button share one row, so the glass card stays short and clear of the footer. */
+body.hm .hm-new { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 6px 14px; padding: 8px 14px; margin-top: 10px; }
+/* Once the PIN is open the glass cards need a little more room: the Q shrinks with the screen height
+   and the "New here?" words step aside, so the New Account card never runs into the footer. */
+body.hm.is-pin .hm-new-q, body.hm.is-error .hm-new-q { display: none; }
+body.hm.is-pin .hm-new, body.hm.is-error .hm-new { padding: 6px 12px; }
+body.hm.is-pin:not(.hm-typing) .hm-q, body.hm.is-error:not(.hm-typing) .hm-q { width: min(190px, 15vh); }
+@media (min-width: 601px), (min-height: 721px) { body.hm.is-pin .hm-band, body.hm.is-error .hm-band { --hm-band-min: 50px; } }
+body.hm .hm-main { padding-bottom: 10px; box-sizing: border-box; }
+/* Short screens with the PIN open: the New Account button stands on the ocean without its card. */
+@media (max-height: 800px) {
+  body.hm.is-pin .hm-new, body.hm.is-error .hm-new { background: transparent; border: 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; padding: 0; margin-bottom: 4px; }
+}
+@media (max-height: 780px) { body.hm.is-pin .hm-tagline, body.hm.is-error .hm-tagline { display: none; } }
+@media (max-height: 780px) { body.hm .hm-main .hm-new { padding: 4px 10px; margin-top: 6px; margin-bottom: 6px; } body.hm.is-pin:not(.hm-typing) .hm-q, body.hm.is-error:not(.hm-typing) .hm-q { width: min(190px, 12vh); margin-bottom: 6px; } }
+@media (max-width: 420px) { body.hm .hm-signin { padding: 12px 16px 10px; } body.hm .hm-new { padding: 6px 12px; } }
+@media (max-width: 420px) and (max-height: 700px) { body.hm .hm-new-q { display: none; } }
+@media (min-width: 601px) and (max-height: 780px) { body.hm:not(.is-pin):not(.is-error):not(.hm-typing) .hm-q { width: min(190px, 22vh); } }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  body.hm .hm-top, body.hm .hm-time, body.hm .hm-signin, body.hm .hm-new, body.hm .hm-foot { background: var(--oc-glass-solid); }
+}
+
+/* Bright white text that shines on the dark ocean */
+body.hm .hm-icon, body.hm .hm-icon-label, body.hm .hm-label, body.hm .hm-remember, body.hm .hm-new-q,
+body.hm .hm-signin .hm-link, body.hm .hm-forgot-links a, body.hm .hm-forgot-links span, body.hm .hm-date,
+body.hm .hm-time-digital small, body.hm .hm-vedic, body.hm .hm-foot, body.hm .hm-foot a, body.hm .hm-pin-eye {
+  color: var(--oc-white) !important; text-shadow: var(--oc-glow);
+}
+body.hm .hm-icon-label, body.hm .hm-remember, body.hm .hm-new-q, body.hm .hm-signin .hm-link, body.hm .hm-foot a { font-weight: 500; }
+body.hm .hm-label { font-weight: 600; }
+body.hm .hm-foot a:hover { text-decoration: underline; }
+body.hm .hm-pin-eye { filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.5)); }
+body.hm .hm-remember input { accent-color: var(--oc-yellow); }
+
+/* Yellow: the Private ID, PIN dots, clock time, the word "umanity" */
+body.hm .hm-slots i { color: var(--oc-yellow); border-bottom-color: rgba(255, 255, 255, 0.8); text-shadow: 0 0 8px rgba(255, 213, 74, 0.45); }
+body.hm .hm-slots i.is-filled, body.hm .hm-field.is-focus .hm-slots i.is-next { border-bottom-color: var(--oc-yellow); }
+body.hm .hm-boxes i { background: rgba(255, 255, 255, 0.06); border-color: rgba(255, 255, 255, 0.85); color: var(--oc-yellow); }
+body.hm .hm-boxes i.is-filled, body.hm .hm-field.is-focus .hm-boxes i.is-next { border-color: var(--oc-yellow); outline-color: var(--oc-yellow); }
+body.hm #hm-time-digital { color: var(--oc-yellow) !important; text-shadow: 0 0 8px rgba(255, 213, 74, 0.45); }
+body.hm .qm-brand-word { color: var(--oc-yellow) !important; text-shadow: 0 0 8px rgba(255, 213, 74, 0.45); }
+
+/* Shining yellow: "Quantum + Humanity" and the mantra */
+body.hm .hm-tagline, body.hm .hm-foot .qm-foot-mantra, body.hm .hm-foot .qm-foot-mantra span {
+  color: var(--oc-yellow) !important; font-weight: 700; text-shadow: var(--oc-glow-yellow);
+}
+/* A thin dark edge keeps the tagline readable where it crosses the Earth's light-blue ocean. */
+body.hm .hm-tagline { text-shadow: 0 0 2px rgba(2, 18, 38, 0.95), 0 0 4px rgba(2, 18, 38, 0.7), var(--oc-glow-yellow) !important; }
+
+/* Buttons: Sign in gold with dark text; New Account Registration plain yellow, no glow */
+body.hm .hm-signin .hm-btn-solid.hm-submit { background: #F2B705; border-color: #F2B705; color: #3A0D0D !important; }
+body.hm .hm-signin .hm-btn-solid.hm-submit:hover { background: #FFC81F; }
+body.hm .hm-new .hm-btn-line { background: transparent; color: var(--oc-yellow) !important; border: 1.5px solid var(--oc-yellow); font-weight: 600; text-shadow: none; box-shadow: none; }
+body.hm .hm-new .hm-btn-line:hover { background: rgba(255, 213, 74, 0.12); }
+body.hm .hm-new .hm-btn-line:focus-visible, body.hm .hm-signin :focus-visible, body.hm .hm-top :focus-visible { outline-color: var(--oc-yellow); }
+
+@media (prefers-reduced-motion: reduce) {
+  .hm-waves i { animation: none; }
+}

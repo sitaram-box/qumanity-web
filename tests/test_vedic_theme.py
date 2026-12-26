@@ -134,8 +134,10 @@ for path in sorted(glob.glob(os.path.join(ROOT, "static", "images", "vedic", "*.
     allowed = {"#111111", "#fff", "#ffffff", "#000", "#000000"}
     if os.path.basename(path) == "earth-subcontinent.svg":  # homepage background: faint paper greys only
         allowed = {"#efede7", "#e6e3dc", "#ece9e2", "#e2dfd7"}
-    if os.path.basename(path) == "earth-subcontinent-colour.svg":  # homepage only: grey land, light-yellow sub-continent
-        allowed = {"#efede7", "#e2dfd7", "#e8e6e1", "#d9d6cf", "#faeab4", "#e9cf78"}
+    if os.path.basename(path) == "earth-subcontinent-colour.svg":  # homepage only (owner 27 Dec): blue ocean, light-brown land, light-yellow sub-continent
+        allowed = {"#a9d3f0", "#7fb6e0", "#3f7cb2", "#1d4f82", "#b7d7ee", "#8fbce0", "#d8c29c", "#bfa57c", "#faeab4", "#e9cf78"}
+    if os.path.basename(path).startswith("ocean-waves-"):  # homepage only (owner 27 Dec): wave bands use rgba() blues, no hex
+        allowed = set()
     if os.path.basename(path) in ("q-mark-color.svg", "q-favicon.svg"):  # owner 26 Dec 2026: red chakra + feather, yellow ring
         allowed = allowed | {"#a52019", "#f2b705"}
     check(f"{os.path.basename(path)}: only black, white or ink" + (" (or its paper greys)" if len(allowed) == 4 else (" (and the Q icon's red and yellow)" if len(allowed) == 7 else "")),

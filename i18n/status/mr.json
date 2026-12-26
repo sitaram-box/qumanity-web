@@ -3148,6 +3148,7 @@
   "home.main.map_of_india_coloured_by": {"state": "machine", "en": "28fe2707b9"},
   "home.main.mediate_a_dispute": {"state": "machine", "en": "bf7f08c7d8"},
   "home.main.members_registered_on_qumanity_by": {"state": "machine", "en": "01a06f8faa"},
+  "home.main.new_account_registration": {"state": "todo", "en": "4c10057ae9"},
   "home.main.plant_a_tree": {"state": "machine", "en": "bd8f184c59"},
   "home.main.preserve_a_tradition": {"state": "machine", "en": "087b385a3f"},
   "home.main.qumanity_is_not_a_product": {"state": "machine", "en": "bebaa35b6e"},

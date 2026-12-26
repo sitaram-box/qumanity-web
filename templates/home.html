@@ -21,6 +21,7 @@
 {% from "partials/_brand_lockup.html" import brand_lockup, brand_mantra with context %}
   <a data-i18n="home.page.skip_to_content" class="hm-skip" href="#hm-signin-slot">Skip to content</a>
   <div class="hm-earth" aria-hidden="true"></div>
+  <div class="hm-waves" aria-hidden="true"><i class="hm-wave-a"></i><i class="hm-wave-b"></i></div>
 
   <header class="hm-top">
     <a class="hm-lockup" href="{{ logo_href }}" data-i18n-attr="aria-label:home.hm_nav.qumanity_home" aria-label="Qumanity home">
@@ -176,7 +177,7 @@
 
     <div class="hm-new">
       <span class="hm-new-q" data-i18n="home.new.new_here">New here?</span>
-      <a class="hm-btn hm-btn-line" id="hm-new-open" href="{{ url_for('register') }}" aria-haspopup="dialog" data-i18n="home.main.create_your_account">Create your account</a>
+      <a class="hm-btn hm-btn-line" id="hm-new-open" href="{{ url_for('register') }}" aria-haspopup="dialog" data-i18n="home.main.new_account_registration">New Account Registration →</a>
     </div>
   </main>
 

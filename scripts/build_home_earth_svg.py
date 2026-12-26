@@ -72,8 +72,13 @@ def build() -> str:
 
 
 OUT_COLOUR = ROOT / "static" / "images" / "vedic" / "earth-subcontinent-colour.svg"
-LAND_GREY, LAND_EDGE = "#E8E6E1", "#D9D6CF"      # other countries: light grey
-SUB_YELLOW, SUB_EDGE = "#FAEAB4", "#E9CF78"      # the Indian sub-continent: light haldi yellow
+# Owner 27 Dec 2026 (ocean homepage): ocean light blue, land light brown, sub-continent light yellow.
+LAND_BROWN, LAND_EDGE = "#D8C29C", "#BFA57C"     # other countries: light brown
+SUB_YELLOW, SUB_EDGE = "#FAEAB4", "#E9CF78"      # the Indian sub-continent: light haldi yellow (unchanged)
+GRID_BLUE, RIM_BLUE = "#B7D7EE", "#8FBCE0"       # lat/long lines and the rim on the ocean
+# The Earth's ocean: light blue in the middle, darker towards the edge, where the page's CSS mask
+# fades it into the homepage's deep ocean so the two oceans join with no hard rim.
+OCEAN_STOPS = (("0", "#A9D3F0"), ("0.6", "#7FB6E0"), ("0.9", "#3F7CB2"), ("1", "#1D4F82"))
 
 
 def filled(points):  # noqa: D401
@@ -105,8 +110,8 @@ def _parts(geom):
 
 def build_colour() -> str:
     """Homepage-only copy (owner 2026-12-26): the Earth turned so the whole Indian sub-continent sits
-    just above the globe's middle, the other countries filled light grey and the sub-continent light
-    yellow. India is drawn from india_outline.geojson (the app's India map: all of Jammu & Kashmir
+    just above the globe's middle; since 27 Dec on a light-blue ocean, other countries light brown,
+    the sub-continent light yellow. India is drawn from india_outline.geojson (the app's India map: all of Jammu & Kashmir
     and Ladakh, including the areas under Pakistani and Chinese control, and Arunachal Pradesh),
     and every neighbour's shape has India cut out of it, so no line crosses India's own outline.
     The blank Q-Card and About keep the grey original."""
@@ -132,17 +137,19 @@ def build_colour() -> str:
                 continue
             (sub_fill if in_sub else grey_fill).append(filled(pts))
             (sub_line if in_sub else grey_line).append(path([proj(lo, la) if la < 75 else (0, 0, False) for lo, la in ring]))
+    stops = "".join(f'<stop offset="{o}" stop-color="{c}"/>' for o, c in OCEAN_STOPS)
     return (
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" aria-hidden="true">'
-        '<defs><clipPath id="g"><circle cx="500" cy="500" r="500"/></clipPath></defs>'
+        '<defs><clipPath id="g"><circle cx="500" cy="500" r="500"/></clipPath>'
+        f'<radialGradient id="oc" cx="45%" cy="40%" r="60%">{stops}</radialGradient></defs>'
+        '<circle cx="500" cy="500" r="500" fill="url(#oc)"/>'
         '<g clip-path="url(#g)" fill="none" stroke-linejoin="round">'
-        f'<path stroke="#EFEDE7" stroke-width="1.2" d="{"".join(grid)}"/>'
-        f'<path fill="{LAND_GREY}" fill-rule="evenodd" d="{"".join(grey_fill)}"/>'
+        f'<path stroke="{GRID_BLUE}" stroke-width="1.2" d="{"".join(grid)}"/>'
+        f'<path fill="{LAND_BROWN}" fill-rule="evenodd" d="{"".join(grey_fill)}"/>'
         f'<path stroke="{LAND_EDGE}" stroke-width="1.1" d="{"".join(grey_line)}"/>'
         f'<path fill="{SUB_YELLOW}" d="{"".join(sub_fill)}"/>'
         f'<path stroke="{SUB_EDGE}" stroke-width="1.2" d="{"".join(sub_line)}"/>'
-        '</g><circle cx="500" cy="500" r="498" fill="none" stroke="#E2DFD7" stroke-width="2"/></svg>\n')
-
+        f'</g><circle cx="500" cy="500" r="498" fill="none" stroke="{RIM_BLUE}" stroke-width="2"/></svg>\n')
 
 if __name__ == "__main__":
     OUT.write_text(build(), encoding="utf-8")
