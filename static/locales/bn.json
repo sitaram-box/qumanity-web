@@ -4392,5 +4392,9 @@
   "about.book.tattva_prithvi_en": "Earth · square",
   "about.book.tattva_title": "The five great elements",
   "about.book.tattva_vayu": "Vayu",
-  "about.book.tattva_vayu_en": "Air · circle"
+  "about.book.tattva_vayu_en": "Air · circle",
+  "reg_create_no_answer": "The connection dropped before Qumanity answered. Your details are still here. Check the signal and press \"Create my account\" again: if the account was already made, the same one comes back.",
+  "tablet_idle_stay": "Stay signed in",
+  "tablet_idle_text": "This tablet signs out in {s} seconds so the next person can't use your account.",
+  "tablet_idle_title": "Still here?"
 }

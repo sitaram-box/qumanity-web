@@ -24,6 +24,7 @@
   "reg_country": "ದೇಶ",
   "reg_create": "ನನ್ನ ಖಾತೆ ರಚಿಸಿ",
   "reg_create_failed": "ನಿಮ್ಮ ಖಾತೆ ರಚನೆಯಾಗಲಿಲ್ಲ: {e}",
+  "reg_create_no_answer": "The connection dropped before Qumanity answered. Your details are still here. Check the signal and press \"Create my account\" again: if the account was already made, the same one comes back.",
   "reg_create_note": "ಮುಂದೆ, ನಿಮ್ಮ 9 ಅಂಕಿಯ Private ID ಸಿಗುತ್ತದೆ. ಅದು ಮತ್ತು ನಿಮ್ಮ PIN ನಿಂದ ಸೈನ್ ಇನ್ ಮಾಡುತ್ತೀರಿ.",
   "reg_creating": "ನಿಮ್ಮ ಖಾತೆ ರಚಿಸಲಾಗುತ್ತಿದೆ…",
   "reg_did_you_mean": "ನೀವು {n} ಎಂದು ಹೇಳಬೇಕಿತ್ತೇ?",

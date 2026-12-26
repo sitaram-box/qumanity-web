@@ -30,6 +30,7 @@
     birthPublic: { zone: null, state: null, district: null, tehsil: null, village: null },
     presentPublic: { zone: null, state: null, district: null, tehsil: null, village: null },
     registeredResult: null,
+    requestKey: null,
   };
 
   var worldData = null;
@@ -293,6 +294,7 @@
         tob: document.getElementById("field-tob").value, tobUnknown: document.getElementById("field-tob-unknown").checked,
         places: { birth: placeIds("birth"), present: placeIds("present"), newPlaces: state.newPlaces },
         language: document.getElementById("field-language").value,
+        requestKey: state.requestKey || null,
       };
       draftFields.forEach(function (id) { d[id] = document.getElementById(id).value; });
       sessionStorage.setItem(DRAFT_KEY, JSON.stringify(d));
@@ -1251,6 +1253,16 @@
     return JSON.parse(JSON.stringify(loc, function (k, v) { return k === "name_local" ? undefined : v; }));
   }
 
+  // A random one-time key for safe retry; crypto.randomUUID where the browser has it.
+  function newRequestKey() {
+    try { if (window.crypto && window.crypto.randomUUID) return window.crypto.randomUUID(); } catch (e) {}
+    var out = "", hex = "0123456789abcdef";
+    var buf = new Uint8Array(16);
+    (window.crypto || window.msCrypto).getRandomValues(buf);
+    for (var i = 0; i < buf.length; i++) out += hex[buf[i] >> 4] + hex[buf[i] & 15];
+    return out;
+  }
+
   var reviewSubmitBtn = $id("review-submit-btn");
   var dupDialog = $id("dup-dialog");
   function submitRegistration(confirmDuplicate) {
@@ -1271,17 +1283,26 @@
       referred_by_public_id: hasHelper ? "" : state.form.referredByPublicId,
     };
     if (confirmDuplicate) payload.confirm_new_account_despite_duplicate = true;
+    // Safe retry (registration_retry_core.py): one random key per registration, reused when Create
+    // is pressed again after a dropped connection, so the server hands back the account it already
+    // made instead of a duplicate error. A new key only after a definite answer from the server.
+    if (!state.requestKey) { state.requestKey = newRequestKey(); saveDraft(); }
+    payload.request_key = state.requestKey;
 
     var done = false;
+    var reached = false;
     fetch("/api/auth/register", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) })
-      .then(function (res) { return res.json().then(function (body) { return { status: res.status, ok: res.ok, body: body }; }); })
+      .then(function (res) { reached = true; return res.json().then(function (body) { return { status: res.status, ok: res.ok, body: body }; }); })
       .then(function (result) {
         if (result.status === 409 && result.body.error === "duplicate_identity") {
           if (result.body.recover_url) $id("dup-recover").href = result.body.recover_url;
           if (dupDialog.showModal) dupDialog.showModal(); else dupDialog.setAttribute("open", "");
           return;
         }
-        if (!result.ok) throw new Error(result.body.error || t("reg_failed", "Registration failed"));
+        if (!result.ok) {
+          state.requestKey = null;  // the server said no: the next Create is a new attempt
+          throw new Error(result.body.error || t("reg_failed", "Registration failed"));
+        }
         state.registeredResult = result.body;
         try { sessionStorage.removeItem(DRAFT_KEY); } catch (e) {}
         draftPaused = true;
@@ -1312,7 +1333,13 @@
         setTimeout(function () { window.location.href = result.body.redirect || "/dashboard"; }, 150);
       })
       .catch(function (err) {
-        errorEl.textContent = t("reg_create_failed", "Your account wasn't created: {e}").replace("{e}", err.message);
+        // No answer at all (weak signal, connection dropped): the account may or may not exist yet.
+        // Keep the same key, so pressing Create again brings back the same account, never a second one.
+        if (!reached) {
+          errorEl.textContent = t("reg_create_no_answer", "The connection dropped before Qumanity answered. Your details are still here. Check the signal and press \"Create my account\" again: if the account was already made, the same one comes back.");
+        } else {
+          errorEl.textContent = t("reg_create_failed", "Your account wasn't created: {e}").replace("{e}", err.message);
+        }
         errorEl.hidden = false;
       })
       .then(function () {
@@ -1446,6 +1473,7 @@
     if (!d) { clearForms(); suggestPageLanguage(); draftPaused = false; goToStep("private"); return; }
     restoreAbout(d);
     collectAbout();
+    if (d.requestKey) state.requestKey = d.requestKey;  // a Create that may already have gone through
     return restorePlaces(d.places || {}).then(function () {
       if (d.language) pickLanguage(d.language); else suggestPageLanguage();
       state.form.language = d.language || $id("field-language").value || "";

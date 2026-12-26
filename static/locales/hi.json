@@ -4392,5 +4392,9 @@
   "about.book.tattva_prithvi_en": "Earth · square",
   "about.book.tattva_title": "The five great elements",
   "about.book.tattva_vayu": "Vayu",
-  "about.book.tattva_vayu_en": "Air · circle"
+  "about.book.tattva_vayu_en": "Air · circle",
+  "reg_create_no_answer": "Qumanity का जवाब आने से पहले कनेक्शन टूट गया। आपकी जानकारी यहीं है। सिग्नल देखें और फिर से \"मेरा खाता बनाएँ\" दबाएँ: अगर खाता बन चुका है, तो वही खाता वापस आएगा।",
+  "tablet_idle_stay": "साइन इन रहें",
+  "tablet_idle_text": "यह टैबलेट {s} सेकंड में साइन आउट हो जाएगा, ताकि अगला व्यक्ति आपका खाता इस्तेमाल न कर सके।",
+  "tablet_idle_title": "अभी यहीं हैं?"
 }

@@ -27,6 +27,13 @@
   "use strict";
 
   var SAFFRON = "#FF9933", GOLD = "#D4AF37", INK = "#0b0d22", MUTED = "#2a2f5e", SUB = "#5a4a1f";
+  var INDIA = "#3a3f7a", LINE = "#ffffff", SEL_LINE = "#fff7e0", DOT_LINE = "#ffffff";
+  // Black-and-white theme (owner approved the v2 Registration mockups, 26 Dec 2026): paper and
+  // greys for the land, ink lines, Present = solid ink, Birth = dark grey. No colour on the map.
+  if (global.document && document.body && document.body.classList.contains("qm-vedic")) {
+    SAFFRON = "#111111"; GOLD = "#5E5E5E"; INK = "#5E5E5E"; MUTED = "#F1EEE7"; SUB = "#DEDAD1";
+    INDIA = "#E6E3DC"; LINE = "#8C8C8C"; SEL_LINE = "#111111"; DOT_LINE = "#111111";
+  }
   var POINT_ONLY = [
     { id: "O_AS_MDV", name: "Maldives", latlng: [3.2, 73.2] },
     { id: "O_AS_BLC", name: "Balochistan", latlng: [28.4, 65.6] },
@@ -115,8 +122,8 @@
     function selColor(id) { return selected.present.indexOf(id) !== -1 ? SAFFRON : GOLD; }
 
     function baseStyle(id, fill, opacity) {
-      if (isSelected(id)) return { fillColor: selColor(id), fillOpacity: 0.85, color: "#fff7e0", weight: 2, opacity: 1 };
-      return { fillColor: fill, fillOpacity: opacity, color: "#ffffff", weight: 0.5, opacity: 0.45 };
+      if (isSelected(id)) return { fillColor: selColor(id), fillOpacity: 0.85, color: SEL_LINE, weight: 2, opacity: 1 };
+      return { fillColor: fill, fillOpacity: opacity, color: LINE, weight: 0.5, opacity: LINE === "#ffffff" ? 0.45 : 0.9 };
     }
 
     // Each view is built into its own `reg` (id -> {layer, restyle}); show() swaps it in.
@@ -124,7 +131,7 @@
       reg[id] = { layer: lyr, restyle: restyle };
       lyr.bindTooltip(tip(name, id), { sticky: true, className: "qm-map-tip", direction: "top", offset: [0, -8] });
       lyr.on("mouseover", function () {
-        if (lyr.setStyle) lyr.setStyle({ fillColor: TARGET_COLOR[target], fillOpacity: 0.7, weight: 1.6, opacity: 1, color: "#fff7e0" });
+        if (lyr.setStyle) lyr.setStyle({ fillColor: TARGET_COLOR[target], fillOpacity: 0.7, weight: 1.6, opacity: 1, color: SEL_LINE });
       });
       lyr.on("mouseout", function () { restyle(); });
       lyr.on("click", function () { if (opts.onPick) opts.onPick({ level: level, id: id }); });
@@ -150,15 +157,15 @@
     function subcontinentLayer(reg) {
       return getJSON("subcontinent_countries.geojson").then(function (d) {
         var group = L.geoJSON(d, {
-          style: function (f) { return baseStyle(f.properties.qm_country_id, f.properties.qm_country_id === "O_AS_IND" ? "#3a3f7a" : MUTED, 0.75); },
+          style: function (f) { return baseStyle(f.properties.qm_country_id, f.properties.qm_country_id === "O_AS_IND" ? INDIA : MUTED, 0.75); },
           onEachFeature: function (f, lyr) {
             wire(reg, lyr, f.properties.qm_country_id, f.properties.name, "country", function () { group.resetStyle(lyr); });
           },
         });
         var dots = POINT_ONLY.map(function (p) {
-          var dot = L.circleMarker(p.latlng, { radius: 7, color: "#ffffff", weight: 1, fillColor: GOLD, fillOpacity: 0.85 });
+          var dot = L.circleMarker(p.latlng, { radius: 7, color: DOT_LINE, weight: 1, fillColor: DOT_LINE === "#ffffff" ? GOLD : "#FFFFFF", fillOpacity: 0.85 });
           var restyle = function () {
-            dot.setStyle(isSelected(p.id) ? { fillColor: selColor(p.id), radius: 9, weight: 2 } : { fillColor: GOLD, radius: 7, weight: 1 });
+            dot.setStyle(isSelected(p.id) ? { fillColor: selColor(p.id), radius: 9, weight: 2 } : { fillColor: DOT_LINE === "#ffffff" ? GOLD : "#FFFFFF", radius: 7, weight: 1.5 });
           };
           wire(reg, dot, p.id, p.name, "country", restyle);
           restyle();

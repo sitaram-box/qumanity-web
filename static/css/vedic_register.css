@@ -98,8 +98,8 @@ body.qm-vedic .qm-rv-badge { color: var(--v-ink) !important; background: var(--v
 body.qm-vedic .qm-dup { background: var(--v-white); color: var(--v-ink); border: 3px double var(--v-ink); border-radius: 3px; }
 body.qm-vedic .qm-dup::backdrop { background: rgba(17, 17, 17, 0.55); }
 
-/* Phone: the sticky action bar is paper too. */
-@media (max-width: 640px) {
+/* Phone and tablet: the sticky action bar is paper too. */
+@media (max-width: 1366px) {
   body.qm-vedic .qm-flow-actions { background: var(--v-paper); border-top: 3px double var(--v-ink); }
 }
 

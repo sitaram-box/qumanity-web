@@ -429,6 +429,39 @@ body.qm-cosmic-register {
 .qm-reg-foot { text-align: center; font-size: 0.78rem; padding: 18px 16px 28px; }
 .qm-reg-foot a { color: var(--qm-text-muted); }
 
+/* ---------- Tablets, 8 to 11 inch (owner 26 Dec 2026: on-ground registration on an Android tab) ----------
+   Portrait is 600-999 px wide, landscape 1000-1366 px. The same page as a desktop browser, so the
+   app and the website stay identical; only the space is shared out differently:
+   - Continue / Back stay in a bar at the bottom of the screen, so they never fall below the fold
+     and nothing sits behind them (the help bubble is hidden during sign-up here);
+   - landscape: map left, boxes right, the map fills the screen height above the bar;
+   - portrait: map on top, about a third of the screen, the boxes under it;
+   - every tap target is at least 48 px. */
+@media (min-width: 641px) and (max-width: 1366px) {
+  .qm-flow-actions {
+    position: sticky; bottom: 0; z-index: 5; margin-top: 18px;
+    padding: 12px 0 calc(12px + env(safe-area-inset-bottom, 0px)) 0;
+    background: rgba(10, 10, 26, 0.96); border-top: 1px solid var(--rf-line);
+  }
+  .qm-flow-back { min-height: 48px; padding: 0 12px 0 4px; }
+  .qm-flow-btn { min-height: 52px; min-width: 180px; }
+  .qm-f-iconbtn { min-width: 44px; min-height: 44px; }
+  .qm-check { min-height: 44px; }
+  /* No help bubble during sign-up on a tablet (the approved tablet plan): it sat over the bar.
+     Help stays one tap away on the homepage and every page after sign-up. */
+  .qs-root, .qs-spacer { display: none; }
+}
+@media (min-width: 1000px) and (max-width: 1366px) {
+  .qm-places { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); }
+  .qm-places-map { top: 8px; }
+  /* header 70 + stepper 70 + title 90 + bar 80: the rest is map. */
+  .qm-map { height: clamp(320px, calc(100dvh - 320px), 640px); min-height: 0; }
+  .qm-places-head { padding-top: 6px; }
+}
+@media (min-width: 641px) and (max-width: 999px) {
+  .qm-map { height: clamp(300px, 34dvh, 460px); }
+}
+
 /* ---------- Phone ---------- */
 @media (max-width: 640px) {
   .qm-reg-top { padding: 10px 16px; }

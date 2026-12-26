@@ -24,6 +24,7 @@
   "reg_country": "ਦੇਸ਼",
   "reg_create": "ਮੇਰਾ ਖਾਤਾ ਬਣਾਓ",
   "reg_create_failed": "ਤੁਹਾਡਾ ਖਾਤਾ ਨਹੀਂ ਬਣਿਆ: {e}",
+  "reg_create_no_answer": "The connection dropped before Qumanity answered. Your details are still here. Check the signal and press \"Create my account\" again: if the account was already made, the same one comes back.",
   "reg_create_note": "ਅੱਗੇ, ਤੁਹਾਨੂੰ ਆਪਣੀ 9 ਅੰਕਾਂ ਵਾਲੀ Private ID ਮਿਲੇਗੀ। ਇਸ ਨਾਲ ਅਤੇ ਆਪਣੇ PIN ਨਾਲ ਤੁਸੀਂ ਸਾਈਨ ਇਨ ਕਰੋਗੇ।",
   "reg_creating": "ਤੁਹਾਡਾ ਖਾਤਾ ਬਣ ਰਿਹਾ ਹੈ…",
   "reg_did_you_mean": "ਕੀ ਤੁਹਾਡਾ ਮਤਲਬ {n} ਸੀ?",

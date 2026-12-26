@@ -72,6 +72,7 @@ import q_card_core
 import reports_core
 import safety_core
 import app_shell_core
+import registration_retry_core
 import data_rights_core
 import duplicate_core
 import device_core
@@ -355,6 +356,24 @@ def _set_request_language():
     g.lang_param = i18n_core.normalize(param) if user is None else None
     g.lang_signed_in = user is not None
     return None
+
+
+@app.after_request
+def _app_tablet_idle_script(response):
+    """Shared-tablet rule (owner, 26 Dec 2026): on the phone app running on a tablet, a signed-in
+    page gets static/js/tablet_idle.js, which signs out after 10 minutes without a touch. Browsers,
+    phones and signed-out pages are untouched."""
+    if (session.get("user_id") is None or response.status_code != 200 or response.direct_passthrough
+            or response.mimetype != "text/html"
+            or not app_shell_core.is_app_tablet(request.headers.get("User-Agent", ""))):
+        return response
+    page = response.get_data(as_text=True)
+    if "</body>" not in page or "js/tablet_idle.js" in page:
+        return response
+    tag = '<script src="' + url_for("static", filename="js/tablet_idle.js") + '" defer></script>'
+    head, _, tail = page.rpartition("</body>")
+    response.set_data(head + tag + "</body>" + tail)
+    return response
 
 
 @app.after_request
@@ -8032,6 +8051,39 @@ def _create_new_places(conn, user_id, state_id, present_location, plan):
         present_location["village"] = {"id": village_id, "name": plan["village"]["name"]}
 
 
+def _registration_replay(data, request_key):
+    """The answer to a repeated Create (same one-time key, same helper, within 30 minutes), or None
+    to register normally. Same response shape as the first answer's fields the page reads."""
+    helper_user_id = None
+    if data.get("assisted"):
+        if data.get("helper_private_id"):
+            helper_user_id, helper_error = _verify_helper(data.get("helper_private_id"), data.get("helper_pin"))
+            if helper_error:
+                return jsonify({"error": helper_error}), 403
+        elif session.get("user_id"):
+            helper_user_id = session["user_id"]
+    conn = get_db()
+    try:
+        user_id = registration_retry_core.find(conn, request_key, helper_user_id)
+        if user_id is None:
+            return None
+        user = conn.execute(
+            "SELECT id, private_id_9digit, account_id FROM users WHERE id = ? AND is_removed = 0", (user_id,)
+        ).fetchone()
+    finally:
+        conn.close()
+    if not user:
+        return None
+    body = {"user_id": user["id"], "private_code": user["private_id_9digit"], "account_id": user["account_id"],
+            "replayed": True}
+    if helper_user_id:
+        body.update({"token": None, "assisted": True, "redirect": url_for("register")})
+        return jsonify(body), 201
+    session["user_id"] = user["id"]
+    body.update({"token": None, "redirect": url_for("dashboard")})
+    return jsonify(body), 201
+
+
 @app.route("/api/auth/register", methods=["POST"])
 def api_auth_register():
     """Register a user in one shot: personal details + contact info +
@@ -8040,6 +8092,14 @@ def api_auth_register():
     session, and update that location's elemental counts. Email and phone
     are optional (format-checked only if given); password is required."""
     data = request.get_json(force=True) or {}
+    # Safe retry (registration_retry_core): a repeat of Create with the same one-time key, after the
+    # first answer was lost on a weak connection, gets the account it already made instead of a
+    # duplicate error, so the new member's Private ID is never lost.
+    request_key = registration_retry_core.clean_key(data.get("request_key"))
+    if request_key:
+        replay = _registration_replay(data, request_key)
+        if replay is not None:
+            return replay
     # "I don't remember my exact birth time" (2026-10-19): noon is a placeholder to let
     # Kundali/zodiac build at all, never a real claim about this user's birth time -- whatever
     # tob the client sent is discarded, not merely defaulted, so a future client bug can't smuggle
@@ -8299,6 +8359,7 @@ def api_auth_register():
         (user_id, balance["fire_balance"], balance["earth_balance"], balance["air_balance"],
          balance["water_balance"], balance["space_balance"], balance["dominant_element"]),
     )
+    registration_retry_core.record(conn, request_key, user_id, helper_user_id)
     conn.commit()
 
     # The 12-digit search code for this Account ID (otherwise only created by the start-up backfill).

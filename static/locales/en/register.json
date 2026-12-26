@@ -24,6 +24,7 @@
   "reg_country": "Country",
   "reg_create": "Create my account",
   "reg_create_failed": "Your account wasn't created: {e}",
+  "reg_create_no_answer": "The connection dropped before Qumanity answered. Your details are still here. Check the signal and press \"Create my account\" again: if the account was already made, the same one comes back.",
   "reg_create_note": "Next, you'll get your 9-digit Private ID. You sign in with it and your PIN.",
   "reg_creating": "Creating your account…",
   "reg_did_you_mean": "Did you mean {n}?",
