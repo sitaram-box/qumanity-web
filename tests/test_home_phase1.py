@@ -58,7 +58,7 @@ check("short screens may scroll instead of clipping", "@media (max-height: 600px
 check("the Earth background file exists", os.path.exists(os.path.join(ROOT, "static", "images", "vedic", "earth-subcontinent.svg")))
 
 print("Header")
-check("top-left lockup with the Q v4 mark", 'class="hm-lockup"' in html and "q-v4/q-mark-black.svg" in html)
+check("top-left lockup with the Q v4 mark", 'class="hm-lockup"' in html and "q-v4/q-mark-color.svg" in html)
 icons = html[html.index('class="hm-icons"'):html.index("</nav>", html.index('class="hm-icons"'))]
 check("language picker is the first icon", "qm-lang" in icons and icons.index("qm-lang") < icons.index('href="/about"'))
 check("About, Statistics, Contact in that order",

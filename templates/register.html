@@ -27,7 +27,7 @@
        "Sign in" link -- the old light header, page title and slogan are gone. The logo keeps
        logo_nav.js's "Leave registration?" confirmation via data-logo-nav on <body>. -->
   <header class="qm-reg-top">
-    <a class="qm-reg-brand" href="{{ logo_href }}">{% if theme.enabled() %}<span class="qm-v-lockup"><img data-i18n-attr="alt:register.page.qumanity" src="{{ static_versioned('images/q-v4/q-mark-black.svg') }}" alt="Qumanity" /><span class="qm-v-wordmark" aria-hidden="true">umanity<small>.in</small></span></span>{% else %}<img data-i18n-attr="alt:register.page.qumanity" class="qm-logo" src="{{ static_versioned('images/logo-qumanity-lockup-dark.svg') }}" alt="Qumanity" />{% endif %}</a>
+    <a class="qm-reg-brand" href="{{ logo_href }}">{% if theme.enabled() %}<span class="qm-v-lockup"><img data-i18n-attr="alt:register.page.qumanity" src="{{ static_versioned('images/q-v4/q-mark-color.svg') }}" alt="Qumanity" /><span class="qm-v-wordmark" aria-hidden="true">umanity<small>.in</small></span></span>{% else %}<img data-i18n-attr="alt:register.page.qumanity" class="qm-logo" src="{{ static_versioned('images/logo-qumanity-lockup-dark.svg') }}" alt="Qumanity" />{% endif %}</a>
     <p class="qm-reg-top-signin"><span data-i18n="reg_already_member">Already a member?</span> <a href="{{ url_for('index') }}#hm-signin-slot" data-i18n="login">Sign in</a></p>
   </header>
 

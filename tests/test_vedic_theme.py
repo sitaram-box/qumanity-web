@@ -93,7 +93,7 @@ for name in sorted(PHASE3):
 for name in ("explore.html", "office.html"):
     check(f"{name}: reuses the Dashboard sheet and swaps the header Q only when the switch is on",
           "css/vedic_dashboard.css" in PAGES[name]
-          and "'images/q-v4/q-mark-black.svg' if theme.enabled() else 'images/logo-qumanity-icon.svg'" in PAGES[name])
+          and "'images/q-v4/q-mark-color.svg' if theme.enabled() else 'images/logo-qumanity-icon.svg'" in PAGES[name])
 themed = {n for n, page in PAGES.items() if "vedic_body_class" in page}
 NEW_THEMED = {"my_data.html", "guardians.html", "home.html", "about.html"}  # Your data and safety (P0-2/P0-3) and Guardians and Qoins (under-18), 24 Dec 2026, were built in the theme from the start; Home: UI/UX Phase 1
 check("only the Phase 2 and 3 pages, new themed pages and the preview are black-and-white so far",
@@ -133,7 +133,9 @@ for path in sorted(glob.glob(os.path.join(ROOT, "static", "images", "vedic", "*.
     allowed = {"#111111", "#fff", "#ffffff", "#000", "#000000"}
     if os.path.basename(path) == "earth-subcontinent.svg":  # homepage background: faint paper greys only
         allowed = {"#efede7", "#e6e3dc", "#ece9e2", "#e2dfd7"}
-    check(f"{os.path.basename(path)}: only black, white or ink" + (" (or its paper greys)" if len(allowed) == 4 else ""),
+    if os.path.basename(path) in ("q-mark-color.svg", "q-favicon.svg"):  # owner 26 Dec 2026: red chakra + feather, yellow ring
+        allowed = allowed | {"#a52019", "#f2b705"}
+    check(f"{os.path.basename(path)}: only black, white or ink" + (" (or its paper greys)" if len(allowed) == 4 else (" (and the Q icon's red and yellow)" if len(allowed) == 7 else "")),
           colours <= allowed and all(v.replace(" ", "") in ("0%,0%,0%", "100%,100%,100%") for v in rgb))
 for name in ("favicon-32.png", "apple-touch-icon-180.png"):
     check(f"q-v4/{name} exists", os.path.exists(os.path.join(ROOT, "static", "images", "q-v4", name)))
@@ -175,14 +177,14 @@ check("About is black-and-white with the Q v4 favicon and no cosmic sheet (UI/UX
       "q-v4/q-favicon.svg" in about and "css/vedic.css" in about and "qm-vedic" in about
       and "logo-qumanity-icon.svg" not in about and "cosmic.css" not in about)
 forgot = client.get("/forgot-pin").get_data(as_text=True)
-check("Forgot PIN renders the new favicon and header Q", "q-v4/q-favicon.svg" in forgot and "q-v4/q-mark-black.svg" in forgot)
+check("Forgot PIN renders the new favicon and header Q", "q-v4/q-favicon.svg" in forgot and "q-v4/q-mark-color.svg" in forgot)
 check("Forgot PIN is black-and-white (Phase 2)", "css/vedic.css" in forgot and "css/vedic_register.css" in forgot and 'class="qm-vedic"' in forgot)
 recover = client.get("/recover-id").get_data(as_text=True)
 check("Recover ID is black-and-white (Phase 2)", "css/vedic_register.css" in recover and 'class="qm-vedic"' in recover)
 reg = client.get("/register").get_data(as_text=True)
 check("Register is black-and-white with the Q v4 lockup",
       "css/vedic_register.css" in reg and "qm-cosmic-register qm-vedic" in reg
-      and "q-v4/q-mark-black.svg" in reg and "logo-qumanity-lockup-dark.svg" not in reg)
+      and "q-v4/q-mark-color.svg" in reg and "logo-qumanity-lockup-dark.svg" not in reg)
 elements = client.get("/elements").get_data(as_text=True)
 check("Elements is black-and-white", "css/vedic_tools.css" in elements and 'class="qm-vedic"' in elements)
 card = client.get("/card/000000000000").get_data(as_text=True)
@@ -190,7 +192,7 @@ check("Card page is black-and-white and keeps the status class for invalid", "cs
 os.environ["QM_VEDIC_THEME"] = "0"
 reg_off = client.get("/register").get_data(as_text=True)
 check("with the switch off Register is as before",
-      "css/vedic" not in reg_off and "qm-vedic" not in reg_off and "logo-qumanity-lockup-dark.svg" in reg_off and "q-v4/q-mark-black.svg" not in reg_off)
+      "css/vedic" not in reg_off and "qm-vedic" not in reg_off and "logo-qumanity-lockup-dark.svg" in reg_off and "q-v4/q-mark-color.svg" not in reg_off)
 os.environ.pop("QM_VEDIC_THEME")
 
 # A real member for the Dashboard (registration checks the village exists).

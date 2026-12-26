@@ -23,6 +23,9 @@ OUT = Path(__file__).resolve().parent.parent / "templates" / "partials" / "_q_ey
 S = 1000.0                      # drawing size; the design file's `s`
 CX, CY = 0.42 * S, 0.58 * S     # chakra centre, y up (flipped once, on the outer group)
 INK, PAPER = "#111111", "#FFFFFF"
+# Owner 26 Dec 2026: chakra edge and peacock-feather tail red; the ring between chakra and face, the
+# U tilak and the space inside the feather's eye yellow (haldi gold, the site highlight); face stays ink.
+RED, GOLD = "#A52019", "#F2B705"
 
 
 def f(v: float) -> str:
@@ -48,7 +51,8 @@ def chakra(blades: int = 20) -> str:
     ro = r_out + 0.002 * S
     ring = (f"M{f(CX + ro)},{f(CY)}A{f(ro)},{f(ro)} 0 1 0 {f(CX - ro)},{f(CY)}A{f(ro)},{f(ro)} 0 1 0 {f(CX + ro)},{f(CY)}Z"
             f"M{f(CX + r_in)},{f(CY)}A{f(r_in)},{f(r_in)} 0 1 1 {f(CX - r_in)},{f(CY)}A{f(r_in)},{f(r_in)} 0 1 1 {f(CX + r_in)},{f(CY)}Z")
-    return f'<path fill="{INK}" d="{"".join(d)}"/><path fill="{INK}" fill-rule="evenodd" d="{ring}"/>'
+    return (f'<path fill="{RED}" d="{"".join(d)}"/><path fill="{RED}" fill-rule="evenodd" d="{ring}"/>'
+            f'<circle cx="{f(CX)}" cy="{f(CY)}" r="{f(r_in)}" fill="{GOLD}"/>')
 
 
 def face() -> str:
@@ -65,7 +69,7 @@ def face() -> str:
             f'</g></g>')
     # Urdhva Pundra: a tall, narrow white U on the forehead
     ux, uy, uw, uh = CX, CY + 0.075 * S, 0.032 * S, 0.195 * S
-    out.append(f'<path fill="none" stroke="{PAPER}" stroke-width="{f(0.030 * S)}" '
+    out.append(f'<path fill="none" stroke="{GOLD}" stroke-width="{f(0.030 * S)}" '
                f'd="M{f(ux - uw)},{f(uy + uh)}L{f(ux - uw)},{f(uy + uw)}'
                f'A{f(uw)},{f(uw)} 0 0 1 {f(ux + uw)},{f(uy + uw)}L{f(ux + uw)},{f(uy + uh)}"/>')
     return "".join(out)
@@ -95,11 +99,11 @@ def feather(bx: float, by: float, ang: float, length: float, bend: float = 0.18)
             x1, y1 = at(t + 0.09, side * (width(t) + 0.045 * L))
             barbs.append(f"M{f(x0)},{f(y0)}L{f(x1)},{f(y1)}")
     ex, ey = at(0.74, 0)
-    eye = (f'<ellipse cx="{f(ex)}" cy="{f(ey)}" rx="{f(0.15 * L)}" ry="{f(0.12 * L)}" fill="{PAPER}"/>' if abs(ux) > 0.7
-           else f'<circle cx="{f(ex)}" cy="{f(ey)}" r="{f(0.135 * L)}" fill="{PAPER}"/>')
-    return (f'<path fill="none" stroke="{INK}" stroke-width="{f(0.022 * S)}" stroke-linecap="round" d="{shaft}"/>'
-            f'<path fill="{INK}" d="{pts(vane)}"/>'
-            f'<path fill="none" stroke="{INK}" stroke-width="{f(0.006 * S)}" d="{"".join(barbs)}"/>'
+    eye = (f'<ellipse cx="{f(ex)}" cy="{f(ey)}" rx="{f(0.15 * L)}" ry="{f(0.12 * L)}" fill="{GOLD}"/>' if abs(ux) > 0.7
+           else f'<circle cx="{f(ex)}" cy="{f(ey)}" r="{f(0.135 * L)}" fill="{GOLD}"/>')
+    return (f'<path fill="none" stroke="{RED}" stroke-width="{f(0.022 * S)}" stroke-linecap="round" d="{shaft}"/>'
+            f'<path fill="{RED}" d="{pts(vane)}"/>'
+            f'<path fill="none" stroke="{RED}" stroke-width="{f(0.006 * S)}" d="{"".join(barbs)}"/>'
             + eye +
             f'<circle cx="{f(ex)}" cy="{f(ey)}" r="{f(0.075 * L)}" fill="{INK}"/>'
             f'<circle cx="{f(ex + 0.02 * L * ux)}" cy="{f(ey + 0.02 * L * uy)}" r="{f(0.02 * L)}" fill="{PAPER}"/>')
