@@ -180,6 +180,7 @@ _dash_hits = [f for f in _dash if "brand_mantra" in open(os.path.join(ROOT, "tem
 check(f"owner 26 Dec 10:26: the dashboard shows no mantra, top or bottom ({_dash_hits})", not _dash_hits)
 check("CSS: the lockup is one row (inline-grid)", "display: inline-grid" in css)
 check("CSS: mantra is black and bold", "color: var(--qm-brand-ink) !important" in css and "font-weight: 700 !important" in css)
+check("CSS: owner 27 Dec logo spacing (word at the ring, level with the eyes)", "margin-left: calc(var(--qm-brand-h) * -0.18)" in css and "top: calc(var(--qm-brand-h) * -0.065)" in css)
 
 # ---------------------------------------------------------------- emails
 import email_core  # noqa: E402

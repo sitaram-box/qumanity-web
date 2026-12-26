@@ -56,6 +56,11 @@ a.qm-brand:focus-visible { outline: 2px solid var(--qm-brand-red); outline-offse
   letter-spacing: -0.01em;
   color: var(--qm-brand-red) !important;
   white-space: nowrap;
+  /* Owner 27 Dec 2026 (agreed with the app): the feather tail's width left a gap; the word starts
+     at the ring and sits level with the Q's eyes. Scales with the logo height everywhere. */
+  margin-left: calc(var(--qm-brand-h) * -0.18);
+  position: relative;
+  top: calc(var(--qm-brand-h) * -0.065);
 }
 .qm-brand-mantra {
   font-family: "Qumanity Mantra", "Noto Sans Devanagari", "Nirmala UI", "Kohinoor Devanagari", Mangal, sans-serif !important;
