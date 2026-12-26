@@ -266,6 +266,7 @@
   "home.signin.after_assist": "After you sign in, you will register the new member.",
   "home.signin.after_cancel": "Cancel",
   "home.signin.hide_pin": "Hide PIN",
+  "home.signin.hold_pin": "Hold to show PIN",
   "home.signin.id_format": "Your Private ID has 9 digits.",
   "home.signin.id_label": "Your 9-digit Private ID",
   "home.signin.pin_label": "5-character PIN",

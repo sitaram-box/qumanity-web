@@ -151,6 +151,7 @@ body.hm :focus-visible { outline: 2px solid var(--h-ink); outline-offset: 3px; }
 .hm-remember input { width: 18px; height: 18px; margin: 0; accent-color: var(--h-ink, #111); }
 @media (max-height: 660px) { .hm-remember { min-height: 22px; font-size: 13px; } .hm-remember input { width: 16px; height: 16px; } }
 .hm-pin-eye { width: 34px; height: 34px; margin-bottom: 20px; place-items: center; padding: 0; cursor: pointer; border: 0; background: transparent; color: var(--h-grey-dark); }
+.hm-pin-eye { touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; } /* hold to show (27 Dec) */
 .hm-pin-eye svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
 .hm-pin-eye[aria-pressed="false"] .hm-eye-slash { display: none; }
 .hm-pin-eye:hover { color: var(--h-ink); }

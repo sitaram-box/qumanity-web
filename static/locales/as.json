@@ -4559,5 +4559,6 @@
   "office.birth.send": "Send message",
   "dash.birth.confirm_add": "Is this your correct birth time? After adding it, you can correct it yourself once. After that, every change needs approval, with proof.",
   "dash.birth.confirm_free_fix": "This is your one free correction of birth time. After it, every change of your birth time or date needs approval, with proof. Save this time?",
-  "dash.birth.rule_add_free": "Your birth time is not added yet, so your chart has no Lagna (rising sign). Add it now, no approval needed. After adding it you can still correct it yourself once."
+  "dash.birth.rule_add_free": "Your birth time is not added yet, so your chart has no Lagna (rising sign). Add it now, no approval needed. After adding it you can still correct it yourself once.",
+  "home.signin.hold_pin": "Hold to show PIN"
 }

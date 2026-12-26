@@ -3229,6 +3229,7 @@
   "home.signin.after_assist": {"state": "machine", "en": "c4f3250fc4"},
   "home.signin.after_cancel": {"state": "machine", "en": "77dfd2135f"},
   "home.signin.hide_pin": {"state": "machine", "en": "616dd11a5c"},
+  "home.signin.hold_pin": {"state": "machine", "en": "1d3826118e"},
   "home.signin.id_format": {"state": "machine", "en": "285515a48d"},
   "home.signin.id_label": {"state": "machine", "en": "5e1eb04827"},
   "home.signin.pin_label": {"state": "machine", "en": "3fa8177306"},

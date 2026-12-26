@@ -165,19 +165,46 @@
     f.addEventListener("click", function () { var n = f.value.length; try { f.setSelectionRange(n, n); } catch (e) { /* type=password */ } });
   });
 
+  // Owner 27 Dec 2026: the PIN shows only while the eye is held (finger, mouse or Space/Enter),
+  // and hides the moment it is let go. A tap alone never leaves it showing.
   if (eyeBtn) {
-    eyeBtn.addEventListener("click", function () {
-      showPin = !showPin;
-      eyeBtn.setAttribute("aria-pressed", showPin ? "true" : "false");
-      var key = showPin ? "home.signin.hide_pin" : "home.signin.show_pin";
-      var label = showPin ? T("home.signin.hide_pin", "Hide PIN") : T("home.signin.show_pin", "Show PIN");
-      eyeBtn.setAttribute("aria-label", label);
-      eyeBtn.setAttribute("title", label);
-      eyeBtn.setAttribute("data-i18n-attr", "aria-label:" + key + "|title:" + key);
-      pinField.type = showPin ? "text" : "password";
+    var holdLabel = T("home.signin.hold_pin", "Hold to show PIN");
+    eyeBtn.setAttribute("aria-label", holdLabel);
+    eyeBtn.setAttribute("title", holdLabel);
+    eyeBtn.setAttribute("data-i18n-attr", "aria-label:home.signin.hold_pin|title:home.signin.hold_pin");
+    var setShown = function (on) {
+      if (showPin === on) return;
+      showPin = on;
+      eyeBtn.setAttribute("aria-pressed", on ? "true" : "false");
+      pinField.type = on ? "text" : "password";
       drawPin();
+    };
+    var show = function (e) {
+      if (e && e.cancelable) e.preventDefault(); // keep focus (and the phone keyboard) in the PIN field
+      if (e && e.pointerId != null && eyeBtn.setPointerCapture) { try { eyeBtn.setPointerCapture(e.pointerId); } catch (x) { /* old browser */ } }
+      setShown(true);
       pinField.focus();
+    };
+    var hide = function () { setShown(false); };
+    if (window.PointerEvent) {
+      eyeBtn.addEventListener("pointerdown", show);
+      ["pointerup", "pointercancel", "pointerleave", "lostpointercapture"].forEach(function (ev) { eyeBtn.addEventListener(ev, hide); });
+    } else {
+      eyeBtn.addEventListener("touchstart", show, { passive: false });
+      eyeBtn.addEventListener("mousedown", show);
+      ["touchend", "touchcancel", "mouseup", "mouseleave"].forEach(function (ev) { eyeBtn.addEventListener(ev, hide); });
+    }
+    eyeBtn.addEventListener("keydown", function (e) {
+      if (e.key === " " || e.key === "Enter" || e.key === "Spacebar") { e.preventDefault(); if (!e.repeat) setShown(true); }
     });
+    eyeBtn.addEventListener("keyup", function (e) {
+      if (e.key === " " || e.key === "Enter" || e.key === "Spacebar") { e.preventDefault(); hide(); }
+    });
+    eyeBtn.addEventListener("click", function (e) { e.preventDefault(); }); // no toggle on click
+    eyeBtn.addEventListener("contextmenu", function (e) { e.preventDefault(); }); // long press: no copy menu
+    eyeBtn.addEventListener("blur", hide);
+    document.addEventListener("visibilitychange", function () { if (document.hidden) hide(); });
+    window.addEventListener("blur", hide);
   }
 
   // ---- start ----

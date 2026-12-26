@@ -266,6 +266,7 @@
   "home.signin.after_assist": "साइन इन करने के बाद आप नए सदस्य का पंजीकरण करेंगे।",
   "home.signin.after_cancel": "रद्द करें",
   "home.signin.hide_pin": "PIN छिपाएँ",
+  "home.signin.hold_pin": "PIN देखने के लिए दबाकर रखें",
   "home.signin.id_format": "आपकी Private ID में 9 अंक होते हैं।",
   "home.signin.id_label": "आपकी 9 अंकों की Private ID",
   "home.signin.pin_label": "5 अक्षरों का PIN",
