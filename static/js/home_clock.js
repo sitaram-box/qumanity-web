@@ -255,9 +255,31 @@
     setText("hm-time-digital", pad(h) + ":" + pad(m) + ":" + pad(s));
     if (s === 0 || !lastDate) $("hm-dial").setAttribute("aria-label", T("home.almanac.clock_aria", "Clock: {time} India Standard Time", { time: pad(h) + ":" + pad(m) }));
     var ymd = ist.getUTCFullYear() + "-" + pad(ist.getUTCMonth() + 1) + "-" + pad(ist.getUTCDate());
+    signChanges(Date.now() + offset);
     var every = dlg.open ? 60 * 1000 : 5 * 60 * 1000;
     if ((lastDate && ymd !== lastDate) || Date.now() - lastFetch > every) load();
     lastDate = ymd;
+  }
+
+  // Owner 2026-12-26: the Sun and Moon icons change colour at the exact moment they enter a new
+  // sign, while the page stays open (e.g. Moon Cancer -> Leo: Water blue -> Fire red). The server
+  // sends when that happens (sky.changes); the clock tick switches the icon on that second, then
+  // fetches the fresh sky.
+  var SIGN_ORDER = ["Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo", "Libra", "Scorpio", "Sagittarius", "Capricorn", "Aquarius", "Pisces"];
+  function signChanges(nowMs) {
+    if (!data || !data.sky || !data.sky.changes) return;
+    var changed = false;
+    Object.keys(data.sky.changes).forEach(function (name) {
+      var c = data.sky.changes[name];
+      if (!c || nowMs < c.at_ms) return;
+      data.sky.planets.forEach(function (p) {
+        if (p.name !== name) return;
+        p.sign = c.sign; p.element = c.element; p.house = SIGN_ORDER.indexOf(c.sign) + 1; p.degree = 0;
+      });
+      delete data.sky.changes[name];
+      changed = true;
+    });
+    if (changed) { render(); setTimeout(load, 2000); }
   }
 
   function load() {

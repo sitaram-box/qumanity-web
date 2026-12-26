@@ -272,19 +272,68 @@
           try { sessionStorage.removeItem(AFTER_KEY); } catch (e3) { /* storage off */ }
           next = "/register?assist=1";
         }
-        window.location.href = next;
+        signInMagic(next);
       })
       .catch(function (err) {
         busy = false;
         form.removeAttribute("aria-busy");
         // A network or parse failure has no status of its own: show the general message.
         showError(err && err.fromServer ? err.message : failMessage(0), !!(err && err.fromServer));
-        pinField.value = "";
+        if (err && err.fromServer) {
+          // Owner 2026-12-26: a wrong PIN stays in the boxes, in red, until the next key clears it.
+          form.classList.add("pin-bad");
+        } else {
+          pinField.value = "";
+        }
         drawPin();
         pinField.focus();
       });
   });
 
+  // A wrong (red) PIN is cleared by the first key typed after it, so the next try starts empty.
+  function clearBadPin() {
+    if (!form.classList.contains("pin-bad")) return;
+    form.classList.remove("pin-bad");
+    pinField.value = "";
+    drawPin();
+  }
+  pinField.addEventListener("beforeinput", clearBadPin);
+  pinField.addEventListener("keydown", function (e) { if (e.key && e.key.length === 1 || e.key === "Backspace") clearBadPin(); });
+
+  // Owner 2026-12-26: on success the PIN turns green and a short "magic" opens the Dashboard: a
+  // haldi-gold circle grows out of the Q icon's face and the Q turns once inside it. With reduced
+  // motion it is only the green PIN and a short pause.
+  function signInMagic(next) {
+    form.classList.add("pin-ok");
+    var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var go = function () { window.location.href = next; };
+    if (still) { setTimeout(go, 400); return; }
+    try {
+      var q = document.getElementById("hm-q");
+      var r = q ? q.getBoundingClientRect() : { left: innerWidth / 2, top: innerHeight / 2, width: 0, height: 0 };
+      var cx = r.left + r.width * 0.31, cy = r.top + r.height * 0.43;   // the face, not the feather
+      var far = Math.max(Math.hypot(cx, cy), Math.hypot(innerWidth - cx, cy), Math.hypot(cx, innerHeight - cy), Math.hypot(innerWidth - cx, innerHeight - cy));
+      var wrap = document.createElement("div");
+      wrap.className = "hm-magic";
+      wrap.setAttribute("aria-hidden", "true");
+      var disc = document.createElement("div");
+      disc.className = "hm-magic-disc";
+      disc.style.left = cx + "px"; disc.style.top = cy + "px";
+      disc.style.setProperty("--hm-magic-scale", String(Math.ceil(far / 20) + 1));
+      var qq = document.createElement("div");
+      qq.className = "hm-magic-q";
+      qq.style.left = cx + "px"; qq.style.top = cy + "px";   // the Q turns where the circle starts
+      var svg = q && q.querySelector("svg");
+      if (svg) qq.appendChild(svg.cloneNode(true));
+      wrap.appendChild(disc); wrap.appendChild(qq);
+      document.body.appendChild(wrap);
+    } catch (e) { /* no animation: still go */ }
+    setTimeout(go, 1250);
+  }
+
   // Coming back with the browser's Back button (page restored from cache): the form is usable again.
-  window.addEventListener("pageshow", function () { busy = false; form.removeAttribute("aria-busy"); });
+  window.addEventListener("pageshow", function () {
+    busy = false; form.removeAttribute("aria-busy"); form.classList.remove("pin-ok");
+    Array.prototype.forEach.call(document.querySelectorAll(".hm-magic"), function (el) { el.remove(); });
+  });
 })();

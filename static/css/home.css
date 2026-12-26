@@ -599,3 +599,51 @@ body.hm.hm-typing.hm-typing-wide .hm-signin { grid-column: 2; grid-row: 1; }
 
 /* Remember-my-ID tick box (shared tablets, 2026-12-26): win back its height on short landscape tablets. */
 @media (min-width: 601px) and (max-height: 660px) { .hm-remember { min-height: 20px; margin: -2px 0 -2px; } .hm-forgot { margin-top: 0; } .hm-new { margin-top: 6px; } body.hm.is-pin .hm-q, body.hm.is-error .hm-q { width: 100px; } }
+
+/* ---- 10. Owner 26 Dec 2026: gold and red homepage details ----
+   Top-right icons, the clock and the chart icon: haldi gold ground, kumkum symbols, hands and
+   numbers (the site highlight pair, 5.6:1). Sun and Moon: the whole circle takes the tattva colour
+   of the sign they are in now (it switches at the moment of the sign change, home_clock.js).
+   Private ID digits red. PIN digits ink while typing, green when sign-in succeeds, red when the
+   PIN is wrong (the error line under the form says it in words too). Sign in: black, white text. */
+body.hm { --h-red: #A52019; }
+.hm-icon-btn, .hm-icons .qm-lang-pop .hm-icon-btn { background: var(--h-hl); color: var(--h-hl-fg); border-color: var(--h-hl-fg); }
+.hm-icon-btn svg { stroke-width: 1.9; }
+.hm-icon:hover .hm-icon-btn, .hm-icon-btn[aria-expanded="true"], .hm-icon[aria-expanded="true"] .hm-icon-btn { background: var(--h-hl-fg); color: var(--h-hl); }
+.hm-dial-rim { fill: var(--h-hl); stroke: var(--h-hl-fg); }
+.hm-dial-inner { stroke: var(--h-hl-fg); stroke-opacity: 0.35; }
+.hm-tick-h, .hm-tick-m, .hm-hand-h, .hm-hand-m, .hm-hand-s { stroke: var(--h-hl-fg); }
+.hm-tick-m { stroke-opacity: 0.7; }
+.hm-dial-num { fill: var(--h-hl-fg); font-weight: 700; }
+.hm-dial-hub { fill: var(--h-hl-fg); }
+.hm-time-digital { color: var(--h-hl-fg); font-weight: 700; }
+.hm-sky-btn { background: var(--h-hl); color: var(--h-hl-fg); border-color: var(--h-hl-fg); }
+.hm-sky-btn svg { stroke-width: 1.7; }
+.hm-sky-btn:hover, .hm-sky-btn:focus-visible { background: var(--h-hl-press); }
+.hm-sky-btn.hm-sky-sun, .hm-sky-btn.hm-sky-moon { background: var(--sky-el, var(--h-hl)); color: var(--h-ink); border-color: var(--h-ink); transition: background-color 0.6s ease; }
+.hm-sky-btn.hm-sky-sun .hm-sky-fill, .hm-sky-btn.hm-sky-moon .hm-sky-fill { fill: var(--h-white); stroke: var(--h-ink); }
+.hm-sky-btn.hm-sky-sun:hover, .hm-sky-btn.hm-sky-moon:hover { filter: brightness(1.08); }
+
+.hm-slots i { color: var(--h-red); font-weight: 600; }
+.hm-slots i.is-filled { border-bottom-color: var(--h-red); }
+.hm-boxes i { color: var(--h-ink); }
+.hm-form.pin-ok .hm-boxes i { color: var(--h-ok); border-color: var(--h-ok); background: var(--h-ok-bg); transition: color 0.2s, border-color 0.2s, background-color 0.2s; }
+.hm-form.pin-bad .hm-boxes i.is-filled { color: var(--h-error); border-color: var(--h-error); background: var(--h-error-bg); }
+
+.hm-btn-solid.hm-submit { background: var(--h-ink); color: var(--h-white) !important; border-color: var(--h-ink); }
+.hm-btn-solid.hm-submit:hover, .hm-btn-solid.hm-submit:active { background: #2b2b2b; }
+.hm-btn-solid.hm-submit:focus-visible { box-shadow: 0 0 0 5px var(--h-hl); }
+
+/* The sign-in "magic": the PIN turns green, then a gold circle grows out of the Q icon's face, the
+   Q spins once in it and the Dashboard opens. With reduced motion: green PIN, a short pause, go. */
+.hm-magic { position: fixed; inset: 0; z-index: 200; pointer-events: none; display: grid; place-items: center; }
+.hm-magic-disc { position: fixed; width: 40px; height: 40px; margin: -20px 0 0 -20px; border-radius: 50%; background: var(--h-hl);
+  transform: scale(0); animation: hm-magic-grow 0.75s cubic-bezier(.6, .05, .3, 1) 0.25s forwards; }
+.hm-magic-q { position: fixed; width: min(220px, 40vw); margin-left: calc(min(220px, 40vw) / -2); transform-origin: 50% 50%; translate: 0 -50%; opacity: 0; animation: hm-magic-q 0.7s ease 0.55s forwards; }
+.hm-magic-q .qe { display: block; width: 100%; height: auto; }
+@keyframes hm-magic-grow { to { transform: scale(var(--hm-magic-scale, 80)); } }
+@keyframes hm-magic-q { 0% { opacity: 0; transform: scale(0.6) rotate(-90deg); } 100% { opacity: 1; transform: scale(1) rotate(0deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .hm-magic-disc, .hm-magic-q { animation: none; }
+  .hm-sky-btn.hm-sky-sun, .hm-sky-btn.hm-sky-moon { transition: none; }
+}

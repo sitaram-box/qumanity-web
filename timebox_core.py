@@ -209,6 +209,25 @@ ELEMENT_OF_SIGN = {s: e for e, signs in (("Fire", ("Aries", "Leo", "Sagittarius"
                    for s in signs}
 
 
+def next_sign_change(now_utc: dt.datetime, body) -> dt.datetime:
+    """The moment (UTC, to the second) the Sun or Moon next enters a new sidereal sign (owner
+    2026-12-26: the homepage Sun/Moon colour must change exactly then, with the page still open).
+    Both are always direct, so step forward until the sign changes, then halve the step."""
+    jd0 = _jd(now_utc)
+    sign0 = int(_lon(jd0, body) // 30)
+    step = 0.25 if body == swe.MOON else 2.0          # days; the Moon spends ~2.3 days per sign
+    lo, hi = jd0, jd0 + step
+    while int(_lon(hi, body) // 30) == sign0:
+        lo, hi = hi, hi + step
+    while (hi - lo) * 86400 > 1:
+        mid = (lo + hi) / 2
+        if int(_lon(mid, body) // 30) == sign0:
+            lo = mid
+        else:
+            hi = mid
+    return now_utc + dt.timedelta(days=hi - jd0)
+
+
 def home_sky(now_utc: dt.datetime) -> dict:
     """Today's sidereal sky for the homepage (owner 2026-12-26): the homepage uses one universal
     chart where House 1 is always Aries and House 12 Pisces, so a graha's house is simply its sign's
@@ -230,5 +249,13 @@ def home_sky(now_utc: dt.datetime) -> dict:
         planets.append({"name": name, "sign": SIGNS[si], "rashi": RASHI[si], "element": ELEMENT_OF_SIGN[SIGNS[si]],
                         "degree": round(lon % 30, 2), "nakshatra": NAKSHATRAS[int(lon // (360 / 27))],
                         "house": si + 1, "retrograde": bool(retro)})
+    changes = {}
+    for name, body in (("Sun", swe.SUN), ("Moon", swe.MOON)):
+        at = next_sign_change(now_utc, body)
+        nxt = SIGNS[(int(_lon(_jd(at) + 1 / 86400, body) // 30)) % 12]
+        changes[name] = {"at": at.astimezone(dt.timezone.utc).isoformat().replace("+00:00", "Z"),
+                         "at_ms": int(at.timestamp() * 1000), "sign": nxt, "element": ELEMENT_OF_SIGN[nxt]}
     return {"ascendant": {"sign": SIGNS[a], "rashi": RASHI[a], "degree": round(asc % 30, 2), "element": ELEMENT_OF_SIGN[SIGNS[a]]},
-            "houses": [{"n": h, "sign": SIGNS[h - 1]} for h in range(1, 13)], "planets": planets}
+            "houses": [{"n": h, "sign": SIGNS[h - 1]} for h in range(1, 13)], "planets": planets,
+            # When the Sun and Moon next change sign, so the homepage switches colour at that moment.
+            "changes": changes}
