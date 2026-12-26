@@ -117,6 +117,8 @@ check("the old Frozen posts button at the bottom is gone", 'class="bd-foot"' not
 check("owner 26 Dec 07:10: no black boxes - the open tab and filled buttons are yellow with red text",
       "--qm-v2-hi-bg: var(--qm-v2-yellow, #FFCC00);" in css and "--qm-v2-hi-fg: var(--qm-v2-red, #B3261E);" in css
       and ".qm-panel-tab.is-active :is(.qm-lvl, .qm-lvl-name) { color: var(--qm-v2-hi-fg)" in css)
+check("UI/UX pass: red on yellow meets AA (4.9:1) and one read-first reminder per list",
+      "--qm-v2-hi-fg: #A52019;" in css and '"bd-feed-hint"' in js and '"bd-card-vote-hint"' not in js)
 print("2. Who lives here and 3. Where members live")
 page = adult.get("/dashboard", follow_redirects=True).get_data(as_text=True)
 check("the side panel has the Who lives here card", 'id="qm-dp-stats-who"' in page and 'data-i18n="dash.v2.who_lives_here"' in page)

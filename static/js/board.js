@@ -691,8 +691,12 @@
         b.querySelector(".bd-switch-n").textContent = "(" + N(b.getAttribute("data-bd-view") === "live" ? live.length : done.length) + ")";
       });
       if (view === "live") {
-        feed.appendChild(section(T("board.open_for_live_voting", "🗳️ Open for live voting"),
-          live.length === 1 ? T("board.one_post", "1 post") : T("board.n_posts", "{n} posts", { n: live.length })));
+        // The Live / Frozen switch above already names the list and counts it, so no section
+        // line here (UI/UX pass, 26 Dec). One reminder for the whole list instead of one per card:
+        // with open-before-vote on, a first vote starts by opening the post.
+        if (live.some(function (p) { return p.locked_body; })) {
+          feed.appendChild(el("p", "bd-feed-hint", T("board.read_then_vote", "Open the post to read it, then vote.")));
+        }
         if (!live.length) {
           if (v.empty_prompt) feed.appendChild(emptyPromptBlock(v.empty_prompt));
           else feed.appendChild(el("p", "bd-empty", v.can_post ? T("board.nothing_voted_start", "Nothing is being voted on — start the conversation below.")
@@ -932,7 +936,6 @@
         vfill.style.width = Math.max(0, Math.min(100, Math.round(100 * p.score / (p.threshold || 1)))) + "%";
         vbar.appendChild(vfill); vrow.appendChild(vbar);
         b.appendChild(vrow);
-        if (p.locked_body) b.appendChild(el("small", "bd-card-vote-hint", T("board.read_then_vote", "Open the post to read it, then vote.")));
       }
       if (p.edited_at) b.appendChild(el("small", "bd-preview-edited", T("board.edited", "edited")));
       // Stage 1 (board translation Step 4): heading line in the reader's mother tongue.

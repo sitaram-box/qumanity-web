@@ -488,6 +488,7 @@
 
   signinForm.addEventListener("submit", function (e) {
     e.preventDefault();
+    signinFormError.classList.remove("is-info");
     var pinCheck = validatePassword(pinEl.value);
     var ok = runChecks([
       [pinEl, pinCheck.valid ? null : pinCheck.message],
@@ -1484,6 +1485,7 @@
       goToStep(step);
       if (step === "signin" && d.step !== "places") {
         signinFormError.textContent = t("reg_pin_again_safety", "For your safety, enter your PIN again.");
+        signinFormError.classList.add("is-info");   // a reminder, not an error (UI/UX pass, 26 Dec)
         signinFormError.hidden = false;
       }
     });

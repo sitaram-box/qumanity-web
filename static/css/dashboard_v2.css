@@ -499,3 +499,37 @@ body.qm-vedic .qm-btn-primary:hover, body.qm-vedic .bd-contact-agent:hover, body
 @media (max-width: 640px) {
   body.qm-vedic .qm-location-tabs-row .qm-panel-tab.is-active .qm-lvl { color: var(--qm-v2-hi-fg); }
 }
+
+/* ---------- UI/UX pass, 26 Dec 2026 (owner asked for a professional review) ---------- */
+/* 1. Readable highlight: red on yellow was 4.3:1; this red is 4.9:1 (WCAG AA for normal text). */
+body.qm-vedic { --qm-v2-hi-fg: #A52019; }
+/* 2. Small labels and IDs were mid-grey (3.2:1, meant for borders only); now the 6.2:1 grey. */
+body.qm-vedic :is(.qm-v2-kicker, .bd-preview-pid, .qm-who-el > small, .qm-where-note) { color: var(--v-grey-dark); }
+/* 3. A clear keyboard focus ring (Bluetooth keyboards on tablets, and accessibility). */
+body.qm-vedic :is(button, a, [role="tab"], input, select, textarea):focus-visible {
+  outline: 3px solid var(--v-ink); outline-offset: 2px; box-shadow: 0 0 0 5px var(--qm-v2-yellow, #FFCC00);
+}
+/* 4. Vote circles big enough for a finger (44 px, the usual minimum tap size). */
+body.qm-vedic .bd-card-vote { width: 44px; height: 44px; font-size: 0.9rem; }
+@media (max-width: 640px) { body.qm-vedic .bd-card-vote { width: 44px; height: 44px; } }
+/* 5. One reminder at the top of the live list instead of one under every card. */
+body.qm-vedic .bd-feed-hint { margin: 0; padding: 8px 12px; border-left: 3px solid var(--qm-v2-yellow, #FFCC00); background: var(--v-white); font-size: 0.82rem; color: var(--v-grey-dark); }
+/* 6. An empty board does not leave a tall blank box. */
+body.qm-vedic .bd-feed:has(> .bd-empty:only-child), body.qm-vedic .bd-feed:has(> .bd-sec + .bd-empty:last-child) { min-height: 0; flex: 0 0 auto; }
+body.qm-vedic .bd-empty { padding: 28px 12px; }
+/* 7. Phone: the Personal tabs wrap into rows instead of running off the screen. */
+@media (max-width: 640px) {
+  body.qm-vedic #personal-top-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); overflow: visible; }
+  body.qm-vedic #personal-top-tabs .qm-ptab { min-width: 0; min-height: 46px; padding: 6px 4px; font-size: 0.86rem; justify-content: center; white-space: normal; text-align: center; line-height: 1.2; }
+  body.qm-vedic #personal-top-tabs .qm-ptab .qm-ico-auto, body.qm-vedic #personal-top-tabs .qm-ptab svg { display: none; }
+}
+/* 8. Phone: the profile line wraps without a stray dot at the start of a line, and date of
+   birth gets its own row in the identity card. */
+@media (max-width: 640px) {
+  body.qm-vedic #qm-dash-private .pv-chips { display: flex; flex-wrap: wrap; column-gap: 14px; row-gap: 2px; }
+  body.qm-vedic #qm-dash-private .pv-chip + .pv-chip::before { content: none; }
+  body.qm-vedic #pv-identity-card .pv-mini { display: grid; grid-template-columns: 1fr 1fr; row-gap: 10px; }
+  body.qm-vedic #pv-identity-card .pv-mini > div:first-child { grid-column: 1 / -1; padding-right: 0; }
+  body.qm-vedic #pv-identity-card .pv-mini > div + div { border-left: 0; padding-left: 0; }
+  body.qm-vedic #pv-identity-card .pv-mini > div:nth-child(3) { padding-left: 16px; border-left: 1px solid var(--v-grey-light); }
+}
