@@ -12,10 +12,9 @@
   {% if theme.enabled() %}<link rel="stylesheet" href="{{ static_versioned('css/vedic_tools.css') }}" />{% endif %}
 </head>
 <body class="{{ vedic_body_class() }}">
+{% from "partials/_brand_lockup.html" import brand_lockup, brand_mantra with context %}
   <header class="qm-header">
-    <a href="{{ logo_href }}" style="display:contents">
-      <img class="qm-logo" src="{{ static_versioned('images/q-v4/q-mark-color.svg') }}" alt="Qumanity" />
-    </a>
+    {{ brand_lockup(cls="qm-header-brand") }}
     <div class="qm-header-text">
       <h1>{{ t("dash.kundali_page.heading", "{name}'s Private Account", name=name) }}</h1>
       <p data-i18n="dash.kundali_page.subtitle">Your Vedic birth chart, saved from registration.</p>
@@ -50,6 +49,7 @@
   </main>
 
   <footer class="qm-footer">
+    <p class="qm-brand-mantra-line qm-foot-mantra">{{ brand_mantra() }}</p>
     <p><a href="{{ url_for('elements_dashboard') }}" style="color:inherit" data-i18n="dash.kundali_page.see_elements">See the Elemental Dashboard →</a></p>
     <p><a href="https://github.com/sitaram-box/qumanity-web" style="color:inherit" data-i18n="dash.kundali_page.license">Licensed under AGPL-3.0</a></p>
   </footer>

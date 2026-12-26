@@ -9,6 +9,7 @@
   {% include "partials/_q_favicon.html" %}
 </head>
 <body class="qmd">
+{% from "partials/_brand_lockup.html" import brand_lockup, brand_mantra with context %}
 
   <!-- Mandatory banner -- verbatim text, visible above every tab. -->
   <div class="qmd-banner" role="note">{{ demo.banner_text }}</div>
@@ -195,6 +196,7 @@
   </main>
 
   <footer class="qmd-footer">
+    <p class="qm-brand-mantra-line qm-foot-mantra">{{ brand_mantra() }}</p>
     <p>This is a demonstration of Qumanity's product design — not a live village page. <a href="{{ url_for('index') }}">Visit qumanity.in →</a></p>
   </footer>
 

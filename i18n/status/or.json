@@ -1762,6 +1762,7 @@
   "err.board.write_something_post": {"state": "machine", "en": "faa6232e8b"},
   "err.board_lock.post_not_waiting_vote": {"state": "machine", "en": "4869c1ac24"},
   "err.board_translate.part_must_head_body": {"state": "todo", "en": "d5fd73cbf7"},
+  "err.brand.brand_mantra_needs_uharfbuzz": {"state": "todo", "en": "99798be3f8"},
   "err.case.cannot_assign_agent_while": {"state": "machine", "en": "13dce7260f"},
   "err.case.cannot_move_case_from": {"state": "machine", "en": "6a8613ed9c"},
   "err.case.cannot_resolve_case_from": {"state": "machine", "en": "569e2f4e34"},

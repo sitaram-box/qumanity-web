@@ -82,6 +82,7 @@
   "err.board.write_something_post": "பதிவிட ஏதாவது எழுதவும்",
   "err.board_lock.post_not_waiting_vote": "இந்தப் பதிவு உங்கள் வாக்குக்காகக் காத்திருக்கவில்லை",
   "err.board_translate.part_must_head_body": "part must be head or body",
+  "err.brand.brand_mantra_needs_uharfbuzz": "The brand mantra needs the uharfbuzz package to print correctly",
   "err.case.cannot_assign_agent_while": "கேஸ் '{status}' நிலையில் இருக்கும்போது ஏஜென்டை ஒதுக்க முடியாது",
   "err.case.cannot_move_case_from": "{case_type} கேஸை '{status}' இலிருந்து '{new_status}' க்கு மாற்ற முடியாது",
   "err.case.cannot_resolve_case_from": "'{status}' நிலையிலிருந்து கேஸைத் தீர்க்க முடியாது",

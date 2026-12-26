@@ -10,10 +10,9 @@
   {% include "partials/_q_favicon.html" %}
 </head>
 <body>
+{% from "partials/_brand_lockup.html" import brand_lockup, brand_mantra with context %}
   <header class="qm-header">
-    <a href="{{ logo_href }}" style="display:contents">
-      <img class="qm-logo" src="{{ static_versioned('images/q-v4/q-mark-color.svg') }}" alt="Qumanity" />
-    </a>
+    {{ brand_lockup(cls="qm-header-brand") }}
     <div class="qm-header-text">
       <h1>India Map — Public Location Selection Tool</h1>
       <p>Standalone demo of the Zone/State map component (also embedded in Registration).</p>

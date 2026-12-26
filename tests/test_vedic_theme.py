@@ -91,9 +91,11 @@ for name in sorted(PHASE3):
           and "{% if theme.enabled() %}" in page and "css/vedic_tools.css" in page
           and page.index('{% include "partials/_vedic_head.html" %}') > page.rfind("</style>"))
 for name in ("explore.html", "office.html"):
-    check(f"{name}: reuses the Dashboard sheet and swaps the header Q only when the switch is on",
-          "css/vedic_dashboard.css" in PAGES[name]
-          and "'images/q-v4/q-mark-color.svg' if theme.enabled() else 'images/logo-qumanity-icon.svg'" in PAGES[name])
+    # 2026-12-26: the header Q is the shared brand lockup, which swaps the icon on the switch.
+    check(f"{name}: reuses the Dashboard sheet and shows the brand lockup in the header",
+          "css/vedic_dashboard.css" in PAGES[name] and "brand_lockup(" in PAGES[name])
+check("the brand lockup swaps the Q icon only when the switch is on",
+      "brand.icon if theme.enabled() else brand.icon_theme_off" in read("templates", "partials", "_brand_lockup.html"))
 themed = {n for n, page in PAGES.items() if "vedic_body_class" in page}
 NEW_THEMED = {"my_data.html", "guardians.html", "home.html", "about.html"}  # Your data and safety (P0-2/P0-3) and Guardians and Qoins (under-18), 24 Dec 2026, were built in the theme from the start; Home: UI/UX Phase 1
 check("only the Phase 2 and 3 pages, new themed pages and the preview are black-and-white so far",
@@ -105,9 +107,8 @@ for sheet in ("vedic_dashboard.css", "vedic_register.css", "vedic_tools.css"):
     check(f"{sheet}: every rule is scoped to body.qm-vedic", sels and all("qm-vedic" in sel for sel in sels))
     check(f"{sheet}: no gradients", "gradient(" not in plain)
     check(f"{sheet}: never redefines a --qm-status-* token", not re.search(r"--qm-status-[\w-]+\s*:", plain))
-check("the dashboard lockup keeps the old logo when the switch is off",
-      "logo-qumanity-lockup-dark.svg" in read("templates", "partials", "_logo_inline.html")
-      and "{%- if theme.enabled() -%}" in read("templates", "partials", "_logo_inline.html"))
+check("the dashboard header uses the shared brand lockup",
+      "brand_lockup(" in read("templates", "partials", "_logo_inline.html"))
 
 print("Status tokens elsewhere keep their old colour as a fallback")
 bare = []
@@ -194,7 +195,8 @@ check("Card page is black-and-white and keeps the status class for invalid", "cs
 os.environ["QM_VEDIC_THEME"] = "0"
 reg_off = client.get("/register").get_data(as_text=True)
 check("with the switch off Register is as before",
-      "css/vedic" not in reg_off and "qm-vedic" not in reg_off and "logo-qumanity-lockup-dark.svg" in reg_off and "q-v4/q-mark-color.svg" not in reg_off)
+      "css/vedic" not in reg_off and "qm-vedic" not in reg_off and "logo-qumanity-icon.svg" in reg_off
+      and "q-v4/q-mark-color.svg" not in reg_off and "qm-brand-word" in reg_off)
 os.environ.pop("QM_VEDIC_THEME")
 
 # A real member for the Dashboard (registration checks the village exists).
@@ -216,11 +218,12 @@ member.post("/login", json={"private_id": _reg.get_json()["private_code"], "pin"
 dash = member.get("/dashboard", follow_redirects=True).get_data(as_text=True)
 check("Dashboard is black-and-white with the Q v4 lockup",
       "css/vedic_dashboard.css" in dash and "qm-cosmic-dashboard qm-vedic" in dash
-      and "qm-v-lockup" in dash and "logo-qumanity-lockup-dark.svg" not in dash)
+      and "qm-brand" in dash and "q-v4/q-mark-color.svg" in dash and "logo-qumanity-lockup-dark.svg" not in dash)
 os.environ["QM_VEDIC_THEME"] = "0"
 dash_off = member.get("/dashboard", follow_redirects=True).get_data(as_text=True)
 check("with the switch off the Dashboard is as before",
-      "css/vedic" not in dash_off and "qm-vedic" not in dash_off and "logo-qumanity-lockup-dark.svg" in dash_off)
+      "css/vedic" not in dash_off and "qm-vedic" not in dash_off and "logo-qumanity-icon.svg" in dash_off
+      and "qm-brand-word" in dash_off)
 os.environ.pop("QM_VEDIC_THEME")
 
 with client.session_transaction() as s:

@@ -1,0 +1,30 @@
+{#- BrandLockup (owner brief 2026-12-26). The ONE way a page shows the Qumanity brand:
+
+      [ Q icon ]  umanity           the big icon, then red "umanity" (smaller; never ".in")
+
+    Owner 26 Dec 10:26 IST: the mantra is NOT under the logo. It closes the page instead: once at
+    the bottom of the homepage, in the footers of other pages, and never on the dashboard.
+
+    Usage:
+      {% from "partials/_brand_lockup.html" import brand_lockup, brand_mantra with context %}
+      {{ brand_lockup() }}                                  medium, light background, links home
+      {{ brand_lockup(size="lg", href=None) }}               no link
+      {{ brand_lockup(size="sm", variant="dark") }}          dark background: on a paper badge
+      {{ brand_mantra() }}                                  the mantra line (footers, closings)
+
+    size: "xs" 30px icon, "sm" 40px, "md" 52px, "lg" 64px, "xl" 96px (static/css/brand_lockup.css).
+    The words come from brand_core.py (Jinja global `brand`); the mantra is never translated, so it
+    has no data-i18n key and carries translate="no" / data-no-translate="true". The Q icon artwork
+    is not touched here; with the Vedic theme switched off (QM_VEDIC_THEME=0) the icon falls back to
+    the old one, as every page did before, while the words stay the same. Pages load static/css/brand_lockup.css (via partials/_q_favicon.html). -#}
+{%- macro brand_mantra(cls="") -%}
+<span class="qm-brand-mantra{{ ' ' ~ cls if cls }}" lang="{{ brand.mantra_lang }}" translate="no" data-no-translate="true" aria-label="{{ brand.mantra }}">{% for w in brand.mantra.split(' ') %}<span aria-hidden="true">{{ w }}</span>{{ ' ' if not loop.last }}{% endfor %}</span>
+{%- endmacro -%}
+
+{%- macro brand_lockup(size="md", variant="light", href="__home__", cls="", label="Qumanity home") -%}
+{%- set _href = logo_href if href == "__home__" else href -%}
+{%- set _tag = "a" if _href else "span" -%}
+<{{ _tag }} class="qm-brand qm-brand--{{ size }} qm-brand--{{ variant }}{{ ' ' ~ cls if cls }}"{% if _href %} href="{{ _href }}" aria-label="{{ label }}"{% else %} role="img" aria-label="{{ brand.name }}"{% endif %}>
+  <span class="qm-brand-row"><img class="qm-brand-q" src="{{ static_versioned(brand.icon if theme.enabled() else brand.icon_theme_off) }}" alt="" /><span class="qm-brand-word" translate="no" data-no-translate="true" aria-hidden="true">{{ brand.wordmark }}</span></span>
+</{{ _tag }}>
+{%- endmacro -%}

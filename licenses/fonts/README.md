@@ -17,3 +17,12 @@ Two more OFL families are bundled as files (not loaded from Google Fonts) becaus
 Standard Q-Card PDF is drawn on the server by `q_card_blank.py`: `static/fonts/NotoSansDevanagari.ttf`
 (Hindi cards) and `static/fonts/NotoSansOriya.ttf` (Odia cards), Noto version 2.007, unmodified.
 Licence text: `notosansdevanagari-OFL.txt` and `notosansoriya-OFL.txt`.
+
+## The brand mantra font
+
+`static/fonts/QumanityMantra-Bold.ttf` (2026-12-26) is a subset of Noto Sans Devanagari 2.007 (the
+bundled file above): the weight 700 instance, cut down to the letters of the brand mantra only
+(about 9 KB), renamed "Qumanity Mantra" as the OFL asks for a modified font. It prints the mantra
+in bold on web pages (brand_lockup.css) and in PDFs (brand_core.draw_pdf_mantra). Licence text:
+`notosansdevanagari-OFL.txt`.
+

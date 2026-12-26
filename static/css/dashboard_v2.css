@@ -26,8 +26,6 @@ body.qm-vedic .qm-header .qm-dash-brand-id {
 }
 body.qm-vedic .qm-dash-brand-name { font: 600 0.95rem/1.2 var(--v-font-body); color: var(--v-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
 body.qm-vedic .qm-dash-brand-pid { font: 400 0.78rem/1.2 var(--v-font-mono); color: var(--v-grey-dark); letter-spacing: 0.04em; padding: 0; background: none; border: 0; }
-body.qm-vedic .qm-v-lockup img { width: 44px; height: 44px; }
-body.qm-vedic .qm-v-wordmark { font-size: 1.6rem; }
 
 body.qm-vedic .qm-header .qm-header-actions { display: contents; }
 body.qm-vedic .qm-header .qm-header-actions-top { grid-area: icons; display: flex; align-items: flex-start; gap: 12px; }
@@ -179,8 +177,6 @@ body.qm-vedic :is(.pv-card, .qm-dash-card, #gs-card) { border: 1px solid var(--v
   body.qm-vedic .qm-header .qm-header-actions-top { gap: 8px; flex-wrap: nowrap; justify-content: flex-end; }
   body.qm-vedic .qm-header .qm-header-actions-bottom { margin: 0 -14px; align-self: auto; }
   body.qm-vedic .qm-header .qm-dash-brand-id { display: none; }
-  body.qm-vedic .qm-v-lockup img { width: 34px; height: 34px; }
-  body.qm-vedic .qm-v-wordmark { font-size: 1.2rem; }
   body.qm-vedic .dq-lab > small { display: none; }
   body.qm-vedic .qm-header .dq-dot.dq-dot-icon, body.qm-vedic .qm-header .dq-lab > .dq-dot { width: 40px; height: 40px; min-width: 40px; }
   body.qm-vedic .qm-header .qm-timebox-box { font-size: 0.76rem; padding: 5px 10px; }
@@ -191,9 +187,6 @@ body.qm-vedic :is(.pv-card, .qm-dash-card, #gs-card) { border: 1px solid var(--v
   body.qm-vedic .qm-location-tabs-row { display: flex; overflow-x: auto; scrollbar-width: none; }
   body.qm-vedic .qm-location-tabs-row .qm-panel-tab { flex: 0 0 auto; min-height: 48px; font-size: 0.82rem; padding: 6px 12px; }
   body.qm-vedic :is(.bd-groups, .bd-stats, .bd-qp, .bd-contact-agent) { min-height: 36px; padding: 0 10px; font-size: 0.8rem; }
-}
-@media (max-width: 380px) {
-  body.qm-vedic .qm-v-wordmark { display: none; }
 }
 
 /* Gender bars: ink and grey, as in the mockups (dashboard.js paints a colour inline). */
@@ -539,10 +532,9 @@ body.qm-vedic .bd-empty { padding: 28px 12px; }
    member's name in red and the 12-digit Public ID in black; the round icons and their names red
    (white circles with a red ring, so they still read as buttons on yellow). The almanac strip
    under it stays on paper. */
-body.qm-vedic .qm-header { background: var(--qm-v2-yellow, #F2B705); padding-bottom: 0; }
+/* Owner 26 Dec 09:37: the top section is white (paper) again, the same as the homepage. */
+body.qm-vedic .qm-header { background: var(--v-paper); padding-bottom: 0; }
 body.qm-vedic .qm-header .qm-header-actions-bottom { background: var(--v-paper); }
-body.qm-vedic .qm-header .qm-v-lockup { gap: 2px; }
-body.qm-vedic .qm-header .qm-v-wordmark, body.qm-vedic .qm-header .qm-v-wordmark small { color: var(--qm-v2-hi-fg, #7B1E1E); }
 body.qm-vedic .qm-header .qm-dash-brand-id { border-left-color: var(--qm-v2-hi-fg, #7B1E1E); }
 body.qm-vedic .qm-header .qm-dash-brand-name { color: var(--qm-v2-hi-fg, #7B1E1E); font-weight: 700; }
 body.qm-vedic .qm-header .qm-dash-brand-pid, body.qm-vedic .qm-header .qm-dash-brand-pid * { color: var(--v-ink); }

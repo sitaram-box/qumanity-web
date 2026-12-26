@@ -101,5 +101,5 @@
   // this wide lockup SVG; see dashboard.css's .qm-dash-header-logo). Deliberately just the logo's
   // own <a> -- not the wrapping .qm-dash-brand block, which also holds the name/Public-ID copy
   // button below the logo and must never trigger this navigation-jump behavior on a copy click.
-  Array.prototype.forEach.call(document.querySelectorAll(".qm-logo, .hm-brand, .qm-dash-brand-logo"), wireLogo);
+  Array.prototype.forEach.call(document.querySelectorAll(".qm-logo, .hm-brand, .qm-dash-brand-logo, a.qm-brand"), wireLogo);
 })();

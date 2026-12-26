@@ -82,6 +82,7 @@
   "err.board.write_something_post": "പോസ്റ്റ് ചെയ്യാൻ എന്തെങ്കിലും എഴുതുക",
   "err.board_lock.post_not_waiting_vote": "ഈ പോസ്റ്റ് നിങ്ങളുടെ വോട്ടിനായി കാത്തിരിക്കുന്നില്ല",
   "err.board_translate.part_must_head_body": "part must be head or body",
+  "err.brand.brand_mantra_needs_uharfbuzz": "The brand mantra needs the uharfbuzz package to print correctly",
   "err.case.cannot_assign_agent_while": "കേസ് '{status}' നിലയിലായിരിക്കുമ്പോൾ ഏജന്റിനെ നിയോഗിക്കാനാകില്ല",
   "err.case.cannot_move_case_from": "{case_type} കേസ് '{status}'-ൽ നിന്ന് '{new_status}'-ലേക്ക് മാറ്റാനാകില്ല",
   "err.case.cannot_resolve_case_from": "'{status}' നിലയിൽ നിന്ന് കേസ് പരിഹരിക്കാനാകില്ല",

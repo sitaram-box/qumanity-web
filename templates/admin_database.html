@@ -37,10 +37,9 @@
   {% if theme.enabled() %}<link rel="stylesheet" href="{{ static_versioned('css/vedic_tools.css') }}" />{% endif %}
 </head>
 <body class="{{ vedic_body_class() }}">
+{% from "partials/_brand_lockup.html" import brand_lockup, brand_mantra with context %}
   <header class="qm-header">
-    <a href="{{ logo_href }}" style="display:contents">
-      <img class="qm-logo" src="{{ static_versioned('images/q-v4/q-mark-color.svg') }}" alt="Qumanity" />
-    </a>
+    {{ brand_lockup(cls="qm-header-brand") }}
     <div class="qm-header-text">
       <h1>{{ t("office.db.title", "Database Viewer") }}</h1>
       <p>{{ t("office.db.read_only", "Read-only.") }} {{ t("office.tools.admin_only", "Admin access only.") }} <a href="{{ url_for('office_page') }}">{{ t("office.tools.back_office", "← Back to Back Office") }}</a></p>

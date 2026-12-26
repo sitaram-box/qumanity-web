@@ -82,6 +82,7 @@
   "err.board.write_something_post": "पोस्ट करण्यासाठी काहीतरी लिहा",
   "err.board_lock.post_not_waiting_vote": "ही पोस्ट तुमच्या मताची वाट पाहत नाही",
   "err.board_translate.part_must_head_body": "part must be head or body",
+  "err.brand.brand_mantra_needs_uharfbuzz": "The brand mantra needs the uharfbuzz package to print correctly",
   "err.case.cannot_assign_agent_while": "केस '{status}' स्थितीत असताना एजंट नेमता येत नाही",
   "err.case.cannot_move_case_from": "{case_type} केस '{status}' मधून '{new_status}' मध्ये नेता येत नाही",
   "err.case.cannot_resolve_case_from": "'{status}' स्थितीतून केस सोडवता येत नाही",

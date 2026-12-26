@@ -18,13 +18,13 @@
   {% include "partials/_q_favicon.html" %}
 </head>
 <body class="hm {{ vedic_body_class() }}">
+{% from "partials/_brand_lockup.html" import brand_lockup, brand_mantra with context %}
   <a data-i18n="home.page.skip_to_content" class="hm-skip" href="#hm-signin-slot">Skip to content</a>
   <div class="hm-earth" aria-hidden="true"></div>
 
   <header class="hm-top">
     <a class="hm-lockup" href="{{ logo_href }}" data-i18n-attr="aria-label:home.hm_nav.qumanity_home" aria-label="Qumanity home">
-      <img src="{{ static_versioned('images/q-v4/q-mark-color.svg') }}" alt="" width="40" height="40" />
-      <span class="hm-wordmark" aria-hidden="true">umanity<small>.in</small></span>
+      {{ brand_lockup(size="md", href=None) }}
     </a>
     <nav class="hm-icons" data-i18n-attr="aria-label:home.hm_nav.primary" aria-label="Primary">
       <div class="hm-icon hm-icon-lang">
@@ -181,6 +181,7 @@
   </main>
 
   <footer class="hm-foot">
+    <p class="qm-brand-mantra-line qm-foot-mantra">{{ brand_mantra() }}</p>
     <a href="{{ url_for('future_page') }}" data-i18n="home.foot.explore_future">Explore the Future</a>
     <a href="{{ url_for('privacy_policy') }}" data-i18n="home.foot.privacy">Privacy</a>
     <a href="{{ url_for('terms_of_service') }}" data-i18n="home.foot.terms">Terms</a>

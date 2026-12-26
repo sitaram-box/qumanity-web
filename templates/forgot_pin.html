@@ -12,10 +12,9 @@
   {% if theme.enabled() %}<link rel="stylesheet" href="{{ static_versioned('css/vedic_register.css') }}" />{% endif %}
 </head>
 <body class="{{ vedic_body_class() }}">
+{% from "partials/_brand_lockup.html" import brand_lockup, brand_mantra with context %}
   <header class="qm-header">
-    <a href="{{ logo_href }}" style="display:contents">
-      <img data-i18n-attr="alt:auth.page.qumanity" class="qm-logo" src="{{ static_versioned('images/q-v4/q-mark-color.svg') }}" alt="Qumanity" />
-    </a>
+    {{ brand_lockup(cls="qm-header-brand") }}
     <div class="qm-header-text">
       <h1 data-i18n="auth.page.forgot_your_pin">Forgot your PIN?</h1>
       <p data-i18n="auth.page.we_ll_send_a_one">We'll send a one-time code to the phone or email on your account.</p>

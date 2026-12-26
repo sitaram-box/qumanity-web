@@ -82,6 +82,7 @@
   "err.board.write_something_post": "పోస్ట్ చేయడానికి ఏదైనా రాయండి",
   "err.board_lock.post_not_waiting_vote": "ఈ పోస్ట్ మీ ఓటు కోసం వేచి లేదు",
   "err.board_translate.part_must_head_body": "part must be head or body",
+  "err.brand.brand_mantra_needs_uharfbuzz": "The brand mantra needs the uharfbuzz package to print correctly",
   "err.case.cannot_assign_agent_while": "కేసు '{status}' స్థితిలో ఉన్నప్పుడు ఏజెంట్‌ను కేటాయించలేరు",
   "err.case.cannot_move_case_from": "{case_type} కేసును '{status}' నుండి '{new_status}'కి మార్చలేరు",
   "err.case.cannot_resolve_case_from": "'{status}' స్థితి నుండి కేసును పరిష్కరించలేరు",

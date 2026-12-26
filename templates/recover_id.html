@@ -25,10 +25,9 @@
   </style>
 </head>
 <body class="{{ vedic_body_class() }}">
+{% from "partials/_brand_lockup.html" import brand_lockup, brand_mantra with context %}
   <header class="qm-header">
-    <a href="{{ logo_href }}" style="display:contents">
-      <img data-i18n-attr="alt:auth.page.qumanity" class="qm-logo" src="{{ static_versioned('images/q-v4/q-mark-color.svg') }}" alt="Qumanity" />
-    </a>
+    {{ brand_lockup(cls="qm-header-brand") }}
     <div class="qm-header-text">
       <h1 data-i18n="auth.page.forgot_your_private_id">Forgot your Private ID?</h1>
       <p data-i18n="auth.page.three_ways_to_recover_it">Three ways to recover it, depending on what you still remember.</p>

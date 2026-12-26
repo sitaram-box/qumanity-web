@@ -82,6 +82,7 @@
   "err.board.write_something_post": "پوسٹ کرنے کے لیے کچھ لکھیں",
   "err.board_lock.post_not_waiting_vote": "یہ پوسٹ آپ کے ووٹ کی منتظر نہیں ہے",
   "err.board_translate.part_must_head_body": "part must be head or body",
+  "err.brand.brand_mantra_needs_uharfbuzz": "The brand mantra needs the uharfbuzz package to print correctly",
   "err.case.cannot_assign_agent_while": "کیس '{status}' ہونے پر ایجنٹ مقرر نہیں کیا جا سکتا",
   "err.case.cannot_move_case_from": "{case_type} کیس کو '{status}' سے '{new_status}' میں نہیں بدلا جا سکتا",
   "err.case.cannot_resolve_case_from": "'{status}' حالت والا کیس حل نہیں کیا جا سکتا",

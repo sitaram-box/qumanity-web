@@ -85,6 +85,7 @@ import board_core
 import case_core
 import karma_core
 import theme_core
+import brand_core
 import notify_core
 import perception_core
 import provisional_location_core
@@ -241,6 +242,10 @@ app.jinja_env.globals["static_versioned"] = static_versioned
 # <body> class. Both go quiet when QM_VEDIC_THEME=0.
 app.jinja_env.globals["theme"] = theme_core
 app.jinja_env.globals["vedic_body_class"] = lambda: "qm-vedic" if theme_core.enabled() else ""
+
+# The brand lockup and mantra (2026-12-26, brand_core.py): templates/partials/_brand_lockup.html
+# reads `brand`. The mantra is one constant, never a catalogue key.
+app.jinja_env.globals["brand"] = brand_core.jinja_globals()
 
 
 def login_required(view):

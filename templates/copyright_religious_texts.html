@@ -12,11 +12,10 @@
   {% include "partials/_q_favicon.html" %}
 </head>
 <body class="fm-body">
+{% from "partials/_brand_lockup.html" import brand_lockup, brand_mantra with context %}
   <header class="qm-header">
-    <a href="{{ logo_href }}" style="display:contents">
-      <img class="qm-logo" src="{{ static_versioned('images/q-v4/q-mark-color.svg') }}" alt="Qumanity" />
-    </a>
-    <div class="qm-header-text">
+    {{ brand_lockup(cls="qm-header-brand") }}
+    <div class="qm-header-text qm-visually-hidden">
       <h1>Qumanity</h1>
       <p>Quantum + Humanity</p>
     </div>

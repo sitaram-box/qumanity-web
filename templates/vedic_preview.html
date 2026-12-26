@@ -37,8 +37,9 @@
   </style>
 </head>
 <body class="{{ vedic_body_class() }}">
+{% from "partials/_brand_lockup.html" import brand_lockup, brand_mantra with context %}
   <header class="qm-header">
-    <a href="{{ logo_href }}" style="display:contents"><img class="qm-logo" src="{{ static_versioned('images/q-v4/q-mark-color.svg') }}" alt="Qumanity" /></a>
+    {{ brand_lockup(cls="qm-header-brand") }}
     <div class="qm-header-text">
       <h1>Qumanity</h1>
       <p>Vedic black-and-white theme · Phase 1 preview (staff only)</p>
@@ -150,6 +151,6 @@
     </section>
   </main>
 
-  <footer class="qm-footer">qumanity.in</footer>
+  <footer class="qm-footer"><p class="qm-brand-mantra-line qm-foot-mantra">{{ brand_mantra() }}</p>qumanity.in</footer>
 </body>
 </html>

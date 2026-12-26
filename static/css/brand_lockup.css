@@ -1,0 +1,164 @@
+/* BrandLockup (owner brief 2026-12-26): templates/partials/_brand_lockup.html, brand_core.py.
+   Row 1: big Q icon + red "umanity" (smaller, no ".in"; owner 26 Dec 09:37), one row on every size.
+   Row 2: the mantra, black, bold Devanagari, its 4 words spread across the full width of row 1. Never translated.
+   Loaded on every page through partials/_q_favicon.html. Not scoped to body.qm-vedic, so the
+   lockup is the same with the Vedic theme on or off. The Q icon artwork is not styled here. */
+
+@font-face {
+  font-family: "Qumanity Mantra";
+  src: url("../fonts/QumanityMantra-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: block; /* 9 KB, only the mantra's letters: never show it in a fallback face */
+}
+
+:root {
+  --qm-brand-red: #A52019;
+  --qm-brand-ink: #111111;
+  --qm-brand-paper: #FBFAF6;
+}
+
+.qm-brand {
+  --qm-brand-h: 52px;                       /* the icon's height; the text follows it */
+  display: inline-grid;                     /* row 2 is exactly as wide as row 1 */
+  grid-template-columns: max-content;
+  justify-items: stretch;
+  gap: calc(var(--qm-brand-h) * 0.08);
+  text-decoration: none;
+  color: var(--qm-brand-ink);
+  line-height: 1;
+  flex: 0 0 auto;
+  min-width: max-content;                   /* never squeezed onto two rows */
+}
+a.qm-brand:focus-visible { outline: 2px solid var(--qm-brand-red); outline-offset: 4px; border-radius: 2px; }
+
+.qm-brand-row {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;                      /* vertically centred with the icon */
+  gap: calc(var(--qm-brand-h) * 0.06);      /* tight: the icon is the Q of Qumanity */
+  white-space: nowrap;
+}
+/* !important: older page rules (.hm-lockup img, .of-brand img, ...) must not resize the icon. */
+.qm-brand img.qm-brand-q {
+  display: block;
+  width: auto !important;
+  height: var(--qm-brand-h) !important;
+  max-width: none !important;
+  flex: 0 0 auto;
+  margin: 0 !important;
+}
+.qm-brand-word {
+  font-family: "Noto Serif", Georgia, "Times New Roman", serif;
+  font-weight: 700;
+  font-size: calc(var(--qm-brand-h) * 0.40);  /* owner 26 Dec 10:35: the Q bold and clearly bigger than the word */
+  line-height: 1;
+  letter-spacing: -0.01em;
+  color: var(--qm-brand-red) !important;
+  white-space: nowrap;
+}
+.qm-brand-mantra {
+  font-family: "Qumanity Mantra", "Noto Sans Devanagari", "Nirmala UI", "Kohinoor Devanagari", Mangal, sans-serif !important;
+  font-weight: 700 !important;
+  font-style: normal;
+  color: var(--qm-brand-ink) !important;
+  white-space: nowrap;
+  letter-spacing: 0;
+  text-transform: none;
+}
+/* Owner 26 Dec 10:26 IST: the mantra is no longer part of the lockup; it closes pages instead
+   (homepage bottom, other footers; never the dashboard). */
+
+/* Sizes (icon height). */
+.qm-brand--xs { --qm-brand-h: 30px; }
+.qm-brand--sm { --qm-brand-h: 52px; }
+.qm-brand--md { --qm-brand-h: 72px; }
+.qm-brand--lg { --qm-brand-h: 84px; }
+.qm-brand--xl { --qm-brand-h: 120px; }
+@media (max-width: 640px) {
+  .qm-brand--md { --qm-brand-h: 58px; }
+  .qm-brand--lg { --qm-brand-h: 64px; }
+  .qm-brand--xl { --qm-brand-h: 96px; }
+}
+@media (max-width: 360px) {
+  .qm-brand--sm, .qm-brand--md { --qm-brand-h: 44px; }
+}
+
+/* Dark background: the red stays red but on a paper badge, and the black mantra sits on the same
+   badge, so both keep the required colours and stay readable. */
+.qm-brand--dark {
+  background: var(--qm-brand-paper);
+  border-radius: 6px;
+  padding: calc(var(--qm-brand-h) * 0.14) calc(var(--qm-brand-h) * 0.22);
+}
+
+/* The mantra on its own (footers, closings of letters and the Founder's Message). */
+.qm-brand-mantra-line {
+  display: block;
+  text-align: center;
+  margin: 18px auto 6px;
+}
+.qm-brand-mantra-line .qm-brand-mantra { font-size: 1.05rem; line-height: 1.4; }
+.qm-brand-mantra-line--dark .qm-brand-mantra {
+  display: inline-block;
+  background: var(--qm-brand-paper);
+  padding: 2px 10px;
+  border-radius: 4px;
+}
+
+@media print {
+  .qm-brand-word { color: var(--qm-brand-red) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .qm-brand-mantra { color: #000 !important; }
+}
+
+/* Page headers (.qm-header): the lockup replaces the old 60px .qm-logo square. */
+.qm-header .qm-header-brand { margin-right: 6px; }
+.qm-visually-hidden {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* Dashboard header (white like the homepage, owner 26 Dec 09:37): "umanity" stays brand red
+   whatever the highlight colour is, and it never hides on narrow phones. */
+.qm-dash-lockup { --qm-brand-h: 64px; }
+@media (max-width: 640px) { .qm-dash-lockup { --qm-brand-h: 54px; } }
+@media (max-width: 380px) { .qm-dash-lockup { --qm-brand-h: 48px; } }
+
+/* Footers: the mantra on its own line, above the links, whatever the footer's layout. */
+footer > .qm-foot-mantra { flex: 0 0 100%; width: 100%; margin: 0 0 6px; order: -1; }
+
+/* Homepage and About top bars share the row with 3-4 round icons: smaller lockup on phones so
+   "umanity" never runs into them. */
+@media (max-width: 480px) {
+  .hm-top .qm-brand, .ab-head .qm-brand { --qm-brand-h: 54px; }
+}
+@media (max-width: 380px) {
+  .hm-top .qm-brand, .ab-head .qm-brand { --qm-brand-h: 46px; }
+}
+@media (max-width: 340px) {
+  .hm-top .qm-brand, .ab-head .qm-brand { --qm-brand-h: 40px; }
+}
+/* Homepage bottom (owner 26 Dec 10:26 IST): the mantra is shown once, here, on every screen.
+   Short phones: a slightly smaller line and tighter footer so "Create your account" stays clear. */
+body.hm .hm-foot > .qm-foot-mantra { margin-bottom: 4px; }
+body.hm .hm-foot > .qm-foot-mantra .qm-brand-mantra { font-size: 17px; letter-spacing: 0.02em; }
+@media (max-width: 480px) and (max-height: 700px) {
+  body.hm .hm-foot > .qm-foot-mantra { margin-bottom: 2px; }
+  body.hm .hm-foot > .qm-foot-mantra .qm-brand-mantra { font-size: 15px; }
+  body.hm .hm-new { margin-top: 10px; margin-bottom: 12px; }
+  body.hm .hm-q { width: 112px; }
+  body.hm .hm-tagline { margin-bottom: 6px; }
+}
+
+/* Sideways tablets (coordinator 26 Dec 10:16 IST): the footer's mantra sits at the start of the
+   one-row footer instead of on a line of its own, and "Create your account" keeps clear space
+   above the footer line, with the ID or the PIN boxes showing. */
+@media (min-width: 601px) and (max-height: 860px) {
+  body.hm .hm-foot > .qm-foot-mantra { flex: 0 0 auto; width: auto; margin: 0 6px 0 0; }
+  body.hm .hm-new { margin-bottom: 16px; }
+  body.hm.is-pin .hm-q, body.hm.is-error .hm-q { width: 96px; }
+}
+/* Every phone: "Create your account" keeps clear space above the footer line and its mantra. */
+@media (max-width: 600px) {
+  body.hm .hm-new { margin-bottom: 12px; }
+}

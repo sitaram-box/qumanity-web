@@ -82,6 +82,7 @@
   "err.board.write_something_post": "পোস্ট করতে কিছু লিখুন",
   "err.board_lock.post_not_waiting_vote": "এই পোস্ট আপনার ভোটের অপেক্ষায় নেই",
   "err.board_translate.part_must_head_body": "part must be head or body",
+  "err.brand.brand_mantra_needs_uharfbuzz": "The brand mantra needs the uharfbuzz package to print correctly",
   "err.case.cannot_assign_agent_while": "কেস '{status}' অবস্থায় থাকাকালীন এজেন্ট দেওয়া যায় না",
   "err.case.cannot_move_case_from": "{case_type} কেস '{status}' থেকে '{new_status}'-এ নেওয়া যায় না",
   "err.case.cannot_resolve_case_from": "'{status}' অবস্থা থেকে কেস মীমাংসা করা যায় না",

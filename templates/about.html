@@ -18,14 +18,14 @@
   {% include "partials/_q_favicon.html" %}
 </head>
 <body class="qm-about ab-pothi {{ vedic_body_class() }}">
+{% from "partials/_brand_lockup.html" import brand_lockup, brand_mantra with context %}
   <a class="ab-skip" href="#ch-1" data-i18n="home.page.skip_to_content">Skip to content</a>
   {# Kept: the dashboard's "?" help icons open About with ?from=dashboard and this returns them
        to the exact dashboard tab (about.js). #}
   <a data-i18n="about.page.back_to_dashboard" href="#" class="ab-back-dashboard" id="ab-back-dashboard" hidden>← Back to Dashboard</a>
   <header class="ab-head">
     <a class="ab-lockup" href="{{ logo_href }}" data-i18n-attr="aria-label:home.hm_nav.qumanity_home" aria-label="Qumanity home">
-      <img src="{{ static_versioned('images/q-v4/q-mark-color.svg') }}" alt="" width="40" height="40" />
-      <span class="ab-wordmark" aria-hidden="true">umanity<small>.in</small></span>
+      {{ brand_lockup(size="md", href=None) }}
     </a>
     <nav class="ab-icons" data-i18n-attr="aria-label:home.hm_nav.primary" aria-label="Primary">
       <div class="ab-icon ab-icon-lang">
@@ -1207,6 +1207,8 @@
             {% else %}<p class="{{ 'ab-founder-lead' if loop.first else '' }}">{% for line in para.split('\n') %}{{ line }}{% if not loop.last %}<br />{% endif %}{% endfor %}</p>{% endif %}
           {% endfor %}
           </div>
+          {#- The closing is the brand mantra only (2026-12-26), in Devanagari in every language. -#}
+          <p class="qm-brand-mantra-line ab-founder-closing">{{ brand_mantra() }}</p>
           {% else %}
           <p class="ab-founder-by" data-i18n="about.book.founder_none">No message is published right now.</p>
           {% endif %}
@@ -1218,6 +1220,7 @@
   <button data-i18n-attr="aria-label:about.page.back_to_top" type="button" class="ab-top-btn" id="ab-top" aria-label="Back to top" hidden>↑</button>
 
   <footer class="ab-foot">
+    <p class="qm-brand-mantra-line qm-foot-mantra">{{ brand_mantra() }}</p>
     <a href="{{ url_for('index') }}" data-i18n="about.page.home">Home</a>
     <a href="{{ url_for('future_page') }}" data-i18n="home.foot.explore_future">Explore the Future</a>
     <a href="{{ url_for('community_rules') }}" data-i18n="home.foot.community_rules">Community rules</a>

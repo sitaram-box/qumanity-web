@@ -16,6 +16,8 @@ verification makes it valid. What is pre-printed:
   with two grey slash guides;
 - the agent stamp box (29.4 x 19.6 mm, so every council stamp fits), Date / time and Referral /
   Volunteer ID lines, a QR code and the ``qumanity.in`` wordmark;
+- the brand mantra ``राम नाम सत्य है`` (brand_core.BRAND_MANTRA), black bold Devanagari on every
+  card language, under the Referral line (2026-12-26);
 - a faint Earth view centred on the sub-continent and a lotus border.
 
 No Private ID, no temporary ID and no Sun element are printed. Account ID and printed codes stay
@@ -43,6 +45,8 @@ from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen import canvas as pdfcanvas
 from reportlab.platypus import Paragraph
+
+import brand_core
 
 BASE_DIR = Path(__file__).resolve().parent
 DATA_DIR = BASE_DIR / "static" / "data"
@@ -506,6 +510,10 @@ def _draw_card(c, labels, font, state_code, qr):
     c.setFillColor(black)
     c.setFont("Helvetica-Bold", 5.2)
     c.drawRightString(82 * mm, 4.6 * mm, "qumanity.in")
+
+    # Closing: the brand mantra only (2026-12-26), black bold Devanagari on every card language,
+    # centred under the Referral line. Never translated.
+    brand_core.draw_pdf_mantra(c, mx * mm + (63.4 - mx) * mm / 2, 3.2 * mm, 5.6, width=(63.4 - mx) * mm)
 
 
 def _crop_marks(c, left, bottom):

@@ -82,6 +82,7 @@
   "err.board.write_something_post": "ಪೋಸ್ಟ್ ಮಾಡಲು ಏನಾದರೂ ಬರೆಯಿರಿ",
   "err.board_lock.post_not_waiting_vote": "ಈ ಪೋಸ್ಟ್ ನಿಮ್ಮ ಮತಕ್ಕಾಗಿ ಕಾಯುತ್ತಿಲ್ಲ",
   "err.board_translate.part_must_head_body": "part must be head or body",
+  "err.brand.brand_mantra_needs_uharfbuzz": "The brand mantra needs the uharfbuzz package to print correctly",
   "err.case.cannot_assign_agent_while": "ಪ್ರಕರಣ '{status}' ಸ್ಥಿತಿಯಲ್ಲಿರುವಾಗ ಏಜೆಂಟ್ ನೇಮಿಸಲು ಆಗದು",
   "err.case.cannot_move_case_from": "{case_type} ಪ್ರಕರಣವನ್ನು '{status}' ಇಂದ '{new_status}' ಗೆ ಬದಲಿಸಲು ಆಗದು",
   "err.case.cannot_resolve_case_from": "'{status}' ಸ್ಥಿತಿಯಿಂದ ಪ್ರಕರಣ ಬಗೆಹರಿಸಲು ಆಗದು",

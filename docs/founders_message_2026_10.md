@@ -7,7 +7,8 @@ original pasted text is kept only as a reference for tone and structure
 (`founder_core.py`'s module docstring says so explicitly), not as the published text. The new
 version centers the pain of poor and helpless people, of animals who have no voice in any of this,
 and of a damaged Earth, and ends with a real way to actually reach the Founder — not just
-sentiment. It keeps the same closing (जय श्री राम / Jai Hind / Jai Humanity) and the same
+sentiment. It kept the earlier three-line closing (retired 2026-12-26: the only closing is now the brand
+mantra, brand_core.BRAND_MANTRA, printed in Devanagari and never translated) and the same
 fifteen-years-alone origin story the Founder's own reference text used, everything else is new
 writing.
 

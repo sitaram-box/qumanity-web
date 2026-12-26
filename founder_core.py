@@ -139,4 +139,24 @@ def get_message(conn, language: str = "en") -> dict | None:
         ).fetchone()
     if not row:
         return None
-    return dict(row)
+    msg = dict(row)
+    msg["full_text"] = strip_old_closings(msg.get("full_text"))
+    return msg
+
+
+def strip_old_closings(text: str | None) -> str | None:
+    """Drops any line that is only an old closing invocation (2026-12-26 brand rule: the only
+    closing is brand_core.BRAND_MANTRA, which the page prints itself). Guards a database row seeded
+    before the rule, e.g. an old translated row; the seeded English text has none."""
+    if not text:
+        return text
+    import brand_core
+    old = {s.casefold() for s in brand_core.OLD_SLOGANS}
+
+    def is_old(line: str) -> bool:
+        parts = [p.strip(" \t.!।|/–—-").casefold() for p in line.replace("|", "/").split("/")]
+        parts = [p for p in parts if p]
+        return bool(parts) and all(p in old for p in parts)
+
+    kept = [ln for ln in text.split("\n") if not is_old(ln)]
+    return "\n".join(kept).rstrip()

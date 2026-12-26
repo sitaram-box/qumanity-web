@@ -1,5 +1,4 @@
-{%- if theme.enabled() -%}
-<span class="qm-v-lockup"><img src="{{ static_versioned('images/q-v4/q-mark-color.svg') }}" alt="Qumanity" /><span class="qm-v-wordmark" aria-hidden="true">umanity<small>.in</small></span></span>
-{%- else -%}
-<img class="qm-dash-header-logo" src="{{ static_versioned('images/logo-qumanity-lockup-dark.svg') }}" alt="Qumanity" />
-{%- endif %}
+{#- The dashboard header's brand (2026-12-26): the shared BrandLockup, small, no link of its own
+    because dashboard.html already wraps it in .qm-dash-brand-logo. -#}
+{%- from "partials/_brand_lockup.html" import brand_lockup with context -%}
+{{ brand_lockup(size="sm", href=None, cls="qm-dash-lockup") }}

@@ -38,6 +38,7 @@ import os
 import urllib.error
 import urllib.request
 
+import brand_core
 import i18n_core
 
 REQUEST_TIMEOUT_SECONDS = 10
@@ -144,6 +145,7 @@ def _send(to_addr: str, subject: str, html_body: str, operation: str = "unspecif
     before."""
     api_key = os.environ.get("SENDGRID_API_KEY", "").strip()
     from_addr = os.environ.get("SENDGRID_FROM_EMAIL", "founder@qumanity.in").strip()
+    html_body = with_signature(html_body)
     payload = json.dumps({
         "personalizations": [{"to": [{"email": to_addr}]}],
         "from": {"email": from_addr},
@@ -167,6 +169,15 @@ def _send(to_addr: str, subject: str, html_body: str, operation: str = "unspecif
     except Exception as e:
         print(f"[email_core] EMAIL_SEND_UNEXPECTED_ERROR operation={operation} error_class={type(e).__name__} error={e}")
         raise
+
+
+def with_signature(html_body: str) -> str:
+    """Every email Qumanity sends ends with the brand lockup: the Q icon, red "umanity" (no ".in"), and
+    the mantra (brand_core.BRAND_MANTRA) in Devanagari, never translated (2026-12-26). Added in
+    _send() so no sender can forget it; added once even if a body already carries it."""
+    sig = brand_core.email_signature_html()
+    body = html_body or ""
+    return body if brand_core.BRAND_MANTRA in body else body + sig
 
 
 def is_email_like(value: str) -> bool:

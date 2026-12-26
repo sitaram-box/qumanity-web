@@ -31,6 +31,7 @@ from reportlab.lib.utils import ImageReader
 from reportlab.pdfgen import canvas as pdfcanvas
 
 import announcements_core
+import brand_core
 import election_core
 import family_core
 
@@ -39,7 +40,8 @@ _STATUSES = {"pending_payment", "active", "revoked", "replaced"}
 _PAYMENT_METHODS = {"cash", "upi_static"}
 
 BASE_DIR = Path(__file__).resolve().parent
-LOGO_PATH = BASE_DIR / "static" / "images" / "qumanity-logo-dpga.png"
+# The brand lockup's Q icon (2026-12-26; was the old orbital qumanity-logo-dpga.png).
+LOGO_PATH = BASE_DIR / "static" / brand_core.BRAND_ICON_PNG
 CARD_LOGIN_URL = "https://qumanity.in/card/"
 
 # Standard CR80 card size (credit-card / ID-card format, landscape) -- 2026-11-28 redesign from
@@ -441,22 +443,18 @@ def render_card_pdf(
     # logo's own warm colors both blended into a dark band; a light gold tint plus dark navy text
     # gives the same accent without the contrast problem. Distinct from the body's own _CREAM so
     # the band still reads as its own header, separated further by the divider line below it.)
-    header_h = 26
+    header_h = 30  # 2026-12-26: room for the big Q of the brand logo
     header_y = _CARD_H - 2 - header_h
     c.setFillColor(_HEADER_BG)
     c.rect(2, header_y, _CARD_W - 4, header_h, fill=1, stroke=0)
     c.setStrokeColor(_GOLD)
     c.setLineWidth(1)
     c.line(2, header_y, _CARD_W - 2, header_y)
-    logo_size = header_h - 8
-    text_left = 8
+    # Brand logo (2026-12-26): big Q icon + red "umanity". The mantra is the card's closing line
+    # at the bottom, not under the logo (owner 26 Dec 10:26 IST).
     if LOGO_PATH.exists():
-        c.drawImage(str(LOGO_PATH), 6, header_y + 4, width=logo_size, height=logo_size,
-                    mask="auto", preserveAspectRatio=True)
-        text_left = 6 + logo_size + 4
-    c.setFillColor(_NAVY)
-    c.setFont("Helvetica-Bold", 11)
-    c.drawString(text_left, header_y + header_h / 2 - 2, "QUMANITY")
+        brand_core.draw_pdf_lockup(c, 7, header_y + 2.5, 25, str(LOGO_PATH))
+    brand_core.draw_pdf_mantra(c, _CARD_W / 2 + 20, 7, 6.5, width=120)
     c.setFillColor(_TEXT_DIM)
     c.setFont("Helvetica", 7)
     c.drawRightString(_CARD_W - 8, header_y + header_h / 2 - 2, "Q-CARD")
@@ -523,6 +521,7 @@ def render_card_pdf(
     c.setFillColor(_TEXT_DIM)
     c.setFont("Helvetica", 5)
     c.drawCentredString(qr_x + qr_size / 2, qr_y - 7, card_display_id)
+
 
     c.showPage()
     c.save()

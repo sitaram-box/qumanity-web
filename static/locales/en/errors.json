@@ -82,6 +82,7 @@
   "err.board.write_something_post": "Write something to post",
   "err.board_lock.post_not_waiting_vote": "This post is not waiting for your vote",
   "err.board_translate.part_must_head_body": "part must be head or body",
+  "err.brand.brand_mantra_needs_uharfbuzz": "The brand mantra needs the uharfbuzz package to print correctly",
   "err.case.cannot_assign_agent_while": "Cannot assign an Agent while the case is '{status}'",
   "err.case.cannot_move_case_from": "Cannot move a {case_type} Case from '{status}' to '{new_status}'",
   "err.case.cannot_resolve_case_from": "Cannot resolve a Case from status '{status}'",
