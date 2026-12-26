@@ -129,4 +129,4 @@ body.qm-vedic .qm-tp-num { fill: var(--v-ink); }
 body.qm-vedic .qm-tp-num.is-sel { fill: var(--v-paper); }
 /* UI/UX pass, 26 Dec 2026: the "enter your PIN again" reminder after a restored draft is a
    calm note, not a red error (it was alarming people before they had typed anything). */
-body.qm-vedic .qm-flow-summary.is-info { background: var(--v-white); color: var(--v-ink); border: 1px solid var(--v-grey-light); border-left: 4px solid #FFCC00; }
+body.qm-vedic .qm-flow-summary.is-info { background: var(--v-white); color: var(--v-ink); border: 1px solid var(--v-grey-light); border-left: 4px solid #F2B705; }

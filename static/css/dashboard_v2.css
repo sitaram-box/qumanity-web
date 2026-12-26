@@ -346,7 +346,7 @@ body.qm-vedic .qm-location-tabs-row .qm-panel-tab { background: var(--v-white); 
 body.qm-vedic .qm-location-tabs-row .qm-panel-tab .qm-lvl-name { color: var(--v-ink); }
 body.qm-vedic .qm-location-tabs-row .qm-panel-tab.is-active { background: var(--v-ink); color: #FFFFFF; }
 body.qm-vedic .qm-location-tabs-row .qm-panel-tab.is-active .qm-lvl-name { color: #FFFFFF; font-weight: 700; }
-body.qm-vedic .qm-location-tabs-row .qm-panel-tab.is-active .qm-lvl { color: var(--qm-v2-yellow, #FFCC00); font-weight: 600; }
+body.qm-vedic .qm-location-tabs-row .qm-panel-tab.is-active .qm-lvl { color: var(--qm-v2-yellow, #F2B705); font-weight: 600; }
 @media (max-width: 640px) {
   body.qm-vedic .qm-location-tabs-row { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); overflow: visible; }
   body.qm-vedic .qm-location-tabs-row .qm-panel-tab { min-width: 0; min-height: 46px; padding: 6px 2px; }
@@ -355,7 +355,7 @@ body.qm-vedic .qm-location-tabs-row .qm-panel-tab.is-active .qm-lvl { color: var
     font: 400 0.7rem/1.2 var(--v-font-body); letter-spacing: 0.06em; color: var(--v-ink);
     overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%;
   }
-  body.qm-vedic .qm-location-tabs-row .qm-panel-tab.is-active .qm-lvl { color: var(--qm-v2-yellow, #FFCC00); font-weight: 700; }
+  body.qm-vedic .qm-location-tabs-row .qm-panel-tab.is-active .qm-lvl { color: var(--qm-v2-yellow, #F2B705); font-weight: 700; }
   /* The board heading carries the place name on a phone. */
   body.qm-vedic .bd-headtext .bd-title { font-size: 1.5rem; }
 }
@@ -425,7 +425,7 @@ body.qm-vedic .qm-where-note { margin: 6px 0 4px; text-align: center; font-size:
    the open tab of a strip...). The open level tab: level word bold yellow, place name bold white.
    Board votes: Support green (+1), Neutral yellow (0), Oppose red (-1) - on the cards, in the read
    view and in the vote popup. Status colours from the theme plan (ok / warn / error). */
-body.qm-vedic { --qm-v2-yellow: #FFCC00; --qm-v2-green: var(--qm-status-ok, #1E7B34); --qm-v2-red: var(--qm-status-error, #B3261E); }
+body.qm-vedic { --qm-v2-yellow: #F2B705; --qm-v2-green: var(--qm-status-ok, #1E7B34); --qm-v2-red: var(--qm-status-error, #B3261E); }
 body.qm-vedic :is(.qm-btn-primary, .qm-btn.qm-btn-primary, .bd-contact-agent, .qm-wel-btn,
   #personal-top-tabs .qm-ptab.is-active, .qm-ptab.is-active, .ft-view-btn.is-active, .qm-seg-btn.is-active) {
   color: var(--qm-v2-yellow); font-weight: 700;
@@ -449,7 +449,7 @@ body.qm-vedic .bd-switch-btn {
   font: 400 0.9rem var(--v-font-body); cursor: pointer;
 }
 body.qm-vedic .bd-switch-btn + .bd-switch-btn { border-left: 1px solid var(--v-ink); }
-body.qm-vedic .bd-switch-btn.is-active { background: var(--v-ink); color: var(--qm-v2-yellow, #FFCC00); font-weight: 700; }
+body.qm-vedic .bd-switch-btn.is-active { background: var(--v-ink); color: var(--qm-v2-yellow, #F2B705); font-weight: 700; }
 body.qm-vedic .bd-switch-btn .bd-switch-n { font-size: 0.8em; opacity: 0.85; }
 /* Owner 26 Dec 06:52 IST: the card's vote buttons are small circles with only the number
    (+1 green, 0 yellow, -1 red); the progress bar takes the rest of the row. */
@@ -464,8 +464,8 @@ body.qm-vedic .bd-card-bar { flex: 1 1 auto; min-width: 40px; margin: 0 0 0 6px;
   body.qm-vedic .bd-card-bar { flex: 1 1 auto; flex-basis: auto; margin: 0 0 0 6px; }
 }
 /* Owner 26 Dec 07:05 IST: the statistics pull tab is a yellow button with a red statistics symbol. */
-body.qm-vedic .qm-stats-ribbon { background: var(--qm-v2-yellow, #FFCC00); color: var(--qm-v2-red, #B3261E); border: 1px solid var(--v-ink); border-right: 0; }
-body.qm-vedic .qm-stats-ribbon .qm-ico { stroke: var(--qm-v2-red, #B3261E); stroke-width: 2.2; }
+body.qm-vedic .qm-stats-ribbon { background: var(--qm-v2-yellow, #F2B705); color: var(--qm-v2-hi-fg, #7B1E1E); border: 1px solid var(--v-ink); border-right: 0; }
+body.qm-vedic .qm-stats-ribbon .qm-ico { stroke: var(--qm-v2-hi-fg, #7B1E1E); stroke-width: 2.2; }
 
 /* ---------- Owner 26 Dec 07:10 IST: no black boxes on the dashboard ----------
    Every box that was black (with yellow text) is now YELLOW with RED text and red symbols, like
@@ -474,7 +474,7 @@ body.qm-vedic .qm-stats-ribbon .qm-ico { stroke: var(--qm-v2-red, #B3261E); stro
    aria-expanded, which the page already moves on every click. Hover on a plain ruled button
    shows the same yellow/red. */
 body.qm-vedic {
-  --qm-v2-hi-bg: var(--qm-v2-yellow, #FFCC00);
+  --qm-v2-hi-bg: var(--qm-v2-yellow, #F2B705);
   --qm-v2-hi-fg: var(--qm-v2-red, #B3261E);
 }
 body.qm-vedic :is(
@@ -495,25 +495,25 @@ body.qm-vedic :is(
 ) :is(.qm-ico, svg) { stroke: var(--qm-v2-hi-fg); }
 /* The open level tab: level word and place name both red on yellow. */
 body.qm-vedic .qm-location-tabs-row .qm-panel-tab.is-active :is(.qm-lvl, .qm-lvl-name) { color: var(--qm-v2-hi-fg); font-weight: 700; }
-body.qm-vedic .qm-btn-primary:hover, body.qm-vedic .bd-contact-agent:hover, body.qm-vedic .qm-wel-btn:hover { background: #F2BE00; color: var(--qm-v2-hi-fg); }
+body.qm-vedic .qm-btn-primary:hover, body.qm-vedic .bd-contact-agent:hover, body.qm-vedic .qm-wel-btn:hover { background: #DDA600; color: var(--qm-v2-hi-fg); }
 @media (max-width: 640px) {
   body.qm-vedic .qm-location-tabs-row .qm-panel-tab.is-active .qm-lvl { color: var(--qm-v2-hi-fg); }
 }
 
 /* ---------- UI/UX pass, 26 Dec 2026 (owner asked for a professional review) ---------- */
 /* 1. Readable highlight: red on yellow was 4.3:1; this red is 4.9:1 (WCAG AA for normal text). */
-body.qm-vedic { --qm-v2-hi-fg: #A52019; }
+body.qm-vedic { --qm-v2-hi-fg: #7B1E1E; }
 /* 2. Small labels and IDs were mid-grey (3.2:1, meant for borders only); now the 6.2:1 grey. */
 body.qm-vedic :is(.qm-v2-kicker, .bd-preview-pid, .qm-who-el > small, .qm-where-note) { color: var(--v-grey-dark); }
 /* 3. A clear keyboard focus ring (Bluetooth keyboards on tablets, and accessibility). */
 body.qm-vedic :is(button, a, [role="tab"], input, select, textarea):focus-visible {
-  outline: 3px solid var(--v-ink); outline-offset: 2px; box-shadow: 0 0 0 5px var(--qm-v2-yellow, #FFCC00);
+  outline: 3px solid var(--v-ink); outline-offset: 2px; box-shadow: 0 0 0 5px var(--qm-v2-yellow, #F2B705);
 }
 /* 4. Vote circles big enough for a finger (44 px, the usual minimum tap size). */
 body.qm-vedic .bd-card-vote { width: 44px; height: 44px; font-size: 0.9rem; }
 @media (max-width: 640px) { body.qm-vedic .bd-card-vote { width: 44px; height: 44px; } }
 /* 5. One reminder at the top of the live list instead of one under every card. */
-body.qm-vedic .bd-feed-hint { margin: 0; padding: 8px 12px; border-left: 3px solid var(--qm-v2-yellow, #FFCC00); background: var(--v-white); font-size: 0.82rem; color: var(--v-grey-dark); }
+body.qm-vedic .bd-feed-hint { margin: 0; padding: 8px 12px; border-left: 3px solid var(--qm-v2-yellow, #F2B705); background: var(--v-white); font-size: 0.82rem; color: var(--v-grey-dark); }
 /* 6. An empty board does not leave a tall blank box. */
 body.qm-vedic .bd-feed:has(> .bd-empty:only-child), body.qm-vedic .bd-feed:has(> .bd-sec + .bd-empty:last-child) { min-height: 0; flex: 0 0 auto; }
 body.qm-vedic .bd-empty { padding: 28px 12px; }
@@ -539,20 +539,27 @@ body.qm-vedic .bd-empty { padding: 28px 12px; }
    member's name in red and the 12-digit Public ID in black; the round icons and their names red
    (white circles with a red ring, so they still read as buttons on yellow). The almanac strip
    under it stays on paper. */
-body.qm-vedic .qm-header { background: var(--qm-v2-yellow, #FFCC00); padding-bottom: 0; }
+body.qm-vedic .qm-header { background: var(--qm-v2-yellow, #F2B705); padding-bottom: 0; }
 body.qm-vedic .qm-header .qm-header-actions-bottom { background: var(--v-paper); }
 body.qm-vedic .qm-header .qm-v-lockup { gap: 2px; }
-body.qm-vedic .qm-header .qm-v-wordmark, body.qm-vedic .qm-header .qm-v-wordmark small { color: var(--qm-v2-hi-fg, #A52019); }
-body.qm-vedic .qm-header .qm-dash-brand-id { border-left-color: var(--qm-v2-hi-fg, #A52019); }
-body.qm-vedic .qm-header .qm-dash-brand-name { color: var(--qm-v2-hi-fg, #A52019); font-weight: 700; }
+body.qm-vedic .qm-header .qm-v-wordmark, body.qm-vedic .qm-header .qm-v-wordmark small { color: var(--qm-v2-hi-fg, #7B1E1E); }
+body.qm-vedic .qm-header .qm-dash-brand-id { border-left-color: var(--qm-v2-hi-fg, #7B1E1E); }
+body.qm-vedic .qm-header .qm-dash-brand-name { color: var(--qm-v2-hi-fg, #7B1E1E); font-weight: 700; }
 body.qm-vedic .qm-header .qm-dash-brand-pid, body.qm-vedic .qm-header .qm-dash-brand-pid * { color: var(--v-ink); }
 body.qm-vedic .qm-header .dq-dot.dq-dot-icon,
-body.qm-vedic .qm-header .dq-lab > .dq-dot { border-color: var(--qm-v2-hi-fg, #A52019); color: var(--qm-v2-hi-fg, #A52019); background: var(--v-white); }
-body.qm-vedic .qm-header .dq-dot-icon svg { stroke: var(--qm-v2-hi-fg, #A52019); }
+body.qm-vedic .qm-header .dq-lab > .dq-dot { border-color: var(--qm-v2-hi-fg, #7B1E1E); color: var(--qm-v2-hi-fg, #7B1E1E); background: var(--v-white); }
+body.qm-vedic .qm-header .dq-dot-icon svg { stroke: var(--qm-v2-hi-fg, #7B1E1E); }
 body.qm-vedic .qm-header .dq-lab > small,
-body.qm-vedic .qm-header .dq-dot-lang .qm-lang-under { color: var(--qm-v2-hi-fg, #A52019); font-weight: 600; }
+body.qm-vedic .qm-header .dq-dot-lang .qm-lang-under { color: var(--qm-v2-hi-fg, #7B1E1E); font-weight: 600; }
 /* Pressed or open on yellow: the circle fills red with a white symbol. */
 body.qm-vedic .qm-header .dq-dot-icon:hover,
 body.qm-vedic .qm-header .dq-dot-icon[aria-expanded="true"],
-body.qm-vedic .qm-header a.dq-lab:hover > .dq-dot { background: var(--qm-v2-hi-fg, #A52019); color: #FFFFFF; }
+body.qm-vedic .qm-header a.dq-lab:hover > .dq-dot { background: var(--qm-v2-hi-fg, #7B1E1E); color: #FFFFFF; }
 body.qm-vedic .qm-header .dq-dot-icon:hover svg, body.qm-vedic .qm-header .dq-dot-icon[aria-expanded="true"] svg { stroke: #FFFFFF; }
+
+/* Owner 26 Dec 07:39 IST: the bottom bar stays as it is; the open timeline (Global, Public,
+   Personal or Private) is a yellow block with a red symbol and name, and it moves with the tap. */
+body.qm-vedic .qm-bottom-nav-btn.is-active { background: var(--qm-v2-yellow, #F2B705); color: var(--qm-v2-hi-fg, #7B1E1E); }
+body.qm-vedic .qm-bottom-nav-btn.is-active small { font-weight: 700; color: var(--qm-v2-hi-fg, #7B1E1E); }
+body.qm-vedic .qm-bottom-nav-btn.is-active .qm-nav-ico svg { stroke: var(--qm-v2-hi-fg, #7B1E1E); stroke-width: 2; }
+body.qm-vedic .qm-bottom-nav-btn.is-active::before { background: var(--qm-v2-hi-fg, #7B1E1E); }
