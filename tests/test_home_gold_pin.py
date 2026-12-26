@@ -31,8 +31,10 @@ check("the clock tick switches the icon at the change time", "signChanges(Date.n
 check("then fetches the fresh sky", "setTimeout(load, 2000)" in js)
 css = read("static", "css", "home.css")
 tail = css[css.index("---- 10. Owner 26 Dec 2026"):]
-check("icons and clock are gold with kumkum symbols", ".hm-dial-rim { fill: var(--h-hl); stroke: var(--h-hl-fg); }" in tail
-      and ".hm-icon-btn, .hm-icons .qm-lang-pop .hm-icon-btn { background: var(--h-hl); color: var(--h-hl-fg);" in tail)
+check("icons and clock are white with red symbols, thick ink clock ring (owner 09:52 IST)",
+      ".hm-dial-rim { fill: var(--h-white); stroke: var(--h-ink); stroke-width: 4; }" in tail
+      and ".hm-icon-btn, .hm-icons .qm-lang-pop .hm-icon-btn { background: var(--h-white); color: var(--h-red);" in tail
+      and ".hm-hand-s { stroke: var(--h-red);" in tail)
 check("Sun and Moon take their element colour", "background: var(--sky-el, var(--h-hl))" in tail)
 check("Private ID digits red", ".hm-slots i { color: var(--h-red);" in tail)
 check("PIN green on success, red when wrong", ".hm-form.pin-ok .hm-boxes i { color: var(--h-ok);" in tail and ".hm-form.pin-bad .hm-boxes i.is-filled { color: var(--h-error);" in tail)

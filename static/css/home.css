@@ -54,10 +54,10 @@ body.hm :focus-visible { outline: 2px solid var(--h-ink); outline-offset: 3px; }
 
 /* The Q-Card's Earth, centred so the sub-continent sits just above the icon. Purely decorative. */
 .hm-earth {
-  position: fixed; left: 50%; top: 52%; z-index: 0; pointer-events: none;
+  position: fixed; left: 50%; top: 50%; z-index: 0; pointer-events: none;   /* home_earth.js moves it into the clear band */
   width: min(118vh, 118vw); aspect-ratio: 1;
   transform: translate(-50%, -50%);
-  background: url("../images/vedic/earth-subcontinent.svg") center / contain no-repeat;
+  background: url("../images/vedic/earth-subcontinent-colour.svg") center / contain no-repeat;
 }
 .hm-top, .hm-main, .hm-foot, .hm-time { position: relative; z-index: 1; }
 
@@ -485,7 +485,7 @@ body.qm-vedic .hm-contact .hm-c-in, .hm-contact .hm-c-in {
 
 /* ---- 8. Small screens ---- */
 @media (max-width: 600px) {
-  .hm-earth { top: 47%; width: 152vw; }
+  .hm-earth { width: 152vw; }
   .hm-top { padding: 14px 14px 0; }
   .hm-lockup img { width: 32px; height: 32px; }
   .hm-wordmark { font-size: 19px; }
@@ -607,19 +607,28 @@ body.hm.hm-typing.hm-typing-wide .hm-signin { grid-column: 2; grid-row: 1; }
    Private ID digits red. PIN digits ink while typing, green when sign-in succeeds, red when the
    PIN is wrong (the error line under the form says it in words too). Sign in: black, white text. */
 body.hm { --h-red: #A52019; }
-.hm-icon-btn, .hm-icons .qm-lang-pop .hm-icon-btn { background: var(--h-hl); color: var(--h-hl-fg); border-color: var(--h-hl-fg); }
-.hm-icon-btn svg { stroke-width: 1.9; }
-.hm-icon:hover .hm-icon-btn, .hm-icon-btn[aria-expanded="true"], .hm-icon[aria-expanded="true"] .hm-icon-btn { background: var(--h-hl-fg); color: var(--h-hl); }
-.hm-dial-rim { fill: var(--h-hl); stroke: var(--h-hl-fg); }
-.hm-dial-inner { stroke: var(--h-hl-fg); stroke-opacity: 0.35; }
-.hm-tick-h, .hm-tick-m, .hm-hand-h, .hm-hand-m, .hm-hand-s { stroke: var(--h-hl-fg); }
-.hm-tick-m { stroke-opacity: 0.7; }
-.hm-dial-num { fill: var(--h-hl-fg); font-weight: 700; }
-.hm-dial-hub { fill: var(--h-hl-fg); }
-.hm-time-digital { color: var(--h-hl-fg); font-weight: 700; }
-.hm-sky-btn { background: var(--h-hl); color: var(--h-hl-fg); border-color: var(--h-hl-fg); }
-.hm-sky-btn svg { stroke-width: 1.7; }
-.hm-sky-btn:hover, .hm-sky-btn:focus-visible { background: var(--h-hl-press); }
+/* Owner 26 Dec 2026 09:52 IST: icons and clock are WHITE with red symbols; the clock gets a thicker
+   black outer ring. Sun and Moon keep their element colours. */
+.hm-icon-btn, .hm-icons .qm-lang-pop .hm-icon-btn { background: var(--h-white); color: var(--h-red); border: 2px solid var(--h-ink); }
+.hm-icon-btn svg { stroke-width: 2; }
+.qm-lang-icon { font-weight: 700; }
+.hm-icon:hover .hm-icon-btn, .hm-icon-btn[aria-expanded="true"], .hm-icon[aria-expanded="true"] .hm-icon-btn { background: var(--h-red); color: var(--h-white); border-color: var(--h-red); }
+/* The clock: white face, thick ink ring with a fine inner line, red ticks, numbers and hands,
+   a red hub with a white centre, a soft shadow under the face. */
+.hm-dial { filter: drop-shadow(0 2px 3px rgba(17, 17, 17, 0.18)); }
+.hm-dial-rim { fill: var(--h-white); stroke: var(--h-ink); stroke-width: 4; }
+.hm-dial-inner { stroke: var(--h-ink); stroke-opacity: 0.25; stroke-width: 0.6; }
+.hm-tick-h { stroke: var(--h-red); stroke-width: 2.2; }
+.hm-tick-m { stroke: var(--h-red); stroke-opacity: 0.55; stroke-width: 0.7; }
+.hm-dial-num { fill: var(--h-red); font-weight: 700; font-size: 10px; }
+.hm-hand-h { stroke: var(--h-red); stroke-width: 4; }
+.hm-hand-m { stroke: var(--h-red); stroke-width: 2.6; }
+.hm-hand-s { stroke: var(--h-red); stroke-width: 0.9; }
+.hm-dial-hub { fill: var(--h-red); stroke: var(--h-white); stroke-width: 1.2; }
+.hm-time-digital { color: var(--h-red); font-weight: 700; }
+.hm-sky-btn { background: var(--h-white); color: var(--h-red); border: 1.5px solid var(--h-ink); }
+.hm-sky-btn svg { stroke-width: 1.8; }
+.hm-sky-btn:hover, .hm-sky-btn:focus-visible { background: var(--h-grey-light); }
 .hm-sky-btn.hm-sky-sun, .hm-sky-btn.hm-sky-moon { background: var(--sky-el, var(--h-hl)); color: var(--h-ink); border-color: var(--h-ink); transition: background-color 0.6s ease; }
 .hm-sky-btn.hm-sky-sun .hm-sky-fill, .hm-sky-btn.hm-sky-moon .hm-sky-fill { fill: var(--h-white); stroke: var(--h-ink); }
 .hm-sky-btn.hm-sky-sun:hover, .hm-sky-btn.hm-sky-moon:hover { filter: brightness(1.08); }
@@ -647,3 +656,40 @@ body.hm { --h-red: #A52019; }
   .hm-magic-disc, .hm-magic-q { animation: none; }
   .hm-sky-btn.hm-sky-sun, .hm-sky-btn.hm-sky-moon { transition: none; }
 }
+/* The white clock keeps its thick ring and red hands at every size (after the size rules above). */
+@media (max-width: 1099px) {
+  .hm-dial .hm-dial-rim { stroke-width: 6.5; }
+  .hm-dial .hm-tick-h { stroke-width: 4; }
+}
+@media (min-width: 700px) and (max-width: 1099px) and (min-height: 1000px) {
+  .hm-dial .hm-hand-h { stroke-width: 4; }
+  .hm-dial .hm-hand-m { stroke-width: 2.6; }
+  .hm-dial .hm-hand-s { stroke-width: 0.9; }
+  .hm-dial .hm-dial-rim { stroke-width: 4; }
+  .hm-dial .hm-tick-h { stroke-width: 2.2; }
+}
+/* The date above the digital time (owner 2026-12-26: DD-MMM-YYYY). */
+.hm-date { display: block; text-align: center; font-size: 13px; letter-spacing: 0.04em; color: var(--h-ink); font-weight: 600; margin-bottom: 1px; }
+@media (max-width: 1099px) { .hm-date { font-size: 11px; } }
+/* ---- 11. Clear space for the Earth's sub-continent (owner 2026-12-26) ----
+   A band kept free directly above the Q (default) or below it (body.hm-earth-below).
+   home_earth.js fits the light-yellow sub-continent inside it. The band gives way first when
+   space is short, down to its minimum; the typing layout drops it and the Earth fades out. */
+.hm-earth { transition: opacity 0.25s ease; }
+.hm-earth.is-hidden { opacity: 0; }
+.hm-band { flex: 0 1 var(--hm-band, 190px); min-height: var(--hm-band-min, 110px); width: 100%; pointer-events: none; }
+.hm-band-below, body.hm.hm-earth-below .hm-band-above { display: none; }
+body.hm.hm-earth-below .hm-band-below { display: block; }
+body.hm.hm-typing .hm-band { display: none; }
+@media (max-width: 600px) { .hm-band { --hm-band: 150px; --hm-band-min: 84px; } }
+@media (min-width: 700px) and (max-width: 1099px) and (min-height: 1000px) { .hm-band { --hm-band: 300px; --hm-band-min: 170px; } }
+@media (min-width: 601px) and (max-height: 760px) { .hm-band { --hm-band: 150px; --hm-band-min: 96px; } }
+/* 10-11 inch landscape (about 800 tall): the open PIN needs the room, so the band and the Q give a little. */
+@media (min-width: 601px) and (min-height: 761px) and (max-height: 860px) {
+  .hm-band { --hm-band: 170px; --hm-band-min: 100px; }
+  body.hm.is-pin .hm-q, body.hm.is-error .hm-q { width: 150px; }
+  body.hm.is-pin .hm-tagline, body.hm.is-error .hm-tagline { margin-bottom: 12px; }
+}
+/* Small phones (about 667 tall): the band may close while the PIN is open; the Earth then fades. */
+@media (max-width: 600px) and (max-height: 720px) { body.hm.is-pin .hm-band, body.hm.is-error .hm-band { --hm-band-min: 0px; } }
+@media (min-width: 601px) and (max-height: 600px) { .hm-band { --hm-band: 90px; --hm-band-min: 0px; } }

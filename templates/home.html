@@ -66,7 +66,7 @@
       <line x1="50" y1="60" x2="50" y2="10" class="hm-hand-s" data-hand="s"/>
       <circle cx="50" cy="50" r="2.6" class="hm-dial-hub"/>
     </svg>
-    <p class="hm-time-digital"><span id="hm-time-digital">--:--:--</span> <small data-i18n="home.almanac.ist">IST</small></p>
+    <p class="hm-time-digital"><span class="hm-date" id="hm-date" dir="ltr"></span><span id="hm-time-digital">--:--:--</span> <small data-i18n="home.almanac.ist">IST</small></p>
     <div class="hm-sky-icons">
       <button type="button" class="hm-sky-btn" id="hm-sky-chart" aria-haspopup="dialog" aria-controls="hm-sky" data-i18n-attr="title:home.almanac.open_chart|aria-label:home.almanac.open_chart" title="Today's Panchang and chart" aria-label="Today's Panchang and chart">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19"/><path d="M2.5 2.5l19 19M21.5 2.5l-19 19M12 2.5L2.5 12 12 21.5 21.5 12z"/></svg>
@@ -122,7 +122,10 @@
 
   <main class="hm-main" id="main">
     <h1 class="hm-sr-only" data-i18n="home.page.qumanity_quantum_humanity">Qumanity — Quantum + Humanity</h1>
+    {# Clear space for the light-yellow sub-continent of the background Earth (home_earth.js). #}
+    <div class="hm-band hm-band-above" aria-hidden="true"></div>
     <div class="hm-q" id="hm-q">{% include "partials/_q_eyes.svg.html" %}</div>
+    <div class="hm-band hm-band-below" aria-hidden="true"></div>
     <p class="hm-tagline" data-i18n="hero_chip">Quantum + Humanity</p>
 
     {# Sign-in. Same POST /login contract and field ids as before (home_signin.js). Without
@@ -312,6 +315,7 @@
   <script src="{{ static_versioned('js/qm_referrers.js') }}"></script>
   <script src="{{ static_versioned('js/home_signin.js') }}"></script>
   <script src="{{ static_versioned('js/home_clock.js') }}"></script>
+  <script src="{{ static_versioned('js/home_earth.js') }}"></script>
   <script src="{{ static_versioned('js/home_stats.js') }}"></script>
   <script src="{{ static_versioned('js/home_newuser.js') }}"></script>
   <script src="{{ static_versioned('js/home_contact.js') }}"></script>

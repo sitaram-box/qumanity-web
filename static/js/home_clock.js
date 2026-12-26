@@ -246,6 +246,7 @@
     box.hidden = false;
   }
 
+  var MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   var hands = Array.prototype.slice.call(box.querySelectorAll("[data-hand]"));
   function tick() {
     var ist = new Date(Date.now() + offset + IST_MS);   // read with getUTC* = IST wall time
@@ -253,6 +254,8 @@
     var deg = { h: (h % 12) * 30 + m * 0.5, m: m * 6 + s * 0.1, s: s * 6 };
     hands.forEach(function (el) { el.setAttribute("transform", "rotate(" + deg[el.getAttribute("data-hand")] + " 50 50)"); });
     setText("hm-time-digital", pad(h) + ":" + pad(m) + ":" + pad(s));
+    // Owner 2026-12-26: the date with the clock, as DD-MMM-YYYY (26-Dec-2026), in India time.
+    setText("hm-date", pad(ist.getUTCDate()) + "-" + MON[ist.getUTCMonth()] + "-" + ist.getUTCFullYear());
     if (s === 0 || !lastDate) $("hm-dial").setAttribute("aria-label", T("home.almanac.clock_aria", "Clock: {time} India Standard Time", { time: pad(h) + ":" + pad(m) }));
     var ymd = ist.getUTCFullYear() + "-" + pad(ist.getUTCMonth() + 1) + "-" + pad(ist.getUTCDate());
     signChanges(Date.now() + offset);
