@@ -642,6 +642,7 @@
   "dash.timebox.planets_today": "Planets today · 12 houses (rising sign {sign})",
   "dash.timebox.reference_point_note": "Location is the country's reference point until village coordinates are stored.",
   "dash.timebox.shukla_paksha": "Shukla paksha",
+  "dash.timebox.state_centre_note": "Sunrise and the Vedic date use your state's centre until village coordinates are stored.",
   "dash.timebox.sunrise": "🌅 Sunrise",
   "dash.timebox.sunset": "🌇 Sunset",
   "dash.timebox.surya_maas": "Surya Maas",

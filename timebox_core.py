@@ -77,7 +77,7 @@ def _rise_set(local_date: dt.date, lat, lng, tz):
     return out
 
 
-def panchang(now_utc: dt.datetime, tz: ZoneInfo):
+def panchang(now_utc: dt.datetime, tz: ZoneInfo, vedic: dict | None = None):
     jd = _jd(now_utc)
     sun, moon = _lon(jd, swe.SUN), _lon(jd, swe.MOON)
     elong = (moon - sun) % 360
@@ -89,8 +89,12 @@ def panchang(now_utc: dt.datetime, tz: ZoneInfo):
     pada = int((moon % (360 / 27)) // (360 / 108)) + 1
     nm = _last_new_moon(jd)
     maas = CHANDRA_MAAS[RASHI[int(_lon(nm, swe.SUN) // 30)]]
+    if vedic:   # 2026-12-26: purnimanta month of the Vedic day, as on the homepage (owner's example)
+        maas, paksha = ("Adhika " if vedic["adhika"] else "") + vedic["month"], vedic["paksha"]
+        tithi = vedic["tithi"]
     return {
-        "tithi": f"{paksha} {tithi}", "vaar": VAAR[now_utc.astimezone(tz).weekday()],
+        "tithi": f"{paksha} {tithi}",
+        "vaar": VAAR[dt.date.fromisoformat(vedic["day"]).weekday()] if vedic else VAAR[now_utc.astimezone(tz).weekday()],
         "nakshatra": f"{NAKSHATRAS[nak_i]} (pada {pada})",
         "chandra_maas": f"{maas} ({paksha} paksha)", "surya_maas": f"{RASHI[int(sun // 30)]} ({SIGNS[int(sun // 30)]})",
         # Moon sign (2026-12-01, Dashboard Redesign Phase 1): same RASHI/SIGNS lookup already used
@@ -117,18 +121,84 @@ def sky_now(now_utc: dt.datetime, lat, lng):
     return {"ascendant": f"{SIGNS[a]} {int(asc % 30)}°", "houses": houses}
 
 
+_PLACE_POINTS = None
+
+
+def _ring_centre(coords):
+    """Centre of a polygon ring by the shoelace formula (falls back to the vertex mean)."""
+    a = cx = cy = 0.0
+    for (x0, y0), (x1, y1) in zip(coords, coords[1:] + coords[:1]):
+        f = x0 * y1 - x1 * y0
+        a += f; cx += (x0 + x1) * f; cy += (y0 + y1) * f
+    if abs(a) < 1e-9:
+        return sum(c[0] for c in coords) / len(coords), sum(c[1] for c in coords) / len(coords)
+    return cx / (3 * a), cy / (3 * a)
+
+
+def _feature_point(geom):
+    polys = geom["coordinates"] if geom["type"] == "MultiPolygon" else [geom["coordinates"]]
+    ring = max((p[0] for p in polys), key=len)      # the largest part (mainland, not islands)
+    lng, lat = _ring_centre([tuple(c[:2]) for c in ring])
+    return round(lat, 3), round(lng, 3)
+
+
+def _place_points():
+    """State centres for India (static/data/india_states.geojson) and country centres for the rest
+    of the world (world_borders.geojson), loaded once."""
+    global _PLACE_POINTS
+    if _PLACE_POINTS is None:
+        import json, os
+        base = os.path.join(os.path.dirname(os.path.abspath(__file__)), "static", "data")
+        pts = {"state": {}, "country": {}}
+        try:
+            for f in json.load(open(os.path.join(base, "india_states.geojson"), encoding="utf-8"))["features"]:
+                pts["state"][f["properties"].get("qm_state_id")] = _feature_point(f["geometry"])
+            for f in json.load(open(os.path.join(base, "world_borders.geojson"), encoding="utf-8"))["features"]:
+                pts["country"][f["properties"].get("iso3")] = _feature_point(f["geometry"])
+        except Exception:  # noqa: BLE001 -- a missing data file only costs precision
+            pass
+        _PLACE_POINTS = pts
+    return _PLACE_POINTS
+
+
+def member_point(present_location: dict):
+    """(lat, lng, timezone, precision) for a member's present location: the state's centre in India,
+    the country's centre elsewhere, the country reference table as before, New Delhi last."""
+    code = ((present_location.get("country") or {}).get("code") or "").upper()
+    state = (present_location.get("state") or {}).get("id")
+    pts = _place_points()
+    if code in COUNTRY_GEO and not (code == "IND" and state in pts["state"]):
+        lat, lng, tzname = COUNTRY_GEO[code]
+        return lat, lng, tzname, "country"
+    if code == "IND" and state in pts["state"]:
+        lat, lng = pts["state"][state]
+        return lat, lng, "Asia/Kolkata", "state"
+    if code in pts["country"]:
+        lat, lng = pts["country"][code]
+        try:
+            from zodiac_core import _TF
+            tzname = _TF.timezone_at(lat=lat, lng=lng) or "UTC"
+        except Exception:  # noqa: BLE001
+            tzname = "UTC"
+        return lat, lng, tzname, "country"
+    lat, lng, tzname = DEFAULT_GEO
+    return lat, lng, tzname, "default"
+
+
 def timebox(present_location: dict, now_utc: dt.datetime | None = None):
     now_utc = now_utc or dt.datetime.now(dt.timezone.utc)
-    code = ((present_location.get("country") or {}).get("code") or "").upper()
-    lat, lng, tzname = COUNTRY_GEO.get(code, DEFAULT_GEO)
+    lat, lng, tzname, precision = member_point(present_location)
     tz = ZoneInfo(tzname)
+    vedic = vedic_date(now_utc, lat, lng, tzname)
     local = now_utc.astimezone(tz)
     return {
         "place": " · ".join(x["name"] for k in ("village", "district", "country") if (x := present_location.get(k))),
         "lat": lat, "lng": lng, "timezone": tzname, "tz_abbr": local.strftime("UTC%z")[:-2] + ":" + local.strftime("%z")[-2:],
         "iso": local.isoformat(), "time": local.strftime("%H:%M"), "date": local.strftime("%A, %d %B %Y"),
-        **_rise_set(local.date(), lat, lng, tz), "panchang": panchang(now_utc, tz), "sky": sky_now(now_utc, lat, lng),
-        "note": "Location is the country's reference point until village coordinates are stored.",
+        **_rise_set(local.date(), lat, lng, tz), "panchang": panchang(now_utc, tz, vedic), "vedic": vedic, "sky": sky_now(now_utc, lat, lng),
+        "precision": precision,
+        "note": ("Location is the state's centre until village coordinates are stored." if precision == "state"
+                 else "Location is the country's reference point until village coordinates are stored."),
     }
 
 
@@ -201,6 +271,132 @@ def home_almanac(now_utc: dt.datetime | None = None) -> dict:
         "lunar_month": amanta,
         "year": {"vikram_samvat": vikram_samvat(local.date(), amanta), "ce": local.year},
         "sky": home_sky(now_utc),
+        "vedic": vedic_date(now_utc, lat, lng, HOME_PLACE["timezone"]),
+    }
+
+
+# ---- Vedic date (owner 2026-12-26) ----
+# One calculation for the homepage (New Delhi, IST) and the dashboard (the member's own place).
+# Rules, as a printed panchang does them:
+#  * The Vedic day runs from one local sunrise to the next. Weekday and tithi are the ones current
+#    at that sunrise (udaya tithi), so a tithi that begins and ends between two sunrises is skipped
+#    and one that spans two sunrises is repeated, exactly as in published panchangs.
+#  * Lunar month: purnimanta naming (North India, the owner's example "Pausha, Krishna paksha"):
+#    the Krishna paksha takes the name of the coming amanta month. An adhika (extra) month is the
+#    lunation with no solar sign change (sankranti) in it; it runs new moon to new moon in both
+#    systems and is shown as "Adhika <month>".
+#  * Vikram and Shaka samvat change at Chaitra Shukla Pratipada (Shaka = CE - 78 after it,
+#    Vikram = Shaka + 135).
+#  * Ritu from the Sun's sidereal sign (Vasanta = Meena + Mesha, ... Hemanta = Vrishchika + Dhanu),
+#    ayana from it too: Uttarayana from Makara Sankranti to Karka Sankranti, else Dakshinayana.
+RITU = ["Vasanta", "Grishma", "Varsha", "Sharad", "Hemanta", "Shishira"]
+VAAR_NAME = ["Somavara", "Mangalavara", "Budhavara", "Guruvara", "Shukravara", "Shanivara", "Ravivara"]
+
+
+def _sunrise_before(jd_now, lat, lng):
+    """Julian day of the last sunrise at or before jd_now, and the next one after it. None for
+    either when the Sun doesn't rise (polar day or night); the caller then falls back to 06:00."""
+    def rise_after(jd):
+        try:
+            res, tret = swe.rise_trans(jd, swe.SUN, swe.CALC_RISE | swe.BIT_DISC_CENTER | swe.FLG_MOSEPH, (lng, lat, 0), 1013.25, 15)
+            if res != 0:
+                return None
+            # Near the poles the search can report a "rise" with the Sun far below the horizon.
+            eq = swe.calc_ut(tret[0], swe.SUN, swe.FLG_MOSEPH | swe.FLG_EQUATORIAL)[0]
+            alt = swe.azalt(tret[0], swe.EQU2HOR, (lng, lat, 0), 1013.25, 15, (eq[0], eq[1], eq[2]))[1]
+            return tret[0] if abs(alt) < 2 else None
+        except Exception:
+            return None
+    r = rise_after(jd_now - 1.2)
+    last = None
+    while r is not None and r <= jd_now:
+        last = r
+        r = rise_after(r + 0.01)
+    if r is not None and r - jd_now > 1.1:      # next sunrise is days away: polar night
+        r = None
+    if last is not None and jd_now - last > 1.1:
+        last = None
+    return last, r
+
+
+def _lunation(jd):
+    """(start, end) new moons of the lunation containing jd."""
+    start = _last_new_moon(jd)
+    if start > jd:                      # rounding right at a new moon
+        start = _last_new_moon(jd - 1)
+    end = _last_new_moon(start + 31)
+    if end <= jd:
+        start, end = end, _last_new_moon(end + 31)
+    return start, end
+
+
+def _amanta_month(jd):
+    """Name and adhika flag of the amanta lunar month containing jd, plus its start/end."""
+    start, end = _lunation(jd)
+    s0, s1 = int(_lon(start, swe.SUN) // 30), int(_lon(end, swe.SUN) // 30)
+    return CHANDRA_MAAS[RASHI[s0]], s0 == s1, start, end
+
+
+def vedic_date(now_utc: dt.datetime, lat: float, lng: float, tzname: str) -> dict:
+    """The Vedic date at a place: English names (pages translate them) and plain numbers."""
+    tz = ZoneInfo(tzname)
+    jd_now = _jd(now_utc)
+    rise, next_rise = _sunrise_before(jd_now, lat, lng)
+    rule = "sunrise"
+    if rise is None:                    # no sunrise here today: count the day from 06:00 local time
+        local = now_utc.astimezone(tz)
+        six = dt.datetime.combine(local.date(), dt.time(6, 0), tzinfo=tz)
+        if local < six:
+            six -= dt.timedelta(days=1)
+        rise, next_rise, rule = _jd(six.astimezone(dt.timezone.utc)), _jd((six + dt.timedelta(days=1)).astimezone(dt.timezone.utc)), "06:00"
+    if next_rise is None:
+        next_rise = rise + 1
+    def utc_of(jd):
+        y, m, d, h = swe.revjul(jd)
+        return dt.datetime(y, m, d, tzinfo=dt.timezone.utc) + dt.timedelta(hours=h)
+    rise_utc, next_utc = utc_of(rise), utc_of(next_rise)
+    day = rise_utc.astimezone(tz).date()
+
+    sun, moon = _lon(rise, swe.SUN), _lon(rise, swe.MOON)
+    n = int(((moon - sun) % 360) // 12)
+    paksha = "Shukla" if n < 15 else "Krishna"
+    tithi = "Purnima" if n == 14 else "Amavasya" if n == 29 else TITHIS[n % 15]
+
+    amanta, adhika, l_start, l_end = _amanta_month(rise)
+    if adhika:
+        month, month_adhika = amanta, True
+    elif paksha == "Krishna":
+        nxt, nxt_adhika, _s, _e = _amanta_month(l_end + 1)
+        # Before an adhika month the Krishna paksha belongs to the nija month that follows it.
+        month, month_adhika = (nxt if not nxt_adhika else _amanta_month(_e + 1)[0]), False
+    else:
+        month, month_adhika = amanta, False
+
+    # Samvat: the new year begins on the day whose sunrise has Chaitra Shukla Pratipada; when that
+    # Pratipada is skipped (begins and ends between sunrises) it begins on the day it starts in.
+    jd_c, guard, ys = rise + 1.2, 0, None
+    while guard < 15:
+        name, _a, st, _e = _amanta_month(jd_c)
+        prev_name = _amanta_month(st - 1)[0]
+        if name == "Chaitra" and prev_name != "Chaitra":   # first Chaitra lunation (adhika counts)
+            nm_day_rise, r1 = _sunrise_before(st, lat, lng)
+            nm_day_rise, r1 = nm_day_rise or st, r1 or st + 1
+            ys = r1 if ((_lon(r1, swe.MOON) - _lon(r1, swe.SUN)) % 360) < 12 else nm_day_rise
+            if rise >= ys - 1e-6:
+                break
+        jd_c, guard = st - 1, guard + 1
+    shaka = utc_of(ys).astimezone(tz).year - 78 if ys else day.year - 78
+    sidx = int(sun // 30)
+    return {
+        "place_tz": tzname, "rule": rule,
+        "day": day.isoformat(), "vaar": VAAR_NAME[day.weekday()], "weekday": day.strftime("%A"),
+        "from_ms": int(rise_utc.timestamp() * 1000), "until_ms": int(next_utc.timestamp() * 1000),
+        "sunrise": rise_utc.astimezone(tz).strftime("%H:%M"),
+        "vikram_samvat": shaka + 135, "shaka_samvat": shaka,
+        "month": month, "adhika": month_adhika, "amanta_month": amanta, "amanta_adhika": adhika,
+        "paksha": paksha, "tithi": tithi, "tithi_number": n % 15 + 1,
+        "ritu": RITU[((sidx + 1) % 12) // 2],
+        "ayana": "Uttarayana" if sidx >= 9 or sidx <= 2 else "Dakshinayana",
     }
 
 

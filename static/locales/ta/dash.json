@@ -642,6 +642,7 @@
   "dash.timebox.planets_today": "இன்றைய கிரகங்கள் · 12 பாவங்கள் (லக்னம் {sign})",
   "dash.timebox.reference_point_note": "கிராம ஆயத்தொலைவுகள் சேமிக்கப்படும் வரை, நாட்டின் குறிப்புப் புள்ளியே இடமாகப் பயன்படுத்தப்படும்.",
   "dash.timebox.shukla_paksha": "சுக்ல பட்சம்",
+  "dash.timebox.state_centre_note": "கிராம ஆயத்தொலைவுகள் சேர்க்கப்படும் வரை சூரிய உதயமும் வைதிக திதியும் உங்கள் மாநிலத்தின் மையத்திலிருந்து கணக்கிடப்படுகின்றன.",
   "dash.timebox.sunrise": "🌅 சூரிய உதயம்",
   "dash.timebox.sunset": "🌇 சூரிய அஸ்தமனம்",
   "dash.timebox.surya_maas": "சூரிய மாதம்",

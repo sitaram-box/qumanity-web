@@ -642,6 +642,7 @@
   "dash.timebox.planets_today": "ఈరోజు గ్రహాలు · 12 భావాలు (లగ్నం {sign})",
   "dash.timebox.reference_point_note": "గ్రామ కోఆర్డినేట్‌లు నిల్వ అయ్యే వరకు, దేశ రిఫరెన్స్ పాయింట్‌నే ప్రదేశంగా వాడుతున్నాం.",
   "dash.timebox.shukla_paksha": "శుక్ల పక్షం",
+  "dash.timebox.state_centre_note": "గ్రామ నిర్దేశాంకాలు చేరే వరకు సూర్యోదయం, వైదిక తిథి మీ రాష్ట్ర కేంద్రం నుండి లెక్కించబడతాయి.",
   "dash.timebox.sunrise": "🌅 సూర్యోదయం",
   "dash.timebox.sunset": "🌇 సూర్యాస్తమయం",
   "dash.timebox.surya_maas": "సౌర మాసం",

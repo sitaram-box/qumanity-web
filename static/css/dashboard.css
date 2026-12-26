@@ -2130,3 +2130,6 @@ body.has-bd-pending { padding-bottom: 170px; }
 body.has-bd-pending .bd { height: calc(100vh - 340px - 96px); }
 body.has-bd-pending .pt-main .bd { height: calc(100vh - 380px - 96px); }
 @media (max-width: 900px) { body.has-bd-pending .bd { height: calc(100vh - 300px - 96px); } }
+/* Owner 2026-12-26: the Vedic date line in the time-box (qm_vedic_date.js). */
+.tb-vedic { margin: 0 0 8px; padding: 8px 10px; border-left: 3px solid var(--qm-status-error, #A52019); font-size: 0.95rem; line-height: 1.5; }
+

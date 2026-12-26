@@ -642,6 +642,7 @@
   "dash.timebox.planets_today": "आजचे ग्रह · 12 भाव (लग्न {sign})",
   "dash.timebox.reference_point_note": "गावाचे निर्देशांक साठवले जाईपर्यंत ठिकाण म्हणजे देशाचा संदर्भ बिंदू.",
   "dash.timebox.shukla_paksha": "शुक्ल पक्ष",
+  "dash.timebox.state_centre_note": "गावाचे निर्देशांक जोडले जाईपर्यंत सूर्योदय आणि वैदिक तिथी तुमच्या राज्याच्या मध्यबिंदूवरून मोजले जातात.",
   "dash.timebox.sunrise": "🌅 सूर्योदय",
   "dash.timebox.sunset": "🌇 सूर्यास्त",
   "dash.timebox.surya_maas": "सौर मास",

@@ -642,6 +642,7 @@
   "dash.timebox.planets_today": "আজকের গ্রহ · 12 ভাব (লগ্ন {sign})",
   "dash.timebox.reference_point_note": "গ্রামের স্থানাঙ্ক সংরক্ষিত না হওয়া পর্যন্ত অবস্থান হিসেবে দেশের রেফারেন্স পয়েন্ট ব্যবহৃত হয়।",
   "dash.timebox.shukla_paksha": "শুক্লপক্ষ",
+  "dash.timebox.state_centre_note": "গ্রামের স্থানাঙ্ক যোগ না হওয়া পর্যন্ত সূর্যোদয় ও বৈদিক তিথি আপনার রাজ্যের কেন্দ্র থেকে হিসাব করা হয়।",
   "dash.timebox.sunrise": "🌅 সূর্যোদয়",
   "dash.timebox.sunset": "🌇 সূর্যাস্ত",
   "dash.timebox.surya_maas": "সৌর মাস",

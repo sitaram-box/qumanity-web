@@ -693,3 +693,7 @@ body.hm.hm-typing .hm-band { display: none; }
 /* Small phones (about 667 tall): the band may close while the PIN is open; the Earth then fades. */
 @media (max-width: 600px) and (max-height: 720px) { body.hm.is-pin .hm-band, body.hm.is-error .hm-band { --hm-band-min: 0px; } }
 @media (min-width: 601px) and (max-height: 600px) { .hm-band { --hm-band: 90px; --hm-band-min: 0px; } }
+/* Owner 2026-12-26: the Vedic date line at the top of the Panchang pop-up. */
+.hm-vedic { margin: 4px 0 14px; padding: 10px 12px; border: 1px solid var(--h-ink); border-left: 4px solid var(--h-red); font-size: 15px; line-height: 1.55; color: var(--h-ink); }
+.hm-vedic small { font-size: 12px; color: var(--h-grey-dark); white-space: nowrap; }
+

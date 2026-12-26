@@ -642,6 +642,7 @@
   "dash.timebox.planets_today": "આજના ગ્રહો · 12 ભાવ (લગ્ન {sign})",
   "dash.timebox.reference_point_note": "ગામના કોઓર્ડિનેટ સંગ્રહાય ત્યાં સુધી જગ્યા એ દેશનું સંદર્ભ બિંદુ છે.",
   "dash.timebox.shukla_paksha": "શુક્લ પક્ષ",
+  "dash.timebox.state_centre_note": "ગામના અક્ષાંશ-રેખાંશ ઉમેરાય ત્યાં સુધી સૂર્યોદય અને વૈદિક તિથિ તમારા રાજ્યના મધ્યબિંદુથી ગણાય છે.",
   "dash.timebox.sunrise": "🌅 સૂર્યોદય",
   "dash.timebox.sunset": "🌇 સૂર્યાસ્ત",
   "dash.timebox.surya_maas": "સૌર માસ",

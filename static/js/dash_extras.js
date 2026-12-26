@@ -22,7 +22,12 @@
     return zodiacTerm("nakshatra", m[1]) + " (" + T("dash.timebox.pada", "pada {n}", { n: N(Number(m[2])) }) + ")";
   }
   function planetLabel(name) { return zodiacTerm("planet", name); }
-  function signLabel(name) { return zodiacTerm("sign", name); }
+  function signLabel(name) {
+    // "Aquarius 10°" (the rising sign with its degree): name the sign, keep the degree.
+    var m = /^(\S+) (\d+°.*)$/.exec(name || "");
+    return m ? zodiacTerm("sign", m[1]) + " " + m[2] : zodiacTerm("sign", name);
+  }
+  function tithiLabel(text) { return window.QM && QM.vedicDate ? QM.vedicDate.tithi(text) : text; }
   function elementLabel(name) { return zodiacTerm("element", name); }
   // "Mesha (Aries)" (timebox_core's Rashi (Sign)): in a language that has the sign's own name,
   // that name alone (it is the Rashi); otherwise as sent.
@@ -41,10 +46,13 @@
   }
   // "Kartika (Shukla paksha)" -> lunar month + fortnight.
   function chandraMaasLabel(text) {
-    var m = /^(\S+) \((Shukla|Krishna) paksha\)$/.exec(text || "");
+    // 2026-12-26: purnimanta month of the Vedic day, "Adhika " in front for an extra month.
+    var m = /^(Adhika )?(\S+) \((Shukla|Krishna) paksha\)$/.exec(text || "");
     if (!m) return text;
-    var paksha = m[2] === "Shukla" ? T("dash.timebox.shukla_paksha", "Shukla paksha") : T("dash.timebox.krishna_paksha", "Krishna paksha");
-    return zodiacTerm("lunar_month", m[1]) + " (" + paksha + ")";
+    var paksha = m[3] === "Shukla" ? T("dash.timebox.shukla_paksha", "Shukla paksha") : T("dash.timebox.krishna_paksha", "Krishna paksha");
+    var month = zodiacTerm("lunar_month", m[2]);
+    if (m[1]) month = T("common.vedic.adhika", "Adhika {month}", { month: month });
+    return month + " (" + paksha + ")";
   }
 
   function openModal(m) { m.hidden = false; }
@@ -753,9 +761,14 @@
     if (moonEl) moonEl.textContent = "☾ " + signLabel(signOnly(d.panchang.chandra_rashi));
     // Dashboard v2 almanac strip: the tithi and the lunar month too (shown on wider screens).
     var tithiEl = $("tb-inline-tithi"), maasEl = $("tb-inline-maas");
-    if (tithiEl) { tithiEl.textContent = d.panchang.tithi || ""; tithiEl.hidden = !d.panchang.tithi; }
+    if (tithiEl) { tithiEl.textContent = tithiLabel(d.panchang.tithi || ""); tithiEl.hidden = !d.panchang.tithi; }
     if (maasEl) { maasEl.textContent = d.panchang.chandra_maas ? chandraMaasLabel(d.panchang.chandra_maas) : ""; maasEl.hidden = !d.panchang.chandra_maas; }
+    // Owner 2026-12-26: the full Vedic date for the member's own place, on hover over the strip.
+    var line = vedicLine(d);
+    if (tithiEl && line) tithiEl.title = line;
+    if (maasEl && line) maasEl.title = line;
   }
+  function vedicLine(d) { return d.vedic && window.QM && QM.vedicDate ? QM.vedicDate.line(d.vedic) : ""; }
 
   var tWeather = null; // the last weather reading, so a language switch can redraw without refetching
   function weatherTile(c) {
@@ -778,8 +791,9 @@
     tBody.appendChild(row);
 
     tBody.appendChild(el("div", "tb-sec", T("dash.timebox.vedic_calendar", "Vedic calendar")));
+    if (vedicLine(d)) tBody.appendChild(el("p", "tb-vedic", vedicLine(d) + " (" + QM.vedicDate.since(d.vedic) + ")"));
     var p = d.panchang, vr = el("div", "tb-row");
-    [[T("dash.timebox.tithi", "Tithi"), p.tithi], [T("dash.timebox.vaar", "Vaar"), vaarLabel(p.vaar)], [T("nakshatra", "Nakshatra"), nakshatraLabel(p.nakshatra)],
+    [[T("dash.timebox.tithi", "Tithi"), tithiLabel(p.tithi)], [T("dash.timebox.vaar", "Vaar"), vaarLabel(p.vaar)], [T("nakshatra", "Nakshatra"), nakshatraLabel(p.nakshatra)],
      [T("dash.timebox.chandra_maas", "Chandra Maas"), chandraMaasLabel(p.chandra_maas)], [T("dash.timebox.surya_maas", "Surya Maas"), rashiLabel(p.surya_maas)],
      [T("dash.timebox.chandra_rashi", "Chandra Rashi"), rashiLabel(p.chandra_rashi)]].forEach(function (x) { vr.appendChild(tile(x[0], x[1])); });
     tBody.appendChild(vr);
@@ -794,7 +808,8 @@
     });
     tBody.appendChild(hs);
     var refNote = T("dash.timebox.reference_point_note", "Location is the country's reference point until village coordinates are stored.");
-    tBody.appendChild(el("p", "qm-timeline-note", d.note === "Location is the country's reference point until village coordinates are stored." ? refNote : d.note));
+    if (d.precision === "state") refNote = T("dash.timebox.state_centre_note", "Sunrise and the Vedic date use your state's centre until village coordinates are stored.");
+    tBody.appendChild(el("p", "qm-timeline-note", d.note === "Location is the country's reference point until village coordinates are stored." || d.precision === "state" ? refNote : d.note));
 
     if (redraw && tWeather) { var old = $("tb-weather"); if (old) old.replaceWith(weatherTile(tWeather)); }
     else fetch("https://api.open-meteo.com/v1/forecast?latitude=" + d.lat + "&longitude=" + d.lng + "&current=temperature_2m,weather_code")
@@ -817,6 +832,13 @@
     // header's inline Day/Month/Year/Time/Sun/Moon fields are populated right away rather than
     // staying at "—" until someone opens the modal.
     loadTimebox();
+    // The Vedic day turns at sunrise where the member lives: fetch again just after it.
+    var vedicTried = null;
+    setInterval(function () {
+      if (tData && tData.vedic && Date.now() > tData.vedic.until_ms + 5000 && vedicTried !== tData.vedic.until_ms) {
+        vedicTried = tData.vedic.until_ms; loadTimebox();
+      }
+    }, 30000);
     tBtn.addEventListener("click", function () {
       openModal(tModal);
       if (!tData) loadTimebox();

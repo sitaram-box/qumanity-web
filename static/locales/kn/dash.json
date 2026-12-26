@@ -642,6 +642,7 @@
   "dash.timebox.planets_today": "ಇಂದಿನ ಗ್ರಹಗಳು · 12 ಭಾವಗಳು (ಲಗ್ನ {sign})",
   "dash.timebox.reference_point_note": "ಹಳ್ಳಿಯ ನಿರ್ದೇಶಾಂಕಗಳು ಉಳಿಯುವವರೆಗೆ, ದೇಶದ ಉಲ್ಲೇಖ ಬಿಂದುವನ್ನೇ ಸ್ಥಳವಾಗಿ ಬಳಸಲಾಗುತ್ತದೆ.",
   "dash.timebox.shukla_paksha": "ಶುಕ್ಲ ಪಕ್ಷ",
+  "dash.timebox.state_centre_note": "ಗ್ರಾಮದ ನಿರ್ದೇಶಾಂಕಗಳು ಸೇರುವವರೆಗೆ ಸೂರ್ಯೋದಯ ಮತ್ತು ವೈದಿಕ ತಿಥಿಯನ್ನು ನಿಮ್ಮ ರಾಜ್ಯದ ಕೇಂದ್ರದಿಂದ ಲೆಕ್ಕಿಸಲಾಗುತ್ತದೆ.",
   "dash.timebox.sunrise": "🌅 ಸೂರ್ಯೋದಯ",
   "dash.timebox.sunset": "🌇 ಸೂರ್ಯಾಸ್ತ",
   "dash.timebox.surya_maas": "ಸೌರ ಮಾಸ",

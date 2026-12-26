@@ -83,6 +83,9 @@
     return svg;
   }
   function planetName(p) { return term("planet", p); }
+  // "Sagittarius · Dhanu" in English; a language with its own sign name shows that name alone.
+  function signRashi(sign, rashi) { var own = term("sign", sign); return own !== sign ? own : sign + " · " + rashi; }
+  function vaarName(v) { return window.QM && QM.vedicDate ? QM.vedicDate.vaar(v) : v; }
   function fmtDate(iso, withTime) {
     var opts = { timeZone: "Asia/Kolkata", day: "numeric", month: withTime ? "short" : "long" };
     if (withTime) { opts.hour = "2-digit"; opts.minute = "2-digit"; opts.hourCycle = "h23"; }
@@ -177,7 +180,7 @@
       var c1 = document.createElement("td"); c1.textContent = planetName(p.name);
       var c2 = document.createElement("td");
       var dot = document.createElement("i"); dot.className = "hm-el-dot"; dot.style.background = EL_COLOUR[p.element]; dot.setAttribute("title", elementName(p.element));
-      c2.appendChild(dot); c2.appendChild(document.createTextNode(term("sign", p.sign) + " · " + p.rashi));
+      c2.appendChild(dot); c2.appendChild(document.createTextNode(signRashi(p.sign, p.rashi)));
       var c3 = document.createElement("td"); c3.className = "num";
       var deg = Math.floor(p.degree), min = Math.round((p.degree - deg) * 60);
       if (min === 60) { deg += 1; min = 0; }
@@ -214,7 +217,7 @@
     });
 
     // The pop-up.
-    setText("hm-sky-when", fmtDate(d.date + "T12:00:00+05:30", false) + " · " + d.vaar);
+    setText("hm-sky-when", fmtDate(d.date + "T12:00:00+05:30", false) + " · " + vaarName(d.vaar));
     var els = $("hm-sky-elements");
     els.textContent = "";
     [[sunLabel, sun.element], [moonLabel, moon.element],
@@ -225,7 +228,11 @@
       li.appendChild(document.createTextNode(it[0]));
       els.appendChild(li);
     });
-    setText("hm-pan-day", fmtDate(d.date + "T12:00:00+05:30", false) + " · " + d.vaar);
+    if (window.QM && QM.vedicDate && d.vedic) {
+      setText("hm-vedic-line", QM.vedicDate.line(d.vedic));
+      setText("hm-vedic-since", "(" + QM.vedicDate.since(d.vedic) + ", " + T("home.almanac.new_delhi", "New Delhi") + ")");
+    }
+    setText("hm-pan-day", fmtDate(d.date + "T12:00:00+05:30", false) + " · " + vaarName(d.vaar));
     setText("hm-pan-tithi", paksha(d.tithi.paksha) + " " + tithiName(d.tithi.name));
     var cyc = $("hm-pan-cycle");
     cyc.textContent = T("home.almanac.cycle_name", "{start} Purnima to {end} Amavasya",
@@ -238,14 +245,22 @@
     setText("hm-pan-nak", term("nakshatra", d.nakshatra.name) + " · " + T("home.almanac.pada", "pada {n}", { n: num(d.nakshatra.pada) }));
     riseSet("hm-pan-sun", d.sun);
     riseSet("hm-pan-moon", d.moon);
-    setText("hm-pan-solar", d.solar_month.rashi + " (" + term("sign", d.solar_month.sign) + ")");
-    setText("hm-pan-lunar", term("lunar_month", d.lunar_month) + " · " + T("home.almanac.amanta", "month ending at Amavasya"));
-    setText("hm-pan-year", T("home.almanac.year_value", "Vikram Samvat {vs} · {ce} CE", { vs: plain(d.year.vikram_samvat), ce: plain(d.year.ce) }));
+    setText("hm-pan-solar", term("sign", d.solar_month.sign) !== d.solar_month.sign ? term("sign", d.solar_month.sign)
+      : d.solar_month.rashi + " (" + d.solar_month.sign + ")");
+    // 2026-12-26: purnimanta month of the Vedic day, as in the Vedic date line and on the dashboard.
+    if (d.vedic) {
+      var vm = term("lunar_month", d.vedic.month);
+      if (d.vedic.adhika) vm = T("common.vedic.adhika", "Adhika {month}", { month: vm });
+      setText("hm-pan-lunar", vm + " · " + T("home.almanac.purnimanta", "month ending at Purnima"));
+    } else setText("hm-pan-lunar", term("lunar_month", d.lunar_month) + " · " + T("home.almanac.amanta", "month ending at Amavasya"));
+    setText("hm-pan-year", T("home.almanac.year_value", "Vikram Samvat {vs} · {ce} CE",
+      { vs: String(d.vedic ? d.vedic.vikram_samvat : d.year.vikram_samvat), ce: String(d.year.ce) }));
     drawChart(sky);
     planetRows(sky);
     box.hidden = false;
   }
 
+  var vedicTried = null;
   var MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   var hands = Array.prototype.slice.call(box.querySelectorAll("[data-hand]"));
   function tick() {
@@ -259,6 +274,10 @@
     if (s === 0 || !lastDate) $("hm-dial").setAttribute("aria-label", T("home.almanac.clock_aria", "Clock: {time} India Standard Time", { time: pad(h) + ":" + pad(m) }));
     var ymd = ist.getUTCFullYear() + "-" + pad(ist.getUTCMonth() + 1) + "-" + pad(ist.getUTCDate());
     signChanges(Date.now() + offset);
+    // The Vedic day turns at sunrise: fetch the new date a minute after it (the server caches per minute).
+    if (data && data.vedic && Date.now() + offset > data.vedic.until_ms + 61000 && vedicTried !== data.vedic.until_ms) {
+      vedicTried = data.vedic.until_ms; load();   // once per sunrise; the 5-minute refresh covers a failed try
+    }
     var every = dlg.open ? 60 * 1000 : 5 * 60 * 1000;
     if ((lastDate && ymd !== lastDate) || Date.now() - lastFetch > every) load();
     lastDate = ymd;

@@ -642,6 +642,7 @@
   "dash.timebox.planets_today": "আজিৰ গ্ৰহ · 12 ভাৱ (লগ্ন {sign})",
   "dash.timebox.reference_point_note": "গাঁৱৰ কো-অৰ্ডিনেট সংৰক্ষণ নোহোৱালৈকে ঠাইটো দেশৰ প্ৰসংগ বিন্দু।",
   "dash.timebox.shukla_paksha": "শুক্ল পক্ষ",
+  "dash.timebox.state_centre_note": "গাঁৱৰ স্থানাংক যোগ নোহোৱালৈকে সূৰ্যোদয় আৰু বৈদিক তিথি আপোনাৰ ৰাজ্যৰ কেন্দ্ৰৰ পৰা গণনা কৰা হয়।",
   "dash.timebox.sunrise": "🌅 সূৰ্যোদয়",
   "dash.timebox.sunset": "🌇 সূৰ্যাস্ত",
   "dash.timebox.surya_maas": "সৌৰ মাহ",

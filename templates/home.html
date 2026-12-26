@@ -86,6 +86,8 @@
     <form method="dialog" class="hm-dialog-x-form"><button class="hm-dialog-x" value="close" data-i18n-attr="aria-label:home.dialog.close" aria-label="Close">×</button></form>
     <h2 id="hm-sky-title" data-i18n="home.almanac.title">Today's Panchang</h2>
     <p class="hm-sky-when" id="hm-sky-when"></p>
+    {# Owner 2026-12-26: the Vedic date in one line (qm_vedic_date.js), for New Delhi in IST. #}
+    <p class="hm-vedic" id="hm-vedic"><span id="hm-vedic-line"></span> <small id="hm-vedic-since"></small></p>
     <div class="hm-sky-grid">
       <figure class="hm-sky-chart">
         <svg viewBox="0 0 400 400" id="hm-chart" role="img" aria-label=""></svg>
@@ -314,6 +316,7 @@
   {% with i18n_areas="common home" %}{% include "partials/_i18n.html" %}{% endwith %}
   <script src="{{ static_versioned('js/qm_referrers.js') }}"></script>
   <script src="{{ static_versioned('js/home_signin.js') }}"></script>
+  <script src="{{ static_versioned('js/qm_vedic_date.js') }}"></script>
   <script src="{{ static_versioned('js/home_clock.js') }}"></script>
   <script src="{{ static_versioned('js/home_earth.js') }}"></script>
   <script src="{{ static_versioned('js/home_stats.js') }}"></script>
