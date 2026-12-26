@@ -1,0 +1,262 @@
+/* about_book.css — the About page as a black-and-white book (UI/UX Phase 1 Step 4, 2026-12-25).
+   Loaded after about.css and vedic.css; everything is scoped to body.ab-pothi. about.css keeps the
+   shapes of the existing blocks (cards, nested boxes, timelines, tables); vedic.css turns its
+   colour tokens into paper / ink / greys; this file adds the book frame (header, chapter list,
+   chapters, Founder's Message, footer) and quietens the gradients and colour accents about.css
+   still draws with literal colours. The only colours left are the five tattva symbols and the
+   approved status colours. */
+
+body.ab-pothi {
+  --b-ink: var(--v-ink, #111111);
+  --b-grey-dark: var(--v-grey-dark, #5E5E5E);
+  --b-grey-mid: var(--v-grey-mid, #8C8C8C);
+  --b-grey-light: var(--v-grey-light, #E6E3DC);
+  --b-paper: var(--v-paper, #FBFAF6);
+  --b-white: var(--v-white, #FFFFFF);
+  --b-display: var(--v-font-display, "Tiro Devanagari Sanskrit", "Noto Serif", Georgia, serif);
+  --b-body: var(--v-font-body, "Noto Serif", Georgia, serif);
+  --b-mono: var(--v-font-mono, "Noto Sans Mono", ui-monospace, Menlo, monospace);
+  --t-prithvi: #C9A227; --t-jala: #7E95A8; --t-agni: #D2582A; --t-vayu: #4C78A8; --t-akasha: #3E3A78;
+  background: var(--b-paper); color: var(--b-ink); font-family: var(--b-body);
+  overflow-x: clip;
+}
+html { scroll-padding-top: 96px; }
+body.ab-pothi a { color: var(--b-ink); }
+.ab-skip { position: absolute; left: -9999px; top: 8px; z-index: 100; background: var(--b-ink); color: var(--b-white) !important; padding: 6px 10px; }
+.ab-skip:focus { left: 8px; }
+
+/* ---- 1. Header: same lockup and icons as the homepage, About marked; pothi double rule ---- */
+.ab-head {
+  position: sticky; top: 0; z-index: 40; display: flex; justify-content: space-between; align-items: flex-start;
+  padding: 14px 32px 10px; background: var(--b-paper);
+  border-bottom: 1px solid var(--b-ink); box-shadow: 0 3px 0 -2px var(--b-paper), 0 4px 0 -2px var(--b-ink);
+}
+.ab-lockup { display: inline-flex; align-items: center; text-decoration: none; }
+.ab-lockup img { width: 40px; height: 40px; display: block; }
+.ab-wordmark { font-family: var(--b-display); font-size: 24px; line-height: 1; margin: 7px 0 0 -2px; color: var(--b-ink); }
+.ab-wordmark small { font-size: 14px; color: var(--b-grey-dark); }
+.ab-icons { display: flex; gap: 14px; align-items: flex-start; }
+.ab-icon { display: flex; flex-direction: column; align-items: center; gap: 5px; text-decoration: none; color: var(--b-grey-dark) !important; }
+.ab-icon-btn, .ab-icons .qm-lang-pop .ab-icon-btn {
+  width: 42px; height: 42px; border-radius: 50%; border: 1.5px solid var(--b-ink); background: var(--b-white); color: var(--b-ink);
+  display: grid; place-items: center; padding: 0; cursor: pointer; font: 600 14px var(--b-display); transition: background 0.15s, color 0.15s;
+}
+.ab-icon-btn svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.ab-icon:hover .ab-icon-btn, .ab-icon.is-current .ab-icon-btn, .ab-icon-btn[aria-expanded="true"] { background: var(--b-ink); color: var(--b-white); }
+.ab-icon.is-current { color: var(--b-ink) !important; }
+.ab-icon-label { font-size: 11px; letter-spacing: 0.03em; line-height: 1.2; }
+.ab-icons .qm-lang { position: relative; }
+.ab-icons .qm-lang-menu { position: absolute; right: 0; top: 48px; z-index: 50; background: var(--b-white); border: 1px solid var(--b-ink); min-width: 190px; padding: 4px; }
+.ab-icons .qm-lang-menu[hidden] { display: none; }
+.ab-icons .qm-lang-menu button { display: flex; justify-content: space-between; width: 100%; padding: 8px 10px; border: 0; background: transparent; color: var(--b-ink); cursor: pointer; text-align: start; font: 0.92rem var(--b-body); }
+.ab-icons .qm-lang-menu button:hover { background: var(--b-grey-light); }
+.ab-icons .qm-lang-menu button i { display: none; font-style: normal; }
+.ab-icons .qm-lang-menu button.is-active { background: var(--b-ink); color: var(--b-white); }
+.ab-icons .qm-lang-menu button.is-active i { display: inline; }
+
+/* ---- 2. Opening ---- */
+body.ab-pothi .ab-hero { background: transparent; border-bottom: 0; padding: 64px 24px 40px; position: relative; overflow: hidden; }
+body.ab-pothi .ab-hero::before {
+  content: ""; position: absolute; left: 50%; top: 46%; width: 680px; height: 680px; transform: translate(-50%, -50%);
+  background: url("../images/vedic/earth-subcontinent.svg") center / contain no-repeat; opacity: 0.75; z-index: 0; pointer-events: none;
+}
+body.ab-pothi .ab-hero::after { display: none; }
+body.ab-pothi .ab-hero-inner { position: relative; z-index: 1; }
+body.ab-pothi .ab-eyebrow { border: 1px solid var(--b-ink); background: var(--b-white); border-radius: 2px; color: var(--b-grey-dark); letter-spacing: 0.14em; text-transform: uppercase; font-size: 12px; }
+body.ab-pothi .ab-hero-title { font-family: var(--b-display); font-weight: 400; font-size: clamp(32px, 5vw, 54px); line-height: 1.15; color: var(--b-ink); margin: 10px 0 14px; background: none; -webkit-text-fill-color: currentColor; }
+body.ab-pothi .ab-hero-lead { max-width: 680px; margin: 0 auto 18px; color: var(--b-grey-dark); font-size: 17px; line-height: 1.6; }
+body.ab-pothi .ab-hl, body.ab-pothi .ab-hero-lead strong { color: var(--b-ink); background: none; -webkit-text-fill-color: currentColor; font-weight: 600; }
+.ab-divider { display: block; margin: 6px auto 18px; width: 180px; height: 18px; }
+body.ab-pothi .ab-stats { border-top: 1px solid var(--b-ink); border-bottom: 1px solid var(--b-ink); background: var(--b-white); }
+body.ab-pothi .ab-stats dt { font-family: var(--b-mono); color: var(--b-ink); background: none; -webkit-text-fill-color: currentColor; }
+body.ab-pothi .ab-stats dd { color: var(--b-grey-dark); }
+
+/* Buttons: ink outline, solid ink for the main one; no gradients, no glow. */
+body.ab-pothi .qm-btn { border-radius: 2px; box-shadow: none; background-image: none; font-family: var(--b-body); }
+body.ab-pothi .qm-btn-primary { background: var(--b-ink); color: var(--b-white) !important; border: 1.5px solid var(--b-ink); }
+body.ab-pothi .qm-btn-ghost { background: var(--b-white); color: var(--b-ink) !important; border: 1.5px solid var(--b-ink); }
+body.ab-pothi .qm-btn:hover { transform: none; filter: none; }
+
+/* ---- 3. Book layout: chapter list in the margin, chapters in a reading column ---- */
+.ab-wrap { display: grid; grid-template-columns: 230px minmax(0, 780px); gap: 56px; justify-content: center; padding: 24px 32px 64px; }
+.ab-toc { position: sticky; top: 104px; align-self: start; max-height: calc(100vh - 130px); overflow-y: auto; border-left: 3px double var(--b-ink); padding: 2px 0 2px 14px; }
+.ab-toc-h { margin: 0 0 8px; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--b-grey-dark); }
+.ab-toc-btn { display: none; }
+.ab-toc ol { list-style: none; margin: 0; padding: 0; border: 0; }
+body.ab-pothi .ab-toc a { display: flex; gap: 8px; align-items: baseline; padding: 5px 0; border: 0; background: none; color: var(--b-grey-dark); text-decoration: none; font-size: 14.5px; line-height: 1.35; }
+body.ab-pothi .ab-toc a b { font-family: var(--b-mono); font-weight: 500; font-size: 12px; min-width: 1.6em; }
+body.ab-pothi .ab-toc a:hover { color: var(--b-ink); }
+body.ab-pothi .ab-toc a.is-active { color: var(--b-ink); font-weight: 600; background: none; border: 0; box-shadow: none; }
+body.ab-pothi .ab-toc a.is-active b { text-decoration: underline; text-underline-offset: 3px; }
+
+.ab-book-main { min-width: 0; }
+.ab-ch { padding: 34px 0 30px; border-bottom: 1px solid var(--b-grey-light); }
+.ab-ch:first-child { padding-top: 6px; }
+.ab-ch-n { margin: 0; font: 500 12px var(--b-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--b-grey-dark); }
+.ab-ch > h2 { font-family: var(--b-display); font-weight: 400; font-size: clamp(28px, 3.4vw, 36px); line-height: 1.2; margin: 2px 0 14px; color: var(--b-ink); }
+/* Inside a chapter the old blocks read as sub-sections: no "Stop" or "01 ·" numbering (it would
+   clash with the chapter numbers), lighter rules. */
+body.ab-pothi .ab-ch .ab-section { padding: 18px 0 22px; margin: 0; border-bottom: 1px dashed var(--b-grey-light); }
+body.ab-pothi .ab-ch .ab-section:last-child { border-bottom: 0; }
+body.ab-pothi .ab-ch .ab-section > .ab-kicker { display: none; }
+body.ab-pothi .ab-ch .ab-h3, body.ab-pothi .ab-ch h3 { font-family: var(--b-display); font-weight: 400; color: var(--b-ink); }
+body.ab-pothi .ab-ch .ab-h3 { font-size: 23px; margin: 4px 0 10px; }
+body.ab-pothi .ab-stop-intro { padding-bottom: 8px; }
+body.ab-pothi .ab-lead { color: var(--b-ink); font-size: 17px; line-height: 1.7; }
+body.ab-pothi .ab-ch p, body.ab-pothi .ab-ch li { line-height: 1.7; }
+body.ab-pothi .ab-ch strong, body.ab-pothi .ab-ch b { color: var(--b-ink); }
+
+/* Cards, boxes, tables: white panels with grey borders; ink for emphasis only. */
+body.ab-pothi .ab-card, body.ab-pothi .ab-tri, body.ab-pothi .ab-tl, body.ab-pothi .ab-book, body.ab-pothi .ab-status-col,
+body.ab-pothi .ab-video-card, body.ab-pothi .ab-callout, body.ab-pothi .ab-el, body.ab-pothi .ab-cosmos div, body.ab-pothi .ab-id-part,
+body.ab-pothi .ab-steps li, body.ab-pothi .ab-gloss > div, body.ab-pothi .ab-chain > * {
+  background: var(--b-white) !important; background-image: none !important; color: var(--b-ink);
+  border: 1px solid var(--b-grey-mid) !important; border-radius: 2px !important; box-shadow: none !important;
+}
+body.ab-pothi .ab-card h3, body.ab-pothi .ab-tri h3, body.ab-pothi .ab-tl h3, body.ab-pothi .ab-book h3 { color: var(--b-ink); }
+body.ab-pothi .ab-sub, body.ab-pothi .ab-note, body.ab-pothi .ab-card p, body.ab-pothi .ab-tl em, body.ab-pothi .ab-el small { color: var(--b-grey-dark); }
+body.ab-pothi .ab-nest-box, body.ab-pothi .ab-nest, body.ab-pothi .ab-nest-core { background: var(--b-white) !important; background-image: none !important; border-color: var(--b-ink) !important; color: var(--b-ink) !important; box-shadow: none !important; }
+body.ab-pothi .ab-tri-tag, body.ab-pothi .ab-badge, body.ab-pothi .ab-code, body.ab-pothi .ab-dot, body.ab-pothi .ab-status-live, body.ab-pothi .ab-status-next {
+  background: var(--b-white) !important; color: var(--b-ink) !important; border: 1px solid var(--b-ink) !important; box-shadow: none !important;
+}
+body.ab-pothi .ab-tri-space, body.ab-pothi .ab-tri-time, body.ab-pothi .ab-tri-mind { border-top: 3px solid var(--b-ink) !important; }
+body.ab-pothi .ab-table, body.ab-pothi .ab-table th, body.ab-pothi .ab-table td { border-color: var(--b-grey-mid) !important; background: var(--b-white); color: var(--b-ink); }
+body.ab-pothi .ab-table th { background: var(--b-grey-light) !important; }
+body.ab-pothi .ab-road li::before, body.ab-pothi .ab-road::before { background: var(--b-ink) !important; border-color: var(--b-ink) !important; box-shadow: none !important; }
+body.ab-pothi .ab-quote { border-left: 3px double var(--b-ink) !important; background: none !important; color: var(--b-ink); font-family: var(--b-display); }
+body.ab-pothi .ab-figure img { filter: grayscale(1); }
+body.ab-pothi .ab-ico { filter: grayscale(1); }
+body.ab-pothi .ab-mark { width: 96px; height: 96px; }
+body.ab-pothi .ab-faq details { border-color: var(--b-grey-mid) !important; background: var(--b-white) !important; }
+body.ab-pothi .ab-faq summary { color: var(--b-ink); }
+body.ab-pothi .ab-vasu { color: var(--b-ink); font-family: var(--b-display); }
+body.ab-pothi .ab-reveal { opacity: 1; transform: none; }
+/* The zodiac element cards keep a thin tattva colour mark only (approved D2: colour as a small symbol). */
+body.ab-pothi .ab-el::before { content: ""; display: inline-block; width: 12px; height: 12px; margin-right: 6px; vertical-align: -1px; border: 1.5px solid var(--b-ink); }
+body.ab-pothi .ab-el-fire::before { background: var(--t-agni); clip-path: polygon(50% 0, 100% 100%, 0 100%); border: 0; }
+body.ab-pothi .ab-el-earth::before { background: var(--t-prithvi); }
+body.ab-pothi .ab-el-air::before { background: var(--t-vayu); border-radius: 50%; }
+body.ab-pothi .ab-el-water::before { background: var(--t-jala); border-radius: 0 0 50% 50%; }
+
+/* The five tattvas (new, chapter 2). */
+.ab-tattvas { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+.ab-tattvas li { background: var(--b-white); border: 1px solid var(--b-grey-mid); padding: 14px 12px; display: flex; flex-direction: column; gap: 4px; }
+.ab-tattvas b { font-family: var(--b-display); font-weight: 400; font-size: 19px; }
+.ab-tattvas span { font-size: 13px; color: var(--b-grey-dark); }
+.ab-t { display: block; width: 24px; height: 24px; margin-bottom: 6px; border: 1.5px solid var(--b-ink); }
+.ab-t-prithvi { background: var(--t-prithvi); }
+.ab-t-jala { background: var(--t-jala); border-radius: 0 0 50% 50% / 0 0 100% 100%; height: 14px; margin-top: 10px; }
+.ab-t-agni { background: var(--t-agni); clip-path: polygon(50% 0, 100% 100%, 0 100%); border: 0; }
+.ab-t-vayu { background: var(--t-vayu); border-radius: 50%; }
+.ab-t-akasha { background: var(--t-akasha); border-radius: 50%; width: 18px; margin-left: 3px; }
+
+/* Open by design (new, chapter 7). */
+.ab-lic { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 12px 0; }
+.ab-mono { font-family: var(--b-mono); font-weight: 500; }
+.ab-small { font-size: 13px; color: var(--b-grey-dark); }
+.ab-open-links { font-size: 14px; color: var(--b-grey-dark); line-height: 1.9; }
+
+/* Explore the Future card (new, chapter 8). */
+.ab-future { display: flex; gap: 16px; align-items: center; margin: 18px 0 8px; padding: 16px 18px; background: var(--b-white); border: 1px solid var(--b-ink); text-decoration: none; color: var(--b-ink); }
+.ab-future img { width: 56px; height: 56px; flex: none; }
+.ab-future > span { display: flex; flex-direction: column; gap: 2px; }
+.ab-future b { font-family: var(--b-display); font-weight: 400; font-size: 21px; }
+.ab-future > span > span { font-size: 14px; color: var(--b-grey-dark); }
+.ab-future .ab-future-go { margin-left: auto; font-size: 22px; }
+.ab-future:hover { background: var(--b-ink); color: var(--b-white); }
+.ab-future:hover > span > span { color: var(--b-grey-light); }
+.ab-future:hover img { filter: invert(1); }
+
+/* ---- 4. Founder's Message: a framed page (bhupura double border), drop cap ---- */
+.ab-ch-founder { border-bottom: 0; }
+.ab-founder { margin-top: 8px; padding: 34px clamp(18px, 5vw, 48px) 36px; background: var(--b-white); border: 1px solid var(--b-ink); outline: 1px solid var(--b-ink); outline-offset: 4px; }
+.ab-founder-title { font-family: var(--b-display); font-weight: 400; font-size: clamp(26px, 3vw, 34px); text-align: center; margin: 0 0 2px; }
+.ab-founder-by { text-align: center; color: var(--b-grey-dark); font-size: 13px; margin: 0 0 18px; letter-spacing: 0.04em; }
+.ab-founder-text p { font-size: 16.5px; line-height: 1.8; margin: 12px 0; }
+.ab-founder-text p.ab-founder-lead::first-letter { font-family: var(--b-display); font-size: 3.4em; float: left; line-height: 0.9; margin: 6px 10px 0 0; }
+.ab-founder-text p:last-child { text-align: end; font-family: var(--b-display); font-size: 19px; }
+.ab-founder-h { font-family: var(--b-display); font-weight: 400; font-size: 21px; margin: 22px 0 6px; }
+
+/* ---- 5. Footer, back-to-top, back-to-dashboard ---- */
+.ab-foot { border-top: 3px double var(--b-ink); padding: 18px 32px 22px; font-size: 12.5px; color: var(--b-grey-dark); display: flex; gap: 6px 16px; flex-wrap: wrap; justify-content: center; }
+.ab-foot a { color: var(--b-grey-dark) !important; }
+.ab-top-btn { position: fixed; right: 18px; bottom: 18px; z-index: 30; width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--b-ink); background: var(--b-white); color: var(--b-ink); font-size: 20px; cursor: pointer; }
+.ab-top-btn:hover { background: var(--b-ink); color: var(--b-white); }
+.ab-top-btn[hidden] { display: none; }
+body.ab-pothi .ab-back-dashboard { background: var(--b-ink) !important; color: var(--b-white) !important; border-radius: 2px; box-shadow: none; top: 84px; }
+
+/* ---- 6. Tablets and phones ---- */
+@media (max-width: 1100px) {
+  .ab-wrap { grid-template-columns: minmax(0, 760px); gap: 0; padding: 0 24px 56px; }
+  /* The chapter list becomes a bar under the header that shows the chapter being read. */
+  .ab-toc { position: sticky; top: 74px; z-index: 30; max-height: none; overflow: visible; border: 0; border-bottom: 1px solid var(--b-ink); background: var(--b-paper); padding: 0; margin: 0 -24px 10px; }
+  .ab-toc-h { display: none; }
+  .ab-toc-btn { display: flex; gap: 6px; align-items: center; width: 100%; min-height: 46px; padding: 0 24px; border: 0; background: var(--b-paper); color: var(--b-ink); font: 600 14px var(--b-body); cursor: pointer; text-align: start; }
+  .ab-toc-btn::after { content: "▾"; margin-left: auto; }
+  .ab-toc.is-open .ab-toc-btn::after { content: "▴"; }
+  .ab-toc-now { font-weight: 400; color: var(--b-grey-dark); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ab-toc ol { display: none; position: absolute; left: 0; right: 0; top: 100%; background: var(--b-white); border-bottom: 1px solid var(--b-ink); padding: 6px 24px 10px; max-height: 70vh; overflow-y: auto; }
+  .ab-toc.is-open ol { display: block; }
+  body.ab-pothi .ab-toc a { padding: 9px 0; font-size: 15.5px; }
+  html { scroll-padding-top: 130px; }
+}
+@media (max-width: 760px) {
+  body.ab-pothi .ab-table { display: block; max-width: 100%; overflow-x: auto; }
+  .ab-tattvas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ab-lic { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .ab-head { padding: 12px 14px 8px; }
+  .ab-lockup img { width: 32px; height: 32px; }
+  .ab-wordmark { font-size: 19px; }
+  .ab-icons { gap: 8px; }
+  .ab-icon-label { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .ab-icon-btn, .ab-icons .qm-lang-pop .ab-icon-btn { width: 38px; height: 38px; }
+  .ab-toc { top: 60px; margin: 0 -16px 10px; }
+  .ab-toc-btn { padding: 0 16px; }
+  .ab-toc ol { padding: 6px 16px 10px; }
+  .ab-wrap { padding: 0 16px 48px; }
+  body.ab-pothi .ab-hero { padding: 40px 16px 28px; }
+  body.ab-pothi .ab-hero::before { width: 420px; height: 420px; }
+  .ab-founder { padding: 26px 18px 28px; outline-offset: 3px; }
+  .ab-foot { padding: 16px 14px 20px; }
+  html { scroll-padding-top: 116px; }
+}
+@media print {
+  .ab-head, .ab-toc, .ab-top-btn, .ab-back-dashboard { display: none !important; }
+  .ab-wrap { display: block; padding: 0; }
+}
+
+/* ---- 7. Quietening about.css's literal colours (one rule per block it colours) ---- */
+body.ab-pothi .ab-note { border-left: 3px double var(--b-ink); color: var(--b-grey-dark) !important; }
+body.ab-pothi .ab-callout { background: var(--b-white) !important; }
+body.ab-pothi .ab-card-warn { border-color: var(--b-ink) !important; }
+body.ab-pothi .ab-table thead th, body.ab-pothi .ab-table tbody tr:hover { background: var(--b-grey-light) !important; color: var(--b-ink) !important; }
+body.ab-pothi .ab-tri::before { background: var(--b-ink) !important; }
+body.ab-pothi .ab-tri-space, body.ab-pothi .ab-tri-time, body.ab-pothi .ab-tri-mind { border-top: 1px solid var(--b-grey-mid) !important; }
+body.ab-pothi .ab-tri .ab-tri-tag { color: var(--b-ink) !important; }
+body.ab-pothi .ab-nest-box[data-l] { border-color: var(--b-ink) !important; background: var(--b-white) !important; }
+body.ab-pothi .ab-nest-box[data-l="3"], body.ab-pothi .ab-nest-box[data-l="7"] { background: var(--b-paper) !important; }
+body.ab-pothi .ab-id-part:hover, body.ab-pothi .ab-id-part:focus { background: var(--b-grey-light) !important; }
+body.ab-pothi .ab-id-part::after { background: var(--b-ink) !important; border-color: var(--b-ink) !important; color: var(--b-white) !important; font-family: var(--b-body) !important; border-radius: 2px !important; }
+body.ab-pothi .ab-tl { --c: var(--b-ink); }
+body.ab-pothi .ab-code { background: var(--b-ink) !important; color: var(--b-white) !important; border-radius: 2px !important; font-family: var(--b-mono); font-weight: 500; }
+body.ab-pothi .ab-el { --c: var(--b-ink); }
+body.ab-pothi .ab-status-live, body.ab-pothi .ab-status-next, body.ab-pothi .ab-road-now, body.ab-pothi .ab-book-new { background: var(--b-white) !important; border-color: var(--b-ink) !important; }
+body.ab-pothi .ab-status-live .ab-dot { background: var(--qm-status-ok, #1E7B34) !important; box-shadow: none !important; border: 0 !important; }
+body.ab-pothi .ab-status-next .ab-dot { background: var(--b-white) !important; border: 1.5px solid var(--b-ink) !important; box-shadow: none !important; }
+body.ab-pothi .ab-cosmos div { background: var(--b-white) !important; }
+body.ab-pothi .ab-cosmos b { color: var(--b-ink) !important; }
+body.ab-pothi .ab-book-tag { background: var(--b-ink) !important; color: var(--b-white) !important; border-radius: 2px !important; }
+body.ab-pothi .ab-sub { color: var(--b-grey-dark) !important; }
+body.ab-pothi .ab-faq details[open], body.ab-pothi .ab-collapse[open] { border-color: var(--b-ink) !important; }
+body.ab-pothi .ab-join { background: var(--b-white) !important; border: 1px solid var(--b-ink); border-radius: 2px !important; }
+/* Emoji in the old card titles and icons render grey, so the page stays black and white. */
+body.ab-pothi .ab-card h3, body.ab-pothi .ab-card h4, body.ab-pothi .ab-video-card, body.ab-pothi .ab-ico, body.ab-pothi .ab-tl h3, body.ab-pothi .ab-book h3 { filter: grayscale(1); }
+
+/* The Account ID part tips sit wider than a phone while hidden and widened the whole page;
+   draw them only while a part is hovered or focused, and keep them inside the screen. */
+body.ab-pothi .ab-id-part:not(:hover):not(:focus)::after { display: none; }
+@media (max-width: 560px) {
+  body.ab-pothi .ab-id-part::after { max-width: min(240px, 70vw); }
+}

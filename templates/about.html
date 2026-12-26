@@ -2,78 +2,55 @@
 <html lang="{{ lang }}" dir="{{ html_dir }}">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title data-i18n="about.page.about_qumanity">About Qumanity</title>
   <meta name="description" content="Qumanity — quantum plus humanity: a nested, transparent planetary ledger of Space, Time and Consciousness — identity, timelines, the Qoin economy, Quantum Punch governance and more." />
+  {# UI/UX Phase 1 Step 4 (owner 2026-12-25, D1/D5/D8/D11): About is a black-and-white book in 10
+       chapters. The words are the existing about.* keys, moved, not rewritten; only chapter titles,
+       the tattva block, "Open by design" and the Future card are new (about.book.*). The Founder's
+       Message is the last chapter (/about#founder; /founders-message redirects here). The old Login
+       popup (about_signin.js) and cosmic.css are retired. #}
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
   <link rel="stylesheet" href="{{ url_for('static', filename='css/about.css') }}" />
   <link rel="stylesheet" href="{{ static_versioned('css/lang_picker.css') }}" />
-  <!-- Sign In popup (2026-12-01): pulls in the shared .qm-form/.qm-field/.qm-form-submit styles
-       the homepage hero's own sign-in form already uses (register.css), rather than duplicating
-       them in about.css. -->
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/register.css') }}" />
-  <!-- Phase A completion, 2026-11-03: extends the homepage's Cosmic Design System to this page.
-       Loaded last so it can scope-override about.css's own tokens for body.qm-about only -- see
-       cosmic.css's own header comment; this never touches any page outside this authorized set. -->
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/cosmic.css') }}" />
-  <link rel="icon" type="image/svg+xml" href="{{ static_versioned('images/logo-qumanity-icon.svg') }}" />
+  {% include "partials/_vedic_head.html" %}
+  <link rel="stylesheet" href="{{ static_versioned('css/about_book.css') }}" />
+  {% include "partials/_q_favicon.html" %}
 </head>
-<body class="qm-about">
-  <!-- Contextual Help System (2026-11-16): shown only when this page was reached via a dashboard
-       help icon (?from=dashboard) -- see static/js/about.js. history.back() rather than a fixed
-       href, so it returns to the exact dashboard tab/scroll position the user left, not just
-       "the dashboard" generically. -->
+<body class="qm-about ab-pothi {{ vedic_body_class() }}">
+  <a class="ab-skip" href="#ch-1" data-i18n="home.page.skip_to_content">Skip to content</a>
+  {# Kept: the dashboard's "?" help icons open About with ?from=dashboard and this returns them
+       to the exact dashboard tab (about.js). #}
   <a data-i18n="about.page.back_to_dashboard" href="#" class="ab-back-dashboard" id="ab-back-dashboard" hidden>← Back to Dashboard</a>
-  <header class="qm-header qm-about-header">
-    <!-- Enlarged logo (2026-12-01, Layout & Flow fixes): the old icon-only .qm-logo (a 60x60
-         square box) plus a separate "Qumanity" h1 read as tiny and cramped next to the nav
-         buttons -- replaced with the same lockup wordmark SVG + sizing rule the Homepage nav
-         already uses (home.css's .hm-nav .hm-brand img), just under this page's own class name
-         since about.html doesn't load home.css. The h1/p pair is dropped outright, not relocated:
-         the lockup SVG already says "Qumanity" -- same reasoning as the Dashboard header's own
-         2026-12-01 fix (see templates/dashboard.html's header comment). -->
-    <a href="{{ logo_href }}" class="ab-header-logo-link">
-      <img data-i18n-attr="alt:about.page.qumanity" class="ab-header-logo" src="{{ static_versioned('images/logo-qumanity-lockup-dark.svg') }}" alt="Qumanity" />
+  <header class="ab-head">
+    <a class="ab-lockup" href="{{ logo_href }}" data-i18n-attr="aria-label:home.hm_nav.qumanity_home" aria-label="Qumanity home">
+      <img src="{{ static_versioned('images/q-v4/q-mark-black.svg') }}" alt="" width="40" height="40" />
+      <span class="ab-wordmark" aria-hidden="true">umanity<small>.in</small></span>
     </a>
-    <nav class="qm-header-actions">
-      {% include "partials/_lang_picker.html" %}
-      <a data-i18n="about.page.home" class="qm-btn qm-btn-ghost" href="{{ url_for('index') }}">Home</a>
-      <!-- Sign In popup (2026-12-01, Layout & Flow fixes): was a plain link to the now-retired
-           /login page -- clicking any of this page's 3 "Login" buttons (this one, plus the two
-           ab-login-trigger buttons further down the page) now opens the SAME shared popup
-           (#ab-login-popup, just after this header) positioned directly below whichever button
-           was clicked -- see about_signin.js. -->
-      <button data-i18n="about.page.login" type="button" class="qm-btn qm-btn-ghost ab-login-trigger" id="ab-login-trigger-header">Login</button>
-      <a data-i18n="about.page.register" class="qm-btn qm-btn-primary" href="{{ url_for('register') }}">Register</a>
+    <nav class="ab-icons" data-i18n-attr="aria-label:home.hm_nav.primary" aria-label="Primary">
+      <div class="ab-icon ab-icon-lang">
+        {% with picker_btn_class="ab-icon-btn", picker_icon="अA" %}{% include "partials/_lang_picker.html" %}{% endwith %}
+        <span class="ab-icon-label" data-i18n="common.language" aria-hidden="true">Language</span>
+      </div>
+      <a class="ab-icon is-current" href="{{ url_for('about') }}" aria-current="page">
+        <span class="ab-icon-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 5c3-1 6-1 9 1v14c-3-2-6-2-9-1z"/><path d="M21 5c-3-1-6-1-9 1v14c3-2 6-2 9-1z"/></svg></span>
+        <span class="ab-icon-label" data-i18n="nav_about">About</span>
+      </a>
+      <a class="ab-icon" href="{{ url_for('index') }}#stats">
+        <span class="ab-icon-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>
+        <span class="ab-icon-label" data-i18n="home.icons.statistics">Statistics</span>
+      </a>
+      <a class="ab-icon" href="{{ url_for('index') }}#contact">
+        <span class="ab-icon-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 6l9 7 9-7"/></svg></span>
+        <span class="ab-icon-label" data-i18n="home.icons.contact">Contact</span>
+      </a>
     </nav>
   </header>
 
-  <!-- Sign In popup (2026-12-01): one shared instance, re-positioned under whichever
-       .ab-login-trigger button opened it (about_signin.js). Same POST /login JSON contract as
-       the homepage hero's #hm-login-form (home_signin.js) -- reuses the shared .qm-form/.qm-field
-       styles from register.css, now loaded on this page for exactly this. Pre-fills the Private ID
-       from localStorage when a previous successful sign-in (here or on the homepage) remembered
-       one, so a returning member only has to type their PIN. -->
-  <div class="ab-login-popup" id="ab-login-popup" hidden>
-    <form id="ab-login-form" class="qm-form" novalidate>
-      <label class="qm-field">
-        <span data-i18n="about.ab_login_form.9_digit_private_id">🔢 9-digit Private ID</span>
-        <input type="text" id="ab-field-private-id" required inputmode="numeric" pattern="[0-9]{9}" maxlength="9" autocomplete="off" autocorrect="off" autocapitalize="off" placeholder="e.g. 583294017" />
-      </label>
-      <label class="qm-field">
-        <span data-i18n="about.ab_login_form.5_character_pin">🔑 5-character PIN</span>
-        <input type="password" id="ab-field-pin" required pattern="(?=.*[A-Za-z0-9])[A-Za-z0-9!@#$%^&amp;*()_+\-=\[\]{}|;:'&quot;,.&lt;&gt;/?]{5}" maxlength="5" autocomplete="current-password" placeholder="•••••" />
-      </label>
-      <button data-i18n="about.ab_login_form.sign_in" type="submit" class="qm-btn qm-btn-primary qm-form-submit">Sign in →</button>
-    </form>
-    <p class="qm-summary-error" id="ab-login-error" dir="auto" hidden></p>
-  </div>
-
-  <!-- ============================== HERO ============================== -->
   <section class="ab-hero">
     <div class="ab-hero-inner">
       <p data-i18n="about.page.about_qumanity_quantum_humanity" class="ab-eyebrow">About Qumanity · Quantum + Humanity</p>
-      <h2 data-i18n-html="about.page.a_conscious_operating_system_for" class="ab-hero-title">A conscious operating system<br />for civilization.</h2>
+      <h1 data-i18n-html="about.page.a_conscious_operating_system_for" class="ab-hero-title">A conscious operating system<br />for civilization.</h1>
       <p class="ab-hero-lead">
         <span data-i18n="about.page.qumanity_2">Qumanity —</span> <strong data-i18n="about.page.quantum_humanity">Quantum + Humanity</strong> <span data-i18n="about.page.is_a_nested_transparent_ledger">— is a nested, transparent ledger of</span>
         <span data-i18n="about.page.space" class="ab-hl">Space</span>, <span data-i18n="about.page.time" class="ab-hl">Time</span> <span data-i18n="about.page.and">and</span>
@@ -81,9 +58,10 @@
         has a permanent address. Not a platform. Not a party. A planetary coordination layer that
         belongs to no government, no corporation — and to truth alone.</span>
       </p>
+      <img class="ab-divider" src="{{ static_versioned('images/vedic/m4-divider.svg') }}" alt="" width="180" height="18" />
       <div class="ab-hero-cta">
         <a data-i18n="about.page.create_your_quantum_account" class="qm-btn qm-btn-primary" href="{{ url_for('register') }}">Create your Quantum Account</a>
-        <a data-i18n="about.page.read_the_story" class="qm-btn qm-btn-ghost" href="#stop-1">Read the story ↓</a>
+        <a data-i18n="about.page.read_the_story" class="qm-btn qm-btn-ghost" href="#ch-1">Read the story ↓</a>
         <!-- 2026-11-09: moved out of the top nav (owner request) -- same route, now a content link. -->
         <a data-i18n="about.page.explore_the_future" class="qm-btn qm-btn-ghost" href="{{ url_for('future_page') }}">Explore the Future →</a>
       </div>
@@ -97,11 +75,29 @@
     </div>
   </section>
 
-    <main class="ab-content ab-content-stops">
-
-      <section class="ab-section ab-stop" id="stop-1">
-        <p data-i18n="about.stop_1.stop_1_the_problem" class="ab-kicker">Stop 1 · The problem</p>
-        <h2 data-i18n="about.stop_1.why_it_exists">Why it exists</h2>
+  <div class="ab-wrap">
+    <nav class="ab-toc" id="ab-toc-nav" data-i18n-attr="aria-label:about.book.chapters" aria-label="Chapters">
+      <button type="button" class="ab-toc-btn" id="ab-toc-btn" aria-expanded="false" aria-controls="ab-toc"><span data-i18n="about.book.chapters">Chapters</span> <span class="ab-toc-now" id="ab-toc-now"></span></button>
+      <p class="ab-toc-h" data-i18n="about.book.chapters">Chapters</p>
+      <ol id="ab-toc">
+          <li><a href="#ch-1"><b>1</b><span data-i18n="about.book.ch1">What Qumanity is</span></a></li>
+          <li><a href="#ch-2"><b>2</b><span data-i18n="about.book.ch2">The inner architecture</span></a></li>
+          <li><a href="#ch-3"><b>3</b><span data-i18n="about.book.ch3">Village to Earth</span></a></li>
+          <li><a href="#ch-4"><b>4</b><span data-i18n="about.book.ch4">Your identity</span></a></li>
+          <li><a href="#ch-5"><b>5</b><span data-i18n="about.book.ch5">How we govern</span></a></li>
+          <li><a href="#ch-6"><b>6</b><span data-i18n="about.book.ch6">Qoins and Karma</span></a></li>
+          <li><a href="#ch-7"><b>7</b><span data-i18n="about.book.ch7">Open by design</span></a></li>
+          <li><a href="#ch-8"><b>8</b><span data-i18n="about.book.ch8">Roadmap and the Future</span></a></li>
+          <li><a href="#ch-9"><b>9</b><span data-i18n="about.book.ch9">Questions</span></a></li>
+          <li><a href="#ch-10"><b>10</b><span data-i18n="about.book.ch10">Founder&#39;s message</span></a></li>
+      </ol>
+    </nav>
+    <main class="ab-content ab-book-main" id="main">
+      <section class="ab-ch" id="ch-1" aria-labelledby="ch-1-t">
+        <p class="ab-ch-n"><span data-i18n="about.book.chapter">Chapter</span> <span data-i18n-num="1">1</span></p>
+        <h2 id="ch-1-t" data-i18n="about.book.ch1">What Qumanity is</h2>
+        <div class="ab-stop-intro" id="stop-1">
+        <h3 data-i18n="about.stop_1.why_it_exists" class="ab-h3 ab-stop-title">Why it exists</h3>
         <p data-i18n="about.stop_1.today_s_biggest_crises_climate" class="ab-lead">Today's biggest crises — climate collapse, inequality, corruption — get treated as separate problems. Qumanity starts from a different diagnosis: they're symptoms of one shared pattern. Power sits in silos that don't talk to each other. Success gets measured by short-term output, so using things up pays better than caring for them. And most decisions get made without anyone being able to check them afterward. None of these are new problems. What's new is the idea that one honest record, kept in the open, could address all three at once.</p>
         <div class="ab-video-row">
           <div class="ab-video-card">
@@ -110,10 +106,8 @@
             <p data-i18n="about.stop_1.coming_soon">Coming soon</p>
           </div>
         </div>
-      <details class="ab-collapse">
-        <summary data-i18n="about.stop_1.read_the_full_diagnosis">Read the full diagnosis</summary>
-        <div class="ab-collapse-body">
-                <section class="ab-section" id="overview">
+      </div>
+        <section class="ab-section" id="overview">
                   <p data-i18n="about.overview.01_overview" class="ab-kicker">01 · Overview</p>
                   <h3 data-i18n="about.overview.what_is_qumanity" class="ab-h3">What is Qumanity?</h3>
                   <p data-i18n-html="about.overview.qumanity_is_quantum_humanity_a" class="ab-lead">
@@ -151,9 +145,7 @@
                     “the world is one family.”
                   </p>
                 </section>
-
-
-                <section class="ab-section" id="why">
+        <section class="ab-section" id="why">
                   <p data-i18n="about.why.02_the_problem" class="ab-kicker">02 · The problem</p>
                   <h3 data-i18n="about.why.why_it_exists_an_architectural" class="ab-h3">Why it exists: an architectural failure</h3>
                   <p data-i18n-html="about.why.climate_collapse_democratic_erosion_ineq" class="ab-lead">
@@ -194,23 +186,7 @@
                     “When a civilization tracks what truly matters, it begins to behave as if it matters.”
                   </blockquote>
                 </section>
-
-        </div>
-      </details>
-        <p class="ab-stop-cta"><a data-i18n="about.stop_1.see_the_idea" class="qm-btn qm-btn-primary" href="#stop-2">See the idea →</a></p>
-      </section>
-
-      <section class="ab-section ab-stop" id="stop-2">
-        <p data-i18n="about.stop_2.stop_2_the_idea" class="ab-kicker">Stop 2 · The idea</p>
-        <h2 data-i18n="about.stop_2.two_sides_of_the_same">Two sides of the same coin</h2>
-        <p data-i18n="about.stop_2.underneath_qumanity_is_one_idea" class="ab-lead">Underneath Qumanity is one idea: your own effort and the effort of everyone around you aren't separate things — they're two sides of the same coin, happening at the same moment. Your personal record (what the site calls karma) and your village's collective record run side by side, neither one more real than the other. Every structural choice follows from taking that seriously: what you do for yourself and what you do for others both count, both get recorded, and neither one can erase the other.</p>
-        <figure class="ab-figure">
-          <img data-i18n-attr="alt:about.stop_2.a_coin_split_into_two" src="{{ url_for('static', filename='images/diagram_two_sides.svg') }}" alt="A coin split into two halves: individual karma on one side, collective karma on the other, both at the same moment." width="320" height="380" />
-        </figure>
-      <details class="ab-collapse">
-        <summary data-i18n="about.stop_2.the_philosophy_precisely">The philosophy, precisely</summary>
-        <div class="ab-collapse-body">
-                <section class="ab-section" id="triune">
+        <section class="ab-section" id="triune">
                   <p data-i18n="about.triune.03_foundation" class="ab-kicker">03 · Foundation</p>
                   <h3 data-i18n="about.triune.the_triune_foundation_space_time" class="ab-h3">The Triune foundation: Space, Time, Consciousness</h3>
                   <p data-i18n="about.triune.reality_operates_as_a_triune" class="ab-lead">
@@ -258,37 +234,19 @@
                   </div>
                   <p data-i18n="about.triune.only_when_all_three_say" class="ab-note">Only when all three say yes does an action become dharma.</p>
                 </section>
+      </section>
 
-
-                <section class="ab-section" id="safeguards">
-                  <p data-i18n="about.safeguards.11_trust" class="ab-kicker">11 · Trust</p>
-                  <h3 data-i18n="about.safeguards.ethics_safeguards_built_into_the" class="ab-h3">Ethics &amp; safeguards, built into the architecture</h3>
-                  <p data-i18n="about.safeguards.a_system_that_records_civic" class="ab-lead">
-                    A system that records civic life must protect the people in it. Qumanity’s answer is to embed the solutions to
-                    the strongest critiques in the design itself.
-                  </p>
-                  <div class="ab-table-wrap">
-                    <table class="ab-table ab-table-wide">
-                      <thead><tr><th data-i18n="about.safeguards.concern">Concern</th><th data-i18n="about.safeguards.how_the_architecture_answers_it">How the architecture answers it</th></tr></thead>
-                      <tbody>
-                        <tr><td><b data-i18n="about.safeguards.ai_tyranny_central_control">AI tyranny &amp; central control</b></td><td data-i18n="about.safeguards.the_ai_core_is_an">The AI core is an advisory nervous system, not an executive brain. Algorithms are open-source and publicly auditable; binding decisions stay with human-majority councils.</td></tr>
-                        <tr><td><b data-i18n="about.safeguards.privacy_surveillance">Privacy &amp; surveillance</b></td><td data-i18n="about.safeguards.sovereign_dual_key_identity_individuals">Sovereign dual-key identity. Individuals own their data outright; nothing private is accessible without explicit, revocable consent. Transparency applies to public, collective actions — not private lives. Public posts show only village-level location.</td></tr>
-                        <tr><td><b data-i18n="about.safeguards.cultural_homogenization">Cultural homogenization</b></td><td data-i18n="about.safeguards.a_coordination_protocol_not_a">A coordination protocol, not a cultural template. What counts as a “value-creating action” is configured locally; villages keep their languages, customs and rituals.</td></tr>
-                        <tr><td><b data-i18n="about.safeguards.technological_fragility">Technological fragility</b></td><td data-i18n="about.safeguards.kiosks_are_solar_powered_and">Kiosks are solar-powered and offline-capable, needing no smartphone, constant internet or digital literacy — strengthening self-reliance rather than creating new dependency.</td></tr>
-                        <tr><td><b data-i18n="about.safeguards.coercion_disruption">Coercion &amp; disruption</b></td><td data-i18n="about.safeguards.adoption_is_strictly_voluntary_and">Adoption is strictly voluntary and incremental, with a long period of coexistence alongside legacy systems. Trust is earned through performance, not decree.</td></tr>
-                        <tr><td><b data-i18n="about.safeguards.power_concentration">Power concentration</b></td><td data-i18n="about.safeguards.decentralised_storage_distributed_trust">Decentralised storage, distributed trust across many nodes, consensus for change, monthly rotation, and recall.</td></tr>
-                        <tr><td><b data-i18n="about.safeguards.inclusion">Inclusion</b></td><td data-i18n="about.safeguards.guardian_supervised_child_accounts_elder">Guardian-supervised child accounts, elder modes, voice and pictorial navigation, accessible kiosk design; essentials remain free.</td></tr>
-                      </tbody>
-                    </table>
-                  </div>
-                  <blockquote data-i18n-html="about.safeguards.qumanity_is_designed_to_illuminate" class="ab-quote">
-                    Qumanity is designed to <em>illuminate</em> human choice, not to dictate it. Its legitimacy comes from its
-                    usefulness as a tool for sovereignty — not from its power as an instrument of control.
-                  </blockquote>
-                </section>
-
-
-                <section class="ab-section" id="philosophy">
+      <section class="ab-ch" id="ch-2" aria-labelledby="ch-2-t">
+        <p class="ab-ch-n"><span data-i18n="about.book.chapter">Chapter</span> <span data-i18n-num="2">2</span></p>
+        <h2 id="ch-2-t" data-i18n="about.book.ch2">The inner architecture</h2>
+        <div class="ab-stop-intro" id="stop-2">
+        <h3 data-i18n="about.stop_2.two_sides_of_the_same" class="ab-h3 ab-stop-title">Two sides of the same coin</h3>
+        <p data-i18n="about.stop_2.underneath_qumanity_is_one_idea" class="ab-lead">Underneath Qumanity is one idea: your own effort and the effort of everyone around you aren't separate things — they're two sides of the same coin, happening at the same moment. Your personal record (what the site calls karma) and your village's collective record run side by side, neither one more real than the other. Every structural choice follows from taking that seriously: what you do for yourself and what you do for others both count, both get recorded, and neither one can erase the other.</p>
+        <figure class="ab-figure">
+          <img data-i18n-attr="alt:about.stop_2.a_coin_split_into_two" src="{{ url_for('static', filename='images/diagram_two_sides.svg') }}" alt="A coin split into two halves: individual karma on one side, collective karma on the other, both at the same moment." width="320" height="380" />
+        </figure>
+      </div>
+        <section class="ab-section" id="philosophy">
                   <p data-i18n="about.philosophy.17_ideas" class="ab-kicker">17 · Ideas</p>
                   <h3 data-i18n="about.philosophy.philosophy_glossary" class="ab-h3">Philosophy &amp; glossary</h3>
                   <p data-i18n="about.philosophy.qumanity_draws_from_five_sources" class="ab-lead">Qumanity draws from five sources and gives each a precise, functional meaning.</p>
@@ -319,8 +277,7 @@
                     <div><dt data-i18n="about.philosophy.triune_system">Triune System</dt><dd data-i18n="about.philosophy.space_where_time_when_consciousness">Space (where), Time (when), Consciousness (why) integrated as one architecture.</dd></div>
                   </dl>
                 </section>
-
-                <section class="ab-section" id="quantum-qualities">
+        <section class="ab-section" id="quantum-qualities">
                   <p data-i18n="about.quantum_qualities.the_quantum_qualities" class="ab-kicker">The quantum qualities</p>
                   <h3 data-i18n="about.quantum_qualities.the_quantum_qualities_of_qumanity" class="ab-h3">The quantum qualities of Qumanity</h3>
                   <p data-i18n-html="about.quantum_qualities.the_name_comes_from_quantum" class="ab-lead">The name comes from quantum physics for a reason, even though nothing here is a quantum computer. The physics that the project is named after describes properties that also describe how Qumanity is structured — not a claim about the hardware, but about the shape of the relationships. Six of those properties map onto features in Qumanity — five you can use today, one built and waiting. A member&rsquo;s <em>superposition</em> is their present location: one value, held simultaneously as their standing at all eight levels, Village through Earth, at once — not where they were born, which the system keeps only as a separate, informational record. When a post <em>elevates</em>, two records — the one that just cleared its threshold and the new one it opens one level up — move together from then on, correlated the way <em>entangled</em> particles are, each step chaining the next as a post climbs. A member&rsquo;s Qmail address is entangled the same way: when their present location changes, the old address and the new one stay linked for thirty days, so a message sent to either one still reaches the same person. The same member can be read two ways without contradiction: alone, in a private profile, or as one line inside a village&rsquo;s public total — <em>wave-particle duality</em>, one person, two faithful views. A post posted to the board has no fixed outcome while its voting window is open; the community&rsquo;s vote is what <em>collapses</em> it, resolving it into exactly one of three outcomes — removed, frozen, or risen to the next level. The <em>coherence</em> of a location — its collective karma, its Qoin count, how many real members actually live there — is held in a public, permanent record that anyone can read without signing in. A different kind of coherence sits behind the sign-in wall: the Admin Panel brings Citizen Reports, ID-recovery requests and member queries into one reviewed place instead of three — coherent for whoever holds the whole picture, even where that picture stays private.</p>
@@ -329,23 +286,30 @@
                     <img data-i18n-attr="alt:about.quantum_qualities.six_quantum_physics_properties_mapped" src="{{ url_for('static', filename='images/diagram_quantum_qualities.svg') }}" alt="Six quantum physics properties mapped to Qumanity features: superposition, entanglement, wave-particle duality, collapse, non-locality and coherence, with non-locality marked as built but not yet active." width="320" height="470" />
                   </figure>
                 </section>
-
-        </div>
-      </details>
-        <p class="ab-stop-cta"><a data-i18n="about.stop_2.see_how_it_works" class="qm-btn qm-btn-primary" href="#stop-3">See how it works →</a></p>
+        <section class="ab-section" id="tattvas">
+                  <h3 class="ab-h3" data-i18n="about.book.tattva_title">The five great elements</h3>
+                  <p data-i18n="about.book.tattva_lead">Each of the five mahabhutas keeps its traditional shape and one colour. These are the only colours on the black-and-white pages; the zodiac signs take the colour of their element.</p>
+                  <ul class="ab-tattvas">
+                    <li><i class="ab-t ab-t-prithvi" aria-hidden="true"></i><b data-i18n="about.book.tattva_prithvi">Prithvi</b><span data-i18n="about.book.tattva_prithvi_en">Earth · square</span></li>
+                    <li><i class="ab-t ab-t-jala" aria-hidden="true"></i><b data-i18n="about.book.tattva_jala">Jala</b><span data-i18n="about.book.tattva_jala_en">Water · crescent</span></li>
+                    <li><i class="ab-t ab-t-agni" aria-hidden="true"></i><b data-i18n="about.book.tattva_agni">Agni</b><span data-i18n="about.book.tattva_agni_en">Fire · triangle</span></li>
+                    <li><i class="ab-t ab-t-vayu" aria-hidden="true"></i><b data-i18n="about.book.tattva_vayu">Vayu</b><span data-i18n="about.book.tattva_vayu_en">Air · circle</span></li>
+                    <li><i class="ab-t ab-t-akasha" aria-hidden="true"></i><b data-i18n="about.book.tattva_akasha">Akasha</b><span data-i18n="about.book.tattva_akasha_en">Space · oval</span></li>
+                  </ul>
+                </section>
       </section>
 
-      <section class="ab-section ab-stop" id="stop-3">
-        <p data-i18n="about.stop_3.stop_3_how_it_works" class="ab-kicker">Stop 3 · How it works</p>
-        <h2 data-i18n="about.stop_3.village_to_earth_eight_levels">Village to Earth, eight levels deep</h2>
+      <section class="ab-ch" id="ch-3" aria-labelledby="ch-3-t">
+        <p class="ab-ch-n"><span data-i18n="about.book.chapter">Chapter</span> <span data-i18n-num="3">3</span></p>
+        <h2 id="ch-3-t" data-i18n="about.book.ch3">Village to Earth</h2>
+        <div class="ab-stop-intro" id="stop-3">
+        <h3 data-i18n="about.stop_3.village_to_earth_eight_levels" class="ab-h3 ab-stop-title">Village to Earth, eight levels deep</h3>
         <p data-i18n="about.stop_3.qumanity_organizes_everything_into_eight" class="ab-lead">Qumanity organizes everything into eight nested levels — Village, Tehsil, District, State, Zone, Country, Continent, Earth — each one inside the next, like a village inside its district inside its state. Every place gets a real address in this structure. The direction matters: priorities rise from the village upward, decided by the people who actually live there, rather than being handed down from above. Nothing in a higher level can happen without a trail leading back to where it started.</p>
         <figure class="ab-figure">
           <img data-i18n-attr="alt:about.stop_3.eight_nested_levels_from_village" src="{{ url_for('static', filename='images/diagram_eight_levels.svg') }}" alt="Eight nested levels from Village to Earth, with decisions rising upward from the village." width="320" height="516" />
         </figure>
-      <details class="ab-collapse">
-        <summary data-i18n="about.stop_3.the_mechanics_in_full">The mechanics, in full</summary>
-        <div class="ab-collapse-body">
-                <section class="ab-section" id="boxes">
+      </div>
+        <section class="ab-section" id="boxes">
                   <p data-i18n="about.boxes.04_structure" class="ab-kicker">04 · Structure</p>
                   <h3 data-i18n="about.boxes.nested_containers" class="ab-h3">Nested containers</h3>
                   <p data-i18n="about.boxes.every_action_happens_inside_a" class="ab-lead">
@@ -405,9 +369,12 @@
                     judged by impact, not by money spent.
                   </p>
                 </section>
+      </section>
 
-
-                <section class="ab-section" id="account">
+      <section class="ab-ch" id="ch-4" aria-labelledby="ch-4-t">
+        <p class="ab-ch-n"><span data-i18n="about.book.chapter">Chapter</span> <span data-i18n-num="4">4</span></p>
+        <h2 id="ch-4-t" data-i18n="about.book.ch4">Your identity</h2>
+        <section class="ab-section" id="account">
                   <p data-i18n="about.account.05_identity" class="ab-kicker">05 · Identity</p>
                   <h3 data-i18n="about.account.your_quantum_account" class="ab-h3">Your Quantum Account</h3>
                   <p data-i18n="about.account.identity_is_not_a_username" class="ab-lead">
@@ -485,9 +452,34 @@
                     use voice and pictures. Participation is always voluntary.
                   </p>
                 </section>
-
-
-                <section class="ab-section" id="technology">
+        <section class="ab-section" id="q-card">
+                  <p data-i18n="about.q_card.21_scan_to_login" class="ab-kicker">21 · Scan-to-login</p>
+                  <h3 data-i18n="about.q_card.the_q_card_a_card" class="ab-h3">The Q-Card: a card that logs you in, without ever carrying your identity</h3>
+                  <p data-i18n="about.q_card.not_everyone_wants_to_type" class="ab-lead">
+                    Not everyone wants to type a 9-digit Private ID on a shared or borrowed phone. The Q-Card is a physical card,
+                    carrying a QR code, that resolves straight to a sign-in screen — the same PIN you already use, nothing extra
+                    to remember.
+                  </p>
+                  <h3 data-i18n="about.q_card.what_the_qr_code_encodes" class="ab-h3">What the QR code encodes — and what it deliberately never does</h3>
+                  <p data-i18n="about.q_card.a_qr_code_is_public">
+                    A QR code is public the moment it's printed: anyone who glances at the card, or photographs it, can read it
+                    instantly. So it never encodes the Private ID, the Account-ID, or anything else that identifies who the card
+                    belongs to — only a long, random, unguessable token. The database stores a one-way hash of that token, never
+                    the token itself, so a copy of the database alone can never reconstruct a working card. Scanning it resolves
+                    to an account; the PIN — the one thing that was always the real secret — is still required to actually sign
+                    in.
+                  </p>
+                  <h3 data-i18n="about.q_card.lost_replaced_never_forwarded" class="ab-h3">Lost, replaced, never forwarded</h3>
+                  <p data-i18n="about.q_card.a_lost_or_damaged_card">
+                    A lost or damaged card can be revoked and replaced from the admin side. The old card's token is refused
+                    outright the moment a replacement exists for it — never quietly forwarded to the new one — so a found lost
+                    card can't be used to keep signing in just because a replacement was issued.
+                  </p>
+                  <p data-i18n="about.q_card.built_so_far_the_scan" class="ab-note">Built so far: the scan-to-login backend, and the admin workflow for issuing, pricing, and
+                    revoking a card (including free issuance for the Admin's own family and the pilot village's council). The
+                    physical card itself — its printed design and batch generation — is still ahead.</p>
+                </section>
+        <section class="ab-section" id="technology">
                   <p data-i18n="about.technology.10_technology" class="ab-kicker">10 · Technology</p>
                   <h3 data-i18n="about.technology.technology_access_a_reality_layer" class="ab-h3">Technology &amp; access: a reality layer, not an app</h3>
                   <p data-i18n="about.technology.qumanity_is_a_foundational_layer" class="ab-lead">
@@ -535,235 +527,13 @@
                   <p data-i18n="about.technology.this_prototype_is_built_with" class="ab-note">This prototype is built with Flask (Python), SQLite and vanilla JavaScript — small enough to
                     run on a modest machine, as the design intends for village nodes.</p>
                 </section>
-
-
-                <section class="ab-section" id="q-card">
-                  <p data-i18n="about.q_card.21_scan_to_login" class="ab-kicker">21 · Scan-to-login</p>
-                  <h3 data-i18n="about.q_card.the_q_card_a_card" class="ab-h3">The Q-Card: a card that logs you in, without ever carrying your identity</h3>
-                  <p data-i18n="about.q_card.not_everyone_wants_to_type" class="ab-lead">
-                    Not everyone wants to type a 9-digit Private ID on a shared or borrowed phone. The Q-Card is a physical card,
-                    carrying a QR code, that resolves straight to a sign-in screen — the same PIN you already use, nothing extra
-                    to remember.
-                  </p>
-                  <h3 data-i18n="about.q_card.what_the_qr_code_encodes" class="ab-h3">What the QR code encodes — and what it deliberately never does</h3>
-                  <p data-i18n="about.q_card.a_qr_code_is_public">
-                    A QR code is public the moment it's printed: anyone who glances at the card, or photographs it, can read it
-                    instantly. So it never encodes the Private ID, the Account-ID, or anything else that identifies who the card
-                    belongs to — only a long, random, unguessable token. The database stores a one-way hash of that token, never
-                    the token itself, so a copy of the database alone can never reconstruct a working card. Scanning it resolves
-                    to an account; the PIN — the one thing that was always the real secret — is still required to actually sign
-                    in.
-                  </p>
-                  <h3 data-i18n="about.q_card.lost_replaced_never_forwarded" class="ab-h3">Lost, replaced, never forwarded</h3>
-                  <p data-i18n="about.q_card.a_lost_or_damaged_card">
-                    A lost or damaged card can be revoked and replaced from the admin side. The old card's token is refused
-                    outright the moment a replacement exists for it — never quietly forwarded to the new one — so a found lost
-                    card can't be used to keep signing in just because a replacement was issued.
-                  </p>
-                  <p data-i18n="about.q_card.built_so_far_the_scan" class="ab-note">Built so far: the scan-to-login backend, and the admin workflow for issuing, pricing, and
-                    revoking a card (including free issuance for the Admin's own family and the pilot village's council). The
-                    physical card itself — its printed design and batch generation — is still ahead.</p>
-                </section>
-
-        </div>
-      </details>
-        <p class="ab-stop-cta"><a data-i18n="about.stop_3.see_what_you_can_do" class="qm-btn qm-btn-primary" href="#stop-4">See what you can do →</a></p>
       </section>
 
-      <section class="ab-section ab-stop" id="stop-4">
-        <p data-i18n="about.stop_4.stop_4_what_you_can" class="ab-kicker">Stop 4 · What you can do today</p>
-        <h2 data-i18n="about.stop_4.what_you_can_do_today">What you can do today</h2>
-        <p data-i18n="about.stop_4.right_now_you_can_register" class="ab-lead">Right now, you can register for free in under a few minutes, post to your village's board, vote on what matters to your neighbours, file a report if something isn't working, and earn Karma and Qoins for verified service — never bought, only earned. None of this needs a smartphone expert or a long manual. Watch the two short videos below: the first shows registering end to end, the second walks through everything on your own dashboard once you're in.</p>
-        <div class="ab-video-row">
-          <div class="ab-video-card">
-            <span class="ab-ico">🎬</span>
-            <h4 data-i18n="about.stop_4.video_2_how_to_register">Video 2 — How to register</h4>
-            <p data-i18n="about.stop_1.coming_soon">Coming soon</p>
-          </div>
-          <div class="ab-video-card">
-            <span class="ab-ico">🎬</span>
-            <h4 data-i18n="about.stop_4.video_3_the_dashboard_tour">Video 3 — The dashboard tour</h4>
-            <p data-i18n="about.stop_1.coming_soon">Coming soon</p>
-          </div>
-        </div>
-      <details class="ab-collapse">
-        <summary data-i18n="about.stop_4.everything_a_member_can_do">Everything a member can do, in full</summary>
-        <div class="ab-collapse-body">
-                <section class="ab-section" id="timelines">
-                  <p data-i18n="about.timelines.06_life_in_four_layers" class="ab-kicker">06 · Life in four layers</p>
-                  <h3 data-i18n="about.timelines.the_four_timelines" class="ab-h3">The Four Timelines</h3>
-                  <p data-i18n="about.timelines.every_life_expresses_through_four" class="ab-lead">
-                    Every life expresses through four dimensions — and so must governance. Each Quantum Account holds four
-                    separate ledger partitions with clear visibility rules. Every global idea begins as a private thought.
-                  </p>
-                  <div class="ab-timelines">
-                    <article class="ab-tl ab-tl-y1">
-                      <header><span class="ab-code">Y1</span><h3 data-i18n="about.timelines.private">Private</h3><em data-i18n="about.timelines.individual_only">Individual only</em></header>
-                      <p data-i18n="about.timelines.the_inner_world_reflections_health">The inner world: reflections, health logs, life events, private notes, unshared drafts, achievements and
-                        failures. An encrypted “digital conscience archive”, held in the birth-village ledger node.</p>
-                    </article>
-                    <article class="ab-tl ab-tl-y2" id="family-tree">
-                      <header><span class="ab-code">Y2</span><h3 data-i18n="about.family_tree.personal">Personal</h3><em data-i18n="about.family_tree.family_trusted_circle">Family &amp; trusted circle</em></header>
-                      <p data-i18n="about.family_tree.the_social_sphere_family_tree">The social sphere: family tree, friends, study groups, professional collaboration. Membership needs mutual
-                        authorisation — an incubator where ideas mature before going public.</p>
-                    </article>
-                    <article class="ab-tl ab-tl-y3">
-                      <header><span class="ab-code">Y3</span><h3 data-i18n="about.timelines.public">Public</h3><em data-i18n="about.timelines.your_local_community">Your local community</em></header>
-                      <p data-i18n-html="about.timelines.the_civic_layer_a_digital">The civic layer — a digital sabha under the neem tree. It follows where you <em>live</em>: village, tehsil,
-                        district, state. Local governance, announcements, feedback, service records and elections.</p>
-                    </article>
-                    <article class="ab-tl ab-tl-y4">
-                      <header><span class="ab-code">Y4</span><h3 data-i18n="about.timelines.global">Global</h3><em data-i18n="about.timelines.planetary_audience">Planetary audience</em></header>
-                      <p data-i18n="about.timelines.knowledge_and_contribution_at_planetary">Knowledge and contribution at planetary scale — Earth → continent → country. Only ideas already validated
-                        by communities in the Public layer can rise here, always traceable to their local origin.</p>
-                    </article>
-                  </div>
-                  <h3 data-i18n="about.timelines.four_elements_in_the_four" class="ab-h3">Four elements in the four corners</h3>
-                  <p data-i18n="about.timelines.across_the_public_and_global">
-                    Across the Public and Global timelines the screen’s four corners are elemental filters. Tap one to see the
-                    people of that element in your current location.
-                  </p>
-                  <div class="ab-elements">
-                    <div class="ab-el ab-el-fire"><b data-i18n="about.timelines.fire_x1">Fire · X1</b><span data-i18n="about.timelines.aries_leo_sagittarius">Aries · Leo · Sagittarius</span><small data-i18n="about.timelines.energy_transformation">Energy &amp; transformation</small></div>
-                    <div class="ab-el ab-el-earth"><b data-i18n="about.timelines.earth_x2">Earth · X2</b><span data-i18n="about.timelines.taurus_virgo_capricorn">Taurus · Virgo · Capricorn</span><small data-i18n="about.timelines.stability_growth">Stability &amp; growth</small></div>
-                    <div class="ab-el ab-el-air"><b data-i18n="about.timelines.air_x3">Air · X3</b><span data-i18n="about.timelines.gemini_libra_aquarius">Gemini · Libra · Aquarius</span><small data-i18n="about.timelines.communication_intellect">Communication &amp; intellect</small></div>
-                    <div class="ab-el ab-el-water"><b data-i18n="about.timelines.water_x4">Water · X4</b><span data-i18n="about.timelines.cancer_scorpio_pisces">Cancer · Scorpio · Pisces</span><small data-i18n="about.timelines.emotion_community">Emotion &amp; community</small></div>
-                  </div>
-                  <h3 data-i18n="about.timelines.how_a_post_travels_consent" class="ab-h3">How a post travels: consent, then community validation</h3>
-                  <ol class="ab-steps">
-                    <li><b data-i18n="about.timelines.create">Create</b><span data-i18n="about.timelines.every_action_is_a_post">Every action is a post, recorded in the ledger. Nothing leaves a lower timeline without your explicit consent.</span></li>
-                    <li><b data-i18n="about.timelines.live_6_7_days">Live (6–7 days)</b><span data-i18n="about.timelines.neighbours_vote_1_1_one">Neighbours vote +1 / −1 — one immutable, anonymised vote each.</span></li>
-                    <li><b data-i18n="about.timelines.promote">Promote</b><span data-i18n="about.timelines.a_positive_score_lifts_the">A positive score lifts the post to the next container (village → tehsil → district → state → nation → Earth); the score resets and the wider pool votes.</span></li>
-                    <li><b data-i18n="about.timelines.filter">Filter</b><span data-i18n="about.timelines.a_negative_score_returns_it">A negative score returns it to the creator’s Private timeline; they may appeal.</span></li>
-                    <li><b data-i18n="about.timelines.freeze">Freeze</b><span data-i18n="about.timelines.at_its_highest_level_the">At its highest level the post is frozen: a permanent, archived digital monument.</span></li>
-                  </ol>
-                  <p data-i18n="about.timelines.vote_thresholds_are_designed_to">
-                    Vote thresholds are designed to eventually alert the right officials automatically — for example, +50 at
-                    village level to the Village Quantum Punch, +100 to the tehsil development officer, +200 to the district
-                    collector, so a broken hand-pump that affects a whole village becomes visible up the chain — not yet
-                    connected to any real-world office. Posts that receive positive votes also earn Qoins.
-                    The reward depends on two things: the level the post reaches, and how it ranked against other posts at that
-                    level during the same cycle. The range is 1–10 Qoins at Village level, rising to 1,500–2,000 Qoins at Earth
-                    level. Top-ranked posts earn the maximum; lower-ranked posts earn proportionally less.
-                  </p>
-                </section>
-
-
-                <section class="ab-section" id="qoins">
-                  <p data-i18n="about.qoins.07_economy" class="ab-kicker">07 · Economy</p>
-                  <h3 data-i18n="about.qoins.the_qoin_economy" class="ab-h3">The Qoin economy</h3>
-                  <p data-i18n-html="about.qoins.economies_do_not_need_better" class="ab-lead">
-                    Economies do not need better actors; they need better ledgers. Qoins are ledger-tagged units of
-                    <em>verified contribution</em> — the world’s first moral currency, where service is wealth and karma is currency.
-                  </p>
-                  <div class="ab-callout">
-                    <p data-i18n-html="about.qoins.not_a_speculative_coin_qoins"><strong>Not a speculative coin.</strong> Qoins cannot be traded on open markets, bought or sold outside the
-                      system, or lent at interest. They can only be earned, received and spent within Qumanity — and every Qoin
-                      carries its full history (its ID, denomination, type, source, issuing container and current owner).</p>
-                  </div>
-                  <h3 data-i18n="about.qoins.the_closed_ethical_loop" class="ab-h3">The closed ethical loop</h3>
-                  <ol class="ab-steps ab-steps-row">
-                    <li><b data-i18n="about.qoins.1_action">1 · Action</b><span data-i18n="about.qoins.teaching_planting_trees_elder_care">Teaching, planting trees, elder-care, restoring water, art that preserves heritage, mediation…</span></li>
-                    <li><b data-i18n="about.qoins.2_verification">2 · Verification</b><span data-i18n="about.qoins.community_witnesses_sensor_and_satellite">Community witnesses, sensor and satellite data, AI analysis of before/after — logged to the Consciousness ledger.</span></li>
-                    <li><b data-i18n="about.qoins.3_issuance">3 · Issuance</b><span data-i18n="about.qoins.an_open_source_algorithm_credits">An open-source algorithm credits Qoins by impact, effort, urgency and long-term potential.</span></li>
-                    <li><b data-i18n="about.qoins.4_utility">4 · Utility</b><span data-i18n="about.qoins.redeem_for_education_healthcare_legal">Redeem for education, healthcare, legal aid, commons, governance weight and essentials.</span></li>
-                  </ol>
-                  <p data-i18n="about.qoins.example_a_farmer_moves_a" class="ab-note">Example: a farmer moves a field to agroforestry; soil sensors and satellites confirm biomass,
-                    water retention and biodiversity over twelve months; the ledger issues Qoins — which she spends on water-management
-                    courses and veterinary care through the local kiosk.</p>
-                  <h3 data-i18n="about.qoins.four_kinds_of_money_never" class="ab-h3">Four kinds of money, never mixed</h3>
-                  <div class="ab-table-wrap">
-                    <table class="ab-table">
-                      <thead><tr><th data-i18n="about.qoins.type">Type</th><th data-i18n="about.account.meaning">Meaning</th><th data-i18n="about.qoins.where_the_value_goes">Where the value goes</th></tr></thead>
-                      <tbody>
-                        <tr><td><b data-i18n="about.qoins.commercial">Commercial</b></td><td data-i18n="about.qoins.goods_or_services_received">Goods or services received</td><td data-i18n="about.qoins.100_to_the_seller_no">100% to the seller — no hidden taxation</td></tr>
-                        <tr><td><b data-i18n="about.qoins.donation">Donation</b> <small data-i18n="about.qoins.planned_not_yet_built">(planned, not yet built)</small></td><td data-i18n="about.qoins.nothing_expected_in_return">Nothing expected in return</td><td data-i18n-html="about.qoins.50_returns_to_the_donor">50% returns to the donor as spendable <em>Ethical Qoins</em>; 50% is layered across Village, Tehsil, District, State and Nation (10% each)</td></tr>
-                        <tr><td><b data-i18n="about.qoins.contribution">Contribution</b></td><td data-i18n="about.qoins.verified_civic_work">Verified civic work</td><td data-i18n="about.qoins.newly_issued_from_governance_funds">Newly issued from governance funds</td></tr>
-                        <tr><td><b data-i18n="about.qoins.subscription">Subscription</b></td><td data-i18n="about.qoins.enhanced_features">Enhanced features</td><td data-i18n="about.qoins.100_to_the_kiosk_container">100% to the kiosk container</td></tr>
-                      </tbody>
-                    </table>
-                  </div>
-                  <p data-i18n="about.qoins.the_donation_split_above_50" class="ab-note">The donation split above (50% to the donor, 50% split across five levels) is
-                    part of the design — not yet built. No donation route exists yet in the prototype.</p>
-                  <p data-i18n="about.qoins.free_for_every_citizen_regardless">
-                    Free for every citizen, regardless of subscription: health access, standard education, employment matching, the
-                    justice interface, welfare services and a basic Qoin wallet. Economically weaker citizens may pay nothing and keep
-                    every essential right.
-                  </p>
-                  <h3 data-i18n="about.qoins.earning_through_service" class="ab-h3">Earning through service</h3>
-                  <div class="ab-grid ab-grid-3">
-                    <article class="ab-card"><h3 data-i18n="about.qoins.environmental">🌱 Environmental</h3><p data-i18n="about.qoins.tree_planting_water_conservation_soil">Tree planting, water conservation, soil regeneration.</p></article>
-                    <article class="ab-card"><h3 data-i18n="about.qoins.educational">📚 Educational</h3><p data-i18n="about.qoins.teaching_children_adult_literacy_skill">Teaching children, adult literacy, skill training.</p></article>
-                    <article class="ab-card"><h3 data-i18n="about.qoins.social_welfare">🤝 Social welfare</h3><p data-i18n="about.qoins.elder_care_disability_assistance_communi">Elder-care, disability assistance, community cleaning.</p></article>
-                    <article class="ab-card"><h3 data-i18n="about.qoins.governance">🏛️ Governance</h3><p data-i18n="about.qoins.council_attendance_voting_committee_serv">Council attendance, voting, committee service.</p></article>
-                    <article class="ab-card"><h3 data-i18n="about.qoins.agricultural">🌾 Agricultural</h3><p data-i18n="about.qoins.regenerative_farming_seed_saving_organic">Regenerative farming, seed saving, organic certification.</p></article>
-                    <article class="ab-card"><h3 data-i18n="about.qoins.cultural">🎭 Cultural</h3><p data-i18n="about.qoins.festivals_traditional_arts_heritage_pres">Festivals, traditional arts, heritage preservation.</p></article>
-                  </div>
-                  <h3 data-i18n="about.qoins.money_for_everyone_with_or" class="ab-h3">Money for everyone — with or without a smartphone</h3>
-                  <p data-i18n-html="about.qoins.q_pay_is_designed_to">
-                    <strong>Q-Pay</strong> is designed to work through direct kiosk transfer with biometric confirmation, pre-printed
-                    Q-Pay slips with a QR code, RFID wearable bands, QR scans, and even SMS from a basic phone — all producing
-                    identical, auditable ledger entries. A rickshaw driver would collect slips all day and redeem them at the village
-                    kiosk in the evening. Every citizen would be able to open a public finance dashboard for their village and see
-                    exactly what came in, what went out, and why.
-                  </p>
-                  <p data-i18n-html="about.qoins.q_pay_is_planned_not" class="ab-note">Q-Pay is planned, not yet built (see <a href="#today">Where we are today</a>) — today, a
-                    member's Qoins move only through the in-app wallet, by signing in with their Private ID or Account-ID and PIN.</p>
-                  <h3 data-i18n="about.qoins.fraud_prevention" class="ab-h3">Fraud prevention</h3>
-                  <ul class="ab-list ab-list-2">
-                    <li data-i18n="about.qoins.fake_claims_multi_layer_verification">Fake claims → multi-layer verification (witnesses + sensors + AI)</li>
-                    <li data-i18n="about.qoins.duplicate_claims_the_ledger_prevents">Duplicate claims → the ledger prevents the same action being claimed twice</li>
-                    <li data-i18n-html="about.qoins.coercive_transfers_biometric_confirmatio">Coercive transfers → biometric confirmation required (planned, as part of the Q-Pay kiosk system — see <a href="#today">Where we are today</a>)</li>
-                    <li data-i18n="about.qoins.counterfeits_every_qoin_has_a">Counterfeits → every Qoin has a unique, verifiable ID</li>
-                    <li data-i18n="about.qoins.speculation_qoins_are_non_tradable">Speculation → Qoins are non-tradable and non-lendable at interest</li>
-                    <li data-i18n="about.qoins.misclassified_donations_transaction_type">Misclassified donations → transaction type is tagged at creation</li>
-                  </ul>
-                </section>
-
-
-                <section class="ab-section" id="services">
-                  <p data-i18n="about.services.09_everyday_life" class="ab-kicker">09 · Everyday life</p>
-                  <h3 data-i18n="about.services.life_services_in_qumanity" class="ab-h3">Life &amp; services in Qumanity</h3>
-                  <p data-i18n="about.services.governance_is_only_useful_if" class="ab-lead">
-                    Governance is only useful if it touches daily life. The manuscripts describe an integrated set of services, all
-                    sitting on the same nested ledger so that nothing has to be re-verified and nothing can quietly vanish.
-                  </p>
-                  <p data-i18n-html="about.services.planned_not_yet_built_every" class="ab-note ab-note-planned">
-                    <strong>Planned, not yet built.</strong> Every card below describes a future module from the
-                    manuscripts — none of them exists in the prototype today. What you can use right now is
-                    identity, location, timelines, the Qoin wallet and the pilot election (see
-                    <a href="#today">Where we are today</a>).
-                  </p>
-                  <div class="ab-grid ab-grid-3 ab-services">
-                    <article class="ab-card"><span data-i18n="about.account.planned" class="ab-planned-badge">Planned</span><span class="ab-ico">🗣️</span><h3 data-i18n="about.services.public_policy_forum">Public Policy Forum</h3><p data-i18n="about.services.a_nested_forum_network_where">A nested forum network where ideas become policy: a policy lifecycle dashboard and a national legislative console show every proposal’s journey — from noise to collective wisdom.</p></article>
-                    <article class="ab-card"><span data-i18n="about.account.planned" class="ab-planned-badge">Planned</span><span class="ab-ico">⚖️</span><h3 data-i18n="about.services.quantum_justice">Quantum Justice</h3><p data-i18n="about.services.a_justice_chain_from_village">A justice chain from village to nation with a full case lifecycle, sensor-triggered environmental enforcement, animal-welfare protection, a fairness and precedent engine, restorative outcomes and clear appeal paths.</p></article>
-                    <article class="ab-card"><span data-i18n="about.account.planned" class="ab-planned-badge">Planned</span><span class="ab-ico">🎓</span><h3 data-i18n="about.services.education_knowledge">Education &amp; Knowledge</h3><p data-i18n="about.services.a_digital_gurukul_network_with">A Digital Gurukul network with learning that follows a child through migration, adult skill certification and a Traditional Knowledge Registry that protects ancestral wisdom.</p></article>
-                    <article class="ab-card"><span data-i18n="about.account.planned" class="ab-planned-badge">Planned</span><span class="ab-ico">🩺</span><h3 data-i18n="about.services.health_wellbeing">Health &amp; Wellbeing</h3><p data-i18n="about.services.an_integrated_health_ecosystem_for">An integrated health ecosystem for people, animals (structured gaushala governance) and the environment, with emergency and disaster coordination.</p></article>
-                    <article class="ab-card"><span data-i18n="about.account.planned" class="ab-planned-badge">Planned</span><span class="ab-ico">🔍</span><h3 data-i18n="about.services.transparency_anti_corruption">Transparency &amp; Anti-corruption</h3><p data-i18n="about.services.direct_producer_to_consumer_trade">Direct producer-to-consumer trade, a startup generator, job matching through smart contracts that end wage theft, village fund dashboards, a citizen audit portal and whistle-blower protection.</p></article>
-                    <article class="ab-card"><span data-i18n="about.account.planned" class="ab-planned-badge">Planned</span><span class="ab-ico">🎭</span><h3 data-i18n="about.services.cultural_exchange">Cultural Exchange</h3><p data-i18n="about.services.culture_woven_into_the_ledger">Culture woven into the ledger: songs, crafts, festivals and dialects are permanent, rewarded contributions to a living archive of memory.</p></article>
-                    <article class="ab-card"><span data-i18n="about.account.planned" class="ab-planned-badge">Planned</span><span class="ab-ico">🌾</span><h3 data-i18n="about.services.sovereign_agriculture">Sovereign Agriculture</h3><p data-i18n="about.services.an_integrated_agricultural_framework_wit">An integrated agricultural framework with a farmer dashboard — full price for farmers, traceable produce for buyers, food sovereignty for villages.</p></article>
-                    <article class="ab-card"><span data-i18n="about.account.planned" class="ab-planned-badge">Planned</span><span class="ab-ico">🌍</span><h3 data-i18n="about.services.earth_balance_protocol">Earth Balance Protocol</h3><p data-i18n="about.services.an_environmental_ledger_and_climate">An environmental ledger and climate-intelligence layer that gives rivers, forests and soil a visible, accountable presence in every decision.</p></article>
-                    <article class="ab-card"><span data-i18n="about.account.planned" class="ab-planned-badge">Planned</span><span class="ab-ico">🚌</span><h3 data-i18n="about.services.integrated_mobility_grid">Integrated Mobility Grid</h3><p data-i18n="about.services.village_transport_governed_transparently">Village transport governed transparently — from shared rides to ride-contract logic and district infrastructure planning.</p></article>
-                    <article class="ab-card"><span data-i18n="about.account.planned" class="ab-planned-badge">Planned</span><span class="ab-ico">🛡️</span><h3 data-i18n="about.services.resilience_protection">Resilience &amp; Protection</h3><p data-i18n="about.services.a_multi_source_signal_system">A multi-source signal system and layered response hierarchy for emergencies, transparent relief funds and a predictive-peace approach.</p></article>
-                    <article class="ab-card"><span data-i18n="about.account.planned" class="ab-planned-badge">Planned</span><span class="ab-ico">👧</span><h3 data-i18n="about.services.nurture_equity">Nurture &amp; Equity</h3><p data-i18n="about.services.women_s_and_children_s">Women’s and children’s empowerment: representation in governance, an integrated safety network, child-development architecture and economic autonomy.</p></article>
-                    <article class="ab-card"><span data-i18n="about.account.planned" class="ab-planned-badge">Planned</span><span class="ab-ico">📰</span><h3 data-i18n="about.services.media_truth_network">Media &amp; Truth Network</h3><p data-i18n="about.services.media_as_a_public_service">Media as a public service: a global truth network where claims carry provenance, and clarity — not virality — is rewarded.</p></article>
-                    <article class="ab-card"><span data-i18n="about.account.planned" class="ab-planned-badge">Planned</span><span class="ab-ico">📜</span><h3 data-i18n="about.services.living_legal_architecture">Living Legal Architecture</h3><p data-i18n="about.services.from_written_law_to_living">From written law to living code: smart-law protocols, mediation, living charters and a constitutional-evolution mechanism.</p></article>
-                    <article class="ab-card"><span data-i18n="about.account.planned" class="ab-planned-badge">Planned</span><span class="ab-ico">🌐</span><h3 data-i18n="about.services.global_identity_forum">Global Identity &amp; Forum</h3><p data-i18n="about.services.sovereign_digital_identity_international">Sovereign digital identity, international bridges, a Quantum Council of Nations and a Global Quantum Forum for cross-border coordination.</p></article>
-                    <article class="ab-card"><span data-i18n="about.account.planned" class="ab-planned-badge">Planned</span><span class="ab-ico">🧭</span><h3 data-i18n="about.services.ethical_intelligence">Ethical Intelligence</h3><p data-i18n="about.services.a_three_tier_ethical_safeguard">A three-tier ethical safeguard, AI custodianship and public ethical metrics — an “ethical immune system” for the whole architecture.</p></article>
-                  </div>
-                  <p data-i18n-html="about.services.these_modules_are_described_in" class="ab-note">These modules are described in full in the manuscripts (see <a href="#books">The manuscripts</a>);
-                    the prototype you can use today implements the identity, location, timelines, wallet and election foundations
-                    (see <a href="#today">Where we are today</a>).</p>
-                </section>
-
-        </div>
-      </details>
-        <p class="ab-stop-cta"><a data-i18n="about.stop_4.see_what_a_village_can" class="qm-btn qm-btn-primary" href="#stop-5">See what a village can do →</a></p>
-      </section>
-
-      <section class="ab-section ab-stop" id="stop-5">
-        <p data-i18n="about.stop_5.stop_5_what_a_village" class="ab-kicker">Stop 5 · What a village can do</p>
-        <h2 data-i18n="about.stop_5.one_village_today">One village, today</h2>
+      <section class="ab-ch" id="ch-5" aria-labelledby="ch-5-t">
+        <p class="ab-ch-n"><span data-i18n="about.book.chapter">Chapter</span> <span data-i18n-num="5">5</span></p>
+        <h2 id="ch-5-t" data-i18n="about.book.ch5">How we govern</h2>
+        <div class="ab-stop-intro" id="stop-5">
+        <h3 data-i18n="about.stop_5.one_village_today" class="ab-h3 ab-stop-title">One village, today</h3>
         <p data-i18n="about.stop_5.one_village_is_already_doing" class="ab-lead">One village is already doing all of this today — Rohini Sector 24, in Delhi. Every month, residents elect one man and one woman by zodiac sign, with no money involved. Reports filed to the council get a 10-day deadline to answer, and every step is timestamped so nothing gets lost in silence. It's small, deliberately — a real test of whether the whole idea actually holds up before it goes anywhere else.</p>
         <div class="ab-video-row">
           <div class="ab-video-card">
@@ -772,13 +542,8 @@
             <p data-i18n="about.stop_1.coming_soon">Coming soon</p>
           </div>
         </div>
-      <details class="ab-collapse">
-        <summary data-i18n="about.stop_5.the_governance_model_in_full">The governance model, in full</summary>
-        <div class="ab-collapse-body">
-          <figure class="ab-figure">
-            <img data-i18n-attr="alt:about.stop_5.a_report_filed_at_the" src="{{ url_for('static', filename='images/diagram_citizen_report_flow.svg') }}" alt="A report filed at the village, a ten-day council deadline, escalation upward if the deadline passes, and a permanent audit trail." width="320" height="470" />
-          </figure>
-                <section class="ab-section" id="punch">
+      </div>
+        <section class="ab-section" id="punch">
                   <p data-i18n="about.punch.08_governance" class="ab-kicker">08 · Governance</p>
                   <h3 data-i18n="about.punch.quantum_punch_recursive_rotating_democra" class="ab-h3">Quantum Punch: recursive, rotating democracy</h3>
                   <p data-i18n-html="about.punch.static_representation_gives_a_few" class="ab-lead">
@@ -848,9 +613,7 @@
                       wisdom of Virgo, the empathy of Cancer and the vision of Aquarius each find a rightful seat.</p>
                   </div>
                 </section>
-
-
-                <section class="ab-section" id="q-punch">
+        <section class="ab-section" id="q-punch">
                   <p data-i18n="about.q_punch.20_governance_as_built" class="ab-kicker">20 · Governance, as built</p>
                   <h3 data-i18n="about.q_punch.quantum_punch_today_the_cascading" class="ab-h3">Quantum Punch today: the cascading council, Tehsil to Earth</h3>
                   <p data-i18n="about.q_punch.the_recursive_levels_table_above" class="ab-lead">
@@ -905,9 +668,247 @@
                     piece of work — today this records the result and makes it visible, which is the first and necessary step,
                     not the whole of it.</p>
                 </section>
+        <section class="ab-section" id="safeguards">
+                  <p data-i18n="about.safeguards.11_trust" class="ab-kicker">11 · Trust</p>
+                  <h3 data-i18n="about.safeguards.ethics_safeguards_built_into_the" class="ab-h3">Ethics &amp; safeguards, built into the architecture</h3>
+                  <p data-i18n="about.safeguards.a_system_that_records_civic" class="ab-lead">
+                    A system that records civic life must protect the people in it. Qumanity’s answer is to embed the solutions to
+                    the strongest critiques in the design itself.
+                  </p>
+                  <div class="ab-table-wrap">
+                    <table class="ab-table ab-table-wide">
+                      <thead><tr><th data-i18n="about.safeguards.concern">Concern</th><th data-i18n="about.safeguards.how_the_architecture_answers_it">How the architecture answers it</th></tr></thead>
+                      <tbody>
+                        <tr><td><b data-i18n="about.safeguards.ai_tyranny_central_control">AI tyranny &amp; central control</b></td><td data-i18n="about.safeguards.the_ai_core_is_an">The AI core is an advisory nervous system, not an executive brain. Algorithms are open-source and publicly auditable; binding decisions stay with human-majority councils.</td></tr>
+                        <tr><td><b data-i18n="about.safeguards.privacy_surveillance">Privacy &amp; surveillance</b></td><td data-i18n="about.safeguards.sovereign_dual_key_identity_individuals">Sovereign dual-key identity. Individuals own their data outright; nothing private is accessible without explicit, revocable consent. Transparency applies to public, collective actions — not private lives. Public posts show only village-level location.</td></tr>
+                        <tr><td><b data-i18n="about.safeguards.cultural_homogenization">Cultural homogenization</b></td><td data-i18n="about.safeguards.a_coordination_protocol_not_a">A coordination protocol, not a cultural template. What counts as a “value-creating action” is configured locally; villages keep their languages, customs and rituals.</td></tr>
+                        <tr><td><b data-i18n="about.safeguards.technological_fragility">Technological fragility</b></td><td data-i18n="about.safeguards.kiosks_are_solar_powered_and">Kiosks are solar-powered and offline-capable, needing no smartphone, constant internet or digital literacy — strengthening self-reliance rather than creating new dependency.</td></tr>
+                        <tr><td><b data-i18n="about.safeguards.coercion_disruption">Coercion &amp; disruption</b></td><td data-i18n="about.safeguards.adoption_is_strictly_voluntary_and">Adoption is strictly voluntary and incremental, with a long period of coexistence alongside legacy systems. Trust is earned through performance, not decree.</td></tr>
+                        <tr><td><b data-i18n="about.safeguards.power_concentration">Power concentration</b></td><td data-i18n="about.safeguards.decentralised_storage_distributed_trust">Decentralised storage, distributed trust across many nodes, consensus for change, monthly rotation, and recall.</td></tr>
+                        <tr><td><b data-i18n="about.safeguards.inclusion">Inclusion</b></td><td data-i18n="about.safeguards.guardian_supervised_child_accounts_elder">Guardian-supervised child accounts, elder modes, voice and pictorial navigation, accessible kiosk design; essentials remain free.</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <blockquote data-i18n-html="about.safeguards.qumanity_is_designed_to_illuminate" class="ab-quote">
+                    Qumanity is designed to <em>illuminate</em> human choice, not to dictate it. Its legitimacy comes from its
+                    usefulness as a tool for sovereignty — not from its power as an instrument of control.
+                  </blockquote>
+                </section>
+      </section>
 
+      <section class="ab-ch" id="ch-6" aria-labelledby="ch-6-t">
+        <p class="ab-ch-n"><span data-i18n="about.book.chapter">Chapter</span> <span data-i18n-num="6">6</span></p>
+        <h2 id="ch-6-t" data-i18n="about.book.ch6">Qoins and Karma</h2>
+        <div class="ab-stop-intro" id="stop-4">
+        <h3 data-i18n="about.stop_4.what_you_can_do_today" class="ab-h3 ab-stop-title">What you can do today</h3>
+        <p data-i18n="about.stop_4.right_now_you_can_register" class="ab-lead">Right now, you can register for free in under a few minutes, post to your village's board, vote on what matters to your neighbours, file a report if something isn't working, and earn Karma and Qoins for verified service — never bought, only earned. None of this needs a smartphone expert or a long manual. Watch the two short videos below: the first shows registering end to end, the second walks through everything on your own dashboard once you're in.</p>
+        <div class="ab-video-row">
+          <div class="ab-video-card">
+            <span class="ab-ico">🎬</span>
+            <h4 data-i18n="about.stop_4.video_2_how_to_register">Video 2 — How to register</h4>
+            <p data-i18n="about.stop_1.coming_soon">Coming soon</p>
+          </div>
+          <div class="ab-video-card">
+            <span class="ab-ico">🎬</span>
+            <h4 data-i18n="about.stop_4.video_3_the_dashboard_tour">Video 3 — The dashboard tour</h4>
+            <p data-i18n="about.stop_1.coming_soon">Coming soon</p>
+          </div>
+        </div>
+      </div>
+        <section class="ab-section" id="timelines">
+                  <p data-i18n="about.timelines.06_life_in_four_layers" class="ab-kicker">06 · Life in four layers</p>
+                  <h3 data-i18n="about.timelines.the_four_timelines" class="ab-h3">The Four Timelines</h3>
+                  <p data-i18n="about.timelines.every_life_expresses_through_four" class="ab-lead">
+                    Every life expresses through four dimensions — and so must governance. Each Quantum Account holds four
+                    separate ledger partitions with clear visibility rules. Every global idea begins as a private thought.
+                  </p>
+                  <div class="ab-timelines">
+                    <article class="ab-tl ab-tl-y1">
+                      <header><span class="ab-code">Y1</span><h3 data-i18n="about.timelines.private">Private</h3><em data-i18n="about.timelines.individual_only">Individual only</em></header>
+                      <p data-i18n="about.timelines.the_inner_world_reflections_health">The inner world: reflections, health logs, life events, private notes, unshared drafts, achievements and
+                        failures. An encrypted “digital conscience archive”, held in the birth-village ledger node.</p>
+                    </article>
+                    <article class="ab-tl ab-tl-y2" id="family-tree">
+                      <header><span class="ab-code">Y2</span><h3 data-i18n="about.family_tree.personal">Personal</h3><em data-i18n="about.family_tree.family_trusted_circle">Family &amp; trusted circle</em></header>
+                      <p data-i18n="about.family_tree.the_social_sphere_family_tree">The social sphere: family tree, friends, study groups, professional collaboration. Membership needs mutual
+                        authorisation — an incubator where ideas mature before going public.</p>
+                    </article>
+                    <article class="ab-tl ab-tl-y3">
+                      <header><span class="ab-code">Y3</span><h3 data-i18n="about.timelines.public">Public</h3><em data-i18n="about.timelines.your_local_community">Your local community</em></header>
+                      <p data-i18n-html="about.timelines.the_civic_layer_a_digital">The civic layer — a digital sabha under the neem tree. It follows where you <em>live</em>: village, tehsil,
+                        district, state. Local governance, announcements, feedback, service records and elections.</p>
+                    </article>
+                    <article class="ab-tl ab-tl-y4">
+                      <header><span class="ab-code">Y4</span><h3 data-i18n="about.timelines.global">Global</h3><em data-i18n="about.timelines.planetary_audience">Planetary audience</em></header>
+                      <p data-i18n="about.timelines.knowledge_and_contribution_at_planetary">Knowledge and contribution at planetary scale — Earth → continent → country. Only ideas already validated
+                        by communities in the Public layer can rise here, always traceable to their local origin.</p>
+                    </article>
+                  </div>
+                  <h3 data-i18n="about.timelines.four_elements_in_the_four" class="ab-h3">Four elements in the four corners</h3>
+                  <p data-i18n="about.timelines.across_the_public_and_global">
+                    Across the Public and Global timelines the screen’s four corners are elemental filters. Tap one to see the
+                    people of that element in your current location.
+                  </p>
+                  <div class="ab-elements">
+                    <div class="ab-el ab-el-fire"><b data-i18n="about.timelines.fire_x1">Fire · X1</b><span data-i18n="about.timelines.aries_leo_sagittarius">Aries · Leo · Sagittarius</span><small data-i18n="about.timelines.energy_transformation">Energy &amp; transformation</small></div>
+                    <div class="ab-el ab-el-earth"><b data-i18n="about.timelines.earth_x2">Earth · X2</b><span data-i18n="about.timelines.taurus_virgo_capricorn">Taurus · Virgo · Capricorn</span><small data-i18n="about.timelines.stability_growth">Stability &amp; growth</small></div>
+                    <div class="ab-el ab-el-air"><b data-i18n="about.timelines.air_x3">Air · X3</b><span data-i18n="about.timelines.gemini_libra_aquarius">Gemini · Libra · Aquarius</span><small data-i18n="about.timelines.communication_intellect">Communication &amp; intellect</small></div>
+                    <div class="ab-el ab-el-water"><b data-i18n="about.timelines.water_x4">Water · X4</b><span data-i18n="about.timelines.cancer_scorpio_pisces">Cancer · Scorpio · Pisces</span><small data-i18n="about.timelines.emotion_community">Emotion &amp; community</small></div>
+                  </div>
+                  <h3 data-i18n="about.timelines.how_a_post_travels_consent" class="ab-h3">How a post travels: consent, then community validation</h3>
+                  <ol class="ab-steps">
+                    <li><b data-i18n="about.timelines.create">Create</b><span data-i18n="about.timelines.every_action_is_a_post">Every action is a post, recorded in the ledger. Nothing leaves a lower timeline without your explicit consent.</span></li>
+                    <li><b data-i18n="about.timelines.live_6_7_days">Live (6–7 days)</b><span data-i18n="about.timelines.neighbours_vote_1_1_one">Neighbours vote +1 / −1 — one immutable, anonymised vote each.</span></li>
+                    <li><b data-i18n="about.timelines.promote">Promote</b><span data-i18n="about.timelines.a_positive_score_lifts_the">A positive score lifts the post to the next container (village → tehsil → district → state → nation → Earth); the score resets and the wider pool votes.</span></li>
+                    <li><b data-i18n="about.timelines.filter">Filter</b><span data-i18n="about.timelines.a_negative_score_returns_it">A negative score returns it to the creator’s Private timeline; they may appeal.</span></li>
+                    <li><b data-i18n="about.timelines.freeze">Freeze</b><span data-i18n="about.timelines.at_its_highest_level_the">At its highest level the post is frozen: a permanent, archived digital monument.</span></li>
+                  </ol>
+                  <p data-i18n="about.timelines.vote_thresholds_are_designed_to">
+                    Vote thresholds are designed to eventually alert the right officials automatically — for example, +50 at
+                    village level to the Village Quantum Punch, +100 to the tehsil development officer, +200 to the district
+                    collector, so a broken hand-pump that affects a whole village becomes visible up the chain — not yet
+                    connected to any real-world office. Posts that receive positive votes also earn Qoins.
+                    The reward depends on two things: the level the post reaches, and how it ranked against other posts at that
+                    level during the same cycle. The range is 1–10 Qoins at Village level, rising to 1,500–2,000 Qoins at Earth
+                    level. Top-ranked posts earn the maximum; lower-ranked posts earn proportionally less.
+                  </p>
+                </section>
+        <section class="ab-section" id="qoins">
+                  <p data-i18n="about.qoins.07_economy" class="ab-kicker">07 · Economy</p>
+                  <h3 data-i18n="about.qoins.the_qoin_economy" class="ab-h3">The Qoin economy</h3>
+                  <p data-i18n-html="about.qoins.economies_do_not_need_better" class="ab-lead">
+                    Economies do not need better actors; they need better ledgers. Qoins are ledger-tagged units of
+                    <em>verified contribution</em> — the world’s first moral currency, where service is wealth and karma is currency.
+                  </p>
+                  <div class="ab-callout">
+                    <p data-i18n-html="about.qoins.not_a_speculative_coin_qoins"><strong>Not a speculative coin.</strong> Qoins cannot be traded on open markets, bought or sold outside the
+                      system, or lent at interest. They can only be earned, received and spent within Qumanity — and every Qoin
+                      carries its full history (its ID, denomination, type, source, issuing container and current owner).</p>
+                  </div>
+                  <h3 data-i18n="about.qoins.the_closed_ethical_loop" class="ab-h3">The closed ethical loop</h3>
+                  <ol class="ab-steps ab-steps-row">
+                    <li><b data-i18n="about.qoins.1_action">1 · Action</b><span data-i18n="about.qoins.teaching_planting_trees_elder_care">Teaching, planting trees, elder-care, restoring water, art that preserves heritage, mediation…</span></li>
+                    <li><b data-i18n="about.qoins.2_verification">2 · Verification</b><span data-i18n="about.qoins.community_witnesses_sensor_and_satellite">Community witnesses, sensor and satellite data, AI analysis of before/after — logged to the Consciousness ledger.</span></li>
+                    <li><b data-i18n="about.qoins.3_issuance">3 · Issuance</b><span data-i18n="about.qoins.an_open_source_algorithm_credits">An open-source algorithm credits Qoins by impact, effort, urgency and long-term potential.</span></li>
+                    <li><b data-i18n="about.qoins.4_utility">4 · Utility</b><span data-i18n="about.qoins.redeem_for_education_healthcare_legal">Redeem for education, healthcare, legal aid, commons, governance weight and essentials.</span></li>
+                  </ol>
+                  <p data-i18n="about.qoins.example_a_farmer_moves_a" class="ab-note">Example: a farmer moves a field to agroforestry; soil sensors and satellites confirm biomass,
+                    water retention and biodiversity over twelve months; the ledger issues Qoins — which she spends on water-management
+                    courses and veterinary care through the local kiosk.</p>
+                  <h3 data-i18n="about.qoins.four_kinds_of_money_never" class="ab-h3">Four kinds of money, never mixed</h3>
+                  <div class="ab-table-wrap">
+                    <table class="ab-table">
+                      <thead><tr><th data-i18n="about.qoins.type">Type</th><th data-i18n="about.account.meaning">Meaning</th><th data-i18n="about.qoins.where_the_value_goes">Where the value goes</th></tr></thead>
+                      <tbody>
+                        <tr><td><b data-i18n="about.qoins.commercial">Commercial</b></td><td data-i18n="about.qoins.goods_or_services_received">Goods or services received</td><td data-i18n="about.qoins.100_to_the_seller_no">100% to the seller — no hidden taxation</td></tr>
+                        <tr><td><b data-i18n="about.qoins.donation">Donation</b> <small data-i18n="about.qoins.planned_not_yet_built">(planned, not yet built)</small></td><td data-i18n="about.qoins.nothing_expected_in_return">Nothing expected in return</td><td data-i18n-html="about.qoins.50_returns_to_the_donor">50% returns to the donor as spendable <em>Ethical Qoins</em>; 50% is layered across Village, Tehsil, District, State and Nation (10% each)</td></tr>
+                        <tr><td><b data-i18n="about.qoins.contribution">Contribution</b></td><td data-i18n="about.qoins.verified_civic_work">Verified civic work</td><td data-i18n="about.qoins.newly_issued_from_governance_funds">Newly issued from governance funds</td></tr>
+                        <tr><td><b data-i18n="about.qoins.subscription">Subscription</b></td><td data-i18n="about.qoins.enhanced_features">Enhanced features</td><td data-i18n="about.qoins.100_to_the_kiosk_container">100% to the kiosk container</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <p data-i18n="about.qoins.the_donation_split_above_50" class="ab-note">The donation split above (50% to the donor, 50% split across five levels) is
+                    part of the design — not yet built. No donation route exists yet in the prototype.</p>
+                  <p data-i18n="about.qoins.free_for_every_citizen_regardless">
+                    Free for every citizen, regardless of subscription: health access, standard education, employment matching, the
+                    justice interface, welfare services and a basic Qoin wallet. Economically weaker citizens may pay nothing and keep
+                    every essential right.
+                  </p>
+                  <h3 data-i18n="about.qoins.earning_through_service" class="ab-h3">Earning through service</h3>
+                  <div class="ab-grid ab-grid-3">
+                    <article class="ab-card"><h3 data-i18n="about.qoins.environmental">🌱 Environmental</h3><p data-i18n="about.qoins.tree_planting_water_conservation_soil">Tree planting, water conservation, soil regeneration.</p></article>
+                    <article class="ab-card"><h3 data-i18n="about.qoins.educational">📚 Educational</h3><p data-i18n="about.qoins.teaching_children_adult_literacy_skill">Teaching children, adult literacy, skill training.</p></article>
+                    <article class="ab-card"><h3 data-i18n="about.qoins.social_welfare">🤝 Social welfare</h3><p data-i18n="about.qoins.elder_care_disability_assistance_communi">Elder-care, disability assistance, community cleaning.</p></article>
+                    <article class="ab-card"><h3 data-i18n="about.qoins.governance">🏛️ Governance</h3><p data-i18n="about.qoins.council_attendance_voting_committee_serv">Council attendance, voting, committee service.</p></article>
+                    <article class="ab-card"><h3 data-i18n="about.qoins.agricultural">🌾 Agricultural</h3><p data-i18n="about.qoins.regenerative_farming_seed_saving_organic">Regenerative farming, seed saving, organic certification.</p></article>
+                    <article class="ab-card"><h3 data-i18n="about.qoins.cultural">🎭 Cultural</h3><p data-i18n="about.qoins.festivals_traditional_arts_heritage_pres">Festivals, traditional arts, heritage preservation.</p></article>
+                  </div>
+                  <h3 data-i18n="about.qoins.money_for_everyone_with_or" class="ab-h3">Money for everyone — with or without a smartphone</h3>
+                  <p data-i18n-html="about.qoins.q_pay_is_designed_to">
+                    <strong>Q-Pay</strong> is designed to work through direct kiosk transfer with biometric confirmation, pre-printed
+                    Q-Pay slips with a QR code, RFID wearable bands, QR scans, and even SMS from a basic phone — all producing
+                    identical, auditable ledger entries. A rickshaw driver would collect slips all day and redeem them at the village
+                    kiosk in the evening. Every citizen would be able to open a public finance dashboard for their village and see
+                    exactly what came in, what went out, and why.
+                  </p>
+                  <p data-i18n-html="about.qoins.q_pay_is_planned_not" class="ab-note">Q-Pay is planned, not yet built (see <a href="#today">Where we are today</a>) — today, a
+                    member's Qoins move only through the in-app wallet, by signing in with their Private ID or Account-ID and PIN.</p>
+                  <h3 data-i18n="about.qoins.fraud_prevention" class="ab-h3">Fraud prevention</h3>
+                  <ul class="ab-list ab-list-2">
+                    <li data-i18n="about.qoins.fake_claims_multi_layer_verification">Fake claims → multi-layer verification (witnesses + sensors + AI)</li>
+                    <li data-i18n="about.qoins.duplicate_claims_the_ledger_prevents">Duplicate claims → the ledger prevents the same action being claimed twice</li>
+                    <li data-i18n-html="about.qoins.coercive_transfers_biometric_confirmatio">Coercive transfers → biometric confirmation required (planned, as part of the Q-Pay kiosk system — see <a href="#today">Where we are today</a>)</li>
+                    <li data-i18n="about.qoins.counterfeits_every_qoin_has_a">Counterfeits → every Qoin has a unique, verifiable ID</li>
+                    <li data-i18n="about.qoins.speculation_qoins_are_non_tradable">Speculation → Qoins are non-tradable and non-lendable at interest</li>
+                    <li data-i18n="about.qoins.misclassified_donations_transaction_type">Misclassified donations → transaction type is tagged at creation</li>
+                  </ul>
+                </section>
+        <section class="ab-section" id="services">
+                  <p data-i18n="about.services.09_everyday_life" class="ab-kicker">09 · Everyday life</p>
+                  <h3 data-i18n="about.services.life_services_in_qumanity" class="ab-h3">Life &amp; services in Qumanity</h3>
+                  <p data-i18n="about.services.governance_is_only_useful_if" class="ab-lead">
+                    Governance is only useful if it touches daily life. The manuscripts describe an integrated set of services, all
+                    sitting on the same nested ledger so that nothing has to be re-verified and nothing can quietly vanish.
+                  </p>
+                  <p data-i18n-html="about.services.planned_not_yet_built_every" class="ab-note ab-note-planned">
+                    <strong>Planned, not yet built.</strong> Every card below describes a future module from the
+                    manuscripts — none of them exists in the prototype today. What you can use right now is
+                    identity, location, timelines, the Qoin wallet and the pilot election (see
+                    <a href="#today">Where we are today</a>).
+                  </p>
+                  <div class="ab-grid ab-grid-3 ab-services">
+                    <article class="ab-card"><span data-i18n="about.account.planned" class="ab-planned-badge">Planned</span><span class="ab-ico">🗣️</span><h3 data-i18n="about.services.public_policy_forum">Public Policy Forum</h3><p data-i18n="about.services.a_nested_forum_network_where">A nested forum network where ideas become policy: a policy lifecycle dashboard and a national legislative console show every proposal’s journey — from noise to collective wisdom.</p></article>
+                    <article class="ab-card"><span data-i18n="about.account.planned" class="ab-planned-badge">Planned</span><span class="ab-ico">⚖️</span><h3 data-i18n="about.services.quantum_justice">Quantum Justice</h3><p data-i18n="about.services.a_justice_chain_from_village">A justice chain from village to nation with a full case lifecycle, sensor-triggered environmental enforcement, animal-welfare protection, a fairness and precedent engine, restorative outcomes and clear appeal paths.</p></article>
+                    <article class="ab-card"><span data-i18n="about.account.planned" class="ab-planned-badge">Planned</span><span class="ab-ico">🎓</span><h3 data-i18n="about.services.education_knowledge">Education &amp; Knowledge</h3><p data-i18n="about.services.a_digital_gurukul_network_with">A Digital Gurukul network with learning that follows a child through migration, adult skill certification and a Traditional Knowledge Registry that protects ancestral wisdom.</p></article>
+                    <article class="ab-card"><span data-i18n="about.account.planned" class="ab-planned-badge">Planned</span><span class="ab-ico">🩺</span><h3 data-i18n="about.services.health_wellbeing">Health &amp; Wellbeing</h3><p data-i18n="about.services.an_integrated_health_ecosystem_for">An integrated health ecosystem for people, animals (structured gaushala governance) and the environment, with emergency and disaster coordination.</p></article>
+                    <article class="ab-card"><span data-i18n="about.account.planned" class="ab-planned-badge">Planned</span><span class="ab-ico">🔍</span><h3 data-i18n="about.services.transparency_anti_corruption">Transparency &amp; Anti-corruption</h3><p data-i18n="about.services.direct_producer_to_consumer_trade">Direct producer-to-consumer trade, a startup generator, job matching through smart contracts that end wage theft, village fund dashboards, a citizen audit portal and whistle-blower protection.</p></article>
+                    <article class="ab-card"><span data-i18n="about.account.planned" class="ab-planned-badge">Planned</span><span class="ab-ico">🎭</span><h3 data-i18n="about.services.cultural_exchange">Cultural Exchange</h3><p data-i18n="about.services.culture_woven_into_the_ledger">Culture woven into the ledger: songs, crafts, festivals and dialects are permanent, rewarded contributions to a living archive of memory.</p></article>
+                    <article class="ab-card"><span data-i18n="about.account.planned" class="ab-planned-badge">Planned</span><span class="ab-ico">🌾</span><h3 data-i18n="about.services.sovereign_agriculture">Sovereign Agriculture</h3><p data-i18n="about.services.an_integrated_agricultural_framework_wit">An integrated agricultural framework with a farmer dashboard — full price for farmers, traceable produce for buyers, food sovereignty for villages.</p></article>
+                    <article class="ab-card"><span data-i18n="about.account.planned" class="ab-planned-badge">Planned</span><span class="ab-ico">🌍</span><h3 data-i18n="about.services.earth_balance_protocol">Earth Balance Protocol</h3><p data-i18n="about.services.an_environmental_ledger_and_climate">An environmental ledger and climate-intelligence layer that gives rivers, forests and soil a visible, accountable presence in every decision.</p></article>
+                    <article class="ab-card"><span data-i18n="about.account.planned" class="ab-planned-badge">Planned</span><span class="ab-ico">🚌</span><h3 data-i18n="about.services.integrated_mobility_grid">Integrated Mobility Grid</h3><p data-i18n="about.services.village_transport_governed_transparently">Village transport governed transparently — from shared rides to ride-contract logic and district infrastructure planning.</p></article>
+                    <article class="ab-card"><span data-i18n="about.account.planned" class="ab-planned-badge">Planned</span><span class="ab-ico">🛡️</span><h3 data-i18n="about.services.resilience_protection">Resilience &amp; Protection</h3><p data-i18n="about.services.a_multi_source_signal_system">A multi-source signal system and layered response hierarchy for emergencies, transparent relief funds and a predictive-peace approach.</p></article>
+                    <article class="ab-card"><span data-i18n="about.account.planned" class="ab-planned-badge">Planned</span><span class="ab-ico">👧</span><h3 data-i18n="about.services.nurture_equity">Nurture &amp; Equity</h3><p data-i18n="about.services.women_s_and_children_s">Women’s and children’s empowerment: representation in governance, an integrated safety network, child-development architecture and economic autonomy.</p></article>
+                    <article class="ab-card"><span data-i18n="about.account.planned" class="ab-planned-badge">Planned</span><span class="ab-ico">📰</span><h3 data-i18n="about.services.media_truth_network">Media &amp; Truth Network</h3><p data-i18n="about.services.media_as_a_public_service">Media as a public service: a global truth network where claims carry provenance, and clarity — not virality — is rewarded.</p></article>
+                    <article class="ab-card"><span data-i18n="about.account.planned" class="ab-planned-badge">Planned</span><span class="ab-ico">📜</span><h3 data-i18n="about.services.living_legal_architecture">Living Legal Architecture</h3><p data-i18n="about.services.from_written_law_to_living">From written law to living code: smart-law protocols, mediation, living charters and a constitutional-evolution mechanism.</p></article>
+                    <article class="ab-card"><span data-i18n="about.account.planned" class="ab-planned-badge">Planned</span><span class="ab-ico">🌐</span><h3 data-i18n="about.services.global_identity_forum">Global Identity &amp; Forum</h3><p data-i18n="about.services.sovereign_digital_identity_international">Sovereign digital identity, international bridges, a Quantum Council of Nations and a Global Quantum Forum for cross-border coordination.</p></article>
+                    <article class="ab-card"><span data-i18n="about.account.planned" class="ab-planned-badge">Planned</span><span class="ab-ico">🧭</span><h3 data-i18n="about.services.ethical_intelligence">Ethical Intelligence</h3><p data-i18n="about.services.a_three_tier_ethical_safeguard">A three-tier ethical safeguard, AI custodianship and public ethical metrics — an “ethical immune system” for the whole architecture.</p></article>
+                  </div>
+                  <p data-i18n-html="about.services.these_modules_are_described_in" class="ab-note">These modules are described in full in the manuscripts (see <a href="#books">The manuscripts</a>);
+                    the prototype you can use today implements the identity, location, timelines, wallet and election foundations
+                    (see <a href="#today">Where we are today</a>).</p>
+                </section>
+      </section>
 
-                <section class="ab-section" id="today">
+      <section class="ab-ch" id="ch-7" aria-labelledby="ch-7-t">
+        <p class="ab-ch-n"><span data-i18n="about.book.chapter">Chapter</span> <span data-i18n-num="7">7</span></p>
+        <h2 id="ch-7-t" data-i18n="about.book.ch7">Open by design</h2>
+        <section class="ab-section" id="open">
+                  <p data-i18n="about.book.open_lead" class="ab-lead">Everything Qumanity runs on is public: anyone can read the code, reuse the map data and check how the rules work.</p>
+                  <div class="ab-lic">
+                    <article class="ab-card"><h3 data-i18n="about.book.open_code">Code</h3><p><b class="ab-mono">AGPL-3.0</b> · <span data-i18n="about.book.open_code_body">The whole website is open source on GitHub.</span></p><p><a href="https://github.com/sitaram-box/qumanity-web" data-i18n="about.book.open_code_link">See the code</a></p></article>
+                    <article class="ab-card"><h3 data-i18n="about.book.open_data">Data</h3><p><b class="ab-mono">CC BY 4.0</b> · <span data-i18n="about.book.open_data_body">The India geography of villages, tehsils, districts and states is released for anyone to use, with credit.</span></p><p class="ab-mono ab-small">data-india-2026.12.21</p></article>
+                  </div>
+                  <p class="ab-open-links">
+                    <a href="{{ url_for('community_rules') }}" data-i18n="home.foot.community_rules">Community rules</a> ·
+                    <a href="{{ url_for('privacy_policy') }}" data-i18n="home.foot.privacy">Privacy</a> ·
+                    <a href="{{ url_for('terms_of_service') }}" data-i18n="home.foot.terms">Terms</a> ·
+                    <a href="{{ url_for('terms_of_service') }}#grievance" data-i18n="home.foot.grievance">Grievance Officer</a> ·
+                    <a href="{{ url_for('copyright_gita_press') }}" data-i18n="home.page.copyright_licensing_notices">Copyright &amp; licensing notices</a>
+                  </p>
+                </section>
+      </section>
+
+      <section class="ab-ch" id="ch-8" aria-labelledby="ch-8-t">
+        <p class="ab-ch-n"><span data-i18n="about.book.chapter">Chapter</span> <span data-i18n-num="8">8</span></p>
+        <h2 id="ch-8-t" data-i18n="about.book.ch8">Roadmap and the Future</h2>
+        <div class="ab-stop-intro" id="stop-6">
+        <h3 data-i18n="about.stop_6.the_invitation" class="ab-h3 ab-stop-title">The invitation</h3>
+        <p data-i18n="about.stop_6.the_manuscripts_describe_what_qumanity" class="ab-lead">The manuscripts describe what Qumanity intends to become. What exists today is the beginning of that. Thinkers, engineers, farmers, teachers, dreamers — there's a role here whether you want to build the next piece of this or simply register and take part in your own village. Nothing about this needs permission from anyone above you. What comes next depends on who shows up.</p>
+        <figure class="ab-figure">
+          <img data-i18n-attr="alt:about.stop_6.the_qumanity_mark" class="ab-mark" src="{{ static_versioned('images/q-v4/q-mark-black.svg') }}" alt="The Qumanity mark" width="86" height="86" />
+        </figure>
+      </div>
+        <section class="ab-section" id="today">
                   <p data-i18n="about.today.12_status" class="ab-kicker">12 · Status</p>
                   <h3 data-i18n="about.today.where_qumanity_stands_today" class="ab-h3">Where Qumanity stands today</h3>
                   <p data-i18n="about.today.the_vision_is_planetary_the" class="ab-lead">
@@ -946,48 +947,7 @@
                     </div>
                   </div>
                 </section>
-
-        </div>
-      </details>
-        <p class="ab-stop-cta"><a data-i18n="about.stop_5.join_the_invitation" class="qm-btn qm-btn-primary" href="#stop-6">Join the invitation →</a></p>
-      </section>
-
-      <section class="ab-section ab-stop" id="stop-6">
-        <p data-i18n="about.stop_6.stop_6_the_invitation" class="ab-kicker">Stop 6 · The invitation</p>
-        <h2 data-i18n="about.stop_6.the_invitation">The invitation</h2>
-        <p data-i18n="about.stop_6.the_manuscripts_describe_what_qumanity" class="ab-lead">The manuscripts describe what Qumanity intends to become. What exists today is the beginning of that. Thinkers, engineers, farmers, teachers, dreamers — there's a role here whether you want to build the next piece of this or simply register and take part in your own village. Nothing about this needs permission from anyone above you. What comes next depends on who shows up.</p>
-        <figure class="ab-figure">
-          <img data-i18n-attr="alt:about.stop_6.the_qumanity_mark" class="ab-mark" src="{{ static_versioned('images/logo-qumanity-icon.svg') }}" alt="The Qumanity mark" width="86" height="86" />
-        </figure>
-      <details class="ab-collapse">
-        <summary data-i18n="about.stop_6.where_this_is_going_and">Where this is going, and how to help</summary>
-        <div class="ab-collapse-body">
-                <section class="ab-section ab-join" id="join">
-                  <p data-i18n="about.join.19_invitation" class="ab-kicker">19 · Invitation</p>
-                  <h3 data-i18n="about.join.we_are_not_building_an" class="ab-h3">We are not building an app. We are building an epoch.</h3>
-                  <p data-i18n="about.join.quantum_physicists_ai_engineers_economis" class="ab-lead">
-                    Quantum physicists, AI engineers, economists, governance designers, spiritual leaders, farmers, teachers and
-                    dreamers — everyone has a role. There is a place for you here.
-                  </p>
-                  <div class="ab-grid ab-grid-3">
-                    <article class="ab-card"><h3 data-i18n="about.join.thinkers_theorists">Thinkers &amp; theorists</h3><p data-i18n="about.join.stress_test_the_first_principles">Stress-test the first principles; co-author the papers on triune systems theory and conscious governance.</p></article>
-                    <article class="ab-card"><h3 data-i18n="about.join.scientists_engineers">Scientists &amp; engineers</h3><p data-i18n="about.join.design_the_quantum_secure_ledger">Design the quantum-secure ledger structures, the algorithms of the Consciousness layer and the simulation environments.</p></article>
-                    <article class="ab-card"><h3 data-i18n="about.join.strategists_policymakers">Strategists &amp; policymakers</h3><p data-i18n="about.join.map_phased_adoption_and_legal">Map phased adoption and legal integration; identify pilot regions and anchor institutions.</p></article>
-                  </div>
-                  <div class="ab-hero-cta ab-join-cta">
-                    <a data-i18n="about.page.register" class="qm-btn qm-btn-primary" href="{{ url_for('register') }}">Register</a>
-                    <button data-i18n="about.page.login" type="button" class="qm-btn qm-btn-ghost ab-login-trigger">Login</button>
-                    <a data-i18n="about.join.see_the_sub_continent_map" class="qm-btn qm-btn-ghost" href="{{ url_for('index') }}">See the Sub-continent map</a>
-                  </div>
-                  <p data-i18n-html="about.join.collaborate_with_the_steward_write" class="ab-contact">
-                    Collaborate with the steward — write to
-                    <b>founder@qumanity.in</b>
-                  </p>
-                  <p data-i18n="about.join.the_world_is_one_family" class="ab-vasu">वसुधैव कुटुम्बकम् — the world is one family.</p>
-                </section>
-
-
-                <section class="ab-section" id="roadmap">
+        <section class="ab-section" id="roadmap">
                   <p data-i18n="about.roadmap.13_path" class="ab-kicker">13 · Path</p>
                   <h3 data-i18n="about.roadmap.roadmap_india_first_then_planetary" class="ab-h3">Roadmap: India-first, then planetary</h3>
                   <p data-i18n-html="about.roadmap.india_is_not_merely_a" class="ab-lead">
@@ -1038,9 +998,7 @@
                     <li data-i18n-html="about.roadmap.legal_constitutional_expert_integration"><b>Legal &amp; constitutional expert</b> — integration with existing law and pilot governance.</li>
                   </ul>
                 </section>
-
-
-                <section class="ab-section" id="vision">
+        <section class="ab-section" id="vision">
                   <p data-i18n="about.vision.14_horizon" class="ab-kicker">14 · Horizon</p>
                   <h3 data-i18n="about.vision.the_planetary_vision" class="ab-h3">The planetary vision</h3>
                   <p data-i18n-html="about.vision.validated_at_scale_qumanity_becomes" class="ab-lead">
@@ -1078,9 +1036,7 @@
                     “We are not building a smarter system. We are awakening a wiser way of being.”
                   </blockquote>
                 </section>
-
-
-                <section class="ab-section" id="books">
+        <section class="ab-section" id="books">
                   <p data-i18n="about.books.15_reading" class="ab-kicker">15 · Reading</p>
                   <h3 data-i18n="about.books.the_manuscripts" class="ab-h3">The manuscripts</h3>
                   <p data-i18n="about.books.qumanity_s_blueprint_is_written" class="ab-lead">
@@ -1120,21 +1076,80 @@
                     </article>
                   </div>
                 </section>
-
-        </div>
-      </details>
-        <div class="ab-hero-cta ab-join-cta">
-          <a data-i18n="about.page.register" class="qm-btn qm-btn-primary" href="{{ url_for('register') }}">Register</a>
-          <button data-i18n="about.page.login" type="button" class="qm-btn qm-btn-ghost ab-login-trigger">Login</button>
-          <a data-i18n="about.stop_6.read_the_qumanity_story" class="qm-btn qm-btn-ghost" href="{{ url_for('founders_message') }}">Read the Qumanity Story</a>
-        </div>
-        <p data-i18n-html="about.join.collaborate_with_the_steward_write" class="ab-contact">Collaborate with the steward — write to <b>founder@qumanity.in</b></p>
-        <p data-i18n="about.join.the_world_is_one_family" class="ab-vasu">वसुधैव कुटुम्बकम् — the world is one family.</p>
+        <a class="ab-future" href="{{ url_for('future_page') }}">
+                  <img src="{{ static_versioned('images/q-v4/q-mark-black.svg') }}" alt="" width="56" height="56" />
+                  <span><b data-i18n="about.book.future_title">Explore the Future</b><span data-i18n="about.book.future_body">An eight-scene journey through what Qumanity could become.</span></span>
+                  <span class="ab-future-go" aria-hidden="true">→</span>
+                </a>
+        <section class="ab-section ab-join" id="join">
+                  <p data-i18n="about.join.19_invitation" class="ab-kicker">19 · Invitation</p>
+                  <h3 data-i18n="about.join.we_are_not_building_an" class="ab-h3">We are not building an app. We are building an epoch.</h3>
+                  <p data-i18n="about.join.quantum_physicists_ai_engineers_economis" class="ab-lead">
+                    Quantum physicists, AI engineers, economists, governance designers, spiritual leaders, farmers, teachers and
+                    dreamers — everyone has a role. There is a place for you here.
+                  </p>
+                  <div class="ab-grid ab-grid-3">
+                    <article class="ab-card"><h3 data-i18n="about.join.thinkers_theorists">Thinkers &amp; theorists</h3><p data-i18n="about.join.stress_test_the_first_principles">Stress-test the first principles; co-author the papers on triune systems theory and conscious governance.</p></article>
+                    <article class="ab-card"><h3 data-i18n="about.join.scientists_engineers">Scientists &amp; engineers</h3><p data-i18n="about.join.design_the_quantum_secure_ledger">Design the quantum-secure ledger structures, the algorithms of the Consciousness layer and the simulation environments.</p></article>
+                    <article class="ab-card"><h3 data-i18n="about.join.strategists_policymakers">Strategists &amp; policymakers</h3><p data-i18n="about.join.map_phased_adoption_and_legal">Map phased adoption and legal integration; identify pilot regions and anchor institutions.</p></article>
+                  </div>
+                  <div class="ab-hero-cta ab-join-cta">
+                    <a data-i18n="about.page.register" class="qm-btn qm-btn-primary" href="{{ url_for('register') }}">Register</a>
+                    <a data-i18n="about.page.login" class="qm-btn qm-btn-ghost" href="{{ url_for('index') }}">Login</a>
+                    <a data-i18n="about.join.see_the_sub_continent_map" class="qm-btn qm-btn-ghost" href="{{ url_for('index') }}#stats">See the Sub-continent map</a>
+                  </div>
+                  <p data-i18n-html="about.join.collaborate_with_the_steward_write" class="ab-contact">
+                    Collaborate with the steward — write to
+                    <b>founder@qumanity.in</b>
+                  </p>
+                  <p data-i18n="about.join.the_world_is_one_family" class="ab-vasu">वसुधैव कुटुम्बकम् — the world is one family.</p>
+                </section>
       </section>
 
-      <section class="ab-section" id="people">
+      <section class="ab-ch" id="ch-9" aria-labelledby="ch-9-t">
+        <p class="ab-ch-n"><span data-i18n="about.book.chapter">Chapter</span> <span data-i18n-num="9">9</span></p>
+        <h2 id="ch-9-t" data-i18n="about.book.ch9">Questions</h2>
+        <section class="ab-section" id="faq">
+        <p data-i18n="about.faq.18_questions" class="ab-kicker">18 · Questions</p>
+        <h3 data-i18n="about.faq.questions_answers" class="ab-h3">Questions &amp; answers</h3>
+        <div class="ab-faq">
+          <details><summary data-i18n="about.faq.is_qumanity_a_religion_or">Is Qumanity a religion, or does it require belief?</summary>
+            <p data-i18n="about.faq.no_karma_dharma_and_consciousness">No. Karma, dharma and consciousness are used as precise, functional descriptions of how complex systems keep
+              equilibrium — computational accountability and systems optimisation, not mystical judgment. The zodiac is a
+              symbolic design for structured diversity, not superstition.</p></details>
+          <details><summary data-i18n="about.faq.is_a_qoin_a_cryptocurrency">Is a Qoin a cryptocurrency?</summary>
+            <p data-i18n="about.faq.no_qoins_are_earned_through">No. Qoins are earned through verified contribution and spent within the system. They cannot be traded on
+              open markets, bought or sold outside it, or lent at interest, so they cannot be hoarded for dominance.</p></details>
+          <details><summary data-i18n="about.faq.will_an_ai_run_the">Will an AI run the government?</summary>
+            <p data-i18n="about.faq.never_s_ai_is_an">Never. S(AI) is an advisory pattern-recognition layer with open, auditable algorithms. Binding decisions rest
+              with human councils, and its conclusions can be challenged through governance.</p></details>
+          <details><summary data-i18n="about.faq.do_i_need_a_smartphone">Do I need a smartphone or internet?</summary>
+            <p data-i18n="about.faq.not_in_the_full_design">Not in the full design. Solar-powered, offline-capable public kiosks, Q-Pay slips and wearable bands serve
+              people without devices; village nodes sync when connectivity returns. The current prototype runs in a web
+              browser.</p></details>
+          <details><summary data-i18n="about.faq.what_happens_to_my_privacy">What happens to my privacy?</summary>
+            <p data-i18n="about.faq.your_private_timeline_is_encrypted">Your private timeline is encrypted and reachable only by you. Public records show only village-level
+              location. Non-essential data is shared only with your consent, revocable at any time — and you own your data.</p></details>
+          <details><summary data-i18n="about.faq.why_is_my_private_id">Why is my Private ID tied to where I was born?</summary>
+            <p data-i18n="about.faq.your_birth_is_the_one">Your birth is the one fact that never changes, so it anchors your permanent identity and your private
+              timeline. Where you live now can change — that is what the Account-ID is for.</p></details>
+          <details><summary data-i18n="about.faq.i_was_born_outside_the">I was born outside the Sub-continent. Can I join?</summary>
+            <p data-i18n-html="about.faq.yes_choose_any_birth_country">Yes. Choose any birth country on Earth. Your <em>present</em> location must be in one of the ten
+              Sub-continent countries, because that is where the Public Timeline currently operates.</p></details>
+          <details><summary data-i18n="about.faq.why_start_in_india">Why start in India?</summary>
+            <p data-i18n="about.faq.scale_complexity_existing_digital_public">Scale, complexity, existing digital public infrastructure and a cultural framework that already thinks in
+              cycles, duty and consequence make it the ideal stress-test. If it works there, its universal potential is
+              validated.</p></details>
+          <details><summary data-i18n="about.faq.who_owns_qumanity">Who owns Qumanity?</summary>
+            <p data-i18n="about.faq.no_one_it_is_stewarded">No one. It is stewarded by its founder, on an open-source model — a gift to all beings.</p></details>
+          <details><summary data-i18n="about.faq.is_this_a_finished_product">Is this a finished product?</summary>
+            <p data-i18n-html="about.faq.no_it_is_a_working">No — it is a working prototype of the foundations (identity, location, timelines, wallet and pilot
+              elections), and an open invitation to build the rest together. See <a href="#today">Where we are today</a>.</p></details>
+        </div>
+      </section>
+        <section class="ab-section" id="people">
         <p data-i18n="about.people.16_stewardship" class="ab-kicker">16 · Stewardship</p>
-        <h2 data-i18n="about.people.stewardship_origin">Stewardship &amp; Origin</h2>
+        <h3 data-i18n="about.people.stewardship_origin" class="ab-h3">Stewardship &amp; Origin</h3>
         <div class="ab-people">
           <article class="ab-card ab-card-person">
             <h3 data-i18n="about.people.the_stewardship">The Stewardship</h3>
@@ -1176,59 +1191,46 @@
           world must help build it.” The real architects, he says, will be the millions who implement it and the billions
           who benefit.</p>
       </section>
-
-      <section class="ab-section" id="faq">
-        <p data-i18n="about.faq.18_questions" class="ab-kicker">18 · Questions</p>
-        <h2 data-i18n="about.faq.questions_answers">Questions &amp; answers</h2>
-        <div class="ab-faq">
-          <details><summary data-i18n="about.faq.is_qumanity_a_religion_or">Is Qumanity a religion, or does it require belief?</summary>
-            <p data-i18n="about.faq.no_karma_dharma_and_consciousness">No. Karma, dharma and consciousness are used as precise, functional descriptions of how complex systems keep
-              equilibrium — computational accountability and systems optimisation, not mystical judgment. The zodiac is a
-              symbolic design for structured diversity, not superstition.</p></details>
-          <details><summary data-i18n="about.faq.is_a_qoin_a_cryptocurrency">Is a Qoin a cryptocurrency?</summary>
-            <p data-i18n="about.faq.no_qoins_are_earned_through">No. Qoins are earned through verified contribution and spent within the system. They cannot be traded on
-              open markets, bought or sold outside it, or lent at interest, so they cannot be hoarded for dominance.</p></details>
-          <details><summary data-i18n="about.faq.will_an_ai_run_the">Will an AI run the government?</summary>
-            <p data-i18n="about.faq.never_s_ai_is_an">Never. S(AI) is an advisory pattern-recognition layer with open, auditable algorithms. Binding decisions rest
-              with human councils, and its conclusions can be challenged through governance.</p></details>
-          <details><summary data-i18n="about.faq.do_i_need_a_smartphone">Do I need a smartphone or internet?</summary>
-            <p data-i18n="about.faq.not_in_the_full_design">Not in the full design. Solar-powered, offline-capable public kiosks, Q-Pay slips and wearable bands serve
-              people without devices; village nodes sync when connectivity returns. The current prototype runs in a web
-              browser.</p></details>
-          <details><summary data-i18n="about.faq.what_happens_to_my_privacy">What happens to my privacy?</summary>
-            <p data-i18n="about.faq.your_private_timeline_is_encrypted">Your private timeline is encrypted and reachable only by you. Public records show only village-level
-              location. Non-essential data is shared only with your consent, revocable at any time — and you own your data.</p></details>
-          <details><summary data-i18n="about.faq.why_is_my_private_id">Why is my Private ID tied to where I was born?</summary>
-            <p data-i18n="about.faq.your_birth_is_the_one">Your birth is the one fact that never changes, so it anchors your permanent identity and your private
-              timeline. Where you live now can change — that is what the Account-ID is for.</p></details>
-          <details><summary data-i18n="about.faq.i_was_born_outside_the">I was born outside the Sub-continent. Can I join?</summary>
-            <p data-i18n-html="about.faq.yes_choose_any_birth_country">Yes. Choose any birth country on Earth. Your <em>present</em> location must be in one of the ten
-              Sub-continent countries, because that is where the Public Timeline currently operates.</p></details>
-          <details><summary data-i18n="about.faq.why_start_in_india">Why start in India?</summary>
-            <p data-i18n="about.faq.scale_complexity_existing_digital_public">Scale, complexity, existing digital public infrastructure and a cultural framework that already thinks in
-              cycles, duty and consequence make it the ideal stress-test. If it works there, its universal potential is
-              validated.</p></details>
-          <details><summary data-i18n="about.faq.who_owns_qumanity">Who owns Qumanity?</summary>
-            <p data-i18n="about.faq.no_one_it_is_stewarded">No one. It is stewarded by its founder, on an open-source model — a gift to all beings.</p></details>
-          <details><summary data-i18n="about.faq.is_this_a_finished_product">Is this a finished product?</summary>
-            <p data-i18n-html="about.faq.no_it_is_a_working">No — it is a working prototype of the foundations (identity, location, timelines, wallet and pilot
-              elections), and an open invitation to build the rest together. See <a href="#today">Where we are today</a>.</p></details>
-        </div>
       </section>
 
-</main>
+      <section class="ab-ch ab-ch-founder" id="ch-10" aria-labelledby="ch-10-t">
+        <p class="ab-ch-n"><span data-i18n="about.book.chapter">Chapter</span> <span data-i18n-num="10">10</span></p>
+        <h2 id="ch-10-t" data-i18n="about.book.ch10">Founder&#39;s message</h2>
+        <div class="ab-founder" id="founder">
+          <img class="ab-divider" src="{{ static_versioned('images/vedic/m4-divider.svg') }}" alt="" width="180" height="18" />
+          {% if founder %}
+          <h3 class="ab-founder-title" dir="auto">{{ founder.title }}</h3>
+          <p class="ab-founder-by" data-i18n="about.book.founder_by">The founder's message</p>
+          <div class="ab-founder-text" dir="auto">
+          {% for para in founder.full_text.split('\n\n') %}
+            {% if para.startswith('## ') %}<h4 class="ab-founder-h">{{ para[3:] }}</h4>
+            {% else %}<p class="{{ 'ab-founder-lead' if loop.first else '' }}">{% for line in para.split('\n') %}{{ line }}{% if not loop.last %}<br />{% endif %}{% endfor %}</p>{% endif %}
+          {% endfor %}
+          </div>
+          {% else %}
+          <p class="ab-founder-by" data-i18n="about.book.founder_none">No message is published right now.</p>
+          {% endif %}
+        </div>
+      </section>
+    </main>
+  </div>
 
-  <button data-i18n-attr="aria-label:about.page.back_to_top" type="button" class="ab-top" id="ab-top" aria-label="Back to top" hidden>↑</button>
+  <button data-i18n-attr="aria-label:about.page.back_to_top" type="button" class="ab-top-btn" id="ab-top" aria-label="Back to top" hidden>↑</button>
 
-  <footer class="qm-footer">
-    <p data-i18n="about.page.qumanity_stewarded_by_its_founder">Qumanity — stewarded by its founder. A working prototype; the manuscripts describe the full design.</p>
-    <p><a data-i18n="about.page.licensed_under_agpl_3_0" href="https://github.com/sitaram-box/qumanity-web" style="color:inherit">Licensed under AGPL-3.0</a></p>
+  <footer class="ab-foot">
+    <a href="{{ url_for('index') }}" data-i18n="about.page.home">Home</a>
+    <a href="{{ url_for('future_page') }}" data-i18n="home.foot.explore_future">Explore the Future</a>
+    <a href="{{ url_for('community_rules') }}" data-i18n="home.foot.community_rules">Community rules</a>
+    <a href="{{ url_for('privacy_policy') }}" data-i18n="home.foot.privacy">Privacy</a>
+    <a href="{{ url_for('terms_of_service') }}" data-i18n="home.foot.terms">Terms</a>
+    <a href="{{ url_for('terms_of_service') }}#grievance" data-i18n="home.foot.grievance">Grievance Officer</a>
+    <a href="{{ url_for('copyright_gita_press') }}" data-i18n="home.page.copyright_licensing_notices">Copyright &amp; licensing notices</a>
+    <span><span data-i18n="home.page.2026_rohit_mudgal">© 2026 Rohit Mudgal</span> · <a href="https://github.com/sitaram-box/qumanity-web" data-i18n="home.foot.agpl">AGPL-3.0</a></span>
   </footer>
 
-  {% with i18n_areas="common about" %}{% include "partials/_i18n.html" %}{% endwith %}
-  <script src="{{ url_for('static', filename='js/about.js') }}"></script>
+  {% with i18n_areas="common home about" %}{% include "partials/_i18n.html" %}{% endwith %}
+  <script src="{{ static_versioned('js/about.js') }}"></script>
   <script src="{{ url_for('static', filename='js/logo_nav.js') }}"></script>
-  <script src="{{ url_for('static', filename='js/about_signin.js') }}"></script>
   {% include "partials/_support_widget.html" %}
 </body>
 </html>

@@ -156,12 +156,14 @@ else:
         check("email never shows the Private ID", "583294017" not in html_body)
 
 print("Widget on public pages, not on the Dashboard")
-for path in ("/about", "/register", "/founders-message", "/privacy", "/terms", "/copyright/gita-press",
+for path in ("/about", "/register", "/privacy", "/terms", "/copyright/gita-press",
              "/copyright/religious-texts", "/forgot-pin", "/recover-id", "/future", "/elements", "/qmap",
              "/india-map", "/location-select"):
     r = client.get(path)
     html = r.get_data(as_text=True)
     check(f"{path} has the chat button", r.status_code == 200 and 'id="qs-fab"' in html and html.count('id="qs-fab"') == 1)
+r = client.get("/founders-message", follow_redirects=False)
+check("/founders-message now redirects to the end of About (UI/UX Phase 1 Step 4)", r.status_code == 301 and r.headers["Location"].endswith("/about#founder"))
 r = client.get("/", follow_redirects=False)
 html = r.get_data(as_text=True)
 check("/ has no chat button (UI/UX Phase 1 D4: the Contact icon replaces it on the homepage only)", 'id="qs-fab"' not in html and "_support_widget" not in open(os.path.join(ROOT, "templates", "home.html"), encoding="utf-8").read())

@@ -582,18 +582,23 @@ def register():
 def about():
     """About Qumanity (Quantum + Humanity): vision, architecture, identity,
     timelines, Qoins, Quantum Punch governance, status and roadmap -- written
-    from Qumanity's founding manuscripts and briefs."""
-    return render_template("about.html")
+    from Qumanity's founding manuscripts and briefs.
+
+    UI/UX Phase 1 Step 4 (2026-12-25): a book in 10 chapters; the last is the full Founder's
+    Message (founder_core) in the page language, English when that language has no translation."""
+    conn = get_db()
+    founder = founder_core.get_message(conn, g.get("lang") or i18n_core.DEFAULT_LANG)
+    conn.close()
+    return render_template("about.html", founder=founder)
 
 
 @app.route("/founders-message")
 def founders_message():
-    """The full Founder's Message -- homepage links here for "Read Full Message". Public, no
-    login needed (same as the homepage itself)."""
-    conn = get_db()
-    message = founder_core.get_message(conn, request.args.get("lang", "en"))
-    conn.close()
-    return render_template("founders_message.html", message=message)
+    """The Founder's Message now closes the About page (UI/UX Phase 1 Step 4, owner D8/plan):
+    old links land there. A ?lang= on the old link is kept so the page opens in that language."""
+    lang = request.args.get("lang")
+    target = url_for("about", lang=lang) if lang else url_for("about")
+    return redirect(target + "#founder", code=301)
 
 
 @app.route("/app")

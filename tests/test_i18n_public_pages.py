@@ -45,7 +45,7 @@ def en_area(area):
 
 
 client = appmod.app.test_client()
-PAGES = {"/": "common home", "/about": "common about", "/forgot-pin": "common auth",
+PAGES = {"/": "common home", "/about": "common home about", "/forgot-pin": "common auth",
          "/recover-id": "common auth", "/terms": "common legal", "/privacy": "common legal"}
 
 print("English pages are sent as written")

@@ -1,6 +1,6 @@
 /**
- * about.js — About page behaviour: scroll-spy for the side navigation,
- * reveal-on-scroll for cards, and a back-to-top button. The page is fully
+ * about.js — About page behaviour: scroll-spy for the chapter list (a drop-down bar on narrow
+ * screens since UI/UX Phase 1 Step 4), reveal-on-scroll for cards, and a back-to-top button. The page is fully
  * readable without JavaScript (reveal classes are added by this script only).
  */
 (function () {
@@ -11,12 +11,29 @@
     return document.getElementById(a.getAttribute("href").slice(1));
   }).filter(Boolean);
 
+  // UI/UX Phase 1 Step 4: the chapter list. Wide screens: sticky in the left margin. Narrow
+  // screens: a bar at the top showing the chapter being read; tapping it opens the list.
+  var tocNav = document.getElementById("ab-toc-nav");
+  var tocBtn = document.getElementById("ab-toc-btn");
+  var tocNow = document.getElementById("ab-toc-now");
+  function setOpen(open) {
+    if (!tocNav || !tocBtn) return;
+    tocNav.classList.toggle("is-open", open);
+    tocBtn.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+  if (tocBtn) tocBtn.addEventListener("click", function () { setOpen(!tocNav.classList.contains("is-open")); });
+  links.forEach(function (a) { a.addEventListener("click", function () { setOpen(false); }); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") setOpen(false); });
+
   function setActive(id) {
     links.forEach(function (a) {
       var on = a.getAttribute("href") === "#" + id;
       a.classList.toggle("is-active", on);
-      if (on && a.scrollIntoView && window.matchMedia("(max-width: 1100px)").matches) {
-        a.scrollIntoView({ block: "nearest", inline: "center" });
+      if (on) {
+        a.setAttribute("aria-current", "true");
+        if (tocNow) tocNow.textContent = "· " + a.textContent.replace(/^\s*\d+\s*/, "");
+      } else {
+        a.removeAttribute("aria-current");
       }
     });
   }
@@ -62,7 +79,15 @@
       while (d) { d.open = true; d = d.parentElement && d.parentElement.closest("details"); }
       // One frame so the newly-opened <details> has laid out before scrolling to it -- scrolling
       // in the same frame it opens in can land short, since the browser hasn't reflowed yet.
-      requestAnimationFrame(function () { target.scrollIntoView({ behavior: "smooth", block: "start" }); });
+      requestAnimationFrame(function () { target.scrollIntoView({ behavior: "auto", block: "start" }); });
+      // Fonts and translated text arrive after the first scroll and push the target down, so
+      // land on it again once they are in -- unless the reader has already scrolled away.
+      var userMoved = false;
+      ["wheel", "touchstart", "keydown"].forEach(function (ev) { window.addEventListener(ev, function () { userMoved = true; }, { once: true, passive: true }); });
+      var again = function () { if (!userMoved) target.scrollIntoView({ behavior: "auto", block: "start" }); };
+      window.addEventListener("load", again);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { setTimeout(again, 50); });
+      setTimeout(again, 900);
     }
   }
 

@@ -53,7 +53,7 @@ check("About has the same menu, Tamil marked current", menu_codes(about)[:1] == 
 check("About loads the menu's styles", "css/lang_picker.css" in about)
 
 print("Loader")
-pages = {"/": "common home", "/about": "common about", "/register": "common register", "/future": "common future"}
+pages = {"/": "common home", "/about": "common home about", "/register": "common register", "/future": "common future"}
 for path, areas in pages.items():
     html = client.get(path).get_data(as_text=True)
     check(f"{path} loads qm_i18n.js with areas '{areas}'", re.search(r'js/qm_i18n\.js[^"]*" data-areas="' + areas + '"', html))

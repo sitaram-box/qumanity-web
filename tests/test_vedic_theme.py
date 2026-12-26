@@ -38,12 +38,12 @@ def read(*parts):
         return f.read()
 
 
-UNTOUCHED = {"about.html", "future.html"}  # owner 2026-12-22: Future is held; Home turned B/W in UI/UX Phase 1 (owner 2026-12-25 D1), About follows in its Step 4
+UNTOUCHED = {"future.html"}  # owner 2026-12-22: Future is held; Home and About turned B/W in UI/UX Phase 1 (owner 2026-12-25 D1, Steps 1 and 4)
 PAGES = {os.path.basename(p): read("templates", os.path.basename(p))
          for p in glob.glob(os.path.join(ROOT, "templates", "*.html"))
          if "<html" in read("templates", os.path.basename(p))}
 
-print("About and Future are untouched")
+print("Future is untouched")
 for name in sorted(UNTOUCHED):
     page = PAGES[name]
     check(f"{name}: no theme include, body class or new icon",
@@ -95,7 +95,7 @@ for name in ("explore.html", "office.html"):
           "css/vedic_dashboard.css" in PAGES[name]
           and "'images/q-v4/q-mark-black.svg' if theme.enabled() else 'images/logo-qumanity-icon.svg'" in PAGES[name])
 themed = {n for n, page in PAGES.items() if "vedic_body_class" in page}
-NEW_THEMED = {"my_data.html", "guardians.html", "home.html"}  # Your data and safety (P0-2/P0-3) and Guardians and Qoins (under-18), 24 Dec 2026, were built in the theme from the start; Home: UI/UX Phase 1
+NEW_THEMED = {"my_data.html", "guardians.html", "home.html", "about.html"}  # Your data and safety (P0-2/P0-3) and Guardians and Qoins (under-18), 24 Dec 2026, were built in the theme from the start; Home: UI/UX Phase 1
 check("only the Phase 2 and 3 pages, new themed pages and the preview are black-and-white so far",
       themed == set(PHASE2) | PHASE3 | NEW_THEMED | {"vedic_preview.html"})
 for sheet in ("vedic_dashboard.css", "vedic_register.css", "vedic_tools.css"):
@@ -171,7 +171,9 @@ check("Home is black-and-white with the Q v4 favicon and no cosmic sheet",
 about = client.get("/about").get_data(as_text=True)
 fut = client.get("/future").get_data(as_text=True)
 check("Future renders the Orbital favicon and no theme", "logo-qumanity-icon.svg" in fut and "q-v4/" not in fut and "vedic.css" not in fut)
-check("About renders the Orbital favicon and no theme", "logo-qumanity-icon.svg" in about and "q-v4/" not in about and "vedic.css" not in about)
+check("About is black-and-white with the Q v4 favicon and no cosmic sheet (UI/UX Phase 1 Step 4)",
+      "q-v4/q-favicon.svg" in about and "css/vedic.css" in about and "qm-vedic" in about
+      and "logo-qumanity-icon.svg" not in about and "cosmic.css" not in about)
 forgot = client.get("/forgot-pin").get_data(as_text=True)
 check("Forgot PIN renders the new favicon and header Q", "q-v4/q-favicon.svg" in forgot and "q-v4/q-mark-black.svg" in forgot)
 check("Forgot PIN is black-and-white (Phase 2)", "css/vedic.css" in forgot and "css/vedic_register.css" in forgot and 'class="qm-vedic"' in forgot)
