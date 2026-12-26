@@ -300,10 +300,13 @@
           <div class="pv-field"><label data-i18n-html="dash.pv_identity_card.public_id_safe_to_share">🔎 Public ID <small class="pv-hint">safe to share</small></label><code id="pv-search-code">…</code>
             <small data-i18n="dash.pv_identity_card.others_can_find_you_with" class="pv-hintline">Others can find you with this 12-digit ID. It is the same number printed on your Q-Card and never changes.</small></div>
           <div class="pv-mini" style="margin-top:8px;">
-            <div><label data-i18n="dob">Date of birth</label><b data-i18n-date="{{ profile.dob }}">{{ profile.dob }}</b><small>{{ profile.tob }}</small></div>
+            <div><label data-i18n="dob">Date of birth</label><b data-i18n-date="{{ profile.dob }}">{{ profile.dob }}</b>{% if profile.birth_time_known %}<small>{{ (profile.tob or "")[:5] }}</small>{% else %}<small data-i18n="dash.birth.time_not_added" class="pv-birth-missing">Birth time not added yet</small>{% endif %}</div>
             <div><label data-i18n="email">Email</label><b>{{ profile.email or "—" }}</b></div>
             <div><label data-i18n="phone">Phone</label><b>{{ profile.phone or "—" }}</b></div>
           </div>
+          {# Birth date and time (owner rule 26 Dec 2026, birth_change_core.py): add a missing time now,
+             change the time once yourself, anything more needs the council. #}
+          <button data-i18n="dash.birth.button" type="button" class="sg-btn" id="birth-details-btn" style="margin-top:6px;">🕰️ Birth date and time</button>
           <button data-i18n="dash.pv_identity_card.past_account_ids" type="button" class="sg-btn" id="account-history-btn" style="margin-top:6px;">Past Account IDs →</button>
           <div id="account-history-box" hidden></div>
         </article>
@@ -1386,6 +1389,52 @@
       <p class="qm-summary-error" id="edit-profile-error" hidden></p>
       <p class="qm-timeline-note pe-success" id="edit-profile-success" hidden></p>
     </form>
+  </div>
+
+  <!-- Birth date and time (owner rule 26 Dec 2026): dash_extras.js asks the server what a save
+       would do (/api/profile/birth, preview) and words the button and the warning from that. -->
+  <div class="dq-modal" id="birth-details-modal" hidden role="dialog" aria-modal="true" aria-labelledby="birth-details-title">
+    <div class="dq-modal-box">
+      <button data-i18n-attr="aria-label:dash.qm_dash_home.close" type="button" class="dq-modal-close" data-close aria-label="Close">×</button>
+      <h3 data-i18n="dash.birth.button" id="birth-details-title">🕰️ Birth date and time</h3>
+      <div id="bd-rules" class="bd-rules"></div>
+      <div id="bd-pending" class="bd-pending" hidden>
+        <p id="bd-pending-text"></p>
+        <p class="bd-proof-ask" id="bd-proof-ask" hidden data-i18n="dash.birth.proof_asked">The reviewer asks for your birth certificate or another document that shows your date of birth (and time, if written there). Upload it below.</p>
+        <ul class="bd-notes" id="bd-notes"></ul>
+        <p class="qm-timeline-note" id="bd-proof-list"></p>
+        <label class="qm-field"><span data-i18n="dash.birth.proof_label">Birth certificate or other proof (photo or PDF, up to 2 MB)</span><input type="file" id="bd-proof-file" accept="image/*,application/pdf" /></label>
+        <button data-i18n="dash.birth.proof_upload" type="button" class="qm-btn qm-btn-ghost" id="bd-proof-upload">Upload proof</button>
+        <label class="qm-field"><span data-i18n="dash.birth.reply_label">Message to the reviewer</span><input type="text" id="bd-reply" maxlength="1000" /></label>
+        <div class="qm-summary-actions">
+          <button data-i18n="dash.birth.cancel_request" type="button" class="qm-btn qm-btn-ghost" id="bd-pending-cancel">Withdraw this request</button>
+          <button data-i18n="dash.birth.reply_send" type="button" class="qm-btn qm-btn-primary" id="bd-reply-send">Send message</button>
+        </div>
+        <p class="qm-summary-error" id="bd-pending-error" hidden></p>
+      </div>
+      <form id="birth-details-form" class="qm-form" novalidate>
+        <label class="qm-field"><span data-i18n="dob">Date of birth</span><input type="date" id="bd-dob" required /></label>
+        <label class="qm-field"><span data-i18n="dash.birth.time_label">Time of birth</span><input type="time" id="bd-tob" /></label>
+        <p class="bd-outcome" id="bd-outcome" aria-live="polite"></p>
+        <div id="bd-reason-field" hidden>
+          <label class="qm-field"><span data-i18n="dash.birth.reason_label">Why should it change? (the council reads this)</span><input type="text" id="bd-reason" maxlength="500" /></label>
+          <label class="qm-field"><span data-i18n="dash.birth.proof_label_first">Birth certificate or other proof (photo or PDF, up to 2 MB). You can also add it later.</span><input type="file" id="bd-first-proof" accept="image/*,application/pdf" /></label>
+        </div>
+        <div class="bd-confirm" id="bd-confirm" hidden role="alertdialog" aria-labelledby="bd-confirm-text">
+          <p id="bd-confirm-text"></p>
+          <div class="qm-summary-actions">
+            <button data-i18n="dash.birth.go_back" type="button" class="qm-btn qm-btn-ghost" id="bd-confirm-no">Go back</button>
+            <button data-i18n="dash.birth.yes_save_once" type="button" class="qm-btn qm-btn-primary" id="bd-confirm-yes">Yes, save it</button>
+          </div>
+        </div>
+        <div class="qm-summary-actions" id="bd-actions">
+          <button data-i18n="dash.qm_request_join_modal.cancel" type="button" class="qm-btn qm-btn-ghost" data-close>Cancel</button>
+          <button data-i18n="dash.birth.save" type="submit" class="qm-btn qm-btn-primary" id="bd-submit">Save</button>
+        </div>
+        <p class="qm-summary-error" id="bd-error" hidden></p>
+      </form>
+      <p class="qm-timeline-note" id="bd-success" hidden></p>
+    </div>
   </div>
 
   <!-- Update Birth Location (2026-10-28, Part 1 of the homepage-redesign brief): only ever

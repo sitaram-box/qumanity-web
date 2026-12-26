@@ -70,6 +70,7 @@ KEYS = {
     "office.identity.id_change_a": "Birth location correction",
     "office.identity.id_change_b": "Private ID change request",
     "office.identity.birth_time_correction": "Birth time correction",
+    "office.identity.birth_change": "Birth date or time change",
     "office.field.name": "Name", "office.field.middle_name": "Middle name", "office.field.email": "Email",
     "office.field.phone": "Phone", "office.field.dob": "Date of birth", "office.field.tob": "Time of birth",
     "office.field.birth_location": "Birth location", "office.field.present_location": "Present location",

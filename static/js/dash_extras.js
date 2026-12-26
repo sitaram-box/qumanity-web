@@ -768,6 +768,175 @@
     });
   }
 
+  // ---- Birth date and time (owner rule 26 Dec 2026, birth_change_core.py) ----
+  // Adding a missing birth time saves at once (no approval) and the member still has one free
+  // correction after it; that correction saves at once after they confirm. Any later time change and every
+  // date change is a ticket for the council (Mentors where there is none), decided on proof; the
+  // member uploads proof and talks to the reviewer in the waiting box. The server decides; this
+  // form only asks it (preview) what a save would do and words the button from the answer.
+  var bdBtn = $("birth-details-btn"), bdModal = $("birth-details-modal");
+  if (bdBtn && bdModal) {
+    var bdForm = $("birth-details-form"), bdDob = $("bd-dob"), bdTob = $("bd-tob");
+    var bdRules = $("bd-rules"), bdOutcome = $("bd-outcome"), bdReasonField = $("bd-reason-field"), bdReason = $("bd-reason");
+    var bdConfirm = $("bd-confirm"), bdActions = $("bd-actions"), bdSubmit = $("bd-submit");
+    var bdError = $("bd-error"), bdSuccess = $("bd-success"), bdPending = $("bd-pending");
+    var bdState = null, bdNext = "nothing", bdTimer = null;
+
+    function bdWho(st) {
+      var r = st && st.reviewer;
+      if (r && r.kind === "council") return r.village_name
+        ? T("dash.birth.reviewer_council_named", "the council of {village}", { village: r.village_name })
+        : T("dash.birth.reviewer_council", "your village council");
+      return T("dash.birth.reviewer_mentors", "Qumanity's Mentors (your village has no council yet)");
+    }
+    function bdP(text, cls) { var p = document.createElement("p"); p.className = cls || "qm-timeline-note"; p.textContent = text; return p; }
+    function bdShowRules(st) {
+      bdRules.innerHTML = "";
+      if (!st.birth_time_known) {
+        bdRules.appendChild(bdP(T("dash.birth.rule_add_free", "Your birth time is not added yet, so your chart has no Lagna (rising sign). Add it now, no approval needed. After adding it you can still correct it yourself once.")));
+      } else if (st.free_time_change_left) {
+        bdRules.appendChild(bdP(T("dash.birth.rule_free_left", "You can correct your birth time yourself once. After that, a change of birth time needs approval.")));
+      } else {
+        bdRules.appendChild(bdP(T("dash.birth.rule_free_used", "You have used your one free change of birth time. A new change needs approval.")));
+      }
+      bdRules.appendChild(bdP(T("dash.birth.rule_date", "A change of birth date always needs approval from {who}. Until then your current details stay in use.", { who: bdWho(st) })));
+    }
+    function bdShowPending(st) {
+      var p = st.pending;
+      bdPending.hidden = !p;
+      bdForm.hidden = !!p; bdForm.style.display = p ? "none" : "";
+      if (!p) return;
+      var parts = [];
+      if (p.dob) parts.push(T("dash.birth.pending_date", "date {date}", { date: p.dob }));
+      if (p.tob) parts.push(T("dash.birth.pending_time", "time {time}", { time: p.tob }));
+      $("bd-pending-text").textContent = T("dash.birth.pending", "Your request {ref} ({what}) is waiting for {who}. Your current details stay in use until it is approved.",
+        { ref: p.ref, what: parts.join(", "), who: bdWho(st) });
+      $("bd-proof-ask").hidden = !p.proof_asked || (p.proof || []).length > 0;
+      var list = $("bd-notes"); list.innerHTML = "";
+      (p.notes || []).forEach(function (n) {
+        var li = document.createElement("li");
+        li.className = "bd-note";
+        li.classList.add(n.side === "staff" ? "bd-note-staff" : "bd-note-member");
+        var who = document.createElement("b");
+        who.textContent = n.side === "staff" ? T("dash.birth.note_reviewer", "Reviewer") : T("dash.birth.note_you", "You");
+        li.appendChild(who);
+        li.appendChild(document.createTextNode(" " + n.body));
+        list.appendChild(li);
+      });
+      var proofs = (p.proof || []).map(function (a) { return a.filename; });
+      $("bd-proof-list").textContent = proofs.length ? T("dash.birth.proof_sent", "Proof sent: {files}", { files: proofs.join(", ") }) : "";
+    }
+    // A chosen file -> {filename, content_type, data (base64)}; the server checks type and size.
+    function bdReadFile(input) {
+      var f = input.files && input.files[0];
+      if (!f) return Promise.resolve(null);
+      if (f.size > 2 * 1024 * 1024) return Promise.reject(new Error(T("dash.birth.proof_too_big", "The file is larger than 2 MB. Take a smaller photo.")));
+      return new Promise(function (resolve, reject) {
+        var r = new FileReader();
+        r.onload = function () { resolve({ filename: f.name, content_type: f.type, data: String(r.result).split(",")[1] || "" }); };
+        r.onerror = function () { reject(new Error(T("dash.js.something_went_wrong", "Something went wrong"))); };
+        r.readAsDataURL(f);
+      });
+    }
+    function bdPendingError(e) { var el = $("bd-pending-error"); el.textContent = e.message; el.hidden = false; }
+    function bdOpen() {
+      bdError.hidden = true; bdSuccess.hidden = true; bdConfirm.hidden = true; bdActions.hidden = false;
+      bdReason.value = ""; bdReasonField.hidden = true; bdOutcome.textContent = ""; bdNext = "nothing";
+      openModal(bdModal);
+      api("/api/profile/birth").then(function (st) {
+        bdState = st;
+        bdDob.value = st.dob || ""; bdTob.value = st.tob || "";
+        bdShowRules(st); bdShowPending(st); bdAsk();
+      }).catch(function (e) { bdError.textContent = e.message; bdError.hidden = false; });
+    }
+    window.QM_openBirthDetails = bdOpen;
+    bdBtn.addEventListener("click", bdOpen);
+
+    function bdApply(outcome) {
+      bdNext = outcome;
+      bdReasonField.hidden = outcome !== "needs_approval";
+      bdReason.required = outcome === "needs_approval";
+      bdSubmit.disabled = outcome === "nothing";
+      var msg = {
+        nothing: "",
+        add_time: T("dash.birth.out_add", "Saves now. Your Lagna chart appears straight away."),
+        free_time_change: T("dash.birth.out_free", "Uses your one free change of birth time. Saves now."),
+        needs_approval: T("dash.birth.out_approval", "Goes to {who} for approval.", { who: bdWho(bdState) }),
+      }[outcome] || "";
+      bdOutcome.textContent = msg;
+      bdSubmit.textContent = outcome === "needs_approval" ? T("dash.birth.send", "Send for approval") : T("dash.birth.save", "Save");
+    }
+    function bdAsk() {
+      clearTimeout(bdTimer);
+      bdTimer = setTimeout(function () {
+        if (!bdState || bdState.pending) return;
+        api("/api/profile/birth", { preview: true, dob: bdDob.value, tob: bdTob.value })
+          .then(function (r) { bdError.hidden = true; bdApply(r.outcome); })
+          .catch(function (e) { bdApply("nothing"); bdError.textContent = e.message; bdError.hidden = false; });
+      }, 200);
+    }
+    bdDob.addEventListener("input", bdAsk); bdTob.addEventListener("input", bdAsk);
+    bdDob.addEventListener("change", bdAsk); bdTob.addEventListener("change", bdAsk);
+
+    function bdSave(confirmFree) {
+      bdError.hidden = true; bdSubmit.disabled = true;
+      var fileIn = $("bd-first-proof");
+      (bdNext === "needs_approval" ? bdReadFile(fileIn) : Promise.resolve(null))
+        .then(function (att) {
+          var body = { dob: bdDob.value, tob: bdTob.value, reason: bdReason.value, confirm_free: !!confirmFree };
+          if (att) body.attachment = att;
+          return api("/api/profile/birth", body);
+        })
+        .then(function (r) {
+          bdForm.hidden = true; bdForm.style.display = "none"; bdRules.innerHTML = "";
+          if (r.ref) {
+            bdState = r.state; bdShowPending(r.state);
+            bdSuccess.textContent = T("dash.birth.sent", "✓ Sent for approval as {ref}.", { ref: r.ref });
+          } else {
+            bdSuccess.textContent = T("dash.birth.saved", "✓ Birth time saved. Your chart is being redrawn.");
+            // The Kundali is read once at page load; the chart thread's code reloads on this.
+            setTimeout(function () { document.dispatchEvent(new CustomEvent("qm-birth-time-saved")); }, 900);
+          }
+          bdSuccess.hidden = false;
+        })
+        .catch(function (e) { bdError.textContent = e.message; bdError.hidden = false; })
+        .finally(function () { bdSubmit.disabled = false; });
+    }
+    bdForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (bdNext === "needs_approval" && !bdReason.value.trim()) {
+        bdError.textContent = T("dash.birth.need_reason", "Tell the council why your birth details should change."); bdError.hidden = false; bdReason.focus(); return;
+      }
+      if (bdNext === "free_time_change" || bdNext === "add_time") {
+        $("bd-confirm-text").textContent = bdNext === "add_time"
+          ? T("dash.birth.confirm_add", "Is this your correct birth time? After adding it, you can correct it yourself once. After that, every change needs approval, with proof.")
+          : T("dash.birth.confirm_free_fix", "This is your one free correction of birth time. After it, every change of your birth time or date needs approval, with proof. Save this time?");
+        bdConfirm.hidden = false; bdActions.hidden = true; $("bd-confirm-yes").focus(); return;
+      }
+      bdSave(false);
+    });
+    $("bd-confirm-no").addEventListener("click", function () { bdConfirm.hidden = true; bdActions.hidden = false; });
+    $("bd-confirm-yes").addEventListener("click", function () { bdConfirm.hidden = true; bdActions.hidden = false; bdSave(true); });
+    $("bd-proof-upload").addEventListener("click", function () {
+      $("bd-pending-error").hidden = true;
+      bdReadFile($("bd-proof-file")).then(function (att) {
+        if (!att) throw new Error(T("dash.birth.proof_choose", "Choose a photo or PDF of the document first."));
+        return api("/api/profile/birth/proof", { attachment: att });
+      }).then(function (r) { $("bd-proof-file").value = ""; bdState = r.state; bdShowPending(r.state); }).catch(bdPendingError);
+    });
+    $("bd-reply-send").addEventListener("click", function () {
+      $("bd-pending-error").hidden = true;
+      api("/api/profile/birth/note", { body: $("bd-reply").value }).then(function (r) {
+        $("bd-reply").value = ""; bdState = r.state; bdShowPending(r.state);
+      }).catch(bdPendingError);
+    });
+    $("bd-pending-cancel").addEventListener("click", function () {
+      api("/api/profile/birth/cancel", {}).then(function (r) {
+        bdState = r.state; bdShowPending(r.state); bdShowRules(r.state); bdAsk();
+      }).catch(function (e) { bdError.textContent = e.message; bdError.hidden = false; });
+    });
+  }
+
   // ---- Request Spiritual Path Change (2026-10-28) ----
   // Simple select + reason, unlike the birth-location wizard above -- no location picker needed,
   // see dashboard.html's religion-change-modal. Routed through the same /api/dashboard/identity-

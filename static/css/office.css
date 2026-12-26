@@ -139,3 +139,10 @@ html:has(> body.of-body) { background: #0d0b1e; }
 .of-stamp-ok { color: var(--qm-status-ok, #1E7B34); font-weight: 600; }
 .of-stamp-off { color: var(--qm-status-error, #B3261E); font-weight: 600; }
 .of-stamp-out { margin-top: 0.75rem; }
+
+/* Birth date/time tickets (26 Dec 2026): messages with the member + decide on the proof */
+.ap-birth-notes, .ap-birth-proof { border: 1px solid rgba(0,0,0,0.15); border-radius: 10px; padding: 10px 12px; margin: 10px 0; }
+.ap-birth-notes h4, .ap-birth-proof h4 { margin: 0 0 6px; font-size: 0.95rem; }
+.ap-proof-field { display: flex; flex-direction: column; gap: 4px; margin: 6px 0; font-size: 0.85rem; }
+.ap-proof-field input { max-width: 220px; padding: 6px 8px; }
+.ap-proof-check { display: flex; align-items: center; gap: 6px; margin-top: 8px; font-weight: 600; }

@@ -185,14 +185,19 @@ res = client.post("/api/dashboard/identity-request", json={
 check("id_change_a ticket queued", res.status_code == 200)
 req_a = res.get_json()["request_id"]
 
+# 26 Dec 2026 (birth_change_core): the first change of a recorded time is the member's one free
+# change and saves at once; the next one is a council ticket (request_type 'birth_change').
+res = client.post("/api/dashboard/identity-request", json={"request_type": "birth_time_correction", "tob": "09:30", "confirm_free": True})
+check("first birth time change saves at once (the one free change)", res.status_code == 200 and res.get_json().get("status") == "saved")
 res = client.post("/api/dashboard/identity-request", json={"request_type": "birth_time_correction", "tob": "14:45:00", "reason": "found my birth certificate"})
-check("birth_time_correction ticket queued", res.status_code == 200)
+check("second birth time change is queued for the council", res.status_code == 200 and res.get_json().get("status") == "queued")
 req_t = res.get_json()["request_id"]
 
 res = client.post("/api/dashboard/identity-request", json={"request_type": "nonsense"})
 check("an unknown request_type is rejected with 400", res.status_code == 400)
 
-res = client.post("/api/dashboard/edit-request", json={"phone": "+91-8888888888", "dob": "1990-06-15", "reason": "unrelated edit"})
+# A name change is a Mentor-only 'edit' ticket. (An unchanged dob is no longer queued, 26 Dec 2026.)
+res = client.post("/api/dashboard/edit-request", json={"name": "Subject Renamed", "phone": "+91-8888888888", "dob": "1990-06-15", "reason": "unrelated edit"})
 check("plain self-service edit ticket queued", res.status_code == 200)
 req_edit = raw("SELECT id FROM profile_change_requests WHERE request_type = 'edit' ORDER BY id DESC LIMIT 1")["id"]
 
@@ -262,7 +267,7 @@ print("=" * 70)
 print("5. Head approves birth_time_correction: tob updates, birth_time_known flips to 1")
 print("=" * 70)
 
-res = client.post(f"/api/admin/profile-changes/{req_t}/decide", json={"approve": True})
+res = client.post(f"/api/admin/profile-changes/{req_t}/decide", json={"approve": True, "proof_checked": True})
 check("head approves birth_time_correction", res.status_code == 200)
 after_t = user_row(subject_id)
 check("tob updated to the corrected time", after_t["tob"] == "14:45:00")

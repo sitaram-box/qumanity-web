@@ -35,6 +35,7 @@ IDENTITY_TICKET_LABELS = {
     "id_change_a": "Birth location correction",
     "id_change_b": "Private ID change request",
     "birth_time_correction": "Birth time correction",
+    "birth_change": "Birth date or time change",
 }
 PROFILE_CHANGE_LABELS = {
     "name": "Name", "middle_name": "Middle name", "email": "Email", "phone": "Phone",

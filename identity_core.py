@@ -48,7 +48,9 @@ import json
 import id_generator
 import qmail_core
 
-REQUEST_TYPES = ("id_change_a", "id_change_b", "birth_time_correction", "religion_change")
+REQUEST_TYPES = ("id_change_a", "id_change_b", "birth_time_correction", "religion_change", "birth_change")
+# birth_change (26 Dec 2026): a birth date/time change past the one free time change -- built by
+# birth_change_core.save(), never by the identity-request route directly.
 MAX_ATTACHMENT_BYTES = qmail_core.MAX_ATTACHMENT_BYTES
 
 

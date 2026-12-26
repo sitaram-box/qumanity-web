@@ -53,6 +53,7 @@ import scripts.rename_migrated_folders as rename_migrated_folders  # reused by a
 import i18n_core
 import api_errors
 import identity_core
+import birth_change_core
 import profile_edit_core
 import staff_core
 import stamp_core
@@ -5559,6 +5560,7 @@ def _ensure_profile_change_table(conn):
         if col not in cols:
             conn.execute(f"ALTER TABLE profile_change_requests ADD COLUMN {col} TEXT")
     conn.commit()
+    birth_change_core.ensure_tables(conn)  # 26 Dec 2026, migrations/084
 
 
 @app.route("/api/dashboard/edit-request", methods=["POST"])
@@ -5601,12 +5603,38 @@ def api_dashboard_edit_request():
     _ensure_profile_change_table(conn)
     cycle_id = cycle_middleware.get_active_cycle_id(conn)
     result = {"saved": [], "queued": [], "ref": None}
+    # Birth date/time (owner rule 26 Dec 2026): same rule as /api/profile/birth -- adding a missing
+    # time saves, the one free time change saves, everything else is a council ticket. An older
+    # client can't show the "one free change" warning, so its time change is treated as confirmed
+    # only when it says so (confirm_free); otherwise it gets the error text to show.
+    birth = {k: fields.pop(k) for k in ("dob", "tob") if k in fields}
+    if birth.get("dob") == user["dob"]:
+        birth.pop("dob")
+    if birth:
+        try:
+            br = birth_change_core.save(conn, session["user_id"], {**birth, "reason": data.get("reason", ""),
+                                                                  "confirm_free": data.get("confirm_free")},
+                                        _recompute_profile, cycle_id)
+        except birth_change_core.BirthChangeError as e:
+            if not (contact or fields) or str(e) != "Nothing to change":
+                conn.close()
+                return jsonify({"error": str(e)}), 400
+        else:
+            if br["ref"]:
+                result["queued"] = sorted(set(result["queued"]) | set(birth))
+                result["ref"] = br["ref"]
+            else:
+                result["saved"] = sorted(set(result["saved"]) | {"tob"})
     if contact:
         try:
+            birth_result = result
             result = profile_edit_core.save(conn, session["user_id"], {**contact, "reason": data.get("reason", "")}, cycle_id)
+            result["saved"] = sorted(set(result["saved"]) | set(birth_result["saved"]))
+            result["queued"] = sorted(set(result["queued"]) | set(birth_result["queued"]))
+            result["ref"] = result["ref"] or birth_result["ref"]
         except profile_edit_core.ProfileEditError as e:
-            # Unchanged contact fields alongside a real foundational change are fine.
-            if not (fields and str(e) == "Nothing to change"):
+            # Unchanged contact fields alongside a real foundational or birth change are fine.
+            if not ((fields or birth) and str(e) == "Nothing to change"):
                 conn.close()
                 return jsonify({"error": str(e)}), 400
 
@@ -5673,6 +5701,128 @@ def api_profile_save_cancel():
         conn.close()
 
 
+@app.route("/api/profile/birth", methods=["GET", "POST"])
+@login_required
+def api_profile_birth():
+    """Birth date and time (owner rule 26 Dec 2026, birth_change_core.py). GET = saved date/time,
+    whether the one free time change is left, who reviews, and the waiting change. POST {dob, tob,
+    reason, confirm_free, preview}: preview=true only answers what saving would do
+    ({outcome: add_time | free_time_change | needs_approval | nothing, reviewer}); otherwise
+    saves. A saved time recomputes the Kundali at once."""
+    conn = get_db()
+    try:
+        _ensure_profile_change_table(conn)
+        if request.method == "GET":
+            return jsonify(birth_change_core.state(conn, session["user_id"]))
+        data = request.get_json(silent=True) or {}
+        submitted = {k: data.get(k) for k in ("dob", "tob", "reason", "confirm_free")}
+        try:
+            if data.get("preview"):
+                return jsonify(birth_change_core.preview(conn, session["user_id"], submitted))
+            attachment = data.get("attachment")
+            raw = _decode_proof(attachment) if attachment else None
+            res = birth_change_core.save(conn, session["user_id"], submitted, _recompute_profile,
+                                         cycle_middleware.get_active_cycle_id(conn))
+            if raw is not None and res["ref"]:
+                res["state"] = birth_change_core.add_proof(conn, session["user_id"], attachment.get("filename"),
+                                                           attachment.get("content_type"), raw)
+        except (birth_change_core.BirthChangeError, ValueError, qmail_core.AttachmentTypeError) as e:
+            return jsonify({"error": str(e)}), 400
+        return jsonify(res)
+    finally:
+        conn.close()
+
+
+def _decode_proof(attachment):
+    """{filename, content_type, data (base64)} -> bytes; same 2 MB cap and file types as Q-Mail
+    (checked again in identity_core.save_attachment)."""
+    try:
+        return base64.b64decode(attachment["data"], validate=True)
+    except (KeyError, TypeError, ValueError):
+        raise ValueError("Could not read the attached file")
+
+
+@app.route("/api/profile/birth/proof", methods=["POST"])
+@login_required
+def api_profile_birth_proof():
+    """The member uploads a birth certificate or other proof to their waiting birth change."""
+    data = request.get_json(silent=True) or {}
+    attachment = data.get("attachment") or {}
+    conn = get_db()
+    try:
+        _ensure_profile_change_table(conn)
+        st = birth_change_core.add_proof(conn, session["user_id"], attachment.get("filename"),
+                                         attachment.get("content_type"), _decode_proof(attachment))
+        return jsonify({"status": "ok", "state": st})
+    except (birth_change_core.BirthChangeError, ValueError, qmail_core.AttachmentTypeError) as e:
+        return jsonify({"error": str(e)}), 400
+    finally:
+        conn.close()
+
+
+@app.route("/api/profile/birth/note", methods=["POST"])
+@login_required
+def api_profile_birth_note():
+    """The member replies on their waiting birth change."""
+    data = request.get_json(silent=True) or {}
+    conn = get_db()
+    try:
+        _ensure_profile_change_table(conn)
+        pending = birth_change_core.pending_ticket(conn, session["user_id"])
+        if not pending:
+            return jsonify({"error": "No change is waiting for approval"}), 404
+        birth_change_core.add_note(conn, pending, session["user_id"], "member", data.get("body"))
+        return jsonify({"status": "ok", "state": birth_change_core.state(conn, session["user_id"])})
+    except birth_change_core.BirthChangeError as e:
+        return jsonify({"error": str(e)}), 400
+    finally:
+        conn.close()
+
+
+@app.route("/api/admin/profile-changes/<int:request_id>/note", methods=["POST"])
+@login_required
+def api_admin_profile_change_note(request_id):
+    """A reviewer's message on a waiting birth change (also sent to the member's Q-Mail);
+    ask_proof=true asks for a birth certificate or other proof. Same scope as deciding it, and
+    never on your own request."""
+    scope = _is_admin_panel_user()
+    if not scope:
+        return jsonify({"error": "Admin only"}), 403
+    data = request.get_json(silent=True) or {}
+    conn = get_db()
+    try:
+        _ensure_profile_change_table(conn)
+        row = conn.execute("SELECT * FROM profile_change_requests WHERE id = ?", (request_id,)).fetchone()
+        if not row or row["request_type"] != birth_change_core.REQUEST_TYPE or not _profile_change_scope_ok(scope, row):
+            return jsonify({"error": "Request not found"}), 404
+        if row["user_id"] == session["user_id"]:
+            return jsonify({"error": "You can't approve or reject your own change. Another council head or a Mentor must decide it."}), 403
+        birth_change_core.add_note(conn, row, session["user_id"], "staff", data.get("body"),
+                                   "ask_proof" if data.get("ask_proof") else "note")
+        staff_core.log_action(conn, session["user_id"], _actor_role(conn, session["user_id"]),
+                              "ask_proof" if data.get("ask_proof") else "note", "profile_change", request_id,
+                              target_ref=row["ref"], location_id=row["location_id"], commit=True)
+        return jsonify({"status": "ok", "notes": birth_change_core.notes_for_staff(conn, request_id)})
+    except birth_change_core.BirthChangeError as e:
+        return jsonify({"error": str(e)}), 400
+    finally:
+        conn.close()
+
+
+@app.route("/api/profile/birth/cancel", methods=["POST"])
+@login_required
+def api_profile_birth_cancel():
+    """Withdraws the member's own waiting birth date/time change."""
+    conn = get_db()
+    try:
+        _ensure_profile_change_table(conn)
+        if not birth_change_core.cancel_pending(conn, session["user_id"]):
+            return jsonify({"error": "No change is waiting for approval"}), 404
+        return jsonify({"status": "cancelled", "state": birth_change_core.state(conn, session["user_id"])})
+    finally:
+        conn.close()
+
+
 @app.route("/api/dashboard/identity-request", methods=["POST"])
 @login_required
 def api_dashboard_identity_request():
@@ -5700,11 +5850,21 @@ def api_dashboard_identity_request():
             return jsonify({"error": "Choose a spiritual path from the list"}), 400
         fields = {"religion_belief": new_religion}
     else:  # birth_time_correction
+        # 26 Dec 2026: the birth-date/time rule (birth_change_core) decides -- a never-recorded
+        # time saves at once, the one free change saves, anything else is a birth_change ticket.
+        conn = get_db()
         try:
-            dt.time.fromisoformat(data.get("tob") or "")
-        except ValueError:
-            return jsonify({"error": "Invalid tob"}), 400
-        fields = {"tob": data["tob"]}
+            _ensure_profile_change_table(conn)
+            res = birth_change_core.save(conn, session["user_id"], {"tob": data.get("tob"), "reason": data.get("reason", ""),
+                                                                    "confirm_free": data.get("confirm_free")},
+                                         _recompute_profile, cycle_middleware.get_active_cycle_id(conn))
+        except birth_change_core.BirthChangeError as e:
+            conn.close()
+            return jsonify({"error": str(e)}), 400
+        conn.close()
+        if not res["ref"]:
+            return jsonify({"status": "saved", "outcome": res["outcome"]})
+        return jsonify({"status": "queued", "ref": res["ref"], "request_id": res["request_id"], "outcome": res["outcome"]})
 
     conn = get_db()
     _ensure_profile_change_table(conn)
@@ -5790,7 +5950,9 @@ def api_admin_profile_change_detail(request_id):
                 "requested": _profile_change_value_display(field, requested),
             })
         present = json.loads(user["present_location_json"] or "{}") if user else {}
-        stale = profile_edit_core.stale_fields(conn, row) if row["request_type"] == "edit" else []
+        stale = profile_edit_core.stale_fields(conn, row) if row["request_type"] == "edit" else (
+            birth_change_core.stale_fields(conn, row) if row["request_type"] == birth_change_core.REQUEST_TYPE else [])
+        birth_effects = birth_change_core.effects(conn, row) if row["request_type"] == birth_change_core.REQUEST_TYPE else None
         # Age lines (2026-12-24, M9): a date-of-birth change that moves someone across 18 or 25
         # needs two different staff members; age_check is the second-approval record, if any.
         age_change = minor_core.dob_change_lines(user["dob"], fields["dob"]) if user and fields.get("dob") else None
@@ -5812,6 +5974,9 @@ def api_admin_profile_change_detail(request_id):
             "stale": [_PROFILE_CHANGE_LABELS.get(f, f) for f in stale],
             "age_change": age_change,
             "age_check": age_check,
+            "birth_effects": birth_effects,
+            "notes": birth_change_core.notes_for_staff(conn, row["id"]) if row["request_type"] == birth_change_core.REQUEST_TYPE else None,
+            "own_request": row["user_id"] == session["user_id"],
             "attachments": identity_core.attachments_for(conn, row["id"]),
         })
     finally:
@@ -5956,6 +6121,11 @@ def api_admin_profile_decide(request_id):
     ):
         conn.close()
         return jsonify({"error": "Request not found"}), 404
+    if row["user_id"] == session["user_id"]:
+        # 26 Dec 2026: nobody decides their own change -- another council head or a Mentor must.
+        # (Withdrawing it is the member's own cancel route.)
+        conn.close()
+        return jsonify({"error": "You can't approve or reject your own change. Another council head or a Mentor must decide it."}), 403
 
     if approve:
         # 2026-11-08 Q-Punch hardening: re-validate present_location at the moment of approval,
@@ -5977,6 +6147,33 @@ def api_admin_profile_decide(request_id):
             except profile_edit_core.ProfileEditError as e:
                 conn.close()
                 return jsonify({"error": str(e)}), 409
+        if row["request_type"] == birth_change_core.REQUEST_TYPE and birth_change_core.stale_fields(conn, row):
+            conn.close()
+            return jsonify({"error": "The member's birth details changed after this request was made. "
+                                     "Reject it and ask them to send it again."}), 409
+        if row["request_type"] == birth_change_core.REQUEST_TYPE:
+            # Owner 26 Dec 2026: decided on a birth certificate or other proof. The date (and the
+            # time, when the document shows one) may be set from it; no time on it -> the
+            # member's chosen time stays.
+            if not body.get("proof_checked"):
+                conn.close()
+                return jsonify({"error": "Check the member's birth certificate or other proof first, then tick that you did."}), 400
+            try:
+                final = birth_change_core.final_fields(row, body.get("proof_dob"), body.get("proof_tob"))
+            except birth_change_core.BirthChangeError as e:
+                conn.close()
+                return jsonify({"error": str(e)}), 400
+            u_now = conn.execute("SELECT dob, tob, birth_time_known FROM users WHERE id = ?", (row["user_id"],)).fetchone()
+            if final.get("dob") == u_now["dob"]:
+                final.pop("dob")
+            if final.get("tob") and u_now["birth_time_known"] and str(final["tob"])[:5] == str(u_now["tob"])[:5]:
+                final.pop("tob")
+            if not final:
+                conn.close()
+                return jsonify({"error": "The proof shows the details already saved. Reject the request with a note instead."}), 400
+            conn.execute("UPDATE profile_change_requests SET fields_json = ? WHERE id = ?", (json.dumps(final), request_id))
+            row = conn.execute("SELECT * FROM profile_change_requests WHERE id = ?", (request_id,)).fetchone()
+            pending_fields = final
         # Age lines (2026-12-24, M9): moving someone across 18 or 25 changes what they may do
         # (voting, the Board, spending, standing as a candidate, being a guardian), so it needs two
         # different staff members. The first approval is recorded and the change waits; the second
@@ -6006,7 +6203,13 @@ def api_admin_profile_decide(request_id):
                  ("approved" if approve else "rejected", session["user_id"], decision_note, request_id))
     if approve:
         fields = json.loads(row["fields_json"])
-        old_user = conn.execute("SELECT birth_location_json FROM users WHERE id = ?", (row["user_id"],)).fetchone()
+        old_user = conn.execute("SELECT birth_location_json, dob, tob, birth_time_known FROM users WHERE id = ?", (row["user_id"],)).fetchone()
+        if "dob" in fields or "tob" in fields:
+            # Birth record (26 Dec 2026): every approved birth date/time change, whoever asked.
+            birth_change_core.log(conn, row["user_id"], "approved_change", old_user["dob"], fields.get("dob", old_user["dob"]),
+                                  old_user["tob"] if old_user["birth_time_known"] else None,
+                                  fields.get("tob", old_user["tob"] if old_user["birth_time_known"] else None),
+                                  old_user["birth_time_known"], request_id=request_id, decided_by=session["user_id"])
         old_birth_location = json.loads(old_user["birth_location_json"])
         old_zodiac = conn.execute("SELECT sun_element FROM user_zodiac WHERE user_id = ?", (row["user_id"],)).fetchone()
 
@@ -6068,6 +6271,8 @@ def api_admin_profile_decide(request_id):
         before=was, after=requested, note=decision_note, commit=False,
     )
     conn.commit()
+    if row["request_type"] == birth_change_core.REQUEST_TYPE:
+        birth_change_core.closing_mail(conn, row, approve, requested, decision_note)
     conn.close()
     if approve and set(requested) & {"name", "dob", "tob", "email", "phone", "birth_location", "present_location"}:
         # A changed name, birth date, village or contact can make a new possible duplicate.

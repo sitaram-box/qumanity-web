@@ -2152,3 +2152,17 @@ body.has-bd-pending .pt-main .bd { height: calc(100vh - 380px - 96px); }
 /* Owner 2026-12-26: the Vedic date line in the time-box (qm_vedic_date.js). */
 .tb-vedic { margin: 0 0 8px; padding: 8px 10px; border-left: 3px solid var(--qm-status-error, #A52019); font-size: 0.95rem; line-height: 1.5; }
 
+
+/* Birth date and time (26 Dec 2026) */
+.pv-birth-missing { color: var(--qm-text-dim); font-style: italic; }
+.bd-rules p { margin: 0 0 6px; }
+.bd-outcome { min-height: 1.3em; margin: 4px 0 0; font-weight: 600; }
+.bd-confirm { border: 2px solid #7B1E1E; border-radius: 10px; padding: 10px 12px; margin: 8px 0; background: #fff8e1; color: #1a1a1a; }
+.bd-confirm p { margin: 0 0 8px; font-weight: 600; }
+.bd-pending { border: 1px solid #F2B705; border-radius: 10px; padding: 10px 12px; margin: 8px 0; }
+.bd-pending p { margin: 0 0 8px; }
+.bd-proof-ask { font-weight: 600; color: #7B1E1E; }
+.bd-notes { list-style: none; padding: 0; margin: 6px 0; max-height: 180px; overflow-y: auto; }
+.bd-note { padding: 6px 8px; border-radius: 8px; margin-bottom: 4px; background: rgba(0,0,0,0.04); }
+.bd-note-staff { border-left: 3px solid #7B1E1E; }
+.bd-note-member { border-left: 3px solid #F2B705; }

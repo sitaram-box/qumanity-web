@@ -1412,12 +1412,75 @@
               ? T("office.pc.age_second_done", "Second approval given by {name}. Approve to apply the change.", { name: chk.second_by || "—" })
               : T("office.pc.age_waiting", "First approval by {name}. Waiting for a second staff member ({ref}).", { name: chk.first_by || "—", ref: chk.ref })));
         }
+        // Birth date/time (26 Dec 2026): what the new date moves, and nobody decides their own.
+        var be = t.birth_effects;
+        if (be && be.sign_changes) {
+          apDetail.appendChild(apEl("p", "ap-diff-stale", T("office.pc.sun_sign_moves", "The new date moves the member's sun sign from {old} to {new}: they will vote and stand in the {new} council cycle, not {old}.", { old: be.old_sun_sign, new: be.new_sun_sign })));
+        }
+        if (be && be.sitting_head) {
+          apDetail.appendChild(apEl("p", "ap-diff-stale", T("office.pc.sitting_head", "This member is a sitting council head. Their seat stays until the term ends.")));
+        }
+        if (t.own_request) {
+          apDetail.appendChild(apEl("p", "ap-diff-stale", T("office.pc.own_request", "This is your own request. Another council head or a Mentor must decide it.")));
+          rejectBtn.disabled = approveBtn.disabled = true;
+        }
+        // Birth date/time tickets (owner 26 Dec 2026): talk to the member on the ticket (each
+        // message also reaches their Q-Mail), ask for proof, then approve on the proof: the date
+        // and, if written there, the time come from the document.
+        var proofDob = null, proofTob = null, proofChecked = null;
+        if (t.request_type === "birth_change" && !t.own_request) {
+          var notesBox = apEl("div", "ap-birth-notes");
+          notesBox.appendChild(apEl("h4", null, T("office.birth.messages", "Messages with the member")));
+          (t.notes || []).forEach(function (n) {
+            notesBox.appendChild(apEl("p", "ap-detail-body", (n.side === "staff" ? (n.author || T("office.birth.reviewer", "Reviewer")) : T("office.birth.member", "Member")) + ": " + n.body));
+          });
+          if (!(t.notes || []).length) notesBox.appendChild(apEl("p", "ap-detail-meta", T("office.birth.no_messages", "No messages yet.")));
+          var msg = document.createElement("input");
+          msg.type = "text"; msg.className = "ap-reply-input"; msg.maxLength = 1000;
+          msg.placeholder = T("office.birth.message_ph", "Message to the member (also sent to their Q-Mail)");
+          var sendBtn = apEl("button", "qm-btn qm-btn-ghost", T("office.birth.send", "Send message"));
+          var askBtn = apEl("button", "qm-btn qm-btn-ghost", T("office.birth.ask_proof", "Ask for birth certificate"));
+          sendBtn.type = askBtn.type = "button";
+          function sendNote(ask) {
+            apApi("/api/admin/profile-changes/" + id + "/note", { body: msg.value.trim(), ask_proof: !!ask })
+              .then(function () { apOpenProfileChange(id); })
+              .catch(function (e) { notesBox.appendChild(apEl("p", "ap-diff-stale is-error", e.message)); });
+          }
+          sendBtn.addEventListener("click", function () { sendNote(false); });
+          askBtn.addEventListener("click", function () { sendNote(true); });
+          var noteRow = apEl("div", "ap-actions");
+          noteRow.appendChild(msg); noteRow.appendChild(askBtn); noteRow.appendChild(sendBtn);
+          notesBox.appendChild(noteRow);
+          apDetail.appendChild(notesBox);
+
+          var proofBox = apEl("div", "ap-birth-proof");
+          proofBox.appendChild(apEl("h4", null, T("office.birth.from_proof", "Decide on the proof")));
+          var asked = {};
+          t.rows.forEach(function (r) { asked[r.field] = r.requested; });
+          var dl = apEl("label", "ap-proof-field", T("office.birth.proof_date", "Date of birth on the proof"));
+          proofDob = document.createElement("input"); proofDob.type = "date";
+          proofDob.value = asked.dob || "";
+          dl.appendChild(proofDob);
+          var tl = apEl("label", "ap-proof-field", T("office.birth.proof_time", "Birth time on the proof (leave empty if the document shows none: the member's chosen time is kept)"));
+          proofTob = document.createElement("input"); proofTob.type = "time";
+          tl.appendChild(proofTob);
+          var cl = apEl("label", "ap-proof-check");
+          proofChecked = document.createElement("input"); proofChecked.type = "checkbox";
+          cl.appendChild(proofChecked);
+          cl.appendChild(document.createTextNode(" " + T("office.birth.proof_checked", "I have checked the birth certificate or other proof")));
+          proofBox.appendChild(dl); proofBox.appendChild(tl); proofBox.appendChild(cl);
+          apDetail.appendChild(proofBox);
+          approveBtn.disabled = true;
+          proofChecked.addEventListener("change", function () { approveBtn.disabled = !proofChecked.checked || t.stale.length > 0; });
+        }
         function decide(approve) {
           rejectBtn.disabled = approveBtn.disabled = true;
-          apApi("/api/admin/profile-changes/" + id + "/decide", { approve: approve, note: note.value.trim() })
+          var payload = { approve: approve, note: note.value.trim() };
+          if (proofChecked) { payload.proof_checked = proofChecked.checked; payload.proof_dob = proofDob.value; payload.proof_tob = proofTob.value; }
+          apApi("/api/admin/profile-changes/" + id + "/decide", payload)
             .then(function () { apLoadFeed(); apOpenProfileChange(id); })
             .catch(function (e) {
-              rejectBtn.disabled = false; approveBtn.disabled = t.stale.length > 0;
+              rejectBtn.disabled = false; approveBtn.disabled = t.stale.length > 0 || (proofChecked && !proofChecked.checked);
               var err = apDetail.querySelector(".ap-diff-stale.is-error") || apEl("p", "ap-diff-stale is-error");
               err.textContent = e.message;
               apDetail.appendChild(err);

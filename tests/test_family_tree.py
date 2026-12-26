@@ -1299,9 +1299,13 @@ res = client.get("/api/me")
 check("the queued middle_name change has NOT applied yet", res.get_json()["middle_name"] == "Prasad")
 
 req_row = raw("SELECT id FROM profile_change_requests WHERE user_id = ? AND status = 'pending' ORDER BY id DESC LIMIT 1", (no_mn_user["user_id"],))
-os.environ["QM_ADMIN_PRIVATE_IDS"] = no_mn_user["private_code"]  # self-approval is fine here -- only exercising the generic apply path, not scope rules (already covered by test_admin_panel_council_scope.py)
+# A separate Mentor approves: nobody may decide their own change (owner rule, 26 Dec 2026).
+mn_admin = register("Middlename Mentor")
+os.environ["QM_ADMIN_PRIVATE_IDS"] = mn_admin["private_code"]
+login(mn_admin["private_code"])
 res = client.post(f"/api/admin/profile-changes/{req_row['id']}/decide", json={"approve": True})
 check("admin approval applies the queued middle_name change (200)", res.status_code == 200)
+login(no_mn_user["private_code"])
 res = client.get("/api/me")
 check("middle_name now reflects the approved change", res.get_json()["middle_name"] == "Prasaad")
 del os.environ["QM_ADMIN_PRIVATE_IDS"]
