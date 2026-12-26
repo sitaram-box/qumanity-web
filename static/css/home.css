@@ -22,6 +22,8 @@ body.hm {
   --h-white: var(--v-white, #FFFFFF);
   --h-error: var(--qm-status-error, #B3261E);
   --h-error-bg: var(--qm-status-error-bg, #FBE9E7);
+  --h-ok: var(--qm-status-ok, #1E7B34);
+  --h-ok-bg: var(--qm-status-ok-bg, #E6F2E8);
   --h-display: var(--v-font-display, "Tiro Devanagari Sanskrit", "Noto Serif", Georgia, serif);
   --h-body: var(--v-font-body, "Noto Serif", Georgia, serif);
   --h-mono: var(--v-font-mono, "Noto Sans Mono", ui-monospace, Menlo, monospace);
@@ -427,6 +429,48 @@ body.hm :focus-visible { outline: 2px solid var(--h-ink); outline-offset: 3px; }
   .hm-bd-grid, .hm-bd-signs { grid-template-columns: minmax(0, 1fr); }
   .hm-total b { font-size: 36px; }
 }
+
+/* ---- 7d. Contact panel (home_contact.js) ----
+   Desktop and landscape tablets: a card under the Contact icon, top right. Portrait tablets and
+   phones: centred / a bottom sheet. --hm-vvh is the height left above the on-screen keyboard. */
+.hm-contact { --hm-vvh: 100dvh; width: min(440px, calc(100vw - 24px)); max-height: min(calc(100dvh - 24px), calc(var(--hm-vvh) - 16px)); padding: 22px 26px 20px; }
+.hm-contact h2 { text-align: start; font-size: 25px; margin: 0 0 2px; padding-right: 30px; }
+.hm-contact-sub { font-size: 13.5px; color: var(--h-grey-dark); margin: 0 0 12px; }
+.hm-contact-form { margin: 0; }
+.hm-c-label { display: block; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--h-grey-dark); margin: 10px 0 4px; padding: 0; }
+body.qm-vedic .hm-contact .hm-c-in, .hm-contact .hm-c-in {
+  display: block; width: 100%; box-sizing: border-box; min-height: 44px; padding: 8px 10px; margin: 0;
+  font: 15px/1.4 var(--h-body); color: var(--h-ink); background: var(--h-white);
+  border: 1px solid var(--h-grey-mid); border-radius: 2px; box-shadow: none;
+}
+.hm-contact .hm-c-in:focus { outline: 2px solid var(--h-ink); outline-offset: 0; border-color: var(--h-ink); }
+.hm-contact .hm-c-in[aria-invalid="true"] { border-color: var(--h-error); }
+.hm-contact .hm-c-ta { min-height: 104px; resize: vertical; }
+.hm-c-topics { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.hm-c-topics legend { width: 100%; }
+.hm-c-topics label { position: relative; }
+.hm-c-topics input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.hm-c-topics span { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border: 1px solid var(--h-grey-mid); font-size: 14px; background: var(--h-white); }
+.hm-c-topics input:checked + span { background: var(--h-ink); color: var(--h-white); border-color: var(--h-ink); }
+.hm-c-topics input:focus-visible + span { outline: 2px solid var(--h-ink); outline-offset: 2px; }
+.hm-c-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.hm-contact .hm-error { max-width: none; margin: 12px 0 0; }
+.hm-c-send { display: flex; width: 100%; justify-content: center; margin-top: 14px; min-height: 46px; }
+.hm-c-send[disabled] { opacity: 0.6; cursor: progress; }
+.hm-c-ok { margin-top: 14px; padding: 10px 12px; background: var(--h-ok-bg); color: var(--h-ok); border-left: 3px solid var(--h-ok); font-size: 14px; }
+.hm-c-ok[hidden] { display: none; }
+.hm-c-ok p { margin: 0 0 6px; }
+.hm-c-ref { font-family: var(--h-mono); font-size: 15px; letter-spacing: 0.04em; }
+.hm-c-ok .hm-link { color: var(--h-ink); font-size: 13.5px; }
+.hm-c-fine { line-height: 1.45; }
+@media (min-width: 1000px) and (min-height: 560px) {
+  .hm-contact { position: fixed; inset: 96px 24px auto auto; margin: 0; }
+}
+@media (max-width: 559px) {
+  .hm-contact { width: 100vw; max-width: 100vw; margin: auto 0 0; padding: 18px 16px 16px; border-left: 0; border-right: 0; border-bottom: 0; outline: 0; }
+}
+.hm-contact.is-kb { position: fixed; inset: calc(var(--hm-vvt, 0px) + 8px) 0 auto 0; margin: 0 auto; max-height: calc(var(--hm-vvh) - 16px); }
+@media (max-width: 559px) { .hm-contact.is-kb { inset: var(--hm-vvt, 0px) 0 auto 0; max-height: var(--hm-vvh); } }
 
 /* ---- 8. Small screens ---- */
 @media (max-width: 600px) {

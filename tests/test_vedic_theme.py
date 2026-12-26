@@ -119,8 +119,10 @@ for path in glob.glob(os.path.join(ROOT, "static", "css", "*.css")) + glob.glob(
         bare.append(f"{os.path.basename(path)}: {m.group(0)}")
 check("every var(--qm-status-*) outside vedic.css has a fallback" + (f" ({bare})" if bare else ""), not bare)
 check("about.css is not touched by the status sweep", "--qm-status-" not in read("static", "css", "about.css"))
-check("home.css uses status tokens only for errors, with fallbacks",
-      set(re.findall(r"--qm-status-[\w-]+", read("static", "css", "home.css"))) <= {"--qm-status-error", "--qm-status-error-bg"})
+# Errors, and since UI/UX Phase 1 Step 3 the Contact panel's "Received" (verified green).
+check("home.css uses status tokens only for errors and the sent message, with fallbacks",
+      set(re.findall(r"--qm-status-[\w-]+", read("static", "css", "home.css")))
+      <= {"--qm-status-error", "--qm-status-error-bg", "--qm-status-ok", "--qm-status-ok-bg"})
 
 print("Motif and icon files are ink only")
 for path in sorted(glob.glob(os.path.join(ROOT, "static", "images", "vedic", "*.svg"))

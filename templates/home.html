@@ -271,11 +271,44 @@
     </div>
   </dialog>
 
+  {# ============ Contact (home_contact.js, UI/UX Phase 1 Step 3) ============
+       Sends to the existing POST /api/support/ticket: the ticket lands in the Admin feed and the
+       founder is emailed (SUPPORT_NOTIFY_EMAIL, today founder@qumanity.in). No subject box: the
+       server makes one from the message. "website" is the honeypot the route already checks. #}
+  <dialog class="hm-dialog hm-contact" id="hm-contact" aria-labelledby="hm-contact-title">
+    <form method="dialog" class="hm-dialog-x-form"><button class="hm-dialog-x" id="hm-contact-close" value="close" data-i18n-attr="aria-label:home.dialog.close" aria-label="Close">×</button></form>
+    <h2 id="hm-contact-title" data-i18n="home.contact.title">Contact Qumanity</h2>
+    <p class="hm-contact-sub" data-i18n="home.contact.sub">Your message goes to the founder. We reply by email or phone.</p>
+    <form class="hm-contact-form" id="hm-contact-form" novalidate>
+      <label class="hm-c-label" for="hm-c-name" data-i18n="home.contact.name">Your name</label>
+      <input class="hm-c-in" id="hm-c-name" name="name" type="text" autocomplete="name" maxlength="200" required data-i18n-attr="placeholder:home.contact.name_ph" placeholder="Full name" />
+      <label class="hm-c-label" for="hm-c-contact" data-i18n="home.contact.contact">Email or phone</label>
+      <input class="hm-c-in" id="hm-c-contact" name="contact" type="text" autocomplete="email" maxlength="200" required inputmode="email" data-i18n-attr="placeholder:home.contact.contact_ph" placeholder="so we can reply" />
+      <fieldset class="hm-c-topics">
+        <legend class="hm-c-label" data-i18n="home.contact.about">About</legend>
+        <label><input type="radio" name="category" value="query" checked /><span data-i18n="home.contact.query">Question</span></label>
+        <label><input type="radio" name="category" value="complaint" /><span data-i18n="home.contact.complaint">Complaint</span></label>
+        <label><input type="radio" name="category" value="proposal" /><span data-i18n="home.contact.proposal">Idea</span></label>
+      </fieldset>
+      <label class="hm-c-label" for="hm-c-body" data-i18n="home.contact.message">Message</label>
+      <textarea class="hm-c-in hm-c-ta" id="hm-c-body" name="body" rows="4" maxlength="5000" required dir="auto" data-i18n-attr="placeholder:home.contact.message_ph" placeholder="Type your message…"></textarea>
+      <div class="hm-c-hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
+      <p class="hm-error" id="hm-c-error" role="alert" dir="auto" hidden></p>
+      <button type="submit" class="hm-btn hm-btn-solid hm-c-send" id="hm-c-send" data-i18n="home.contact.send">Send message</button>
+    </form>
+    <div class="hm-c-ok" id="hm-c-ok" role="status" hidden>
+      <p><span aria-hidden="true">✓</span> <span data-i18n="home.contact.ok">Received. Your reference is</span> <b class="hm-c-ref" id="hm-c-ref"></b></p>
+      <button type="button" class="hm-link" id="hm-c-again" data-i18n="home.contact.again">Send another message</button>
+    </div>
+    <p class="hm-fine hm-c-fine"><span data-i18n="home.contact.fine_pre">Complaints about content or your data: see</span> <a href="{{ url_for('terms_of_service') }}#grievance" data-i18n="home.foot.grievance">Grievance Officer</a>. <span data-i18n="home.contact.fine_post">Members who are signed in can also use the Help button inside the dashboard.</span></p>
+  </dialog>
+
   {% with i18n_areas="common home" %}{% include "partials/_i18n.html" %}{% endwith %}
   <script src="{{ static_versioned('js/home_signin.js') }}"></script>
   <script src="{{ static_versioned('js/home_clock.js') }}"></script>
   <script src="{{ static_versioned('js/home_stats.js') }}"></script>
   <script src="{{ static_versioned('js/home_newuser.js') }}"></script>
+  <script src="{{ static_versioned('js/home_contact.js') }}"></script>
   <script src="{{ url_for('static', filename='js/logo_nav.js') }}"></script>
 </body>
 </html>
