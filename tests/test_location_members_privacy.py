@@ -133,7 +133,7 @@ for fam in (family_local, family_far):
     raw_exec("INSERT INTO personal_group_members (group_id, user_id, status, created_at) VALUES (?, ?, 'approved', ?)",
              (gid, uid(fam), now))
 
-COUNT_ONLY_BIG = {"members": [], "count": 6, "names_shown": False}
+COUNT_ONLY_BIG = {"members": [], "count": 5, "names_shown": False}  # 6 members, rounded to the nearest 5 (owner, 2026-12-26)
 LT5 = {"members": [], "count": "<5", "names_shown": False}
 PRIVATE = {"id": None, "name": "Private member", "gender": None, "age_category": None, "private": True}
 

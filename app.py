@@ -42,6 +42,7 @@ import pipeline_core
 import pipeline_scheduler
 import profile_picture_core
 import test_cycle_scheduler
+import count_privacy
 import elemental_core
 import folder_connector
 import folder_sync
@@ -7483,7 +7484,10 @@ def api_country_stats(country_id):
         (country_id,),
     ).fetchall()
     conn.close()
-    return jsonify(elemental_core.registered_user_stats_from_rows(rows))
+    # Same people-count rule as every other public figure (owner, 2026-12-26): 1-4 -> "<5", 5+ to
+    # the nearest 5. Same fields and shape as before; no web page or app version calls this route
+    # (checked qumanity-app history to 1b315e7), so nothing reads the old exact numbers.
+    return jsonify(_suppress_registered_user_stats(elemental_core.registered_user_stats_from_rows(rows)))
 
 
 @app.route("/api/continent/stats/<path:continent_id>")
@@ -7499,7 +7503,10 @@ def api_continent_stats(continent_id):
         (continent_id,),
     ).fetchall()
     conn.close()
-    return jsonify(elemental_core.registered_user_stats_from_rows(rows))
+    # Same people-count rule as every other public figure (owner, 2026-12-26): 1-4 -> "<5", 5+ to
+    # the nearest 5. Same fields and shape as before; no web page or app version calls this route
+    # (checked qumanity-app history to 1b315e7), so nothing reads the old exact numbers.
+    return jsonify(_suppress_registered_user_stats(elemental_core.registered_user_stats_from_rows(rows)))
 
 
 _LOCATION_STATS_LEVELS = ("continent", "country", "zone", "state", "district", "tehsil", "village")
@@ -7508,12 +7515,14 @@ _LOCATION_STATS_LEVELS = ("continent", "country", "zone", "state", "district", "
 def _suppress_small_count(value):
     """Small-count suppression: a person-count of 1-4 is returned as the string "<5"
     instead of a number, so no breakdown (gender/age/element/sign/total) can ever
-    isolate a group of fewer than 5 people. A true 0 is left as 0 (nobody to
+    isolate a group of fewer than 5 people, and 5 or more is rounded to the nearest 5
+    (owner, 2026-12-26) so a hidden "<5" can't be worked out by subtracting the others
+    from the total -- see count_privacy.public_count. A true 0 is left as 0 (nobody to
     re-identify, and the dashboard's empty-state check relies on it staying a real
     0). Not applied to karma_total/qoins_wallet_balance below -- those are point/
     currency sums, not person counts, so they don't carry the same re-identification
     risk that this rule exists to prevent."""
-    return "<5" if isinstance(value, int) and 0 < value < 5 else value
+    return count_privacy.public_count(value)
 
 
 def _suppress_registered_user_stats(stats):
@@ -7620,8 +7629,8 @@ def api_location_stats(level, location_id):
     over which side of a user's location this checks (?basis=birth|present,
     default present -- the dashboard's Global/Public tabs need present-
     location stats, which /api/country/stats and /api/continent/stats have
-    never covered; those two routes are untouched, still birth-only, still
-    used by the homepage and registration wizard). Every person-count field
+    never covered; those two routes are still birth-only, and since 2026-12-26 apply the same
+    count rule). Every person-count field
     (total_humans, gender, age_bands, elements, signs) has small-count
     suppression applied -- see _suppress_small_count."""
     if level not in _LOCATION_STATS_LEVELS and level != "earth":
@@ -7759,6 +7768,8 @@ def api_location_members(village_id):
         # same-tehsil and neighbour viewers get "<5" with no list.
         if not local or (count == "<5" and not resident):
             return jsonify({"members": [], "count": count, "names_shown": False})
+        if isinstance(count, int):
+            count = len(rows)  # the names are listed, so the exact count hides nothing (rounding is for counts alone)
         hidden = {
             r["id"] for r in rows
             if r["hide_identity"] and not social_core.is_family_member(conn, r["id"], viewer_id)
@@ -7847,9 +7858,8 @@ def api_home_stats():
     Returns the headline total, the scope's fact tiles, per-region counts for the map's hover
     labels (India: per state and per zone; Sub-continent / Asia / Earth: per country), and the
     full gender/age/element/zodiac breakdown for the lower Live Stats section. EVERY person-count
-    goes through _suppress_small_count (1-4 -> "<5") -- unlike the older /api/country/stats and
-    /api/continent/stats, which are left unsuppressed on purpose for now because the phone app
-    may call them (owner decision 2026-12-02)."""
+    goes through _suppress_small_count (1-4 -> "<5", 5+ to the nearest 5), as do the older
+    /api/country/stats and /api/continent/stats since 2026-12-26."""
     scope = request.args.get("scope", "india")
     if scope not in HOME_STATS_SCOPES:
         return jsonify({"error": "scope must be one of: " + ", ".join(HOME_STATS_SCOPES)}), 400
@@ -7899,8 +7909,9 @@ def api_home_stats():
 
     def share_of(part, whole):
         # A percentage of a small group re-identifies like the count would -- only shown when
-        # both counts are 5 or more (same reasoning as location_elements_row_to_dict).
-        return int(100 * part / whole + 0.5) if whole >= 5 and part >= 5 else None
+        # both counts are 5 or more, and worked out from the rounded counts so it can't give
+        # back the exact figures (same reasoning as location_elements_row_to_dict).
+        return count_privacy.public_share(part, whole)
 
     world = _load_json(WORLD_DATA_FILE)
     asia = next((c for c in world.get("continents", []) if c.get("id") == HOME_STATS_CONTINENT_ID), {})

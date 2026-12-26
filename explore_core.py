@@ -7,7 +7,7 @@ and the place's statistics. Posting and voting stay with residents, on their own
 Privacy for visitors (owner decisions #5 and #6):
   - a hide_identity author or commenter is shown as "Private member" with no name, Public ID,
     photo or gender, unless the viewer is their own Family (same rule as social_core);
-  - person counts of 1-4 are shown as "<5".
+  - person counts of 1-4 are shown as "<5"; 5 or more are rounded to the nearest 5.
 A resident of the place sees what their own dashboard board already shows them.
 
 The board itself comes from board_core.board_view(), given the place's chain from the search
@@ -16,6 +16,7 @@ no vote, post, comment or seed. The Back Office Location Explorer shows this sam
 (?embed=1), after logging the open (app.py's /api/office/explorer/open).
 """
 
+import count_privacy
 import board_core
 import search_core
 import social_core
@@ -71,7 +72,7 @@ def _hidden_ids(conn, user_ids, viewer_id):
 
 
 def _suppress(value):
-    return "<5" if isinstance(value, int) and 0 < value < 5 else value
+    return count_privacy.public_count(value)  # 1-4 -> "<5", 5+ to the nearest 5 (owner, 2026-12-26)
 
 
 def read_only_board(conn, viewer, place, resident):

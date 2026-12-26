@@ -10,6 +10,7 @@ regardless of whether a full kundali could be computed.
 
 from __future__ import annotations
 
+import count_privacy
 import datetime as dt
 import json
 
@@ -241,17 +242,20 @@ def registered_user_stats_from_rows(rows) -> dict:
 
 
 def _suppress_small_count(value):
-    """Same rule as app.py's _suppress_small_count (1-4 -> "<5", 0 stays 0) -- duplicated here,
-    not imported, to avoid a circular import (app.py imports elemental_core, not the reverse).
+    """Same rule as app.py's _suppress_small_count (1-4 -> "<5", 0 stays 0, 5 or more rounded to
+    the nearest 5) -- both call count_privacy.public_count, which imports nothing, so there is
+    no circular import (app.py imports elemental_core, not the reverse).
     Used for every person-count this module returns: total_users, birth_users, each element
     count in location_elements_row_to_dict, and the zone/state/total_members counts in
     india_scoreboard. The rule is identical regardless of which population is being counted."""
-    return "<5" if isinstance(value, int) and 0 < value < 5 else value
+    return count_privacy.public_count(value)
 
 
 def location_elements_row_to_dict(row) -> dict:
     total = row["total_users"] or 0
-    pct = lambda n: round(100 * n / total, 1) if total else 0.0
+    # Percentages come from the rounded counts (owner, 2026-12-26), so they can't give back
+    # the exact figures that the rounding hides.
+    pct = lambda n: count_privacy.public_share(n, total, 1) or 0.0
 
     def suppressed_count_and_pct(raw_count):
         """A count's percentage is nulled whenever the count itself is suppressed -- a
@@ -262,7 +266,7 @@ def location_elements_row_to_dict(row) -> dict:
         percentage = pct(count)
         if 0 < count < 5:
             return "<5", None
-        return count, percentage
+        return _suppress_small_count(count), percentage
 
     fire_count, fire_percentage = suppressed_count_and_pct(row["fire_count"])
     earth_count, earth_percentage = suppressed_count_and_pct(row["earth_count"])

@@ -80,11 +80,11 @@ client = appmod.app.test_client()
 
 print("children one level down")
 r = client.get("/api/location/stats/state/ES.OR?basis=present&children=1").get_json()
-check("state total is 11 (demo/removed left out)", r["total_humans"] == 11)
+check("state total 11 -> 10 (demo/removed left out; 5+ rounded to the nearest 5)", r["total_humans"] == 10)
 kids = r.get("children") or []
 check("children are districts", kids and all(k["level"] == "district" for k in kids))
 check("biggest first: Puri 8 then Khordha", [k["id"] for k in kids] == ["ES.OR.D", "ES.OR.E"])
-check("Puri count 8", kids and kids[0]["count"] == 8)
+check("Puri count 8 -> 10", kids and kids[0]["count"] == 10)
 check("Khordha 3 shown as <5", len(kids) > 1 and kids[1]["count"] == "<5")
 
 r = client.get("/api/location/stats/zone/IND%2FES?basis=present&children=1").get_json()
@@ -98,7 +98,7 @@ check("district with no tehsil data: empty children list", r.get("children") == 
 
 print("earth level")
 r = client.get("/api/location/stats/earth/earth?basis=present&children=1").get_json()
-check("earth counts everyone real (19)", r["total_humans"] == 19)
+check("earth counts everyone real (19 -> 20)", r["total_humans"] == 20)
 check("earth children are continents", [k["level"] for k in r["children"]] == ["continent"])
 check("earth has no karma sum", "karma_total" not in r)
 check("earth has no wallet sum", "qoins_wallet_balance" not in r)
