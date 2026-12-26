@@ -3,12 +3,14 @@
     member (ui_langs, from app.py). Optional before including:
       picker_btn_class      the button's classes (default "qm-lang-btn")
       picker_show_current   true: the button shows the current language's name; false: a globe
-      picker_icon           text shown instead of the globe (the homepage's "अA" icon) -#}
+      picker_icon           text shown instead of the globe (the homepage's "अA" icon); with
+                            picker_show_current too, the icon sits in the button and the current
+                            language's name is shown under it (the dashboard header) -#}
 {%- set _langs = ui_langs() -%}
 {%- set _current = (_langs | selectattr('code', 'equalto', lang) | first) or _langs[0] -%}
 <div class="dq-pop qm-lang-pop" data-qm-lang-picker>
   <button type="button" class="{{ picker_btn_class | default('qm-lang-btn') }}" data-qm-lang-btn aria-haspopup="listbox" aria-expanded="false" data-i18n-attr="aria-label:common.language|title:common.language" aria-label="Language" title="Language">
-    {%- if picker_show_current %}<span class="qm-lang-current">{{ _current.native }}</span>{% elif picker_icon %}<span class="qm-lang-icon" aria-hidden="true">{{ picker_icon }}</span>{% else %}🌐{% endif -%}
+    {%- if picker_show_current and picker_icon %}<span class="qm-lang-icon" aria-hidden="true">{{ picker_icon }}</span><span class="qm-lang-under"><span class="qm-lang-current">{{ _current.native }}</span></span>{% elif picker_show_current %}<span class="qm-lang-current">{{ _current.native }}</span>{% elif picker_icon %}<span class="qm-lang-icon" aria-hidden="true">{{ picker_icon }}</span>{% else %}🌐{% endif -%}
   </button>
   <ul class="dq-menu qm-lang-menu" data-qm-lang-menu role="listbox" data-i18n-attr="aria-label:common.language" aria-label="Language" hidden>
     {%- for l in _langs %}

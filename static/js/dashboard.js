@@ -729,10 +729,14 @@
   function elementLabel(name) { return T("zodiac.element." + String(name).toLowerCase(), name); }
   function signLabel(name) { return T("zodiac.sign." + String(name).toLowerCase(), name); }
   var GENDER_ORDER = ["female", "male", "both"];
-  var GENDER_COLORS = { female: "#E85D9E", male: "#4FA3E0", both: "#B08BF0" };
+  // Dashboard v2 (Vedic theme): the owner-approved tattva colours and ink/grey for gender.
+  var VEDIC = document.body.classList.contains("qm-vedic");
+  var GENDER_COLORS = VEDIC ? { female: "#111111", male: "#8C8C8C", both: "#5E5E5E" }
+    : { female: "#E85D9E", male: "#4FA3E0", both: "#B08BF0" };
 
   var ELEMENT_ORDER = ["Fire", "Earth", "Air", "Water"];
-  var ELEMENT_COLORS = { Fire: "#FF5B45", Earth: "#5FB85C", Air: "#4FC3D9", Water: "#4A7FE0" };
+  var ELEMENT_COLORS = VEDIC ? { Fire: "#D2582A", Earth: "#C9A227", Air: "#4C78A8", Water: "#7E95A8" }  // Agni, Prithvi, Vayu, Jala
+    : { Fire: "#FF5B45", Earth: "#5FB85C", Air: "#4FC3D9", Water: "#4A7FE0" };
 
   // Canonical Aries->Pisces wheel order and element groupings, matching zodiac_core.py's own
   // ZODIAC_RANGES -- reused here rather than re-derived, so the two can never drift apart.
@@ -863,9 +867,10 @@
     return svg;
   }
 
-  function legendRow(color, label, value, total) {
+  function legendRow(color, label, value, total, element) {
     var row = el("div", "qm-legend-row");
-    var swatch = el("span", "qm-legend-swatch"); swatch.style.background = color;
+    // element: Fire/Earth/Air/Water gives the swatch its tattva shape (dashboard_v2.css).
+    var swatch = el("span", "qm-legend-swatch" + (element ? " qm-tattva qm-tattva-" + element.toLowerCase() : "")); swatch.style.background = color;
     row.appendChild(swatch);
     row.appendChild(el("span", "qm-legend-label", label));
     row.appendChild(el("span", "qm-legend-pct", pctLabel(value, total)));
@@ -918,7 +923,7 @@
     chart.appendChild(buildDonutSVG(ELEMENT_ORDER.map(function (name) {
       return { frac: sliceFraction(stats.elements[name], total), color: ELEMENT_COLORS[name], title: elementLabel(name) };
     }), 120, 20));
-    ELEMENT_ORDER.forEach(function (name) { legend.appendChild(legendRow(ELEMENT_COLORS[name], elementLabel(name), stats.elements[name], total)); });
+    ELEMENT_ORDER.forEach(function (name) { legend.appendChild(legendRow(ELEMENT_COLORS[name], elementLabel(name), stats.elements[name], total, name)); });
   }
 
   // Four small pies, one per element, each showing its own 3 signs -- matches the Phone App's
@@ -950,7 +955,31 @@
     chart.appendChild(grid);
   }
 
+  // Road to activation (dashboard v2, owner approved 26 Dec 2026): a village's members against the
+  // goal. It uses the panel's own total, so it never shows a figure the rest of the panel hides
+  // (1-4 stays "<5", and any rounding the stats answer applies carries over). The goal is the
+  // owner's first-villages figure (decision D15, 22 Dec 2026).
+  var VILLAGE_GOAL = 120;
+  function renderRoad(prefix, stats) {
+    var box = document.getElementById(prefix + "-road");
+    var panel = document.getElementById(prefix + "-content");
+    if (!box) return;
+    box.hidden = !(panel && panel.dataset.level === "village");
+    if (box.hidden) return;
+    var total = stats.total_humans, known = typeof total === "number";
+    document.getElementById(prefix + "-road-n").textContent = formatCount(total);
+    document.getElementById(prefix + "-road-of").textContent = T("dash.v2.of_goal", "of {goal} members", { goal: N(VILLAGE_GOAL) });
+    var share = known ? Math.min(total, VILLAGE_GOAL) / VILLAGE_GOAL : (isSuppressed(total) ? SUPPRESSED_SIZE_ESTIMATE / VILLAGE_GOAL : 0);
+    document.getElementById(prefix + "-road-fill").style.width = (share * 100) + "%";
+    var togo = document.getElementById(prefix + "-road-togo");
+    togo.textContent = known && total < VILLAGE_GOAL ? T("dash.v2.to_go", "{n} to go", { n: N(VILLAGE_GOAL - total) }) : "";
+    document.getElementById(prefix + "-road-note").textContent = known && total >= VILLAGE_GOAL
+      ? T("dash.v2.road_reached", "Goal reached: the village council can open.")
+      : T("dash.v2.road_note", "The village council opens at {goal} members, with at least 5 men and 5 women for each sign.", { goal: N(VILLAGE_GOAL) });
+  }
+
   function renderRegisteredStats(prefix, stats) {
+    renderRoad(prefix, stats);
     var totalEl = document.getElementById(prefix + "-total");
     if (!totalEl) return;
     totalEl.textContent = formatCount(stats.total_humans);
@@ -1512,6 +1541,13 @@
     }
   }
 
+  // The level the page opens on is the tab marked active in the template (the lowest level the
+  // member has, since the 1 Dec 2026 tab reversal), so the board, the side panel and the strip agree.
+  function activeRoot(groupId, fallback) {
+    var btn = document.querySelector("#" + groupId + " .qm-panel-tab.is-active");
+    return (btn && btn.getAttribute("data-root")) || fallback;
+  }
+
   function wireRootTabs(groupId, onPick) {
     var group = document.getElementById(groupId);
     if (!group) return;
@@ -1814,11 +1850,11 @@
     loadTreeData().then(function () {
       if (document.getElementById("global-explorer-tree")) {
         wireRootTabs("global-root-tabs", renderGlobalExplorer);
-        renderGlobalExplorer("earth");
+        renderGlobalExplorer(activeRoot("global-root-tabs", "earth"));
       }
       if (document.getElementById("public-explorer-tree")) {
         wireRootTabs("public-root-tabs", renderPublicExplorer);
-        renderPublicExplorer("zone");
+        renderPublicExplorer(activeRoot("public-root-tabs", "zone"));
       }
     }).catch(function (err) { console.error("Failed to load dashboard explorer data", err); });
   }

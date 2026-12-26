@@ -751,6 +751,10 @@
     if (timeEl) timeEl.textContent = d.time;
     if (sunEl) sunEl.textContent = "☉ " + signLabel(signOnly(d.panchang.surya_maas));
     if (moonEl) moonEl.textContent = "☾ " + signLabel(signOnly(d.panchang.chandra_rashi));
+    // Dashboard v2 almanac strip: the tithi and the lunar month too (shown on wider screens).
+    var tithiEl = $("tb-inline-tithi"), maasEl = $("tb-inline-maas");
+    if (tithiEl) { tithiEl.textContent = d.panchang.tithi || ""; tithiEl.hidden = !d.panchang.tithi; }
+    if (maasEl) { maasEl.textContent = d.panchang.chandra_maas ? chandraMaasLabel(d.panchang.chandra_maas) : ""; maasEl.hidden = !d.panchang.chandra_maas; }
   }
 
   var tWeather = null; // the last weather reading, so a language switch can redraw without refetching

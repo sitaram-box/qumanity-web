@@ -1,0 +1,368 @@
+/* dashboard_v2.css -- the Dashboard's new look (owner approved the v2 mockups, 26 Dec 2026).
+   Loaded by templates/dashboard.html after vedic_dashboard.css, only with the Vedic theme on, and
+   every rule is scoped to body.qm-vedic, so the theme switch still turns all of it off. Layout and
+   chrome only: same panels, ids and scripts as before.
+
+   - Header: one row (Q lockup, the member's name and Public ID, round labelled icons), then a thin
+     almanac strip (date, time, tithi, Sun and Moon signs, lunar month) across the full width.
+   - Bottom bar: the four timelines spread evenly, Global in the left corner and Private in the
+     right corner, on every screen size. The active one is inked with a rule above it.
+   - Level strip and board header: small-caps level names and line icons instead of emoji.
+   - Wide screens (1100 px and up, so a 10-11 inch tablet held sideways and every desktop): the
+     statistics column stops being a pull-out drawer and stands beside the board as framed panels
+     (road to activation, who lives here, the council). Narrower screens keep the drawer.
+   Status colours (the road's amber and green) are status signals and stay in colour. */
+
+/* ---------- Header: one row ---------- */
+body.qm-vedic .qm-header {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "brand icons" "alm alm";
+  align-items: center; column-gap: 16px; row-gap: 8px; padding: 10px 22px 0; border-bottom: 0;
+  background: var(--v-paper);
+}
+body.qm-vedic .qm-header .qm-dash-brand { grid-area: brand; display: flex; flex-direction: row; align-items: center; gap: 14px; min-width: 0; }
+body.qm-vedic .qm-header .qm-dash-brand-id {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 1px; padding-left: 14px;
+  border-left: 1px solid var(--v-grey-light); min-width: 0;
+}
+body.qm-vedic .qm-dash-brand-name { font: 600 0.95rem/1.2 var(--v-font-body); color: var(--v-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+body.qm-vedic .qm-dash-brand-pid { font: 400 0.78rem/1.2 var(--v-font-mono); color: var(--v-grey-dark); letter-spacing: 0.04em; padding: 0; background: none; border: 0; }
+body.qm-vedic .qm-v-lockup img { width: 44px; height: 44px; }
+body.qm-vedic .qm-v-wordmark { font-size: 1.6rem; }
+
+body.qm-vedic .qm-header .qm-header-actions { display: contents; }
+body.qm-vedic .qm-header .qm-header-actions-top { grid-area: icons; display: flex; align-items: flex-start; gap: 12px; }
+body.qm-vedic .qm-header .qm-header-actions-bottom { grid-area: alm; display: block; margin: 0 -22px; }
+
+/* A round icon with its name under it. */
+body.qm-vedic .dq-lab { display: flex; flex-direction: column; align-items: center; gap: 3px; position: relative; text-decoration: none; color: var(--v-grey-dark); }
+body.qm-vedic .dq-lab > small { font: 400 0.68rem/1.1 var(--v-font-body); color: var(--v-grey-dark); white-space: nowrap; }
+body.qm-vedic .qm-header .dq-dot.dq-dot-icon,
+body.qm-vedic .qm-header .dq-lab > .dq-dot {
+  width: 44px; height: 44px; min-width: 44px; padding: 0; border-radius: 50%;
+  border: 1.5px solid var(--v-ink); background: var(--v-white); color: var(--v-ink);
+  display: inline-grid; place-items: center; cursor: pointer;
+}
+body.qm-vedic .qm-header .dq-dot-icon svg { width: 20px; height: 20px; stroke-width: 1.6; }
+body.qm-vedic .qm-header .dq-dot-icon:hover,
+body.qm-vedic .qm-header .dq-dot-icon[aria-expanded="true"],
+body.qm-vedic .qm-header a.dq-lab:hover > .dq-dot { background: var(--v-ink); color: var(--v-paper); }
+body.qm-vedic .qm-header .qm-lang-icon { font: 400 0.95rem/1 var(--v-font-display); }
+/* The unread count: a status dot (red stays red). */
+body.qm-vedic .qm-header .dq-badge { top: -3px; right: -3px; border-color: var(--v-paper); }
+
+/* ---------- Almanac strip ---------- */
+body.qm-vedic .qm-header .qm-timebox-box {
+  width: 100%; display: flex; align-items: center; justify-content: center; flex-wrap: nowrap; gap: 0;
+  padding: 6px 16px; min-height: 34px; border: 0; border-radius: 0;
+  border-top: 1px solid var(--v-ink); border-bottom: 3px double var(--v-ink);
+  background: var(--v-paper); color: var(--v-grey-dark); font: 400 0.8rem/1.3 var(--v-font-body);
+  white-space: nowrap; overflow: hidden; cursor: pointer;
+}
+body.qm-vedic .qm-header .qm-timebox-box:hover { background: var(--v-white); color: var(--v-ink); }
+body.qm-vedic .qm-header .qm-timebox-box > span { display: inline-flex; align-items: center; color: var(--v-grey-dark); }
+body.qm-vedic .qm-header .qm-timebox-box > span[hidden] { display: none; }
+body.qm-vedic .qm-header .qm-timebox-box > span + span::before {
+  content: ""; width: 4px; height: 4px; margin: 0 14px; background: var(--v-grey-mid); transform: rotate(45deg); flex: none;
+}
+body.qm-vedic .qm-header .qm-timebox-box .tb-inline-date { color: var(--v-ink); font-weight: 600; }
+body.qm-vedic .qm-header .qm-timebox-box .tb-inline-sun { color: #A5401B; }   /* Agni: the Sun's colour */
+body.qm-vedic .qm-header .qm-timebox-box .tb-inline-moon { color: #7A6213; }  /* Prithvi: the Moon's sign colour */
+
+/* ---------- Bottom bar: Global left corner ... Private right corner ---------- */
+body.qm-vedic .qm-bottom-nav {
+  justify-content: space-between; align-items: stretch;
+  padding: 0 max(12px, env(safe-area-inset-left, 0px)) env(safe-area-inset-bottom, 0px) max(12px, env(safe-area-inset-right, 0px));
+  background: var(--v-paper); border-top: 3px double var(--v-ink); box-shadow: none;
+}
+body.qm-vedic .qm-bottom-nav-btn {
+  flex: 0 0 auto; min-width: 96px; min-height: 60px; padding: 8px 14px 9px; position: relative;
+  background: none; color: var(--v-grey-dark); font-family: var(--v-font-body);
+}
+body.qm-vedic .qm-bottom-nav-btn:hover { background: none; color: var(--v-ink); }
+body.qm-vedic .qm-bottom-nav-btn.is-active { background: none; color: var(--v-ink); }
+body.qm-vedic .qm-bottom-nav-btn.is-active::before { content: ""; position: absolute; left: 8px; right: 8px; top: -3px; height: 3px; background: var(--v-ink); }
+body.qm-vedic .qm-bottom-nav-btn .qm-nav-ico { display: grid; place-items: center; filter: none; font-size: 0; }
+body.qm-vedic .qm-bottom-nav-btn .qm-nav-ico svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+body.qm-vedic .qm-bottom-nav-btn small { font: 400 0.8rem/1.2 var(--v-font-body); letter-spacing: 0; }
+body.qm-vedic .qm-bottom-nav-btn.is-active small { font-weight: 600; }
+
+/* ---------- Line icons in buttons ---------- */
+body.qm-vedic .qm-ico { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; vertical-align: -3px; }
+
+/* ---------- Level strip (Village ... Zone, Country ... Earth) ---------- */
+body.qm-vedic .qm-location-tabs-row { padding: 0; gap: 0; background: var(--v-white); border: 1px solid var(--v-ink); border-radius: 0; }
+body.qm-vedic .qm-location-tabs-row .qm-panel-tab {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+  min-height: 52px; padding: 7px 8px; border-radius: 0; border-right: 1px solid var(--v-grey-light);
+  font: 400 0.9rem/1.2 var(--v-font-body); color: var(--v-ink); background: transparent; box-shadow: none;
+}
+body.qm-vedic .qm-location-tabs-row .qm-panel-tab:last-child { border-right: 0; }
+body.qm-vedic .qm-location-tabs-row .qm-panel-tab .qm-lvl { font: 400 0.6rem/1 var(--v-font-body); letter-spacing: 0.12em; text-transform: uppercase; color: var(--v-grey-mid); }
+body.qm-vedic .qm-location-tabs-row .qm-panel-tab.is-active { background: var(--v-ink); color: var(--v-paper); }
+body.qm-vedic .qm-location-tabs-row .qm-panel-tab.is-active .qm-lvl { color: #BBB; }
+
+/* ---------- Board header: place name and framed chips ---------- */
+body.qm-vedic .bd-head { gap: 8px; padding: 12px 14px; border-bottom: 1px solid var(--v-grey-light); background: var(--v-paper); }
+body.qm-vedic .bd-headtext .bd-title { font: 400 1.6rem/1.1 var(--v-font-display); }
+body.qm-vedic :is(.bd-groups, .bd-stats, .bd-qp, .bd-contact-agent) {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 12px;
+  font: 400 0.84rem var(--v-font-body); border: 1px solid var(--v-ink); border-radius: 2px;
+}
+
+/* ---------- Frames: the double rule of the mockups ---------- */
+body.qm-vedic .qm-v2-frame {
+  background: var(--v-white); border: 1px solid var(--v-ink); outline: 1px solid var(--v-ink); outline-offset: 3px;
+  padding: 14px 15px; margin: 4px 4px 18px;
+}
+body.qm-vedic .qm-v2-frame[hidden] { display: none; }
+body.qm-vedic .qm-v2-kicker { margin: 0 0 4px; font: 400 0.62rem/1.2 var(--v-font-body); letter-spacing: 0.14em; text-transform: uppercase; color: var(--v-grey-mid); }
+body.qm-vedic .qm-v2-title { margin: 0 0 6px; font: 400 1.2rem/1.15 var(--v-font-display); color: var(--v-ink); }
+
+/* Road to activation */
+body.qm-vedic .qm-road-line { display: flex; align-items: baseline; gap: 8px; margin: 2px 0 0; color: var(--v-ink); flex-wrap: wrap; }
+body.qm-vedic .qm-road-n { font: 400 2.1rem/1 var(--v-font-display); }
+body.qm-vedic .qm-road-togo { margin-left: auto; color: var(--qm-status-warn, #8A5A00); font-size: 0.78rem; }
+body.qm-vedic .qm-road-bar { position: relative; height: 9px; margin: 8px 0 6px; border: 1px solid var(--v-ink); background: var(--v-paper); }
+body.qm-vedic .qm-road-bar i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--qm-status-warn-fill, #E8A200); }
+body.qm-vedic .qm-road-note { margin: 0; font-size: 0.8rem; color: var(--v-grey-dark); }
+
+/* ---------- Wide screens: the side panel stands beside the board ---------- */
+@media (min-width: 1100px) {
+  body.qm-vedic .qm-dash-3col { grid-template-columns: minmax(0, 1fr) 340px; grid-template-rows: auto 1fr; column-gap: 22px; }
+  body.qm-vedic .qm-dash-3col > .qm-location-tabs-row { grid-column: 1; grid-row: 1; }
+  body.qm-vedic .qm-dash-3col > .qm-center-col { grid-column: 1; grid-row: 2; }
+  body.qm-vedic .qm-dash-3col > .qm-stats-col {
+    grid-column: 2; grid-row: 1 / span 2; position: sticky; top: 12px; z-index: 1;
+    transform: none; transition: none; width: auto; max-height: calc(100dvh - 190px); overflow-y: auto;
+    padding: 0 6px 0 0; border: 0; border-radius: 0; background: transparent; box-shadow: none;
+  }
+  body.qm-vedic .qm-dash-3col > .qm-stats-ribbon { display: none; }
+  /* Road to activation first, then the council, then the rest of the numbers. */
+  body.qm-vedic .qm-dash-3col > .qm-stats-col { display: flex; flex-direction: column; }
+  body.qm-vedic .qm-dash-3col > .qm-stats-col > .qm-stats-panel { display: contents; }
+  body.qm-vedic .qm-dash-3col > .qm-stats-col .qm-road { order: -5; }
+  body.qm-vedic .qm-dash-3col > .qm-stats-col [id$="-gender-section"] { order: -4; }
+  body.qm-vedic .qm-dash-3col > .qm-stats-col [id$="-age-section"] { order: -3; }
+  body.qm-vedic .qm-dash-3col > .qm-stats-col [id$="-element-section"] { order: -2; }
+  body.qm-vedic .qm-dash-3col > .qm-stats-col > #qm-elections-card { order: -1; }
+}
+/* The pull tab for the drawer on narrower screens: an ink tab with a line icon. */
+body.qm-vedic .qm-stats-ribbon { width: 30px; height: 64px; color: var(--v-paper); }
+body.qm-vedic .qm-stats-ribbon .qm-ico { width: 18px; height: 18px; }
+/* The side panel's own cards, in the drawer and beside the board alike. */
+body.qm-vedic .qm-stats-col > .qm-dash-card,
+body.qm-vedic .qm-stats-col .qm-stats-section {
+  background: var(--v-white); border: 1px solid var(--v-ink); outline: 1px solid var(--v-ink); outline-offset: 3px;
+  border-radius: 0; box-shadow: none; padding: 14px 15px; margin: 4px 4px 18px;
+}
+body.qm-vedic .qm-stats-col .qm-stats-section[hidden] { display: none; }
+body.qm-vedic .qm-stats-col .qm-stats-section-title { font: 400 0.62rem/1.2 var(--v-font-body); letter-spacing: 0.14em; text-transform: uppercase; color: var(--v-grey-mid); margin-bottom: 6px; }
+body.qm-vedic .qm-stats-col .qm-stats-location-header h2 { font: 400 1.25rem/1.15 var(--v-font-display); color: var(--v-ink); margin: 4px 4px 10px; }
+body.qm-vedic .qm-stats-col .qm-stat-big-number { font: 400 1.9rem/1 var(--v-font-display); color: var(--v-ink); }
+body.qm-vedic .qm-stats-col .qm-stat-big-label { font-size: 0.78rem; color: var(--v-grey-dark); }
+body.qm-vedic .qm-stats-col .qm-dash-card > h2 { font: 400 1.2rem/1.15 var(--v-font-display); color: var(--v-ink); }
+body.qm-vedic .qp5-avatar { filter: grayscale(1); background: var(--v-paper); border: 1px solid var(--v-grey-mid); color: var(--v-ink); }
+body.qm-vedic .qp5-role { font-family: var(--v-font-display); font-weight: 400; color: var(--v-ink); }
+
+/* ---------- Main column cards: framed like the mockups ---------- */
+body.qm-vedic .bd { border: 1px solid var(--v-ink); border-radius: 0; background: var(--v-white); }
+body.qm-vedic :is(.pv-card, .qm-dash-card, #gs-card) { border: 1px solid var(--v-ink); outline: 1px solid var(--v-ink); outline-offset: 3px; border-radius: 0; box-shadow: none; }
+
+/* ---------- Portrait tablets (641-1099 px) ---------- */
+@media (max-width: 1099px) {
+  body.qm-vedic .qm-header .qm-timebox-box .tb-inline-maas { display: none; }
+}
+/* ---------- Phones ---------- */
+@media (max-width: 640px) {
+  body.qm-vedic .qm-header { padding: 8px 14px 0; column-gap: 10px; flex-wrap: nowrap; }
+  body.qm-vedic .qm-header .qm-header-actions { width: auto; }
+  body.qm-vedic .qm-header .qm-header-actions-top { gap: 8px; flex-wrap: nowrap; justify-content: flex-end; }
+  body.qm-vedic .qm-header .qm-header-actions-bottom { margin: 0 -14px; align-self: auto; }
+  body.qm-vedic .qm-header .qm-dash-brand-id { display: none; }
+  body.qm-vedic .qm-v-lockup img { width: 34px; height: 34px; }
+  body.qm-vedic .qm-v-wordmark { font-size: 1.2rem; }
+  body.qm-vedic .dq-lab > small { display: none; }
+  body.qm-vedic .qm-header .dq-dot.dq-dot-icon, body.qm-vedic .qm-header .dq-lab > .dq-dot { width: 40px; height: 40px; min-width: 40px; }
+  body.qm-vedic .qm-header .qm-timebox-box { font-size: 0.76rem; padding: 5px 10px; }
+  body.qm-vedic .qm-header .qm-timebox-box :is(.tb-inline-tithi, .tb-inline-moon, .tb-inline-maas) { display: none; }
+  body.qm-vedic .qm-header .qm-timebox-box > span + span::before { margin: 0 10px; }
+  body.qm-vedic .qm-bottom-nav { padding-left: 4px; padding-right: 4px; }
+  body.qm-vedic .qm-bottom-nav-btn { min-width: 72px; padding: 7px 6px 8px; }
+  body.qm-vedic .qm-location-tabs-row { display: flex; overflow-x: auto; scrollbar-width: none; }
+  body.qm-vedic .qm-location-tabs-row .qm-panel-tab { flex: 0 0 auto; min-height: 48px; font-size: 0.82rem; padding: 6px 12px; }
+  body.qm-vedic :is(.bd-groups, .bd-stats, .bd-qp, .bd-contact-agent) { min-height: 36px; padding: 0 10px; font-size: 0.8rem; }
+}
+@media (max-width: 380px) {
+  body.qm-vedic .qm-v-wordmark { display: none; }
+}
+
+/* Gender bars: ink and grey, as in the mockups (dashboard.js paints a colour inline). */
+body.qm-vedic .qm-stats-col .qm-stat-row-bar-fill { background: var(--v-ink) !important; }
+body.qm-vedic .qm-stats-col .qm-stat-row + .qm-stat-row .qm-stat-row-bar-fill { background: var(--v-grey-mid) !important; }
+
+/* Private tab: two framed columns on tablets and desktops, one on phones (as in the mockups). */
+body.qm-vedic .pv-grid { gap: 18px; }
+@media (min-width: 641px) {
+  body.qm-vedic .pv-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  body.qm-vedic .pv-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---------- Element shapes (tattva): Agni triangle, Prithvi square, Vayu ring, Jala circle ---------- */
+body.qm-vedic .qm-legend-swatch.qm-tattva { width: 13px; height: 13px; border-radius: 0; flex: none; }
+body.qm-vedic .qm-tattva-fire { clip-path: polygon(50% 4%, 100% 96%, 0 96%); }
+body.qm-vedic .qm-tattva-earth { border-radius: 0; }
+body.qm-vedic .qm-tattva-air { border-radius: 50%; -webkit-mask: radial-gradient(circle, transparent 48%, #000 50%); mask: radial-gradient(circle, transparent 48%, #000 50%); }
+body.qm-vedic .qm-tattva-water { border-radius: 50%; }
+
+/* ---------- Square, ruled boxes everywhere (no pills) ---------- */
+body.qm-vedic :is(.bd-compose-open, .bd-empty-prompt, .bd-toggle, .bd-report-btn, .qm-btn, .sg-btn, .qp5-details-toggle,
+  .pv-chip, .bd-preview, .bd-post, .qm-intro-card, .pt-grouplist li, .ft-view-btn, .qm-ptab, .bd-vote, .bd-react, .qm-chat-composer input) { border-radius: 2px; }
+body.qm-vedic .bd-compose-bar { display: flex; gap: 10px; align-items: stretch; padding: 10px 14px; border-top: 1px solid var(--v-grey-light); background: var(--v-white); }
+body.qm-vedic .bd-compose-open {
+  display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px;
+  border: 1px dashed var(--v-grey-mid); background: var(--v-white); color: var(--v-grey-dark); font: 400 0.9rem var(--v-font-body);
+}
+body.qm-vedic .bd-compose-open:hover { border-color: var(--v-ink); color: var(--v-ink); }
+body.qm-vedic .bd-report-btn { min-width: 44px; min-height: 44px; border: 1px solid var(--v-ink); background: var(--v-white); color: var(--v-ink); box-shadow: none; outline: 0; display: inline-grid; place-items: center; }
+body.qm-vedic .bd-empty-prompt { background: var(--v-white); border: 1px solid var(--v-ink); outline: 1px solid var(--v-ink); outline-offset: 3px; padding: 18px 22px; }
+body.qm-vedic .bd-empty-prompt-headline { font: 400 1.15rem/1.3 var(--v-font-display); color: var(--v-ink); }
+body.qm-vedic .bd-toggle { display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 0 12px; border: 1px solid var(--v-ink); outline: 0; font: 400 0.84rem var(--v-font-body); box-shadow: none; }
+body.qm-vedic .bd-sec { display: flex; align-items: center; gap: 10px; font: 400 0.66rem/1.2 var(--v-font-body); letter-spacing: 0.16em; text-transform: uppercase; color: var(--v-grey-dark); background: transparent; border: 0; padding: 12px 16px 6px; }
+body.qm-vedic .bd-sec::after { content: ""; flex: 1; height: 1px; background: var(--v-grey-light); }
+body.qm-vedic .bd-sec b, body.qm-vedic .bd-sec strong { color: var(--v-ink); font-weight: 600; }
+
+/* ---------- Village header row: name and counts on the left, even chips on the right ---------- */
+body.qm-vedic .bd-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; padding: 14px 16px 12px; }
+body.qm-vedic .bd-head > .bd-headtext { order: -1; flex: 1 1 260px; margin-right: auto; text-align: left; min-width: 0; }
+body.qm-vedic .bd-head > .bd-headtext .bd-sub { display: block; margin-top: 4px; font-size: 0.8rem; }
+body.qm-vedic .bd-head .qm-help-trigger { display: inline-flex; align-items: center; }
+body.qm-vedic .bd-head .qm-help-trigger .qm-help-icon { display: none; }
+body.qm-vedic :is(.bd-groups, .bd-stats, .bd-qp, .bd-contact-agent) { height: 40px; min-height: 40px; min-width: 0; justify-content: center; }
+body.qm-vedic .bd-contact-agent[hidden] { display: none; }
+
+/* ---------- Private tab: the mockup's order and frames ---------- */
+body.qm-vedic #qm-dash-private .pv-hero {
+  display: flex; align-items: center; gap: 22px; flex-wrap: wrap; padding: 6px 4px 18px; margin-bottom: 8px;
+  background: transparent; border: 0; outline: 0; box-shadow: none;
+}
+body.qm-vedic #qm-dash-private .pv-avatar { width: 88px; height: 88px; font: 400 2rem/88px var(--v-font-display); background: #8C6A4A; color: #fff; }
+body.qm-vedic #qm-dash-private .pv-name { font: 400 2.1rem/1.1 var(--v-font-display); margin: 0 0 6px; }
+body.qm-vedic #qm-dash-private .pv-chips { gap: 0; }
+body.qm-vedic #qm-dash-private .pv-chip { border: 0; background: none; padding: 0; font-size: 0.95rem; color: var(--v-ink); }
+body.qm-vedic #qm-dash-private .pv-chip + .pv-chip::before { content: "·"; margin: 0 8px; color: var(--v-grey-dark); }
+body.qm-vedic #qm-dash-private .pv-hero-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-left: auto; }
+body.qm-vedic #qm-dash-private .pv-hero-actions .qm-btn { min-height: 40px; display: inline-flex; align-items: center; gap: 7px; padding: 0 14px; font: 400 0.9rem var(--v-font-body); box-shadow: none; outline: 0; }
+body.qm-vedic #qm-dash-private .pv-hero-actions .qm-btn-ghost { border: 1px solid var(--v-ink); background: var(--v-white); color: var(--v-ink); }
+@media (min-width: 900px) { body.qm-vedic #qm-dash-private .pv-hero-main { flex: 1 1 auto; } }
+
+body.qm-vedic #qm-dash-private .pv-grid > .pv-card { padding: 16px 18px; margin: 4px; }
+body.qm-vedic #qm-dash-private .pv-card h3 { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 0 0 10px; font: 400 0.66rem/1.3 var(--v-font-body); letter-spacing: 0.16em; text-transform: uppercase; color: var(--v-grey-dark); }
+body.qm-vedic #qm-dash-private .pv-card h3 .pv-hint { flex-basis: 100%; letter-spacing: 0; text-transform: none; font-size: 0.74rem; color: var(--v-grey-mid); }
+body.qm-vedic #qm-dash-private .pv-card h3 .qm-ico { width: 15px; height: 15px; }
+/* Order: Identity (wide), Wallet + Q-Mail, Places (wide), Karma + Reports, Recent activity, the rest. */
+body.qm-vedic #qm-dash-private .pv-grid > * { order: 20; }
+body.qm-vedic #qm-dash-private #pv-identity-card { order: 1; grid-column: 1 / -1; }
+body.qm-vedic #qm-dash-private #qm-wallet-card { order: 2; }
+body.qm-vedic #qm-dash-private #qm-qmail-card { order: 3; }
+body.qm-vedic #qm-dash-private .pv-card-wide:not([id]) { order: 4; }
+body.qm-vedic #qm-dash-private #qm-karma-card { order: 5; }
+body.qm-vedic #qm-dash-private #qm-myreports-card { order: 6; }
+body.qm-vedic #qm-dash-private .pv-card:has(> h3 [data-i18n="activities"]) { order: 7; grid-column: 1 / -1; }
+body.qm-vedic #qm-dash-private #election-history-card { order: 8; }
+/* Identity: the fields in columns, like the mockup's Private ID / Public ID / card status row. */
+@media (min-width: 641px) {
+  body.qm-vedic #pv-identity-card { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 28px; align-items: start; }
+  body.qm-vedic #pv-identity-card > h3, body.qm-vedic #pv-identity-card > .pv-mini,
+  body.qm-vedic #pv-identity-card > #account-history-box { grid-column: 1 / -1; }
+  body.qm-vedic #pv-identity-card > #account-history-btn { justify-self: start; }
+}
+body.qm-vedic #pv-identity-card .pv-field { border: 0; padding: 0; margin: 0 0 12px; }
+body.qm-vedic #pv-identity-card code { font: 400 1.02rem/1.4 var(--v-font-mono); color: var(--v-ink); overflow-wrap: anywhere; }
+body.qm-vedic .pv-mini { gap: 0; border-top: 1px solid var(--v-grey-light); padding-top: 10px; margin-top: 4px !important; }
+body.qm-vedic .pv-mini > div { background: none; border-radius: 0; padding: 0 16px 0 0; gap: 3px; min-width: 0; }
+body.qm-vedic .pv-mini > div + div { padding-left: 16px; border-left: 1px solid var(--v-grey-light); }
+body.qm-vedic .pv-mini b { font: 400 0.98rem/1.3 var(--v-font-body); overflow-wrap: anywhere; }
+body.qm-vedic #qm-dash-private .pv-card-wide table { font-size: 0.9rem; }
+body.qm-vedic #qm-dash-private .pv-card-wide :is(th, td) { padding: 7px 10px; border-bottom: 1px solid var(--v-grey-light); }
+body.qm-vedic #qm-dash-private .pv-card-wide th { font: 400 0.64rem/1.2 var(--v-font-body); letter-spacing: 0.14em; text-transform: uppercase; color: var(--v-grey-dark); }
+@media (max-width: 640px) {
+  body.qm-vedic #qm-dash-private .pv-hero { gap: 14px; }
+  body.qm-vedic #qm-dash-private .pv-avatar { width: 64px; height: 64px; line-height: 64px; font-size: 1.5rem; }
+  body.qm-vedic #qm-dash-private .pv-name { font-size: 1.6rem; }
+  body.qm-vedic #qm-dash-private .pv-hero-actions { margin-left: 0; }
+}
+
+/* ---------- Personal tab: a ruled strip of tabs like the level strip ---------- */
+body.qm-vedic #personal-top-tabs { display: flex; padding: 0; gap: 0; background: var(--v-white); border: 1px solid var(--v-ink); border-radius: 0; overflow-x: auto; scrollbar-width: none; }
+body.qm-vedic #personal-top-tabs .qm-ptab {
+  flex: 1 0 auto; display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 52px; padding: 0 14px;
+  border: 0; border-right: 1px solid var(--v-grey-light); border-radius: 0; background: transparent; color: var(--v-ink);
+  font: 400 0.92rem/1.2 var(--v-font-body); white-space: nowrap;
+}
+body.qm-vedic #personal-top-tabs .qm-ptab:last-child { border-right: 0; }
+body.qm-vedic #personal-top-tabs .qm-ptab.is-active { background: var(--v-ink); color: var(--v-paper); }
+body.qm-vedic #pt-family-panel .qm-intro-card { background: var(--v-white); border: 1px solid var(--v-ink); outline: 1px solid var(--v-ink); outline-offset: 3px; padding: 16px 18px; margin: 14px 4px; color: var(--v-ink); }
+body.qm-vedic .ft-svg-wrap { border: 1px solid var(--v-ink); outline: 1px solid var(--v-ink); outline-offset: 3px; }
+body.qm-vedic .ft-toolbar .qm-btn, body.qm-vedic .ft-view-btn { min-height: 40px; }
+
+/* ---------- Board posts: full-width ruled cards, as in the mockups ---------- */
+body.qm-vedic .bd-feed { background: var(--v-paper); padding: 12px 16px; gap: 12px; }
+body.qm-vedic .bd-preview, body.qm-vedic .bd-preview.is-mine {
+  align-self: stretch; max-width: none; width: 100%; padding: 13px 16px 11px; border-radius: 0;
+  background: var(--v-white); border: 1px solid var(--v-ink); box-shadow: none;
+}
+body.qm-vedic .bd-preview.is-mine { box-shadow: inset 4px 0 0 var(--v-ink); }
+body.qm-vedic .bd-preview:hover { border-color: var(--v-ink); box-shadow: 0 0 0 1px var(--v-ink); }
+body.qm-vedic .bd-preview-head { gap: 10px; margin-bottom: 6px; }
+body.qm-vedic .bd-preview-who b { font: 600 0.92rem/1.2 var(--v-font-body); color: var(--v-ink); }
+body.qm-vedic .bd-preview-pid { font: 400 0.72rem var(--v-font-mono); color: var(--v-grey-mid); }
+body.qm-vedic .bd-preview-time { font-size: 0.78rem; color: var(--v-grey-dark); }
+body.qm-vedic .bd-preview-title { font: 600 1.02rem/1.35 var(--v-font-body); color: var(--v-ink); margin: 2px 0 6px; }
+body.qm-vedic .bd-preview :is(.bd-preview-status, .bd-meta) { font-size: 0.8rem; color: var(--v-grey-dark); }
+/* Auto icons sit a little apart from the text around them. */
+body.qm-vedic .qm-ico-auto { margin-right: 2px; }
+body.qm-vedic .bd-sub .qm-ico-auto:not(:first-child) { margin-left: 10px; }
+
+/* ---------- Family tree tools: plain ruled buttons and a square two-way switch ---------- */
+body.qm-vedic .ft-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 12px 0; }
+body.qm-vedic .ft-toolbar .qm-btn { min-height: 40px; padding: 0 14px; border: 1px solid var(--v-ink); outline: 0; box-shadow: none; background: var(--v-white); color: var(--v-ink); font: 400 0.9rem var(--v-font-body); }
+body.qm-vedic .ft-view-switch { display: inline-flex; margin-left: auto; padding: 0; gap: 0; border: 1px solid var(--v-ink); border-radius: 0; background: var(--v-white); }
+body.qm-vedic .ft-view-btn { min-height: 40px; padding: 0 14px; border: 0; border-radius: 0; background: transparent; color: var(--v-ink); font: 400 0.88rem var(--v-font-body); box-shadow: none; }
+body.qm-vedic .ft-view-btn.is-active { background: var(--v-ink); color: var(--v-paper); }
+/* Buttons inside the Private cards: one rule, not two. */
+body.qm-vedic #qm-dash-private .pv-card :is(.qm-btn, .sg-btn) { outline: 0; box-shadow: none; border: 1px solid var(--v-ink); min-height: 36px; display: inline-flex; align-items: center; gap: 6px; padding: 0 12px; font: 400 0.86rem var(--v-font-body); }
+/* The feed's section line stays readable when posts scroll under it. */
+body.qm-vedic .bd-sec { background: var(--v-paper); z-index: 2; }
+
+/* ---------- Level tabs, owner's review 26 Dec 06:15 IST ----------
+   The open level: black ground, the place name in bold white, the level word (Village, Tehsil...)
+   in yellow. The others: white ground, black text. On a phone the tabs show only the level word,
+   all of them fit across the screen with no sideways scrolling, and the place's name is the
+   heading of the Collective Board below. */
+body.qm-vedic .qm-location-tabs-row .qm-panel-tab { background: var(--v-white); color: var(--v-ink); }
+body.qm-vedic .qm-location-tabs-row .qm-panel-tab .qm-lvl-name { color: var(--v-ink); }
+body.qm-vedic .qm-location-tabs-row .qm-panel-tab.is-active { background: var(--v-ink); color: #FFFFFF; }
+body.qm-vedic .qm-location-tabs-row .qm-panel-tab.is-active .qm-lvl-name { color: #FFFFFF; font-weight: 700; }
+body.qm-vedic .qm-location-tabs-row .qm-panel-tab.is-active .qm-lvl { color: #F2C230; font-weight: 600; }
+@media (max-width: 640px) {
+  body.qm-vedic .qm-location-tabs-row { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); overflow: visible; }
+  body.qm-vedic .qm-location-tabs-row .qm-panel-tab { min-width: 0; min-height: 46px; padding: 6px 2px; }
+  body.qm-vedic .qm-location-tabs-row .qm-panel-tab .qm-lvl-name { display: none; }
+  body.qm-vedic .qm-location-tabs-row .qm-panel-tab .qm-lvl {
+    font: 400 0.7rem/1.2 var(--v-font-body); letter-spacing: 0.06em; color: var(--v-ink);
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%;
+  }
+  body.qm-vedic .qm-location-tabs-row .qm-panel-tab.is-active .qm-lvl { color: #F2C230; font-weight: 700; }
+  /* The board heading carries the place name on a phone. */
+  body.qm-vedic .bd-headtext .bd-title { font-size: 1.5rem; }
+}
+/* The language button: अA in the circle, the current language's name under it (in place of a
+   "Language" label), so a member always sees which language is on. */
+body.qm-vedic .qm-header .dq-dot-lang { position: relative; overflow: visible; }
+body.qm-vedic .qm-header .dq-dot-lang .qm-lang-under {
+  position: absolute; top: calc(100% + 3px); left: 50%; transform: translateX(-50%);
+  font: 400 0.68rem/1.1 var(--v-font-body); color: var(--v-grey-dark); white-space: nowrap; pointer-events: none;
+}
+@media (max-width: 640px) { body.qm-vedic .qm-header .dq-dot-lang .qm-lang-under { display: none; } }
