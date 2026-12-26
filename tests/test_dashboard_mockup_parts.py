@@ -114,6 +114,9 @@ bpage = adult.get("/dashboard", follow_redirects=True).get_data(as_text=True)
 check("owner 26 Dec: a Live / Frozen switch under the heading bar on both boards, Live first and on",
       bpage.count('class="bd-switch"') == 2 and bpage.count('class="bd-switch-btn is-active" data-bd-view="live"') == 2)
 check("the old Frozen posts button at the bottom is gone", 'class="bd-foot"' not in bpage and 'class="bd-toggle"' not in bpage)
+check("owner 26 Dec 07:10: no black boxes - the open tab and filled buttons are yellow with red text",
+      "--qm-v2-hi-bg: var(--qm-v2-yellow, #FFCC00);" in css and "--qm-v2-hi-fg: var(--qm-v2-red, #B3261E);" in css
+      and ".qm-panel-tab.is-active :is(.qm-lvl, .qm-lvl-name) { color: var(--qm-v2-hi-fg)" in css)
 print("2. Who lives here and 3. Where members live")
 page = adult.get("/dashboard", follow_redirects=True).get_data(as_text=True)
 check("the side panel has the Who lives here card", 'id="qm-dp-stats-who"' in page and 'data-i18n="dash.v2.who_lives_here"' in page)

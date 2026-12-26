@@ -466,3 +466,36 @@ body.qm-vedic .bd-card-bar { flex: 1 1 auto; min-width: 40px; margin: 0 0 0 6px;
 /* Owner 26 Dec 07:05 IST: the statistics pull tab is a yellow button with a red statistics symbol. */
 body.qm-vedic .qm-stats-ribbon { background: var(--qm-v2-yellow, #FFCC00); color: var(--qm-v2-red, #B3261E); border: 1px solid var(--v-ink); border-right: 0; }
 body.qm-vedic .qm-stats-ribbon .qm-ico { stroke: var(--qm-v2-red, #B3261E); stroke-width: 2.2; }
+
+/* ---------- Owner 26 Dec 07:10 IST: no black boxes on the dashboard ----------
+   Every box that was black (with yellow text) is now YELLOW with RED text and red symbols, like
+   the statistics tab. "Active" follows the click: whichever tab or switch half is open turns
+   yellow/red and the others go back to white/black, since these rules key on .is-active /
+   aria-expanded, which the page already moves on every click. Hover on a plain ruled button
+   shows the same yellow/red. */
+body.qm-vedic {
+  --qm-v2-hi-bg: var(--qm-v2-yellow, #FFCC00);
+  --qm-v2-hi-fg: var(--qm-v2-red, #B3261E);
+}
+body.qm-vedic :is(
+  .qm-location-tabs-row .qm-panel-tab.is-active, .qm-panel-tab.is-active,
+  #personal-top-tabs .qm-ptab.is-active, .qm-ptab.is-active, .ft-view-btn.is-active,
+  .bd-switch-btn.is-active, .qm-seg-btn.is-active, .qm-ss-option.selected,
+  .qm-btn-primary, .qm-btn.qm-btn-primary, .bd-contact-agent, .qm-wel-btn, .qm-help-icon,
+  .dq-dot[aria-expanded="true"], .qm-header a.dq-lab:hover > .dq-dot,
+  .qm-btn:hover, .qm-timebox-box:hover,
+  .bd-groups:hover, .bd-stats:hover, .bd-qp:hover, .sg-btn:hover, #private-code-btn:hover, #account-history-btn:hover
+) {
+  background: var(--qm-v2-hi-bg); color: var(--qm-v2-hi-fg); border-color: var(--v-ink); font-weight: 700;
+}
+body.qm-vedic :is(
+  .qm-location-tabs-row .qm-panel-tab.is-active, .qm-ptab.is-active, .ft-view-btn.is-active, .bd-switch-btn.is-active,
+  .qm-btn-primary, .bd-contact-agent, .qm-wel-btn, .dq-dot[aria-expanded="true"], .qm-btn:hover,
+  .bd-groups:hover, .bd-stats:hover, .bd-qp:hover
+) :is(.qm-ico, svg) { stroke: var(--qm-v2-hi-fg); }
+/* The open level tab: level word and place name both red on yellow. */
+body.qm-vedic .qm-location-tabs-row .qm-panel-tab.is-active :is(.qm-lvl, .qm-lvl-name) { color: var(--qm-v2-hi-fg); font-weight: 700; }
+body.qm-vedic .qm-btn-primary:hover, body.qm-vedic .bd-contact-agent:hover, body.qm-vedic .qm-wel-btn:hover { background: #F2BE00; color: var(--qm-v2-hi-fg); }
+@media (max-width: 640px) {
+  body.qm-vedic .qm-location-tabs-row .qm-panel-tab.is-active .qm-lvl { color: var(--qm-v2-hi-fg); }
+}
