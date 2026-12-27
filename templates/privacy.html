@@ -11,8 +11,10 @@
   <link rel="stylesheet" href="{{ url_for('static', filename='css/founders_message.css') }}" />
   <link rel="stylesheet" href="{{ static_versioned('css/lang_picker.css') }}" />
   {% include "partials/_q_favicon.html" %}
+  {% include "partials/_vedic_head.html" %}
+  {% include "partials/_vedic_pages.html" %}
 </head>
-<body class="fm-body">
+<body class="fm-body {{ vedic_body_class() }}">
 {% from "partials/_brand_lockup.html" import brand_lockup, brand_mantra with context %}
   <header class="qm-header">
     {{ brand_lockup(cls="qm-header-brand") }}
@@ -43,7 +45,7 @@
           create your account and calculate your personal kundali (Sun sign, Moon sign, element).</li>
         <li data-i18n="legal.page.a_pin_which_we_never">A PIN, which we never store as typed — it is run through a one-way scrambling process
           (a "hash") before it ever touches our database, so even we can't see your actual PIN.</li>
-        <li data-i18n="legal.page.anything_you_choose_to_post">Anything you choose to post, message, or upload — board posts, Qmail messages, family
+        <li data-i18n="legal.page.anything_you_choose_to_post">Anything you choose to post, message, or upload — board posts, Q-Mail messages, family
           tree entries, profile pictures.</li>
         <li data-i18n="legal.page.optionally_an_email_address_or">Optionally, an email address or phone number, if you choose to give one.</li>
         <li data-i18n="legal.privacy.collect_safety">Reports you make about other members' content, and the members you block.</li>

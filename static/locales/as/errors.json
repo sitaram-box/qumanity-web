@@ -618,5 +618,8 @@
   "err.wallet.unknown_location_type": "Unknown location_type",
   "err.wallet.unknown_location_type_2": "Unknown location_type:",
   "err.wallet.wallet_balance_does_not": "wallet {from_wallet_id}: balance {cache} does not match its Qoins ({amount}); run the ledger check first",
-  "err.zodiac.dob_must_iso_date": "dob এটা ISO তাৰিখ হ'ব লাগিব (YYYY-MM-DD)"
+  "err.zodiac.dob_must_iso_date": "dob এটা ISO তাৰিখ হ'ব লাগিব (YYYY-MM-DD)",
+  "errors.not_found.back": "মোক উভতাই লৈ যাওক",
+  "errors.not_found.body": "এই পৃষ্ঠাটো নাই, বা আন ঠাইলৈ গুচি গৈছে।",
+  "errors.not_found.title": "পৃষ্ঠা পোৱা নগ'ল"
 }

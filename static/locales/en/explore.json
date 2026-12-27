@@ -1,7 +1,7 @@
 {
   "explore.elements.current_phase": "Current phase: {phase} ({n}% illuminated)",
   "explore.elements.empty": "No registrations at this level yet.",
-  "explore.elements.footer_note": "Location-level elemental counts use each user's tropical sun-sign element (see zodiac_core.py). Space is always 0 — it represents the database itself, not a personal trait.",
+  "explore.elements.footer_note": "Location-level elemental counts use each user's tropical sun-sign element. Space is always 0 — it represents the database itself, not a personal trait.",
   "explore.elements.level": "Level",
   "explore.elements.license": "Licensed under AGPL-3.0",
   "explore.elements.lunar_timeline": "Lunar Timeline",

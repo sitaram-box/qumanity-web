@@ -1,0 +1,126 @@
+/* vedic_pages.css -- the themed pages outside Home, About and the Dashboard (UI/UX review,
+   27 Dec 2026): Q-Mail, My data, Guardians, Forgot PIN, Recover ID, Elements, Kundali, the legal
+   pages. Loaded by templates/partials/_vedic_pages.html after the page's own sheets.
+
+   1. One header: logo left, buttons right, the page title on its own line under them on phones
+      (it used to be squeezed into a narrow column between the two).
+   2. Line icons (qm_line_icons.js) sized like the Dashboard's.
+   3. No body text under 14 px; secondary text in the darker grey (the light grey is for lines). */
+
+/* 1. Header */
+body.qm-vedic:not(.qm-cosmic-dashboard) .qm-header {
+  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px 16px;
+  padding: 12px 20px;
+}
+body.qm-vedic:not(.qm-cosmic-dashboard) .qm-header > .qm-header-brand,
+body.qm-vedic:not(.qm-cosmic-dashboard) .qm-header > a:first-child { grid-column: 1; grid-row: 1; }
+body.qm-vedic:not(.qm-cosmic-dashboard) .qm-header-text:not(.qm-visually-hidden) { grid-column: 2; grid-row: 1; min-width: 0; }
+body.qm-vedic:not(.qm-cosmic-dashboard) .qm-header-actions { grid-column: 3; grid-row: 1; margin-left: 0; align-items: center; gap: 10px; }
+body.qm-vedic:not(.qm-cosmic-dashboard) .qm-header-text h1 {
+  margin: 0; font: 400 1.6rem/1.2 var(--v-font-display); display: flex; align-items: center; gap: 8px;
+}
+body.qm-vedic:not(.qm-cosmic-dashboard) .qm-header-text h1 .qm-li { width: 24px; height: 24px; flex: none; }
+body.qm-vedic:not(.qm-cosmic-dashboard) .qm-header-text p { margin: 4px 0 0; font-size: 1rem; line-height: 1.45; }
+body.qm-vedic:not(.qm-cosmic-dashboard) .qm-header-actions .qm-btn { min-height: 44px; display: inline-flex; align-items: center; }
+
+@media (max-width: 720px) {
+  body.qm-vedic:not(.qm-cosmic-dashboard) .qm-header { grid-template-columns: 1fr auto; padding: 10px 16px 12px; }
+  body.qm-vedic:not(.qm-cosmic-dashboard) .qm-header-actions { grid-column: 2; }
+  body.qm-vedic:not(.qm-cosmic-dashboard) .qm-header-text:not(.qm-visually-hidden) { grid-column: 1 / -1; grid-row: 2; }
+  body.qm-vedic:not(.qm-cosmic-dashboard) .qm-header-text h1 { font-size: 1.45rem; }
+}
+
+/* 2. Line icons */
+body.qm-vedic .qm-ico { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; vertical-align: -3px; }
+body.qm-vedic .qm-ico-auto { margin-right: 4px; }
+body.qm-vedic .qm-li { vertical-align: -4px; flex: none; }
+
+/* 3. Readable text */
+body.qm-vedic:not(.qm-cosmic-dashboard) .qm-field > span,
+body.qm-vedic:not(.qm-cosmic-dashboard) .qm-field label { font-size: 0.95rem; color: var(--v-ink); }
+body.qm-vedic:not(.qm-cosmic-dashboard) .qm-timeline-note,
+body.qm-vedic:not(.qm-cosmic-dashboard) .qm-timeline-note a { font-size: 0.95rem; color: var(--v-grey-dark); }
+body.qm-vedic:not(.qm-cosmic-dashboard) .qm-field input,
+body.qm-vedic:not(.qm-cosmic-dashboard) .qm-field select { font-size: 1rem; min-height: 48px; }
+
+/* 4. Text pages with the fm-* layout: Privacy, Terms, Community rules, the copyright pages, My data,
+   Guardians. These were the last pages still in the old orange-and-Inter look. */
+
+body.qm-vedic.fm-body { background: var(--v-paper); color: var(--v-ink); }
+
+body.qm-vedic .fm-main { max-width: 760px; padding: 32px 22px 96px; }
+body.qm-vedic .fm-title {
+  font: 600 2.1rem/1.25 var(--v-font-display);
+  color: var(--v-ink);
+  margin: 0 0 18px;
+}
+/* A short double rule under the page title, the same pothi line the dashboard cards use. */
+body.qm-vedic .fm-title::after {
+  content: ""; display: block; width: 96px; margin: 14px auto 0;
+  border-top: 3px double var(--v-ink);
+}
+body.qm-vedic .fm-heading {
+  font: 600 1.3rem/1.4 var(--v-font-display);
+  color: #0C2D52;
+  margin: 34px 0 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--v-grey-light);
+}
+body.qm-vedic .fm-para,
+body.qm-vedic .fm-article li {
+  font: 400 1.0625rem/1.7 var(--v-font-body);
+  color: var(--v-ink);
+}
+body.qm-vedic .fm-article ul.fm-para { padding-left: 1.3em; }
+body.qm-vedic .fm-article li { margin: 0 0 8px; }
+body.qm-vedic .fm-article li::marker { color: #0C2D52; }
+body.qm-vedic .fm-article a { color: #0C2D52; text-decoration: underline; text-underline-offset: 3px; }
+body.qm-vedic .fm-article strong, body.qm-vedic .fm-article b { color: var(--v-ink); font-weight: 700; }
+body.qm-vedic .fm-closing { color: var(--v-ink); font-family: var(--v-font-display); }
+
+/* The "English version governs" note: a quiet framed note, not a coloured banner. */
+body.qm-vedic .qm-legal-notice {
+  background: var(--v-white, #FFFFFF); color: var(--v-ink);
+  border: 1px solid var(--v-ink); border-radius: 0; box-shadow: none;
+}
+
+/* Language menu: no orange gradient for the open language. */
+body.qm-vedic .dq-menu { background: var(--v-white, #FFFFFF); border: 1px solid var(--v-ink); border-radius: 0; }
+body.qm-vedic .dq-menu button { font-family: var(--v-font-body); font-size: 1rem; color: var(--v-ink); }
+body.qm-vedic .dq-menu button:hover { background: var(--v-grey-light); }
+body.qm-vedic .dq-menu button.is-active { background: #0C2D52; color: #FFFFFF; }
+body.qm-vedic .hm-lang-btn { border-color: var(--v-ink); background: var(--v-white, #FFFFFF); color: var(--v-ink); }
+
+@media (max-width: 600px) {
+  body.qm-vedic .fm-main { padding: 22px 18px 96px; }
+  body.qm-vedic .fm-title { font-size: 1.75rem; }
+  body.qm-vedic .fm-heading { font-size: 1.2rem; }
+  body.qm-vedic .fm-para, body.qm-vedic .fm-article li { font-size: 1.0625rem; }
+}
+
+/* Phones: the header buttons stay on one row; with three of them (Q-Mail) on a narrow phone they
+   take their own row under the logo instead of running off the screen. */
+@media (max-width: 720px) {
+  body.qm-vedic:not(.qm-cosmic-dashboard) .qm-header-actions { flex-wrap: nowrap; gap: 8px; }
+  body.qm-vedic:not(.qm-cosmic-dashboard) .qm-header-actions .qm-btn { padding: 8px 12px; white-space: nowrap; }
+}
+@media (max-width: 480px) {
+  body.qm-vedic:not(.qm-cosmic-dashboard) .qm-header:has(.qm-header-actions > :nth-child(3)) .qm-header-actions {
+    grid-column: 1 / -1; grid-row: 2; justify-content: flex-start;
+  }
+  body.qm-vedic:not(.qm-cosmic-dashboard) .qm-header:has(.qm-header-actions > :nth-child(3)) .qm-header-text:not(.qm-visually-hidden) { grid-row: 3; }
+}
+@media (max-width: 400px) {
+  body.qm-vedic:not(.qm-cosmic-dashboard) .qm-header .qm-header-brand .qm-brand-word,
+  body.qm-vedic:not(.qm-cosmic-dashboard) .qm-header .qm-header-brand .brand-word { font-size: 1.15rem; }
+}
+
+/* Q-Mail: folder and compose buttons in the page's serif, with their line icons. */
+body.qm-vedic .qmail-folder, body.qm-vedic .qmail-compose-btn { font-family: var(--v-font-body); font-size: 1rem; display: inline-flex; align-items: center; gap: 6px; }
+
+/* 5. Page not found (templates/not_found.html). */
+body.qm-vedic .qm-nf { text-align: center; padding-top: 56px; }
+body.qm-vedic .qm-nf-code { margin: 0; font: 400 4.5rem/1 var(--v-font-display); color: #0C2D52; letter-spacing: 0.06em; }
+body.qm-vedic .qm-nf-body { text-align: center; }
+body.qm-vedic .qm-nf-actions { margin-top: 24px; }
+body.qm-vedic .qm-nf-actions .qm-btn { text-decoration: none; }

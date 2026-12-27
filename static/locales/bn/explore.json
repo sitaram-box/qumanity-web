@@ -1,7 +1,7 @@
 {
   "explore.elements.current_phase": "বর্তমান কলা: {phase} ({n}% আলোকিত)",
   "explore.elements.empty": "এই স্তরে এখনও কোনো নিবন্ধন নেই।",
-  "explore.elements.footer_note": "স্থান-স্তরের উপাদান গণনা প্রত্যেক সদস্যের সায়ন (ট্রপিক্যাল) সূর্য রাশির উপাদান থেকে হয় (দেখুন zodiac_core.py)। আকাশ সবসময় 0 — এটি ডেটাবেসকেই বোঝায়, কোনো ব্যক্তিগত গুণ নয়।",
+  "explore.elements.footer_note": "স্থান-স্তরের উপাদান গণনা প্রত্যেক সদস্যের সায়ন (ট্রপিক্যাল) সূর্য রাশির উপাদান থেকে হয়। আকাশ সবসময় 0 — এটি ডেটাবেসকেই বোঝায়, কোনো ব্যক্তিগত গুণ নয়।",
   "explore.elements.level": "স্তর",
   "explore.elements.license": "AGPL-3.0 লাইসেন্সের অধীনে",
   "explore.elements.lunar_timeline": "চান্দ্র টাইমলাইন",

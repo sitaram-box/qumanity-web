@@ -10,8 +10,10 @@
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
   <link rel="stylesheet" href="{{ url_for('static', filename='css/founders_message.css') }}" />
   {% include "partials/_q_favicon.html" %}
+  {% include "partials/_vedic_head.html" %}
+  {% include "partials/_vedic_pages.html" %}
 </head>
-<body class="fm-body">
+<body class="fm-body {{ vedic_body_class() }}">
 {% from "partials/_brand_lockup.html" import brand_lockup, brand_mantra with context %}
   <header class="qm-header">
     {{ brand_lockup(cls="qm-header-brand") }}

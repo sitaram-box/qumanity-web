@@ -1188,7 +1188,7 @@
       qmailAddressEl.textContent = d.address || "";
       if (d.changed) {
         var until = window.QM && QM.i18n ? QM.i18n.fmtDate(d.changed.forward_until) : new Date(d.changed.forward_until).toLocaleDateString();
-        qmailBanner.textContent = T("dash.qmail.address_changed", "Your Qmail address changed to {address}. Your old address ({old}) still works until {until}.",
+        qmailBanner.textContent = T("dash.qmail.address_changed", "Your Q-Mail address changed to {address}. Your old address ({old}) still works until {until}.",
           { address: d.address, old: d.changed.old_address, until: until });
         qmailBanner.hidden = false;
       } else {

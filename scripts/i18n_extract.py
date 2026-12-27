@@ -84,7 +84,7 @@ AREA_RULES = [
     ("templates/agent.html", "office"), ("static/js/agent.js", "office"),
     ("templates/admin_*.html", "office"), ("static/js/admin_*.js", "office"),
     ("templates/terms.html", "legal"), ("templates/privacy.html", "legal"), ("templates/copyright_*.html", "legal"),
-    ("templates/community_rules.html", "legal"), ("templates/partials/_grievance.html", "legal"),
+    ("templates/community_rules.html", "legal"), ("templates/not_found.html", "errors"), ("templates/partials/_grievance.html", "legal"),
 ]
 DEFAULT_AREA = "common"
 

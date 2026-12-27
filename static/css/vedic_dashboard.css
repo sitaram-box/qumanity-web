@@ -167,7 +167,7 @@ body.qm-vedic .bd-preview.is-mine { background: var(--v-white); border-color: va
 body.qm-vedic .bd-preview-who b { color: var(--v-ink); }
 body.qm-vedic .bd-preview-pid { color: var(--v-grey-dark); font-family: var(--v-font-mono); }
 /* Service Request (ask the Agent): an ink button. */
-body.qm-vedic .bd-contact-agent { background: var(--v-ink); color: var(--v-paper); border: 1px solid var(--v-ink); border-radius: 2px; font: 400 0.82rem var(--v-font-display); }
+body.qm-vedic .bd-contact-agent { background: var(--v-ink); color: var(--v-paper); border: 1px solid var(--v-ink); border-radius: 2px; font: 400 0.875rem var(--v-font-display); }
 body.qm-vedic .bd-contact-agent:hover { background: var(--v-paper); color: var(--v-ink); }
 /* Initials avatars (no photo): avatar.js paints a per-name colour inline, so !important is the
    only way to grey them. Real photos are <img> elements and keep their colour. */

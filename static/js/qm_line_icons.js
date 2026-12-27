@@ -1,6 +1,7 @@
 /* qm_line_icons.js -- dashboard v2 (owner approved the v2 mockups, 26 Dec 2026): thin line icons
  * in place of the colour emoji on the Dashboard's own chrome (headings, buttons, labels, tabs,
- * empty states). Loaded by templates/dashboard.html only with the Vedic theme on.
+ * empty states). Loaded by templates/dashboard.html and, since 27 Dec 2026, the other themed pages
+ * (templates/partials/_vedic_pages.html), only with the Vedic theme on.
  *
  * Many of those emoji live inside translated strings ("💰 Wallet" in all 13 languages), so they
  * can't be taken out of the templates without re-translating the catalogue. Instead this swaps
@@ -61,6 +62,7 @@
     alert: '<path d="M12 3l9.5 17h-19zM12 10v4.5M12 17.5v.5"/>',
     book: '<path d="M4 5.5c3-1 5.5-1 8 .5 2.5-1.5 5-1.5 8-.5V19c-3-1-5.5-1-8 .5-2.5-1.5-5-1.5-8-.5zM12 6v13.5"/>',
     map: '<path d="M3.5 6.5 9 4.5l6 2 5.5-2v13l-5.5 2-6-2-5.5 2zM9 4.5v13M15 6.5v13"/>',
+    phone: '<rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/>',
     building: '<path d="M5 20V5h9v15M14 10h5v10M3 20h18M8 8h3M8 11.5h3M8 15h3"/>',
   };
   var MAP = {
@@ -74,6 +76,7 @@
     "🏆": "trophy", "⚧": "gender", "♈": "sign", "✅": "check", "✔": "check", "🔔": "bell", "⚠": "alert",
     "📜": "book", "📖": "book", "🗺": "map", "🏘": "building", "🏙": "building", "🏛": "building", "🌐": "globe",
     "📋": "flag", "📌": "pin", "🗣": "people", "✨": "sign", "👍": "check", "💬": "mail", "📝": "pencil",
+    "📱": "phone", "📞": "phone", "🔢": "id", "👪": "people", "👨‍👩‍👧": "people", "📨": "mail", "📥": "mail", "📤": "mail", "🚀": "sprout",
   };
   var EMOJI = /(?:\p{Extended_Pictographic}|\p{Regional_Indicator})(?:\uFE0F|\u20E3|[\u{1F3FB}-\u{1F3FF}]|\u200D(?:\p{Extended_Pictographic})\uFE0F?)*/gu;
   var LEAD = new RegExp("^\\s*(" + EMOJI.source + ")\\s*", "u");

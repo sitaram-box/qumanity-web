@@ -8982,6 +8982,15 @@ def resolve_master_json_path_if_present():
     return None
 
 
+@app.errorhandler(404)
+def page_not_found(_err):
+    """The site's own "page not found" page (UI/UX review, 27 Dec 2026) instead of Flask's bare
+    text. /api/ paths keep answering JSON, as the app and the pages' scripts expect."""
+    if request.path.startswith("/api/"):
+        return jsonify({"error": "not_found"}), 404
+    return render_template("not_found.html"), 404
+
+
 @app.route("/healthz")
 def healthz():
     """Unauthenticated health/boot-state check (2026-10-05 Railway boot-crash fix; extended

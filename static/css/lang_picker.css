@@ -22,3 +22,12 @@
 .qm-lang-pop .qm-lang-menu button:hover { background: rgba(255, 153, 51, 0.18); }
 .qm-lang-pop .qm-lang-menu button.is-active { background: linear-gradient(120deg, #FF9933, #FFD700); color: #0b1626; font-weight: 700; }
 .qm-lang-pop .qm-lang-menu button.is-active i { display: inline; }
+
+/* Themed pages (UI/UX review, 27 Dec 2026): the same round अA button as the dashboard header,
+   in place of the old globe emoji, 44 px for touch. */
+body.qm-vedic .qm-lang-pop .qm-lang-btn {
+  height: 44px; width: 44px; border: 1.5px solid #7B1E1E; background: #FFFFFF; color: #7B1E1E;
+  font: 600 1rem/1 var(--v-font-body, Georgia, serif);
+}
+body.qm-vedic .qm-lang-pop .qm-lang-btn:hover,
+body.qm-vedic .qm-lang-pop .qm-lang-btn[aria-expanded="true"] { border-color: #0C2D52; color: #0C2D52; }

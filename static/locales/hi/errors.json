@@ -618,5 +618,8 @@
   "err.wallet.unknown_location_type": "Unknown location_type",
   "err.wallet.unknown_location_type_2": "Unknown location_type:",
   "err.wallet.wallet_balance_does_not": "wallet {from_wallet_id}: balance {cache} does not match its Qoins ({amount}); run the ledger check first",
-  "err.zodiac.dob_must_iso_date": "जन्म-तिथि YYYY-MM-DD रूप में होनी चाहिए"
+  "err.zodiac.dob_must_iso_date": "जन्म-तिथि YYYY-MM-DD रूप में होनी चाहिए",
+  "errors.not_found.back": "मुझे वापस ले चलें",
+  "errors.not_found.body": "यह पेज मौजूद नहीं है, या कहीं और चला गया है।",
+  "errors.not_found.title": "पेज नहीं मिला"
 }

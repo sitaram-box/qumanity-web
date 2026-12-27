@@ -618,5 +618,8 @@
   "err.wallet.unknown_location_type": "Unknown location_type",
   "err.wallet.unknown_location_type_2": "Unknown location_type:",
   "err.wallet.wallet_balance_does_not": "wallet {from_wallet_id}: balance {cache} does not match its Qoins ({amount}); run the ledger check first",
-  "err.zodiac.dob_must_iso_date": "dob must be an ISO date (YYYY-MM-DD)"
+  "err.zodiac.dob_must_iso_date": "dob must be an ISO date (YYYY-MM-DD)",
+  "errors.not_found.back": "Take me back",
+  "errors.not_found.body": "This page doesn't exist, or it has moved.",
+  "errors.not_found.title": "Page not found"
 }

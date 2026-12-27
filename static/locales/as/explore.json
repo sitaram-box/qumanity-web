@@ -1,7 +1,7 @@
 {
   "explore.elements.current_phase": "বৰ্তমান কলা: {phase} ({n}% পোহৰ)",
   "explore.elements.empty": "এই স্তৰত এতিয়ালৈকে কোনো পঞ্জীয়ন নাই।",
-  "explore.elements.footer_note": "ঠাই-স্তৰৰ উপাদান গণনা প্ৰতিজন সদস্যৰ সায়ন (ট্ৰপিকেল) সূৰ্য ৰাশিৰ উপাদানৰ পৰা হয় (চাওক zodiac_core.py)। আকাশ সদায় 0 — ই ডাটাবেছটোকেই বুজায়, কাৰো ব্যক্তিগত গুণ নহয়।",
+  "explore.elements.footer_note": "ঠাই-স্তৰৰ উপাদান গণনা প্ৰতিজন সদস্যৰ সায়ন (ট্ৰপিকেল) সূৰ্য ৰাশিৰ উপাদানৰ পৰা হয়। আকাশ সদায় 0 — ই ডাটাবেছটোকেই বুজায়, কাৰো ব্যক্তিগত গুণ নহয়।",
   "explore.elements.level": "স্তৰ",
   "explore.elements.license": "AGPL-3.0 অনুজ্ঞাপত্ৰৰ অধীনত",
   "explore.elements.lunar_timeline": "চান্দ্ৰ টাইমলাইন",

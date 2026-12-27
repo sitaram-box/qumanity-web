@@ -1,0 +1,8 @@
+{#- Shared look for the themed pages outside the Dashboard (UI/UX review, 27 Dec 2026): one header
+    layout, line icons in place of colour emoji, readable text sizes. Include it right after
+    _vedic_head.html. Not for Home, About or the Dashboard, which have their own layouts.
+    Off entirely when QM_VEDIC_THEME=0. -#}
+{% if theme.enabled() %}
+<link rel="stylesheet" href="{{ static_versioned('css/vedic_pages.css') }}" />
+<script src="{{ static_versioned('js/qm_line_icons.js') }}" defer></script>
+{% endif %}

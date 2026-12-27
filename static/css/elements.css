@@ -12,10 +12,10 @@
   gap: 10px;
   margin-bottom: 20px;
 }
-.location-selector label { font-size: 0.82rem; color: var(--qm-text-dim); }
+.location-selector label { font-size: 0.875rem; color: var(--qm-text-dim); }
 .location-selector select {
   font-family: inherit;
-  font-size: 0.85rem;
+  font-size: 0.875rem;
   padding: 8px 12px;
   border-radius: 8px;
   border: 1px solid var(--qm-input-border);
@@ -42,7 +42,7 @@
   color: var(--qm-gold-text);
 }
 .el-card .el-card-sub {
-  font-size: 0.72rem;
+  font-size: 0.875rem;
   color: var(--qm-text-dim);
   margin: 0 0 12px;
 }
@@ -51,7 +51,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 0.78rem;
+  font-size: 0.875rem;
   padding: 5px 0;
 }
 .el-stat-row .el-dot {
@@ -75,10 +75,16 @@
   display: flex;
   justify-content: space-between;
   gap: 10px;
-  font-size: 0.82rem;
+  font-size: 0.875rem;
   padding: 10px 12px;
   background: var(--qm-input-bg);
   border-radius: 8px;
 }
 .lunar-events .le-type { color: var(--qm-text); font-weight: 600; }
 .lunar-events .le-date { color: var(--qm-text-dim); }
+
+/* Phones (UI/UX review, 27 Dec 2026): event name on one line, its date and time under it, so
+   neither is squeezed into a narrow column. */
+@media (max-width: 560px) {
+  .lunar-events li { flex-direction: column; align-items: flex-start; gap: 2px; }
+}

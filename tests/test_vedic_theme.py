@@ -97,7 +97,9 @@ for name in ("explore.html", "office.html"):
 check("the brand lockup swaps the Q icon only when the switch is on",
       "(brand.icon_home if tone == 'home' else brand.icon) if theme.enabled() else brand.icon_theme_off" in read("templates", "partials", "_brand_lockup.html"))
 themed = {n for n, page in PAGES.items() if "vedic_body_class" in page}
-NEW_THEMED = {"my_data.html", "guardians.html", "home.html", "about.html"}  # Your data and safety (P0-2/P0-3) and Guardians and Qoins (under-18), 24 Dec 2026, were built in the theme from the start; Home: UI/UX Phase 1
+NEW_THEMED = {"my_data.html", "guardians.html", "home.html", "about.html",
+              # UI/UX review, 27 Dec 2026: the legal pages and the site's own 404 page
+              "privacy.html", "terms.html", "community_rules.html", "copyright_gita_press.html", "copyright_religious_texts.html", "not_found.html"}  # Your data and safety (P0-2/P0-3) and Guardians and Qoins (under-18), 24 Dec 2026, were built in the theme from the start; Home: UI/UX Phase 1
 check("only the Phase 2 and 3 pages, new themed pages and the preview are black-and-white so far",
       themed == set(PHASE2) | PHASE3 | NEW_THEMED | {"vedic_preview.html"})
 for sheet in ("vedic_dashboard.css", "vedic_register.css", "vedic_tools.css"):

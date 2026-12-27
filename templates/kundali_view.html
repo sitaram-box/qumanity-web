@@ -10,6 +10,7 @@
   {% include "partials/_q_favicon.html" %}
   {% include "partials/_vedic_head.html" %}
   {% if theme.enabled() %}<link rel="stylesheet" href="{{ static_versioned('css/vedic_tools.css') }}" />{% endif %}
+  {% include "partials/_vedic_pages.html" %}
 </head>
 <body class="{{ vedic_body_class() }}">
 {% from "partials/_brand_lockup.html" import brand_lockup, brand_mantra with context %}

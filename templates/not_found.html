@@ -1,0 +1,32 @@
+<!doctype html>
+{#- The site's own "page not found" (UI/UX review, 27 Dec 2026). It replaced Flask's bare
+    unstyled 404 text for pages; /api/ paths still answer JSON (app.py, page_not_found). -#}
+<html lang="{{ lang }}" dir="{{ html_dir }}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>Qumanity — {{ t("errors.not_found.title", "Page not found") }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  {% include "partials/_q_favicon.html" %}
+  {% include "partials/_vedic_head.html" %}
+  {% include "partials/_vedic_pages.html" %}
+</head>
+<body class="fm-body {{ vedic_body_class() }}">
+{% from "partials/_brand_lockup.html" import brand_lockup, brand_mantra with context %}
+  <header class="qm-header">
+    {{ brand_lockup(cls="qm-header-brand", href=logo_href) }}
+  </header>
+  <main class="fm-main qm-nf">
+    <article class="fm-article">
+      <p class="qm-nf-code" aria-hidden="true">404</p>
+      <h1 class="fm-title">{{ t("errors.not_found.title", "Page not found") }}</h1>
+      <p class="fm-para qm-nf-body">{{ t("errors.not_found.body", "This page doesn't exist, or it has moved.") }}</p>
+      <p class="qm-nf-actions"><a class="qm-btn qm-btn-primary" href="{{ logo_href }}">{{ t("errors.not_found.back", "Take me back") }}</a></p>
+    </article>
+  </main>
+  <footer class="qm-footer">
+    <p class="qm-brand-mantra-line qm-foot-mantra">{{ brand_mantra() }}</p>
+  </footer>
+</body>
+</html>

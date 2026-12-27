@@ -7,8 +7,8 @@
    .pv-card, the stats panels -- for two rules' worth of reuse). No new CSS variables: every color
    below is one of style.css's existing --qm-* tokens. */
 
-.qm-dash-empty { margin: 0; font-size: 0.85rem; color: var(--qm-text-dim); }
-.sg-btn { padding: 5px 12px; border-radius: 999px; cursor: pointer; border: 1.5px solid #B8860B; background: rgba(255, 210, 74, 0.18); color: var(--qm-gold-text); font: 700 0.76rem "Inter", system-ui, sans-serif; white-space: nowrap; }
+.qm-dash-empty { margin: 0; font-size: 0.875rem; color: var(--qm-text-dim); }
+.sg-btn { padding: 5px 12px; border-radius: 999px; cursor: pointer; border: 1.5px solid #B8860B; background: rgba(255, 210, 74, 0.18); color: var(--qm-gold-text); font: 700 0.875rem "Inter", system-ui, sans-serif; white-space: nowrap; }
 .sg-btn:hover:not(:disabled) { background: rgba(255, 210, 74, 0.32); }
 .sg-btn:disabled { opacity: 0.55; cursor: default; }
 
@@ -44,7 +44,7 @@ body { background: var(--qm-bg); }
   border: none;
   background: transparent;
   color: var(--qm-text-dim);
-  font: 600 0.85rem "Inter", system-ui, sans-serif;
+  font: 600 0.875rem "Inter", system-ui, sans-serif;
   cursor: pointer;
 }
 .qmail-folder:hover { background: rgba(201, 150, 12, 0.08); color: var(--qm-text); }
@@ -79,11 +79,11 @@ body { background: var(--qm-bg); }
 .qmail-row.is-selected { background: rgba(255, 153, 51, 0.14); border-color: rgba(255, 153, 51, 0.35); }
 .qmail-row-checkbox { margin-top: 3px; }
 .qmail-row-main { min-width: 0; }
-.qmail-row-who { font-size: 0.82rem; font-weight: 600; color: var(--qm-text); }
+.qmail-row-who { font-size: 0.875rem; font-weight: 600; color: var(--qm-text); }
 .qmail-row.is-unread .qmail-row-who, .qmail-row.is-unread .qmail-row-subject { font-weight: 800; }
-.qmail-row-subject { font-size: 0.85rem; color: var(--qm-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.qmail-row-snippet { font-size: 0.78rem; color: var(--qm-text-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.qmail-row-date { font-size: 0.72rem; color: var(--qm-text-dim); white-space: nowrap; }
+.qmail-row-subject { font-size: 0.875rem; color: var(--qm-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.qmail-row-snippet { font-size: 0.875rem; color: var(--qm-text-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.qmail-row-date { font-size: 0.875rem; color: var(--qm-text-dim); white-space: nowrap; }
 
 .qmail-reading-pane {
   border: 1px solid var(--qm-border);
@@ -94,9 +94,9 @@ body { background: var(--qm-bg); }
   min-width: 0;
 }
 .qmail-reading-pane h2 { margin: 0 0 6px; font-size: 1.1rem; color: var(--qm-gold-text); }
-.qmail-reading-meta { margin: 0 0 14px; font-size: 0.82rem; color: var(--qm-text-dim); }
+.qmail-reading-meta { margin: 0 0 14px; font-size: 0.875rem; color: var(--qm-text-dim); }
 .qmail-reading-body { font-size: 0.92rem; color: var(--qm-text); white-space: pre-wrap; line-height: 1.6; }
-.qmail-attachment-link { display: block; margin: 10px 0 0; font-size: 0.82rem; color: var(--qm-gold-text); text-decoration: none; }
+.qmail-attachment-link { display: block; margin: 10px 0 0; font-size: 0.875rem; color: var(--qm-gold-text); text-decoration: none; }
 .qmail-attachment-link:hover { text-decoration: underline; }
 
 /* ---- Compose overlay: Gmail's bottom-right-anchored panel, not a third column ---- */
@@ -125,7 +125,7 @@ body { background: var(--qm-bg); }
   background: var(--qm-navy);
   color: var(--qm-white);
   border-radius: 14px 14px 0 0;
-  font: 700 0.85rem "Inter", system-ui, sans-serif;
+  font: 700 0.875rem "Inter", system-ui, sans-serif;
 }
 .qmail-compose-close { background: none; border: none; color: var(--qm-white); font-size: 1rem; cursor: pointer; opacity: 0.8; }
 .qmail-compose-close:hover { opacity: 1; }
@@ -153,7 +153,7 @@ body { background: var(--qm-bg); }
   z-index: 5;
   box-shadow: 0 6px 18px rgba(10, 25, 41, 0.14);
 }
-.qmail-to-suggestion { display: block; width: 100%; text-align: left; padding: 7px 10px; border: none; background: transparent; font: inherit; font-size: 0.82rem; color: var(--qm-text); cursor: pointer; }
+.qmail-to-suggestion { display: block; width: 100%; text-align: left; padding: 7px 10px; border: none; background: transparent; font: inherit; font-size: 0.875rem; color: var(--qm-text); cursor: pointer; }
 .qmail-to-suggestion:hover { background: rgba(201, 150, 12, 0.08); }
 .qmail-format-toolbar { display: flex; align-items: center; gap: 4px; padding: 4px 0; }
 .qmail-fmt-btn {
@@ -163,7 +163,7 @@ body { background: var(--qm-bg); }
   background: var(--qm-input-bg);
   color: var(--qm-text);
   cursor: pointer;
-  font-size: 0.8rem;
+  font-size: 0.875rem;
 }
 .qmail-fmt-btn:hover { background: rgba(201, 150, 12, 0.12); }
 .qmail-attach-btn {
@@ -173,10 +173,10 @@ body { background: var(--qm-bg); }
   border: 1px solid var(--qm-input-border);
   background: var(--qm-input-bg);
   cursor: pointer;
-  font-size: 0.85rem;
+  font-size: 0.875rem;
 }
 .qmail-attach-btn:hover { background: rgba(201, 150, 12, 0.12); }
-.qmail-attach-name { font-size: 0.76rem; color: var(--qm-text-dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.qmail-attach-name { font-size: 0.875rem; color: var(--qm-text-dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .qmail-body-input {
   width: 100%;
   box-sizing: border-box;

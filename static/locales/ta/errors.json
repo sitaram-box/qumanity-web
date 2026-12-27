@@ -618,5 +618,8 @@
   "err.wallet.unknown_location_type": "Unknown location_type",
   "err.wallet.unknown_location_type_2": "Unknown location_type:",
   "err.wallet.wallet_balance_does_not": "wallet {from_wallet_id}: balance {cache} does not match its Qoins ({amount}); run the ledger check first",
-  "err.zodiac.dob_must_iso_date": "dob ஒரு ISO தேதியாக இருக்க வேண்டும் (YYYY-MM-DD)"
+  "err.zodiac.dob_must_iso_date": "dob ஒரு ISO தேதியாக இருக்க வேண்டும் (YYYY-MM-DD)",
+  "errors.not_found.back": "என்னைத் திரும்ப அழைத்துச் செல்லுங்கள்",
+  "errors.not_found.body": "இந்தப் பக்கம் இல்லை, அல்லது வேறு இடத்துக்கு மாற்றப்பட்டுள்ளது.",
+  "errors.not_found.title": "பக்கம் கிடைக்கவில்லை"
 }

@@ -1,7 +1,7 @@
 {
   "explore.elements.current_phase": "હાલની કળા: {phase} ({n}% પ્રકાશિત)",
   "explore.elements.empty": "આ સ્તરે હજી કોઈ નોંધણી નથી.",
-  "explore.elements.footer_note": "સ્થળ-સ્તરની તત્વ ગણતરી દરેક સભ્યની સાયન (ટ્રોપિકલ) સૂર્ય રાશિના તત્વ પરથી થાય છે (જુઓ zodiac_core.py). આકાશ હંમેશાં 0 હોય છે — તે ડેટાબેઝને જ દર્શાવે છે, કોઈ વ્યક્તિના ગુણને નહીં.",
+  "explore.elements.footer_note": "સ્થળ-સ્તરની તત્વ ગણતરી દરેક સભ્યની સાયન (ટ્રોપિકલ) સૂર્ય રાશિના તત્વ પરથી થાય છે. આકાશ હંમેશાં 0 હોય છે — તે ડેટાબેઝને જ દર્શાવે છે, કોઈ વ્યક્તિના ગુણને નહીં.",
   "explore.elements.level": "સ્તર",
   "explore.elements.license": "AGPL-3.0 લાઇસન્સ હેઠળ",
   "explore.elements.lunar_timeline": "ચંદ્ર ટાઇમલાઇન",

@@ -1,7 +1,7 @@
 {
   "explore.elements.current_phase": "ਮੌਜੂਦਾ ਕਲਾ: {phase} ({n}% ਰੌਸ਼ਨ)",
   "explore.elements.empty": "ਇਸ ਪੱਧਰ 'ਤੇ ਅਜੇ ਕੋਈ ਰਜਿਸਟ੍ਰੇਸ਼ਨ ਨਹੀਂ।",
-  "explore.elements.footer_note": "ਥਾਂ-ਪੱਧਰ ਦੀ ਤੱਤ ਗਿਣਤੀ ਹਰ ਮੈਂਬਰ ਦੀ ਸਾਇਨ (ਟ੍ਰੌਪੀਕਲ) ਸੂਰਜ ਰਾਸ਼ੀ ਦੇ ਤੱਤ ਤੋਂ ਹੁੰਦੀ ਹੈ (ਦੇਖੋ zodiac_core.py)। ਆਕਾਸ਼ ਹਮੇਸ਼ਾ 0 ਹੁੰਦਾ ਹੈ — ਇਹ ਡਾਟਾਬੇਸ ਨੂੰ ਹੀ ਦਰਸਾਉਂਦਾ ਹੈ, ਕਿਸੇ ਦੇ ਨਿੱਜੀ ਗੁਣ ਨੂੰ ਨਹੀਂ।",
+  "explore.elements.footer_note": "ਥਾਂ-ਪੱਧਰ ਦੀ ਤੱਤ ਗਿਣਤੀ ਹਰ ਮੈਂਬਰ ਦੀ ਸਾਇਨ (ਟ੍ਰੌਪੀਕਲ) ਸੂਰਜ ਰਾਸ਼ੀ ਦੇ ਤੱਤ ਤੋਂ ਹੁੰਦੀ ਹੈ। ਆਕਾਸ਼ ਹਮੇਸ਼ਾ 0 ਹੁੰਦਾ ਹੈ — ਇਹ ਡਾਟਾਬੇਸ ਨੂੰ ਹੀ ਦਰਸਾਉਂਦਾ ਹੈ, ਕਿਸੇ ਦੇ ਨਿੱਜੀ ਗੁਣ ਨੂੰ ਨਹੀਂ।",
   "explore.elements.level": "ਪੱਧਰ",
   "explore.elements.license": "AGPL-3.0 ਲਾਇਸੈਂਸ ਅਧੀਨ",
   "explore.elements.lunar_timeline": "ਚੰਦਰ ਟਾਈਮਲਾਈਨ",

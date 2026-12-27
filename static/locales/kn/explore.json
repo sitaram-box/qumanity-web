@@ -1,7 +1,7 @@
 {
   "explore.elements.current_phase": "ಈಗಿನ ಕಲೆ: {phase} ({n}% ಬೆಳಕು)",
   "explore.elements.empty": "ಈ ಮಟ್ಟದಲ್ಲಿ ಇನ್ನೂ ನೋಂದಣಿಗಳಿಲ್ಲ.",
-  "explore.elements.footer_note": "ಸ್ಥಳ ಮಟ್ಟದ ತತ್ವ ಎಣಿಕೆ ಪ್ರತಿ ಸದಸ್ಯರ ಸಾಯನ (ಟ್ರಾಪಿಕಲ್) ಸೂರ್ಯ ರಾಶಿಯ ತತ್ವದಿಂದ ಬರುತ್ತದೆ (ನೋಡಿ zodiac_core.py). ಆಕಾಶ ಯಾವಾಗಲೂ 0 — ಅದು ಡೇಟಾಬೇಸನ್ನೇ ಸೂಚಿಸುತ್ತದೆ, ವ್ಯಕ್ತಿಯ ಗುಣವನ್ನಲ್ಲ.",
+  "explore.elements.footer_note": "ಸ್ಥಳ ಮಟ್ಟದ ತತ್ವ ಎಣಿಕೆ ಪ್ರತಿ ಸದಸ್ಯರ ಸಾಯನ (ಟ್ರಾಪಿಕಲ್) ಸೂರ್ಯ ರಾಶಿಯ ತತ್ವದಿಂದ ಬರುತ್ತದೆ. ಆಕಾಶ ಯಾವಾಗಲೂ 0 — ಅದು ಡೇಟಾಬೇಸನ್ನೇ ಸೂಚಿಸುತ್ತದೆ, ವ್ಯಕ್ತಿಯ ಗುಣವನ್ನಲ್ಲ.",
   "explore.elements.level": "ಮಟ್ಟ",
   "explore.elements.license": "AGPL-3.0 ಪರವಾನಗಿ ಅಡಿಯಲ್ಲಿ",
   "explore.elements.lunar_timeline": "ಚಾಂದ್ರ ಟೈಮ್‌ಲೈನ್",

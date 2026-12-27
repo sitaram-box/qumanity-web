@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>{{ t("chat.qmail.page_title", "Qumanity — Qmail") }}</title>
+  <title>{{ t("chat.qmail.page_title", "Qumanity — Q-Mail") }}</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
   <link rel="stylesheet" href="{{ url_for('static', filename='css/register.css') }}" />
   <link rel="stylesheet" href="{{ url_for('static', filename='css/qmail.css') }}" />
@@ -11,13 +11,14 @@
   {% include "partials/_q_favicon.html" %}
   {% include "partials/_vedic_head.html" %}
   {% if theme.enabled() %}<link rel="stylesheet" href="{{ static_versioned('css/vedic_tools.css') }}" />{% endif %}
+  {% include "partials/_vedic_pages.html" %}
 </head>
 <body class="{{ vedic_body_class() }}" data-logo-nav="dashboard-private">
 {% from "partials/_brand_lockup.html" import brand_lockup, brand_mantra with context %}
   <header class="qm-header">
     {{ brand_lockup(cls="qm-header-brand") }}
     <div class="qm-header-text">
-      <h1>✉️ Qmail</h1>
+      <h1><svg class="qm-li" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 6l9 7 9-7"/></svg> <span data-i18n="chat.qmail.title">Q-Mail</span></h1>
       <p>{{ member_name }}</p>
     </div>
     <nav class="qm-header-actions">
@@ -27,17 +28,17 @@
            flow's modals (#rating-modal, #logout-confirm-modal) don't exist on this page, and
            pulling in dash_extras.js just for this button would drag in the whole dashboard
            mailbox card it also wires up, which this page deliberately doesn't load. -->
-      <a href="{{ url_for('logout') }}" class="qm-btn qm-btn-ghost" data-i18n="chat.qmail.logout">Logout</a>
+      <a href="{{ url_for('logout') }}" class="qm-btn qm-btn-ghost" data-i18n="chat.qmail.logout">Sign out</a>
     </nav>
   </header>
 
   <main class="qmail-shell">
     <aside class="qmail-sidebar">
-      <button type="button" class="qmail-compose-btn" id="qmail-compose-btn">✏️ <span data-i18n="chat.qmail.compose">Compose</span></button>
+      <button type="button" class="qmail-compose-btn" id="qmail-compose-btn"><svg class="qm-li" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg> <span data-i18n="chat.qmail.compose">Compose</span></button>
       <nav class="qmail-folders">
-        <button type="button" class="qmail-folder is-active" data-folder="inbox">📥 <span data-i18n="chat.qmail.inbox">Inbox</span></button>
-        <button type="button" class="qmail-folder" data-folder="sent">📤 <span data-i18n="chat.qmail.sent">Sent</span></button>
-        <button type="button" class="qmail-folder" data-folder="drafts">📝 <span data-i18n="chat.qmail.drafts">Drafts</span></button>
+        <button type="button" class="qmail-folder is-active" data-folder="inbox"><svg class="qm-li" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13l3-8h12l3 8v6H3z"/><path d="M3 13h5l1.5 2.5h5L16 13h5"/></svg> <span data-i18n="chat.qmail.inbox">Inbox</span></button>
+        <button type="button" class="qmail-folder" data-folder="sent"><svg class="qm-li" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3L10 14"/><path d="M21 3l-7 18-4-7-7-4z"/></svg> <span data-i18n="chat.qmail.sent">Sent</span></button>
+        <button type="button" class="qmail-folder" data-folder="drafts"><svg class="qm-li" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg> <span data-i18n="chat.qmail.drafts">Drafts</span></button>
       </nav>
     </aside>
 

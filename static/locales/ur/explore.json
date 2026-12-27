@@ -1,7 +1,7 @@
 {
   "explore.elements.current_phase": "موجودہ منزل: {phase} ({n}% روشن)",
   "explore.elements.empty": "اس سطح پر ابھی کوئی رجسٹریشن نہیں۔",
-  "explore.elements.footer_note": "جگہ کی سطح پر عناصر کی گنتی ہر رکن کے سائن (ٹراپیکل) سورج برج کے عنصر سے ہوتی ہے (دیکھیں zodiac_core.py)۔ آکاش ہمیشہ 0 ہوتا ہے — یہ ڈیٹابیس کو ظاہر کرتا ہے، کسی کی ذاتی خوبی کو نہیں۔",
+  "explore.elements.footer_note": "جگہ کی سطح پر عناصر کی گنتی ہر رکن کے سائن (ٹراپیکل) سورج برج کے عنصر سے ہوتی ہے۔ آکاش ہمیشہ 0 ہوتا ہے — یہ ڈیٹابیس کو ظاہر کرتا ہے، کسی کی ذاتی خوبی کو نہیں۔",
   "explore.elements.level": "سطح",
   "explore.elements.license": "AGPL-3.0 لائسنس کے تحت",
   "explore.elements.lunar_timeline": "قمری ٹائم لائن",

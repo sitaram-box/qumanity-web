@@ -312,19 +312,19 @@
         </article>
 
         <article class="pv-card" id="qm-qmail-card">
-          <h3><span class="pv-ico">✉️</span> <span data-i18n="dash.qm_qmail_card.qmail">Qmail</span> <small data-i18n="dash.qm_qmail_card.internal_messaging_only_not_a" class="pv-hint">internal messaging only — not a real inbox; nothing from outside Qumanity reaches this address</small></h3>
+          <h3><span class="pv-ico">✉️</span> <span data-i18n="dash.qm_qmail_card.qmail">Q-Mail</span> <small data-i18n="dash.qm_qmail_card.internal_messaging_only_not_a" class="pv-hint">internal messaging only — not a real inbox; nothing from outside Qumanity reaches this address</small></h3>
           <div id="qm-qmail-inactive">
             <p data-i18n="dash.qm_qmail_inactive.choose_a_username_8_15" class="pv-hint pv-hintline">Choose a username (8–15 characters: letters, numbers, dots, underscores or hyphens) to activate your Qumanity address.</p>
             <div class="pv-field">
               <label data-i18n="dash.qm_qmail_inactive.username" for="qm-qmail-username-input">Username</label>
               <input data-i18n-attr="placeholder:dash.qm_qmail_inactive.e_g_rohit_delhi" type="text" id="qm-qmail-username-input" maxlength="15" placeholder="e.g. rohit.delhi" />
             </div>
-            <button data-i18n="dash.qm_qmail_inactive.activate_qmail" type="button" class="sg-btn" id="qm-qmail-activate-btn">Activate Qmail</button>
+            <button data-i18n="dash.qm_qmail_inactive.activate_qmail" type="button" class="sg-btn" id="qm-qmail-activate-btn">Activate Q-Mail</button>
             <p class="qm-timeline-note" id="qm-qmail-activate-error" hidden></p>
           </div>
           <div id="qm-qmail-active" hidden>
-            <div class="pv-field"><label data-i18n="dash.qm_qmail_active.your_qmail_address">Your Qmail address</label><code id="qm-qmail-address"></code></div>
-            <a data-i18n="dash.qm_qmail_active.open_qmail" href="{{ url_for('qmail_page') }}" class="sg-btn" style="display:inline-block;margin-top:8px;text-decoration:none;">Open Qmail →</a>
+            <div class="pv-field"><label data-i18n="dash.qm_qmail_active.your_qmail_address">Your Q-Mail address</label><code id="qm-qmail-address"></code></div>
+            <a data-i18n="dash.qm_qmail_active.open_qmail" href="{{ url_for('qmail_page') }}" class="sg-btn" style="margin-top:8px;text-decoration:none;">Open Q-Mail →</a>
           </div>
           <p class="qm-timeline-note" id="qm-qmail-changed-banner" hidden></p>
         </article>
@@ -401,7 +401,7 @@
 
         <article class="pv-card">
           <h3><span class="pv-ico">🕘</span> <span data-i18n="activities">Recent Activities</span> <small data-i18n="dash.qm_dash_private.last_5" class="pv-hint">last 5</small></h3>
-          <p data-i18n="dash.qm_dash_private.no_activity_yet_activity_logging" class="qm-dash-empty">No activity yet — activity logging isn't built yet.</p>
+          <p data-i18n="dash.qm_dash_private.no_activity_yet_activity_logging" class="qm-dash-empty">No activity yet</p>
         </article>
 
         {% if is_admin %}

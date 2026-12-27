@@ -63,7 +63,7 @@
         div.className = "el-stat-row";
         div.innerHTML =
           '<span><span class="el-dot dot--' + row[0] + '"></span>' + esc(row[1]) + "</span>" +
-          "<span>" + esc(N(row[2])) + " (" + esc(N(row[3])) + "%)</span>";
+          "<span>" + esc(N(row[2])) + (row[3] === null || row[3] === undefined ? "" : " (" + esc(N(row[3])) + "%)") + "</span>";  // no share for a hidden (<5) count
         card.appendChild(div);
       });
 
@@ -92,6 +92,17 @@
       .catch(function (err) { console.error("Failed to load lunar data", err); });
   }
 
+  // The server gives each event in UTC; show it in Indian time (the homepage clock's zone), 24-hour.
+  function whenIst(e) {
+    if (!e.date) return "";
+    var fmt = function (d, o) { return window.QM && QM.i18n ? QM.i18n.fmtDate(d, o) : d.toDateString(); };
+    if (!e.time) return window.QM && QM.i18n ? QM.i18n.fmtDate(e.date) : e.date;
+    var d = new Date(e.date + "T" + (String(e.time).length === 5 ? e.time + ":00" : e.time) + "Z");
+    if (isNaN(d.getTime())) return e.date + " " + e.time + " UTC";
+    return fmt(d, { timeZone: "Asia/Kolkata" }) + ", " +
+      fmt(d, { timeZone: "Asia/Kolkata", day: undefined, month: undefined, year: undefined, hour: "2-digit", minute: "2-digit", hourCycle: "h23" }) + " IST";
+  }
+
   function renderLunar() {
     var data = lunarData;
     if (!data) return;
@@ -105,7 +116,7 @@
       var li = document.createElement("li");
       li.innerHTML =
         '<span class="le-type">' + esc(term("moon_phase", e.event_type)) + (e.zodiac_sign ? " · " + esc(term("sign", e.zodiac_sign)) : "") + "</span>" +
-        '<span class="le-date">' + esc(e.date ? (window.QM && QM.i18n ? QM.i18n.fmtDate(e.date) : e.date) : "") + (e.time ? " " + esc(e.time) + " UTC" : "") + "</span>";
+        '<span class="le-date">' + esc(whenIst(e)) + "</span>";
       list.appendChild(li);
     });
   }

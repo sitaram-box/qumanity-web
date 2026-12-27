@@ -9,14 +9,14 @@
 }
 .gs-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
 .gs-title { margin: 0; font-size: 1rem; color: var(--qm-gold-text); letter-spacing: 0; text-transform: none; }
-.gs-count { font-size: 0.8rem; font-weight: 700; color: var(--qm-text-dim); }
-.gs-skip { margin-left: auto; border: 0; background: none; padding: 4px 2px; cursor: pointer; color: var(--qm-text-dim); font: 600 0.8rem Inter, system-ui, sans-serif; }
+.gs-count { font-size: 0.875rem; font-weight: 700; color: var(--qm-text-dim); }
+.gs-skip { margin-left: auto; border: 0; background: none; padding: 4px 2px; cursor: pointer; color: var(--qm-text-dim); font: 600 0.875rem Inter, system-ui, sans-serif; }
 .gs-skip:hover { color: var(--qm-text); text-decoration: underline; }
 
 .gs-bar { height: 6px; margin: 10px 0 10px; border-radius: 6px; background: rgba(201, 150, 12, 0.18); overflow: hidden; }
 .gs-bar i { display: block; height: 100%; border-radius: 6px; background: linear-gradient(90deg, var(--qm-saffron, #ff9933), var(--qm-gold, #d4af37)); transition: width 0.5s ease; }
 
-.gs-bonus { display: flex; align-items: center; gap: 10px; margin: 0 0 8px; font-size: 0.86rem; color: var(--qm-text); }
+.gs-bonus { display: flex; align-items: center; gap: 10px; margin: 0 0 8px; font-size: 0.875rem; color: var(--qm-text); }
 .gs-coin {
   flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%;
   background: radial-gradient(circle at 35% 30%, #fff3c4 0%, #e8c45a 30%, #c79a22 65%, #8a6512 100%);
@@ -34,12 +34,12 @@
 .gs-task:disabled { cursor: default; }
 .gs-check {
   flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%;
-  border: 2px solid rgba(201, 150, 12, 0.55); color: #fff; font-size: 0.75rem; font-weight: 800;
+  border: 2px solid rgba(201, 150, 12, 0.55); color: #fff; font-size: 0.875rem; font-weight: 800;
 }
 .is-done .gs-check { border-color: #2fb37a; background: #2fb37a; }
 .is-done .gs-label { color: var(--qm-text-dim); text-decoration: line-through; text-decoration-color: rgba(127, 127, 127, 0.5); }
 .gs-label { flex: 1 1 auto; min-width: 0; }
-.gs-tag { flex: 0 0 auto; padding: 2px 8px; border-radius: 999px; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.02em; }
+.gs-tag { flex: 0 0 auto; padding: 2px 8px; border-radius: 999px; font-size: 0.875rem; font-weight: 700; letter-spacing: 0.02em; }
 .gs-tag-private { background: rgba(120, 120, 160, 0.18); color: var(--qm-text-dim); }
 .gs-tag-personal { background: rgba(231, 76, 92, 0.15); color: #e06470; }
 .gs-tag-public { background: rgba(255, 153, 51, 0.16); color: #e98a2b; }

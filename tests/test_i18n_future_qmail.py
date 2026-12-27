@@ -60,7 +60,7 @@ print("Hindi has its own words")
 rail = [k for k in EN if k.startswith("future.rail.")]
 check(f"all {len(rail)} slide-list names are Hindi", len(rail) == 10 and all(DEV.search(HI.get(k, "")) for k in rail))
 qm = [k for k in EN if k.startswith("chat.qmail.")]
-latin_ok = {"chat.qmail.kb", "chat.qmail.page_title"}
+latin_ok = {"chat.qmail.kb", "chat.qmail.page_title", "chat.qmail.title"}  # title = the brand word Q-Mail, never translated
 left = [k for k in qm if k not in latin_ok and not DEV.search(HI.get(k, ""))]
 check(f"Q-Mail keys are Hindi ({len(qm)} keys)" + (f" left {left[:4]}" if left else ""), not left)
 check("placeholders survive", "{who}" in HI["chat.qmail.from_meta"] and "{when}" in HI["chat.qmail.reply_admin"])
