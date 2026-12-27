@@ -4580,5 +4580,13 @@
   "dash.removed.delete": "मिटाएँ",
   "dash.removed.delete_confirm": "पक्का मिटाएँ?",
   "dash.removed.delete_note": "मिटाने पर पोस्ट तुरंत आपकी सूची से हट जाती है। कानून के अनुसार हम 180 दिन तक एक बंद प्रति रखते हैं; फिर वह मिटा दी जाती है।",
-  "dash.removed.none": "कोई हटाई गई पोस्ट नहीं।"
+  "dash.removed.none": "कोई हटाई गई पोस्ट नहीं।",
+  "dash.compose.report_a_concern": "चिंता दर्ज करें",
+  "dash.compose.send": "भेजें",
+  "dash.compose.send_post": "पोस्ट लिखें और भेजें",
+  "dash.pa.announcements": "घोषणाएँ",
+  "dash.pa.close": "बंद करें",
+  "dash.pa.council": "Q-Punch परिषद",
+  "dash.pa.inbox": "रिपोर्ट इनबॉक्स",
+  "dash.pa.place_statistics": "{place} के आँकड़े"
 }

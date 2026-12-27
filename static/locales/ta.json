@@ -4580,5 +4580,13 @@
   "dash.removed.delete": "அழி",
   "dash.removed.delete_confirm": "நிரந்தரமாக அழிக்கவா?",
   "dash.removed.delete_note": "அழித்தால் பதிவு உடனே உங்கள் பட்டியலிலிருந்து போகும். சட்டப்படி 180 நாட்கள் ஒரு முத்திரையிட்ட நகலை வைத்திருப்போம்; பிறகு அது அழிக்கப்படும்.",
-  "dash.removed.none": "நீக்கப்பட்ட பதிவுகள் இல்லை."
+  "dash.removed.none": "நீக்கப்பட்ட பதிவுகள் இல்லை.",
+  "dash.compose.report_a_concern": "கவலையைத் தெரிவிக்கவும்",
+  "dash.compose.send": "அனுப்பு",
+  "dash.compose.send_post": "பதிவை எழுதி அனுப்பவும்",
+  "dash.pa.announcements": "அறிவிப்புகள்",
+  "dash.pa.close": "மூடு",
+  "dash.pa.council": "Q-Punch மன்றம்",
+  "dash.pa.inbox": "புகார் இன்பாக்ஸ்",
+  "dash.pa.place_statistics": "{place} புள்ளிவிவரங்கள்"
 }

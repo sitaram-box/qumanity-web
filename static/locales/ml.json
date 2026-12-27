@@ -4580,5 +4580,13 @@
   "dash.removed.delete": "ഇല്ലാതാക്കുക",
   "dash.removed.delete_confirm": "എന്നേക്കുമായി ഇല്ലാതാക്കണോ?",
   "dash.removed.delete_note": "ഇല്ലാതാക്കിയാൽ പോസ്റ്റ് ഉടൻ നിങ്ങളുടെ പട്ടികയിൽ നിന്ന് പോകും. നിയമപ്രകാരം 180 ദിവസം ഞങ്ങൾ ഒരു മുദ്രവെച്ച പകർപ്പ് സൂക്ഷിക്കും; പിന്നെ അത് മായ്ക്കും.",
-  "dash.removed.none": "നീക്കിയ പോസ്റ്റുകളൊന്നുമില്ല."
+  "dash.removed.none": "നീക്കിയ പോസ്റ്റുകളൊന്നുമില്ല.",
+  "dash.compose.report_a_concern": "ആശങ്ക അറിയിക്കുക",
+  "dash.compose.send": "അയയ്ക്കുക",
+  "dash.compose.send_post": "പോസ്റ്റ് എഴുതി അയയ്ക്കുക",
+  "dash.pa.announcements": "അറിയിപ്പുകൾ",
+  "dash.pa.close": "അടയ്ക്കുക",
+  "dash.pa.council": "Q-Punch സമിതി",
+  "dash.pa.inbox": "റിപ്പോർട്ട് ഇൻബോക്സ്",
+  "dash.pa.place_statistics": "{place} സ്ഥിതിവിവരം"
 }

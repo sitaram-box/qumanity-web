@@ -784,3 +784,86 @@ body.qm-vedic #qm-dash-private .pv-me .pv-hero-actions .qm-btn:only-child, body.
   body.qm-vedic #qm-dash-private .pv-me { gap: 7px; padding-top: 12px; }
   body.qm-vedic #qm-dash-private .pv-me .pv-name { font-size: 1.45rem; }
 }
+
+/* ---------- Public side column: six headings, one open at a time (UI/UX Phase 2, owner approved
+   27 Dec 2026). pub_acc.js opens/closes; the blocks inside keep their ids. Open heading = deep
+   ocean with white words (owner rule: on ocean, white). Long sections scroll in their own box.
+   Below 1100 px the column is a bottom sheet above the timeline bar. ---------- */
+body.qm-vedic .pa-item[hidden], body.qm-vedic .pa-body[hidden] { display: none !important; }
+body.qm-vedic .pa-item { border: 1px solid var(--v-ink); background: var(--v-white); margin: 0 0 8px; border-radius: 3px; }
+body.qm-vedic .pa-h { margin: 0; font-size: inherit; }
+body.qm-vedic .pa-btn {
+  width: 100%; min-height: 46px; display: flex; align-items: center; gap: 10px; padding: 10px 14px;
+  border: 0; background: transparent; color: var(--v-ink); text-align: left; cursor: pointer;
+  font: 600 1rem/1.2 var(--v-font-body); letter-spacing: 0.01em;
+}
+body.qm-vedic .pa-btn > span:first-child { flex: 1 1 auto; min-width: 0; }
+body.qm-vedic .pa-btn:hover { background: #F3F6FA; }
+body.qm-vedic .pa-btn:focus-visible { outline: 2px solid var(--qm-ocean, #0C2D52); outline-offset: -3px; }
+body.qm-vedic .pa-chev { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; transition: transform .18s ease; }
+body.qm-vedic .pa-item.is-open:not(#qm-none) > .pa-h .pa-btn { background: var(--qm-ocean, #0C2D52); color: #FFFFFF; }
+body.qm-vedic .pa-item.is-open > .pa-h .pa-chev { transform: rotate(180deg); }
+body.qm-vedic .pa-count { flex: none; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 11px; display: inline-grid; place-items: center;
+  background: #A52019; color: #FFFFFF; font: 700 0.8125rem/1 var(--v-font-body); }
+body.qm-vedic .pa-count[hidden] { display: none; }
+body.qm-vedic .pa-body { padding: 12px 14px 14px; border-top: 1px solid var(--v-grey-light); overflow-y: auto; overscroll-behavior: contain; }
+/* One frame is enough: the blocks inside lose their own boxes and repeated titles. */
+body.qm-vedic .qm-stats-col .pa-body > :is(.qm-v2-frame, .qm-stats-section, .qm-dash-card) {
+  border: 0 !important; outline: 0 !important; box-shadow: none !important; background: transparent !important; padding: 0 !important; margin: 0 0 14px !important; }
+body.qm-vedic .qm-stats-col .pa-body > :last-child { margin-bottom: 0 !important; }
+body.qm-vedic .pa-body :is(.qm-road, .qm-who) > .qm-v2-kicker,
+body.qm-vedic .pa-body > .qm-stats-location-header,
+body.qm-vedic .pa-body > .qp5-widget > h2,
+body.qm-vedic [data-pa-item="announce"] .qm-stats-section-title,
+body.qm-vedic [data-pa-item="inbox"] .qm-stats-section-title { display: none; }
+body.qm-vedic .pa-sheet-head { display: none; }
+
+@media (min-width: 1100px) {
+  body.qm-vedic .qm-dash-3col > .qm-stats-col.qm-pub-side { overflow: hidden; padding: 0; max-height: calc(100dvh - 232px - var(--qm-dock-h, 88px)); }
+  body.qm-vedic .qm-dash-3col > .qm-pub-side > .pa { display: flex; flex-direction: column; min-height: 0; flex: 0 1 auto; }
+  body.qm-vedic .qm-pub-side .pa-item { flex: none; }
+  body.qm-vedic .qm-pub-side .pa-item.is-open { flex: 0 1 auto; min-height: 0; display: flex; flex-direction: column; }
+  body.qm-vedic .qm-pub-side .pa-item.is-open > .pa-body { flex: 0 1 auto; min-height: 0; }
+}
+
+/* Below 1100 px: a bottom sheet over the board, opened by the pull tab. */
+@media (max-width: 1099.98px) {
+  body.qm-vedic .qm-dash-3col > .qm-stats-col.qm-pub-side {
+    position: fixed; left: 0; right: 0; top: auto; bottom: var(--qm-dock-h, 88px); z-index: 140;
+    width: auto; max-width: none; height: auto; max-height: min(78dvh, calc(100dvh - var(--qm-dock-h, 88px) - 56px));
+    margin: 0 auto; padding: 0 12px 12px; display: flex; flex-direction: column; overflow: hidden;
+    background: #FBFAF6; border: 1px solid var(--v-ink); border-bottom: 0; border-radius: 12px 12px 0 0;
+    transform: translateY(calc(100% + var(--qm-dock-h, 88px) + 20px)); transition: transform .25s ease; box-shadow: none;
+  }
+  body.qm-vedic .qm-dash-3col > .qm-stats-col.qm-pub-side.is-open { transform: translateY(0); box-shadow: 0 -18px 50px rgba(10, 25, 41, 0.28); }
+  body.qm-vedic .qm-pub-side .pa-sheet-head { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 10px; padding: 6px 2px 10px; flex: none; }
+  body.qm-vedic .qm-pub-side .pa-grip { grid-column: 1 / -1; justify-self: center; width: 44px; height: 4px; border-radius: 2px; background: var(--v-grey-mid, #9A9A9A); margin-bottom: 4px; }
+  body.qm-vedic .qm-pub-side .pa-sheet-title { font: 400 1.25rem/1.15 var(--v-font-display); color: var(--v-ink); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  body.qm-vedic .qm-pub-side .pa-sheet-close { min-height: 40px; padding: 6px 14px; }
+  body.qm-vedic .qm-pub-side > .pa { display: flex; flex-direction: column; min-height: 0; flex: 0 1 auto; }
+  body.qm-vedic .qm-pub-side .pa-item { flex: none; }
+  body.qm-vedic .qm-pub-side .pa-item.is-open { flex: 0 1 auto; min-height: 0; display: flex; flex-direction: column; }
+  body.qm-vedic .qm-pub-side .pa-item.is-open > .pa-body { flex: 0 1 auto; min-height: 0; }
+}
+@media (min-width: 700px) and (max-width: 1099.98px) {
+  body.qm-vedic .qm-dash-3col > .qm-stats-col.qm-pub-side { max-width: 720px; }
+}
+
+/* ---------- Composer: "Report a concern" says what it does; deep ocean Send beside it ---------- */
+body.qm-vedic .bd-compose-bar .bd-report-btn { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; font: 600 0.9375rem/1.1 var(--v-font-body); white-space: nowrap; }
+body.qm-vedic .bd-compose-bar .bd-report-btn[hidden] { display: none; }
+body.qm-vedic .bd-report-ico { width: 18px; height: 18px; fill: none; stroke: #A52019; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+body.qm-vedic .bd-send-btn {
+  flex: none; min-height: 44px; display: inline-flex; align-items: center; gap: 8px; padding: 8px 18px; cursor: pointer;
+  border: 1px solid #082342; border-radius: 3px; color: #FFFFFF; font: 700 1rem/1 var(--v-font-body); letter-spacing: 0.02em;
+  background: linear-gradient(180deg, #14406F 0%, #0C2D52 55%, #082342 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 1px 2px rgba(8, 35, 66, 0.35);
+}
+body.qm-vedic .bd-send-btn .qm-ico { width: 18px; height: 18px; fill: none; stroke: #FFFFFF; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+body.qm-vedic .bd-send-btn:hover { background: linear-gradient(180deg, #1A4D84 0%, #133B66 55%, #0C2D52 100%); }
+body.qm-vedic .bd-send-btn:focus-visible { outline: 2px solid #F2B705; outline-offset: 2px; }
+@media (max-width: 600px) {
+  body.qm-vedic .bd-compose-bar .bd-report-tx { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  body.qm-vedic .bd-compose-bar .bd-report-btn { padding: 8px 10px; }
+  body.qm-vedic .bd-send-btn { padding: 8px 14px; }
+}

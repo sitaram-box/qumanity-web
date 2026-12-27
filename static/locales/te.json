@@ -4580,5 +4580,13 @@
   "dash.removed.delete": "తొలగించు",
   "dash.removed.delete_confirm": "శాశ్వతంగా తొలగించాలా?",
   "dash.removed.delete_note": "తొలగిస్తే పోస్ట్ వెంటనే మీ జాబితా నుండి పోతుంది. చట్టం ప్రకారం 180 రోజులు ఒక సీలు చేసిన కాపీని ఉంచుతాము; తర్వాత అది చెరిపివేయబడుతుంది.",
-  "dash.removed.none": "తీసివేసిన పోస్టులు లేవు."
+  "dash.removed.none": "తీసివేసిన పోస్టులు లేవు.",
+  "dash.compose.report_a_concern": "ఆందోళన తెలపండి",
+  "dash.compose.send": "పంపండి",
+  "dash.compose.send_post": "పోస్ట్ రాసి పంపండి",
+  "dash.pa.announcements": "ప్రకటనలు",
+  "dash.pa.close": "మూసివేయండి",
+  "dash.pa.council": "Q-Punch మండలి",
+  "dash.pa.inbox": "రిపోర్ట్ ఇన్‌బాక్స్",
+  "dash.pa.place_statistics": "{place} గణాంకాలు"
 }

@@ -4580,5 +4580,13 @@
   "dash.removed.delete": "हटवा",
   "dash.removed.delete_confirm": "कायमचे हटवायचे?",
   "dash.removed.delete_note": "हटवल्यावर पोस्ट लगेच तुमच्या यादीतून जाते. कायद्यानुसार आम्ही 180 दिवस सीलबंद प्रत ठेवतो; नंतर ती पुसली जाते.",
-  "dash.removed.none": "काढलेल्या पोस्ट नाहीत."
+  "dash.removed.none": "काढलेल्या पोस्ट नाहीत.",
+  "dash.compose.report_a_concern": "चिंता नोंदवा",
+  "dash.compose.send": "पाठवा",
+  "dash.compose.send_post": "पोस्ट लिहा आणि पाठवा",
+  "dash.pa.announcements": "घोषणा",
+  "dash.pa.close": "बंद करा",
+  "dash.pa.council": "Q-Punch परिषद",
+  "dash.pa.inbox": "अहवाल इनबॉक्स",
+  "dash.pa.place_statistics": "{place} आकडेवारी"
 }

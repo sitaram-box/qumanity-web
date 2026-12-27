@@ -4580,5 +4580,13 @@
   "dash.removed.delete": "মুছুন",
   "dash.removed.delete_confirm": "স্থায়ীভাবে মুছবেন?",
   "dash.removed.delete_note": "মুছলে পোস্টটি সঙ্গে সঙ্গে আপনার তালিকা থেকে সরে যায়। আইন অনুযায়ী আমরা ১৮০ দিন একটি সিল করা কপি রাখি; তারপর তা মুছে ফেলা হয়।",
-  "dash.removed.none": "কোনো সরানো পোস্ট নেই।"
+  "dash.removed.none": "কোনো সরানো পোস্ট নেই।",
+  "dash.compose.report_a_concern": "উদ্বেগ জানান",
+  "dash.compose.send": "পাঠান",
+  "dash.compose.send_post": "পোস্ট লিখে পাঠান",
+  "dash.pa.announcements": "ঘোষণা",
+  "dash.pa.close": "বন্ধ করুন",
+  "dash.pa.council": "Q-Punch পরিষদ",
+  "dash.pa.inbox": "রিপোর্ট ইনবক্স",
+  "dash.pa.place_statistics": "{place}-এর পরিসংখ্যান"
 }

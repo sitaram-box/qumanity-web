@@ -4580,5 +4580,13 @@
   "dash.removed.delete": "ಅಳಿಸಿ",
   "dash.removed.delete_confirm": "ಶಾಶ್ವತವಾಗಿ ಅಳಿಸುವುದೇ?",
   "dash.removed.delete_note": "ಅಳಿಸಿದರೆ ಪೋಸ್ಟ್ ತಕ್ಷಣ ನಿಮ್ಮ ಪಟ್ಟಿಯಿಂದ ಹೋಗುತ್ತದೆ. ಕಾನೂನಿನಂತೆ ನಾವು 180 ದಿನ ಮುಚ್ಚಿದ ಪ್ರತಿಯನ್ನು ಇಡುತ್ತೇವೆ; ನಂತರ ಅದನ್ನು ಅಳಿಸಲಾಗುತ್ತದೆ.",
-  "dash.removed.none": "ತೆಗೆದುಹಾಕಿದ ಪೋಸ್ಟ್‌ಗಳಿಲ್ಲ."
+  "dash.removed.none": "ತೆಗೆದುಹಾಕಿದ ಪೋಸ್ಟ್‌ಗಳಿಲ್ಲ.",
+  "dash.compose.report_a_concern": "ಕಾಳಜಿ ವರದಿ ಮಾಡಿ",
+  "dash.compose.send": "ಕಳುಹಿಸಿ",
+  "dash.compose.send_post": "ಪೋಸ್ಟ್ ಬರೆದು ಕಳುಹಿಸಿ",
+  "dash.pa.announcements": "ಪ್ರಕಟಣೆಗಳು",
+  "dash.pa.close": "ಮುಚ್ಚಿ",
+  "dash.pa.council": "Q-Punch ಪರಿಷತ್",
+  "dash.pa.inbox": "ವರದಿ ಇನ್‌ಬಾಕ್ಸ್",
+  "dash.pa.place_statistics": "{place} ಅಂಕಿಅಂಶಗಳು"
 }

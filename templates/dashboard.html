@@ -553,8 +553,16 @@
     </section>
 
 
-    {% macro stat_block(prefix) %}
-    <div id="{{ prefix }}-content" class="qm-stats-panel">
+    {#- acc=True (Public side column, UI/UX Phase 2, owner approved 27 Dec 2026): the same blocks in
+        six headings, one open at a time (static/js/pub_acc.js). A heading whose blocks are all
+        hidden is hidden too. The council card comes in through caller(). -#}
+    {% macro stat_block(prefix, acc=False) %}
+    <div id="{{ prefix }}-content" class="qm-stats-panel{% if acc %} pa{% endif %}"{% if acc %} data-pa{% endif %}>
+{%- if acc %}
+      <section class="pa-item" data-pa-item="glance" hidden>
+        <h3 class="pa-h"><button type="button" class="pa-btn" id="{{ prefix }}-pa-glance-btn" aria-expanded="false" aria-controls="{{ prefix }}-pa-glance"><span data-i18n="dash.v2.at_a_glance">At a glance</span><svg class="pa-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></h3>
+        <div class="pa-body" id="{{ prefix }}-pa-glance" role="region" aria-labelledby="{{ prefix }}-pa-glance-btn" hidden>
+      {%- endif %}
       {#- Road to activation (dashboard v2, owner approved 26 Dec 2026): a village's members against
           the goal, filled by dashboard.js renderRoad() from the same stats answer, so it shows the
           same (public, rounded) figure as the rest of the panel. Villages only. -#}
@@ -577,6 +585,15 @@
       {#- Who lives here (dashboard v2 mockup): women and men, the four age groups and the four
           elements in one card, from the same stats answer (so the same public, rounded figures).
           Hidden at 1-4 members, like every breakdown. Filled by dashboard.js renderWho(). -#}
+      {%- if acc %}
+        </div>
+      </section>
+      {%- endif %}
+{%- if acc %}
+      <section class="pa-item" data-pa-item="who" hidden>
+        <h3 class="pa-h"><button type="button" class="pa-btn" id="{{ prefix }}-pa-who-btn" aria-expanded="false" aria-controls="{{ prefix }}-pa-who"><span data-i18n="dash.v2.who_lives_here">Who lives here</span><svg class="pa-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></h3>
+        <div class="pa-body" id="{{ prefix }}-pa-who" role="region" aria-labelledby="{{ prefix }}-pa-who-btn" hidden>
+      {%- endif %}
       <section class="qm-v2-frame qm-who" id="{{ prefix }}-who" hidden>
         <p class="qm-v2-kicker" data-i18n="dash.v2.who_lives_here">Who lives here</p>
         <div class="qm-who-sex"><span id="{{ prefix }}-who-sex-label"></span><b id="{{ prefix }}-who-sex-n"></b></div>
@@ -584,6 +601,23 @@
         <div class="qm-who-ages" id="{{ prefix }}-who-ages"></div>
         <div class="qm-who-els" id="{{ prefix }}-who-els"></div>
       </section>
+      {%- if acc %}
+        </div>
+      </section>
+      {%- endif %}
+      {%- if acc %}
+      <section class="pa-item" data-pa-item="council" hidden>
+        <h3 class="pa-h"><button type="button" class="pa-btn" id="{{ prefix }}-pa-council-btn" aria-expanded="false" aria-controls="{{ prefix }}-pa-council"><span data-i18n="dash.pa.council">Q-Punch council</span><svg class="pa-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></h3>
+        <div class="pa-body" id="{{ prefix }}-pa-council" role="region" aria-labelledby="{{ prefix }}-pa-council-btn" hidden>
+          {%- if caller is defined %}{{ caller() }}{% endif %}
+        </div>
+      </section>
+      {%- endif %}
+{%- if acc %}
+      <section class="pa-item" data-pa-item="stats" hidden>
+        <h3 class="pa-h"><button type="button" class="pa-btn" id="{{ prefix }}-pa-stats-btn" aria-expanded="false" aria-controls="{{ prefix }}-pa-stats"><span class="pa-stats-label" id="{{ prefix }}-pa-stats-label" data-i18n="dash.page.statistics">Statistics</span><svg class="pa-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></h3>
+        <div class="pa-body" id="{{ prefix }}-pa-stats" role="region" aria-labelledby="{{ prefix }}-pa-stats-btn" hidden>
+      {%- endif %}
       <div class="qm-stats-location-header">
         <h2 data-i18n="dash.page.statistics" id="{{ prefix }}-heading">Statistics</h2>
       </div>
@@ -641,6 +675,15 @@
         </div>
       </div>
 
+      {%- if acc %}
+        </div>
+      </section>
+      {%- endif %}
+{%- if acc %}
+      <section class="pa-item" data-pa-item="announce" hidden>
+        <h3 class="pa-h"><button type="button" class="pa-btn" id="{{ prefix }}-pa-announce-btn" aria-expanded="false" aria-controls="{{ prefix }}-pa-announce"><span data-i18n="dash.pa.announcements">Announcements</span><svg class="pa-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></h3>
+        <div class="pa-body" id="{{ prefix }}-pa-announce" role="region" aria-labelledby="{{ prefix }}-pa-announce-btn" hidden>
+      {%- endif %}
       <div class="qm-stats-section" id="{{ prefix }}-announce-section">
         <div data-i18n="dash.page.announcements" class="qm-stats-section-title">📢 Announcements</div>
         <ul class="qm-announce-list" id="{{ prefix }}-announce-list"></ul>
@@ -649,11 +692,24 @@
         <button data-i18n="dash.page.new_announcement" type="button" class="qm-btn qm-btn-primary" id="{{ prefix }}-announce-new" hidden>+ New Announcement</button>
       </div>
 
+      {%- if acc %}
+        </div>
+      </section>
+      {%- endif %}
+{%- if acc %}
+      <section class="pa-item" data-pa-item="inbox" hidden>
+        <h3 class="pa-h"><button type="button" class="pa-btn" id="{{ prefix }}-pa-inbox-btn" aria-expanded="false" aria-controls="{{ prefix }}-pa-inbox"><span data-i18n="dash.pa.inbox">Report Inbox</span> <span class="pa-count" id="{{ prefix }}-pa-inbox-count" hidden></span><svg class="pa-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></h3>
+        <div class="pa-body" id="{{ prefix }}-pa-inbox" role="region" aria-labelledby="{{ prefix }}-pa-inbox-btn" hidden>
+      {%- endif %}
       <div class="qm-stats-section" id="{{ prefix }}-reportinbox-section" hidden>
         <div data-i18n="dash.page.report_inbox" class="qm-stats-section-title">📋 Report Inbox</div>
         <ul class="qm-announce-list" id="{{ prefix }}-reportinbox-list"></ul>
         <p data-i18n="dash.page.no_open_reports" class="qm-dash-empty" id="{{ prefix }}-reportinbox-empty" hidden>No open reports.</p>
       </div>
+      {%- if acc %}
+        </div>
+      </section>
+      {%- endif %}
     </div>
     {% endmacro %}
 
@@ -693,7 +749,10 @@
            room back to show more than a single post at a time; see board.js's openComposeModal(). -->
       <div class="bd-compose-bar" hidden>
         <button type="button" class="bd-compose-open">✏️ <span data-i18n="dash.page.share_something_with_your_village" class="bd-compose-open-text">Share something with your village…</span></button>
-        <button data-i18n-attr="title:dash.page.report_a_concern_instead_of" type="button" class="qm-btn qm-btn-ghost bd-report-btn" hidden title="Report a concern instead of posting">🚨</button>
+        {#- UI/UX Phase 2 (owner approved 27 Dec 2026): the triangle says what it does, and a deep
+            ocean Send button sits beside it (opens the same compose window as the bar). -#}
+        <button data-i18n-attr="title:dash.page.report_a_concern_instead_of|aria-label:dash.compose.report_a_concern" type="button" class="qm-btn qm-btn-ghost bd-report-btn" hidden title="Report a concern instead of posting" aria-label="Report a concern"><svg class="qm-ico bd-report-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5L2.5 20h19z"/><path d="M12 10v4.5M12 17.2v.1"/></svg><span class="bd-report-tx" data-i18n="dash.compose.report_a_concern">Report a concern</span></button>
+        <button type="button" class="bd-send-btn" data-i18n-attr="aria-label:dash.compose.send_post" aria-label="Write and send a post"><svg class="qm-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3L10 14"/><path d="M21 3l-7 18-4-7-7-4z"/></svg><span data-i18n="dash.compose.send">Send</span></button>
       </div>
       <p class="bd-note" hidden></p>
     </section>
@@ -797,8 +856,14 @@
       <!-- Stats drawer (2026-12-02, Collective Board layout fixes) -- see the matching comment on
            the Global panel's ribbon above; same mechanics, mirrored here for Public. -->
       <button data-i18n-attr="title:dash.page.statistics|aria-label:dash.qm_dash_global.show_statistics" type="button" class="qm-stats-ribbon" data-stats-ribbon title="Statistics" aria-label="Show statistics"><svg class="qm-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M10 20V5M15 20v-7M20 20V9M3 20h18"/></svg></button>
-      <div class="qm-stats-col">
-
+      <div class="qm-stats-col qm-pub-side">
+        {#- Bottom sheet head, shown below 1100 px only (UI/UX Phase 2). -#}
+        <div class="pa-sheet-head">
+          <span class="pa-grip" aria-hidden="true"></span>
+          <b class="pa-sheet-title" id="qm-dp-stats-sheet-title" data-i18n="dash.page.statistics">Statistics</b>
+          <button type="button" class="qm-btn qm-btn-ghost pa-sheet-close" data-i18n="dash.pa.close">Close</button>
+        </div>
+        {% call stat_block("qm-dp-stats", acc=True) %}
         <!-- Q-Punch 5-profile widget (2026-12-02, replacing the old full-width "Village Council
              Elections" card that used to sit below the board): always exactly 5 rows --
              Mentor/Manager/Agent are permanent placeholder seats with no backend data at all
@@ -888,8 +953,7 @@
             <p data-i18n="dash.qp5_details.no_council_seats_elected_yet" class="qm-dash-empty" id="qm-election-council-empty" hidden>No council seats elected yet.</p>
           </div>
         </div>
-
-        {{ stat_block("qm-dp-stats") }}
+        {% endcall %}
       </div>
       {% else %}
       <p data-i18n="dash.qm_dash_public.no_public_timeline_yet_location" class="qm-dash-empty">No Public Timeline yet — location data for your present country is still being compiled.</p>
@@ -1829,6 +1893,7 @@
   <script src="{{ url_for('static', filename='js/qmail_format.js') }}"></script>
   <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
   <script src="{{ url_for('static', filename='js/pv_tabs.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/pub_acc.js') }}"></script>
   <!-- Birth-location picker only -- see the <link> note above. -->
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="{{ url_for('static', filename='js/india_map.js') }}"></script>

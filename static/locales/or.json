@@ -4580,5 +4580,13 @@
   "dash.removed.delete": "ଡିଲିଟ୍",
   "dash.removed.delete_confirm": "ସବୁଦିନ ପାଇଁ ଡିଲିଟ୍ କରିବେ?",
   "dash.removed.delete_note": "ଡିଲିଟ୍ କଲେ ପୋଷ୍ଟଟି ତୁରନ୍ତ ଆପଣଙ୍କ ତାଲିକାରୁ ଚାଲିଯାଏ। ଆଇନ ଅନୁସାରେ ଆମେ 180 ଦିନ ଏକ ସିଲ୍ ହୋଇଥିବା ନକଲ ରଖୁ; ତା’ପରେ ତାହା ଲିଭାଇ ଦିଆଯାଏ।",
-  "dash.removed.none": "କୌଣସି ହଟାଯାଇଥିବା ପୋଷ୍ଟ ନାହିଁ।"
+  "dash.removed.none": "କୌଣସି ହଟାଯାଇଥିବା ପୋଷ୍ଟ ନାହିଁ।",
+  "dash.compose.report_a_concern": "ଚିନ୍ତା ଜଣାନ୍ତୁ",
+  "dash.compose.send": "ପଠାନ୍ତୁ",
+  "dash.compose.send_post": "ପୋଷ୍ଟ ଲେଖି ପଠାନ୍ତୁ",
+  "dash.pa.announcements": "ଘୋଷଣା",
+  "dash.pa.close": "ବନ୍ଦ କରନ୍ତୁ",
+  "dash.pa.council": "Q-Punch ପରିଷଦ",
+  "dash.pa.inbox": "ରିପୋର୍ଟ ଇନବକ୍ସ",
+  "dash.pa.place_statistics": "{place} ପରିସଂଖ୍ୟାନ"
 }

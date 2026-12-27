@@ -1218,6 +1218,10 @@
       });
     }
     composeOpenBtn.addEventListener("click", function () { if (lastView) openComposeModal(lastView, level, load); });
+    // UI/UX Phase 2 (owner 27 Dec 2026): the deep ocean Send button beside "Report a concern"
+    // opens the same compose window as the bar.
+    var sendBtn = composeBar.querySelector(".bd-send-btn");
+    if (sendBtn) sendBtn.addEventListener("click", function () { if (lastView) openComposeModal(lastView, level, load); });
     switchBtns.forEach(function (b) {
       b.addEventListener("click", function () {
         var want = b.getAttribute("data-bd-view");

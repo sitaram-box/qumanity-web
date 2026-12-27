@@ -4580,5 +4580,13 @@
   "dash.removed.delete": "કાઢી નાખો",
   "dash.removed.delete_confirm": "કાયમ માટે કાઢવી?",
   "dash.removed.delete_note": "કાઢી નાખતાં પોસ્ટ તરત તમારી યાદીમાંથી હટી જાય છે. કાયદા મુજબ અમે 180 દિવસ સીલ કરેલી નકલ રાખીએ છીએ; પછી તે ભૂંસી નખાય છે.",
-  "dash.removed.none": "કોઈ હટાવેલી પોસ્ટ નથી."
+  "dash.removed.none": "કોઈ હટાવેલી પોસ્ટ નથી.",
+  "dash.compose.report_a_concern": "ચિંતા જણાવો",
+  "dash.compose.send": "મોકલો",
+  "dash.compose.send_post": "પોસ્ટ લખો અને મોકલો",
+  "dash.pa.announcements": "જાહેરાતો",
+  "dash.pa.close": "બંધ કરો",
+  "dash.pa.council": "Q-Punch પરિષદ",
+  "dash.pa.inbox": "રિપોર્ટ ઇનબોક્સ",
+  "dash.pa.place_statistics": "{place}ના આંકડા"
 }

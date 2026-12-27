@@ -4580,5 +4580,13 @@
   "dash.removed.delete": "ਮਿਟਾਓ",
   "dash.removed.delete_confirm": "ਪੱਕਾ ਮਿਟਾਉਣਾ ਹੈ?",
   "dash.removed.delete_note": "ਮਿਟਾਉਣ ਨਾਲ ਪੋਸਟ ਤੁਰੰਤ ਤੁਹਾਡੀ ਸੂਚੀ ਵਿੱਚੋਂ ਹਟ ਜਾਂਦੀ ਹੈ। ਕਾਨੂੰਨ ਮੁਤਾਬਕ ਅਸੀਂ 180 ਦਿਨ ਇੱਕ ਸੀਲਬੰਦ ਕਾਪੀ ਰੱਖਦੇ ਹਾਂ; ਫਿਰ ਉਹ ਮਿਟਾ ਦਿੱਤੀ ਜਾਂਦੀ ਹੈ।",
-  "dash.removed.none": "ਕੋਈ ਹਟਾਈ ਗਈ ਪੋਸਟ ਨਹੀਂ।"
+  "dash.removed.none": "ਕੋਈ ਹਟਾਈ ਗਈ ਪੋਸਟ ਨਹੀਂ।",
+  "dash.compose.report_a_concern": "ਚਿੰਤਾ ਦੱਸੋ",
+  "dash.compose.send": "ਭੇਜੋ",
+  "dash.compose.send_post": "ਪੋਸਟ ਲਿਖੋ ਅਤੇ ਭੇਜੋ",
+  "dash.pa.announcements": "ਐਲਾਨ",
+  "dash.pa.close": "ਬੰਦ ਕਰੋ",
+  "dash.pa.council": "Q-Punch ਪਰਿਸ਼ਦ",
+  "dash.pa.inbox": "ਰਿਪੋਰਟ ਇਨਬਾਕਸ",
+  "dash.pa.place_statistics": "{place} ਦੇ ਅੰਕੜੇ"
 }

@@ -4580,5 +4580,13 @@
   "dash.removed.delete": "مٹائیں",
   "dash.removed.delete_confirm": "ہمیشہ کے لیے مٹائیں؟",
   "dash.removed.delete_note": "مٹانے پر پوسٹ فوراً آپ کی فہرست سے ہٹ جاتی ہے۔ قانون کے مطابق ہم 180 دن ایک مہر بند نقل رکھتے ہیں؛ پھر وہ مٹا دی جاتی ہے۔",
-  "dash.removed.none": "کوئی ہٹائی گئی پوسٹ نہیں۔"
+  "dash.removed.none": "کوئی ہٹائی گئی پوسٹ نہیں۔",
+  "dash.compose.report_a_concern": "تشویش درج کریں",
+  "dash.compose.send": "بھیجیں",
+  "dash.compose.send_post": "پوسٹ لکھیں اور بھیجیں",
+  "dash.pa.announcements": "اعلانات",
+  "dash.pa.close": "بند کریں",
+  "dash.pa.council": "Q-Punch کونسل",
+  "dash.pa.inbox": "رپورٹ ان باکس",
+  "dash.pa.place_statistics": "{place} کے اعداد و شمار"
 }

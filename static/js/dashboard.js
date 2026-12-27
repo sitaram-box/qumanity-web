@@ -1670,6 +1670,14 @@
     if (!h || !st) return;
     h.textContent = st.earth ? T("dash.stats.earth_statistics", "🌍 Earth statistics")
       : st.name ? "📊 " + st.name : T("dash.page.statistics", "Statistics");
+    // The Public side column's heading and its phone sheet title name the place (UI/UX Phase 2).
+    var lab = document.getElementById(prefix + "-pa-stats-label");
+    if (lab) {
+      lab.removeAttribute("data-i18n");
+      lab.textContent = st.name ? T("dash.pa.place_statistics", "{place} statistics", { place: st.name }) : T("dash.page.statistics", "Statistics");
+    }
+    var sh = document.getElementById(prefix + "-sheet-title");
+    if (sh) { sh.removeAttribute("data-i18n"); sh.textContent = st.name || T("dash.page.statistics", "Statistics"); }
   }
 
   function selectLocation(tab, level, id, name) {
