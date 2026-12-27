@@ -266,6 +266,7 @@
             </div>
           </div>
 
+          {% if qmap_enabled %}
           <!-- Optional GPS / Q-Map consent -- three independent checkboxes, ALL default
                unchecked, folded away and shown only when you live in the Sub-continent. Capture
                is asynchronous and never blocks anything; see window.QMGpsConsent in register.js. -->
@@ -286,6 +287,7 @@
             </label>
             <p class="qm-f-note" id="gps-status-text"></p>
           </details>
+          {% endif %}
         </div>
       </div>
 

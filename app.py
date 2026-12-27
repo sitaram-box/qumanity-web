@@ -26,7 +26,7 @@ import sys
 import time
 from pathlib import Path
 
-from flask import Flask, Response, g, jsonify, redirect, render_template, request, send_file, session, url_for
+from flask import Flask, Response, abort, g, jsonify, redirect, render_template, request, send_file, session, url_for
 from itsdangerous import BadSignature, URLSafeTimedSerializer
 from werkzeug.security import check_password_hash, generate_password_hash
 
@@ -7641,6 +7641,19 @@ def future_page():
     return render_template("future.html", is_authenticated=bool(session.get("user_id")))
 
 
+def qmap_enabled():
+    """Owner 27 Dec 2026: Q-Map is hidden for now. Off unless QM_QMAP_ENABLED is set to 1/true/yes/on,
+    so it comes back with one Railway variable and no code change. While off, /qmap and
+    /api/qmap/* answer "page not found", the homepage link and the registration "Help build Q-Map"
+    box are not drawn, and nothing about Q-Map is shown. Code, data and consents are all kept."""
+    return os.environ.get("QM_QMAP_ENABLED", "").strip().lower() in ("1", "true", "yes", "on")
+
+
+@app.context_processor
+def inject_qmap_enabled():
+    return {"qmap_enabled": qmap_enabled()}
+
+
 @app.route("/qmap")
 def qmap_page():
     """Public Q-Map page (2026-11-02): renders the North West Delhi OSM pilot dataset
@@ -7664,6 +7677,8 @@ def qmap_page():
     gets no center override (the frontend falls back to the pilot's own bounds). The coordinate is
     only ever placed in THIS session's own page render, with Cache-Control: private, no-store, and
     is never returned by any route another user's browser could call."""
+    if not qmap_enabled():
+        abort(404)
     user_id = session.get("user_id")
     gps_center = None
     if user_id:
@@ -7699,6 +7714,8 @@ def api_qmap_user_nearby(user_id):
     here explicitly if ever needed; it is deliberately NOT included yet. Returns 403 (not a 404
     that would need to distinguish 'exists but not yours' from 'does not exist') for anyone else,
     including an admin -- never confirms or denies another user's id by varying the response."""
+    if not qmap_enabled():
+        abort(404)
     if session.get("user_id") != user_id:
         return jsonify({"error": "You can only view your own Q-Map proximity data"}), 403
     conn = get_db()

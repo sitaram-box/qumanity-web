@@ -926,7 +926,8 @@
         ? t("reg_badge_public", "Global + Public Account: you'll see your village, tehsil and state timelines too.")
         : t("reg_badge_global", "Global Account: Global, Personal and Private timelines.");
     } else badge.hidden = true;
-    $id("gps-consent-card").hidden = !presentInSubcontinent();
+    // The Q-Map box is only on the page while Q-Map is switched on (QM_QMAP_ENABLED).
+    if ($id("gps-consent-card")) $id("gps-consent-card").hidden = !presentInSubcontinent();
     if (state.presentLocation) $id("present-same-wrap").hidden = true;
     // Tick boxes only appear once the level above them is chosen.
     if (!isCantFind("tehsil")) $id("present-tehsil-cant-wrap").hidden = true;

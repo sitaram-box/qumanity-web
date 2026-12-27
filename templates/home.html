@@ -258,7 +258,7 @@
         </section>
       </div>
       <footer class="hm-panel-foot">
-        <a href="/qmap" class="hm-link" data-i18n="home.stats.qmap">Open the Q-Map →</a>
+        {% if qmap_enabled %}<a href="/qmap" class="hm-link" data-i18n="home.stats.qmap">Open the Q-Map →</a>{% endif %}
         <span data-i18n="home.stats.foot_note">Members only, counted live. Demo and removed accounts are left out.</span>
       </footer>
     </div>

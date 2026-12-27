@@ -115,7 +115,10 @@ check("panel dialog present", 'id="hm-stats"' in html and "<dialog" in html)
 check("path, basis switch, map, tabs present",
       all(x in html for x in ('id="hm-path"', 'data-basis="birth"', 'data-basis="present"', 'id="hm-map"', 'id="hm-tab-bd"', 'id="hm-tab-rank"')))
 check("breakdown bars present", all(f'id="hm-bd-{k}"' in html for k in ("gender", "age", "element", "sign")))
-check("Q-Map link in the panel", 'href="/qmap"' in html)
+check("no Q-Map link while Q-Map is hidden (default)", 'href="/qmap"' not in html)
+os.environ["QM_QMAP_ENABLED"] = "1"
+check("Q-Map link back when QM_QMAP_ENABLED=1", 'href="/qmap"' in client.get("/").get_data(as_text=True))
+os.environ.pop("QM_QMAP_ENABLED")
 check("home_stats.js loaded", "js/home_stats.js" in html)
 js = open(os.path.join(ROOT, "static/js/home_stats.js"), encoding="utf-8").read()
 check("panel asks for children", "children=1" in js)

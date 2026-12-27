@@ -29,6 +29,7 @@ _fd, _DB_PATH = tempfile.mkstemp(suffix=".db")
 os.close(_fd)
 os.environ["QM_DB_PATH"] = _DB_PATH
 os.environ["QM_DISABLE_SCHEDULER"] = "1"
+os.environ["QM_QMAP_ENABLED"] = "1"  # Q-Map is hidden by default (27 Dec 2026); these checks cover it switched on
 
 import app as appmod  # noqa: E402
 import db as dbmod  # noqa: E402
