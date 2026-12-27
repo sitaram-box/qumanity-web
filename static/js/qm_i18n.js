@@ -315,11 +315,22 @@
     var p = { btn: btn, menu: menu };
     pickers.push(p);
     function close() { menu.hidden = true; btn.setAttribute("aria-expanded", "false"); }
+    // Keep the open menu on screen (owner 27 Dec 2026): where the button sits near the left edge
+    // (Q-Mail on phones), a right-aligned menu ran off the left side, so it opens rightwards instead.
+    function fit() {
+      menu.style.left = ""; menu.style.right = "";
+      var r = menu.getBoundingClientRect(), vw = document.documentElement.clientWidth;
+      if (r.left < 8) { menu.style.left = "0"; menu.style.right = "auto"; r = menu.getBoundingClientRect(); }
+      if (r.right > vw - 8) {   // still too wide for the space: slide it back inside the screen
+        var base = parseFloat(getComputedStyle(menu).right) || 0;
+        menu.style.left = "auto"; menu.style.right = (base + r.right - (vw - 8)) + "px";
+      }
+    }
     btn.addEventListener("click", function (e) {
       e.stopPropagation();
       var open = menu.hidden;
       close();
-      if (open) { menu.hidden = false; btn.setAttribute("aria-expanded", "true"); }
+      if (open) { menu.hidden = false; btn.setAttribute("aria-expanded", "true"); fit(); }
     });
     menu.addEventListener("click", function (e) {
       var b = e.target.closest("button[data-code]");

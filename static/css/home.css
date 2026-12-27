@@ -859,3 +859,35 @@ body.hm.qm-in-app .hm-foot.is-open .hm-foot-links {
   padding: 14px 12px; background: rgba(8, 36, 66, 0.96); border: 1px solid var(--oc-edge, rgba(160,205,240,0.28));
   box-shadow: 0 10px 36px rgba(0, 8, 20, 0.5);
 }
+
+/* ---- 14. Language menu above everything (owner 27 Dec 2026) ----
+   The top bar is a glass card (backdrop-filter), which gives it its own layer at the same level as
+   the clock, the sign-in and the footer; those come later in the page, so the open menu fell behind
+   them on phones and tablets. The top bar's layer now sits above them. */
+body.hm .hm-top { z-index: 40; }
+
+/* ---- 15. One chart icon beside the clock (owner 27 Dec 2026) ----
+   The Sun and Moon moved into the Panchang pop-up as two lines at its top. On phones the clock
+   strip reads: dial on the left, date and time in the centre, the chart icon on the right. */
+.hm-sky-now { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0 0 14px; }
+.hm-sky-body { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--h-ink); border-left: 4px solid var(--sky-el, var(--h-ink)); }
+.hm-sky-body svg { width: 30px; height: 30px; flex: none; fill: none; stroke: var(--h-ink); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.hm-sky-body .hm-sky-fill { fill: var(--sky-el, var(--h-white)); stroke: var(--h-ink); }
+.hm-sky-body p { margin: 0; display: flex; flex-direction: column; line-height: 1.35; font-size: 14px; }
+.hm-sky-body p span { display: flex; flex-direction: column; }
+.hm-sky-body p span b { font-weight: 600; }
+.hm-sky-body p span span { font-size: 12.5px; color: var(--h-grey-dark); }
+.hm-sky-body[data-el="Fire"] { --sky-el: var(--el-fire, #D2582A); }
+.hm-sky-body[data-el="Earth"] { --sky-el: var(--el-earth, #C9A227); }
+.hm-sky-body[data-el="Air"] { --sky-el: var(--el-air, #A8D08D); }
+.hm-sky-body[data-el="Water"] { --sky-el: var(--el-water, #3D7FD1); }
+.hm-sky { --el-fire: #D2582A; --el-earth: #C9A227; --el-air: #A8D08D; --el-water: #3D7FD1; }
+@media (max-width: 420px) { .hm-sky-now { grid-template-columns: 1fr; } }
+@media (max-width: 600px) {
+  body.hm .hm-time { justify-content: space-between; }
+  body.hm .hm-time .hm-time-digital { flex: 1; text-align: center; }
+}
+/* The Vedic date line sits in the white Panchang pop-up: dark ink, no glow (the ocean's white text
+   rule had made it white on white). */
+html body.hm .hm-sky .hm-vedic { color: var(--h-ink) !important; text-shadow: none; }
+html body.hm .hm-sky .hm-vedic small { color: var(--h-grey-dark) !important; }

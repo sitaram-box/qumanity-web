@@ -146,13 +146,14 @@
     var d = data, sky = d.sky;
     var sun = sky.planets.filter(function (p) { return p.name === "Sun"; })[0];
     var moon = sky.planets.filter(function (p) { return p.name === "Moon"; })[0];
-    // The two icons on the page.
+    // The Sun and Moon at the top of the pop-up (owner 27 Dec 2026: moved off the clock strip).
     var sunBtn = $("hm-sky-sun"), moonBtn = $("hm-sky-moon");
     sunBtn.setAttribute("data-el", sun.element);
     moonBtn.setAttribute("data-el", moon.element);
     var sunLabel = T("home.almanac.sun_in", "Sun in {sign} ({element})", { sign: term("sign", sun.sign), element: elementName(sun.element) });
     var moonLabel = T("home.almanac.moon_in", "Moon in {sign} ({element})", { sign: term("sign", moon.sign), element: elementName(moon.element) });
-    // The tip on the page: "Leo · Fire", then the house (no pop-up for these two icons).
+    sunBtn.setAttribute("title", sunLabel); moonBtn.setAttribute("title", moonLabel);
+    // Each line: "Leo · Fire", then the house.
     [[sun, "hm-sky-sun-tip"], [moon, "hm-sky-moon-tip"]].forEach(function (it) {
       var tip = $(it[1]), p = it[0];
       tip.textContent = "";
@@ -167,8 +168,7 @@
     setText("hm-sky-when", fmtDate(d.date + "T12:00:00+05:30", false) + " · " + vaarName(d.vaar));
     var els = $("hm-sky-elements");
     els.textContent = "";
-    [[sunLabel, sun.element], [moonLabel, moon.element],
-     [T("home.almanac.rising_in", "Rising at New Delhi now: {sign} ({element})", { sign: term("sign", sky.ascendant.sign), element: elementName(sky.ascendant.element) }), sky.ascendant.element]
+    [[T("home.almanac.rising_in", "Rising at New Delhi now: {sign} ({element})", { sign: term("sign", sky.ascendant.sign), element: elementName(sky.ascendant.element) }), sky.ascendant.element]
     ].forEach(function (it) {
       var li = document.createElement("li");
       li.appendChild(tattva(it[1]));
@@ -265,20 +265,6 @@
     dlg.showModal();
   }
   $("hm-sky-chart").addEventListener("click", open);
-  // Sun and Moon: hover or keyboard focus shows the tip (CSS); a tap or click pins it until the
-  // next tap elsewhere, which is how touch screens see it.
-  var tipBtns = [$("hm-sky-sun"), $("hm-sky-moon")];
-  function pin(btn, on) { btn.classList.toggle("is-tip", on); btn.setAttribute("aria-expanded", on ? "true" : "false"); }
-  tipBtns.forEach(function (btn) {
-    btn.addEventListener("click", function (e) {
-      e.stopPropagation();
-      var on = !btn.classList.contains("is-tip");
-      tipBtns.forEach(function (b) { pin(b, false); });
-      pin(btn, on);
-    });
-  });
-  document.addEventListener("click", function () { tipBtns.forEach(function (b) { pin(b, false); }); });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape") tipBtns.forEach(function (b) { pin(b, false); }); });
   dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
   document.addEventListener("qm-lang", render);
 

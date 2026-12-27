@@ -131,8 +131,10 @@ import datetime as dt  # noqa: E402
 import timebox_core  # noqa: E402
 check("clock with three hands, hidden until the script fills it",
       re.search(r'<aside class="hm-time" id="hm-time" hidden', html) and all(f'data-hand="{h}"' in html for h in "hms"))
-check("three icons under the clock: chart, Sun, Moon",
-      all(f'id="hm-sky-{k}"' in html for k in ("chart", "sun", "moon")) and html.index('id="hm-sky-chart"') < html.index('id="hm-sky-sun"') < html.index('id="hm-sky-moon"'))
+_strip = html[html.index('<aside class="hm-time"'):html.index('</aside>')]
+check("only the chart icon beside the clock (owner 27 Dec 2026); Sun and Moon in the pop-up",
+      'id="hm-sky-chart"' in _strip and 'id="hm-sky-sun"' not in _strip and 'id="hm-sky-moon"' not in _strip
+      and html.index('id="hm-sky"') < html.index('id="hm-sky-sun"') < html.index('id="hm-sky-moon"') < html.index('id="hm-chart"'))
 check("everything else is in the Today's Panchang pop-up",
       '<dialog class="hm-dialog hm-sky" id="hm-sky"' in html and all(f'id="hm-pan-{k}"' in html for k in
       ("day", "tithi", "cycle", "nak", "sun", "moon", "solar", "lunar", "year")) and 'id="hm-chart"' in html and 'id="hm-sky-planets"' in html)
@@ -169,10 +171,9 @@ check("Vikram Samvat turns at Chaitra: 2083 in Dec 2026 and Jan 2027, 2084 in la
       and timebox_core.home_almanac(dt.datetime(2027, 4, 25, tzinfo=dt.timezone.utc))["year"]["vikram_samvat"] == 2084)
 js = read("static", "js", "home_clock.js")
 check("hands follow the server's time", "d.now_ms - Date.now()" in js and "IST_MS" in js)
-check("only the chart icon opens the pop-up; Sun and Moon show a tip instead",
-      '$("hm-sky-chart").addEventListener("click", open)' in js and '"hm-sky-sun", "hm-sky-moon"].forEach(function (id) { $(id).addEventListener("click", open)' not in js
-      and 'id="hm-sky-sun-tip" role="tooltip"' in html and 'id="hm-sky-moon-tip" role="tooltip"' in html
-      and 'aria-controls="hm-sky"' not in html[html.index('id="hm-sky-sun"') - 120:html.index('id="hm-sky-moon-tip"')])
+check("the chart icon opens the pop-up; Sun and Moon lines show sign, element and house",
+      '$("hm-sky-chart").addEventListener("click", open)' in js and 'id="hm-sky-sun-tip"' in html and 'id="hm-sky-moon-tip"' in html
+      and "tipBtns" not in js)
 check("Sun and Moon icons take their sign's element", 'sunBtn.setAttribute("data-el", sun.element)' in js and 'moonBtn.setAttribute("data-el", moon.element)' in js)
 css = read("static", "css", "home.css")
 check("element colours are the approved tattva colours (Air sage green, Water clear blue, owner 2026-12-26)", all(c in css for c in ("#D2582A", "#C9A227", "#A8D08D", "#3D7FD1")))

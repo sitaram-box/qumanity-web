@@ -78,14 +78,6 @@
       <button type="button" class="hm-sky-btn" id="hm-sky-chart" aria-haspopup="dialog" aria-controls="hm-sky" data-i18n-attr="title:home.almanac.open_chart|aria-label:home.almanac.open_chart" title="Today's Panchang and chart" aria-label="Today's Panchang and chart">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19"/><path d="M2.5 2.5l19 19M21.5 2.5l-19 19M12 2.5L2.5 12 12 21.5 21.5 12z"/></svg>
       </button>
-      <button type="button" class="hm-sky-btn hm-sky-sun" id="hm-sky-sun" aria-expanded="false" aria-describedby="hm-sky-sun-tip" data-i18n-attr="aria-label:home.almanac.sun" aria-label="Sun">
-        <span class="hm-sky-tip" id="hm-sky-sun-tip" role="tooltip"></span>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.6" class="hm-sky-fill"/><path d="M12 1.8v3M12 19.2v3M1.8 12h3M19.2 12h3M4.8 4.8l2.1 2.1M17.1 17.1l2.1 2.1M4.8 19.2l2.1-2.1M17.1 6.9l2.1-2.1"/></svg>
-      </button>
-      <button type="button" class="hm-sky-btn hm-sky-moon" id="hm-sky-moon" aria-expanded="false" aria-describedby="hm-sky-moon-tip" data-i18n-attr="aria-label:home.almanac.moon" aria-label="Moon">
-        <span class="hm-sky-tip" id="hm-sky-moon-tip" role="tooltip"></span>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 3.2a9 9 0 1 0 5.3 13.6A7.2 7.2 0 0 1 15.5 3.2z" class="hm-sky-fill"/></svg>
-      </button>
     </div>
   </aside>
 
@@ -93,6 +85,18 @@
     <form method="dialog" class="hm-dialog-x-form"><button class="hm-dialog-x" value="close" data-i18n-attr="aria-label:home.dialog.close" aria-label="Close">×</button></form>
     <h2 id="hm-sky-title" data-i18n="home.almanac.title">Today's Panchang</h2>
     <p class="hm-sky-when" id="hm-sky-when"></p>
+    {# Owner 27 Dec 2026: the Sun and Moon live here now, not beside the clock. Each shows its sign,
+       element and house, in its element's colour. #}
+    <div class="hm-sky-now">
+      <div class="hm-sky-body hm-sky-sun" id="hm-sky-sun">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.6" class="hm-sky-fill"/><path d="M12 1.8v3M12 19.2v3M1.8 12h3M19.2 12h3M4.8 4.8l2.1 2.1M17.1 17.1l2.1 2.1M4.8 19.2l2.1-2.1M17.1 6.9l2.1-2.1"/></svg>
+        <p><strong data-i18n="home.almanac.sun">Sun</strong><span id="hm-sky-sun-tip"></span></p>
+      </div>
+      <div class="hm-sky-body hm-sky-moon" id="hm-sky-moon">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 3.2a9 9 0 1 0 5.3 13.6A7.2 7.2 0 0 1 15.5 3.2z" class="hm-sky-fill"/></svg>
+        <p><strong data-i18n="home.almanac.moon">Moon</strong><span id="hm-sky-moon-tip"></span></p>
+      </div>
+    </div>
     {# Owner 2026-12-26: the Vedic date in one line (qm_vedic_date.js), for New Delhi in IST. #}
     <p class="hm-vedic" id="hm-vedic"><span id="hm-vedic-line"></span> <small id="hm-vedic-since"></small></p>
     <div class="hm-sky-grid">
