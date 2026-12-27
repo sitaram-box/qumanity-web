@@ -773,6 +773,9 @@ body.hm .hm-top { z-index: 40; }
 .hm-sky-body p span { display: flex; flex-direction: column; }
 .hm-sky-body p span b { font-weight: 600; }
 .hm-sky-body p span span { font-size: 12.5px; color: var(--h-grey-dark); }
+/* Urdu Nastaliq needs taller lines, or the sign, element and house run into each other. */
+html[lang="ur"] .hm-sky-body p { line-height: 2; }
+html[dir="rtl"] .hm-sky-body { border-left-width: 1px; border-right: 4px solid var(--sky-el, var(--h-ink)); }
 .hm-sky-body[data-el="Fire"] { --sky-el: var(--el-fire, #D2582A); }
 .hm-sky-body[data-el="Earth"] { --sky-el: var(--el-earth, #C9A227); }
 .hm-sky-body[data-el="Air"] { --sky-el: var(--el-air, #A8D08D); }
