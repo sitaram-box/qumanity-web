@@ -91,11 +91,41 @@
       return numCache[k].format(x);
     } catch (e) { return String(x); }
   }
+  // 2026-12-28: some browsers have no date words for Odia, Assamese or Punjabi (Chrome gives
+  // "December 28, 2026" or "2026 M12 27"). Then the date is built from our own month and weekday
+  // names, day first, with 0-9 digits.
+  function monthNames() {
+    return [t("common.date.month_1", "January"), t("common.date.month_2", "February"), t("common.date.month_3", "March"),
+      t("common.date.month_4", "April"), t("common.date.month_5", "May"), t("common.date.month_6", "June"),
+      t("common.date.month_7", "July"), t("common.date.month_8", "August"), t("common.date.month_9", "September"),
+      t("common.date.month_10", "October"), t("common.date.month_11", "November"), t("common.date.month_12", "December")];
+  }
+  function weekdayName(en) {
+    var n = { Sunday: t("zodiac.weekday.sunday", "Sunday"), Monday: t("zodiac.weekday.monday", "Monday"),
+      Tuesday: t("zodiac.weekday.tuesday", "Tuesday"), Wednesday: t("zodiac.weekday.wednesday", "Wednesday"),
+      Thursday: t("zodiac.weekday.thursday", "Thursday"), Friday: t("zodiac.weekday.friday", "Friday"),
+      Saturday: t("zodiac.weekday.saturday", "Saturday") };
+    return n[en] || en;
+  }
+  function ownDate(date, o) {
+    var parts = {};
+    var en = Object.assign({}, o, { month: o.month ? "numeric" : undefined, weekday: o.weekday ? "long" : undefined });
+    new Intl.DateTimeFormat("en-GB-u-nu-latn", en).formatToParts(date).forEach(function (p) { parts[p.type] = p.value; });
+    var out = [String(Number(parts.day)), o.month ? monthNames()[Number(parts.month) - 1] : null, o.year ? parts.year : null]
+      .filter(Boolean).join(" ");
+    if (o.weekday) out = weekdayName(parts.weekday) + ", " + out;
+    if (o.hour) out += ", " + parts.hour + ":" + parts.minute;
+    return out;
+  }
   function fmtDate(d, opts) {
     var date = d instanceof Date ? d : new Date(/^\d{4}-\d{2}-\d{2}$/.test(String(d)) ? d + "T00:00:00" : d);
     if (isNaN(date.getTime())) return String(d);
+    var o = Object.assign({ numberingSystem: "latn", calendar: "gregory", day: "numeric", month: "long", year: "numeric" }, opts || {});
     try {
-      return new Intl.DateTimeFormat(locale(), Object.assign({ numberingSystem: "latn", calendar: "gregory", day: "numeric", month: "long", year: "numeric" }, opts || {})).format(date);
+      var f = new Intl.DateTimeFormat(locale(), o), out = f.format(date);
+      var got = f.resolvedOptions().locale.split("-")[0];
+      if (lang !== "en" && (got !== lang || /\bM\d/.test(out))) return ownDate(date, o);
+      return out;
     } catch (e) { return date.toDateString(); }
   }
 

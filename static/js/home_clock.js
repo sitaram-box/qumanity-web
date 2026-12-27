@@ -38,7 +38,9 @@
   function lang() { return (window.QM && QM.i18n && QM.i18n.lang) || document.documentElement.lang || "en"; }
   function num(n) { return window.QM && QM.i18n ? QM.i18n.fmtNum(n) : String(n); }
   // Years and small counts without a thousands separator ("2083", not "2,083").
-  function plain(n) { try { return new Intl.NumberFormat(lang(), { useGrouping: false }).format(n); } catch (e) { return String(n); } }
+  // Digits are always 0-9 (owner rule): Bengali, Assamese and Marathi would otherwise get their own digits.
+  function loc() { return lang() + "-IN-u-nu-latn"; }
+  function plain(n) { try { return new Intl.NumberFormat(loc(), { useGrouping: false, numberingSystem: "latn" }).format(n); } catch (e) { return String(n); } }
   function slug(s) { return String(s).toLowerCase().replace(/\s+/g, "_"); }
   function term(kind, name) { return T("zodiac." + kind + "." + slug(name), name); }
   function setText(id, text) { var el = $(id); if (el) el.textContent = text; }
@@ -88,9 +90,14 @@
   function vaarName(v) { return window.QM && QM.vedicDate ? QM.vedicDate.vaar(v) : v; }
   function fmtDate(iso, withTime) {
     var opts = { timeZone: "Asia/Kolkata", day: "numeric", month: withTime ? "short" : "long" };
-    if (withTime) { opts.hour = "2-digit"; opts.minute = "2-digit"; opts.hourCycle = "h23"; }
-    else { opts.weekday = "long"; opts.year = "numeric"; }
-    try { return new Intl.DateTimeFormat(lang(), opts).format(new Date(iso)); }
+    if (withTime) { opts.hour = "2-digit"; opts.minute = "2-digit"; opts.hourCycle = "h23"; opts.year = undefined; }
+    // 2026-12-28: no day name here. Callers add the Panchang vaar (sunrise to sunrise) after the date,
+    // so the day name printed twice ("Monday · Monday") in every language.
+    else { opts.year = "numeric"; }
+    // QM.i18n.fmtDate keeps 0-9 digits and has its own month names where the browser has none.
+    if (window.QM && QM.i18n && QM.i18n.fmtDate) return QM.i18n.fmtDate(new Date(iso), opts);
+    opts.numberingSystem = "latn";
+    try { return new Intl.DateTimeFormat(loc(), opts).format(new Date(iso)); }
     catch (e) { return new Date(iso).toDateString(); }
   }
   function riseSet(id, rs) {
@@ -165,7 +172,10 @@
     });
 
     // The pop-up.
-    setText("hm-sky-when", fmtDate(d.date + "T12:00:00+05:30", false) + " · " + vaarName(d.vaar));
+    // 2026-12-28: the Panchang day runs sunrise to sunrise, so before sunrise it is still yesterday's
+    // date and vaar, the same day the Vedic date line names.
+    var pday = d.vedic ? d.vedic.day : d.date, pvaar = d.vedic ? d.vedic.vaar : d.vaar;
+    setText("hm-sky-when", fmtDate(pday + "T12:00:00+05:30", false) + " · " + vaarName(pvaar));
     var els = $("hm-sky-elements");
     els.textContent = "";
     [[T("home.almanac.rising_in", "Rising at New Delhi now: {sign} ({element})", { sign: term("sign", sky.ascendant.sign), element: elementName(sky.ascendant.element) }), sky.ascendant.element]
@@ -179,7 +189,7 @@
       setText("hm-vedic-line", QM.vedicDate.line(d.vedic));
       setText("hm-vedic-since", "(" + QM.vedicDate.since(d.vedic) + ", " + T("home.almanac.new_delhi", "New Delhi") + ")");
     }
-    setText("hm-pan-day", fmtDate(d.date + "T12:00:00+05:30", false) + " · " + vaarName(d.vaar));
+    setText("hm-pan-day", fmtDate(pday + "T12:00:00+05:30", false) + " · " + vaarName(pvaar));
     setText("hm-pan-tithi", paksha(d.tithi.paksha) + " " + tithiName(d.tithi.name));
     var cyc = $("hm-pan-cycle");
     cyc.textContent = T("home.almanac.cycle_name", "{start} Purnima to {end} Amavasya",

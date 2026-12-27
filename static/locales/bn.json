@@ -4253,5 +4253,17 @@
   "about.v3.y3": "3 বছর",
   "about.v3.y5": "5 বছর",
   "about.v3.y7": "7 বছর",
-  "about.v3.y9": "9 বছর"
+  "about.v3.y9": "9 বছর",
+  "common.date.month_1": "জানুয়ারি",
+  "common.date.month_10": "অক্টোবর",
+  "common.date.month_11": "নভেম্বর",
+  "common.date.month_12": "ডিসেম্বর",
+  "common.date.month_2": "ফেব্রুয়ারি",
+  "common.date.month_3": "মার্চ",
+  "common.date.month_4": "এপ্রিল",
+  "common.date.month_5": "মে",
+  "common.date.month_6": "জুন",
+  "common.date.month_7": "জুলাই",
+  "common.date.month_8": "আগস্ট",
+  "common.date.month_9": "সেপ্টেম্বর"
 }

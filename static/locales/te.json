@@ -4253,5 +4253,17 @@
   "about.v3.y3": "3 ఏళ్లు",
   "about.v3.y5": "5 ఏళ్లు",
   "about.v3.y7": "7 ఏళ్లు",
-  "about.v3.y9": "9 ఏళ్లు"
+  "about.v3.y9": "9 ఏళ్లు",
+  "common.date.month_1": "జనవరి",
+  "common.date.month_10": "అక్టోబర్",
+  "common.date.month_11": "నవంబర్",
+  "common.date.month_12": "డిసెంబర్",
+  "common.date.month_2": "ఫిబ్రవరి",
+  "common.date.month_3": "మార్చి",
+  "common.date.month_4": "ఏప్రిల్",
+  "common.date.month_5": "మే",
+  "common.date.month_6": "జూన్",
+  "common.date.month_7": "జూలై",
+  "common.date.month_8": "ఆగస్టు",
+  "common.date.month_9": "సెప్టెంబర్"
 }

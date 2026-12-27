@@ -208,7 +208,7 @@ body.hm { --hm-line-size: 17px; }
   border: 1px solid var(--h-ink); outline: 1px solid var(--h-ink); outline-offset: 3px; border-radius: 2px;
 }
 .hm-dialog::backdrop { background: rgba(251, 250, 246, 0.82); }
-.hm-dialog h2 { font-family: var(--h-display); font-weight: 400; font-size: 26px; text-align: center; margin: 6px 0 4px; }
+.hm-dialog h2 { font-family: var(--h-display); font-weight: 400; font-size: 26px; text-align: center; margin: 6px 0 4px; padding: 0 36px; }  /* keeps long titles (Tamil, Malayalam) clear of the × */
 .hm-dialog-x-form { margin: 0; }
 .hm-dialog-x { position: absolute; right: 12px; top: 8px; width: 36px; height: 36px; border: 0; background: none; font-size: 24px; line-height: 1; cursor: pointer; color: var(--h-ink); }
 .hm-divider { display: block; margin: 0 auto; width: 180px; height: 18px; }
@@ -339,7 +339,7 @@ body.hm { --hm-line-size: 17px; }
    Desktop and landscape tablets: a card under the Contact icon, top right. Portrait tablets and
    phones: centred / a bottom sheet. --hm-vvh is the height left above the on-screen keyboard. */
 .hm-contact { --hm-vvh: 100dvh; width: min(440px, calc(100vw - 24px)); max-height: min(calc(100dvh - 24px), calc(var(--hm-vvh) - 16px)); padding: 22px 26px 20px; }
-.hm-contact h2 { text-align: start; font-size: 25px; margin: 0 0 2px; padding-right: 30px; }
+.hm-contact h2 { text-align: start; font-size: 25px; margin: 0 0 2px; padding: 0; padding-inline-end: 36px; }
 .hm-contact-sub { font-size: 13.5px; color: var(--h-grey-dark); margin: 0 0 12px; }
 .hm-contact-form { margin: 0; }
 .hm-c-label { display: block; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--h-grey-dark); margin: 10px 0 4px; padding: 0; }

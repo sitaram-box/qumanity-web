@@ -4253,5 +4253,17 @@
   "about.v3.y3": "3 سال",
   "about.v3.y5": "5 سال",
   "about.v3.y7": "7 سال",
-  "about.v3.y9": "9 سال"
+  "about.v3.y9": "9 سال",
+  "common.date.month_1": "جنوری",
+  "common.date.month_10": "اکتوبر",
+  "common.date.month_11": "نومبر",
+  "common.date.month_12": "دسمبر",
+  "common.date.month_2": "فروری",
+  "common.date.month_3": "مارچ",
+  "common.date.month_4": "اپریل",
+  "common.date.month_5": "مئی",
+  "common.date.month_6": "جون",
+  "common.date.month_7": "جولائی",
+  "common.date.month_8": "اگست",
+  "common.date.month_9": "ستمبر"
 }
