@@ -45,6 +45,16 @@ check("button is plain yellow with no glow",
       "body.hm .hm-new .hm-btn-line { background: transparent; color: var(--oc-yellow) !important; border: 1.5px solid var(--oc-yellow); font-weight: 600; text-shadow: none; box-shadow: none; }" in part)
 check("Hindi and Odia have the new words",
       "नया खाता पंजीकरण" in read("static", "locales", "hi", "home.json") and "ନୂଆ ଖାତା ପଞ୍ଜୀକରଣ" in read("static", "locales", "or", "home.json"))
+print("Ocean boxes on every page (owner 27 Dec)")
+acc = read("static", "css", "ocean_accents.css")
+check("ocean_accents.css is loaded with the favicon partial", "css/ocean_accents.css" in read("templates", "partials", "_q_favicon.html"))
+check("ocean blue, white text off the homepage, yellow on it",
+      "--qm-ocean: #0C2D52" in acc and "--qm-ocean-fg: #FFFFFF" in acc and "body.hm { --qm-ocean-fg: #FFD54A; }" in acc)
+check("dashboard time strip is ocean with white text", ".qm-timebox-box:not(#qm-none)" in acc and ".tb-inline-time" in acc)
+check("old highlight tokens point at the ocean", "--qm-v2-hi-bg: var(--qm-ocean)" in acc and "--qm-reg-hl: var(--qm-ocean)" in acc)
+check("primary buttons, open tabs and register buttons are covered",
+      all(x in acc for x in (".qm-btn-primary", ".qm-ptab.is-active", ".qm-flow-btn", ".qm-bottom-nav-btn.is-active", ".ab-back-dashboard")))
+check("vote colours are left alone", ".bd-card-vote" not in acc and ".bd-vp-btn" not in acc)
 print()
 if FAILS:
     print(f"{len(FAILS)} FAILED"); sys.exit(1)

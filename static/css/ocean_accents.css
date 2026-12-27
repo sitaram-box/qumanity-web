@@ -1,0 +1,109 @@
+/* ocean_accents.css -- owner 27 Dec 2026 (text turned bright white and buttons a little larger later that day): "Yellow box and black box colour should change to deep
+   ocean blue colour as on homepage ... text/symbol in yellow inside ocean colour boxes/buttons."
+   Every filled box or button that was black (ink) or haldi yellow on the dashboard, sign-in pages,
+   About, registration, Q-Mail, Back Office and tools is now the homepage's deep ocean blue with
+   yellow text and symbols. Loaded on every page with the favicon partial. Not touched: vote
+   colours (green/yellow/red), status colours, progress bars, motifs, text and borders. */
+:root {
+  --qm-ocean: #0C2D52;        /* the homepage's deep ocean, top of its gradient */
+  --qm-ocean-press: #133B66;  /* hover / pressed */
+  --qm-ocean-fg: #FFFFFF;     /* owner 27 Dec (round 2): bright white text and symbols (13.9:1) */
+}
+/* The homepage keeps its approved yellow on the ocean. */
+body.hm { --qm-ocean-fg: #FFD54A; }
+/* The old highlight tokens now point at the ocean, so rules that read them follow. */
+body.qm-vedic, body.hm {
+  --qm-v2-hi-bg: var(--qm-ocean);
+  --qm-v2-hi-fg: var(--qm-ocean-fg);
+  --qm-reg-hl: var(--qm-ocean);
+  --qm-reg-hl-press: var(--qm-ocean-press);
+  --qm-reg-hl-fg: var(--qm-ocean-fg);
+}
+
+html body:is(.qm-vedic, .ab-pothi, .hm) :is(
+  /* buttons */
+  .qm-btn-primary, .qm-btn.qm-btn-primary, .qm-btn:hover, .qm-flow-btn:not(:disabled), .qm-rv-create-btn:not(:disabled),
+  .qm-form-submit, .qm-wel-btn, .bd-contact-agent, .qmail-compose-btn, .qs-fab, .qm-help-icon,
+  .bd-toggle:hover, .sg-btn:hover:not(:disabled), .bd-groups:hover, .bd-stats:hover, .bd-qp:hover,
+  #private-code-btn:hover, #account-history-btn:hover, .qm-timebox-box:hover, .qm-stats-ribbon,
+  /* open tabs and chosen options */
+  .qm-panel-tab.is-active, .qm-location-tabs-row .qm-panel-tab.is-active, .qm-ptab.is-active,
+  #personal-top-tabs .qm-ptab.is-active, .ft-view-btn.is-active, .bd-switch-btn.is-active,
+  .qm-seg-btn.is-active, .qm-ss-option.selected, .qm-bottom-nav-btn.is-active, .dq-dot[aria-expanded="true"],
+  .qm-header a.dq-lab:hover > .dq-dot, .qm-chip.is-on, .ri-tab-btn.is-active, .qm-tp-seg.is-active,
+  .qm-tp-ampm button.is-active, .qm-map-crumb button.is-current, .kd-basis button.is-active,
+  .qmail-folder.is-active, .of-nav-item.is-active, .ex-tab.is-active, .dbv-tables a.is-active, .qcv-tab.is-active,
+  .qmail-compose-header, .is-done .gs-check,
+  /* About (pothi book) */
+  .ab-icon:hover .ab-icon-btn, .ab-icon.is-current .ab-icon-btn, .ab-icon-btn[aria-expanded="true"],
+  .qm-lang-menu button.is-active, .ab-future:hover, .ab-top-btn:hover, .ab-back-dashboard, .ab-code, .ab-book-tag,
+  /* homepage */
+  .hm-submit, .hm-btn-solid
+) {
+  background: var(--qm-ocean) !important;
+  background-color: var(--qm-ocean) !important;
+  color: var(--qm-ocean-fg) !important;
+  border-color: var(--qm-ocean) !important;
+}
+html body:is(.qm-vedic, .ab-pothi, .hm) :is(
+  .qm-btn-primary, .qm-flow-btn:not(:disabled), .qm-rv-create-btn:not(:disabled), .qm-form-submit, .qm-wel-btn,
+  .bd-contact-agent, .qmail-compose-btn, .hm-submit, .hm-btn-solid
+):is(:hover, :active):not(#qm-none) {
+  background: var(--qm-ocean-press) !important; background-color: var(--qm-ocean-press) !important;
+}
+/* Everything inside those boxes turns yellow too: labels, counts, place names, icons. */
+html body:is(.qm-vedic, .ab-pothi, .hm) :is(
+  .qm-btn-primary, .qm-flow-btn:not(:disabled), .qm-rv-create-btn:not(:disabled), .qm-wel-btn, .bd-contact-agent,
+  .qmail-compose-btn, .qm-stats-ribbon, .qm-help-icon, .qm-panel-tab.is-active, .qm-ptab.is-active, .ft-view-btn.is-active,
+  .bd-switch-btn.is-active, .qm-seg-btn.is-active, .qm-bottom-nav-btn.is-active, .dq-dot[aria-expanded="true"],
+  .qm-chip.is-on, .ri-tab-btn.is-active, .qmail-folder.is-active, .of-nav-item.is-active, .ex-tab.is-active,
+  .qm-btn:hover, .hm-submit, .hm-btn-solid, .ab-back-dashboard
+) :is(span, b, strong, small, em, .qm-lvl, .qm-lvl-name, .bd-switch-n, .of-nav-count) {
+  color: var(--qm-ocean-fg) !important;
+}
+html body:is(.qm-vedic, .ab-pothi, .hm) :is(
+  .qm-btn-primary, .qm-flow-btn, .qm-rv-create-btn, .qm-wel-btn, .bd-contact-agent, .qmail-compose-btn, .qm-stats-ribbon,
+  .qm-help-icon, .qm-panel-tab.is-active, .qm-ptab.is-active, .ft-view-btn.is-active, .bd-switch-btn.is-active,
+  .qm-bottom-nav-btn.is-active, .dq-dot[aria-expanded="true"], .qm-btn:hover, .bd-groups:hover, .bd-stats:hover,
+  .bd-qp:hover, .hm-submit, .hm-btn-solid, .ab-icon-btn[aria-expanded="true"], .ab-icon.is-current .ab-icon-btn
+) :is(svg, .qm-ico) { stroke: var(--qm-ocean-fg) !important; }
+html body:is(.qm-vedic, .ab-pothi, .hm) .of-nav-item.is-active .of-nav-count { border-color: var(--qm-ocean-fg) !important; background: transparent !important; }
+/* Focus ring around ocean buttons */
+html body:is(.qm-vedic, .ab-pothi, .hm) :is(.qm-btn-primary, .qm-flow-btn, .qm-rv-create-btn, .qm-form-submit, .hm-submit):focus-visible {
+  outline: 3px solid var(--qm-ocean) !important; outline-offset: 2px; box-shadow: 0 0 0 5px var(--qm-ocean-fg) !important;
+}
+/* On the homepage the sign-in sits on ocean glass: the button keeps a yellow edge so it stands out. */
+html body.hm .hm-signin .hm-submit:not(#qm-none) { border: 1.5px solid var(--qm-ocean-fg) !important; } /* :not(#..) outranks the list above, which carries an id */
+
+/* Owner 27 Dec 2026 (round 2): bright white, bold text on the ocean boxes, and button text a little
+   larger everywhere (it was 12.8-14.4 px on the dashboard). */
+html body.qm-vedic:not(.hm) :is(.qm-btn-primary, .qm-flow-btn, .qm-rv-create-btn, .qm-wel-btn, .bd-contact-agent,
+  .qmail-compose-btn, .qm-panel-tab.is-active, .qm-ptab.is-active, .ft-view-btn.is-active, .bd-switch-btn.is-active,
+  .qm-seg-btn.is-active, .qm-bottom-nav-btn.is-active, .qm-chip.is-on, .ri-tab-btn.is-active) { font-weight: 700 !important; }
+html body:is(.qm-vedic, .ab-pothi):not(.hm) :is(.qm-btn, .qm-btn-primary, .sg-btn, .gs-skip, .qm-seg-btn, .qm-flow-btn,
+  .qm-rv-create-btn, .qm-ptab, .qm-panel-tab, .ft-view-btn, .bd-switch-btn, .qm-chip, .ri-tab-btn, .qmail-compose-btn,
+  .bd-contact-agent, .qm-wel-btn, .bd-groups, .bd-stats, .bd-qp, #private-code-btn, #account-history-btn, .ex-tab,
+  .qm-tp-seg, .qm-map-crumb button) { font-size: 16px !important; }
+/* Bottom bar labels (Global / Public / Personal / Private) were 12.8 px. */
+html body.qm-vedic:not(.hm) .qm-bottom-nav-btn small { font-size: 15px !important; }
+@media (max-width: 400px) { html body.qm-vedic:not(.hm) .qm-bottom-nav-btn small { font-size: 14px !important; } }
+
+/* Owner 27 Dec 2026: the dashboard's time strip at the top (date, time, Sun and Moon signs) is a
+   deep ocean blue band with bright white text, like the other ocean boxes. */
+html body .qm-header .qm-header-actions-bottom:not(#qm-none) { background: var(--qm-ocean) !important; border-color: var(--qm-ocean) !important; }
+html body .qm-header .qm-timebox-box:not(#qm-none),
+html body .qm-header .qm-timebox-box:not(#qm-none):hover {
+  background: var(--qm-ocean) !important; border-color: var(--qm-ocean) !important; color: #FFFFFF !important;
+}
+html body .qm-header .qm-timebox-box:not(#qm-none):hover { background: var(--qm-ocean-press) !important; }
+html body .qm-header .qm-timebox-box:not(#qm-none) > span,
+html body .qm-header .qm-timebox-box:not(#qm-none) > span::before { color: #FFFFFF !important; }
+html body .qm-header .qm-timebox-box:not(#qm-none) .tb-inline-date { font-weight: 700; }
+/* Owner 27 Dec 2026: bigger time-strip text, the time itself largest. */
+html body .qm-header .qm-timebox-box:not(#qm-none) { font-size: 1.05rem !important; min-height: 42px; padding-top: 7px; padding-bottom: 7px; }
+html body .qm-header .qm-timebox-box:not(#qm-none) .tb-inline-time { font-size: 1.2em; font-weight: 700; letter-spacing: 0.02em; }
+@media (max-width: 640px) {
+  html body .qm-header .qm-timebox-box:not(#qm-none) { font-size: 0.92rem !important; padding-left: 6px; padding-right: 8px; }
+  html body .qm-header .qm-timebox-box:not(#qm-none) > span + span::before { margin: 0 8px; }
+}
+@media (max-width: 370px) { html body .qm-header .qm-timebox-box:not(#qm-none) { font-size: 0.84rem !important; } }
