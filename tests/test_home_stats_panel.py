@@ -6,6 +6,8 @@
 - the CSV route still refuses "earth" (unchanged).
 - the homepage carries the panel markup (#hm-stats dialog, 8-level path, basis switch, map, tabs,
   Q-Map link) and loads home_stats.js; the Statistics icon points at #stats.
+- redesign 27 Dec 2026: home_stats.css, place card (wrapping path, up button), Places list with a
+  find box, Numbers/Places/Map tabs, no drop-downs left in the panel.
 
 Standalone script, same conventions as tests/test_home_stats.py.
 Run with: python3 tests/test_home_stats_panel.py
@@ -120,9 +122,18 @@ os.environ["QM_QMAP_ENABLED"] = "1"
 check("Q-Map link back when QM_QMAP_ENABLED=1", 'href="/qmap"' in client.get("/").get_data(as_text=True))
 os.environ.pop("QM_QMAP_ENABLED")
 check("home_stats.js loaded", "js/home_stats.js" in html)
+check("home_stats.css loaded (redesign 27 Dec 2026)", "css/home_stats.css" in html)
+check("place card: wrapping path, up button, place name, total",
+      all(x in html for x in ('class="hs-crumbs" id="hm-path"', 'id="hs-up"', 'id="hs-here-name"', 'id="hm-total"')))
+check("Places list with a find box", 'id="hm-rank-list"' in html and 'id="hs-find-input"' in html)
+check("phone tabs: Numbers, Places, Map", all(x in html for x in ('id="hm-tab-bd"', 'id="hm-tab-rank"', 'id="hs-tab-map"')))
+stats_block = html[html.index('id="hm-stats"'):html.index('id="hm-new"')]
+check("no drop-down row in the panel any more", "<select" not in stats_block)
 js = open(os.path.join(ROOT, "static/js/home_stats.js"), encoding="utf-8").read()
 check("panel asks for children", "children=1" in js)
 check("birth basis limited to state and above", "birth" in js and "state" in js)
+check("Places below a State count where people live now", 'BELOW_BIRTH[childLevel]' in js and 'statsUrl("present")' in js)
+check("names and counts written as text, never HTML", "innerHTML" not in js)
 
 os.unlink(_DB_PATH)
 print()

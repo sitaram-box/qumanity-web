@@ -1,21 +1,28 @@
 /**
- * home_stats.js -- the Statistics panel over the homepage (UI/UX Phase 1 Step 2, owner D3).
+ * home_stats.js -- the Statistics panel over the homepage (UI/UX Phase 1 Step 2, owner D3;
+ * redesigned 27 Dec 2026 after the owner's phone review: the old row of drop-downs ran off the
+ * screen and did not match the homepage's ocean colours).
  *
  * Opens at /#stats (the Statistics icon is a plain link to it) and closes with ×, Escape or the
  * browser's Back button. It is the only place statistics live on the public site.
  *
- *   Path:   Earth > Continent > Country > Zone > State > District > Tehsil > Village. Each step is a
- *           drop-down of the places under the step before it (the same location data the
- *           registration form uses), the current step is solid ink, steps not chosen are dashed.
+ *   Levels: Earth > Continent > Country > Zone > State > District > Tehsil > Village.
+ *   Place card: the path so far (wraps, every name taps back up to it), the place you are on in
+ *           yellow with its level, an ↑ button one level up, the total and the count basis.
+ *   Places: every place one level down (the same location lists the registration form uses) with
+ *           its members, biggest first, places with no members yet after them; a find box for long
+ *           lists; a tap goes down. This replaces the drop-downs and the old Ranking tab.
  *   Basis:  Birth place (default) or Where they live now. A birth place is recorded down to State
  *           only (account_core.validate_birth_location), so District and below always count where
- *           people live now, and the switch says so.
+ *           people live now; the note under the switch says so in words (a disabled button's
+ *           tooltip never shows on a phone). The Places list below a State also counts where
+ *           people live now, and says so.
  *   Numbers: GET /api/location/stats/<level>/<id>?basis=&children=1 -- every count from 1 to 4
- *           arrives as the string "<5" and is never turned back into a number here.
- *   Map:    plain SVG drawn from the site's own GeoJSON files (no tiles, no map library): the world,
- *           India's states in five greys by zone, and a state's districts. Tapping a country, state
- *           or district goes down a level.
- *   Ranking: the places one level down, biggest first (replaces the old India Scoreboard).
+ *           arrives as the string "<5" (5 and more already rounded to 5) and is never turned back
+ *           into a number here.
+ *   Map:    plain SVG drawn from the site's own GeoJSON files (no tiles, no map library).
+ *   Phones and upright tablets show one part at a time (Numbers / Places / Map tabs); wider
+ *   screens show all three.
  *
  * Every place name and count is written with textContent, never as HTML.
  */
@@ -30,19 +37,20 @@
   var BELOW_BIRTH = { district: 1, tehsil: 1, village: 1 };   // birth place stops at State
   var INDIA = "O_AS_IND";
   var ZONE_ORDER = ["IND/CS", "IND/ES", "IND/NS", "IND/SS", "IND/WS"];
-  var EL_COLOUR = { Fire: "#D2582A", Earth: "#C9A227", Air: "#A8D08D", Water: "#3D7FD1" };
+  var EL_COLOUR = { Fire: "#D2582A", Earth: "#C9A227", Air: "#A8D08D", Water: "#3D7FD1" };   // the tattva colours used site-wide (owner D2)
   var SIGN_EL = { Aries: "Fire", Leo: "Fire", Sagittarius: "Fire", Taurus: "Earth", Virgo: "Earth", Capricorn: "Earth",
     Gemini: "Air", Libra: "Air", Aquarius: "Air", Cancer: "Water", Scorpio: "Water", Pisces: "Water" };
   var SIGN_GLYPH = { Aries: "♈", Taurus: "♉", Gemini: "♊", Cancer: "♋", Leo: "♌", Virgo: "♍", Libra: "♎",
     Scorpio: "♏", Sagittarius: "♐", Capricorn: "♑", Aquarius: "♒", Pisces: "♓" };
   var SVGNS = "http://www.w3.org/2000/svg";
+  var LIST_MAX = 250;       // rows drawn at once; the find box reaches the rest
 
-  var path = {};            // level -> {id, name}
+  var path = {};            // level -> {id, name, name_local}
   var basis = "birth";
-  var tab = "bd";
+  var view = "bd";
   var requestNo = 0;
-  var lastStats = null;
   var cache = {};
+  var places = [];          // [{id, name, name_local, n}] for the Places list
 
   function $(id) { return document.getElementById(id); }
   function T(key, fallback, vars) {
@@ -92,8 +100,9 @@
     for (var i = LEVELS.length - 1; i >= 0; i--) if (path[LEVELS[i]]) return LEVELS[i];
     return "earth";
   }
+  function hereName() { return placeName(path[current()]) || T("home.stats.lv_earth", "Earth"); }
 
-  // ---- Place lists for the drop-downs (no counts) ----
+  // ---- Place lists (no counts) ----
   function world() { return getJSON("/api/world-data"); }
   function sub() { return getJSON("/api/subcontinent"); }
   function districtsFile() { return getJSON("/api/subcontinent/districts"); }
@@ -106,8 +115,9 @@
       return st ? (st.districts || []).filter(function (x) { return x.id === districtId; })[0] || null : null;
     });
   }
-  // Promise of [{id, name, name_local}] for the drop-down at `level`, or null when the level does
-  // not apply to the chosen place (e.g. no zones outside the Sub-continent).
+  // Promise of [{id, name, name_local}] of the places at `level` under the chosen path, or null
+  // when the level does not apply there (e.g. no zones outside the Sub-continent). A district whose
+  // villages hang straight off it has no tehsil level: its Places list shows the villages.
   function optionsFor(level) {
     if (level === "continent") return world().then(function (w) { return w.continents || []; });
     if (level === "country") {
@@ -135,7 +145,7 @@
     if (level === "tehsil") {
       if (!path.district) return Promise.resolve(null);
       return districtRecord(path.state.id, path.district.id).then(function (dr) {
-        if (!dr || dr.direct_villages) return null;   // villages hang straight off this district
+        if (!dr || dr.direct_villages) return null;
         return dr.tehsils || [];
       });
     }
@@ -149,81 +159,79 @@
     }
     return Promise.resolve(null);
   }
-
-  // ---- Path chips ----
-  function drawPath() {
-    var nav = $("hm-path");
-    nav.textContent = "";
+  // The level one step down from the current place, skipping Tehsil where a district has none.
+  function nextLevel() {
     var cur = current();
-    // On a phone the path scrolls sideways: keep the chosen place in sight.
-    setTimeout(function () {
-      var c = nav.querySelector(".hm-chip.is-current");
-      if (c && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = Math.max(0, c.offsetLeft - nav.offsetLeft - 24);
-    }, 0);
-    LEVELS.forEach(function (level, i) {
-      if (i) nav.appendChild(el("span", "hm-path-sep", "›"));
-      var chip = el("span", "hm-chip");
-      chip.appendChild(el("span", "hm-chip-k", levelLabel(level)));
-      nav.appendChild(chip);
-      if (level === "earth") {
-        var b = el("button", "", T("home.stats.lv_earth", "Earth"));
-        b.type = "button";
-        b.addEventListener("click", function () { go("earth", null); });
-        chip.appendChild(b);
-        chip.classList.add("is-static");
-        if (cur === "earth") chip.classList.add("is-current");
-        return;
-      }
-      var sel = el("select");
-      sel.setAttribute("aria-label", levelLabel(level));
-      chip.appendChild(sel);
-      if (path[level]) {
-        var o = el("option", "", placeName(path[level])); o.value = path[level].id; sel.appendChild(o);
-        if (level === cur) chip.classList.add("is-current");
-      } else {
-        sel.appendChild(el("option", "", "—"));
-        chip.classList.add("is-off");
-        sel.disabled = true;
-      }
-      optionsFor(level).then(function (list) {
-        if (!list) { if (!path[level]) { chip.classList.add("is-off"); sel.disabled = true; } return; }
-        if (!list.length && !path[level]) return;
-        var chosen = path[level] ? path[level].id : "";
-        sel.textContent = "";
-        if (!chosen) {
-          var ph = el("option", "", T("home.stats.choose", "Choose")); ph.value = ""; sel.appendChild(ph);
-          chip.classList.remove("is-off"); chip.classList.add("is-empty");
-        }
-        list.forEach(function (p) {
-          var o = el("option", "", placeName(p)); o.value = p.id;
-          if (p.id === chosen) o.selected = true;
-          sel.appendChild(o);
-        });
-        sel.disabled = false;
-        sel.onchange = function () {
-          var p = list.filter(function (x) { return x.id === sel.value; })[0];
-          if (p) go(level, p);
-        };
-      }).catch(function () { /* the chip just stays as it is */ });
+    var lv = LEVELS[LEVELS.indexOf(cur) + 1];
+    if (lv !== "tehsil") return Promise.resolve(lv || null);
+    return optionsFor("tehsil").then(function (list) { return list === null ? "village" : "tehsil"; });
+  }
+  // A place picked from a map or a member-count row carries only the English name; fill in the
+  // page language's name from the same list the Places use.
+  function localizePath() {
+    var jobs = LEVELS.slice(1).filter(function (lv) { return path[lv] && !path[lv].name_local; }).map(function (lv) {
+      return optionsFor(lv).then(function (list) {
+        var hit = (list || []).filter(function (x) { return path[lv] && x.id === path[lv].id; })[0];
+        if (hit && hit.name_local) path[lv].name_local = hit.name_local;
+      }).catch(function () {});
     });
+    return Promise.all(jobs);
   }
 
-  // Move to `level` = place p (null for Earth): keeps the levels above, clears the ones below.
+  // ---- Place card ----
+  function drawPlace() {
+    var cur = current();
+    var nav = $("hm-path");
+    nav.textContent = "";
+    var above = LEVELS.slice(0, LEVELS.indexOf(cur)).filter(function (lv) { return lv === "earth" || path[lv]; });
+    above.forEach(function (lv, i) {
+      if (i) nav.appendChild(el("span", "hs-crumb-sep", "›"));
+      var b = el("button", "hs-crumb", lv === "earth" ? T("home.stats.lv_earth", "Earth") : placeName(path[lv]));
+      b.type = "button";
+      b.setAttribute("dir", "auto");
+      b.setAttribute("aria-label", levelLabel(lv) + ": " + b.textContent);
+      b.addEventListener("click", function () { goUpTo(lv); });
+      nav.appendChild(b);
+    });
+    nav.hidden = !above.length;
+    $("hs-here-level").textContent = cur === "earth" ? T("home.stats.whole_world", "The whole world") : levelLabel(cur);
+    $("hs-here-name").textContent = hereName();
+    var up = $("hs-up");
+    up.hidden = cur === "earth";
+    if (above.length) {
+      var parent = above[above.length - 1];
+      var pn = parent === "earth" ? T("home.stats.lv_earth", "Earth") : placeName(path[parent]);
+      up.setAttribute("aria-label", T("home.stats.up", "Up one level, to {place}", { place: pn }));
+      up.title = up.getAttribute("aria-label");
+    }
+  }
+  $("hs-up").addEventListener("click", function () {
+    var cur = current();
+    var above = LEVELS.slice(0, LEVELS.indexOf(cur)).filter(function (lv) { return lv === "earth" || path[lv]; });
+    if (above.length) goUpTo(above[above.length - 1]);
+  });
+
+  // Move to `level` = place p: keeps the levels above, clears the ones below.
   function go(level, p) {
     var i = LEVELS.indexOf(level);
     LEVELS.forEach(function (lv, j) { if (j > i) delete path[lv]; });
     if (p) path[level] = { id: p.id, name: p.name, name_local: p.name_local };
     refresh();
   }
-  // From a map tap or a ranking row: a child of the current place, known by id.
-  function goChild(level, id, name) {
-    if (level === "country") {
+  function goUpTo(level) {
+    var i = LEVELS.indexOf(level);
+    LEVELS.forEach(function (lv, j) { if (j > i) delete path[lv]; });
+    refresh();
+  }
+  // From a map tap or a Places row: a child of the current place, known by id.
+  function goChild(level, id, name, nameLocal) {
+    if (level === "country" && !path.continent) {
       // On the Earth view a country tap also picks its continent.
       var cont = "O_" + id.split("_")[1];
       return world().then(function (w) {
         var c = (w.continents || []).filter(function (x) { return x.id === cont; })[0];
         if (c) path.continent = { id: c.id, name: c.name, name_local: c.name_local };
-        go("country", { id: id, name: name });
+        go("country", { id: id, name: name, name_local: nameLocal });
       });
     }
     if (level === "state" && !path.zone) {
@@ -231,28 +239,30 @@
         (c && c.zones || []).forEach(function (z) {
           (z.states || []).forEach(function (s) { if (s.id === id) path.zone = { id: z.id, name: z.name, name_local: z.name_local }; });
         });
-        go("state", { id: id, name: name });
+        go("state", { id: id, name: name, name_local: nameLocal });
       });
     }
-    go(level, { id: id, name: name });
+    go(level, { id: id, name: name, name_local: nameLocal });
     return Promise.resolve();
   }
 
   // ---- Basis ----
   function drawBasis() {
-    var forced = BELOW_BIRTH[current()];
+    var cur = current();
+    var forced = BELOW_BIRTH[cur];
     var eff = forced ? "present" : basis;
-    Array.prototype.forEach.call(dlg.querySelectorAll(".hm-seg-btn"), function (b) {
+    Array.prototype.forEach.call(dlg.querySelectorAll(".hs-seg-btn"), function (b) {
       var me = b.getAttribute("data-basis");
       b.setAttribute("aria-pressed", me === eff ? "true" : "false");
       b.disabled = !!(forced && me === "birth");
-      if (b.disabled) b.title = T("home.stats.birth_to_state", "Birth place is recorded down to State, so this level counts where people live now.");
-      else b.removeAttribute("title");
     });
+    var note = $("hs-basis-note");
+    note.hidden = !forced;
+    note.textContent = forced ? T("home.stats.birth_to_state", "Birth place is recorded down to State, so this level counts where people live now.") : "";
     return eff;
   }
-  Array.prototype.forEach.call(dlg.querySelectorAll(".hm-seg-btn"), function (b) {
-    b.addEventListener("click", function () { basis = b.getAttribute("data-basis"); refresh(); });
+  Array.prototype.forEach.call(dlg.querySelectorAll(".hs-seg-btn"), function (b) {
+    b.addEventListener("click", function () { if (!b.disabled) { basis = b.getAttribute("data-basis"); refresh(); } });
   });
 
   // ---- Numbers ----
@@ -261,23 +271,22 @@
       ? T("home.stats.total_born", "registered humans born in {place}", { place: name })
       : T("home.stats.total_living", "registered humans living in {place}", { place: name });
   }
-  function bars(container, rows, opts) {
+  function bars(container, rows) {
     container.textContent = "";
     var total = rows.reduce(function (s, r) { return s + (typeof r.n === "number" ? r.n : 0); }, 0);
     rows.forEach(function (r) {
-      var row = el("div", "hm-bar");
-      var ico = el("span", "hm-bar-ico");
+      var row = el("div", "hs-bar");
+      var ico = el("span", "hs-bar-ico");
       if (r.icon) ico.appendChild(r.icon);
       if (r.glyph) { ico.textContent = r.glyph + "︎"; ico.style.color = r.colour || ""; }
       row.appendChild(ico);
       var lab = el("span", "", r.label); lab.setAttribute("dir", "auto"); row.appendChild(lab);
-      var track = el("span", "hm-bar-track"), fill = el("span", "hm-bar-fill");
-      fill.style.display = "block";
+      var track = el("span", "hs-bar-track"), fill = el("span", "hs-bar-fill");
       fill.style.width = (r.n === "<5" ? 2 : total > 0 && typeof r.n === "number" ? Math.round(100 * r.n / total) : 0) + "%";
+      if (r.colour) fill.style.background = r.colour;
       track.appendChild(fill); row.appendChild(track);
-      row.appendChild(el("span", "hm-bar-val", fmt(r.n)));
+      row.appendChild(el("span", "hs-bar-val", fmt(r.n)));
       container.appendChild(row);
-      if (opts && opts.compact) row.classList.add("is-compact");
     });
   }
   function tattva(e) {
@@ -288,7 +297,7 @@
     else if (e === "Earth") { s = document.createElementNS(SVGNS, "rect"); s.setAttribute("x", "1.5"); s.setAttribute("y", "1.5"); s.setAttribute("width", "11"); s.setAttribute("height", "11"); }
     else if (e === "Water") { s = document.createElementNS(SVGNS, "path"); s.setAttribute("d", "M1.5 4.5a5.5 5.5 0 0 0 11 0a5.5 2.6 0 0 1-11 0z"); }
     else { s = document.createElementNS(SVGNS, "circle"); s.setAttribute("cx", "7"); s.setAttribute("cy", "7"); s.setAttribute("r", "5.5"); }
-    s.setAttribute("fill", EL_COLOUR[e] || "#8C8C8C");
+    s.setAttribute("fill", EL_COLOUR[e] || "#C9DAEA");
     svg.appendChild(s);
     return svg;
   }
@@ -304,7 +313,6 @@
   var GENDER_GLYPH = { male: "♂", female: "♀", both: "⚥" };
 
   function renderStats(st, eff, name) {
-    lastStats = { st: st, eff: eff, name: name };
     $("hm-total").textContent = fmt(st.total_humans);
     $("hm-total-label").textContent = bornOrLiving(eff, name);
     var msg = $("hm-stats-msg");
@@ -316,51 +324,98 @@
     }));
     bars($("hm-bd-age"), (st.age_bands || []).map(function (a) { return { label: a.label, n: a.count }; }));
     var e = st.elements || {};
-    bars($("hm-bd-element"), ["Fire", "Earth", "Air", "Water"].filter(function (k) { return k in e; }).map(function (k) { return { label: elementLabel(k), n: e[k], icon: tattva(k) }; }));
+    bars($("hm-bd-element"), ["Fire", "Earth", "Air", "Water"].filter(function (k) { return k in e; }).map(function (k) {
+      return { label: elementLabel(k), n: e[k], icon: tattva(k), colour: EL_COLOUR[k] };
+    }));
     var s = st.signs || {};
     var ORDER = ["Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo", "Libra", "Scorpio", "Sagittarius", "Capricorn", "Aquarius", "Pisces"];
     bars($("hm-bd-sign"), ORDER.filter(function (k) { return k in s; }).map(function (k) {
       return { label: T("zodiac.sign." + k.toLowerCase(), k), n: s[k], glyph: SIGN_GLYPH[k], colour: EL_COLOUR[SIGN_EL[k]] };
     }));
-    renderRank(st);
   }
 
-  function renderRank(st) {
-    var kids = st.children || [];
+  // ---- Places one level down ----
+  function weight(n) { return typeof n === "number" ? n : n === "<5" ? 2.5 : 0; }
+  function normFind(s) {
+    s = String(s || "").toLowerCase();
+    if (s.normalize) s = s.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    return s.replace(/[\s.\-'’()]/g, "");
+  }
+  function renderPlaces(childLevel, list, kids, livingNote) {
     var cur = current();
-    var childLevel = LEVELS[LEVELS.indexOf(cur) + 1];
-    var tabBtn = $("hm-tab-rank");
-    tabBtn.hidden = !childLevel;
-    if (childLevel) tabBtn.textContent = T("home.stats.tab_ranking", "Ranking: {places} of {place}", { places: levelPlural(childLevel), place: placeName(path[cur]) || T("home.stats.lv_earth", "Earth") });
-    var list = $("hm-rank-list");
-    list.textContent = "";
-    kids.forEach(function (k) {
-      var li = el("li");
-      var b = el("button", "", k.name); b.type = "button"; b.setAttribute("dir", "auto");
-      b.addEventListener("click", function () { tabTo("bd"); goChild(k.level, k.id, k.name); });
-      li.appendChild(b);
-      li.appendChild(el("span", "v", fmt(k.count)));
-      list.appendChild(li);
-    });
-    if (!kids.length) {
-      // Birth places are recorded only down to state, so below a state "Birth place" has nothing to rank.
-      var below = LEVELS.indexOf(childLevel) > LEVELS.indexOf("state");
-      list.appendChild(el("li", "is-note", basis === "birth" && below
-        ? T("home.stats.rank_birth_state", "Birth places are recorded only down to the state. Choose “Where they live now” to rank these places.")
-        : T("home.stats.rank_empty", "No members in any of them yet.")));
+    $("hs-places-title").textContent = childLevel
+      ? T("home.stats.places_in", "All {places} of {place}", { places: levelPlural(childLevel), place: hereName() })
+      : T("home.stats.places_none_title", "Places");
+    var counts = {};
+    (kids || []).forEach(function (k) { counts[k.id] = k.count; });
+    places = (list || []).map(function (p) { return { id: p.id, name: p.name, name_local: p.name_local, n: counts[p.id] || 0 }; });
+    // Members counted at a place that the list does not carry (an old or provisional id) still show.
+    var known = {};
+    places.forEach(function (p) { known[p.id] = 1; });
+    (kids || []).forEach(function (k) { if (!known[k.id]) places.push({ id: k.id, name: k.name, n: k.count, extra: true }); });
+    places.sort(function (a, b) { return weight(b.n) - weight(a.n) || placeName(a).localeCompare(placeName(b)); });
+    var note = $("hs-places-note");
+    note.hidden = !livingNote;
+    note.textContent = livingNote ? T("home.stats.places_living", "Birth places stop at the state, so these counts are for where people live now.") : "";
+    var input = $("hs-find-input");
+    $("hs-find").hidden = places.length <= 8;
+    input.value = "";
+    drawList(childLevel);
+    input.oninput = function () { drawList(childLevel); };
+    if (!childLevel) {
+      $("hm-rank-list").textContent = "";
+      $("hm-rank-list").appendChild(el("li", "is-note", cur === "village"
+        ? T("home.stats.places_village", "A village is the smallest place on Qumanity.")
+        : T("home.stats.places_no_smaller", "No smaller places are listed for {place} yet.", { place: hereName() })));
     }
-    if (!childLevel && tab === "rank") tabTo("bd");
+  }
+  function drawList(childLevel) {
+    var ol = $("hm-rank-list");
+    ol.textContent = "";
+    if (!childLevel) return;
+    var q = normFind($("hs-find-input").value);
+    var hits = q ? places.filter(function (p) { return normFind(p.name).indexOf(q) !== -1 || normFind(p.name_local).indexOf(q) !== -1; }) : places;
+    var top = places.reduce(function (m, p) { return Math.max(m, weight(p.n)); }, 0);
+    hits.slice(0, LIST_MAX).forEach(function (p) {
+      var li = el("li");
+      var b = el("button", "hs-go");
+      b.type = "button";
+      b.setAttribute("data-place", p.id);
+      var nm = el("span", "hs-go-name");
+      nm.appendChild(el("span", "", placeName(p)));
+      nm.firstChild.setAttribute("dir", "auto");
+      if (weight(p.n) > 0 && top > 0) {
+        var bar = el("span", "hs-go-bar");
+        bar.style.width = Math.max(2, Math.round(100 * weight(p.n) / top)) + "%";
+        nm.appendChild(bar);
+      }
+      b.appendChild(nm);
+      b.appendChild(el("span", "hs-go-n" + (p.n === 0 ? " is-zero" : ""), fmt(p.n)));
+      b.appendChild(el("span", "hs-go-arrow", "›"));
+      b.setAttribute("aria-label", placeName(p) + ", " + T("home.stats.members_n", "{n} members", { n: fmt(p.n) }));
+      b.addEventListener("click", function () { goChild(childLevel, p.id, p.name, p.name_local); });
+      li.appendChild(b);
+      ol.appendChild(li);
+    });
+    if (!hits.length) ol.appendChild(el("li", "is-note", q
+      ? T("home.stats.find_none", "No place here matches “{q}”.", { q: $("hs-find-input").value })
+      : T("home.stats.places_no_smaller", "No smaller places are listed for {place} yet.", { place: hereName() })));
+    var more = $("hs-list-more");
+    more.hidden = hits.length <= LIST_MAX;
+    more.textContent = more.hidden ? "" : T("home.stats.list_more", "Showing {n} of {total}. Type a name to find the rest.", { n: fmt(LIST_MAX), total: fmt(hits.length) });
   }
 
-  function tabTo(which) {
-    tab = which;
-    $("hm-tab-bd").setAttribute("aria-selected", which === "bd" ? "true" : "false");
-    $("hm-tab-rank").setAttribute("aria-selected", which === "rank" ? "true" : "false");
-    $("hm-bd").hidden = which !== "bd";
-    $("hm-rank").hidden = which !== "rank";
+  // ---- Tabs (phones and upright tablets) ----
+  function viewTo(which) {
+    view = which;
+    dlg.setAttribute("data-view", which);
+    [["hm-tab-bd", "bd"], ["hm-tab-rank", "rank"], ["hs-tab-map", "map"]].forEach(function (t) {
+      $(t[0]).setAttribute("aria-selected", t[1] === which ? "true" : "false");
+    });
   }
-  $("hm-tab-bd").addEventListener("click", function () { tabTo("bd"); });
-  $("hm-tab-rank").addEventListener("click", function () { tabTo("rank"); });
+  $("hm-tab-bd").addEventListener("click", function () { viewTo("bd"); });
+  $("hm-tab-rank").addEventListener("click", function () { viewTo("rank"); });
+  $("hs-tab-map").addEventListener("click", function () { viewTo("map"); });
 
   // ---- Map (plain SVG) ----
   var W = 600;
@@ -493,7 +548,7 @@
           onClick: function (f) { var x = byName[norm(f.properties.district)]; if (x) go("district", x); },
           after: stateF,
           label: T("home.stats.map_aria", "Map of {place}", { place: here }),
-          caption: path.district ? T("home.stats.map_district", "{place}: the map stays on the district; use the lists for tehsils and villages", { place: placeName(path.district) }) : tapHint,
+          caption: path.district ? T("home.stats.map_district", "{place}: the map stops at the district; the Places list goes on to tehsils and villages", { place: placeName(path.district) }) : tapHint,
         });
       });
     }
@@ -514,19 +569,40 @@
     var mine = ++requestNo;
     var cur = current();
     var eff = drawBasis();
-    drawPath();
-    var id = cur === "earth" ? "O" : path[cur].id;
-    var name = placeName(path[cur]) || T("home.stats.lv_earth", "Earth");
+    drawPlace();
+    // The map caption and the place card wait for the page language's names.
+    var named = localizePath();
+    named.then(function () {
+      if (mine !== requestNo) return;
+      drawPlace();
+      return renderMap();
+    }).catch(function () { $("hm-map-cap").textContent = T("home.stats.map_failed", "The map couldn't load just now."); });
+    var id = cur === "earth" ? "earth" : path[cur].id;
+    var statsUrl = function (b) { return "/api/location/stats/" + cur + "/" + encodeURIComponent(id) + "?basis=" + b + "&children=1"; };
     $("hm-bd").setAttribute("aria-busy", "true");
-    getJSON("/api/location/stats/" + cur + "/" + encodeURIComponent(id) + "?basis=" + eff + "&children=1")
-      .then(function (st) { if (mine === requestNo) renderStats(st, eff, name); })
+    $("hm-rank").setAttribute("aria-busy", "true");
+    var stats = getJSON(statsUrl(eff));
+    Promise.all([stats, named]).then(function (r) { if (mine === requestNo) renderStats(r[0], eff, hereName()); })
       .catch(function () {
         if (mine !== requestNo) return;
         $("hm-total").textContent = "—";
         $("hm-total-label").textContent = T("home.map.load_failed", "Live numbers couldn't load just now. Please try again in a moment.");
       })
       .then(function () { if (mine === requestNo) $("hm-bd").removeAttribute("aria-busy"); });
-    renderMap().catch(function () { $("hm-map-cap").textContent = T("home.stats.map_failed", "The map couldn't load just now."); });
+    // Places: birth places stop at State, so counts for districts and below always come from
+    // where people live now (one more request only when the basis is Birth place at a State).
+    Promise.all([nextLevel(), named]).then(function (r0) {
+      var childLevel = r0[0];
+      if (!childLevel) return [childLevel, null, [], false];
+      var living = eff === "birth" && BELOW_BIRTH[childLevel];
+      return Promise.all([optionsFor(childLevel), (living ? getJSON(statsUrl("present")) : stats).catch(function () { return {}; })])
+        .then(function (r) { return [childLevel, r[0], (r[1] && r[1].children) || [], living]; });
+    }).then(function (r) {
+      if (mine !== requestNo) return;
+      renderPlaces(r[0], r[1], r[2], r[3]);
+    }).catch(function () {
+      if (mine === requestNo) renderPlaces(null, [], [], false);
+    }).then(function () { if (mine === requestNo) $("hm-rank").removeAttribute("aria-busy"); });
   }
 
   // ---- Opening and closing (/#stats) ----
@@ -538,13 +614,12 @@
       started = true;
       // First view: India by birth place, as the old homepage showed.
       path = { continent: { id: "O_AS", name: "Asia" }, country: { id: INDIA, name: "India" } };
-      world().then(function (w) {
-        var asia = (w.continents || []).filter(function (c) { return c.id === "O_AS"; })[0];
-        if (asia && asia.name_local) { path.continent.name_local = asia.name_local; drawPath(); }
-      }).catch(function () {});
       refresh();
     }
     dlg.showModal();
+    // Focus the panel itself, not the × (a ring on the × at every opening looks like a fault).
+    try { dlg.focus({ preventScroll: true }); } catch (e) { dlg.focus(); }
+    dlg.scrollTop = 0;
   }
   function hide() { if (dlg.open) dlg.close(); }
   function syncToHash() { if (location.hash === "#stats") show(); else hide(); }
@@ -564,6 +639,12 @@
   dlg.addEventListener("cancel", function (e) { e.preventDefault(); closeByUser(); });
   window.addEventListener("hashchange", syncToHash);
   window.addEventListener("popstate", syncToHash);
-  document.addEventListener("qm-lang", function () { if (started) refresh(); });
+  // A new language: place names come again in that language.
+  document.addEventListener("qm-lang", function () {
+    if (!started) return;
+    cache = {};
+    LEVELS.forEach(function (lv) { if (path[lv]) delete path[lv].name_local; });
+    refresh();
+  });
   syncToHash();
 })();
