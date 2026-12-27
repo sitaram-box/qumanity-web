@@ -1,12 +1,14 @@
-"""Verifies the About page as a black-and-white book (UI/UX Phase 1 Step 4, 2026-12-25):
+"""Verifies the About page, third edition (owner 27 Dec 2026):
 
-- 10 chapters in the approved order, each in the chapter list, with the Founder's Message last
-  at #founder, drawn from founder_core in the page language (English fallback).
-- every old section id is still on the page, so old links and the dashboard's "?" help icons
-  (#qoins, #q-punch, #family-tree) still land; the old "stop" ids still exist too.
-- the About Login popup is retired (no about_signin.js, no ab-login-popup); /login stays a redirect.
+- 11 chapters in the approved order, each in the chapter list, with the Founder's Message last
+  at #founder. The Founder's Message is catalog text (about.v3.fm_*), so it is translated like
+  every other chapter.
+- the anchors other pages link to still land (#qoins, #q-punch, #family-tree from the dashboard
+  help icons, #founder from /founders-message) together with the other kept section ids.
+- the About Login popup stays retired; /login stays a redirect.
 - the header has the homepage's four icons (Language, About as current, Statistics -> /#stats,
-  Contact -> /#contact); the new blocks (tattvas, Open by design, Future card) are present.
+  Contact -> /#contact); the five tattvas, open licences and the Future card are present.
+- the Hindi page carries the Hindi words for the four timelines and the Founder's Message.
 - /founders-message redirects (301) to /about#founder, keeping ?lang=.
 
 Standalone script, same conventions as tests/test_home_stats.py.
@@ -28,7 +30,6 @@ os.environ["QM_DB_PATH"] = _DB_PATH
 os.environ["QM_DISABLE_SCHEDULER"] = "1"
 
 import app as appmod  # noqa: E402
-import founder_core  # noqa: E402
 
 FAILS = []
 
@@ -47,26 +48,30 @@ html = r.get_data(as_text=True)
 print("chapters")
 check("About answers 200", r.status_code == 200)
 ids = re.findall(r'<section class="ab-ch[^"]*" id="ch-(\d+)"', html)
-check("10 chapters in order", ids == [str(n) for n in range(1, 11)])
-titles = re.findall(r'<h2 id="ch-\d+-t" data-i18n="about\.book\.ch\d+">([^<]+)</h2>', html)
-check("approved chapter titles", titles == ["What Qumanity is", "The inner architecture", "Village to Earth", "Your identity",
-                                            "How we govern", "Qoins and Karma", "Open by design", "Roadmap and the Future",
-                                            "Questions", "Founder&#39;s message"])
+check("11 chapters in order", ids == [str(n) for n in range(1, 12)])
+titles = re.findall(r'<h2 id="ch-\d+-t" data-i18n="about\.v3\.ch\d+">([^<]+)</h2>', html)
+check("approved chapter titles", titles == ["What Qumanity is", "The inner architecture", "Village to Earth", "Your four keys",
+                                            "The four timelines", "How we govern", "Qoins and Karma",
+                                            "Trust, privacy and openness", "Today and tomorrow", "Questions",
+                                            "Founder's Message"])
 toc = re.findall(r'<li><a href="#ch-(\d+)">', html)
-check("chapter list links every chapter", toc == [str(n) for n in range(1, 11)])
+check("chapter list links every chapter", toc == [str(n) for n in range(1, 12)])
 check("chapter list has a button for narrow screens", 'id="ab-toc-btn"' in html and 'aria-controls="ab-toc"' in html)
+check("every chapter opens with an In short panel", html.count('class="a3-short"') >= 9)
 
-print("old links still land")
-old = ["overview", "why", "triune", "karma", "safeguards", "philosophy", "quantum-qualities", "boxes", "account",
-       "technology", "q-card", "timelines", "family-tree", "qoins", "services", "punch", "q-punch", "today", "qmail",
-       "join", "roadmap", "vision", "books", "people", "faq"] + [f"stop-{n}" for n in range(1, 7)]
-missing = [i for i in old if f'id="{i}"' not in html]
-check("every old section id is present" + (f" (missing {missing})" if missing else ""), not missing)
-check("each old id appears once", all(html.count(f'id="{i}"') == 1 for i in old))
-order = [html.index(f'id="{i}"') for i in ("ch-1", "overview", "ch-2", "philosophy", "ch-4", "account", "ch-5", "q-punch",
-                                          "ch-6", "qoins", "ch-8", "roadmap", "ch-9", "faq", "ch-10", "founder")]
+print("links from other pages still land")
+kept = ["overview", "why", "philosophy", "triune", "karma", "tattvas", "quantum-qualities", "boxes", "account", "q-card",
+        "timelines", "family-tree", "punch", "q-punch", "qoins", "safeguards", "open", "today", "roadmap", "vision",
+        "join", "faq", "founder"]
+missing = [i for i in kept if f'id="{i}"' not in html]
+check("every kept section id is present" + (f" (missing {missing})" if missing else ""), not missing)
+check("each kept id appears once", all(html.count(f'id="{i}"') == 1 for i in kept))
+order = [html.index(f'id="{i}"') for i in ("overview", "ch-1", "ch-2", "philosophy", "ch-3", "boxes", "ch-4", "account",
+                                          "ch-5", "timelines", "ch-6", "q-punch", "ch-7", "qoins", "ch-8", "open",
+                                          "ch-9", "roadmap", "ch-10", "faq", "ch-11", "founder")]
 check("sections sit in their chapters", order == sorted(order))
 check("dashboard help pill kept", 'id="ab-back-dashboard"' in html)
+check("no hidden Q-Map link", "/qmap" not in html)
 
 print("login popup retired, header icons")
 check("no About login popup", "ab-login-popup" not in html and "about_signin.js" not in html and "ab-login-trigger" not in html)
@@ -77,23 +82,20 @@ check("Statistics goes to /#stats", 'href="/#stats"' in html)
 check("Contact goes to /#contact", 'href="/#contact"' in html)
 check("language picker present", "qm-lang" in html)
 check("no cosmic sheet, Q v4 favicon", "cosmic.css" not in html and "q-v4/q-favicon-ocean.svg" in html)
+check("third-edition stylesheet", "css/about_v3.css" in html)
 
-print("new blocks")
+print("blocks")
 check("five tattvas", all(f"ab-t-{t}" in html for t in ("prithvi", "jala", "agni", "vayu", "akasha")))
 check("Open by design: AGPL-3.0 and CC BY 4.0", "AGPL-3.0" in html and "CC BY 4.0" in html and "data-india-2026.12.21" in html)
 check("Explore the Future card", 'class="ab-future" href="/future"' in html)
 
 print("Founder's Message")
-conn = appmod.get_db()
-msg = founder_core.get_message(conn, "en")
-conn.close()
-check("a message is seeded", msg)
-if msg:
-    first = msg["full_text"].split("\n\n")[0].split("\n")[0]
-    check("title shown at #founder", 'id="founder"' in html and msg["title"] in html)
-    check("full text shown", first[:40] in html)
+check("title shown at #founder", 'id="founder"' in html and 'data-i18n="about.v3.fm_title"' in html)
+check("ten paragraphs from the catalog", all(f'data-i18n="about.v3.fm_p{n}"' in html for n in range(1, 11)))
 hi = client.get("/about?lang=hi").get_data(as_text=True)
-check("Hindi page still renders the message (English fallback when not translated)", 'id="founder"' in hi and (msg is None or msg["title"] in hi or "ab-founder-title" in hi))
+check("Hindi Founder's Message is translated", "Qumanity की कहानी" in hi)
+check("Hindi timelines use Hindi words", all(w in hi for w in ("निजी", "व्यक्तिगत", "सार्वजनिक", "वैश्विक")))
+check("no Hinglish timeline words on the Hindi page", not any(w in hi for w in ("प्राइवेट", "पर्सनल", "पब्लिक", "ग्लोबल")))
 r = client.get("/founders-message")
 check("/founders-message -> 301 /about#founder", r.status_code == 301 and r.headers["Location"].endswith("/about#founder"))
 r = client.get("/founders-message?lang=hi")
