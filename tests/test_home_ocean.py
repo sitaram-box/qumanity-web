@@ -55,7 +55,7 @@ check("old highlight tokens point at the ocean", "--qm-v2-hi-bg: var(--qm-ocean)
 check("primary buttons, open tabs and register buttons are covered",
       all(x in acc for x in (".qm-btn-primary", ".qm-ptab.is-active", ".qm-flow-btn", ".qm-bottom-nav-btn.is-active", ".ab-back-dashboard")))
 check("vote colours are left alone", ".bd-card-vote" not in acc and ".bd-vp-btn" not in acc)
-check("mantra matches the app size", "font-size: clamp(24px, 4vmin, 36px)" in css)
+check("owner 27 Dec Phase 2: mantra is the tagline size", ".qm-brand-mantra { font-size: var(--hm-line-size)" in css and "font-size: var(--hm-line-size);" in css and "clamp(24px, 4vmin, 36px)" not in css)
 print()
 if FAILS:
     print(f"{len(FAILS)} FAILED"); sys.exit(1)
