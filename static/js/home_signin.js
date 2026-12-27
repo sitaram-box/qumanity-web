@@ -82,6 +82,8 @@
       slots[i].classList.toggle("is-next", i === Math.min(d.length, 8) && d.length < 9);
     }
     if (d.length === 9) revealPin(document.activeElement === idField);
+    else hidePin();
+    drawExtras();
     look();
   }
   function drawPin() {
@@ -94,10 +96,31 @@
     look();
   }
   function revealPin(focusIt) {
+    idOk = true;
+    if (submitBtn) submitBtn.disabled = false;
     if (!form.classList.contains("pin-later")) return;
     form.classList.remove("pin-later");
     body.classList.add("is-pin");
     if (focusIt) pinField.focus();
+  }
+  var idOk = false;
+  var submitBtn = form.querySelector(".hm-submit");
+  // Editing the Private ID back below 9 digits hides the PIN again (owner 27 Dec 2026: show only
+  // what is needed).
+  function hidePin() {
+    idOk = false;
+    if (body.classList.contains("is-error")) clearError();
+    if (submitBtn) submitBtn.disabled = true;
+    if (form.classList.contains("pin-later")) return;
+    form.classList.add("pin-later");
+    body.classList.remove("is-pin");
+    pinField.value = "";
+    drawPin();
+  }
+  // "Remember my ID" shows only once the ID and the full PIN are in, just before Sign in.
+  var rememberRow = rememberBox ? rememberBox.closest(".hm-remember") : null;
+  function drawExtras() {
+    if (rememberRow) rememberRow.hidden = !(idOk && digits().length === 9 && pinField.value.length === 5);
   }
 
   // ---- the eyes ----
@@ -155,6 +178,7 @@
   pinField.addEventListener("input", function () {
     if (pinField.value.length > 5) pinField.value = pinField.value.slice(0, 5);
     drawPin();
+    drawExtras();
   });
   // Backspace in an empty PIN goes back to the Private ID.
   pinField.addEventListener("keydown", function (e) {
@@ -220,6 +244,7 @@
   } else {
     form.classList.add("pin-later");
   }
+  if (submitBtn) submitBtn.disabled = true;
   drawId();
   drawPin();
   // Focus the first empty field on a desktop only: on a phone it would throw the keyboard up
@@ -229,7 +254,11 @@
   }
 
   // ---- errors and the Forgot links ----
+  // Owner 27 Dec 2026: "Forgot Private ID or PIN?" appears only after a wrong ID or PIN.
+  var forgotWrap = forgotLinks ? forgotLinks.closest(".hm-forgot") : null;
+  if (forgotWrap) forgotWrap.hidden = true;
   function setForgot(open) {
+    if (forgotWrap && open) forgotWrap.hidden = false;
     if (!forgotLinks) return;
     forgotLinks.hidden = !open;
     if (forgotBtn) forgotBtn.setAttribute("aria-expanded", open ? "true" : "false");
@@ -257,6 +286,7 @@
     clearError();
     var privateId = digits();
     var pin = pinField.value;
+    if (!idOk) return;   // Sign in is off until the PIN boxes are showing
     if (privateId.length !== 9) {
       showError(T("home.signin.id_format", "Your Private ID has 9 digits."), false);
       idField.focus();
@@ -363,4 +393,17 @@
     busy = false; form.removeAttribute("aria-busy"); form.classList.remove("pin-ok");
     Array.prototype.forEach.call(document.querySelectorAll(".hm-magic"), function (el) { el.remove(); });
   });
+})();
+
+// Owner 27 Dec 2026: on phones and in the app the footer's legal links open from one button.
+(function () {
+  "use strict";
+  var btn = document.getElementById("hm-foot-more");
+  var foot = btn && btn.closest(".hm-foot");
+  if (!foot) return;
+  function set(open) { foot.classList.toggle("is-open", open); btn.setAttribute("aria-expanded", open ? "true" : "false"); }
+  btn.addEventListener("click", function (e) { e.stopPropagation(); set(!foot.classList.contains("is-open")); });
+  document.addEventListener("click", function (e) { if (!foot.contains(e.target)) set(false); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") set(false); });
+  foot.addEventListener("click", function (e) { if (e.target.tagName === "A") set(false); });
 })();

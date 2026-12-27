@@ -1209,7 +1209,6 @@
   "home.main.thinkers_engineers_farmers_teachers_drea": "विचारक, इंजीनियर, किसान, शिक्षक, सपने देखने वाले — Qumanity एक-एक गाँव, एक-एक सदस्य से बनता है।",
   "home.main.ways_to_contribute": "योगदान के तरीके",
   "home.main.work_goes_unrecognized_voices_go": "काम की कद्र नहीं होती, आवाज़ें अनसुनी रह जाती हैं, और उनका रिकॉर्ड चुपचाप मिट जाता है।",
-  "home.page.2026_rohit_mudgal": "© 2026 Rohit Mudgal",
   "home.page.a_working_prototype_the_full": "एक चालू प्रोटोटाइप — पूरा डिज़ाइन About भाग में बताया गया है।",
   "home.page.about_qumanity": "Qumanity के बारे में",
   "home.page.about_the_founder": "संस्थापक के बारे में",
@@ -4561,5 +4560,7 @@
   "dash.birth.confirm_free_fix": "यह जन्म समय का आपका एक मुफ़्त सुधार है। इसके बाद जन्म समय या तिथि के हर बदलाव के लिए सबूत के साथ मंज़ूरी चाहिए। यह समय सहेजें?",
   "dash.birth.rule_add_free": "आपका जन्म समय अभी जोड़ा नहीं गया है, इसलिए आपके चार्ट में लग्न नहीं है। इसे अभी जोड़ें, मंज़ूरी की ज़रूरत नहीं। जोड़ने के बाद भी आप इसे एक बार खुद सुधार सकते हैं।",
   "home.main.new_account_registration": "नया खाता पंजीकरण →",
-  "home.signin.hold_pin": "PIN देखने के लिए दबाकर रखें"
+  "home.signin.hold_pin": "PIN देखने के लिए दबाकर रखें",
+  "home.foot.legal_help": "नियम और मदद",
+  "home.foot.copyright": "© 2026 RM"
 }

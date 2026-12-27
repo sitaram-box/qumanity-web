@@ -1209,7 +1209,6 @@
   "home.main.thinkers_engineers_farmers_teachers_drea": "চিন্তাবিদ, ইঞ্জিনিয়ার, কৃষক, শিক্ষক, স্বপ্নদর্শী — Qumanity তৈরি হয় একটি করে গ্রাম, একজন করে সদস্য নিয়ে।",
   "home.main.ways_to_contribute": "অবদান রাখার উপায়",
   "home.main.work_goes_unrecognized_voices_go": "কাজের স্বীকৃতি মেলে না, কথা কেউ শোনে না, আর তার রেকর্ড চুপচাপ হারিয়ে যায়।",
-  "home.page.2026_rohit_mudgal": "© 2026 Rohit Mudgal",
   "home.page.a_working_prototype_the_full": "একটি চালু প্রোটোটাইপ — পুরো নকশা 'পরিচিতি' অংশে বলা আছে।",
   "home.page.about_qumanity": "Qumanity পরিচিতি",
   "home.page.about_the_founder": "প্রতিষ্ঠাতা সম্পর্কে",
@@ -1258,7 +1257,7 @@
   "legal.page.qumanity": "Qumanity",
   "legal.page.qumanity_does_not_currently_check": "Qumanity এখন নিবন্ধনের সময় কারও বয়স যাচাই করে না। আজ কোনো ন্যূনতম বয়স বাধ্যতামূলক নয়।",
   "legal.page.qumanity_is_a_free_working": "Qumanity একটি বিনামূল্যের, চালু প্রোটোটাইপ — সম্পূর্ণ পণ্য নয়। এটি প্রতিষ্ঠাতার দেখাশোনায় চলে, কোনো শেয়ারহোল্ডার নেই এবং লাভের জন্য কোনো তথ্য বিক্রি হয় না। দেখুন 'পরিচিতি' পাতার",
-  "legal.page.qumanity_is_stewarded_by_its": "Qumanity চলে তার প্রতিষ্ঠাতা Rohit Mudgal-এর দেখাশোনায়। আপনার তথ্য নিয়ে প্রশ্ন যেকোনো সময় <strong>founder@qumanity.in</strong>-এ পাঠাতে পারেন।",
+  "legal.page.qumanity_is_stewarded_by_its": "Qumanity চলে তার প্রতিষ্ঠাতা RM-এর দেখাশোনায়। আপনার তথ্য নিয়ে প্রশ্ন যেকোনো সময় <strong>founder@qumanity.in</strong>-এ পাঠাতে পারেন।",
   "legal.page.qumanity_s_own_administrator_can": "আপনাকে সাহায্য করতে, অপব্যবহার খতিয়ে দেখতে বা আইনি অনুরোধের উত্তর দিতে প্রয়োজনে Qumanity-র নিজস্ব অ্যাডমিন পুরো অ্যাকাউন্ট রেকর্ড দেখতে পারেন। প্রতিবার তা লিখে রাখা হয়।",
   "legal.page.qumanity_stewarded_by_its_founder": "Qumanity — প্রতিষ্ঠাতার দেখাশোনায়। একটি চালু প্রোটোটাইপ।",
   "legal.page.section_for_what_is_actually": "অংশটি, এখন আসলে কী তৈরি হয়ে চালু আছে তা জানতে।",
@@ -4561,5 +4560,7 @@
   "dash.birth.confirm_free_fix": "This is your one free correction of birth time. After it, every change of your birth time or date needs approval, with proof. Save this time?",
   "dash.birth.rule_add_free": "Your birth time is not added yet, so your chart has no Lagna (rising sign). Add it now, no approval needed. After adding it you can still correct it yourself once.",
   "home.main.new_account_registration": "New Account Registration →",
-  "home.signin.hold_pin": "Hold to show PIN"
+  "home.signin.hold_pin": "Hold to show PIN",
+  "home.foot.legal_help": "Legal & help",
+  "home.foot.copyright": "© 2026 RM"
 }

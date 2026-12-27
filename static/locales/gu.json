@@ -1209,7 +1209,6 @@
   "home.main.thinkers_engineers_farmers_teachers_drea": "વિચારકો, ઇજનેરો, ખેડૂતો, શિક્ષકો, સપના જોનારા — Qumanity એક એક ગામ, એક એક સભ્યથી બને છે.",
   "home.main.ways_to_contribute": "યોગદાન આપવાની રીતો",
   "home.main.work_goes_unrecognized_voices_go": "મહેનતની કદર થતી નથી, અવાજ કોઈ સાંભળતું નથી, અને તેનો રેકોર્ડ પણ ચૂપચાપ ગાયબ થઈ જાય છે.",
-  "home.page.2026_rohit_mudgal": "© 2026 Rohit Mudgal",
   "home.page.a_working_prototype_the_full": "ચાલુ નમૂનો — આખી રચના 'પરિચય' વિભાગમાં સમજાવી છે.",
   "home.page.about_qumanity": "Qumanity પરિચય",
   "home.page.about_the_founder": "સ્થાપક વિશે",
@@ -1258,7 +1257,7 @@
   "legal.page.qumanity": "Qumanity",
   "legal.page.qumanity_does_not_currently_check": "Qumanity હાલ નોંધણી વખતે કોઈની ઉંમર તપાસતું નથી. આજે કોઈ લઘુતમ ઉંમર ફરજિયાત નથી.",
   "legal.page.qumanity_is_a_free_working": "Qumanity એક મફત, ચાલુ નમૂનો છે — તૈયાર ઉત્પાદન નથી. તે સ્થાપકની દેખરેખ હેઠળ ચાલે છે; કોઈ શેરહોલ્ડર નથી અને નફા માટે કોઈ ડેટા વેચાતો નથી. જુઓ 'પરિચય' પાનાનો",
-  "legal.page.qumanity_is_stewarded_by_its": "Qumanity ને તેના સ્થાપક Rohit Mudgal સંભાળે છે. તમારા ડેટા વિશેના પ્રશ્નો ગમે ત્યારે <strong>founder@qumanity.in</strong> પર મોકલી શકો છો.",
+  "legal.page.qumanity_is_stewarded_by_its": "Qumanity ને તેના સ્થાપક RM સંભાળે છે. તમારા ડેટા વિશેના પ્રશ્નો ગમે ત્યારે <strong>founder@qumanity.in</strong> પર મોકલી શકો છો.",
   "legal.page.qumanity_s_own_administrator_can": "તમને મદદ કરવા, દુરુપયોગની તપાસ કરવા કે કાનૂની વિનંતીનો જવાબ આપવા જરૂર પડે ત્યારે Qumanity ના પોતાના એડમિન આખા ખાતાના રેકોર્ડ જોઈ શકે છે. દરેક વખતે તેની નોંધ થાય છે.",
   "legal.page.qumanity_stewarded_by_its_founder": "Qumanity — સ્થાપકની દેખરેખ હેઠળ. એક ચાલુ નમૂનો.",
   "legal.page.section_for_what_is_actually": "વિભાગ — અત્યારે ખરેખર શું બન્યું છે અને ચાલુ છે તે જાણવા.",
@@ -4561,5 +4560,7 @@
   "dash.birth.confirm_free_fix": "This is your one free correction of birth time. After it, every change of your birth time or date needs approval, with proof. Save this time?",
   "dash.birth.rule_add_free": "Your birth time is not added yet, so your chart has no Lagna (rising sign). Add it now, no approval needed. After adding it you can still correct it yourself once.",
   "home.main.new_account_registration": "New Account Registration →",
-  "home.signin.hold_pin": "Hold to show PIN"
+  "home.signin.hold_pin": "Hold to show PIN",
+  "home.foot.legal_help": "Legal & help",
+  "home.foot.copyright": "© 2026 RM"
 }

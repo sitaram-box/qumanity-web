@@ -6,6 +6,9 @@
  * the sign-in. Recomputed on resize, on the on-screen keyboard and whenever the sign-in changes
  * layout. While the band is too small (typing layout with the keyboard up) the Earth fades out.
  *
+ * Phones (owner 27 Dec 2026): the whole Earth stays on screen. It is sized to the screen width,
+ * centred across the page, with the sub-continent still in the band where there is one.
+ *
  * SUB is the sub-continent's box inside earth-subcontinent-colour.svg in its 1000 x 1000 units
  * (tests/test_home_earth_band.py checks it against the file).
  */
@@ -28,8 +31,23 @@
     return null;
   }
 
+  function placePhone(band, qr) {
+    var d = Math.min(innerWidth - 16, innerHeight * 0.62);
+    var subCy = d * (SUB.y0 + SUB.y1) / 2000;          // sub-continent centre, from the Earth's top
+    var cy = band && band.height > 0 ? band.top + band.height / 2 : qr.top - 8;
+    var head = document.querySelector(".hm-time") || document.querySelector(".hm-top");
+    var floor = head ? head.getBoundingClientRect().bottom + 4 : 4;   // never behind the header or clock
+    var top = Math.max(floor, cy - subCy);
+    earth.style.width = d + "px";
+    earth.style.left = (innerWidth - d) / 2 + "px";
+    earth.style.top = top + "px";
+    earth.style.transform = "none";
+    earth.classList.remove("is-hidden");
+  }
+
   function place() {
     var band = activeBand(), qr = q.getBoundingClientRect();
+    if (innerWidth <= 600 && qr.width && !document.body.classList.contains("hm-typing")) { placePhone(band, qr); return; }
     var h = band ? band.height - 2 * GAP : 0;
     if (!band || h < MIN_H || !qr.width) { earth.classList.add("is-hidden"); return; }
     var subW = (SUB.x1 - SUB.x0) / 1000, subH = (SUB.y1 - SUB.y0) / 1000;

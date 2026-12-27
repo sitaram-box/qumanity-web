@@ -791,13 +791,52 @@ body.hm .hm-tagline, body.hm .hm-foot .qm-foot-mantra, body.hm .hm-foot .qm-foot
 /* A thin dark edge keeps the tagline readable where it crosses the Earth's light-blue ocean. */
 body.hm .hm-tagline { text-shadow: 0 0 2px rgba(2, 18, 38, 0.95), 0 0 4px rgba(2, 18, 38, 0.7), var(--oc-glow-yellow) !important; }
 
-/* Buttons: Sign in gold with dark text; New Account Registration plain yellow, no glow */
-body.hm .hm-signin .hm-btn-solid.hm-submit { background: #F2B705; border-color: #F2B705; color: #3A0D0D !important; }
-body.hm .hm-signin .hm-btn-solid.hm-submit:hover { background: #FFC81F; }
+/* Buttons: Sign in ocean blue with yellow text and edge; New Account Registration plain yellow, no glow */
+body.hm .hm-signin .hm-btn-solid.hm-submit { background: #0C2D52; border: 1.5px solid #FFD54A; color: #FFD54A !important; } /* owner 27 Dec: ocean box, yellow text */
+body.hm .hm-signin .hm-btn-solid.hm-submit:hover { background: #133B66; }
 body.hm .hm-new .hm-btn-line { background: transparent; color: var(--oc-yellow) !important; border: 1.5px solid var(--oc-yellow); font-weight: 600; text-shadow: none; box-shadow: none; }
 body.hm .hm-new .hm-btn-line:hover { background: rgba(255, 213, 74, 0.12); }
 body.hm .hm-new .hm-btn-line:focus-visible, body.hm .hm-signin :focus-visible, body.hm .hm-top :focus-visible { outline-color: var(--oc-yellow); }
 
 @media (prefers-reduced-motion: reduce) {
   .hm-waves i { animation: none; }
+}
+/* Owner 27 Dec 2026: the mantra at the bottom was too small; same size as the app (24 px phones, up to 36 px tablets). */
+html body.hm .hm-foot > .qm-foot-mantra .qm-brand-mantra { font-size: clamp(24px, 4vmin, 36px); line-height: 1.25; }
+@media (max-width: 600px) and (max-height: 700px) { body.hm .hm-foot { padding-top: 6px; row-gap: 1px; } }
+
+/* ---- 13. Owner 27 Dec 2026 (round 2): only what is needed, when it is needed ----
+   "Remember my ID" shows once the ID and PIN are both in; "Forgot Private ID or PIN?" only after a
+   wrong ID or PIN; Sign in stays off until the Private ID is known. On phones and in the app the
+   legal links sit behind one "Legal & help" button and "New here?" is left out. */
+body.hm .hm-remember[hidden], body.hm .hm-forgot[hidden] { display: none !important; }
+body.hm .hm-signin .hm-submit:disabled { opacity: 0.45; cursor: not-allowed; }
+.hm-foot-links { display: contents; }
+.hm-foot-more { display: none; }
+@media (max-width: 600px) {
+  body.hm .hm-new-q { display: none; }
+  body.hm .hm-foot { align-items: center; }
+  .hm-foot-more {
+    display: inline-block; background: none; border: 0; padding: 4px 6px; font: 500 13px var(--h-body);
+    color: #FFFFFF; text-decoration: underline; text-underline-offset: 3px; cursor: pointer;
+    text-shadow: var(--oc-glow);
+  }
+  .hm-foot-links { display: none; }
+  .hm-foot.is-open .hm-foot-links {
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    position: absolute; left: 12px; right: 12px; bottom: calc(100% + 8px); z-index: 30;
+    padding: 14px 12px; background: rgba(8, 36, 66, 0.96); border: 1px solid var(--oc-edge, rgba(160,205,240,0.28));
+    box-shadow: 0 10px 36px rgba(0, 8, 20, 0.5);
+  }
+  .hm-foot.is-open .hm-foot-links a, .hm-foot.is-open .hm-foot-links span { font-size: 14px; }
+}
+/* In the app (phone or tablet) the legal links are always behind the button: no About/Contact
+   icons up top, so About and Contact live in that list. */
+body.hm.qm-in-app .hm-foot-more { display: inline-block; background: none; border: 0; padding: 4px 6px; font: 500 13px var(--h-body); color: #FFFFFF; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; text-shadow: var(--oc-glow); }
+body.hm.qm-in-app .hm-foot-links { display: none; }
+body.hm.qm-in-app .hm-foot.is-open .hm-foot-links {
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  position: absolute; left: 50%; transform: translateX(-50%); width: min(420px, calc(100% - 24px)); bottom: calc(100% + 8px); z-index: 30;
+  padding: 14px 12px; background: rgba(8, 36, 66, 0.96); border: 1px solid var(--oc-edge, rgba(160,205,240,0.28));
+  box-shadow: 0 10px 36px rgba(0, 8, 20, 0.5);
 }

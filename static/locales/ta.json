@@ -1209,7 +1209,6 @@
   "home.main.thinkers_engineers_farmers_teachers_drea": "சிந்தனையாளர்கள், பொறியாளர்கள், விவசாயிகள், ஆசிரியர்கள், கனவு காண்பவர்கள் — Qumanity ஒவ்வொரு கிராமமாக, ஒவ்வொரு உறுப்பினராகக் கட்டப்படுகிறது.",
   "home.main.ways_to_contribute": "பங்களிக்கும் வழிகள்",
   "home.main.work_goes_unrecognized_voices_go": "உழைப்புக்கு அங்கீகாரம் இல்லை, குரல்கள் கேட்கப்படுவதில்லை, அதன் பதிவும் அமைதியாக மறைந்துவிடுகிறது.",
-  "home.page.2026_rohit_mudgal": "© 2026 Rohit Mudgal",
   "home.page.a_working_prototype_the_full": "இயங்கும் முன்மாதிரி — முழு வடிவமைப்பு 'அறிமுகம்' பகுதியில் விளக்கப்பட்டுள்ளது.",
   "home.page.about_qumanity": "Qumanity அறிமுகம்",
   "home.page.about_the_founder": "நிறுவனர் பற்றி",
@@ -1258,7 +1257,7 @@
   "legal.page.qumanity": "Qumanity",
   "legal.page.qumanity_does_not_currently_check": "Qumanity தற்போது பதிவின்போது யாருடைய வயதையும் சரிபார்ப்பதில்லை. இன்று குறைந்தபட்ச வயது எதுவும் கட்டாயமில்லை.",
   "legal.page.qumanity_is_a_free_working": "Qumanity இலவசமான, இயங்கும் முன்மாதிரி — முடிந்த தயாரிப்பு அல்ல. இது நிறுவனரால் நடத்தப்படுகிறது; பங்குதாரர்கள் இல்லை, லாபத்துக்காக எந்தத் தரவும் விற்கப்படுவதில்லை. 'அறிமுகம்' பக்கத்தின்",
-  "legal.page.qumanity_is_stewarded_by_its": "Qumanity அதன் நிறுவனர் Rohit Mudgal-ஆல் நடத்தப்படுகிறது. உங்கள் தரவு பற்றிய கேள்விகளை எப்போது வேண்டுமானாலும் <strong>founder@qumanity.in</strong>-க்கு அனுப்பலாம்.",
+  "legal.page.qumanity_is_stewarded_by_its": "Qumanity அதன் நிறுவனர் RM-ஆல் நடத்தப்படுகிறது. உங்கள் தரவு பற்றிய கேள்விகளை எப்போது வேண்டுமானாலும் <strong>founder@qumanity.in</strong>-க்கு அனுப்பலாம்.",
   "legal.page.qumanity_s_own_administrator_can": "உங்களுக்கு உதவ, தவறான பயன்பாட்டை விசாரிக்க அல்லது சட்டக் கோரிக்கைக்குப் பதிலளிக்கத் தேவைப்படும்போது Qumanity-யின் சொந்த நிர்வாகி முழுக் கணக்குப் பதிவுகளைப் பார்க்கலாம். ஒவ்வொரு முறையும் அது பதிவு செய்யப்படும்.",
   "legal.page.qumanity_stewarded_by_its_founder": "Qumanity — நிறுவனரால் நடத்தப்படுகிறது. இயங்கும் முன்மாதிரி.",
   "legal.page.section_for_what_is_actually": "பகுதியைப் பாருங்கள் — இப்போது உண்மையில் என்ன கட்டப்பட்டு இயங்குகிறது என்பதற்கு.",
@@ -4561,5 +4560,7 @@
   "dash.birth.confirm_free_fix": "This is your one free correction of birth time. After it, every change of your birth time or date needs approval, with proof. Save this time?",
   "dash.birth.rule_add_free": "Your birth time is not added yet, so your chart has no Lagna (rising sign). Add it now, no approval needed. After adding it you can still correct it yourself once.",
   "home.main.new_account_registration": "New Account Registration →",
-  "home.signin.hold_pin": "Hold to show PIN"
+  "home.signin.hold_pin": "Hold to show PIN",
+  "home.foot.legal_help": "Legal & help",
+  "home.foot.copyright": "© 2026 RM"
 }

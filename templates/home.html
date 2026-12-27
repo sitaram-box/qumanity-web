@@ -17,7 +17,7 @@
   <link rel="stylesheet" href="{{ static_versioned('css/qm_kundali_chart.css') }}" />
   {% include "partials/_q_favicon.html" %}
 </head>
-<body class="hm {{ vedic_body_class() }}">
+<body class="hm {{ vedic_body_class() }}{{ " qm-in-app" if in_app }}">
 {% from "partials/_brand_lockup.html" import brand_lockup, brand_mantra with context %}
   <a data-i18n="home.page.skip_to_content" class="hm-skip" href="#hm-signin-slot">Skip to content</a>
   <div class="hm-earth" aria-hidden="true"></div>
@@ -32,18 +32,23 @@
         {% with picker_btn_class="hm-icon-btn", picker_icon="अA" %}{% include "partials/_lang_picker.html" %}{% endwith %}
         <span class="hm-icon-label" data-i18n="common.language" aria-hidden="true">Language</span>
       </div>
+      {#- Owner 27 Dec 2026: no About or Contact icons inside the phone/tablet app (in_app). -#}
+      {% if not in_app %}
       <a class="hm-icon" href="{{ url_for('about') }}">
         <span class="hm-icon-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 5c3-1 6-1 9 1v14c-3-2-6-2-9-1z"/><path d="M21 5c-3-1-6-1-9 1v14c3-2 6-2 9-1z"/></svg></span>
         <span class="hm-icon-label" data-i18n="nav_about">About</span>
       </a>
+      {% endif %}
       <a class="hm-icon" href="#stats" id="hm-stats-open" aria-controls="hm-stats" aria-haspopup="dialog">
         <span class="hm-icon-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>
         <span class="hm-icon-label" data-i18n="home.icons.statistics">Statistics</span>
       </a>
+{% if not in_app %}
       <a class="hm-icon" href="#contact" id="hm-contact-open" aria-controls="hm-contact" aria-haspopup="dialog">
         <span class="hm-icon-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 6l9 7 9-7"/></svg></span>
         <span class="hm-icon-label" data-i18n="home.icons.contact">Contact</span>
       </a>
+      {% endif %}
     </nav>
   </header>
 
@@ -183,14 +188,21 @@
 
   <footer class="hm-foot">
     <p class="qm-brand-mantra-line qm-foot-mantra">{{ brand_mantra() }}</p>
-    <a href="{{ url_for('future_page') }}" data-i18n="home.foot.explore_future">Explore the Future</a>
+    {#- Owner 27 Dec 2026: on phones (and in the app) the legal links sit behind one "Legal & help"
+         button so the screen stays short; on wider screens they show as before. -#}
+    <button type="button" class="hm-foot-more" id="hm-foot-more" aria-expanded="false" aria-controls="hm-foot-links" data-i18n="home.foot.legal_help">Legal &amp; help</button>
+    <div class="hm-foot-links" id="hm-foot-links">
+    {% if in_app %}<a href="{{ url_for('about') }}" data-i18n="nav_about">About</a>
+    <a href="#contact" id="hm-contact-open" aria-controls="hm-contact" aria-haspopup="dialog" data-i18n="home.icons.contact">Contact</a>
+    {% endif %}    <a href="{{ url_for('future_page') }}" data-i18n="home.foot.explore_future">Explore the Future</a>
     <a href="{{ url_for('privacy_policy') }}" data-i18n="home.foot.privacy">Privacy</a>
     <a href="{{ url_for('terms_of_service') }}" data-i18n="home.foot.terms">Terms</a>
     <a href="{{ url_for('community_rules') }}" data-i18n="home.foot.community_rules">Community rules</a>
     <a href="{{ url_for('terms_of_service') }}#grievance" data-i18n="home.foot.grievance">Grievance Officer</a>
     <a href="{{ url_for('copyright_gita_press') }}" data-i18n="home.page.copyright_licensing_notices">Copyright &amp; licensing notices</a>
     <a href="{{ url_for('copyright_religious_texts') }}" data-i18n="home.page.religious_text_rights_permissions">Religious Text Rights &amp; Permissions</a>
-    <span><span data-i18n="home.page.2026_rohit_mudgal">© 2026 Rohit Mudgal</span> · <a href="https://github.com/sitaram-box/qumanity-web" data-i18n="home.foot.agpl">AGPL-3.0</a></span>
+    <span><span data-i18n="home.foot.copyright">© 2026 RM</span> · <a href="https://github.com/sitaram-box/qumanity-web" data-i18n="home.foot.agpl">AGPL-3.0</a></span>
+    </div>
   </footer>
 
   {# ============ Create your account: own or someone else's (home_newuser.js) ============

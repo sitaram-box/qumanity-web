@@ -451,6 +451,14 @@ app.jinja_env.globals["t"] = _jinja_t
 
 
 @app.context_processor
+def inject_in_app():
+    """Owner 27 Dec 2026: pages can tell they are inside the phone/tablet app (its WebView sends
+    "QumanityApp/<version>" in the user agent, app_shell_core). The homepage leaves out the About
+    and Contact icons there, server-side, so they never flash."""
+    return {"in_app": app_shell_core.is_app(request.headers.get("User-Agent", ""))}
+
+
+@app.context_processor
 def inject_language():
     """lang / html_dir for every template's <html lang dir> tag, text_dir for text blocks (Urdu
     text is right to left; the page layout stays left to right until mirroring is approved)."""

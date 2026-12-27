@@ -1209,7 +1209,6 @@
   "home.main.thinkers_engineers_farmers_teachers_drea": "ఆలోచనాపరులు, ఇంజనీర్లు, రైతులు, ఉపాధ్యాయులు, కలలు కనేవారు — Qumanity ఒక్కో గ్రామం, ఒక్కో సభ్యుడితో నిర్మించబడుతోంది.",
   "home.main.ways_to_contribute": "తోడ్పడే మార్గాలు",
   "home.main.work_goes_unrecognized_voices_go": "కష్టానికి గుర్తింపు దక్కదు, గొంతులు వినబడవు, దాని రికార్డు కూడా నిశ్శబ్దంగా మాయమవుతుంది.",
-  "home.page.2026_rohit_mudgal": "© 2026 Rohit Mudgal",
   "home.page.a_working_prototype_the_full": "పనిచేసే నమూనా — పూర్తి రూపకల్పన 'పరిచయం' విభాగంలో వివరించబడింది.",
   "home.page.about_qumanity": "Qumanity పరిచయం",
   "home.page.about_the_founder": "వ్యవస్థాపకుడి గురించి",
@@ -1258,7 +1257,7 @@
   "legal.page.qumanity": "Qumanity",
   "legal.page.qumanity_does_not_currently_check": "Qumanity ప్రస్తుతం నమోదు సమయంలో ఎవరి వయస్సునూ తనిఖీ చేయదు. ఈ రోజు కనీస వయస్సు ఏదీ తప్పనిసరి కాదు.",
   "legal.page.qumanity_is_a_free_working": "Qumanity ఉచితమైన, పనిచేసే నమూనా — పూర్తయిన ఉత్పత్తి కాదు. దీన్ని వ్యవస్థాపకుడు నడుపుతున్నారు; వాటాదారులు లేరు, లాభం కోసం ఏ డేటా అమ్మబడదు. 'పరిచయం' పేజీలోని",
-  "legal.page.qumanity_is_stewarded_by_its": "Qumanity ని దాని వ్యవస్థాపకుడు Rohit Mudgal నడుపుతున్నారు. మీ డేటా గురించి ప్రశ్నలు ఎప్పుడైనా <strong>founder@qumanity.in</strong> కి పంపవచ్చు.",
+  "legal.page.qumanity_is_stewarded_by_its": "Qumanity ని దాని వ్యవస్థాపకుడు RM నడుపుతున్నారు. మీ డేటా గురించి ప్రశ్నలు ఎప్పుడైనా <strong>founder@qumanity.in</strong> కి పంపవచ్చు.",
   "legal.page.qumanity_s_own_administrator_can": "మీకు సహాయం చేయడానికి, దుర్వినియోగాన్ని పరిశోధించడానికి లేదా చట్టపరమైన అభ్యర్థనకు జవాబివ్వడానికి అవసరమైనప్పుడు Qumanity సొంత నిర్వాహకుడు పూర్తి ఖాతా రికార్డులు చూడవచ్చు. ప్రతిసారీ అది నమోదు చేయబడుతుంది.",
   "legal.page.qumanity_stewarded_by_its_founder": "Qumanity — వ్యవస్థాపకుడి నిర్వహణలో. పనిచేసే నమూనా.",
   "legal.page.section_for_what_is_actually": "విభాగం చూడండి — ఇప్పుడు నిజంగా ఏమి నిర్మించబడి పనిచేస్తోందో తెలుసుకోవడానికి.",
@@ -4561,5 +4560,7 @@
   "dash.birth.confirm_free_fix": "This is your one free correction of birth time. After it, every change of your birth time or date needs approval, with proof. Save this time?",
   "dash.birth.rule_add_free": "Your birth time is not added yet, so your chart has no Lagna (rising sign). Add it now, no approval needed. After adding it you can still correct it yourself once.",
   "home.main.new_account_registration": "New Account Registration →",
-  "home.signin.hold_pin": "Hold to show PIN"
+  "home.signin.hold_pin": "Hold to show PIN",
+  "home.foot.legal_help": "Legal & help",
+  "home.foot.copyright": "© 2026 RM"
 }
