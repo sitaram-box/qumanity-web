@@ -538,15 +538,16 @@ body.qm-vedic .qm-header .qm-header-actions-bottom { background: var(--v-paper);
 body.qm-vedic .qm-header .qm-dash-brand-id { border-left-color: var(--qm-v2-hi-fg, #7B1E1E); }
 body.qm-vedic .qm-header .qm-dash-brand-name { color: var(--qm-v2-hi-fg, #7B1E1E); font-weight: 700; }
 body.qm-vedic .qm-header .qm-dash-brand-pid, body.qm-vedic .qm-header .qm-dash-brand-pid * { color: var(--v-ink); }
+/* Owner 27 Dec 2026 21:12 IST: the top-right icons are deep ocean blue, like the logo. */
 body.qm-vedic .qm-header .dq-dot.dq-dot-icon,
-body.qm-vedic .qm-header .dq-lab > .dq-dot { border-color: var(--qm-v2-hi-fg, #7B1E1E); color: var(--qm-v2-hi-fg, #7B1E1E); background: var(--v-white); }
-body.qm-vedic .qm-header .dq-dot-icon svg { stroke: var(--qm-v2-hi-fg, #7B1E1E); }
+body.qm-vedic .qm-header .dq-lab > .dq-dot { border-color: var(--qm-ocean, #0C2D52); color: var(--qm-ocean, #0C2D52); background: var(--v-white); }
+body.qm-vedic .qm-header .dq-dot-icon svg { stroke: var(--qm-ocean, #0C2D52); }
 body.qm-vedic .qm-header .dq-lab > small,
-body.qm-vedic .qm-header .dq-dot-lang .qm-lang-under { color: var(--qm-v2-hi-fg, #7B1E1E); font-weight: 600; }
-/* Pressed or open on yellow: the circle fills red with a white symbol. */
+body.qm-vedic .qm-header .dq-dot-lang .qm-lang-under { color: var(--qm-ocean, #0C2D52); font-weight: 600; }
+/* Pressed or open: the circle fills ocean blue with a white symbol. */
 body.qm-vedic .qm-header .dq-dot-icon:hover,
 body.qm-vedic .qm-header .dq-dot-icon[aria-expanded="true"],
-body.qm-vedic .qm-header a.dq-lab:hover > .dq-dot { background: var(--qm-v2-hi-fg, #7B1E1E); color: #FFFFFF; }
+body.qm-vedic .qm-header a.dq-lab:hover > .dq-dot { background: var(--qm-ocean, #0C2D52); color: #FFFFFF; }
 body.qm-vedic .qm-header .dq-dot-icon:hover svg, body.qm-vedic .qm-header .dq-dot-icon[aria-expanded="true"] svg { stroke: #FFFFFF; }
 
 /* Owner 26 Dec 07:39 IST: the bottom bar stays as it is; the open timeline (Global, Public,

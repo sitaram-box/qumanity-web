@@ -31,14 +31,19 @@ BRAND_NAME = "Qumanity"
 SITE_URL = "https://qumanity.in"
 
 # Colours. Red is the site's AA red (7:1 on paper, 6.7:1 on the haldi-gold header); ink is black.
-BRAND_RED = "#A52019"
+BRAND_RED = "#A52019"      # no longer a logo colour (owner 27 Dec: ocean on paper, white on ocean); kept for the name beside it
+# Owner 27 Dec 2026 21:12 IST: the logo's chakra, feather and "umanity" are deep ocean blue everywhere
+# the logo appears (web headers, app, Q-Card, emails, PDFs); the homepage keeps the red icon.
+BRAND_OCEAN = "#0C2D52"    # the site's ocean (static/css/ocean_accents.css --qm-ocean), 13.9:1 on paper
+BRAND_WORD_COLOUR = BRAND_OCEAN
 BRAND_INK = "#111111"
 BRAND_PAPER = "#FBFAF6"
 
 # The Q icon is NOT drawn here (its artwork is handled separately). Swap the file in one place.
-BRAND_ICON = "images/q-v4/q-mark-color.svg"
+BRAND_ICON = "images/q-v4/q-mark-ocean.svg"
+BRAND_ICON_HOME = "images/q-v4/q-mark-white.svg"  # owner 27 Dec 21:17 IST: on deep ocean blue the chakra and feather are white
 BRAND_ICON_THEME_OFF = "images/logo-qumanity-icon.svg"  # QM_VEDIC_THEME=0 rollback only
-BRAND_ICON_PNG = "images/q-v4/q-mark-color-128.png"  # mail apps do not show SVG
+BRAND_ICON_PNG = "images/q-v4/q-mark-ocean-128.png"  # mail apps do not show SVG
 
 # Bold Devanagari subset (Noto Sans Devanagari 700, only the mantra's letters), for web and PDF.
 MANTRA_FONT_FILE = "fonts/QumanityMantra-Bold.ttf"
@@ -64,7 +69,7 @@ def mantra_html() -> str:
 def email_signature_html() -> str:
     """The email footer: table layout and inline styles only, because mail apps drop <style>
     blocks and SVG. Owner 26 Dec 10:26 IST: the mantra is NOT under the logo; it is the email's
-    closing line, then the logo (the icon, a PNG on qumanity.in, and red "umanity") below it.
+    closing line, then the logo (the icon, a PNG on qumanity.in, and ocean-blue "umanity") below it.
     When a mail app blocks images the alt text "Q" keeps the logo reading "Q umanity"."""
     icon = f"{SITE_URL}/static/{BRAND_ICON_PNG}"
     return (
@@ -77,7 +82,7 @@ def email_signature_html() -> str:
         f'<td style="vertical-align:middle"><img src="{icon}" width="56" height="55" alt="Q" '
         'style="display:block;border:0;width:56px;height:55px"></td>'
         f'<td style="vertical-align:middle;padding-left:4px;font:700 22px/1 Georgia,\'Times New Roman\',serif;'
-        f'color:{BRAND_RED}" translate="no" data-no-translate="true">{BRAND_WORDMARK}</td>'
+        f'color:{BRAND_WORD_COLOUR}" translate="no" data-no-translate="true">{BRAND_WORDMARK}</td>'
         '</tr></table></td></tr></table>'
     )
 
@@ -90,8 +95,10 @@ def jinja_globals() -> dict:
         "wordmark": BRAND_WORDMARK,
         "name": BRAND_NAME,
         "icon": BRAND_ICON,
+        "icon_home": BRAND_ICON_HOME,
         "icon_theme_off": BRAND_ICON_THEME_OFF,
         "red": BRAND_RED,
+        "ocean": BRAND_OCEAN,
         "ink": BRAND_INK,
     }
 
@@ -136,13 +143,13 @@ def draw_pdf_mantra(c, cx: float, y: float, size: float, width: float | None = N
 
 
 def draw_pdf_wordmark(c, x: float, cy: float, icon_h: float, font: str = "Helvetica-Bold") -> float:
-    """Red "umanity" starting at x, vertically centred on cy, sized against an icon of height
+    """Ocean-blue "umanity" starting at x, vertically centred on cy, sized against an icon of height
     icon_h (0.40 of it, as on the website; owner 26 Dec 10:35: bold, clearly bigger Q). Returns its width."""
     from reportlab.lib.colors import HexColor
     from reportlab.pdfbase import pdfmetrics
     size = icon_h * 0.40
     c.saveState()
-    c.setFillColor(HexColor(BRAND_RED))
+    c.setFillColor(HexColor(BRAND_WORD_COLOUR))
     c.setFont(font, size)
     # Helvetica: x-height 0.52 of the size. Centre the x-height band on cy.
     c.drawString(x, cy - size * 0.26, BRAND_WORDMARK)
@@ -152,7 +159,7 @@ def draw_pdf_wordmark(c, x: float, cy: float, icon_h: float, font: str = "Helvet
 
 def draw_pdf_lockup(c, x: float, y: float, icon_h: float, icon_path: str | None = None) -> tuple[float, float]:
     """The logo with its bottom-left at (x, y): the icon image (icon_path, default the brand PNG)
-    and red "umanity" beside it. No mantra under it (owner 26 Dec 10:26 IST): a PDF prints the
+    and ocean-blue "umanity" beside it. No mantra under it (owner 26 Dec 10:26 IST): a PDF prints the
     mantra as its closing line with draw_pdf_mantra. Returns (width, height)."""
     icon_path = icon_path or str(Path(__file__).resolve().parent / "static" / BRAND_ICON_PNG)
     icon_w = icon_h * 132 / 130

@@ -48,7 +48,7 @@ html = resp.get_data(as_text=True)
 print("Page shell")
 check("/ answers 200", resp.status_code == 200)
 check("body is the homepage in the Vedic theme", re.search(r'<body class="hm qm-vedic"', html))
-check("home.css and the Q v4 favicon are loaded", "css/home.css" in html and "q-v4/q-favicon.svg" in html)
+check("home.css and the Q v4 favicon are loaded", "css/home.css" in html and "q-v4/q-favicon-ocean.svg" in html)
 check("no Leaflet, cosmic sheet, globe scripts or support bubble",
       all(s not in html.lower() for s in ("leaflet", "cosmic.css", "cosmic.js", "earth-globe.js", 'id="qs-fab"', "register.css")))
 check("no HTML comments shipped (template notes are Jinja comments)", "<!--" not in html)
@@ -58,7 +58,7 @@ check("short screens may scroll instead of clipping", "@media (max-height: 600px
 check("the Earth background file exists", os.path.exists(os.path.join(ROOT, "static", "images", "vedic", "earth-subcontinent.svg")))
 
 print("Header")
-check("top-left lockup with the Q v4 mark", 'class="hm-lockup"' in html and "q-v4/q-mark-color.svg" in html)
+check("top-left lockup with the Q v4 mark", 'class="hm-lockup"' in html and "q-v4/q-mark-white.svg" in html)
 icons = html[html.index('class="hm-icons"'):html.index("</nav>", html.index('class="hm-icons"'))]
 check("language picker is the first icon", "qm-lang" in icons and icons.index("qm-lang") < icons.index('href="/about"'))
 check("About, Statistics, Contact in that order",

@@ -95,7 +95,7 @@ for name in ("explore.html", "office.html"):
     check(f"{name}: reuses the Dashboard sheet and shows the brand lockup in the header",
           "css/vedic_dashboard.css" in PAGES[name] and "brand_lockup(" in PAGES[name])
 check("the brand lockup swaps the Q icon only when the switch is on",
-      "brand.icon if theme.enabled() else brand.icon_theme_off" in read("templates", "partials", "_brand_lockup.html"))
+      "(brand.icon_home if tone == 'home' else brand.icon) if theme.enabled() else brand.icon_theme_off" in read("templates", "partials", "_brand_lockup.html"))
 themed = {n for n, page in PAGES.items() if "vedic_body_class" in page}
 NEW_THEMED = {"my_data.html", "guardians.html", "home.html", "about.html"}  # Your data and safety (P0-2/P0-3) and Guardians and Qoins (under-18), 24 Dec 2026, were built in the theme from the start; Home: UI/UX Phase 1
 check("only the Phase 2 and 3 pages, new themed pages and the preview are black-and-white so far",
@@ -138,11 +138,15 @@ for path in sorted(glob.glob(os.path.join(ROOT, "static", "images", "vedic", "*.
         allowed = {"#a9d3f0", "#7fb6e0", "#3f7cb2", "#1d4f82", "#b7d7ee", "#8fbce0", "#d8c29c", "#bfa57c", "#faeab4", "#e9cf78"}
     if os.path.basename(path).startswith("ocean-waves-"):  # homepage only (owner 27 Dec): wave bands use rgba() blues, no hex
         allowed = set()
-    if os.path.basename(path) in ("q-mark-color.svg", "q-favicon.svg"):  # owner 26 Dec 2026: red chakra + feather, yellow ring
+    if os.path.basename(path) in ("q-mark-color.svg", "q-favicon.svg"):  # owner 26 Dec 2026: red chakra + feather, yellow ring (homepage)
         allowed = allowed | {"#a52019", "#f2b705"}
+    if os.path.basename(path) == "q-mark-white.svg":  # owner 27 Dec 2026: white chakra + feather on deep ocean blue
+        allowed = allowed | {"#f2b705"}
+    if os.path.basename(path) in ("q-mark-ocean.svg", "q-favicon-ocean.svg"):  # owner 27 Dec 2026: ocean-blue chakra + feather, gold ring
+        allowed = allowed | {"#0c2d52", "#f2b705"}
     check(f"{os.path.basename(path)}: only black, white or ink" + (" (or its paper greys)" if len(allowed) == 4 else (" (and the Q icon's red and yellow)" if len(allowed) == 7 else "")),
           colours <= allowed and all(v.replace(" ", "") in ("0%,0%,0%", "100%,100%,100%") for v in rgb))
-for name in ("favicon-32.png", "apple-touch-icon-180.png"):
+for name in ("favicon-32.png", "apple-touch-icon-180.png", "favicon-ocean-32.png", "apple-touch-icon-ocean-180.png", "q-mark-ocean-128.png"):
     check(f"q-v4/{name} exists", os.path.exists(os.path.join(ROOT, "static", "images", "q-v4", name)))
 
 print("Fonts")
@@ -173,23 +177,23 @@ import app as appmod  # noqa: E402
 client = appmod.app.test_client()
 home = client.get("/").get_data(as_text=True)
 check("Home is black-and-white with the Q v4 favicon and no cosmic sheet",
-      "q-v4/q-favicon.svg" in home and "css/vedic.css" in home and "qm-vedic" in home
+      "q-v4/q-favicon-ocean.svg" in home and "css/vedic.css" in home and "qm-vedic" in home
       and "logo-qumanity-icon.svg" not in home and "cosmic.css" not in home and "leaflet" not in home.lower())
 about = client.get("/about").get_data(as_text=True)
 fut = client.get("/future").get_data(as_text=True)
 check("Future renders the Orbital favicon and no theme", "logo-qumanity-icon.svg" in fut and "q-v4/" not in fut and "vedic.css" not in fut)
 check("About is black-and-white with the Q v4 favicon and no cosmic sheet (UI/UX Phase 1 Step 4)",
-      "q-v4/q-favicon.svg" in about and "css/vedic.css" in about and "qm-vedic" in about
+      "q-v4/q-favicon-ocean.svg" in about and "css/vedic.css" in about and "qm-vedic" in about
       and "logo-qumanity-icon.svg" not in about and "cosmic.css" not in about)
 forgot = client.get("/forgot-pin").get_data(as_text=True)
-check("Forgot PIN renders the new favicon and header Q", "q-v4/q-favicon.svg" in forgot and "q-v4/q-mark-color.svg" in forgot)
+check("Forgot PIN renders the new favicon and header Q", "q-v4/q-favicon-ocean.svg" in forgot and "q-v4/q-mark-ocean.svg" in forgot)
 check("Forgot PIN is black-and-white (Phase 2)", "css/vedic.css" in forgot and "css/vedic_register.css" in forgot and 'class="qm-vedic"' in forgot)
 recover = client.get("/recover-id").get_data(as_text=True)
 check("Recover ID is black-and-white (Phase 2)", "css/vedic_register.css" in recover and 'class="qm-vedic"' in recover)
 reg = client.get("/register").get_data(as_text=True)
 check("Register is black-and-white with the Q v4 lockup",
       "css/vedic_register.css" in reg and "qm-cosmic-register qm-vedic" in reg
-      and "q-v4/q-mark-color.svg" in reg and "logo-qumanity-lockup-dark.svg" not in reg)
+      and "q-v4/q-mark-ocean.svg" in reg and "logo-qumanity-lockup-dark.svg" not in reg)
 elements = client.get("/elements").get_data(as_text=True)
 check("Elements is black-and-white", "css/vedic_tools.css" in elements and 'class="qm-vedic"' in elements)
 card = client.get("/card/000000000000").get_data(as_text=True)
@@ -198,7 +202,7 @@ os.environ["QM_VEDIC_THEME"] = "0"
 reg_off = client.get("/register").get_data(as_text=True)
 check("with the switch off Register is as before",
       "css/vedic" not in reg_off and "qm-vedic" not in reg_off and "logo-qumanity-icon.svg" in reg_off
-      and "q-v4/q-mark-color.svg" not in reg_off and "qm-brand-word" in reg_off)
+      and "q-v4/q-mark-ocean.svg" not in reg_off and "q-v4/q-mark-color.svg" not in reg_off and "qm-brand-word" in reg_off)
 os.environ.pop("QM_VEDIC_THEME")
 
 # A real member for the Dashboard (registration checks the village exists).
@@ -220,7 +224,7 @@ member.post("/login", json={"private_id": _reg.get_json()["private_code"], "pin"
 dash = member.get("/dashboard", follow_redirects=True).get_data(as_text=True)
 check("Dashboard is black-and-white with the Q v4 lockup",
       "css/vedic_dashboard.css" in dash and "qm-cosmic-dashboard qm-vedic" in dash
-      and "qm-brand" in dash and "q-v4/q-mark-color.svg" in dash and "logo-qumanity-lockup-dark.svg" not in dash)
+      and "qm-brand" in dash and "q-v4/q-mark-ocean.svg" in dash and "q-v4/q-mark-color.svg" not in dash and "logo-qumanity-lockup-dark.svg" not in dash)
 os.environ["QM_VEDIC_THEME"] = "0"
 dash_off = member.get("/dashboard", follow_redirects=True).get_data(as_text=True)
 check("with the switch off the Dashboard is as before",

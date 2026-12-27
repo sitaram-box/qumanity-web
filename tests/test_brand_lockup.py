@@ -171,7 +171,9 @@ for _f in ("brand_core.py", "email_core.py", "q_card_core.py", "q_card_blank.py"
     _code = "\n".join(l for l in _src.splitlines() if not l.lstrip().startswith(("#", "/*", "*", "{#")))
     check(f"{_f}: no 'umanity.in' logo text", not _logo_in.search(_code))
 check("email signature logo has no 'umanity.in' (the qumanity.in icon URL is an address)", not _logo_in.search(brand_core.email_signature_html()))
-check("CSS: umanity is red and on one row", "--qm-brand-red: #A52019" in css and "flex-wrap: nowrap" in css)
+check("CSS: owner 27 Dec: umanity is deep ocean blue and on one row", "--qm-brand-ocean: #0C2D52" in css and "color: var(--qm-brand-ocean)" in css and "flex-wrap: nowrap" in css)
+check("CSS: owner 27 Dec: on deep ocean blue (homepage) the word is white", ".qm-brand--home .qm-brand-word { color: var(--qm-brand-white) !important; }" in css)
+check("brand_core: the logo is ocean blue, the homepage keeps the red Q", brand_core.BRAND_WORD_COLOUR == "#0C2D52" and brand_core.BRAND_ICON.endswith("q-mark-ocean.svg") and brand_core.BRAND_ICON_HOME.endswith("q-mark-white.svg") and brand_core.BRAND_ICON_PNG.endswith("q-mark-ocean-128.png"))
 _macro = open(os.path.join(ROOT, "templates", "partials", "_brand_lockup.html"), encoding="utf-8").read()
 _lockup_body = _macro[_macro.index("macro brand_lockup"):]
 check("owner 26 Dec 10:26: the brand_lockup macro has no mantra row", "brand_mantra()" not in _lockup_body)
@@ -186,8 +188,8 @@ check("CSS: owner 27 Dec logo spacing (word at the ring, level with the eyes)", 
 import email_core  # noqa: E402
 
 sig = brand_core.email_signature_html()
-check("email signature: red umanity (no .in) and the mantra, non-translatable",
-      ">umanity<" in sig and brand_core.BRAND_RED in sig and all(w in sig for w in MANTRA.split()) and 'translate="no"' in sig)
+check("email signature: ocean-blue umanity (no .in) and the mantra, non-translatable",
+      ">umanity<" in sig and brand_core.BRAND_WORD_COLOUR in sig and brand_core.BRAND_RED not in sig and all(w in sig for w in MANTRA.split()) and 'translate="no"' in sig)
 check("email signature is added once", email_core.with_signature(email_core.with_signature("<p>x</p>")).count(MANTRA) == 1)
 
 

@@ -265,6 +265,10 @@ body.qm-vedic .qs-fab svg { stroke: var(--v-paper); }
 body.qm-vedic .dq-dot { background: var(--v-paper); border: 1px solid var(--v-ink); color: var(--v-ink); border-radius: 50%; }
 body.qm-vedic .dq-dot:hover,
 body.qm-vedic .dq-dot[aria-expanded="true"] { background: var(--v-ink); color: var(--v-paper); }
+/* Owner 27 Dec 2026 21:12 IST: the top-right header icons are deep ocean blue, like the logo. */
+body.qm-vedic .qm-header .dq-dot { border-color: var(--qm-ocean, #0C2D52); color: var(--qm-ocean, #0C2D52); }
+body.qm-vedic .qm-header .dq-dot:hover,
+body.qm-vedic .qm-header .dq-dot[aria-expanded="true"] { background: var(--qm-ocean, #0C2D52); border-color: var(--qm-ocean, #0C2D52); color: #FFFFFF; }
 
 /* Tabs: an inked tab for the active one. */
 body.qm-vedic .qm-panel-tab { background: var(--v-paper); color: var(--v-grey-dark); border: 1px solid var(--v-grey-mid); }

@@ -609,6 +609,10 @@ body.hm { --h-red: #A52019; }
 .hm-icon-btn svg { stroke-width: 2; }
 .qm-lang-icon { font-weight: 700; }
 .hm-icon:hover .hm-icon-btn, .hm-icon-btn[aria-expanded="true"], .hm-icon[aria-expanded="true"] .hm-icon-btn { background: var(--h-red); color: var(--h-white); border-color: var(--h-red); }
+/* Owner 27 Dec 2026 21:12 IST: the top-right icons are deep ocean blue like the logo; pressed or open,
+   the circle fills ocean blue with a white symbol and a white edge (it sits on the dark sea). */
+.hm-icon-btn, .hm-icons .qm-lang-pop .hm-icon-btn { color: #0C2D52; }
+.hm-icon:hover .hm-icon-btn, .hm-icon-btn[aria-expanded="true"], .hm-icon[aria-expanded="true"] .hm-icon-btn { background: #0C2D52; color: #FFFFFF; border-color: #FFFFFF; }
 /* The clock: white face, thick ink ring with a fine inner line, red ticks, numbers and hands,
    a red hub with a white centre, a soft shadow under the face. */
 .hm-dial { filter: drop-shadow(0 2px 3px rgba(17, 17, 17, 0.18)); }
@@ -642,10 +646,13 @@ body.hm { --h-red: #A52019; }
 /* The sign-in "magic": the PIN turns green, then a gold circle grows out of the Q icon's face, the
    Q spins once in it and the Dashboard opens. With reduced motion: green PIN, a short pause, go. */
 .hm-magic { position: fixed; inset: 0; z-index: 200; pointer-events: none; display: grid; place-items: center; }
-.hm-magic-disc { position: fixed; width: 40px; height: 40px; margin: -20px 0 0 -20px; border-radius: 50%; background: var(--h-hl);
+/* Owner 27 Dec 21:17 IST: the screen between sign-in and the Dashboard is deep ocean blue, the Q on it has a white chakra and feather. */
+.hm-magic-disc { position: fixed; width: 40px; height: 40px; margin: -20px 0 0 -20px; border-radius: 50%; background: #0C2D52;
   transform: scale(0); animation: hm-magic-grow 0.75s cubic-bezier(.6, .05, .3, 1) 0.25s forwards; }
 .hm-magic-q { position: fixed; width: min(220px, 40vw); margin-left: calc(min(220px, 40vw) / -2); transform-origin: 50% 50%; translate: 0 -50%; opacity: 0; animation: hm-magic-q 0.7s ease 0.55s forwards; }
 .hm-magic-q .qe { display: block; width: 100%; height: auto; }
+.hm-magic-q .qe [fill="#A52019"] { fill: #FFFFFF; }
+.hm-magic-q .qe [stroke="#A52019"] { stroke: #FFFFFF; }
 @keyframes hm-magic-grow { to { transform: scale(var(--hm-magic-scale, 80)); } }
 @keyframes hm-magic-q { 0% { opacity: 0; transform: scale(0.6) rotate(-90deg); } 100% { opacity: 1; transform: scale(1) rotate(0deg); } }
 @media (prefers-reduced-motion: reduce) {
@@ -782,7 +789,10 @@ body.hm .hm-slots i.is-filled, body.hm .hm-field.is-focus .hm-slots i.is-next { 
 body.hm .hm-boxes i { background: rgba(255, 255, 255, 0.06); border-color: rgba(255, 255, 255, 0.85); color: var(--oc-yellow); }
 body.hm .hm-boxes i.is-filled, body.hm .hm-field.is-focus .hm-boxes i.is-next { border-color: var(--oc-yellow); outline-color: var(--oc-yellow); }
 body.hm #hm-time-digital { color: var(--oc-yellow) !important; text-shadow: 0 0 8px rgba(255, 213, 74, 0.45); }
-body.hm .qm-brand-word { color: var(--oc-yellow) !important; text-shadow: 0 0 8px rgba(255, 213, 74, 0.45); }
+/* Owner 27 Dec 21:17 IST: on deep ocean blue the logo is white: the word, and the chakra and feather of both Qs. */
+body.hm .qm-brand-word { color: #FFFFFF !important; text-shadow: 0 0 6px rgba(255, 255, 255, 0.45), 0 0 14px rgba(170, 215, 255, 0.25); }
+body.hm .hm-q .qe [fill="#A52019"] { fill: #FFFFFF; }
+body.hm .hm-q .qe [stroke="#A52019"] { stroke: #FFFFFF; }
 
 /* Shining yellow: "Quantum + Humanity" and the mantra */
 body.hm .hm-tagline, body.hm .hm-foot .qm-foot-mantra, body.hm .hm-foot .qm-foot-mantra span {

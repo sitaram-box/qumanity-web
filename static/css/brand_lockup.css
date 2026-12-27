@@ -1,5 +1,6 @@
 /* BrandLockup (owner brief 2026-12-26): templates/partials/_brand_lockup.html, brand_core.py.
-   Row 1: big Q icon + red "umanity" (smaller, no ".in"; owner 26 Dec 09:37), one row on every size.
+   Row 1: big Q icon + "umanity" (smaller, no ".in"; owner 26 Dec 09:37), one row on every size. Owner 27 Dec:
+   deep ocean blue on paper, white on deep ocean blue (homepage).
    Row 2: the mantra, black, bold Devanagari, its 4 words spread across the full width of row 1. Never translated.
    Loaded on every page through partials/_q_favicon.html. Not scoped to body.qm-vedic, so the
    lockup is the same with the Vedic theme on or off. The Q icon artwork is not styled here. */
@@ -13,7 +14,8 @@
 }
 
 :root {
-  --qm-brand-red: #A52019;
+  --qm-brand-white: #FFFFFF;    /* the logo on deep ocean blue (homepage) */
+  --qm-brand-ocean: #0C2D52;    /* owner 27 Dec 21:12 IST: the logo word everywhere else */
   --qm-brand-ink: #111111;
   --qm-brand-paper: #FBFAF6;
 }
@@ -30,7 +32,7 @@
   flex: 0 0 auto;
   min-width: max-content;                   /* never squeezed onto two rows */
 }
-a.qm-brand:focus-visible { outline: 2px solid var(--qm-brand-red); outline-offset: 4px; border-radius: 2px; }
+a.qm-brand:focus-visible { outline: 2px solid var(--qm-brand-ocean); outline-offset: 4px; border-radius: 2px; }
 
 .qm-brand-row {
   display: flex;
@@ -54,7 +56,7 @@ a.qm-brand:focus-visible { outline: 2px solid var(--qm-brand-red); outline-offse
   font-size: calc(var(--qm-brand-h) * 0.40);  /* owner 26 Dec 10:35: the Q bold and clearly bigger than the word */
   line-height: 1;
   letter-spacing: -0.01em;
-  color: var(--qm-brand-red) !important;
+  color: var(--qm-brand-ocean) !important;
   white-space: nowrap;
   /* Owner 27 Dec 2026 (agreed with the app): the feather tail's width left a gap; the word starts
      at the ring and sits level with the Q's eyes. Scales with the logo height everywhere. */
@@ -62,6 +64,8 @@ a.qm-brand:focus-visible { outline: 2px solid var(--qm-brand-red); outline-offse
   position: relative;
   top: calc(var(--qm-brand-h) * -0.065);
 }
+/* Owner 27 Dec 21:17 IST: on deep ocean blue the logo is white (homepage). */
+.qm-brand--home .qm-brand-word { color: var(--qm-brand-white) !important; }
 .qm-brand-mantra {
   font-family: "Qumanity Mantra", "Noto Sans Devanagari", "Nirmala UI", "Kohinoor Devanagari", Mangal, sans-serif !important;
   font-weight: 700 !important;
@@ -112,7 +116,7 @@ a.qm-brand:focus-visible { outline: 2px solid var(--qm-brand-red); outline-offse
 }
 
 @media print {
-  .qm-brand-word { color: var(--qm-brand-red) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .qm-brand-word { color: var(--qm-brand-ocean) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .qm-brand-mantra { color: #000 !important; }
 }
 
@@ -123,7 +127,7 @@ a.qm-brand:focus-visible { outline: 2px solid var(--qm-brand-red); outline-offse
   overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
 }
 
-/* Dashboard header (white like the homepage, owner 26 Dec 09:37): "umanity" stays brand red
+/* Dashboard header (white like the homepage, owner 26 Dec 09:37): "umanity" stays ocean blue
    whatever the highlight colour is, and it never hides on narrow phones. */
 .qm-dash-lockup { --qm-brand-h: 64px; }
 @media (max-width: 640px) { .qm-dash-lockup { --qm-brand-h: 54px; } }

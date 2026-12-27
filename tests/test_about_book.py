@@ -76,7 +76,7 @@ check("About icon is current", re.search(r'class="ab-icon is-current" href="/abo
 check("Statistics goes to /#stats", 'href="/#stats"' in html)
 check("Contact goes to /#contact", 'href="/#contact"' in html)
 check("language picker present", "qm-lang" in html)
-check("no cosmic sheet, Q v4 favicon", "cosmic.css" not in html and "q-v4/q-favicon.svg" in html)
+check("no cosmic sheet, Q v4 favicon", "cosmic.css" not in html and "q-v4/q-favicon-ocean.svg" in html)
 
 print("new blocks")
 check("five tattvas", all(f"ab-t-{t}" in html for t in ("prithvi", "jala", "agni", "vayu", "akasha")))

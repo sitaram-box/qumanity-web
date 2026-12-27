@@ -358,7 +358,7 @@
   pinField.addEventListener("keydown", function (e) { if (e.key && e.key.length === 1 || e.key === "Backspace") clearBadPin(); });
 
   // Owner 2026-12-26: on success the PIN turns green and a short "magic" opens the Dashboard: a
-  // haldi-gold circle grows out of the Q icon's face and the Q turns once inside it. With reduced
+  // deep ocean blue circle (owner 27 Dec) grows out of the Q icon's face and the Q turns once inside it. With reduced
   // motion it is only the green PIN and a short pause.
   function signInMagic(next) {
     form.classList.add("pin-ok");
