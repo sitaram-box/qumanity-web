@@ -4566,5 +4566,9 @@
   "chat.qmail.title": "Q-Mail",
   "errors.not_found.back": "মোক উভতাই লৈ যাওক",
   "errors.not_found.body": "এই পৃষ্ঠাটো নাই, বা আন ঠাইলৈ গুচি গৈছে।",
-  "errors.not_found.title": "পৃষ্ঠা পোৱা নগ'ল"
+  "errors.not_found.title": "পৃষ্ঠা পোৱা নগ'ল",
+  "dash.dock.sub_global": "সকলো প্ৰাণী",
+  "dash.dock.sub_personal": "পৰিয়াল আৰু বন্ধু",
+  "dash.dock.sub_private": "কেৱল আপুনি",
+  "dash.dock.sub_public": "গাঁৱৰ পৰা পৃথিৱীলৈ"
 }

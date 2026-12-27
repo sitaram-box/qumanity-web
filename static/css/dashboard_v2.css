@@ -551,9 +551,95 @@ body.qm-vedic .qm-header .dq-dot-icon[aria-expanded="true"],
 body.qm-vedic .qm-header a.dq-lab:hover > .dq-dot { background: var(--qm-ocean, #0C2D52); color: #FFFFFF; }
 body.qm-vedic .qm-header .dq-dot-icon:hover svg, body.qm-vedic .qm-header .dq-dot-icon[aria-expanded="true"] svg { stroke: #FFFFFF; }
 
-/* Owner 26 Dec 07:39 IST: the bottom bar stays as it is; the open timeline (Global, Public,
-   Personal or Private) is a yellow block with a red symbol and name, and it moves with the tap. */
-body.qm-vedic .qm-bottom-nav-btn.is-active { background: var(--qm-v2-yellow, #F2B705); color: var(--qm-v2-hi-fg, #7B1E1E); }
-body.qm-vedic .qm-bottom-nav-btn.is-active small { font-weight: 700; color: var(--qm-v2-hi-fg, #7B1E1E); }
-body.qm-vedic .qm-bottom-nav-btn.is-active .qm-nav-ico svg { stroke: var(--qm-v2-hi-fg, #7B1E1E); stroke-width: 2; }
-body.qm-vedic .qm-bottom-nav-btn.is-active::before { background: var(--qm-v2-hi-fg, #7B1E1E); }
+/* ---------- The timeline dock (owner 27 Dec 2026, UI/UX Phase 2): the main host of Qumanity ----------
+   A deep-ocean bar with four separate tiles (Global, Public, Personal, Private) joined by a gold
+   thread. The open tile rises in paper white with a gold edge and a red bindu. Selectors start with
+   "html body.qm-vedic nav.qm-dock" so they outrank ocean_accents.css's site-wide open-tab rules. */
+body.qm-vedic { --qm-dock-h: 88px; }
+html body.qm-vedic:has(nav.qm-dock) { padding-bottom: calc(var(--qm-dock-h) + 14px + env(safe-area-inset-bottom, 0px)); }
+html body.qm-vedic nav.qm-dock {
+  display: flex; justify-content: center; align-items: center; overflow: visible;
+  min-height: var(--qm-dock-h); padding: 0 max(16px, env(safe-area-inset-right, 0px)) env(safe-area-inset-bottom, 0px) max(16px, env(safe-area-inset-left, 0px));
+  background: linear-gradient(180deg, #0E3360 0%, #0C2D52 40%, #06203D 100%);
+  border-top: 1px solid rgba(255, 213, 74, 0.55); box-shadow: 0 -6px 20px rgba(6, 32, 61, 0.35);
+}
+html body.qm-vedic nav.qm-dock::before {   /* two faint waves along the bottom */
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='88'%3E%3Cpath d='M0 60 Q30 50 60 60 T120 60 T180 60 T240 60' fill='none' stroke='%23A0CDF0' stroke-opacity='.10' stroke-width='1.2'/%3E%3Cpath d='M0 74 Q30 66 60 74 T120 74 T180 74 T240 74' fill='none' stroke='%23A0CDF0' stroke-opacity='.07' stroke-width='1.2'/%3E%3C/svg%3E") repeat-x bottom;
+}
+html body.qm-vedic nav.qm-dock .qm-dock-row {
+  position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 18px; width: min(940px, 100%);
+}
+html body.qm-vedic nav.qm-dock .qm-dock-row::before {   /* the gold thread (sutra) */
+  content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(255, 213, 74, 0.55) 10%, rgba(255, 213, 74, 0.55) 90%, transparent);
+}
+html body.qm-vedic nav.qm-dock .qm-dock-row .qm-bottom-nav-btn {
+  position: relative; flex: none; min-width: 0; min-height: 0; height: 66px; margin: 0; padding: 0 16px;
+  display: flex; flex-direction: row; align-items: center; justify-content: flex-start; gap: 12px; text-align: left;
+  border: 1px solid rgba(160, 205, 240, 0.30) !important; border-radius: 4px;
+  background: linear-gradient(180deg, #17406B, #0F335A) !important; color: #FFFFFF !important; box-shadow: none;
+  cursor: pointer; transition: transform 0.18s ease, background 0.18s ease;
+}
+html body.qm-vedic nav.qm-dock .qm-dock-row .qm-bottom-nav-btn::before { content: none; }
+html body.qm-vedic nav.qm-dock .qm-dock-row .qm-bottom-nav-btn:hover:not(.is-active) {
+  background: linear-gradient(180deg, #1F4F82, #174270) !important; border-color: rgba(255, 213, 74, 0.6) !important; transform: translateY(-3px);
+}
+html body.qm-vedic nav.qm-dock .qm-dock-row .qm-bottom-nav-btn:focus-visible { outline: 3px solid #FFD54A; outline-offset: 3px; }
+html body.qm-vedic nav.qm-dock .qm-dock-row .qm-bottom-nav-btn .qm-nav-ico { display: block; flex: none; }
+html body.qm-vedic nav.qm-dock .qm-dock-row .qm-bottom-nav-btn .qm-nav-ico svg.qm-dock-em {
+  display: block; width: 42px; height: 42px; stroke: none !important; overflow: visible;
+}
+html body.qm-vedic nav.qm-dock .qm-dock-em .qm-dock-st { fill: none; stroke: currentColor; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+html body.qm-vedic nav.qm-dock .qm-dock-em .qm-dock-hub { fill: #0C2D52; }
+html body.qm-vedic nav.qm-dock .qm-dock-em .qm-dock-bindu { fill: currentColor; }
+html body.qm-vedic nav.qm-dock .qm-dock-em .qm-dock-glow { fill: #F2B705; fill-opacity: 0.16; opacity: 0; }
+html body.qm-vedic nav.qm-dock .qm-dock-row .qm-bottom-nav-btn .qm-dock-tx { display: block; min-width: 0; }
+html body.qm-vedic nav.qm-dock .qm-dock-row .qm-bottom-nav-btn .qm-dock-tx small {
+  display: block; font: 700 17px/1.15 var(--v-font-body) !important; letter-spacing: 0.01em; color: inherit !important; white-space: nowrap;
+}
+html body.qm-vedic nav.qm-dock .qm-dock-row .qm-bottom-nav-btn .qm-dock-tx .qm-dock-sub {
+  display: block; font: 400 14px/1.2 var(--v-font-body); color: #C9DAEA !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+/* The open tile: paper white, gold edge, lifted, with a pointer down to the thread and a red bindu. */
+html body.qm-vedic nav.qm-dock .qm-dock-row .qm-bottom-nav-btn.is-active:not(#qm-none) {   /* :not(#..) outranks ocean_accents.css, whose list carries an id */
+  background: #FBFAF6 !important; color: #0C2D52 !important; border: 1.5px solid #F2B705 !important;
+  transform: translateY(-14px); box-shadow: 0 10px 22px rgba(0, 0, 0, 0.38), 0 0 0 4px rgba(242, 183, 5, 0.18);
+}
+html body.qm-vedic nav.qm-dock .qm-dock-row .qm-bottom-nav-btn.is-active::after {
+  content: ""; position: absolute; left: 50%; top: auto; bottom: -9px; width: 14px; height: 14px; background: #FBFAF6; border-radius: 0; box-shadow: none;
+  border-right: 1.5px solid #F2B705; border-bottom: 1.5px solid #F2B705; transform: translateX(-50%) rotate(45deg);
+}
+html body.qm-vedic nav.qm-dock .qm-dock-row .qm-bottom-nav-btn.is-active:not(#qm-none) .qm-dock-tx small { color: #0C2D52 !important; }
+html body.qm-vedic nav.qm-dock .qm-dock-row .qm-bottom-nav-btn.is-active:not(#qm-none) .qm-dock-tx .qm-dock-sub { color: #3D5A78 !important; }
+html body.qm-vedic nav.qm-dock .qm-dock-row .qm-bottom-nav-btn.is-active:not(#qm-none) .qm-dock-em .qm-dock-st { stroke: #0C2D52 !important; }
+html body.qm-vedic nav.qm-dock .qm-dock-row .qm-bottom-nav-btn.is-active .qm-dock-em .qm-dock-bindu { fill: #A52019; }
+html body.qm-vedic nav.qm-dock .qm-dock-row .qm-bottom-nav-btn.is-active .qm-dock-em .qm-dock-hub { fill: #FBFAF6; }
+html body.qm-vedic nav.qm-dock .qm-dock-row .qm-bottom-nav-btn.is-active .qm-dock-em .qm-dock-glow { opacity: 1; }
+/* "Getting started" not finished: a small gold dot in the tile's top-right corner (the ::after is the open tile's pointer). */
+html body.qm-vedic nav.qm-dock .qm-dock-row .qm-bottom-nav-btn.gs-has-dot:not(.is-active)::after { content: none; }
+html body.qm-vedic nav.qm-dock .qm-dock-row .qm-bottom-nav-btn.gs-has-dot::before {
+  content: ""; position: absolute; top: 6px; right: 7px; left: auto; width: 9px; height: 9px; border-radius: 50%;
+  background: #F2B705; box-shadow: 0 0 0 2px #0C2D52;
+}
+/* Upright tablets: emblem above the name, no second line. */
+@media (min-width: 601px) and (max-width: 1000px) {
+  html body.qm-vedic nav.qm-dock .qm-dock-row .qm-bottom-nav-btn { flex-direction: column; justify-content: center; gap: 2px; height: 68px; padding: 0 4px; text-align: center; }
+  html body.qm-vedic nav.qm-dock .qm-dock-row .qm-bottom-nav-btn .qm-nav-ico svg.qm-dock-em { width: 34px; height: 34px; }
+  html body.qm-vedic nav.qm-dock .qm-dock-row .qm-bottom-nav-btn .qm-dock-tx .qm-dock-sub { display: none; }
+}
+/* Phones: smaller tiles, emblem above the name. */
+@media (max-width: 600px) {
+  body.qm-vedic { --qm-dock-h: 76px; }
+  html body.qm-vedic nav.qm-dock { padding-left: max(8px, env(safe-area-inset-left, 0px)); padding-right: max(8px, env(safe-area-inset-right, 0px)); }
+  html body.qm-vedic nav.qm-dock .qm-dock-row { gap: 8px; }
+  html body.qm-vedic nav.qm-dock .qm-dock-row::before { top: 44%; }
+  html body.qm-vedic nav.qm-dock .qm-dock-row .qm-bottom-nav-btn { flex-direction: column; justify-content: center; gap: 3px; height: 62px; padding: 0 2px; text-align: center; }
+  html body.qm-vedic nav.qm-dock .qm-dock-row .qm-bottom-nav-btn .qm-nav-ico svg.qm-dock-em { width: 30px; height: 30px; }
+  html body.qm-vedic nav.qm-dock .qm-dock-row .qm-bottom-nav-btn .qm-dock-tx small { font-size: 14px !important; }
+  html body.qm-vedic nav.qm-dock .qm-dock-row .qm-bottom-nav-btn .qm-dock-tx .qm-dock-sub { display: none; }
+  html body.qm-vedic nav.qm-dock .qm-dock-row .qm-bottom-nav-btn.is-active { transform: translateY(-12px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html body.qm-vedic nav.qm-dock .qm-dock-row .qm-bottom-nav-btn { transition: none; }
+}

@@ -122,8 +122,8 @@ check("UI/UX pass: red on yellow meets AA (4.9:1) and one read-first reminder pe
 check("owner 26 Dec 07:35: newest post on top; name ocean blue (27 Dec 21:44; 09:37: header white again)",
       "live.forEach(function (p) { feed.appendChild(" in js and "feed.scrollTop = 0;" in js
       and ".qm-header { background: var(--v-paper)" in css and ".qm-header .qm-dash-brand-name { color: var(--qm-ocean, #0C2D52)" in css)
-check("owner 26 Dec 07:39: the open bottom tab is yellow with a red symbol and name",
-      ".qm-bottom-nav-btn.is-active { background: var(--qm-v2-yellow, #F2B705); color: var(--qm-v2-hi-fg, #7B1E1E); }" in css)
+check("owner 27 Dec (Phase 2, replaces 26 Dec 07:39 yellow): the open bottom tile is paper white on the ocean dock",
+      ".qm-bottom-nav-btn.is-active:not(#qm-none) {" in css and "background: #FBFAF6 !important" in css)
 print("2. Who lives here and 3. Where members live")
 page = adult.get("/dashboard", follow_redirects=True).get_data(as_text=True)
 check("the side panel has the Who lives here card", 'id="qm-dp-stats-who"' in page and 'data-i18n="dash.v2.who_lives_here"' in page)

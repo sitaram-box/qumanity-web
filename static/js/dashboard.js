@@ -51,12 +51,28 @@
   tabs.forEach(function (tab) {
     tab.addEventListener("click", function () {
       var name = tab.getAttribute("data-tab");
-      tabs.forEach(function (t) { t.classList.toggle("is-active", t === tab); });
+      tabs.forEach(function (t) {
+        t.classList.toggle("is-active", t === tab);
+        // UI/UX Phase 2 (27 Dec 2026): the bottom tiles are a WAI-ARIA tablist.
+        if (t.getAttribute("role") === "tab") { t.setAttribute("aria-selected", t === tab ? "true" : "false"); t.tabIndex = t === tab ? 0 : -1; }
+      });
       Object.keys(panels).forEach(function (key) {
         var panel = panels[key];
         if (panel) panel.hidden = key !== name;
       });
       closeHomeOverlay();
+    });
+  });
+
+  // Arrow keys, Home and End move between the timeline tiles and open the one they reach.
+  var dockTabs = tabs.filter(function (t) { return t.getAttribute("role") === "tab"; });
+  dockTabs.forEach(function (tab, i) {
+    tab.addEventListener("keydown", function (e) {
+      var j = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: dockTabs.length - 1 }[e.key];
+      if (j === undefined) return;
+      e.preventDefault();
+      var next = dockTabs[(j + dockTabs.length) % dockTabs.length];
+      next.focus(); next.click();
     });
   });
 

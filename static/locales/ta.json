@@ -4566,5 +4566,9 @@
   "chat.qmail.title": "Q-Mail",
   "errors.not_found.back": "என்னைத் திரும்ப அழைத்துச் செல்லுங்கள்",
   "errors.not_found.body": "இந்தப் பக்கம் இல்லை, அல்லது வேறு இடத்துக்கு மாற்றப்பட்டுள்ளது.",
-  "errors.not_found.title": "பக்கம் கிடைக்கவில்லை"
+  "errors.not_found.title": "பக்கம் கிடைக்கவில்லை",
+  "dash.dock.sub_global": "எல்லா உயிர்களும்",
+  "dash.dock.sub_personal": "குடும்பம் மற்றும் நண்பர்கள்",
+  "dash.dock.sub_private": "நீங்கள் மட்டும்",
+  "dash.dock.sub_public": "கிராமம் முதல் பூமி வரை"
 }

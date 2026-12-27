@@ -4566,5 +4566,9 @@
   "chat.qmail.title": "Q-Mail",
   "errors.not_found.back": "मुझे वापस ले चलें",
   "errors.not_found.body": "यह पेज मौजूद नहीं है, या कहीं और चला गया है।",
-  "errors.not_found.title": "पेज नहीं मिला"
+  "errors.not_found.title": "पेज नहीं मिला",
+  "dash.dock.sub_global": "सभी प्राणी",
+  "dash.dock.sub_personal": "परिवार और मित्र",
+  "dash.dock.sub_private": "केवल आप",
+  "dash.dock.sub_public": "गाँव से पृथ्वी तक"
 }

@@ -71,10 +71,22 @@ check("sign out is still the logout button", 'id="logout-btn"' in page and "qm-l
 check("the strip has room for the tithi and the lunar month", 'id="tb-inline-tithi"' in page and 'id="tb-inline-maas"' in page)
 
 print("2. Bottom bar")
-nav = re.search(r'<nav[^>]*class="qm-bottom-nav".*?</nav>', page, re.S).group(0)
+nav = re.search(r'<nav[^>]*class="qm-bottom-nav qm-dock".*?</nav>', page, re.S).group(0)
 tabs = re.findall(r'data-tab="(\w+)"', nav)
 check("Global first and Private last", tabs[0] == "global" and tabs[-1] == "private" and len(tabs) == 4)
 check("line icons, no emoji", nav.count("<svg") == 4 and not re.search("[\U0001F300-\U0001FAFF]", nav))
+# Owner 27 Dec 2026 (UI/UX Phase 2): four tiles on an ocean bar, a WAI-ARIA tablist, emblems from one bindu.
+check("the timelines are a tablist of four tabs, Private open",
+      'role="tablist"' in nav and nav.count('role="tab"') == 4 and nav.count('aria-selected="true"') == 1
+      and re.search(r'data-tab="private"[^>]*aria-selected="true"', nav))
+check("each tile has an emblem with a bindu and a translated second line",
+      nav.count('class="qm-dock-bindu"') == 4 and all(f'data-i18n="dash.dock.sub_{k}"' in nav for k in ("global", "public", "personal", "private")))
+_v2 = open(os.path.join(ROOT, "static", "css", "dashboard_v2.css"), encoding="utf-8").read()
+check("the open tile is paper white with a gold edge and a red bindu, above ocean_accents.css",
+      ".qm-bottom-nav-btn.is-active:not(#qm-none) {" in _v2 and "background: #FBFAF6 !important" in _v2 and "border: 1.5px solid #F2B705 !important" in _v2
+      and ".is-active .qm-dock-em .qm-dock-bindu { fill: #A52019; }" in _v2)
+_js = open(os.path.join(ROOT, "static", "js", "dashboard.js"), encoding="utf-8").read()
+check("tabs keep aria-selected in step and arrow keys move between them", 'setAttribute("aria-selected"' in _js and "ArrowRight" in _js and "ArrowLeft" in _js)
 
 print("3. Level strip and side panel")
 row = re.search(r'id="public-root-tabs".*?</div>', page, re.S).group(0)
