@@ -33,9 +33,11 @@ check("the Earth's ocean fades into the page ocean", "mask-image: radial-gradien
 print("Glass and colours")
 check("cards are dark ocean glass", "--oc-glass: rgba(8, 36, 66, 0.55)" in part and "backdrop-filter: blur(14px)" in part)
 check("solid fallback where blur is missing", "@supports not ((backdrop-filter: blur(1px))" in part and "--oc-glass-solid" in part)
-check("Private ID digits yellow", "body.hm .hm-slots i { color: var(--oc-yellow)" in part and "--oc-yellow: #FFD54A" in part)
+check("owner 27 Dec 21:44: Private ID digits white", "body.hm .hm-slots i { color: #FFFFFF;" in part and "--oc-yellow: #FFD54A" in part)
 check("other text bright white with a glow", "--oc-white: #FFFFFF" in part and "text-shadow: var(--oc-glow)" in part)
-check("tagline and mantra shining yellow", "body.hm .hm-tagline, body.hm .hm-foot .qm-foot-mantra" in part and "--oc-glow-yellow" in part)
+check("mantra shining yellow, tagline white (owner 27 Dec 21:44)", "body.hm .hm-tagline, body.hm .hm-foot .qm-foot-mantra" in part and "--oc-glow-yellow" in part
+      and "body.hm .hm-tagline { color: #FFFFFF !important;" in part)
+check("owner 27 Dec 21:44: Sign in text white", ".hm-btn-solid.hm-submit { background: #0C2D52; border: 1.5px solid #FFD54A; color: #FFFFFF !important; }" in part and ".hm-submit:not(#qm-none) { color: #FFFFFF !important; }" in css)
 check("clock card has inner padding", "body.hm .hm-time { padding: 12px 16px; }" in part and "body.hm .hm-new { flex-direction: row" in part)
 
 print("New Account Registration")

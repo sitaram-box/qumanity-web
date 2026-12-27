@@ -119,9 +119,9 @@ check("owner 26 Dec 07:10: no black boxes - the open tab and filled buttons are 
       and ".qm-panel-tab.is-active :is(.qm-lvl, .qm-lvl-name) { color: var(--qm-v2-hi-fg)" in css)
 check("UI/UX pass: red on yellow meets AA (4.9:1) and one read-first reminder per list",
       "--qm-v2-hi-fg: #7B1E1E;" in css and '"bd-feed-hint"' in js and '"bd-card-vote-hint"' not in js)
-check("owner 26 Dec 07:35: newest post on top, red name (09:37: header white again, like the homepage)",
+check("owner 26 Dec 07:35: newest post on top; name ocean blue (27 Dec 21:44; 09:37: header white again)",
       "live.forEach(function (p) { feed.appendChild(" in js and "feed.scrollTop = 0;" in js
-      and ".qm-header { background: var(--v-paper)" in css and ".qm-header .qm-dash-brand-name { color: var(--qm-v2-hi-fg" in css)
+      and ".qm-header { background: var(--v-paper)" in css and ".qm-header .qm-dash-brand-name { color: var(--qm-ocean, #0C2D52)" in css)
 check("owner 26 Dec 07:39: the open bottom tab is yellow with a red symbol and name",
       ".qm-bottom-nav-btn.is-active { background: var(--qm-v2-yellow, #F2B705); color: var(--qm-v2-hi-fg, #7B1E1E); }" in css)
 print("2. Who lives here and 3. Where members live")

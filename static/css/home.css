@@ -788,7 +788,8 @@ body.hm .hm-pin-eye { filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.5)); }
 body.hm .hm-remember input { accent-color: var(--oc-yellow); }
 
 /* Yellow: the Private ID, PIN dots, clock time, the word "umanity" */
-body.hm .hm-slots i { color: var(--oc-yellow); border-bottom-color: rgba(255, 255, 255, 0.8); text-shadow: 0 0 8px rgba(255, 213, 74, 0.45); }
+/* Owner 27 Dec 21:44 IST: the Private ID digits are white; the line under the next digit stays yellow. */
+body.hm .hm-slots i { color: #FFFFFF; border-bottom-color: rgba(255, 255, 255, 0.8); text-shadow: 0 0 6px rgba(255, 255, 255, 0.45), 0 0 14px rgba(170, 215, 255, 0.25); }
 body.hm .hm-slots i.is-filled, body.hm .hm-field.is-focus .hm-slots i.is-next { border-bottom-color: var(--oc-yellow); }
 body.hm .hm-boxes i { background: rgba(255, 255, 255, 0.06); border-color: rgba(255, 255, 255, 0.85); color: var(--oc-yellow); }
 body.hm .hm-boxes i.is-filled, body.hm .hm-field.is-focus .hm-boxes i.is-next { border-color: var(--oc-yellow); outline-color: var(--oc-yellow); }
@@ -802,12 +803,15 @@ body.hm .hm-q .qe [stroke="#A52019"] { stroke: #FFFFFF; }
 body.hm .hm-tagline, body.hm .hm-foot .qm-foot-mantra, body.hm .hm-foot .qm-foot-mantra span {
   color: var(--oc-yellow) !important; font-weight: 700; text-shadow: var(--oc-glow-yellow);
 }
-/* A thin dark edge keeps the tagline readable where it crosses the Earth's light-blue ocean. */
-body.hm .hm-tagline { text-shadow: 0 0 2px rgba(2, 18, 38, 0.95), 0 0 4px rgba(2, 18, 38, 0.7), var(--oc-glow-yellow) !important; }
+/* Owner 27 Dec 2026 21:44 IST (white on ocean blue): the tagline is white. A thin dark edge keeps it
+   readable where it crosses the Earth's light-blue ocean. */
+body.hm .hm-tagline { color: #FFFFFF !important; text-shadow: 0 0 2px rgba(2, 18, 38, 0.95), 0 0 4px rgba(2, 18, 38, 0.7), 0 0 6px rgba(255, 255, 255, 0.45), 0 0 14px rgba(170, 215, 255, 0.25) !important; }
 
 /* Buttons: Sign in ocean blue with yellow text and edge; New Account Registration plain yellow, no glow */
-body.hm .hm-signin .hm-btn-solid.hm-submit { background: #0C2D52; border: 1.5px solid #FFD54A; color: #FFD54A !important; } /* owner 27 Dec: ocean box, yellow text */
+body.hm .hm-signin .hm-btn-solid.hm-submit { background: #0C2D52; border: 1.5px solid #FFD54A; color: #FFFFFF !important; } /* owner 27 Dec: ocean box, yellow edge; 21:44 IST: white text */
 body.hm .hm-signin .hm-btn-solid.hm-submit:hover { background: #133B66; }
+/* :not(#qm-none) outranks ocean_accents.css (its list carries an id), which paints homepage ocean boxes yellow. */
+html body.hm .hm-signin .hm-btn-solid.hm-submit:not(#qm-none) { color: #FFFFFF !important; }
 body.hm .hm-new .hm-btn-line { background: transparent; color: var(--oc-yellow) !important; border: 1.5px solid var(--oc-yellow); font-weight: 600; text-shadow: none; box-shadow: none; }
 body.hm .hm-new .hm-btn-line:hover { background: rgba(255, 213, 74, 0.12); }
 body.hm .hm-new .hm-btn-line:focus-visible, body.hm .hm-signin :focus-visible, body.hm .hm-top :focus-visible { outline-color: var(--oc-yellow); }

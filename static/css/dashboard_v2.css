@@ -535,8 +535,9 @@ body.qm-vedic .bd-empty { padding: 28px 12px; }
 /* Owner 26 Dec 09:37: the top section is white (paper) again, the same as the homepage. */
 body.qm-vedic .qm-header { background: var(--v-paper); padding-bottom: 0; }
 body.qm-vedic .qm-header .qm-header-actions-bottom { background: var(--v-paper); }
-body.qm-vedic .qm-header .qm-dash-brand-id { border-left-color: var(--qm-v2-hi-fg, #7B1E1E); }
-body.qm-vedic .qm-header .qm-dash-brand-name { color: var(--qm-v2-hi-fg, #7B1E1E); font-weight: 700; }
+/* Owner 27 Dec 2026 21:44 IST: the member's name (and the rule before it) is deep ocean blue, like the logo. */
+body.qm-vedic .qm-header .qm-dash-brand-id { border-left-color: var(--qm-ocean, #0C2D52); }
+body.qm-vedic .qm-header .qm-dash-brand-name { color: var(--qm-ocean, #0C2D52); font-weight: 700; }
 body.qm-vedic .qm-header .qm-dash-brand-pid, body.qm-vedic .qm-header .qm-dash-brand-pid * { color: var(--v-ink); }
 /* Owner 27 Dec 2026 21:12 IST: the top-right icons are deep ocean blue, like the logo. */
 body.qm-vedic .qm-header .dq-dot.dq-dot-icon,
