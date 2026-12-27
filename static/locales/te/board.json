@@ -61,6 +61,7 @@
   "board.reward_one": "బహుమతి: 1 Qoin",
   "board.score": "స్కోర్",
   "board.send": "పంపు",
+  "board.send_price": "పంపండి · {price}",
   "board.sentiment_based_on": "📊 {label} అభిప్రాయం · {n} జవాబుల ఆధారంగా",
   "board.sentiment_hidden": "📊 ఎన్నికల అభిప్రాయం ఇంకా చూపించబడలేదు — {reason}",
   "board.sg.ask_to_join": "చేరమని అడుగు",

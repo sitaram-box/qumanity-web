@@ -61,6 +61,7 @@
   "board.reward_one": "ਇਨਾਮ: 1 Qoin",
   "board.score": "ਸਕੋਰ",
   "board.send": "ਭੇਜੋ",
+  "board.send_price": "ਭੇਜੋ · {price}",
   "board.sentiment_based_on": "📊 {label} ਰੁਝਾਨ · {n} ਜਵਾਬਾਂ ਦੇ ਆਧਾਰ 'ਤੇ",
   "board.sentiment_hidden": "📊 ਚੋਣ ਰੁਝਾਨ ਹਾਲੇ ਨਹੀਂ ਦਿਖਾਇਆ ਜਾ ਰਿਹਾ — {reason}",
   "board.sg.ask_to_join": "ਸ਼ਾਮਲ ਹੋਣ ਲਈ ਕਹੋ",

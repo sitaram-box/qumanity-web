@@ -4588,5 +4588,7 @@
   "dash.pa.close": "ବନ୍ଦ କରନ୍ତୁ",
   "dash.pa.council": "Q-Punch ପରିଷଦ",
   "dash.pa.inbox": "ରିପୋର୍ଟ ଇନବକ୍ସ",
-  "dash.pa.place_statistics": "{place} ପରିସଂଖ୍ୟାନ"
+  "dash.pa.place_statistics": "{place} ପରିସଂଖ୍ୟାନ",
+  "board.send_price": "ପଠାନ୍ତୁ · {price}",
+  "dash.pv.report_new": "ଚିନ୍ତା ଜଣାନ୍ତୁ"
 }

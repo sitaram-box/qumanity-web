@@ -4588,5 +4588,7 @@
   "dash.pa.close": "மூடு",
   "dash.pa.council": "Q-Punch மன்றம்",
   "dash.pa.inbox": "புகார் இன்பாக்ஸ்",
-  "dash.pa.place_statistics": "{place} புள்ளிவிவரங்கள்"
+  "dash.pa.place_statistics": "{place} புள்ளிவிவரங்கள்",
+  "board.send_price": "அனுப்பு · {price}",
+  "dash.pv.report_new": "கவலையைத் தெரிவிக்கவும்"
 }

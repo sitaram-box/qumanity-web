@@ -78,20 +78,27 @@ check("the open box scrolls inside", ".pa-body { padding: 12px 14px 14px; border
 check("below 1100 px the column is a bottom sheet above the timeline bar", "@media (max-width: 1099.98px)" in css
       and "bottom: var(--qm-dock-h, 88px); z-index: 140;" in css)
 
-print("3. Composer: Report a concern + deep ocean Send")
-check("the triangle says Report a concern", 'class="bd-report-tx" data-i18n="dash.compose.report_a_concern">Report a concern<' in page
-      and not re.search(r'class="qm-btn qm-btn-ghost bd-report-btn"[^>]*>🚨', page))
-check("Send button beside it", page.count('class="bd-send-btn"') >= 2)
+print("3. Under the board: only Send (owner 27 Dec 2026); reports from the Private account")
+check("no Report a concern button under any board", 'bd-report-btn' not in page)
+check("one Send control per board: the old Share box is gone", 'class="bd-compose-open"' not in page
+      and page.count('class="bd-send-btn"') == page.count('class="bd-compose-bar"') >= 2)
 check("Send is deep ocean with white words", "background: linear-gradient(180deg, #14406F 0%, #0C2D52 55%, #082342 100%);" in css
       and "color: #FFFFFF; font: 700 1rem/1 var(--v-font-body)" in css)
 bjs = open(os.path.join(ROOT, "static", "js", "board.js"), encoding="utf-8").read()
-check("Send opens the compose window", 'sendBtn.addEventListener("click", function () { if (lastView) openComposeModal(lastView, level, load); });' in bjs)
+check("Send opens the compose window and shows the price for a paid post",
+      'sendBtn.addEventListener("click", function () { if (lastView) openComposeModal(lastView, level, load); });' in bjs
+      and 'T("board.send_price", "Send · {price}"' in bjs)
+check("the board is fitted above the timeline bar", "function fitBoards()" in js and "window.innerHeight - top - dockH" in js)
+rep = page[page.index('id="pv-panel-reports"'):page.index('id="pv-panel-removed"')]
+check("Private > Reports has Report a concern, opening the report form", 'id="pv-report-new"' in rep
+      and 'pvReportNew.addEventListener("click", openReportSubmit)' in bjs and 'id="report-new-modal"' in page)
+check("each post keeps its own Report / Block", "Report / Block (P0-2)" in bjs)
 
 print("4. Words in every language")
 for lang in ("en", "hi", "bn", "as", "gu", "kn", "ml", "mr", "or", "pa", "ta", "te", "ur"):
     d = json.load(open(os.path.join(ROOT, "static", "locales", lang, "dash.json"), encoding="utf-8"))
     ok = all(k in d for k in ("dash.pa.council", "dash.pa.announcements", "dash.pa.inbox", "dash.pa.close",
-                              "dash.compose.report_a_concern", "dash.compose.send", "dash.compose.send_post"))
+                              "dash.pv.report_new", "dash.compose.send", "dash.compose.send_post"))
     check(f"[{lang}] words present, place name kept", ok and "{place}" in d.get("dash.pa.place_statistics", ""))
 
 print()

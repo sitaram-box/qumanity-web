@@ -61,6 +61,7 @@
   "board.reward_one": "പ്രതിഫലം: 1 Qoin",
   "board.score": "സ്കോർ",
   "board.send": "അയയ്ക്കുക",
+  "board.send_price": "അയയ്ക്കുക · {price}",
   "board.sentiment_based_on": "📊 {label} അഭിപ്രായം · {n} മറുപടികളെ അടിസ്ഥാനമാക്കി",
   "board.sentiment_hidden": "📊 തിരഞ്ഞെടുപ്പ് അഭിപ്രായം ഇതുവരെ കാണിക്കുന്നില്ല — {reason}",
   "board.sg.ask_to_join": "ചേരാൻ അഭ്യർത്ഥിക്കുക",

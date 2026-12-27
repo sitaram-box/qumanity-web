@@ -4588,5 +4588,7 @@
   "dash.pa.close": "બંધ કરો",
   "dash.pa.council": "Q-Punch પરિષદ",
   "dash.pa.inbox": "રિપોર્ટ ઇનબોક્સ",
-  "dash.pa.place_statistics": "{place}ના આંકડા"
+  "dash.pa.place_statistics": "{place}ના આંકડા",
+  "board.send_price": "મોકલો · {price}",
+  "dash.pv.report_new": "ચિંતા જણાવો"
 }

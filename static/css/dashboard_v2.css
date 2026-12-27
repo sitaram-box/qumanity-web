@@ -849,10 +849,7 @@ body.qm-vedic .pa-sheet-head { display: none; }
   body.qm-vedic .qm-dash-3col > .qm-stats-col.qm-pub-side { max-width: 720px; }
 }
 
-/* ---------- Composer: "Report a concern" says what it does; deep ocean Send beside it ---------- */
-body.qm-vedic .bd-compose-bar .bd-report-btn { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; font: 600 0.9375rem/1.1 var(--v-font-body); white-space: nowrap; }
-body.qm-vedic .bd-compose-bar .bd-report-btn[hidden] { display: none; }
-body.qm-vedic .bd-report-ico { width: 18px; height: 18px; fill: none; stroke: #A52019; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+/* ---------- Composer: only the deep ocean Send under the board (owner 27 Dec 2026) ---------- */
 body.qm-vedic .bd-send-btn {
   flex: none; min-height: 44px; display: inline-flex; align-items: center; gap: 8px; padding: 8px 18px; cursor: pointer;
   border: 1px solid #082342; border-radius: 3px; color: #FFFFFF; font: 700 1rem/1 var(--v-font-body); letter-spacing: 0.02em;
@@ -862,8 +859,13 @@ body.qm-vedic .bd-send-btn {
 body.qm-vedic .bd-send-btn .qm-ico { width: 18px; height: 18px; fill: none; stroke: #FFFFFF; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
 body.qm-vedic .bd-send-btn:hover { background: linear-gradient(180deg, #1A4D84 0%, #133B66 55%, #0C2D52 100%); }
 body.qm-vedic .bd-send-btn:focus-visible { outline: 2px solid #F2B705; outline-offset: 2px; }
+/* Send stands alone at the right; full width on phones. Reports: Private account > Reports. */
+body.qm-vedic .bd-compose-bar { justify-content: flex-end; align-items: center; }
+body.qm-vedic .bd-send-btn { margin-left: auto; justify-content: center; min-width: 120px; }
 @media (max-width: 600px) {
-  body.qm-vedic .bd-compose-bar .bd-report-tx { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  body.qm-vedic .bd-compose-bar .bd-report-btn { padding: 8px 10px; }
-  body.qm-vedic .bd-send-btn { padding: 8px 14px; }
+  body.qm-vedic .bd-compose-bar { gap: 8px; padding: 10px; }
+  body.qm-vedic .bd-send-btn { flex: 1 1 auto; min-width: 0; padding: 8px 12px; margin-left: 0; }
 }
+
+/* Private account > Reports: the one place to report a concern (owner 27 Dec 2026). */
+body.qm-vedic .pv-report-new { margin: 4px 0 12px; min-height: 44px; }

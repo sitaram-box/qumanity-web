@@ -4588,5 +4588,7 @@
   "dash.pa.close": "ಮುಚ್ಚಿ",
   "dash.pa.council": "Q-Punch ಪರಿಷತ್",
   "dash.pa.inbox": "ವರದಿ ಇನ್‌ಬಾಕ್ಸ್",
-  "dash.pa.place_statistics": "{place} ಅಂಕಿಅಂಶಗಳು"
+  "dash.pa.place_statistics": "{place} ಅಂಕಿಅಂಶಗಳು",
+  "board.send_price": "ಕಳುಹಿಸಿ · {price}",
+  "dash.pv.report_new": "ಕಾಳಜಿ ವರದಿ ಮಾಡಿ"
 }

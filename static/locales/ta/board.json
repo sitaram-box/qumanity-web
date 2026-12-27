@@ -61,6 +61,7 @@
   "board.reward_one": "வெகுமதி: 1 Qoin",
   "board.score": "மதிப்பெண்",
   "board.send": "அனுப்பு",
+  "board.send_price": "அனுப்பு · {price}",
   "board.sentiment_based_on": "📊 {label} மனநிலை · {n} பதில்களின் அடிப்படையில்",
   "board.sentiment_hidden": "📊 தேர்தல் மனநிலை இன்னும் காட்டப்படவில்லை — {reason}",
   "board.sg.ask_to_join": "சேரக் கேள்",

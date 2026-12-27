@@ -390,6 +390,8 @@
           <div class="pv-panel" role="tabpanel" id="pv-panel-reports" aria-labelledby="pv-tab-reports" hidden>
         <article class="pv-card" id="qm-myreports-card">
           <h3><span class="pv-ico">🚨</span> <span data-i18n="my_reports">My Reports</span> <small data-i18n="dash.qm_myreports_card.private_only_you_and_the" class="pv-hint">private — only you and the holding council see these</small></h3>
+          {#- Owner 27 Dec 2026: a concern is reported from here (no longer from under the board). -#}
+          <button type="button" class="qm-btn qm-btn-primary pv-report-new" id="pv-report-new" data-i18n="dash.pv.report_new">Report a concern</button>
           <ul class="qm-myreports-list" id="qm-myreports-list"></ul>
           <p data-i18n="dash.qm_myreports_card.you_haven_t_submitted_a" class="qm-dash-empty" id="qm-myreports-empty" hidden>You haven't submitted a Report yet.</p>
         </article>
@@ -748,11 +750,10 @@
            size. Keeping the editor OUT of this panel's own fixed height is what gives .bd-feed its
            room back to show more than a single post at a time; see board.js's openComposeModal(). -->
       <div class="bd-compose-bar" hidden>
-        <button type="button" class="bd-compose-open">✏️ <span data-i18n="dash.page.share_something_with_your_village" class="bd-compose-open-text">Share something with your village…</span></button>
-        {#- UI/UX Phase 2 (owner approved 27 Dec 2026): the triangle says what it does, and a deep
-            ocean Send button sits beside it (opens the same compose window as the bar). -#}
-        <button data-i18n-attr="title:dash.page.report_a_concern_instead_of|aria-label:dash.compose.report_a_concern" type="button" class="qm-btn qm-btn-ghost bd-report-btn" hidden title="Report a concern instead of posting" aria-label="Report a concern"><svg class="qm-ico bd-report-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5L2.5 20h19z"/><path d="M12 10v4.5M12 17.2v.1"/></svg><span class="bd-report-tx" data-i18n="dash.compose.report_a_concern">Report a concern</span></button>
-        <button type="button" class="bd-send-btn" data-i18n-attr="aria-label:dash.compose.send_post" aria-label="Write and send a post"><svg class="qm-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3L10 14"/><path d="M21 3l-7 18-4-7-7-4z"/></svg><span data-i18n="dash.compose.send">Send</span></button>
+        {#- UI/UX Phase 2 (owner 27 Dec 2026): only Send under the board; it opens the compose
+            window. Reports are filed from the Private account's Reports tab (or a Service
+            Request to the council); each post keeps its own Report / Block. -#}
+        <button type="button" class="bd-send-btn" data-i18n-attr="title:dash.compose.send_post" title="Write and send a post"><svg class="qm-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3L10 14"/><path d="M21 3l-7 18-4-7-7-4z"/></svg><span class="bd-send-tx" data-i18n="dash.compose.send">Send</span></button>
       </div>
       <p class="bd-note" hidden></p>
     </section>

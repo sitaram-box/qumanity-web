@@ -4588,5 +4588,7 @@
   "dash.pa.close": "അടയ്ക്കുക",
   "dash.pa.council": "Q-Punch സമിതി",
   "dash.pa.inbox": "റിപ്പോർട്ട് ഇൻബോക്സ്",
-  "dash.pa.place_statistics": "{place} സ്ഥിതിവിവരം"
+  "dash.pa.place_statistics": "{place} സ്ഥിതിവിവരം",
+  "board.send_price": "അയയ്ക്കുക · {price}",
+  "dash.pv.report_new": "ആശങ്ക അറിയിക്കുക"
 }

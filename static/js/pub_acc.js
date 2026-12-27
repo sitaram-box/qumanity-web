@@ -79,9 +79,31 @@
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") col.classList.remove("is-open"); });
   }
 
+  // The board ends above the timeline bar, so "Report a concern" and Send are never under it
+  // (owner 27 Dec 2026: on upright tablets the old fixed height ran past the bar). Only the board
+  // on screen is measured; the page can still scroll if the screen is very short (min 360 px).
+  function fitBoards() {
+    var dock = document.querySelector(".qm-dock");
+    var dockH = dock && getComputedStyle(dock).display !== "none" ? dock.getBoundingClientRect().height : 0;
+    var pending = document.body.classList.contains("has-bd-pending") ? 96 : 0;
+    Array.prototype.forEach.call(document.querySelectorAll(".qm-dash-3col .bd"), function (bd) {
+      if (!bd.offsetParent) return;
+      var top = bd.getBoundingClientRect().top + window.scrollY;
+      var h = Math.max(360, Math.floor(window.innerHeight - top - dockH - pending - 14));
+      bd.style.height = h + "px";
+    });
+  }
+  var fitTimer = null;
+  function fitSoon() { clearTimeout(fitTimer); fitTimer = setTimeout(fitBoards, 60); }
+
   function init() {
     Array.prototype.forEach.call(document.querySelectorAll("[data-pa]"), setup);
     Array.prototype.forEach.call(document.querySelectorAll(".qm-pub-side"), sheet);
+    fitSoon();
+    window.addEventListener("resize", fitSoon);
+    window.addEventListener("load", fitSoon);
+    document.addEventListener("click", function (e) { if (e.target.closest && e.target.closest(".qm-dash-tab, .qm-location-tabs-row button, .bd-switch-btn")) fitSoon(); });
+    new MutationObserver(fitSoon).observe(document.body, { attributes: true, attributeFilter: ["class"] });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();

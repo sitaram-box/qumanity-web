@@ -4588,5 +4588,7 @@
   "dash.pa.close": "बंद करा",
   "dash.pa.council": "Q-Punch परिषद",
   "dash.pa.inbox": "अहवाल इनबॉक्स",
-  "dash.pa.place_statistics": "{place} आकडेवारी"
+  "dash.pa.place_statistics": "{place} आकडेवारी",
+  "board.send_price": "पाठवा · {price}",
+  "dash.pv.report_new": "चिंता नोंदवा"
 }

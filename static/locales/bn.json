@@ -4588,5 +4588,7 @@
   "dash.pa.close": "বন্ধ করুন",
   "dash.pa.council": "Q-Punch পরিষদ",
   "dash.pa.inbox": "রিপোর্ট ইনবক্স",
-  "dash.pa.place_statistics": "{place}-এর পরিসংখ্যান"
+  "dash.pa.place_statistics": "{place}-এর পরিসংখ্যান",
+  "board.send_price": "পাঠান · {price}",
+  "dash.pv.report_new": "উদ্বেগ জানান"
 }

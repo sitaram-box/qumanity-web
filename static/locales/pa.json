@@ -4588,5 +4588,7 @@
   "dash.pa.close": "ਬੰਦ ਕਰੋ",
   "dash.pa.council": "Q-Punch ਪਰਿਸ਼ਦ",
   "dash.pa.inbox": "ਰਿਪੋਰਟ ਇਨਬਾਕਸ",
-  "dash.pa.place_statistics": "{place} ਦੇ ਅੰਕੜੇ"
+  "dash.pa.place_statistics": "{place} ਦੇ ਅੰਕੜੇ",
+  "board.send_price": "ਭੇਜੋ · {price}",
+  "dash.pv.report_new": "ਚਿੰਤਾ ਦੱਸੋ"
 }

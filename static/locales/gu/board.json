@@ -61,6 +61,7 @@
   "board.reward_one": "ઇનામ: 1 Qoin",
   "board.score": "સ્કોર",
   "board.send": "મોકલો",
+  "board.send_price": "મોકલો · {price}",
   "board.sentiment_based_on": "📊 {label} વલણ · {n} જવાબોના આધારે",
   "board.sentiment_hidden": "📊 ચૂંટણીનું વલણ હજુ બતાવાતું નથી — {reason}",
   "board.sg.ask_to_join": "જોડાવા વિનંતી કરો",

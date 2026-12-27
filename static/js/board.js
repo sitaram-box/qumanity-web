@@ -616,8 +616,10 @@
     // a time. Never wired at all for a pinned/admin-dock board, since composeBar stays hidden
     // there (read-only view) and there'd be nothing to ever open.
     var composeBar = root.querySelector(".bd-compose-bar");
-    var composeOpenBtn = composeBar.querySelector(".bd-compose-open");
-    var composeOpenText = composeBar.querySelector(".bd-compose-open-text");
+    // One Send control (owner 27 Dec 2026): it opens the compose window and, for a paid post,
+    // shows the price ("Send · 3 Qoins").
+    var sendBtn = composeBar.querySelector(".bd-send-btn");
+    var sendText = composeBar.querySelector(".bd-send-tx");
     var view = "live";                     // "live" (default) or "frozen" — each fills the whole board
     // Live / Frozen switch under the heading bar (owner 26 Dec 2026; was a button at the bottom).
     var switchBtns = Array.prototype.slice.call(root.querySelectorAll(".bd-switch-btn")), lastView = null;
@@ -641,8 +643,6 @@
     var contactAgentBtn = root.querySelector(".bd-contact-agent");
     if (contactAgentBtn) contactAgentBtn.addEventListener("click", function () { openContactAgentModal(); });
     var groupsBtn = root.querySelector(".bd-groups");
-    var reportBtn = root.querySelector(".bd-report-btn");
-    reportBtn.addEventListener("click", function (e) { e.preventDefault(); openPostOrReportChoice(); });
     // 2026-10-27: opens the detailed Stats modal (dashboard.js) for THIS board's current
     // level/location, in place of the old scroll-to-sidebar behaviour -- `level` and `lastView`
     // are already tracked right here in this closure (lastView is set at the top of every
@@ -669,9 +669,9 @@
       if (ELECTION_SENTIMENT_ENABLED && (level === "country" || level === "state")) loadSentiment(level, v.group_id); else if (sentimentBox) sentimentBox.hidden = true;
       if (contactAgentBtn) contactAgentBtn.hidden = v.level !== "village";
       composeBar.hidden = !(v.can_post || v.can_pay_post);
-      reportBtn.hidden = !v.can_post;
-      composeOpenText.textContent = v.can_post ? T("board.share_with_village", "Share something with your village…")
-        : v.can_pay_post ? T("board.write_your_post_price", "Write your post · {price}", { price: priceLine(v) }) : "";
+      sendText.removeAttribute("data-i18n");
+      sendText.textContent = v.can_post ? T("dash.compose.send", "Send")
+        : v.can_pay_post ? T("board.send_price", "Send · {price}", { price: priceLine(v) }) : "";
       note.hidden = v.can_post || v.can_pay_post;
       note.textContent = T("board.posts_rise_note", "Posts are made in your Village and rise here through votes. You can read, vote and — after voting ends — comment.");
       feed.innerHTML = "";
@@ -1217,11 +1217,7 @@
         titleEl.textContent = T("board.title", "Collective Board"); subEl.textContent = ""; feed.innerHTML = ""; feed.appendChild(el("p", "bd-empty", e.message)); composeBar.hidden = true;
       });
     }
-    composeOpenBtn.addEventListener("click", function () { if (lastView) openComposeModal(lastView, level, load); });
-    // UI/UX Phase 2 (owner 27 Dec 2026): the deep ocean Send button beside "Report a concern"
-    // opens the same compose window as the bar.
-    var sendBtn = composeBar.querySelector(".bd-send-btn");
-    if (sendBtn) sendBtn.addEventListener("click", function () { if (lastView) openComposeModal(lastView, level, load); });
+    sendBtn.addEventListener("click", function () { if (lastView) openComposeModal(lastView, level, load); });
     switchBtns.forEach(function (b) {
       b.addEventListener("click", function () {
         var want = b.getAttribute("data-bd-view");
@@ -1295,7 +1291,6 @@
     document.getElementById("choose-make-post").addEventListener("click", function () { postOrReportModal.hidden = true; });
     document.getElementById("choose-submit-report").addEventListener("click", function () { postOrReportModal.hidden = true; openReportSubmit(); });
   }
-  function openPostOrReportChoice() { postOrReportModal.hidden = false; }
 
   var reportNewModal = document.getElementById("report-new-modal");
   var reportNewForm = document.getElementById("report-new-form");
@@ -1306,6 +1301,9 @@
     reportNewForm.reset();
     reportNewModal.hidden = false;
   }
+  // Owner 27 Dec 2026: "Report a concern" lives in the Private account's Reports tab now.
+  var pvReportNew = document.getElementById("pv-report-new");
+  if (pvReportNew && reportNewModal) pvReportNew.addEventListener("click", openReportSubmit);
   if (reportNewForm) {
     reportNewForm.addEventListener("submit", function (e) {
       e.preventDefault();

@@ -61,6 +61,7 @@
   "board.reward_one": "इनाम: 1 Qoin",
   "board.score": "स्कोर",
   "board.send": "भेजें",
+  "board.send_price": "भेजें · {price}",
   "board.sentiment_based_on": "📊 {label} रुझान · {n} जवाबों के आधार पर",
   "board.sentiment_hidden": "📊 चुनाव का रुझान अभी नहीं दिखाया जा रहा — {reason}",
   "board.sg.ask_to_join": "जुड़ने का अनुरोध करें",

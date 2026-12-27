@@ -61,6 +61,7 @@
   "board.reward_one": "انعام: 1 Qoin",
   "board.score": "اسکور",
   "board.send": "بھیجیں",
+  "board.send_price": "بھیجیں · {price}",
   "board.sentiment_based_on": "📊 {label} رجحان · {n} جوابات کی بنیاد پر",
   "board.sentiment_hidden": "📊 انتخابی رجحان ابھی نہیں دکھایا جا رہا — {reason}",
   "board.sg.ask_to_join": "شامل ہونے کی درخواست",

@@ -4588,5 +4588,7 @@
   "dash.pa.close": "بند کریں",
   "dash.pa.council": "Q-Punch کونسل",
   "dash.pa.inbox": "رپورٹ ان باکس",
-  "dash.pa.place_statistics": "{place} کے اعداد و شمار"
+  "dash.pa.place_statistics": "{place} کے اعداد و شمار",
+  "board.send_price": "بھیجیں · {price}",
+  "dash.pv.report_new": "تشویش درج کریں"
 }

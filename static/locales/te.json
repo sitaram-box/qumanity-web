@@ -4588,5 +4588,7 @@
   "dash.pa.close": "మూసివేయండి",
   "dash.pa.council": "Q-Punch మండలి",
   "dash.pa.inbox": "రిపోర్ట్ ఇన్‌బాక్స్",
-  "dash.pa.place_statistics": "{place} గణాంకాలు"
+  "dash.pa.place_statistics": "{place} గణాంకాలు",
+  "board.send_price": "పంపండి · {price}",
+  "dash.pv.report_new": "ఆందోళన తెలపండి"
 }
