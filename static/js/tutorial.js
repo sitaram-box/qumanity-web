@@ -120,7 +120,13 @@
     return el.offsetParent !== null || getComputedStyle(el).position === "fixed";
   }
 
-  function targetOf(step) { return $(val(step.selector)); }
+  function targetOf(step) {
+    var t = $(val(step.selector));
+    // UI/UX Phase 2: a target inside a closed Private tab opens that tab first.
+    var p = t && t.closest && t.closest(".pv-panel[hidden]");
+    if (p && window.QMPrivateTab) window.QMPrivateTab(p.id.replace("pv-panel-", ""));
+    return t;
+  }
 
   function reposition() {
     if (!state) return;

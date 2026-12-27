@@ -4570,5 +4570,15 @@
   "dash.dock.sub_global": "সকল প্রাণী",
   "dash.dock.sub_personal": "পরিবার ও বন্ধু",
   "dash.dock.sub_private": "শুধু আপনি",
-  "dash.dock.sub_public": "গ্রাম থেকে পৃথিবী"
+  "dash.dock.sub_public": "গ্রাম থেকে পৃথিবী",
+  "dash.pv.admin": "অ্যাডমিন",
+  "dash.pv.copied": "কপি হয়েছে",
+  "dash.pv.copy": "কপি",
+  "dash.pv.private_account": "ব্যক্তিগত অ্যাকাউন্ট",
+  "dash.pv.removed": "সরানো",
+  "dash.pv.reports": "রিপোর্ট",
+  "dash.removed.delete": "মুছুন",
+  "dash.removed.delete_confirm": "স্থায়ীভাবে মুছবেন?",
+  "dash.removed.delete_note": "মুছলে পোস্টটি সঙ্গে সঙ্গে আপনার তালিকা থেকে সরে যায়। আইন অনুযায়ী আমরা ১৮০ দিন একটি সিল করা কপি রাখি; তারপর তা মুছে ফেলা হয়।",
+  "dash.removed.none": "কোনো সরানো পোস্ট নেই।"
 }

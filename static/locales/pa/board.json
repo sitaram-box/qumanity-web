@@ -95,5 +95,7 @@
   "board.voting_left": "ਵੋਟਿੰਗ · {left}",
   "board.waiting_one": "1 ਪੋਸਟ ਤੁਹਾਡੀ ਵੋਟ ਦੀ ਉਡੀਕ ਵਿੱਚ ਹੈ",
   "board.write_something": "ਪੋਸਟ ਕਰਨ ਲਈ ਕੁਝ ਲਿਖੋ",
-  "board.write_your_post_price": "ਆਪਣੀ ਪੋਸਟ ਲਿਖੋ · {price}"
+  "board.write_your_post_price": "ਆਪਣੀ ਪੋਸਟ ਲਿਖੋ · {price}",
+  "dash.removed.delete": "ਮਿਟਾਓ",
+  "dash.removed.delete_confirm": "ਪੱਕਾ ਮਿਟਾਉਣਾ ਹੈ?"
 }

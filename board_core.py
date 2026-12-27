@@ -92,7 +92,10 @@ def ensure_tables(conn):
     # The post's language (board translation plan, Step 2): migration 062 adds and backfills these
     # on an existing database; adding them here too keeps a brand-new database whole either way.
     for col, decl in (("moderated_by", "INTEGER"), ("moderated_at", "TEXT"), ("moderation_reason", "TEXT"),
-                      ("lang_code", "TEXT"), ("lang_source", "TEXT")):
+                      ("lang_code", "TEXT"), ("lang_source", "TEXT"),
+                      # UI/UX Phase 2 (27 Dec 2026): when the author deleted a returned post from
+                      # their Removed list (discard_returned_post); migration 085.
+                      ("discarded_at", "TEXT")):
         if col not in post_cols:
             conn.execute(f"ALTER TABLE board_posts ADD COLUMN {col} {decl}")
     comment_cols = {r["name"] for r in conn.execute("PRAGMA table_info(board_comments)")}
@@ -729,7 +732,40 @@ def returned_posts(conn, user_id):
     # by_staff/reason (2026-12-04): set when a staff member returned it rather than the vote.
     return [{"id": r["id"], "level": LEVEL_LABEL[r["level"]], "group": r["group_name"], "content": r["content"], "score": r["score"],
              "at": r["moderated_at"] or r["voting_end"], "by_staff": bool(r["moderated_by"]), "reason": r["moderation_reason"]}
-            for r in conn.execute("SELECT * FROM board_posts WHERE author_id=? AND status='returned_to_author' ORDER BY id DESC LIMIT 50", (user_id,))]
+            for r in conn.execute("SELECT * FROM board_posts WHERE author_id=? AND status='returned_to_author' AND discarded_at IS NULL "
+                                  "ORDER BY id DESC LIMIT 50", (user_id,))]
+
+
+# Owner 27 Dec 2026 (UI/UX Phase 2, D-rule confirmed): a member may delete a post that was returned
+# to them. It disappears from their Removed list at once; the row is kept, sealed (nobody sees it
+# in the app), for 180 days -- IT Rules 2021 r.3(1)(g) ask an intermediary to preserve removed
+# content for 180 days -- and is then wiped with its votes and comments by purge_discarded().
+DISCARD_KEEP_DAYS = 180
+
+
+def discard_returned_post(conn, user_id, post_id, now=None):
+    """The author deletes one of their own returned posts from their Removed list."""
+    now = now or dt.datetime.now(dt.timezone.utc)
+    post = conn.execute("SELECT author_id, status, discarded_at FROM board_posts WHERE id = ?", (post_id,)).fetchone()
+    if not post or post["author_id"] != user_id or post["status"] != "returned_to_author" or post["discarded_at"]:
+        raise LookupError("Post not found")
+    conn.execute("UPDATE board_posts SET discarded_at = ? WHERE id = ?", (_iso(now), post_id))
+    conn.commit()
+
+
+def purge_discarded(conn, now=None):
+    """Wipe posts their authors deleted more than DISCARD_KEEP_DAYS ago. Returns how many."""
+    now = now or dt.datetime.now(dt.timezone.utc)
+    cutoff = _iso(now - dt.timedelta(days=DISCARD_KEEP_DAYS))
+    ids = [r[0] for r in conn.execute(
+        "SELECT id FROM board_posts WHERE status = 'returned_to_author' AND discarded_at IS NOT NULL AND discarded_at < ?", (cutoff,))]
+    for pid in ids:
+        conn.execute("DELETE FROM board_votes WHERE post_id = ?", (pid,))
+        conn.execute("DELETE FROM board_comments WHERE post_id = ?", (pid,))
+        conn.execute("DELETE FROM board_posts WHERE id = ?", (pid,))
+    if ids:
+        conn.commit()
+    return len(ids)
 
 
 # ---- Village sub-groups (societies / RWAs), group chat, volunteers ----

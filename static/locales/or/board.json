@@ -95,5 +95,7 @@
   "board.voting_left": "ଭୋଟ୍ ଚାଲିଛି · {left}",
   "board.waiting_one": "1ଟି ପୋଷ୍ଟ ଆପଣଙ୍କ ଭୋଟକୁ ଅପେକ୍ଷା କରୁଛି",
   "board.write_something": "ପୋଷ୍ଟ କରିବାକୁ କିଛି ଲେଖନ୍ତୁ",
-  "board.write_your_post_price": "ଆପଣଙ୍କ ପୋଷ୍ଟ ଲେଖନ୍ତୁ · {price}"
+  "board.write_your_post_price": "ଆପଣଙ୍କ ପୋଷ୍ଟ ଲେଖନ୍ତୁ · {price}",
+  "dash.removed.delete": "ଡିଲିଟ୍",
+  "dash.removed.delete_confirm": "ସବୁଦିନ ପାଇଁ ଡିଲିଟ୍ କରିବେ?"
 }

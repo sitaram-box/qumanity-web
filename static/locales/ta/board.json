@@ -95,5 +95,7 @@
   "board.voting_left": "வாக்களிப்பு · {left}",
   "board.waiting_one": "1 பதிவு உங்கள் வாக்குக்காகக் காத்திருக்கிறது",
   "board.write_something": "பதிவிட ஏதாவது எழுதுங்கள்",
-  "board.write_your_post_price": "உங்கள் பதிவை எழுதுங்கள் · {price}"
+  "board.write_your_post_price": "உங்கள் பதிவை எழுதுங்கள் · {price}",
+  "dash.removed.delete": "அழி",
+  "dash.removed.delete_confirm": "நிரந்தரமாக அழிக்கவா?"
 }

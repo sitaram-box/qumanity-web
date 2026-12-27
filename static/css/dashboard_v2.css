@@ -643,3 +643,144 @@ html body.qm-vedic nav.qm-dock .qm-dock-row .qm-bottom-nav-btn.gs-has-dot::befor
 @media (prefers-reduced-motion: reduce) {
   html body.qm-vedic nav.qm-dock .qm-dock-row .qm-bottom-nav-btn { transition: none; }
 }
+
+/* ---------- Private account on one screen (owner 27 Dec 2026, UI/UX Phase 2) ----------
+   Left: the member (photo, name, buttons, Public ID, Karma and Qoins). Right: tabs, one open at a
+   time; a long tab scrolls inside its own box, so the page itself does not scroll on tablets and
+   desktops. Phones: the member on top in a compact block, the tabs below. */
+body.qm-vedic #qm-dash-private .pv-layout {
+  display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 18px; align-items: stretch;
+  height: calc(100dvh - var(--pv-top, 176px) - var(--qm-dock-h, 88px) - 34px); min-height: 460px; margin: 4px;
+}
+body.qm-vedic #qm-dash-private .pv-me,
+body.qm-vedic #qm-dash-private .pv-tabs {
+  min-height: 0; background: var(--v-white); border: 1px solid var(--v-ink); outline: 1px solid var(--v-ink); outline-offset: 3px;
+}
+body.qm-vedic #qm-dash-private .pv-me { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 16px 16px 14px; overflow-y: auto; text-align: center; }
+body.qm-vedic #qm-dash-private .pv-me .pv-hero { flex-direction: column; align-items: center; gap: 8px; padding: 0; margin: 0; flex-wrap: nowrap; }
+body.qm-vedic #qm-dash-private .pv-me .pv-avatar {
+  width: 136px; height: 136px; font: 400 3rem/136px var(--v-font-display);
+  background-size: cover; background-position: center; background-repeat: no-repeat; border: 2px solid #F2B705; box-shadow: 0 0 0 3px var(--v-white), 0 0 0 4px var(--v-ink);
+}
+body.qm-vedic #qm-dash-private .pv-me .pv-avatar-upload-btn { right: 2px; bottom: 2px; }
+body.qm-vedic #qm-dash-private .pv-me .pv-name { font-size: 1.7rem; margin: 2px 0 2px; }
+body.qm-vedic #qm-dash-private .pv-me .pv-chips { justify-content: center; flex-wrap: wrap; row-gap: 2px; }
+body.qm-vedic #qm-dash-private .pv-me .pv-chip { font-size: 0.875rem; color: var(--v-grey-dark); }
+body.qm-vedic #qm-dash-private .pv-me .pv-hero-actions { margin: 4px 0 0; justify-content: center; gap: 6px; }
+body.qm-vedic #qm-dash-private .pv-me .pv-hero-actions .qm-btn { min-height: 38px; padding: 0 10px; }
+body.qm-vedic #qm-dash-private .pv-me-pid { width: 100%; margin: 4px 0 0; text-align: left; }
+body.qm-vedic #qm-dash-private .pv-me-pid label { font: 400 0.7rem/1.2 var(--v-font-body); letter-spacing: 0.12em; text-transform: uppercase; color: var(--v-grey-dark); }
+body.qm-vedic #qm-dash-private .pv-me-pid-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 2px; }
+body.qm-vedic #qm-dash-private .pv-me-pid-row code { font: 400 1.1rem/1.3 var(--v-font-mono); white-space: nowrap; }
+body.qm-vedic #qm-dash-private .pv-me-pid .pv-hintline { display: none; }
+body.qm-vedic #qm-dash-private .pv-me-boxes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; }
+body.qm-vedic #qm-dash-private .pv-me-boxes > .pv-card {
+  margin: 0; padding: 10px 12px; text-align: left; outline: 0; border: 1px solid var(--v-ink); box-shadow: inset 0 0 0 3px var(--v-white), inset 0 0 0 4px var(--v-grey-light);
+}
+body.qm-vedic #qm-dash-private .pv-me-boxes > .pv-card h3 { margin: 0 0 2px; font: 400 0.7rem/1.2 var(--v-font-body); letter-spacing: 0.14em; text-transform: uppercase; color: var(--v-grey-dark); }
+body.qm-vedic #qm-dash-private .pv-me-boxes > .pv-card h3 :is(.pv-ico, .pv-hint) { display: none; }
+body.qm-vedic #qm-dash-private .pv-me-boxes .qm-wallet-balance { margin: 0; font: 400 1.9rem/1.1 var(--v-font-display); color: var(--v-ink); }
+body.qm-vedic #qm-dash-private .pv-me-boxes .qm-wallet-balance > span + span { display: none; }   /* the word under the box title says it */
+body.qm-vedic #qm-dash-private .pv-me-boxes .qm-dash-empty { font-size: 0.875rem; margin: 2px 0; }
+body.qm-vedic #qm-dash-private .pv-me-boxes #qm-karma-card > .qm-dash-empty:not([id]) { display: none; }   /* commercial / non-commercial split: in History */
+body.qm-vedic #qm-dash-private .pv-me-boxes .qm-btn {
+  min-height: 0; padding: 2px 0; border: 0 !important; background: none !important; color: var(--v-ink) !important;
+  text-decoration: underline; font: 400 0.875rem var(--v-font-body); box-shadow: none; outline: 0;
+}
+body.qm-vedic #qm-dash-private .pv-me-boxes #qm-karma-history-list { max-height: 30vh; overflow-y: auto; }
+body.qm-vedic #qm-dash-private .pv-me-boxes > #qm-wallet-card { order: 2; }
+
+/* Tabs */
+body.qm-vedic #qm-dash-private .pv-tabs { display: flex; flex-direction: column; overflow: hidden; }
+body.qm-vedic #qm-dash-private .pv-tablist { display: flex; flex: none; border-bottom: 1px solid var(--v-ink); background: var(--v-white); overflow-x: auto; scrollbar-width: none; }
+body.qm-vedic #qm-dash-private .pv-tab {
+  flex: 1 1 0; min-width: 0; display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 48px; padding: 0 10px;
+  border: 0; border-right: 1px solid var(--v-grey-light); background: transparent; color: var(--v-ink); font: 400 0.95rem/1.2 var(--v-font-body); white-space: nowrap; cursor: pointer;
+}
+body.qm-vedic #qm-dash-private .pv-tab:last-child { border-right: 0; }
+body.qm-vedic #qm-dash-private .pv-tab:hover { background: var(--v-paper); }
+body.qm-vedic #qm-dash-private .pv-tab:focus-visible { outline: 3px solid #0C2D52; outline-offset: -3px; }
+body.qm-vedic #qm-dash-private .pv-tab .pv-tab-ico { width: 17px; height: 17px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+body.qm-vedic #qm-dash-private .pv-tab-n { min-width: 20px; height: 20px; padding: 0 5px; border-radius: 10px; background: var(--v-grey-light); color: var(--v-ink); font: 700 0.75rem/20px var(--v-font-body); text-align: center; }
+body.qm-vedic #qm-dash-private .pv-tab-n[hidden] { display: none; }
+body.qm-vedic #qm-dash-private .pv-tab.is-active:not(#qm-none) { background: #0C2D52 !important; color: #FFFFFF !important; font-weight: 700; }
+body.qm-vedic #qm-dash-private .pv-tab.is-active:not(#qm-none) .pv-tab-ico { stroke: #FFFFFF !important; }
+body.qm-vedic #qm-dash-private .pv-tab.is-active:not(#qm-none) :is(span, .pv-tab-n) { color: #FFFFFF !important; }
+body.qm-vedic #qm-dash-private .pv-tab.is-active .pv-tab-n { background: rgba(255, 255, 255, 0.2); }
+body.qm-vedic #qm-dash-private .pv-panels { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 12px; }
+body.qm-vedic #qm-dash-private .pv-panel > .pv-card { margin: 4px 4px 14px; padding: 16px 18px; }
+body.qm-vedic #qm-dash-private .pv-panel > .pv-card:last-child { margin-bottom: 4px; }
+body.qm-vedic #qm-dash-private .pv-panel[hidden] { display: none; }
+/* Identity: three columns on wide screens. */
+@media (min-width: 1000px) {
+  body.qm-vedic #qm-dash-private .pv-panel #pv-identity-card { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+/* Removed posts: each with its Delete button. */
+body.qm-vedic #qm-dash-private .bd-removed { list-style: none; margin: 0; padding: 0; }
+body.qm-vedic #qm-dash-private .bd-removed > li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; padding: 10px 0; border-top: 1px solid var(--v-grey-light); }
+body.qm-vedic #qm-dash-private .bd-removed > li > b { grid-column: 1; font-size: 0.875rem; color: var(--v-grey-dark); font-weight: 400; }
+body.qm-vedic #qm-dash-private .bd-removed > li > span { grid-column: 1; overflow-wrap: anywhere; }
+body.qm-vedic #qm-dash-private .bd-removed > li > .bd-removed-del { grid-column: 2; grid-row: 1 / span 2; align-self: center; min-height: 40px; }
+body.qm-vedic #qm-dash-private .bd-removed > li > .bd-removed-del.is-armed { border-color: #A52019 !important; color: #A52019 !important; font-weight: 700; }
+body.qm-vedic #qm-dash-private .bd-removed > li > .bd-removed-err { grid-column: 1 / -1; color: #A52019; }
+body.qm-vedic #qm-dash-private #removed-empty[hidden] { display: none; }
+/* The getting-started list, when open, sits above the two columns. */
+body.qm-vedic #qm-dash-private > #gs-card { margin: 4px 4px 18px; }
+
+/* Upright tablets: a narrower member column, tabs show their icons only (names stay for screen readers). */
+@media (min-width: 641px) and (max-width: 999px) {
+  body.qm-vedic #qm-dash-private .pv-layout { grid-template-columns: 236px minmax(0, 1fr); gap: 14px; }
+  body.qm-vedic #qm-dash-private .pv-me { padding: 12px; }
+  body.qm-vedic #qm-dash-private .pv-me .pv-avatar { width: 112px; height: 112px; line-height: 112px; }
+  body.qm-vedic #qm-dash-private .pv-me .pv-name { font-size: 1.4rem; }
+  body.qm-vedic #qm-dash-private .pv-me .pv-hero-actions .qm-btn { padding: 0 8px; font-size: 0.875rem; }
+  body.qm-vedic #qm-dash-private .pv-me-pid-row code { font-size: 0.95rem; }
+  body.qm-vedic #qm-dash-private .pv-tab { padding: 0 4px; gap: 3px; }
+  body.qm-vedic #qm-dash-private .pv-tab > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  body.qm-vedic #qm-dash-private .pv-tab .pv-tab-ico { width: 20px; height: 20px; }
+  body.qm-vedic #pv-identity-card { grid-template-columns: minmax(0, 1fr) !important; }
+}
+/* Sideways tablets: room for names, smaller gaps. */
+@media (min-width: 1000px) and (max-width: 1299px) {
+  body.qm-vedic #qm-dash-private .pv-layout { grid-template-columns: 270px minmax(0, 1fr); }
+  body.qm-vedic #qm-dash-private .pv-tab { font-size: 0.875rem; padding: 0 6px; gap: 5px; }
+}
+/* Phones: the member in a compact block on top, then the tabs; the page scrolls as usual. */
+@media (max-width: 640px) {
+  body.qm-vedic #qm-dash-private .pv-layout { display: block; height: auto; min-height: 0; margin: 0; }
+  body.qm-vedic #qm-dash-private .pv-me { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 8px 12px; padding: 12px; margin: 4px 4px 14px; text-align: left; overflow: visible; }
+  body.qm-vedic #qm-dash-private .pv-me .pv-hero { display: contents; }
+  body.qm-vedic #qm-dash-private .pv-me .pv-avatar-wrap { grid-row: 1; grid-column: 1; }
+  body.qm-vedic #qm-dash-private .pv-me .pv-avatar { width: 76px; height: 76px; line-height: 76px; font-size: 1.8rem; }
+  body.qm-vedic #qm-dash-private .pv-me .pv-hero-main { grid-row: 1; grid-column: 2; }
+  body.qm-vedic #qm-dash-private .pv-me .pv-name { font-size: 1.4rem; }
+  body.qm-vedic #qm-dash-private .pv-me .pv-chips { justify-content: flex-start; }
+  body.qm-vedic #qm-dash-private .pv-me .pv-hero-actions { grid-column: 1 / -1; justify-content: flex-start; }
+  body.qm-vedic #qm-dash-private .pv-me-pid { grid-column: 1 / -1; }
+  body.qm-vedic #qm-dash-private .pv-me-boxes { grid-column: 1 / -1; }
+  body.qm-vedic #qm-dash-private .pv-tabs { margin: 4px; overflow: visible; }
+  body.qm-vedic #qm-dash-private .pv-tablist { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+  body.qm-vedic #qm-dash-private .pv-tab { min-height: 46px; padding: 0 2px; gap: 2px; position: relative; }
+  body.qm-vedic #qm-dash-private .pv-tab > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  body.qm-vedic #qm-dash-private .pv-tab .pv-tab-ico { width: 20px; height: 20px; }
+  body.qm-vedic #qm-dash-private .pv-tab-n { position: absolute; top: 3px; right: 2px; min-width: 16px; height: 16px; font-size: 0.7rem; line-height: 16px; padding: 0 3px; }
+  body.qm-vedic #qm-dash-private .pv-panels { overflow: visible; padding: 8px 4px; }
+  body.qm-vedic #qm-dash-private .pv-panel > .pv-card { padding: 14px; }
+}
+/* Karma first, then Qoins; the boxes keep to the number and one link (details are behind the link). */
+body.qm-vedic #qm-dash-private .pv-me-boxes > #qm-karma-card { order: 1; }
+body.qm-vedic #qm-dash-private .pv-me-boxes > #qm-wallet-card { order: 2; }
+body.qm-vedic #qm-dash-private .pv-me-boxes :is(#qm-wallet-locked-note, #qm-karma-history-empty) { display: none !important; }
+body.qm-vedic #qm-dash-private .pv-me-boxes .qm-btn { display: inline; text-align: left; }
+/* The four buttons under the name: two by two. */
+body.qm-vedic #qm-dash-private .pv-me .pv-hero-actions { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+body.qm-vedic #qm-dash-private .pv-me .pv-hero-actions .qm-btn { justify-content: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+body.qm-vedic #qm-dash-private .pv-me .pv-hero-actions .qm-btn:only-child, body.qm-vedic #qm-dash-private .pv-me .pv-hero-actions .qm-btn:nth-child(3):last-child { grid-column: 1 / -1; }
+@media (max-width: 640px) {
+  body.qm-vedic #qm-dash-private .pv-me .pv-hero-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-height: 820px) and (min-width: 641px) {
+  body.qm-vedic #qm-dash-private .pv-me .pv-avatar { width: 104px; height: 104px; line-height: 104px; }
+  body.qm-vedic #qm-dash-private .pv-me { gap: 7px; padding-top: 12px; }
+  body.qm-vedic #qm-dash-private .pv-me .pv-name { font-size: 1.45rem; }
+}

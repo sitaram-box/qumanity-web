@@ -95,5 +95,7 @@
   "board.voting_left": "મતદાન · {left}",
   "board.waiting_one": "1 પોસ્ટ તમારા મતની રાહ જુએ છે",
   "board.write_something": "પોસ્ટ કરવા કંઈક લખો",
-  "board.write_your_post_price": "તમારી પોસ્ટ લખો · {price}"
+  "board.write_your_post_price": "તમારી પોસ્ટ લખો · {price}",
+  "dash.removed.delete": "કાઢી નાખો",
+  "dash.removed.delete_confirm": "કાયમ માટે કાઢવી?"
 }

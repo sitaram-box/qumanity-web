@@ -95,5 +95,7 @@
   "board.voting_left": "ভোট চলছে · {left}",
   "board.waiting_one": "১টি পোস্ট আপনার ভোটের অপেক্ষায়",
   "board.write_something": "পোস্ট করতে কিছু লিখুন",
-  "board.write_your_post_price": "আপনার পোস্ট লিখুন · {price}"
+  "board.write_your_post_price": "আপনার পোস্ট লিখুন · {price}",
+  "dash.removed.delete": "মুছুন",
+  "dash.removed.delete_confirm": "স্থায়ীভাবে মুছবেন?"
 }

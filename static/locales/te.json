@@ -4570,5 +4570,15 @@
   "dash.dock.sub_global": "అన్ని జీవులు",
   "dash.dock.sub_personal": "కుటుంబం మరియు స్నేహితులు",
   "dash.dock.sub_private": "మీరు మాత్రమే",
-  "dash.dock.sub_public": "గ్రామం నుండి భూమి వరకు"
+  "dash.dock.sub_public": "గ్రామం నుండి భూమి వరకు",
+  "dash.pv.admin": "అడ్మిన్",
+  "dash.pv.copied": "కాపీ అయింది",
+  "dash.pv.copy": "కాపీ",
+  "dash.pv.private_account": "వ్యక్తిగత ఖాతా",
+  "dash.pv.removed": "తీసివేసినవి",
+  "dash.pv.reports": "రిపోర్టులు",
+  "dash.removed.delete": "తొలగించు",
+  "dash.removed.delete_confirm": "శాశ్వతంగా తొలగించాలా?",
+  "dash.removed.delete_note": "తొలగిస్తే పోస్ట్ వెంటనే మీ జాబితా నుండి పోతుంది. చట్టం ప్రకారం 180 రోజులు ఒక సీలు చేసిన కాపీని ఉంచుతాము; తర్వాత అది చెరిపివేయబడుతుంది.",
+  "dash.removed.none": "తీసివేసిన పోస్టులు లేవు."
 }

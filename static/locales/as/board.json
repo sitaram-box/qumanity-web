@@ -95,5 +95,7 @@
   "board.voting_left": "ভোট চলি আছে · {left}",
   "board.waiting_one": "১টা পোষ্টে আপোনাৰ ভোটৰ অপেক্ষা কৰিছে",
   "board.write_something": "পোষ্ট কৰিবলৈ কিবা লিখক",
-  "board.write_your_post_price": "আপোনাৰ পোষ্ট লিখক · {price}"
+  "board.write_your_post_price": "আপোনাৰ পোষ্ট লিখক · {price}",
+  "dash.removed.delete": "মচক",
+  "dash.removed.delete_confirm": "চিৰদিনৰ বাবে মচিব?"
 }

@@ -4570,5 +4570,15 @@
   "dash.dock.sub_global": "सर्व जीव",
   "dash.dock.sub_personal": "कुटुंब आणि मित्र",
   "dash.dock.sub_private": "फक्त तुम्ही",
-  "dash.dock.sub_public": "गावापासून पृथ्वीपर्यंत"
+  "dash.dock.sub_public": "गावापासून पृथ्वीपर्यंत",
+  "dash.pv.admin": "ॲडमिन",
+  "dash.pv.copied": "कॉपी झाले",
+  "dash.pv.copy": "कॉपी",
+  "dash.pv.private_account": "खाजगी खाते",
+  "dash.pv.removed": "काढलेल्या",
+  "dash.pv.reports": "तक्रारी",
+  "dash.removed.delete": "हटवा",
+  "dash.removed.delete_confirm": "कायमचे हटवायचे?",
+  "dash.removed.delete_note": "हटवल्यावर पोस्ट लगेच तुमच्या यादीतून जाते. कायद्यानुसार आम्ही 180 दिवस सीलबंद प्रत ठेवतो; नंतर ती पुसली जाते.",
+  "dash.removed.none": "काढलेल्या पोस्ट नाहीत."
 }

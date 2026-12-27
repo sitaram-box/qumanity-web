@@ -2079,9 +2079,26 @@ def api_board_comment():
 @login_required
 def api_board_removed():
     conn, user, _loc = _board_user()
-    posts = board_core.returned_posts(conn, user["id"])
-    conn.close()
+    try:
+        board_core.purge_discarded(conn)   # cheap; wipes only rows past their 180 sealed days
+        posts = board_core.returned_posts(conn, user["id"])
+    finally:
+        conn.close()
     return jsonify({"posts": posts})
+
+
+@app.route("/api/board/<int:post_id>/discard", methods=["POST"])
+@login_required
+@_board_error
+def api_board_discard(post_id):
+    """UI/UX Phase 2 (27 Dec 2026): the author deletes a returned post from their Removed list.
+    It is sealed for 180 days (IT Rules 2021), then wiped -- see board_core.discard_returned_post()."""
+    conn, user, _loc = _board_user()
+    try:
+        board_core.discard_returned_post(conn, user["id"], post_id)
+    finally:
+        conn.close()
+    return jsonify({"status": "ok"})
 
 
 def _village_id(loc):

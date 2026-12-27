@@ -214,8 +214,11 @@
     card = el("section", "gs-card");
     card.id = "gs-card";
     card.setAttribute("aria-labelledby", "gs-title");
+    // UI/UX Phase 2 (27 Dec 2026): above the one-screen Private account (profile column + tabs).
+    var layout = $(".pv-layout", panel);
     var hero = $(".pv-hero", panel);
-    if (hero && hero.nextSibling) panel.insertBefore(card, hero.nextSibling);
+    if (layout) panel.insertBefore(card, layout);
+    else if (hero && hero.nextSibling) hero.parentNode.insertBefore(card, hero.nextSibling);
     else panel.insertBefore(card, panel.firstChild);
     return card;
   }

@@ -4570,5 +4570,15 @@
   "dash.dock.sub_global": "બધા જીવો",
   "dash.dock.sub_personal": "પરિવાર અને મિત્રો",
   "dash.dock.sub_private": "ફક્ત તમે",
-  "dash.dock.sub_public": "ગામથી પૃથ્વી સુધી"
+  "dash.dock.sub_public": "ગામથી પૃથ્વી સુધી",
+  "dash.pv.admin": "એડમિન",
+  "dash.pv.copied": "કૉપિ થયું",
+  "dash.pv.copy": "કૉપિ",
+  "dash.pv.private_account": "ખાનગી ખાતું",
+  "dash.pv.removed": "હટાવેલી",
+  "dash.pv.reports": "રિપોર્ટ",
+  "dash.removed.delete": "કાઢી નાખો",
+  "dash.removed.delete_confirm": "કાયમ માટે કાઢવી?",
+  "dash.removed.delete_note": "કાઢી નાખતાં પોસ્ટ તરત તમારી યાદીમાંથી હટી જાય છે. કાયદા મુજબ અમે 180 દિવસ સીલ કરેલી નકલ રાખીએ છીએ; પછી તે ભૂંસી નખાય છે.",
+  "dash.removed.none": "કોઈ હટાવેલી પોસ્ટ નથી."
 }

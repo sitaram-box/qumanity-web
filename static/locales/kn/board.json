@@ -95,5 +95,7 @@
   "board.voting_left": "ಮತದಾನ · {left}",
   "board.waiting_one": "1 ಪೋಸ್ಟ್ ನಿಮ್ಮ ಮತಕ್ಕಾಗಿ ಕಾಯುತ್ತಿದೆ",
   "board.write_something": "ಪೋಸ್ಟ್ ಮಾಡಲು ಏನಾದರೂ ಬರೆಯಿರಿ",
-  "board.write_your_post_price": "ನಿಮ್ಮ ಪೋಸ್ಟ್ ಬರೆಯಿರಿ · {price}"
+  "board.write_your_post_price": "ನಿಮ್ಮ ಪೋಸ್ಟ್ ಬರೆಯಿರಿ · {price}",
+  "dash.removed.delete": "ಅಳಿಸಿ",
+  "dash.removed.delete_confirm": "ಶಾಶ್ವತವಾಗಿ ಅಳಿಸುವುದೇ?"
 }

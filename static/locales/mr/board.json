@@ -95,5 +95,7 @@
   "board.voting_left": "मतदान · {left}",
   "board.waiting_one": "1 पोस्ट तुमच्या मताची वाट पाहत आहे",
   "board.write_something": "पोस्ट करण्यासाठी काहीतरी लिहा",
-  "board.write_your_post_price": "तुमची पोस्ट लिहा · {price}"
+  "board.write_your_post_price": "तुमची पोस्ट लिहा · {price}",
+  "dash.removed.delete": "हटवा",
+  "dash.removed.delete_confirm": "कायमचे हटवायचे?"
 }

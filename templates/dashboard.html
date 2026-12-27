@@ -264,6 +264,12 @@
         <a data-i18n="dash.guardians_link" class="qm-btn qm-btn-ghost" href="{{ url_for('guardians_page') }}">🤝 Guardians and Qoins</a>
       </div>
       {% endif %}
+      {#- UI/UX Phase 2 (owner 27 Dec 2026): the Private account on one screen. Left: the member
+          (big photo, name, buttons, Public ID, Karma and Qoins). Right: one open tab at a time;
+          a long tab scrolls inside its own box. Election history is off (show_election_history),
+          Recent Activities is gone, and Admin tools sit in their own tab for the Admin only. -#}
+      <div class="pv-layout">
+      <aside class="pv-me">
       <div class="pv-hero">
         <div class="pv-avatar-wrap">
           <div class="pv-avatar" id="pv-avatar" aria-hidden="true"
@@ -289,16 +295,46 @@
           <button data-i18n="dash.qm_dash_private.tutorial" data-i18n-attr="title:dash.qm_dash_private.replay_the_guided_tour" class="qm-btn qm-btn-ghost" id="tutorial-replay-btn" type="button" title="Replay the guided tour">🎓 Tutorial</button>
         </div>
       </div>
-
-      <div class="pv-grid pv-grid-compact">
+        <div class="pv-field pv-me-pid"><label data-i18n-html="dash.pv_identity_card.public_id_safe_to_share">🔎 Public ID <small class="pv-hint">safe to share</small></label>
+          <div class="pv-me-pid-row"><code id="pv-search-code">…</code><button type="button" class="sg-btn pv-copy-btn" id="pv-pid-copy" data-i18n="dash.pv.copy">Copy</button></div>
+          <small data-i18n="dash.pv_identity_card.others_can_find_you_with" class="pv-hintline">Others can find you with this 12-digit ID. It is the same number printed on your Q-Card and never changes.</small></div>
+        <div class="pv-me-boxes">
+        <article class="pv-card" id="qm-karma-card">
+          <h3><span class="pv-ico">🪷</span> <span data-i18n="karma">Karma</span> <small data-i18n="dash.qm_karma_card.a_social_credit_score_never" class="pv-hint">a Social Credit score — never money, separate from Qoins</small></h3>
+          <p class="qm-wallet-balance"><span id="qm-karma-total">0</span> <span data-i18n="dash.qm_karma_card.karma">Karma</span></p>
+          <p class="qm-dash-empty"><span data-i18n="dash.qm_karma_card.commercial">Commercial:</span> <span id="qm-karma-commercial">0</span> <span data-i18n="dash.qm_karma_card.non_commercial">· Non-commercial:</span> <span id="qm-karma-noncommercial">0</span></p>
+          <button data-i18n="dash.qm_karma_card.history" class="qm-btn qm-btn-ghost" id="qm-karma-history-btn" type="button">📜 History</button>
+          <ul class="qm-wallet-tx-list" id="qm-karma-history-list" hidden></ul>
+          <p data-i18n="dash.qm_karma_card.no_karma_entries_yet" class="qm-dash-empty" id="qm-karma-history-empty" hidden>No karma entries yet.</p>
+        </article>
+        <article class="pv-card" id="qm-wallet-card">
+          <h3><span class="pv-ico">💰</span> <span data-i18n="wallet">Qoins Wallet</span></h3>
+          <p class="qm-wallet-balance"><span id="qm-wallet-balance">0</span> <span data-i18n="dash.qm_wallet_card.qoins">Qoins</span></p>
+          <p data-i18n="dash.qm_wallet_card.some_qoins_are_locked_until" class="qm-dash-empty" id="qm-wallet-locked-note" hidden>Some Qoins are locked until you cast your first election vote.</p>
+          <button data-i18n="dash.qm_wallet_card.full_statistics" class="qm-btn qm-btn-ghost" id="qm-wallet-history-btn" type="button">📊 Full statistics</button>
+        </article>
+        </div>
+      </aside>
+      <div class="pv-tabs">
+        <div class="pv-tablist" role="tablist" data-i18n-attr="aria-label:dash.pv.private_account" aria-label="Private account">
+          <button type="button" role="tab" class="pv-tab" id="pv-tab-identity" data-pv-tab="identity" aria-controls="pv-panel-identity" aria-selected="false" tabindex="-1"><svg class="pv-tab-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1"/><circle cx="9" cy="11" r="2.2"/><path d="M5.5 16c.8-1.6 2-2.4 3.5-2.4s2.7.8 3.5 2.4M14 10h5M14 13h4"/></svg><span data-i18n="identity">Identity</span></button>
+          <button type="button" role="tab" class="pv-tab" id="pv-tab-qmail" data-pv-tab="qmail" aria-controls="pv-panel-qmail" aria-selected="false" tabindex="-1"><svg class="pv-tab-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12"/><path d="M3 7l9 6 9-6"/></svg><span data-i18n="dash.qm_qmail_card.qmail">Q-Mail</span></button>
+          <button type="button" role="tab" class="pv-tab" id="pv-tab-locations" data-pv-tab="locations" aria-controls="pv-panel-locations" aria-selected="false" tabindex="-1"><svg class="pv-tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.5-6-11a6 6 0 0112 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg><span data-i18n="locations">Locations</span></button>
+          <button type="button" role="tab" class="pv-tab" id="pv-tab-reports" data-pv-tab="reports" aria-controls="pv-panel-reports" aria-selected="false" tabindex="-1"><svg class="pv-tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg><span data-i18n="dash.pv.reports">Reports</span> <b class="pv-tab-n" id="pv-reports-count" hidden></b></button>
+          <button type="button" role="tab" class="pv-tab" id="pv-tab-removed" data-pv-tab="removed" aria-controls="pv-panel-removed" aria-selected="false" tabindex="-1"><svg class="pv-tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg><span data-i18n="dash.pv.removed">Removed</span> <b class="pv-tab-n" id="pv-removed-count" hidden></b></button>
+          <button type="button" role="tab" class="pv-tab" id="pv-tab-settings" data-pv-tab="settings" aria-controls="pv-panel-settings" aria-selected="false" tabindex="-1"><svg class="pv-tab-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg><span data-i18n="settings">Settings</span></button>
+          {% if is_admin %}
+          <button type="button" role="tab" class="pv-tab" id="pv-tab-admin" data-pv-tab="admin" aria-controls="pv-panel-admin" aria-selected="false" tabindex="-1"><svg class="pv-tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span data-i18n="dash.pv.admin">Admin</span></button>
+          {% endif %}
+        </div>
+        <div class="pv-panels">
+          <div class="pv-panel" role="tabpanel" id="pv-panel-identity" aria-labelledby="pv-tab-identity" hidden>
         <article class="pv-card" id="pv-identity-card">
           <h3><span class="pv-ico">🆔</span> <span data-i18n="identity">Identity</span></h3>
           <div class="pv-field"><label data-i18n="private_id_label">Private ID (9 digits)</label>
             <div class="pv-secret"><code id="private-code">•••••••••</code><button data-i18n="dash.pv_identity_card.show" type="button" class="sg-btn" id="private-code-btn">Show</button></div>
             <small data-i18n="dash.pv_identity_card.keep_it_private_it_is" class="pv-hint pv-hintline">Keep it private — it is your sign-in ID.</small></div>
           <div class="pv-field"><label data-i18n="account_id">Account ID</label><code>{{ profile.account_id }}</code></div>
-          <div class="pv-field"><label data-i18n-html="dash.pv_identity_card.public_id_safe_to_share">🔎 Public ID <small class="pv-hint">safe to share</small></label><code id="pv-search-code">…</code>
-            <small data-i18n="dash.pv_identity_card.others_can_find_you_with" class="pv-hintline">Others can find you with this 12-digit ID. It is the same number printed on your Q-Card and never changes.</small></div>
           <div class="pv-mini" style="margin-top:8px;">
             <div><label data-i18n="dob">Date of birth</label><b data-i18n-date="{{ profile.dob }}">{{ profile.dob }}</b>{% if profile.birth_time_known %}<small>{{ (profile.tob or "")[:5] }}</small>{% else %}<small data-i18n="dash.birth.time_not_added" class="pv-birth-missing">Birth time not added yet</small>{% endif %}</div>
             <div><label data-i18n="email">Email</label><b>{{ profile.email or "—" }}</b></div>
@@ -310,7 +346,8 @@
           <button data-i18n="dash.pv_identity_card.past_account_ids" type="button" class="sg-btn" id="account-history-btn" style="margin-top:6px;">Past Account IDs →</button>
           <div id="account-history-box" hidden></div>
         </article>
-
+          </div>
+          <div class="pv-panel" role="tabpanel" id="pv-panel-qmail" aria-labelledby="pv-tab-qmail" hidden>
         <article class="pv-card" id="qm-qmail-card">
           <h3><span class="pv-ico">✉️</span> <span data-i18n="dash.qm_qmail_card.qmail">Q-Mail</span> <small data-i18n="dash.qm_qmail_card.internal_messaging_only_not_a" class="pv-hint">internal messaging only — not a real inbox; nothing from outside Qumanity reaches this address</small></h3>
           <div id="qm-qmail-inactive">
@@ -328,7 +365,8 @@
           </div>
           <p class="qm-timeline-note" id="qm-qmail-changed-banner" hidden></p>
         </article>
-
+          </div>
+          <div class="pv-panel" role="tabpanel" id="pv-panel-locations" aria-labelledby="pv-tab-locations" hidden>
         <article class="pv-card pv-card-wide">
           <h3><span class="pv-ico">📍</span> <span data-i18n="locations">Locations</span></h3>
           <table class="pv-loc-table">
@@ -348,63 +386,79 @@
             </tbody>
           </table>
         </article>
-
-        <!-- 2026-11-08 (Phase 1 workstream 1.5): simplified to the Qoin count + locked-share note
-             only, per the owner's request -- the full valuation/transaction breakdown now lives
-             in #qm-wallet-history-modal (see that modal's own comment for why it's separate from
-             #qm-stats-modal), reached by the same button, same id, same existing fetch. -->
-        <article class="pv-card" id="qm-wallet-card">
-          <h3><span class="pv-ico">💰</span> <span data-i18n="wallet">Qoins Wallet</span></h3>
-          <p class="qm-wallet-balance"><span id="qm-wallet-balance">0</span> <span data-i18n="dash.qm_wallet_card.qoins">Qoins</span></p>
-          <p data-i18n="dash.qm_wallet_card.some_qoins_are_locked_until" class="qm-dash-empty" id="qm-wallet-locked-note" hidden>Some Qoins are locked until you cast your first election vote.</p>
-          <button data-i18n="dash.qm_wallet_card.full_statistics" class="qm-btn qm-btn-ghost" id="qm-wallet-history-btn" type="button">📊 Full statistics</button>
-        </article>
-
-        <article class="pv-card" id="qm-karma-card">
-          <h3><span class="pv-ico">🪷</span> <span data-i18n="dash.qm_karma_card.your">Your</span> <span data-i18n="karma">Karma</span> <small data-i18n="dash.qm_karma_card.a_social_credit_score_never" class="pv-hint">a Social Credit score — never money, separate from Qoins</small></h3>
-          <p class="qm-wallet-balance"><span id="qm-karma-total">0</span> <span data-i18n="dash.qm_karma_card.karma">Karma</span></p>
-          <p class="qm-dash-empty"><span data-i18n="dash.qm_karma_card.commercial">Commercial:</span> <span id="qm-karma-commercial">0</span> <span data-i18n="dash.qm_karma_card.non_commercial">· Non-commercial:</span> <span id="qm-karma-noncommercial">0</span></p>
-          <button data-i18n="dash.qm_karma_card.history" class="qm-btn qm-btn-ghost" id="qm-karma-history-btn" type="button">📜 History</button>
-          <ul class="qm-wallet-tx-list" id="qm-karma-history-list" hidden></ul>
-          <p data-i18n="dash.qm_karma_card.no_karma_entries_yet" class="qm-dash-empty" id="qm-karma-history-empty" hidden>No karma entries yet.</p>
-        </article>
-
-        <article class="pv-card pv-card-wide" id="election-history-card">
-          <h3><span class="pv-ico">🗳️</span> <span data-i18n="election_history">Election history</span> <small data-i18n="dash.election_history_card.private_optional_only_you_see" class="pv-hint">private &amp; optional — only you see this</small></h3>
-          <div class="eh-grid">
-            <div>
-              <h4 data-i18n="dash.election_history_card.national_election">National Election</h4>
-              <div class="eh-row" id="eh-loksabha"></div>
-            </div>
-            <div>
-              <h4 data-i18n="dash.election_history_card.state_election">State Election</h4>
-              <div class="eh-row" id="eh-vidhansabha"></div>
-            </div>
           </div>
-          <button data-i18n="dash.election_history_card.save" type="button" class="qm-btn qm-btn-ghost" id="eh-save-btn">Save</button>
-          <p data-i18n="dash.election_history_card.saved" class="qm-timeline-note" id="eh-saved" hidden>Saved.</p>
-          <h4 data-i18n="dash.election_history_card.q_punch_village_council_your" style="margin-top:16px;">Q-Punch (village council) — your real ballots</h4>
-          <ul class="eh-qpunch" id="eh-qpunch"></ul>
-          <p data-i18n="dash.election_history_card.you_haven_t_voted_in" class="qm-dash-empty" id="eh-qpunch-empty" hidden>You haven't voted in a Q-Punch election yet.</p>
-        </article>
-
+          <div class="pv-panel" role="tabpanel" id="pv-panel-reports" aria-labelledby="pv-tab-reports" hidden>
         <article class="pv-card" id="qm-myreports-card">
           <h3><span class="pv-ico">🚨</span> <span data-i18n="my_reports">My Reports</span> <small data-i18n="dash.qm_myreports_card.private_only_you_and_the" class="pv-hint">private — only you and the holding council see these</small></h3>
           <ul class="qm-myreports-list" id="qm-myreports-list"></ul>
           <p data-i18n="dash.qm_myreports_card.you_haven_t_submitted_a" class="qm-dash-empty" id="qm-myreports-empty" hidden>You haven't submitted a Report yet.</p>
         </article>
-
-        <article class="pv-card" id="removed-card" hidden>
+          </div>
+          <div class="pv-panel" role="tabpanel" id="pv-panel-removed" aria-labelledby="pv-tab-removed" hidden>
+        <article class="pv-card" id="removed-card">
           <h3><span class="pv-ico">🗂️</span> <span data-i18n="removed_posts">Removed posts</span> <small data-i18n="dash.removed_card.saved_here_only_you_can" class="pv-hint">saved here, only you can see them</small></h3>
           <ul class="bd-removed" id="removed-list"></ul>
+          <p data-i18n="dash.removed.none" class="qm-dash-empty" id="removed-empty">No removed posts.</p>
+          <p data-i18n="dash.removed.delete_note" class="pv-hint pv-hintline">Delete takes a post off your list at once. The law asks us to keep a sealed copy for 180 days; then it is erased.</p>
         </article>
+          </div>
+          <div class="pv-panel" role="tabpanel" id="pv-panel-settings" aria-labelledby="pv-tab-settings" hidden>
+        <div class="pv-card pv-card-wide pv-settings">
+          <h3><span class="pv-ico">⚙️</span> <span data-i18n="settings">Settings</span> <small data-i18n="dash.qm_dash_private.language_pin_sign_out" class="pv-hint">Language, PIN, sign out</small></h3>
+          <div class="pv-settings-body">
+            <div class="pv-langs">
+              <div class="pv-lang"><label data-i18n="mother_tongue">Mother tongue</label><b title="{{ profile.mother_tongue }}">{{ profile.mother_tongue_native }}</b><small data-i18n="locked">locked</small></div>
+              <div class="pv-lang"><label data-i18n="second_lang">Second language</label><b data-i18n="dash.qm_dash_private.english">English</b><small data-i18n="locked">locked</small></div>
+            </div>
+            <div class="pv-field" id="pref-lang-field" style="margin-top:10px;">
+              <label data-i18n="pref_lang_title">Preferred language</label>
+              <div class="pv-lang-row" id="pref-lang-options"></div>
+            </div>
 
-        <article class="pv-card">
-          <h3><span class="pv-ico">🕘</span> <span data-i18n="activities">Recent Activities</span> <small data-i18n="dash.qm_dash_private.last_5" class="pv-hint">last 5</small></h3>
-          <p data-i18n="dash.qm_dash_private.no_activity_yet_activity_logging" class="qm-dash-empty">No activity yet</p>
-        </article>
+            <div class="pv-field" style="margin-top:14px;">
+              <label data-i18n="change_pin">Change PIN</label>
+              <form id="pin-change-form" class="pv-pin-form" novalidate>
+                <input data-i18n-attr="placeholder:dash.pin_change_form.current_pin" type="password" id="pin-current" pattern="(?=.*[A-Za-z0-9])[A-Za-z0-9!@#$%^&amp;*()_+\-=\[\]{}|;:'&quot;,.&lt;&gt;/?]{5}" maxlength="5" placeholder="Current PIN" autocomplete="current-password" required />
+                <input data-i18n-attr="placeholder:dash.pin_change_form.new_pin" type="password" id="pin-new" pattern="(?=.*[A-Za-z0-9])[A-Za-z0-9!@#$%^&amp;*()_+\-=\[\]{}|;:'&quot;,.&lt;&gt;/?]{5}" maxlength="5" placeholder="New PIN" autocomplete="new-password" required />
+                <button type="submit" class="qm-btn qm-btn-ghost" data-i18n="update_pin">Update PIN</button>
+              </form>
+              <p class="qm-summary-error" id="pin-change-error" hidden></p>
+              <p data-i18n="dash.qm_dash_private.pin_updated" class="qm-timeline-note" id="pin-change-success" hidden>PIN updated.</p>
+            </div>
 
-        {% if is_admin %}
+            {% if not profile.birth_time_known %}
+            <div class="pv-field" style="margin-top:14px;">
+              <label data-i18n="dash.qm_dash_private.birth_location">Birth location</label>
+              <button data-i18n="dash.qm_dash_private.update_birth_location" type="button" class="qm-btn qm-btn-ghost" id="update-birth-location-btn">📍 Update Birth Location</button>
+              <small data-i18n="dash.qm_dash_private.you_registered_without_an_exact" class="pv-hint pv-hintline">You registered without an exact birth time — once you have it, you can also confirm your exact birth location here.</small>
+            </div>
+            {% endif %}
+
+            {% if profile.religion_belief %}
+            <div class="pv-field" style="margin-top:14px;">
+              <label data-i18n="dash.qm_dash_private.spiritual_path">Spiritual path</label>
+              <p class="qm-timeline-note" style="margin:0 0 8px;"><span data-i18n="dash.religion.{{ profile.religion_belief }}">{{ profile.religion_belief.replace('_', ' ')|capitalize }}</span> <small data-i18n="dash.qm_dash_private.locked">(locked)</small></p>
+              <button data-i18n="dash.qm_dash_private.request_a_change" type="button" class="qm-btn qm-btn-ghost" id="request-religion-change-btn">🕉️ Request a Change</button>
+              <small data-i18n="dash.qm_dash_private.locked_after_registration_a_change" class="pv-hint pv-hintline">Locked after registration. A change needs your birth village council's approval.</small>
+            </div>
+            {% endif %}
+
+            <div class="pv-field" style="margin-top:14px;">
+              <a data-i18n="dash.my_data_link" class="qm-btn qm-btn-ghost" href="{{ url_for('my_data_page') }}">🛡️ Your data and safety</a>
+            </div>
+            {% if show_guardians_link %}
+            <div class="pv-field" style="margin-top:14px;">
+              <a data-i18n="dash.guardians_link" class="qm-btn qm-btn-ghost" href="{{ url_for('guardians_page') }}">🤝 Guardians and Qoins</a>
+            </div>
+            {% endif %}
+            <div class="pv-field" style="margin-top:14px;">
+              <button type="button" class="qm-btn qm-btn-ghost qm-logout-btn" data-i18n="sign_out">🚪 Sign out</button>
+            </div>
+          </div>
+        </div>
+          </div>
+          {% if is_admin %}
+          <div class="pv-panel" role="tabpanel" id="pv-panel-admin" aria-labelledby="pv-tab-admin" hidden>
         <article class="pv-card pv-card-wide" id="qm-testcycle-card">
           <h3><span class="pv-ico">🧪</span> <span data-i18n="dash.qm_testcycle_card.post_testing_cycle">Post Testing cycle</span> <small data-i18n="dash.qm_testcycle_card.admin_only_docs_test_cycle" class="pv-hint">Admin only — docs/test_cycle_design.md</small></h3>
           <div data-i18n="dash.qm_testcycle_card.no_testing_window_has_been" id="qm-testcycle-empty" class="qm-dash-empty" hidden>No testing window has been created yet.</div>
@@ -468,62 +522,34 @@
             </table>
           </div>
         </article>
-        {% endif %}
 
-        <details class="pv-card pv-card-wide pv-settings">
-          <summary><span class="pv-ico">⚙️</span> <span data-i18n="settings">Settings</span> <small data-i18n="dash.qm_dash_private.language_pin_sign_out" class="pv-hint">Language, PIN, sign out</small></summary>
-          <div class="pv-settings-body">
-            <div class="pv-langs">
-              <div class="pv-lang"><label data-i18n="mother_tongue">Mother tongue</label><b title="{{ profile.mother_tongue }}">{{ profile.mother_tongue_native }}</b><small data-i18n="locked">locked</small></div>
-              <div class="pv-lang"><label data-i18n="second_lang">Second language</label><b data-i18n="dash.qm_dash_private.english">English</b><small data-i18n="locked">locked</small></div>
+          </div>
+          {% endif %}
+        </div>
+      </div>
+      </div>
+      {% if show_election_history %}
+      <div class="pv-grid">
+        <article class="pv-card pv-card-wide" id="election-history-card">
+          <h3><span class="pv-ico">🗳️</span> <span data-i18n="election_history">Election history</span> <small data-i18n="dash.election_history_card.private_optional_only_you_see" class="pv-hint">private &amp; optional — only you see this</small></h3>
+          <div class="eh-grid">
+            <div>
+              <h4 data-i18n="dash.election_history_card.national_election">National Election</h4>
+              <div class="eh-row" id="eh-loksabha"></div>
             </div>
-            <div class="pv-field" id="pref-lang-field" style="margin-top:10px;">
-              <label data-i18n="pref_lang_title">Preferred language</label>
-              <div class="pv-lang-row" id="pref-lang-options"></div>
-            </div>
-
-            <div class="pv-field" style="margin-top:14px;">
-              <label data-i18n="change_pin">Change PIN</label>
-              <form id="pin-change-form" class="pv-pin-form" novalidate>
-                <input data-i18n-attr="placeholder:dash.pin_change_form.current_pin" type="password" id="pin-current" pattern="(?=.*[A-Za-z0-9])[A-Za-z0-9!@#$%^&amp;*()_+\-=\[\]{}|;:'&quot;,.&lt;&gt;/?]{5}" maxlength="5" placeholder="Current PIN" autocomplete="current-password" required />
-                <input data-i18n-attr="placeholder:dash.pin_change_form.new_pin" type="password" id="pin-new" pattern="(?=.*[A-Za-z0-9])[A-Za-z0-9!@#$%^&amp;*()_+\-=\[\]{}|;:'&quot;,.&lt;&gt;/?]{5}" maxlength="5" placeholder="New PIN" autocomplete="new-password" required />
-                <button type="submit" class="qm-btn qm-btn-ghost" data-i18n="update_pin">Update PIN</button>
-              </form>
-              <p class="qm-summary-error" id="pin-change-error" hidden></p>
-              <p data-i18n="dash.qm_dash_private.pin_updated" class="qm-timeline-note" id="pin-change-success" hidden>PIN updated.</p>
-            </div>
-
-            {% if not profile.birth_time_known %}
-            <div class="pv-field" style="margin-top:14px;">
-              <label data-i18n="dash.qm_dash_private.birth_location">Birth location</label>
-              <button data-i18n="dash.qm_dash_private.update_birth_location" type="button" class="qm-btn qm-btn-ghost" id="update-birth-location-btn">📍 Update Birth Location</button>
-              <small data-i18n="dash.qm_dash_private.you_registered_without_an_exact" class="pv-hint pv-hintline">You registered without an exact birth time — once you have it, you can also confirm your exact birth location here.</small>
-            </div>
-            {% endif %}
-
-            {% if profile.religion_belief %}
-            <div class="pv-field" style="margin-top:14px;">
-              <label data-i18n="dash.qm_dash_private.spiritual_path">Spiritual path</label>
-              <p class="qm-timeline-note" style="margin:0 0 8px;"><span data-i18n="dash.religion.{{ profile.religion_belief }}">{{ profile.religion_belief.replace('_', ' ')|capitalize }}</span> <small data-i18n="dash.qm_dash_private.locked">(locked)</small></p>
-              <button data-i18n="dash.qm_dash_private.request_a_change" type="button" class="qm-btn qm-btn-ghost" id="request-religion-change-btn">🕉️ Request a Change</button>
-              <small data-i18n="dash.qm_dash_private.locked_after_registration_a_change" class="pv-hint pv-hintline">Locked after registration. A change needs your birth village council's approval.</small>
-            </div>
-            {% endif %}
-
-            <div class="pv-field" style="margin-top:14px;">
-              <a data-i18n="dash.my_data_link" class="qm-btn qm-btn-ghost" href="{{ url_for('my_data_page') }}">🛡️ Your data and safety</a>
-            </div>
-            {% if show_guardians_link %}
-            <div class="pv-field" style="margin-top:14px;">
-              <a data-i18n="dash.guardians_link" class="qm-btn qm-btn-ghost" href="{{ url_for('guardians_page') }}">🤝 Guardians and Qoins</a>
-            </div>
-            {% endif %}
-            <div class="pv-field" style="margin-top:14px;">
-              <button type="button" class="qm-btn qm-btn-ghost qm-logout-btn" data-i18n="sign_out">🚪 Sign out</button>
+            <div>
+              <h4 data-i18n="dash.election_history_card.state_election">State Election</h4>
+              <div class="eh-row" id="eh-vidhansabha"></div>
             </div>
           </div>
-        </details>
+          <button data-i18n="dash.election_history_card.save" type="button" class="qm-btn qm-btn-ghost" id="eh-save-btn">Save</button>
+          <p data-i18n="dash.election_history_card.saved" class="qm-timeline-note" id="eh-saved" hidden>Saved.</p>
+          <h4 data-i18n="dash.election_history_card.q_punch_village_council_your" style="margin-top:16px;">Q-Punch (village council) — your real ballots</h4>
+          <ul class="eh-qpunch" id="eh-qpunch"></ul>
+          <p data-i18n="dash.election_history_card.you_haven_t_voted_in" class="qm-dash-empty" id="eh-qpunch-empty" hidden>You haven't voted in a Q-Punch election yet.</p>
+        </article>
       </div>
+      {% endif %}
     </section>
 
 
@@ -1802,6 +1828,7 @@
   <script src="{{ url_for('static', filename='js/avatar.js') }}"></script>
   <script src="{{ url_for('static', filename='js/qmail_format.js') }}"></script>
   <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/pv_tabs.js') }}"></script>
   <!-- Birth-location picker only -- see the <link> note above. -->
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="{{ url_for('static', filename='js/india_map.js') }}"></script>

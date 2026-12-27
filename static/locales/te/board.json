@@ -95,5 +95,7 @@
   "board.voting_left": "ఓటింగ్ · {left}",
   "board.waiting_one": "1 పోస్ట్ మీ ఓటు కోసం ఎదురుచూస్తోంది",
   "board.write_something": "పోస్ట్ చేయడానికి ఏదైనా రాయండి",
-  "board.write_your_post_price": "మీ పోస్ట్ రాయండి · {price}"
+  "board.write_your_post_price": "మీ పోస్ట్ రాయండి · {price}",
+  "dash.removed.delete": "తొలగించు",
+  "dash.removed.delete_confirm": "శాశ్వతంగా తొలగించాలా?"
 }

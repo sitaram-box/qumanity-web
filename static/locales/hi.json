@@ -4570,5 +4570,15 @@
   "dash.dock.sub_global": "सभी प्राणी",
   "dash.dock.sub_personal": "परिवार और मित्र",
   "dash.dock.sub_private": "केवल आप",
-  "dash.dock.sub_public": "गाँव से पृथ्वी तक"
+  "dash.dock.sub_public": "गाँव से पृथ्वी तक",
+  "dash.pv.admin": "एडमिन",
+  "dash.pv.copied": "कॉपी हो गया",
+  "dash.pv.copy": "कॉपी",
+  "dash.pv.private_account": "निजी खाता",
+  "dash.pv.removed": "हटाई गई",
+  "dash.pv.reports": "रिपोर्ट",
+  "dash.removed.delete": "मिटाएँ",
+  "dash.removed.delete_confirm": "पक्का मिटाएँ?",
+  "dash.removed.delete_note": "मिटाने पर पोस्ट तुरंत आपकी सूची से हट जाती है। कानून के अनुसार हम 180 दिन तक एक बंद प्रति रखते हैं; फिर वह मिटा दी जाती है।",
+  "dash.removed.none": "कोई हटाई गई पोस्ट नहीं।"
 }

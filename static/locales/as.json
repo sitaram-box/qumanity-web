@@ -4570,5 +4570,15 @@
   "dash.dock.sub_global": "সকলো প্ৰাণী",
   "dash.dock.sub_personal": "পৰিয়াল আৰু বন্ধু",
   "dash.dock.sub_private": "কেৱল আপুনি",
-  "dash.dock.sub_public": "গাঁৱৰ পৰা পৃথিৱীলৈ"
+  "dash.dock.sub_public": "গাঁৱৰ পৰা পৃথিৱীলৈ",
+  "dash.pv.admin": "এডমিন",
+  "dash.pv.copied": "কপি হ'ল",
+  "dash.pv.copy": "কপি",
+  "dash.pv.private_account": "ব্যক্তিগত একাউণ্ট",
+  "dash.pv.removed": "আঁতৰোৱা",
+  "dash.pv.reports": "ৰিপ'ৰ্ট",
+  "dash.removed.delete": "মচক",
+  "dash.removed.delete_confirm": "চিৰদিনৰ বাবে মচিব?",
+  "dash.removed.delete_note": "মচিলে পোষ্টটো লগে লগে আপোনাৰ তালিকাৰ পৰা আঁতৰি যায়। আইন অনুসৰি আমি ১৮০ দিন এটা ছীল কৰা প্ৰতিলিপি ৰাখোঁ; তাৰ পিছত সেয়া মচি পেলোৱা হয়।",
+  "dash.removed.none": "কোনো আঁতৰোৱা পোষ্ট নাই।"
 }

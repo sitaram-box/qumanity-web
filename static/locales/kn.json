@@ -4570,5 +4570,15 @@
   "dash.dock.sub_global": "ಎಲ್ಲ ಜೀವಿಗಳು",
   "dash.dock.sub_personal": "ಕುಟುಂಬ ಮತ್ತು ಸ್ನೇಹಿತರು",
   "dash.dock.sub_private": "ನೀವು ಮಾತ್ರ",
-  "dash.dock.sub_public": "ಗ್ರಾಮದಿಂದ ಭೂಮಿಯವರೆಗೆ"
+  "dash.dock.sub_public": "ಗ್ರಾಮದಿಂದ ಭೂಮಿಯವರೆಗೆ",
+  "dash.pv.admin": "ಅಡ್ಮಿನ್",
+  "dash.pv.copied": "ನಕಲಿಸಲಾಗಿದೆ",
+  "dash.pv.copy": "ನಕಲಿಸಿ",
+  "dash.pv.private_account": "ಖಾಸಗಿ ಖಾತೆ",
+  "dash.pv.removed": "ತೆಗೆದವು",
+  "dash.pv.reports": "ವರದಿಗಳು",
+  "dash.removed.delete": "ಅಳಿಸಿ",
+  "dash.removed.delete_confirm": "ಶಾಶ್ವತವಾಗಿ ಅಳಿಸುವುದೇ?",
+  "dash.removed.delete_note": "ಅಳಿಸಿದರೆ ಪೋಸ್ಟ್ ತಕ್ಷಣ ನಿಮ್ಮ ಪಟ್ಟಿಯಿಂದ ಹೋಗುತ್ತದೆ. ಕಾನೂನಿನಂತೆ ನಾವು 180 ದಿನ ಮುಚ್ಚಿದ ಪ್ರತಿಯನ್ನು ಇಡುತ್ತೇವೆ; ನಂತರ ಅದನ್ನು ಅಳಿಸಲಾಗುತ್ತದೆ.",
+  "dash.removed.none": "ತೆಗೆದುಹಾಕಿದ ಪೋಸ್ಟ್‌ಗಳಿಲ್ಲ."
 }

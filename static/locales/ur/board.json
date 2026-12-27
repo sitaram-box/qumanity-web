@@ -95,5 +95,7 @@
   "board.voting_left": "ووٹنگ · {left}",
   "board.waiting_one": "1 پوسٹ آپ کے ووٹ کی منتظر ہے",
   "board.write_something": "پوسٹ کرنے کے لیے کچھ لکھیں",
-  "board.write_your_post_price": "اپنی پوسٹ لکھیں · {price}"
+  "board.write_your_post_price": "اپنی پوسٹ لکھیں · {price}",
+  "dash.removed.delete": "مٹائیں",
+  "dash.removed.delete_confirm": "ہمیشہ کے لیے مٹائیں؟"
 }

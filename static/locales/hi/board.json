@@ -95,5 +95,7 @@
   "board.voting_left": "वोटिंग · {left}",
   "board.waiting_one": "1 पोस्ट आपके वोट का इंतज़ार कर रही है",
   "board.write_something": "पोस्ट करने के लिए कुछ लिखें",
-  "board.write_your_post_price": "अपनी पोस्ट लिखें · {price}"
+  "board.write_your_post_price": "अपनी पोस्ट लिखें · {price}",
+  "dash.removed.delete": "मिटाएँ",
+  "dash.removed.delete_confirm": "पक्का मिटाएँ?"
 }

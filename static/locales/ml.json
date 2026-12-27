@@ -4570,5 +4570,15 @@
   "dash.dock.sub_global": "എല്ലാ ജീവികളും",
   "dash.dock.sub_personal": "കുടുംബവും സുഹൃത്തുക്കളും",
   "dash.dock.sub_private": "നിങ്ങൾ മാത്രം",
-  "dash.dock.sub_public": "ഗ്രാമം മുതൽ ഭൂമി വരെ"
+  "dash.dock.sub_public": "ഗ്രാമം മുതൽ ഭൂമി വരെ",
+  "dash.pv.admin": "അഡ്മിൻ",
+  "dash.pv.copied": "പകർത്തി",
+  "dash.pv.copy": "പകർത്തുക",
+  "dash.pv.private_account": "സ്വകാര്യ അക്കൗണ്ട്",
+  "dash.pv.removed": "നീക്കിയവ",
+  "dash.pv.reports": "റിപ്പോർട്ടുകൾ",
+  "dash.removed.delete": "ഇല്ലാതാക്കുക",
+  "dash.removed.delete_confirm": "എന്നേക്കുമായി ഇല്ലാതാക്കണോ?",
+  "dash.removed.delete_note": "ഇല്ലാതാക്കിയാൽ പോസ്റ്റ് ഉടൻ നിങ്ങളുടെ പട്ടികയിൽ നിന്ന് പോകും. നിയമപ്രകാരം 180 ദിവസം ഞങ്ങൾ ഒരു മുദ്രവെച്ച പകർപ്പ് സൂക്ഷിക്കും; പിന്നെ അത് മായ്ക്കും.",
+  "dash.removed.none": "നീക്കിയ പോസ്റ്റുകളൊന്നുമില്ല."
 }

@@ -95,5 +95,7 @@
   "board.voting_left": "Voting · {left}",
   "board.waiting_one": "1 post is waiting for your vote",
   "board.write_something": "Write something to post",
-  "board.write_your_post_price": "Write your post · {price}"
+  "board.write_your_post_price": "Write your post · {price}",
+  "dash.removed.delete": "Delete",
+  "dash.removed.delete_confirm": "Delete for good?"
 }

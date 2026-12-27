@@ -95,5 +95,7 @@
   "board.voting_left": "വോട്ടിംഗ് · {left}",
   "board.waiting_one": "1 പോസ്റ്റ് നിങ്ങളുടെ വോട്ടിനായി കാത്തിരിക്കുന്നു",
   "board.write_something": "പോസ്റ്റ് ചെയ്യാൻ എന്തെങ്കിലും എഴുതുക",
-  "board.write_your_post_price": "നിങ്ങളുടെ പോസ്റ്റ് എഴുതുക · {price}"
+  "board.write_your_post_price": "നിങ്ങളുടെ പോസ്റ്റ് എഴുതുക · {price}",
+  "dash.removed.delete": "ഇല്ലാതാക്കുക",
+  "dash.removed.delete_confirm": "എന്നേക്കുമായി ഇല്ലാതാക്കണോ?"
 }

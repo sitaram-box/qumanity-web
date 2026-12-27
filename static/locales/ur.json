@@ -4570,5 +4570,15 @@
   "dash.dock.sub_global": "تمام جاندار",
   "dash.dock.sub_personal": "خاندان اور دوست",
   "dash.dock.sub_private": "صرف آپ",
-  "dash.dock.sub_public": "گاؤں سے زمین تک"
+  "dash.dock.sub_public": "گاؤں سے زمین تک",
+  "dash.pv.admin": "ایڈمن",
+  "dash.pv.copied": "کاپی ہو گیا",
+  "dash.pv.copy": "کاپی",
+  "dash.pv.private_account": "نجی اکاؤنٹ",
+  "dash.pv.removed": "ہٹائی گئی",
+  "dash.pv.reports": "رپورٹیں",
+  "dash.removed.delete": "مٹائیں",
+  "dash.removed.delete_confirm": "ہمیشہ کے لیے مٹائیں؟",
+  "dash.removed.delete_note": "مٹانے پر پوسٹ فوراً آپ کی فہرست سے ہٹ جاتی ہے۔ قانون کے مطابق ہم 180 دن ایک مہر بند نقل رکھتے ہیں؛ پھر وہ مٹا دی جاتی ہے۔",
+  "dash.removed.none": "کوئی ہٹائی گئی پوسٹ نہیں۔"
 }

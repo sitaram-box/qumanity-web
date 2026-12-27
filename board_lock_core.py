@@ -182,7 +182,7 @@ def visible_post(conn, user_id, chain, post_id, is_admin=False):
     import board_core
     post = conn.execute("SELECT * FROM board_posts WHERE id = ?", (post_id,)).fetchone()
     if (not post or not board_core._is_resident(chain, post)
-            or (post["status"] == "returned_to_author" and post["author_id"] != user_id)):
+            or (post["status"] == "returned_to_author" and (post["author_id"] != user_id or post["discarded_at"]))):
         raise LookupError("Post not found")
     # Same rule as board_view(): an active test post is shown only to the Admin and demo accounts.
     if post["is_test"] and post["status"] == "active" and not is_admin and not _is_demo(conn, user_id):

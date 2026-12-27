@@ -1689,12 +1689,39 @@
   });
 
   // ---- removed posts, kept in the author's Private timeline ----
+  // UI/UX Phase 2 (owner 27 Dec 2026): each one has Delete. The first press asks "Delete for
+  // good?" on the same button; the second deletes it. It leaves the member's list at once; the
+  // server keeps it sealed for 180 days (IT Rules 2021) and then wipes it.
   var rl = document.getElementById("removed-list");
+  function removedCount(n) {
+    var c = document.getElementById("pv-removed-count");
+    if (c) { c.textContent = n ? fmt(n) : ""; c.hidden = !n; }
+    var empty = document.getElementById("removed-empty");
+    if (empty) empty.hidden = n > 0;
+  }
   if (rl) api("/api/board/removed").then(function (d) {
-    if (!d.posts.length) return;
-    document.getElementById("removed-card").hidden = false;
+    var card = document.getElementById("removed-card");
+    if (card) card.hidden = false;
+    removedCount(d.posts.length);
     d.posts.forEach(function (p) {
-      var li = el("li"); li.appendChild(el("b", "", p.level + " · " + p.group + " · score " + fmt(p.score))); li.appendChild(el("span", "", p.content)); rl.appendChild(li);
+      var li = el("li"); li.appendChild(el("b", "", p.level + " · " + p.group + " · score " + fmt(p.score))); li.appendChild(el("span", "", p.content));
+      var del = el("button", "qm-btn qm-btn-ghost bd-removed-del", T("dash.removed.delete", "Delete"));
+      del.type = "button";
+      var armed = false;
+      del.addEventListener("click", function () {
+        if (!armed) {
+          armed = true; del.textContent = T("dash.removed.delete_confirm", "Delete for good?"); del.classList.add("is-armed");
+          setTimeout(function () { if (armed && document.body.contains(del)) { armed = false; del.textContent = T("dash.removed.delete", "Delete"); del.classList.remove("is-armed"); } }, 5000);
+          return;
+        }
+        del.disabled = true;
+        api("/api/board/" + p.id + "/discard", {}).then(function () {
+          li.remove(); removedCount(rl.children.length);
+        }).catch(function (e) { del.disabled = false; armed = false; del.textContent = T("dash.removed.delete", "Delete"); del.classList.remove("is-armed"); alertLine(li, e.message); });
+      });
+      li.appendChild(del);
+      rl.appendChild(li);
     });
   }).catch(function () {});
+  function alertLine(li, msg) { var m = li.querySelector(".bd-removed-err") || li.appendChild(el("small", "bd-removed-err")); m.textContent = msg; m.setAttribute("role", "alert"); }
 })();
