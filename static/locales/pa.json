@@ -4265,5 +4265,9 @@
   "common.date.month_6": "ਜੂਨ",
   "common.date.month_7": "ਜੁਲਾਈ",
   "common.date.month_8": "ਅਗਸਤ",
-  "common.date.month_9": "ਸਤੰਬਰ"
+  "common.date.month_9": "ਸਤੰਬਰ",
+  "home.stats.go_to": "ਇੱਥੇ ਜਾਓ",
+  "home.stats.search_any": "ਕੋਈ ਵੀ ਥਾਂ ਲੱਭੋ: ਦੇਸ਼, ਰਾਜ, ਜ਼ਿਲ੍ਹਾ, ਤਹਿਸੀਲ",
+  "home.stats.search_none": "“{q}” ਨਾਂ ਦੀ ਕੋਈ ਥਾਂ ਨਹੀਂ ਮਿਲੀ। ਕੋਈ ਹੋਰ ਸ਼ਬਦ-ਜੋੜ ਅਜ਼ਮਾਓ।",
+  "home.stats.see_all": "ਸਾਰੇ {n} {places} ਦੇਖੋ"
 }

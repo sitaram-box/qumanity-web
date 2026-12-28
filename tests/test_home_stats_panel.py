@@ -125,6 +125,7 @@ check("home_stats.js loaded", "js/home_stats.js" in html)
 check("home_stats.css loaded (redesign 27 Dec 2026)", "css/home_stats.css" in html)
 check("place card: wrapping path, up button, place name, total",
       all(x in html for x in ('class="hs-crumbs" id="hm-path"', 'id="hs-up"', 'id="hs-here-name"', 'id="hm-total"')))
+check("search any place + Go to row (28 Dec 2026)", 'id="hs-jump-input"' in html and 'id="hs-down-chips"' in html)
 check("Places list with a find box", 'id="hm-rank-list"' in html and 'id="hs-find-input"' in html)
 check("phone tabs: Numbers, Places, Map", all(x in html for x in ('id="hm-tab-bd"', 'id="hm-tab-rank"', 'id="hs-tab-map"')))
 stats_block = html[html.index('id="hm-stats"'):html.index('id="hm-new"')]
@@ -134,6 +135,7 @@ check("panel asks for children", "children=1" in js)
 check("birth basis limited to state and above", "birth" in js and "state" in js)
 check("Places below a State count where people live now", 'BELOW_BIRTH[childLevel]' in js and 'statsUrl("present")' in js)
 check("names and counts written as text, never HTML", "innerHTML" not in js)
+check("search index covers continent to tehsil", all(f'level: "{lv}"' in js for lv in ("continent", "country", "zone", "state", "district", "tehsil")))
 
 os.unlink(_DB_PATH)
 print()

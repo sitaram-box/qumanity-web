@@ -4265,5 +4265,9 @@
   "common.date.month_6": "জুন",
   "common.date.month_7": "জুলাই",
   "common.date.month_8": "আগস্ট",
-  "common.date.month_9": "সেপ্টেম্বর"
+  "common.date.month_9": "সেপ্টেম্বর",
+  "home.stats.go_to": "এখানে যান",
+  "home.stats.search_any": "যেকোনো জায়গা খুঁজুন: দেশ, রাজ্য, জেলা, তহসিল",
+  "home.stats.search_none": "“{q}” নামে কোনো জায়গা পাওয়া গেল না। অন্য বানানে চেষ্টা করুন।",
+  "home.stats.see_all": "সব {n}টি {places} দেখুন"
 }

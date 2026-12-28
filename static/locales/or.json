@@ -4265,5 +4265,9 @@
   "common.date.month_6": "ଜୁନ",
   "common.date.month_7": "ଜୁଲାଇ",
   "common.date.month_8": "ଅଗଷ୍ଟ",
-  "common.date.month_9": "ସେପ୍ଟେମ୍ବର"
+  "common.date.month_9": "ସେପ୍ଟେମ୍ବର",
+  "home.stats.go_to": "ଏଠାକୁ ଯାଆନ୍ତୁ",
+  "home.stats.search_any": "ଯେକୌଣସି ସ୍ଥାନ ଖୋଜନ୍ତୁ: ଦେଶ, ରାଜ୍ୟ, ଜିଲ୍ଲା, ତହସିଲ",
+  "home.stats.search_none": "“{q}” ନାମରେ କୌଣସି ସ୍ଥାନ ମିଳିଲା ନାହିଁ। ଅନ୍ୟ ବନାନରେ ଚେଷ୍ଟା କରନ୍ତୁ।",
+  "home.stats.see_all": "ସମସ୍ତ {n}ଟି {places} ଦେଖନ୍ତୁ"
 }

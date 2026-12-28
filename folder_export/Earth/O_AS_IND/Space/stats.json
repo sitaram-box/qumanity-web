@@ -1,11 +1,11 @@
 {
   "location_id": "O_AS_IND",
   "location_type": "country",
-  "total_users": 1,
-  "fire_count": 1,
+  "total_users": 3,
+  "fire_count": 0,
   "earth_count": 0,
   "air_count": 0,
-  "water_count": 0,
+  "water_count": 3,
   "space_count": 0,
-  "updated_at": "2026-09-28 18:26:29"
+  "updated_at": "2026-12-27 23:59:59"
 }

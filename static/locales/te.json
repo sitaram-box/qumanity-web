@@ -4265,5 +4265,9 @@
   "common.date.month_6": "జూన్",
   "common.date.month_7": "జూలై",
   "common.date.month_8": "ఆగస్టు",
-  "common.date.month_9": "సెప్టెంబర్"
+  "common.date.month_9": "సెప్టెంబర్",
+  "home.stats.go_to": "ఇక్కడికి వెళ్ళండి",
+  "home.stats.search_any": "ఏ ప్రదేశమైనా వెతకండి: దేశం, రాష్ట్రం, జిల్లా, మండలం",
+  "home.stats.search_none": "“{q}” అనే ప్రదేశం దొరకలేదు. వేరే స్పెల్లింగ్‌తో ప్రయత్నించండి.",
+  "home.stats.see_all": "మొత్తం {n} {places} చూడండి"
 }

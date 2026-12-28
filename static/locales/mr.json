@@ -4265,5 +4265,9 @@
   "common.date.month_6": "जून",
   "common.date.month_7": "जुलै",
   "common.date.month_8": "ऑगस्ट",
-  "common.date.month_9": "सप्टेंबर"
+  "common.date.month_9": "सप्टेंबर",
+  "home.stats.go_to": "येथे जा",
+  "home.stats.search_any": "कोणतेही ठिकाण शोधा: देश, राज्य, जिल्हा, तालुका",
+  "home.stats.search_none": "“{q}” नावाचे ठिकाण सापडले नाही. दुसरे स्पेलिंग वापरून पाहा.",
+  "home.stats.see_all": "सर्व {n} {places} पाहा"
 }

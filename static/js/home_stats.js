@@ -357,6 +357,7 @@
     var note = $("hs-places-note");
     note.hidden = !livingNote;
     note.textContent = livingNote ? T("home.stats.places_living", "Birth places stop at the state, so these counts are for where people live now.") : "";
+    drawChips(childLevel);
     var input = $("hs-find-input");
     $("hs-find").hidden = places.length <= 8;
     input.value = "";
@@ -369,6 +370,41 @@
         : T("home.stats.places_no_smaller", "No smaller places are listed for {place} yet.", { place: hereName() })));
     }
   }
+  // "Go to": the biggest places one level down, right under the place's name, so the way down is
+  // in sight at every level (owner 28 Dec 2026: from Earth there seemed to be no way to a continent).
+  function drawChips(childLevel) {
+    var CHIPS = window.matchMedia && window.matchMedia("(max-width: 600px)").matches ? 4 : 6;   // phones: one or two rows
+    var box = $("hs-down"), row = $("hs-down-chips");
+    row.textContent = "";
+    box.hidden = !childLevel || !places.length;
+    if (box.hidden) return;
+    var withMembers = places.filter(function (p) { return weight(p.n) > 0; });
+    var pick = (withMembers.length ? withMembers : places).slice(0, CHIPS);
+    pick.forEach(function (p) {
+      var b = el("button", "hs-chipgo");
+      b.type = "button";
+      b.setAttribute("data-chip", p.id);
+      var nm = el("span", "", placeName(p)); nm.setAttribute("dir", "auto");
+      b.appendChild(nm);
+      if (weight(p.n) > 0) b.appendChild(el("b", "", fmt(p.n)));
+      b.addEventListener("click", function () { goChild(childLevel, p.id, p.name, p.name_local); });
+      row.appendChild(b);
+    });
+    if (places.length > pick.length) {
+      var all = el("button", "hs-chipgo is-all", T("home.stats.see_all", "See all {n} {places}", { n: fmt(places.length), places: levelPlural(childLevel) }) + " ›");
+      all.type = "button";
+      all.addEventListener("click", showAllPlaces);
+      row.appendChild(all);
+    }
+  }
+  function showAllPlaces() {
+    viewTo("rank");
+    var card = $("hm-rank");
+    var narrow = window.matchMedia && window.matchMedia("(max-width: 900px)").matches;
+    var target = narrow ? dlg.querySelector(".hs-tabs") : card;
+    if (target && target.scrollIntoView) target.scrollIntoView({ block: "start", behavior: "smooth" });
+  }
+
   function drawList(childLevel) {
     var ol = $("hm-rank-list");
     ol.textContent = "";
@@ -404,6 +440,139 @@
     more.hidden = hits.length <= LIST_MAX;
     more.textContent = more.hidden ? "" : T("home.stats.list_more", "Showing {n} of {total}. Type a name to find the rest.", { n: fmt(LIST_MAX), total: fmt(hits.length) });
   }
+
+  // ---- Search any place (owner 28 Dec 2026: "select and view the statistics easily and fast") ----
+  // One list of every continent, country, zone, state, district and tehsil the site knows, each
+  // with the chain of places above it, built once from the same three files the lists use.
+  // A pick sets the whole path at once. Villages are reached from their tehsil's Places list.
+  var index = null;
+  function buildIndex() {
+    if (index) return index;
+    index = Promise.all([world(), sub(), districtsFile()]).then(function (r) {
+      var out = [];
+      var w = r[0], sc = r[1], df = r[2];
+      var P = function (x) { return { id: x.id, name: x.name, name_local: x.name_local }; };
+      var countryChain = {};
+      (w.continents || []).forEach(function (c) {
+        out.push({ level: "continent", p: P(c), chain: { continent: P(c) } });
+        (c.countries || []).forEach(function (k) {
+          var ch = { continent: P(c), country: P(k) };
+          countryChain[k.id] = ch;
+          out.push({ level: "country", p: P(k), chain: ch });
+        });
+      });
+      var stateChain = {};
+      (sc.countries || []).forEach(function (k) {
+        var base = countryChain[k.id] || { continent: { id: "O_AS", name: "Asia" }, country: P(k) };
+        (k.zones || []).forEach(function (z) {
+          var zc = { continent: base.continent, country: base.country, zone: P(z) };
+          out.push({ level: "zone", p: P(z), chain: zc });
+          (z.states || []).forEach(function (st) {
+            var stc = { continent: base.continent, country: base.country, zone: P(z), state: P(st) };
+            stateChain[st.id] = stc;
+            out.push({ level: "state", p: P(st), chain: stc });
+          });
+        });
+      });
+      Object.keys(df.states || {}).forEach(function (sid) {
+        var stc = stateChain[sid];
+        if (!stc) return;
+        (df.states[sid].districts || []).forEach(function (d) {
+          var dc = Object.assign({}, stc, { district: P(d) });
+          out.push({ level: "district", p: P(d), chain: dc });
+          (d.tehsils || []).forEach(function (t) {
+            out.push({ level: "tehsil", p: P(t), chain: Object.assign({}, dc, { tehsil: P(t) }) });
+          });
+        });
+      });
+      out.forEach(function (e) { e.k1 = normFind(e.p.name); e.k2 = normFind(e.p.name_local); });
+      return out;
+    });
+    index.catch(function () { index = null; });
+    return index;
+  }
+  var RANK = { continent: 0, country: 1, zone: 2, state: 3, district: 4, tehsil: 5 };
+  var jumpHits = [], jumpActive = -1;
+  function jumpSearch() {
+    var input = $("hs-jump-input"), list = $("hs-jump-list");
+    var raw = input.value.trim(), q = normFind(raw);
+    if (!q) { closeJump(); return; }
+    buildIndex().then(function (all) {
+      if (normFind(input.value.trim()) !== q) return;
+      var hits = [];
+      all.forEach(function (e) {
+        var a = e.k1.indexOf(q), b = e.k2 ? e.k2.indexOf(q) : -1;
+        if (a === -1 && b === -1) return;
+        var start = a === 0 || b === 0;
+        var exact = e.k1 === q || e.k2 === q;
+        hits.push({ e: e, score: (exact ? 0 : start ? 10 : 20) + RANK[e.level] });
+      });
+      hits.sort(function (x, y) { return x.score - y.score || placeName(x.e.p).localeCompare(placeName(y.e.p)); });
+      jumpHits = hits.slice(0, 12).map(function (h) { return h.e; });
+      jumpActive = -1;
+      list.textContent = "";
+      jumpHits.forEach(function (e, i) {
+        var li = el("li");
+        li.setAttribute("role", "presentation");
+        var b = el("button", "hs-jump-go");
+        b.type = "button";
+        b.setAttribute("role", "option");
+        b.id = "hs-jump-opt-" + i;
+        var nm = el("span", "", placeName(e.p)); nm.setAttribute("dir", "auto");
+        b.appendChild(nm);
+        var sm = el("small");
+        sm.appendChild(el("b", "", levelLabel(e.level)));
+        var up = LEVELS.slice(1, LEVELS.indexOf(e.level)).filter(function (lv) { return e.chain[lv] && lv !== "zone"; })
+          .reverse().map(function (lv) { return placeName(e.chain[lv]); });
+        if (up.length) sm.appendChild(document.createTextNode(" · " + up.join(" · ")));
+        b.appendChild(sm);
+        b.addEventListener("click", function () { jumpTo(e); });
+        li.appendChild(b);
+        list.appendChild(li);
+      });
+      if (!jumpHits.length) list.appendChild(el("li", "is-note", T("home.stats.search_none", "No place matches “{q}”. Try another spelling.", { q: raw })));
+      list.hidden = false;
+      input.setAttribute("aria-expanded", "true");
+    }).catch(function () {});
+  }
+  function closeJump() {
+    $("hs-jump-list").hidden = true;
+    $("hs-jump-list").textContent = "";
+    $("hs-jump-input").setAttribute("aria-expanded", "false");
+    $("hs-jump-input").removeAttribute("aria-activedescendant");
+    jumpHits = []; jumpActive = -1;
+  }
+  function jumpTo(e) {
+    path = {};
+    LEVELS.slice(1).forEach(function (lv) { if (e.chain[lv]) path[lv] = Object.assign({}, e.chain[lv]); });
+    $("hs-jump-input").value = "";
+    closeJump();
+    refresh();
+    if (dlg.scrollTo) dlg.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  function moveActive(d) {
+    if (!jumpHits.length) return;
+    jumpActive = (jumpActive + d + jumpHits.length) % jumpHits.length;
+    Array.prototype.forEach.call($("hs-jump-list").querySelectorAll(".hs-jump-go"), function (b, i) {
+      b.classList.toggle("is-active", i === jumpActive);
+      if (i === jumpActive) { $("hs-jump-input").setAttribute("aria-activedescendant", b.id); b.scrollIntoView({ block: "nearest" }); }
+    });
+  }
+  (function () {
+    var input = $("hs-jump-input"), timer = null;
+    input.addEventListener("input", function () { clearTimeout(timer); timer = setTimeout(jumpSearch, 120); });
+    input.addEventListener("focus", function () { buildIndex(); });
+    input.addEventListener("keydown", function (ev) {
+      if (ev.key === "ArrowDown") { ev.preventDefault(); moveActive(1); }
+      else if (ev.key === "ArrowUp") { ev.preventDefault(); moveActive(-1); }
+      else if (ev.key === "Enter") {
+        ev.preventDefault();
+        var e = jumpHits[jumpActive >= 0 ? jumpActive : 0];
+        if (e) jumpTo(e);
+      } else if (ev.key === "Escape" && !$("hs-jump-list").hidden) { ev.preventDefault(); ev.stopPropagation(); closeJump(); }
+    });
+    document.addEventListener("click", function (ev) { if (!$("hs-jump").contains(ev.target)) closeJump(); });
+  })();
 
   // ---- Tabs (phones and upright tablets) ----
   function viewTo(which) {
@@ -652,6 +821,7 @@
   document.addEventListener("qm-lang", function () {
     if (!started) return;
     cache = {};
+    index = null;
     LEVELS.forEach(function (lv) { if (path[lv]) delete path[lv].name_local; });
     refresh();
   });

@@ -232,11 +232,24 @@
         <button type="button" class="hs-x" id="hm-stats-close" data-i18n-attr="aria-label:home.dialog.close" aria-label="Close">×</button>
       </header>
 
-      <section class="hs-place" aria-live="polite">
+      <section class="hs-place">
+        {# Owner 28 Dec 2026: "difficult to explore the locations ... select and view the statistics
+           easily and fast". Search jumps straight to any continent, country, state, district or
+           tehsil; the "Go to" row under the place opens the biggest places one level down. #}
+        <div class="hs-jump" id="hs-jump">
+          <label class="hs-find hs-jump-box">
+            <span class="hs-find-ico" aria-hidden="true">⌕</span>
+            <input type="search" id="hs-jump-input" autocomplete="off" spellcheck="false" role="combobox"
+                   aria-expanded="false" aria-controls="hs-jump-list" aria-autocomplete="list"
+                   data-i18n-attr="placeholder:home.stats.search_any|aria-label:home.stats.search_any"
+                   placeholder="Search any place: country, state, district, tehsil" aria-label="Search any place: country, state, district, tehsil" />
+          </label>
+          <ul class="hs-jump-list" id="hs-jump-list" role="listbox" hidden></ul>
+        </div>
         <nav class="hs-crumbs" id="hm-path" data-i18n-attr="aria-label:home.stats.path_aria" aria-label="Choose a place"></nav>
         <div class="hs-here">
           <button type="button" class="hs-up" id="hs-up" hidden><span aria-hidden="true">↑</span></button>
-          <div class="hs-here-text">
+          <div class="hs-here-text" aria-live="polite">
             <span class="hs-here-level" id="hs-here-level"></span>
             <h3 class="hs-here-name" id="hs-here-name" dir="auto"></h3>
           </div>
@@ -244,6 +257,10 @@
         <div class="hs-total">
           <b id="hm-total">—</b>
           <span id="hm-total-label"></span>
+        </div>
+        <div class="hs-down" id="hs-down" hidden>
+          <span class="hs-down-label" data-i18n="home.stats.go_to">Go to</span>
+          <div class="hs-down-chips" id="hs-down-chips"></div>
         </div>
         <div class="hs-basis">
           <span class="hs-basis-label" id="hm-basis-label" data-i18n="home.stats.count_by">Count people by</span>

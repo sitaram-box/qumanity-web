@@ -4265,5 +4265,9 @@
   "common.date.month_6": "ಜೂನ್",
   "common.date.month_7": "ಜುಲೈ",
   "common.date.month_8": "ಆಗಸ್ಟ್",
-  "common.date.month_9": "ಸೆಪ್ಟೆಂಬರ್"
+  "common.date.month_9": "ಸೆಪ್ಟೆಂಬರ್",
+  "home.stats.go_to": "ಇಲ್ಲಿಗೆ ಹೋಗಿ",
+  "home.stats.search_any": "ಯಾವುದೇ ಸ್ಥಳ ಹುಡುಕಿ: ದೇಶ, ರಾಜ್ಯ, ಜಿಲ್ಲೆ, ತಾಲ್ಲೂಕು",
+  "home.stats.search_none": "“{q}” ಹೆಸರಿನ ಸ್ಥಳ ಸಿಗಲಿಲ್ಲ. ಬೇರೆ ಕಾಗುಣಿತದಲ್ಲಿ ಪ್ರಯತ್ನಿಸಿ.",
+  "home.stats.see_all": "ಎಲ್ಲಾ {n} {places} ನೋಡಿ"
 }

@@ -4265,5 +4265,9 @@
   "common.date.month_6": "जून",
   "common.date.month_7": "जुलाई",
   "common.date.month_8": "अगस्त",
-  "common.date.month_9": "सितंबर"
+  "common.date.month_9": "सितंबर",
+  "home.stats.go_to": "यहाँ जाएँ",
+  "home.stats.search_any": "कोई भी जगह खोजें: देश, राज्य, ज़िला, तहसील",
+  "home.stats.search_none": "“{q}” नाम की कोई जगह नहीं मिली। दूसरी वर्तनी आज़माएँ।",
+  "home.stats.see_all": "सभी {n} {places} देखें"
 }

@@ -4265,5 +4265,9 @@
   "common.date.month_6": "જૂન",
   "common.date.month_7": "જુલાઈ",
   "common.date.month_8": "ઑગસ્ટ",
-  "common.date.month_9": "સપ્ટેમ્બર"
+  "common.date.month_9": "સપ્ટેમ્બર",
+  "home.stats.go_to": "અહીં જાઓ",
+  "home.stats.search_any": "કોઈ પણ સ્થળ શોધો: દેશ, રાજ્ય, જિલ્લો, તાલુકો",
+  "home.stats.search_none": "“{q}” નામનું કોઈ સ્થળ મળ્યું નહીં. બીજી જોડણી અજમાવો.",
+  "home.stats.see_all": "બધા {n} {places} જુઓ"
 }

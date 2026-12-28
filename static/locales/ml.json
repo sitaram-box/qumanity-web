@@ -4265,5 +4265,9 @@
   "common.date.month_6": "ജൂൺ",
   "common.date.month_7": "ജൂലൈ",
   "common.date.month_8": "ഓഗസ്റ്റ്",
-  "common.date.month_9": "സെപ്റ്റംബർ"
+  "common.date.month_9": "സെപ്റ്റംബർ",
+  "home.stats.go_to": "ഇവിടേക്ക് പോകുക",
+  "home.stats.search_any": "ഏത് സ്ഥലവും തിരയുക: രാജ്യം, സംസ്ഥാനം, ജില്ല, താലൂക്ക്",
+  "home.stats.search_none": "“{q}” എന്ന സ്ഥലം കണ്ടെത്തിയില്ല. മറ്റൊരു അക്ഷരവിന്യാസം പരീക്ഷിക്കുക.",
+  "home.stats.see_all": "എല്ലാ {n} {places} കാണുക"
 }

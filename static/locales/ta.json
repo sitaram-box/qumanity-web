@@ -4265,5 +4265,9 @@
   "common.date.month_6": "ஜூன்",
   "common.date.month_7": "ஜூலை",
   "common.date.month_8": "ஆகஸ்ட்",
-  "common.date.month_9": "செப்டம்பர்"
+  "common.date.month_9": "செப்டம்பர்",
+  "home.stats.go_to": "இங்கே செல்லுங்கள்",
+  "home.stats.search_any": "எந்த இடத்தையும் தேடுங்கள்: நாடு, மாநிலம், மாவட்டம், தாலுகா",
+  "home.stats.search_none": "“{q}” என்ற இடம் கிடைக்கவில்லை. வேறு எழுத்துக்கூட்டலில் முயலுங்கள்.",
+  "home.stats.see_all": "அனைத்து {n} {places} பாருங்கள்"
 }
