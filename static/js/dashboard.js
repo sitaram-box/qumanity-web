@@ -996,8 +996,8 @@
 
   // Who lives here (dashboard v2 mockup): one compact card from the same stats answer as the
   // charts below it, so its numbers are the same public (rounded, "<5") figures.
-  var AGE_KEYS = { A1: "dash.age_short.balak", A2: "dash.age_short.yuvak", A3: "dash.age_short.vridh", A4: "dash.age_short.mentor" };
-  var AGE_EN = { A1: "Balak", A2: "Yuvak", A3: "Vridh", A4: "Mentor" };
+  var AGE_KEYS = { A1: "dash.age_short.balak", A2: "dash.age_short.yuvak", A3: "dash.age_short.varishth", A4: "dash.age_short.vridh" };
+  var AGE_EN = { A1: "Balak", A2: "Yuvak", A3: "Varishth", A4: "Vridh" };
   function renderWho(prefix, stats) {
     var box = document.getElementById(prefix + "-who");
     if (!box) return;
@@ -1887,7 +1887,7 @@
   // /api/location/members/village sends the age category's short English name.
   function ageShortLabel(name) {
     return { Balak: T("dash.age_short.balak", "Balak"), Yuvak: T("dash.age_short.yuvak", "Yuvak"),
-             Vridh: T("dash.age_short.vridh", "Vridh"), Mentor: T("dash.age_short.mentor", "Mentor") }[name] || name;
+             Varishth: T("dash.age_short.varishth", "Varishth"), Vridh: T("dash.age_short.vridh", "Vridh") }[name] || name;
   }
 
   function openMemberPopup(member) {

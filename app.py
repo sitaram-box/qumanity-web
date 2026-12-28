@@ -5425,7 +5425,7 @@ def _profile_for(user_id):
     dob = dt.date.fromisoformat(user["dob"])
     today = dt.date.today()
     age_years = today.year - dob.year - ((today.month, today.day) < (dob.month, dob.day))
-    age_category = {"A1": "Balak (Child)", "A2": "Yuvak (Youth)", "A3": "Vridh (Elder)", "A4": "Mentor"}[
+    age_category = {"A1": "Balak (Child)", "A2": "Yuvak (Youth)", "A3": "Varishth (Senior)", "A4": "Vridh (Elder)"}[
         id_generator.age_code(dob)
     ]
 
@@ -8962,7 +8962,7 @@ def api_zodiac_current():
     return jsonify({"date": today.isoformat(), "sign": tropical["sign"], "element": tropical["element"]})
 
 
-_AGE_CATEGORY_NAMES = {"A1": "Balak", "A2": "Yuvak", "A3": "Vridh", "A4": "Mentor"}
+_AGE_CATEGORY_NAMES = {"A1": "Balak", "A2": "Yuvak", "A3": "Varishth", "A4": "Vridh"}
 
 
 @app.route("/api/zodiac/preview")

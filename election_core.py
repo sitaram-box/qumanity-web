@@ -527,7 +527,7 @@ def nomination_eligible(conn, user_row, cycle: dict) -> tuple[bool, str]:
         return False, "Nomination is only open to residents of this pilot village."
     age = _age_years(user_row["dob"], dt.date.today())
     if age < 25 or age > 60:
-        return False, "Candidates must be Yuvak or Vridh, aged 25 to 60."
+        return False, "Candidates must be Yuvak or Varishth, aged 25 to 60."
     # 2026-11-11 (Product Truth Audit, finding C29): karma was always shown next to a candidate's
     # name (candidates_for_cycle()/current_cycle_for_village() below) but never actually gated
     # candidacy -- the public candidate-requirement table claimed a 200 threshold that nothing

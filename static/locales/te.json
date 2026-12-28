@@ -1224,10 +1224,9 @@
   "dash.admin.stop_test_window": "యాక్టివ్‌గా ఉన్న పోస్ట్ టెస్టింగ్ విండోను ఆపాలా? దీనితో డెమో యూజర్లు తొలగించబడరు.",
   "dash.age_category.a1": "బాలుడు",
   "dash.age_category.a2": "యువకుడు",
-  "dash.age_category.a3": "వృద్ధుడు",
-  "dash.age_category.a4": "మెంటర్",
+  "dash.age_category.a3": "వరిష్ఠుడు",
+  "dash.age_category.a4": "వృద్ధుడు",
   "dash.age_short.balak": "బాలుడు",
-  "dash.age_short.mentor": "మెంటర్",
   "dash.age_short.vridh": "వృద్ధుడు",
   "dash.age_short.yuvak": "యువకుడు",
   "dash.birth_location.finish_zone_to_village": "కింద జోన్ నుండి గ్రామం వరకు ఎంపికను పూర్తి చేయండి.",
@@ -3944,7 +3943,7 @@
   "about.v3.acc_r1": "కోడ్",
   "about.v3.acc_r1m": "ప్రతి IDని ప్రత్యేకంగా ఉంచే చిన్న యాదృచ్ఛిక కోడ్",
   "about.v3.acc_r2m": "మీ పేరు, ఇంటి పేరు మొదటి అక్షరాలు",
-  "about.v3.acc_r3m": "GM పురుషుడు, GF స్త్రీ, GB ఇద్దరూ; A1 బాలక్ (25 లోపు), A2 యువక్ (25 నుంచి 49), A3 వృద్ధ్ (50 నుంచి 75), A4 మెంటర్ (76, ఆపై)",
+  "about.v3.acc_r3m": "GM పురుషుడు, GF స్త్రీ, GB ఇద్దరూ; A1 బాలక్ (25 లోపు), A2 యువక్ (25 నుంచి 49), A3 వరిష్ఠ్ (50 నుంచి 75), A4 వృద్ధ్ (76, ఆపై)",
   "about.v3.acc_r4m": "మీ సూర్య రాశి భూతం: ZFL అగ్ని, ZEA భూమి, ZAI వాయువు, ZWA జలం",
   "about.v3.acc_r5m": "మీరు ఇప్పుడు నివసించే జోన్, రాష్ట్రం, జిల్లా, మండలం, గ్రామం",
   "about.v3.age_h1": "వయసు",
@@ -4269,5 +4268,6 @@
   "home.stats.go_to": "ఇక్కడికి వెళ్ళండి",
   "home.stats.search_any": "ఏ ప్రదేశమైనా వెతకండి: దేశం, రాష్ట్రం, జిల్లా, మండలం",
   "home.stats.search_none": "“{q}” అనే ప్రదేశం దొరకలేదు. వేరే స్పెల్లింగ్‌తో ప్రయత్నించండి.",
-  "home.stats.see_all": "మొత్తం {n} {places} చూడండి"
+  "home.stats.see_all": "మొత్తం {n} {places} చూడండి",
+  "dash.age_short.varishth": "వరిష్ఠుడు"
 }

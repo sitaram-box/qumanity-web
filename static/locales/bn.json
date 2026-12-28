@@ -1224,10 +1224,9 @@
   "dash.admin.stop_test_window": "চালু থাকা পোস্ট টেস্টিং উইন্ডো বন্ধ করবেন? এতে ডেমো ইউজাররা বাতিল হবে না।",
   "dash.age_category.a1": "বালক",
   "dash.age_category.a2": "যুবক",
-  "dash.age_category.a3": "বৃদ্ধ",
-  "dash.age_category.a4": "মেন্টর",
+  "dash.age_category.a3": "বরিষ্ঠ",
+  "dash.age_category.a4": "বৃদ্ধ",
   "dash.age_short.balak": "বালক",
-  "dash.age_short.mentor": "মেন্টর",
   "dash.age_short.vridh": "বৃদ্ধ",
   "dash.age_short.yuvak": "যুবক",
   "dash.birth_location.finish_zone_to_village": "নিচে জোন থেকে গ্রাম পর্যন্ত বেছে নেওয়া শেষ করুন।",
@@ -3944,7 +3943,7 @@
   "about.v3.acc_r1": "কোড",
   "about.v3.acc_r1m": "একটি ছোট এলোমেলো কোড, যাতে প্রতিটি ID আলাদা থাকে",
   "about.v3.acc_r2m": "আপনার নাম আর পদবির প্রথম অক্ষর",
-  "about.v3.acc_r3m": "GM পুরুষ, GF মহিলা, GB উভয়; A1 বালক (25-এর কম), A2 যুবক (25 থেকে 49), A3 বৃদ্ধ (50 থেকে 75), A4 পথপ্রদর্শক (76 ও তার বেশি)",
+  "about.v3.acc_r3m": "GM পুরুষ, GF মহিলা, GB উভয়; A1 বালক (25-এর কম), A2 যুবক (25 থেকে 49), A3 বরিষ্ঠ (50 থেকে 75), A4 বৃদ্ধ (76 ও তার বেশি)",
   "about.v3.acc_r4m": "আপনার সূর্য রাশির ভূত: ZFL অগ্নি, ZEA পৃথিবী, ZAI বায়ু, ZWA জল",
   "about.v3.acc_r5m": "আপনি এখন যেখানে থাকেন: অঞ্চল, রাজ্য, জেলা, তহসিল আর গ্রাম",
   "about.v3.age_h1": "বয়স",
@@ -4269,5 +4268,6 @@
   "home.stats.go_to": "এখানে যান",
   "home.stats.search_any": "যেকোনো জায়গা খুঁজুন: দেশ, রাজ্য, জেলা, তহসিল",
   "home.stats.search_none": "“{q}” নামে কোনো জায়গা পাওয়া গেল না। অন্য বানানে চেষ্টা করুন।",
-  "home.stats.see_all": "সব {n}টি {places} দেখুন"
+  "home.stats.see_all": "সব {n}টি {places} দেখুন",
+  "dash.age_short.varishth": "বরিষ্ঠ"
 }

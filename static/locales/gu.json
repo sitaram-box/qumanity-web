@@ -1224,10 +1224,9 @@
   "dash.admin.stop_test_window": "ચાલુ પોસ્ટ ટેસ્ટિંગ સમયગાળો બંધ કરવો છે? આનાથી ડેમો વપરાશકર્તાઓ દૂર થતા નથી.",
   "dash.age_category.a1": "બાલક (બાળક)",
   "dash.age_category.a2": "યુવક (યુવાન)",
-  "dash.age_category.a3": "વૃદ્ધ (વડીલ)",
-  "dash.age_category.a4": "મેન્ટર",
+  "dash.age_category.a3": "વરિષ્ઠ (વડીલ)",
+  "dash.age_category.a4": "વૃદ્ધ (વયોવૃદ્ધ)",
   "dash.age_short.balak": "બાલક",
-  "dash.age_short.mentor": "મેન્ટર",
   "dash.age_short.vridh": "વૃદ્ધ",
   "dash.age_short.yuvak": "યુવક",
   "dash.birth_location.finish_zone_to_village": "નીચે ઝોનથી ગામ સુધીની પસંદગી પૂરી કરો.",
@@ -3944,7 +3943,7 @@
   "about.v3.acc_r1": "કોડ",
   "about.v3.acc_r1m": "એક નાનો અનિયમિત કોડ, જેથી દરેક ID અલગ રહે",
   "about.v3.acc_r2m": "તમારા નામ અને અટકના પહેલા અક્ષર",
-  "about.v3.acc_r3m": "GM પુરુષ, GF સ્ત્રી, GB બંને; A1 બાળક (25 થી ઓછા), A2 યુવક (25 થી 49), A3 વૃદ્ધ (50 થી 75), A4 માર્ગદર્શક (76 અને વધુ)",
+  "about.v3.acc_r3m": "GM પુરુષ, GF સ્ત્રી, GB બંને; A1 બાળક (25 થી ઓછા), A2 યુવક (25 થી 49), A3 વરિષ્ઠ (50 થી 75), A4 વૃદ્ધ (76 અને વધુ)",
   "about.v3.acc_r4m": "તમારી સૂર્ય રાશિનું તત્ત્વ: ZFL અગ્નિ, ZEA પૃથ્વી, ZAI વાયુ, ZWA જળ",
   "about.v3.acc_r5m": "તમે અત્યારે જ્યાં રહો છો: ઝોન, રાજ્ય, જિલ્લો, તાલુકો અને ગામ",
   "about.v3.age_h1": "ઉંમર",
@@ -4269,5 +4268,6 @@
   "home.stats.go_to": "અહીં જાઓ",
   "home.stats.search_any": "કોઈ પણ સ્થળ શોધો: દેશ, રાજ્ય, જિલ્લો, તાલુકો",
   "home.stats.search_none": "“{q}” નામનું કોઈ સ્થળ મળ્યું નહીં. બીજી જોડણી અજમાવો.",
-  "home.stats.see_all": "બધા {n} {places} જુઓ"
+  "home.stats.see_all": "બધા {n} {places} જુઓ",
+  "dash.age_short.varishth": "વરિષ્ઠ"
 }

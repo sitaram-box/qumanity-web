@@ -1224,10 +1224,9 @@
   "dash.admin.stop_test_window": "চলি থকা পোষ্ট টেষ্টিং সময় বন্ধ কৰিবনে? ইয়াৰ দ্বাৰা ডেমো ব্যৱহাৰকাৰী আঁতৰ নহয়।",
   "dash.age_category.a1": "বালক (শিশু)",
   "dash.age_category.a2": "যুৱক (যুৱক)",
-  "dash.age_category.a3": "বৃদ্ধ (জ্যেষ্ঠ)",
-  "dash.age_category.a4": "মেণ্টৰ",
+  "dash.age_category.a3": "বৰিষ্ঠ (জ্যেষ্ঠ)",
+  "dash.age_category.a4": "বৃদ্ধ (বয়োজ্যেষ্ঠ)",
   "dash.age_short.balak": "বালক",
-  "dash.age_short.mentor": "মেণ্টৰ",
   "dash.age_short.vridh": "বৃদ্ধ",
   "dash.age_short.yuvak": "যুৱক",
   "dash.birth_location.finish_zone_to_village": "তলত অঞ্চলৰ পৰা গাঁওলৈকে বাছনি সম্পূৰ্ণ কৰক।",
@@ -3944,7 +3943,7 @@
   "about.v3.acc_r1": "ক'ড",
   "about.v3.acc_r1m": "এটা সৰু অনিয়মিত ক'ড, যিয়ে প্ৰতিটো ID বেলেগ কৰি ৰাখে",
   "about.v3.acc_r2m": "আপোনাৰ নাম আৰু উপাধিৰ প্ৰথম আখৰ",
-  "about.v3.acc_r3m": "GM পুৰুষ, GF মহিলা, GB দুয়ো; A1 বালক (25ৰ তলত), A2 যুৱক (25ৰ পৰা 49), A3 বৃদ্ধ (50ৰ পৰা 75), A4 মেণ্টৰ (76 আৰু তাৰ ওপৰত)",
+  "about.v3.acc_r3m": "GM পুৰুষ, GF মহিলা, GB দুয়ো; A1 বালক (25ৰ তলত), A2 যুৱক (25ৰ পৰা 49), A3 বৰিষ্ঠ (50ৰ পৰা 75), A4 বৃদ্ধ (76 আৰু তাৰ ওপৰত)",
   "about.v3.acc_r4m": "আপোনাৰ সূৰ্য ৰাশিৰ তত্ত্ব: ZFL অগ্নি, ZEA পৃথিৱী, ZAI বায়ু, ZWA জল",
   "about.v3.acc_r5m": "আপুনি এতিয়া য'ত থাকে তাৰ অঞ্চল, ৰাজ্য, জিলা, তহচিল আৰু গাঁও",
   "about.v3.age_h1": "বয়স",
@@ -4269,5 +4268,6 @@
   "home.stats.go_to": "ইয়ালৈ যাওক",
   "home.stats.search_any": "যিকোনো ঠাই বিচাৰক: দেশ, ৰাজ্য, জিলা, তহচিল",
   "home.stats.search_none": "“{q}” নামৰ কোনো ঠাই পোৱা নগ'ল। আন বানানেৰে চেষ্টা কৰক।",
-  "home.stats.see_all": "সকলো {n}টা {places} চাওক"
+  "home.stats.see_all": "সকলো {n}টা {places} চাওক",
+  "dash.age_short.varishth": "বৰিষ্ঠ"
 }

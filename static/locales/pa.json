@@ -1224,10 +1224,9 @@
   "dash.admin.stop_test_window": "ਚੱਲ ਰਿਹਾ ਪੋਸਟ ਟੈਸਟਿੰਗ ਸਮਾਂ ਰੋਕਣਾ ਹੈ? ਇਸ ਨਾਲ ਡੈਮੋ ਵਰਤੋਂਕਾਰ ਨਹੀਂ ਹਟਦੇ।",
   "dash.age_category.a1": "ਬਾਲਕ (ਬੱਚਾ)",
   "dash.age_category.a2": "ਯੁਵਕ (ਨੌਜਵਾਨ)",
-  "dash.age_category.a3": "ਵ੍ਰਿੱਧ (ਬਜ਼ੁਰਗ)",
-  "dash.age_category.a4": "ਮੈਂਟਰ",
+  "dash.age_category.a3": "ਵਰਿਸ਼ਠ (ਸੀਨੀਅਰ)",
+  "dash.age_category.a4": "ਵ੍ਰਿੱਧ (ਬਜ਼ੁਰਗ)",
   "dash.age_short.balak": "ਬਾਲਕ",
-  "dash.age_short.mentor": "ਮੈਂਟਰ",
   "dash.age_short.vridh": "ਵ੍ਰਿੱਧ",
   "dash.age_short.yuvak": "ਯੁਵਕ",
   "dash.birth_location.finish_zone_to_village": "ਹੇਠਾਂ ਜ਼ੋਨ ਤੋਂ ਪਿੰਡ ਤੱਕ ਚੋਣ ਪੂਰੀ ਕਰੋ।",
@@ -3944,7 +3943,7 @@
   "about.v3.acc_r1": "ਕੋਡ",
   "about.v3.acc_r1m": "ਇੱਕ ਛੋਟਾ ਬੇਤਰਤੀਬ ਕੋਡ, ਜਿਸ ਨਾਲ ਹਰ ID ਵੱਖਰੀ ਰਹਿੰਦੀ ਹੈ",
   "about.v3.acc_r2m": "ਤੁਹਾਡੇ ਨਾਂ ਅਤੇ ਗੋਤ ਦੇ ਪਹਿਲੇ ਅੱਖਰ",
-  "about.v3.acc_r3m": "GM ਮਰਦ, GF ਔਰਤ, GB ਦੋਵੇਂ; A1 ਬਾਲਕ (25 ਤੋਂ ਘੱਟ), A2 ਨੌਜਵਾਨ (25 ਤੋਂ 49), A3 ਬਜ਼ੁਰਗ (50 ਤੋਂ 75), A4 ਮਾਰਗਦਰਸ਼ਕ (76 ਅਤੇ ਵੱਧ)",
+  "about.v3.acc_r3m": "GM ਮਰਦ, GF ਔਰਤ, GB ਦੋਵੇਂ; A1 ਬਾਲਕ (25 ਤੋਂ ਘੱਟ), A2 ਨੌਜਵਾਨ (25 ਤੋਂ 49), A3 ਵਰਿਸ਼ਠ (50 ਤੋਂ 75), A4 ਬਜ਼ੁਰਗ (76 ਅਤੇ ਵੱਧ)",
   "about.v3.acc_r4m": "ਤੁਹਾਡੀ ਸੂਰਜ ਰਾਸ਼ੀ ਦਾ ਤੱਤ: ZFL ਅੱਗ, ZEA ਧਰਤੀ, ZAI ਹਵਾ, ZWA ਪਾਣੀ",
   "about.v3.acc_r5m": "ਤੁਸੀਂ ਹੁਣ ਜਿੱਥੇ ਰਹਿੰਦੇ ਹੋ: ਜ਼ੋਨ, ਰਾਜ, ਜ਼ਿਲ੍ਹਾ, ਤਹਿਸੀਲ ਅਤੇ ਪਿੰਡ",
   "about.v3.age_h1": "ਉਮਰ",
@@ -4269,5 +4268,6 @@
   "home.stats.go_to": "ਇੱਥੇ ਜਾਓ",
   "home.stats.search_any": "ਕੋਈ ਵੀ ਥਾਂ ਲੱਭੋ: ਦੇਸ਼, ਰਾਜ, ਜ਼ਿਲ੍ਹਾ, ਤਹਿਸੀਲ",
   "home.stats.search_none": "“{q}” ਨਾਂ ਦੀ ਕੋਈ ਥਾਂ ਨਹੀਂ ਮਿਲੀ। ਕੋਈ ਹੋਰ ਸ਼ਬਦ-ਜੋੜ ਅਜ਼ਮਾਓ।",
-  "home.stats.see_all": "ਸਾਰੇ {n} {places} ਦੇਖੋ"
+  "home.stats.see_all": "ਸਾਰੇ {n} {places} ਦੇਖੋ",
+  "dash.age_short.varishth": "ਵਰਿਸ਼ਠ"
 }

@@ -345,7 +345,7 @@ def display_identity(conn, user_id, viewer_user_id=None) -> dict:
     capped = _capped_location(u["present_location_json"])
     place = (capped.get("state") or capped.get("country") or capped.get("continent") or {}).get("name") or "Earth"
     import id_generator
-    age_category = {"A1": "Balak", "A2": "Yuvak", "A3": "Vridh", "A4": "Mentor"}[id_generator.age_code(dt.date.fromisoformat(u["dob"]))]
+    age_category = {"A1": "Balak", "A2": "Yuvak", "A3": "Varishth", "A4": "Vridh"}[id_generator.age_code(dt.date.fromisoformat(u["dob"]))]
     z = conn.execute("SELECT sun_element FROM user_zodiac WHERE user_id = ?", (user_id,)).fetchone()
     return {
         "name": u["account_id"], "place": place, "hidden": True,
@@ -356,7 +356,7 @@ def display_identity(conn, user_id, viewer_user_id=None) -> dict:
 def _age_group(dob_str: str) -> str:
     """Child (0-12) / Teen (13-19) / Adult (20-59) / Senior (60+) -- the plain-English age-range
     label for a Member List row. Deliberately separate from id_generator.age_code()'s A1-A4
-    Private ID scheme and display_identity()'s Balak/Yuvak/Vridh/Mentor age_category -- those serve
+    Private ID scheme and display_identity()'s Balak/Yuvak/Varishth/Vridh age_category -- those serve
     ID generation and the hidden-identity reveal respectively; this one is purely for display, and
     like age_category it's never masked by hide_identity -- only name and exact location are."""
     dob = dt.date.fromisoformat(dob_str)

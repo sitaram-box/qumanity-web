@@ -1224,10 +1224,9 @@
   "dash.admin.stop_test_window": "चालू पोस्ट टेस्टिंग कालावधी थांबवायचा? यामुळे डेमो वापरकर्ते काढले जात नाहीत.",
   "dash.age_category.a1": "बालक (मूल)",
   "dash.age_category.a2": "युवक (तरुण)",
-  "dash.age_category.a3": "वृद्ध (ज्येष्ठ)",
-  "dash.age_category.a4": "मेंटर",
+  "dash.age_category.a3": "वरिष्ठ (ज्येष्ठ)",
+  "dash.age_category.a4": "वृद्ध (वयोवृद्ध)",
   "dash.age_short.balak": "बालक",
-  "dash.age_short.mentor": "मेंटर",
   "dash.age_short.vridh": "वृद्ध",
   "dash.age_short.yuvak": "युवक",
   "dash.birth_location.finish_zone_to_village": "खाली विभागापासून गावापर्यंत निवड पूर्ण करा.",
@@ -3944,7 +3943,7 @@
   "about.v3.acc_r1": "कोड",
   "about.v3.acc_r1m": "एक छोटा यादृच्छिक कोड, ज्यामुळे प्रत्येक ID वेगळा राहतो",
   "about.v3.acc_r2m": "तुमच्या नावाची आणि आडनावाची पहिली अक्षरे",
-  "about.v3.acc_r3m": "GM पुरुष, GF स्त्री, GB दोन्ही; A1 बालक (25 पेक्षा कमी), A2 युवक (25 ते 49), A3 वृद्ध (50 ते 75), A4 मार्गदर्शक (76 आणि त्याहून अधिक)",
+  "about.v3.acc_r3m": "GM पुरुष, GF स्त्री, GB दोन्ही; A1 बालक (25 पेक्षा कमी), A2 युवक (25 ते 49), A3 वरिष्ठ (50 ते 75), A4 वृद्ध (76 आणि त्याहून अधिक)",
   "about.v3.acc_r4m": "तुमच्या सूर्य राशीचे तत्त्व: ZFL अग्नी, ZEA पृथ्वी, ZAI वायू, ZWA जल",
   "about.v3.acc_r5m": "तुम्ही आता जिथे राहता: विभाग, राज्य, जिल्हा, तालुका आणि गाव",
   "about.v3.age_h1": "वय",
@@ -4269,5 +4268,6 @@
   "home.stats.go_to": "येथे जा",
   "home.stats.search_any": "कोणतेही ठिकाण शोधा: देश, राज्य, जिल्हा, तालुका",
   "home.stats.search_none": "“{q}” नावाचे ठिकाण सापडले नाही. दुसरे स्पेलिंग वापरून पाहा.",
-  "home.stats.see_all": "सर्व {n} {places} पाहा"
+  "home.stats.see_all": "सर्व {n} {places} पाहा",
+  "dash.age_short.varishth": "वरिष्ठ"
 }

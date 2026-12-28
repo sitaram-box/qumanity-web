@@ -1224,10 +1224,9 @@
   "dash.admin.stop_test_window": "جاری پوسٹ ٹیسٹنگ کا وقت روک دیں؟ اس سے ڈیمو صارفین نہیں ہٹتے۔",
   "dash.age_category.a1": "بالک (بچہ)",
   "dash.age_category.a2": "یُوک (نوجوان)",
-  "dash.age_category.a3": "وِردھ (بزرگ)",
-  "dash.age_category.a4": "مینٹر",
+  "dash.age_category.a3": "وَرِشٹھ (سینئر)",
+  "dash.age_category.a4": "وِردھ (بزرگ)",
   "dash.age_short.balak": "بالک",
-  "dash.age_short.mentor": "مینٹر",
   "dash.age_short.vridh": "وِردھ",
   "dash.age_short.yuvak": "یُوک",
   "dash.birth_location.finish_zone_to_village": "نیچے زون سے گاؤں تک انتخاب مکمل کریں۔",
@@ -3944,7 +3943,7 @@
   "about.v3.acc_r1": "کوڈ",
   "about.v3.acc_r1m": "ایک چھوٹا بے ترتیب کوڈ جو ہر ID کو منفرد رکھتا ہے",
   "about.v3.acc_r2m": "آپ کے پہلے اور آخری نام کے پہلے حروف",
-  "about.v3.acc_r3m": "GM مرد، GF عورت، GB دونوں؛ A1 بالک (25 سے کم)، A2 یُوک (25 سے 49)، A3 وِردھ (50 سے 75)، A4 مینٹر (76 اور اوپر)",
+  "about.v3.acc_r3m": "GM مرد، GF عورت، GB دونوں؛ A1 بالک (25 سے کم)، A2 یُوک (25 سے 49)، A3 وَرِشٹھ (50 سے 75)، A4 وِردھ (76 اور اوپر)",
   "about.v3.acc_r4m": "آپ کے سورج برج کا عنصر: ZFL آگ، ZEA مٹی، ZAI ہوا، ZWA پانی",
   "about.v3.acc_r5m": "زون، ریاست، ضلع، تحصیل اور گاؤں جہاں آپ اب رہتے ہیں",
   "about.v3.age_h1": "عمر",
@@ -4269,5 +4268,6 @@
   "home.stats.go_to": "یہاں جائیں",
   "home.stats.search_any": "کوئی بھی جگہ تلاش کریں: ملک، ریاست، ضلع، تحصیل",
   "home.stats.search_none": "“{q}” نام کی کوئی جگہ نہیں ملی۔ کوئی اور ہجے آزمائیں۔",
-  "home.stats.see_all": "تمام {n} {places} دیکھیں"
+  "home.stats.see_all": "تمام {n} {places} دیکھیں",
+  "dash.age_short.varishth": "وَرِشٹھ"
 }

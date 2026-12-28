@@ -152,6 +152,20 @@ check("home tagline tagged", 'data-i18n="hero_chip"' in read("templates", "home.
 qm = read("static", "js", "qm_i18n.js")
 check("qm_i18n leaves script-written text to the script (ownedByScript)", "function ownedByScript" in qm)
 
+# Age groups (owner 2026-12-28): Balak 0-24, Yuvak 25-49, Varishth 50-75, Vridh 76+. Mentor is a
+# council role only, never an age group name.
+en_dash = json.load(open(os.path.join(ROOT, "static", "locales", "en", "dash.json"), encoding="utf-8"))
+check("A3 (50-75) is Varishth", en_dash.get("dash.age_category.a3", "").startswith("Varishth"))
+check("A4 (76+) is Vridh", en_dash.get("dash.age_category.a4", "").startswith("Vridh"))
+check("no age_short.mentor key", "dash.age_short.mentor" not in en_dash)
+check("dashboard maps A3 -> Varishth, A4 -> Vridh",
+      'A3: "Varishth", A4: "Vridh"' in read("static", "js", "dashboard.js"))
+check("server age names have no Mentor", appmod._AGE_CATEGORY_NAMES == {"A1": "Balak", "A2": "Yuvak", "A3": "Varishth", "A4": "Vridh"})
+for lang in ("hi", "bn", "mr", "te", "ta", "gu", "kn", "ml", "or", "pa", "ur", "as"):
+    loc = json.load(open(os.path.join(ROOT, "static", "locales", lang, "dash.json"), encoding="utf-8"))
+    check(f"{lang}: no age_short.mentor, has age_short.varishth",
+          "dash.age_short.mentor" not in loc and loc.get("dash.age_short.varishth", "Varishth") != "Varishth")
+
 os.remove(_DB_PATH)
 print()
 if FAILS:

@@ -1224,10 +1224,9 @@
   "dash.admin.stop_test_window": "ಸಕ್ರಿಯ ಪೋಸ್ಟ್ ಟೆಸ್ಟಿಂಗ್ ವಿಂಡೋವನ್ನು ನಿಲ್ಲಿಸಬೇಕೇ? ಇದರಿಂದ ಡೆಮೊ ಬಳಕೆದಾರರು ತೆಗೆದುಹಾಕಲ್ಪಡುವುದಿಲ್ಲ.",
   "dash.age_category.a1": "ಬಾಲಕ",
   "dash.age_category.a2": "ಯುವಕ",
-  "dash.age_category.a3": "ವೃದ್ಧ",
-  "dash.age_category.a4": "ಮೆಂಟರ್",
+  "dash.age_category.a3": "ವರಿಷ್ಠ",
+  "dash.age_category.a4": "ವೃದ್ಧ",
   "dash.age_short.balak": "ಬಾಲಕ",
-  "dash.age_short.mentor": "ಮೆಂಟರ್",
   "dash.age_short.vridh": "ವೃದ್ಧ",
   "dash.age_short.yuvak": "ಯುವಕ",
   "dash.birth_location.finish_zone_to_village": "ಕೆಳಗೆ ವಲಯದಿಂದ ಹಳ್ಳಿಯವರೆಗೆ ಆಯ್ಕೆ ಪೂರ್ಣಗೊಳಿಸಿ.",
@@ -3944,7 +3943,7 @@
   "about.v3.acc_r1": "ಕೋಡ್",
   "about.v3.acc_r1m": "ಪ್ರತಿ ID ಯನ್ನು ವಿಶಿಷ್ಟವಾಗಿಡುವ ಚಿಕ್ಕ ಯಾದೃಚ್ಛಿಕ ಕೋಡ್",
   "about.v3.acc_r2m": "ನಿಮ್ಮ ಹೆಸರು ಮತ್ತು ಮನೆತನದ ಹೆಸರಿನ ಮೊದಲ ಅಕ್ಷರಗಳು",
-  "about.v3.acc_r3m": "GM ಪುರುಷ, GF ಮಹಿಳೆ, GB ಇಬ್ಬರೂ; A1 ಬಾಲಕ (25ಕ್ಕಿಂತ ಕಡಿಮೆ), A2 ಯುವಕ (25 ರಿಂದ 49), A3 ವೃದ್ಧ (50 ರಿಂದ 75), A4 ಮೆಂಟರ್ (76 ಮತ್ತು ಮೇಲ್ಪಟ್ಟು)",
+  "about.v3.acc_r3m": "GM ಪುರುಷ, GF ಮಹಿಳೆ, GB ಇಬ್ಬರೂ; A1 ಬಾಲಕ (25ಕ್ಕಿಂತ ಕಡಿಮೆ), A2 ಯುವಕ (25 ರಿಂದ 49), A3 ವರಿಷ್ಠ (50 ರಿಂದ 75), A4 ವೃದ್ಧ (76 ಮತ್ತು ಮೇಲ್ಪಟ್ಟು)",
   "about.v3.acc_r4m": "ನಿಮ್ಮ ಸೂರ್ಯ ರಾಶಿಯ ಭೂತ: ZFL ಅಗ್ನಿ, ZEA ಭೂಮಿ, ZAI ವಾಯು, ZWA ಜಲ",
   "about.v3.acc_r5m": "ನೀವು ಈಗ ವಾಸಿಸುವ ವಲಯ, ರಾಜ್ಯ, ಜಿಲ್ಲೆ, ತಾಲ್ಲೂಕು, ಹಳ್ಳಿ",
   "about.v3.age_h1": "ವಯಸ್ಸು",
@@ -4269,5 +4268,6 @@
   "home.stats.go_to": "ಇಲ್ಲಿಗೆ ಹೋಗಿ",
   "home.stats.search_any": "ಯಾವುದೇ ಸ್ಥಳ ಹುಡುಕಿ: ದೇಶ, ರಾಜ್ಯ, ಜಿಲ್ಲೆ, ತಾಲ್ಲೂಕು",
   "home.stats.search_none": "“{q}” ಹೆಸರಿನ ಸ್ಥಳ ಸಿಗಲಿಲ್ಲ. ಬೇರೆ ಕಾಗುಣಿತದಲ್ಲಿ ಪ್ರಯತ್ನಿಸಿ.",
-  "home.stats.see_all": "ಎಲ್ಲಾ {n} {places} ನೋಡಿ"
+  "home.stats.see_all": "ಎಲ್ಲಾ {n} {places} ನೋಡಿ",
+  "dash.age_short.varishth": "ವರಿಷ್ಠ"
 }

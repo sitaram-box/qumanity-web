@@ -160,7 +160,7 @@ DYNAMIC_KEYS = {
         # "dash.gender." + users.gender; "dash.age_category." + the lower-case age code (A1-A4)
         "dash.gender.male": "Male", "dash.gender.female": "Female", "dash.gender.both": "Third gender",
         "dash.age_category.a1": "Balak (Child)", "dash.age_category.a2": "Yuvak (Youth)",
-        "dash.age_category.a3": "Vridh (Elder)", "dash.age_category.a4": "Mentor",
+        "dash.age_category.a3": "Varishth (Senior)", "dash.age_category.a4": "Vridh (Elder)",
         # "dash.religion." + users.religion_belief
         "dash.religion.hindu": "Hindu", "dash.religion.christian": "Christian", "dash.religion.muslim": "Muslim",
         "dash.religion.sikh": "Sikh", "dash.religion.buddhist": "Buddhist", "dash.religion.jain": "Jain",

@@ -1224,10 +1224,9 @@
   "dash.admin.stop_test_window": "ଚାଲୁଥିବା ପୋଷ୍ଟ ଟେଷ୍ଟିଂ ସମୟ ବନ୍ଦ କରିବେ? ଏଥିରେ ଡେମୋ ଉପଯୋଗକର୍ତ୍ତା ହଟିଯାଆନ୍ତି ନାହିଁ।",
   "dash.age_category.a1": "ବାଳକ (ପିଲା)",
   "dash.age_category.a2": "ଯୁବକ (ଯୁବକ)",
-  "dash.age_category.a3": "ବୃଦ୍ଧ (ବୟସ୍କ)",
-  "dash.age_category.a4": "ମେଣ୍ଟର",
+  "dash.age_category.a3": "ବରିଷ୍ଠ (ବୟସ୍କ)",
+  "dash.age_category.a4": "ବୃଦ୍ଧ (ବୟୋବୃଦ୍ଧ)",
   "dash.age_short.balak": "ବାଳକ",
-  "dash.age_short.mentor": "ମେଣ୍ଟର",
   "dash.age_short.vridh": "ବୃଦ୍ଧ",
   "dash.age_short.yuvak": "ଯୁବକ",
   "dash.birth_location.finish_zone_to_village": "ତଳେ ଜୋନ୍‌ଠାରୁ ଗାଁ ପର୍ଯ୍ୟନ୍ତ ବାଛିବା ସମ୍ପୂର୍ଣ୍ଣ କରନ୍ତୁ।",
@@ -3944,7 +3943,7 @@
   "about.v3.acc_r1": "କୋଡ୍",
   "about.v3.acc_r1m": "ଏକ ଛୋଟ ଅନିୟମିତ କୋଡ୍, ଯାହା ପ୍ରତ୍ୟେକ ID କୁ ଅଲଗା ରଖେ",
   "about.v3.acc_r2m": "ଆପଣଙ୍କ ନାମ ଓ ସାଙ୍ଗିଆର ପ୍ରଥମ ଅକ୍ଷର",
-  "about.v3.acc_r3m": "GM ପୁରୁଷ, GF ମହିଳା, GB ଉଭୟ; A1 ବାଳକ (25ରୁ କମ୍), A2 ଯୁବକ (25ରୁ 49), A3 ବୃଦ୍ଧ (50ରୁ 75), A4 ମେଣ୍ଟର୍ (76 ଓ ଅଧିକ)",
+  "about.v3.acc_r3m": "GM ପୁରୁଷ, GF ମହିଳା, GB ଉଭୟ; A1 ବାଳକ (25ରୁ କମ୍), A2 ଯୁବକ (25ରୁ 49), A3 ବରିଷ୍ଠ (50ରୁ 75), A4 ବୃଦ୍ଧ (76 ଓ ଅଧିକ)",
   "about.v3.acc_r4m": "ଆପଣଙ୍କ ସୂର୍ଯ୍ୟ ରାଶିର ତତ୍ତ୍ୱ: ZFL ଅଗ୍ନି, ZEA ପୃଥିବୀ, ZAI ବାୟୁ, ZWA ଜଳ",
   "about.v3.acc_r5m": "ଆପଣ ଏବେ ଯେଉଁଠି ରହନ୍ତି ତାର ଜୋନ୍, ରାଜ୍ୟ, ଜିଲ୍ଲା, ତହସିଲ ଓ ଗାଁ",
   "about.v3.age_h1": "ବୟସ",
@@ -4269,5 +4268,6 @@
   "home.stats.go_to": "ଏଠାକୁ ଯାଆନ୍ତୁ",
   "home.stats.search_any": "ଯେକୌଣସି ସ୍ଥାନ ଖୋଜନ୍ତୁ: ଦେଶ, ରାଜ୍ୟ, ଜିଲ୍ଲା, ତହସିଲ",
   "home.stats.search_none": "“{q}” ନାମରେ କୌଣସି ସ୍ଥାନ ମିଳିଲା ନାହିଁ। ଅନ୍ୟ ବନାନରେ ଚେଷ୍ଟା କରନ୍ତୁ।",
-  "home.stats.see_all": "ସମସ୍ତ {n}ଟି {places} ଦେଖନ୍ତୁ"
+  "home.stats.see_all": "ସମସ୍ତ {n}ଟି {places} ଦେଖନ୍ତୁ",
+  "dash.age_short.varishth": "ବରିଷ୍ଠ"
 }

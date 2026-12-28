@@ -10,7 +10,7 @@ IDs and search codes are made exactly as for a real member. Their on-disk folder
 NOT written (folder_connector is switched off here) -- they are test data only, marked
 users.is_demo = 1. The admin account is never touched.
 
-Age mix: 60% Yuvak (25-49), 25% Vridh (50-75), 15% Balak (5-24); half male, half female.
+Age mix: 60% Yuvak (25-49), 25% Varishth (50-75), 15% Balak (5-24); half male, half female.
 Every demo user's PIN is DEMO_PIN (docs/ELECTION_PILOT.md lists their Private IDs).
 """
 import datetime as dt
@@ -63,7 +63,7 @@ def _dob(rng: random.Random, lo: int, hi: int, today: dt.date) -> dt.date:
 
 
 def _plan(rng: random.Random, today: dt.date) -> list[dict]:
-    bands = [("Yuvak", 25, 49)] * int(TOTAL * 0.60) + [("Vridh", 50, 75)] * int(TOTAL * 0.25) + [("Balak", 5, 24)] * int(TOTAL * 0.15)
+    bands = [("Yuvak", 25, 49)] * int(TOTAL * 0.60) + [("Varishth", 50, 75)] * int(TOTAL * 0.25) + [("Balak", 5, 24)] * int(TOTAL * 0.15)
     people = []
     for i, (band, lo, hi) in enumerate(bands):
         gender = "male" if i % 2 == 0 else "female"
@@ -127,7 +127,7 @@ def write_doc(made: list[dict], picked: dict):
     summary = election_core.election_summary(conn, VILLAGE)
     conn.close()
     today = dt.date.today()
-    band = lambda d: "Balak" if (a := election_core._age_years(d, today)) < 25 else "Yuvak" if a < 50 else "Vridh"  # noqa: E731
+    band = lambda d: "Balak" if (a := election_core._age_years(d, today)) < 25 else "Yuvak" if a < 50 else "Varishth"  # noqa: E731
     lines = ["# Election pilot — Rohini Sector 24 (CS.DL.3.4.1A)", "",
              f"500 demo residents (test data, `users.is_demo = 1`). **Every demo PIN is `{DEMO_PIN}`.** "
              "They were registered through the real registration route; their 0_Earth folders were not written.", "",
