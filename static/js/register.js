@@ -585,9 +585,12 @@
       Object.assign(bucketOf(target), BLANK_BUCKET);
       if (target === "present") clearNewPlaces();
       var sub = isSub(item.country);
-      showField(target + "-state-f", sub);
-      if (sub) {
-        setLabel(target + "-state-label", levelLabel(item.country, "state", "State"));
+      // Outside the 10 the State is optional (world states plan G1, 29 Dec 2026); its Zone follows.
+      var hasStates = sub || stateItems(item.country).length > 0;
+      showField(target + "-state-f", hasStates);
+      if (hasStates) {
+        setLabel(target + "-state-label", levelLabel(item.country, "state", "State") +
+          (sub ? "" : " (" + t("reg_optional", "optional") + ")"));
         combos[target + "-state"].setItems(stateItems(item.country));
         combos[target + "-state"].clear();
         setHint(target + "-zone-hint", "");
@@ -595,7 +598,7 @@
       if (target === "present") resetBelow("state");
       if (target === "birth") $id("birth-stop-note").hidden = !sub;
       // A country with one state (Balochistan, Maldives) needs no question.
-      var only = sub && stateItems(item.country);
+      var only = hasStates && stateItems(item.country);
       if (only && only.length === 1) pickState(target, only[0], { quiet: true });
     }
     afterPlaceChange(target, opts);
@@ -1233,6 +1236,15 @@
     var loc = { continent: base.continent, country: base.country };
     // A bucket left over from an earlier Sub-continent pick (the user went Back and changed the
     // country) must never ride along on a country outside the Sub-continent.
+    // Outside the 10 a place stops at State (world states plan G1): zone + state only, and only
+    // when the zone really belongs to this country ("DEU/N" for Germany).
+    if (publicBucket && publicBucket.zone && !isSub(base.country)) {
+      if (String(publicBucket.zone.id).indexOf(base.country.code + "/") === 0 && publicBucket.state) {
+        loc.zone = publicBucket.zone;
+        loc.state = publicBucket.state;
+      }
+      return loc;
+    }
     if (publicBucket && publicBucket.zone && isSub(base.country)) {
       loc.zone = publicBucket.zone;
       loc.state = publicBucket.state;
@@ -1562,6 +1574,7 @@
       json("/api/world-data"),
       json("/api/subcontinent"),
       json("/api/subcontinent/districts"),
+      json("/api/world-states").catch(function () { return { countries: [] }; }),
       json("/static/data/location_languages.json"),
       json("/static/data/languages.json"),
       wordsReady,   // the menus below are built with the page's words
@@ -1575,8 +1588,14 @@
         });
       });
       indiaDistricts = results[2];
-      locationLanguages = results[3];
-      var langs = results[4];
+      results[3].countries.forEach(function (country) {
+        countryLabels[country.id] = country.labels;
+        country.zones.forEach(function (zone) {
+          indiaStates.zones.push(Object.assign({ country_id: country.id }, zone));
+        });
+      });
+      locationLanguages = results[4];
+      var langs = results[5];
       ["common", "indian", "subcontinent"].forEach(function (group) {
         (langs[group] || []).forEach(function (l) {
           languageList.push({ id: l.name, label: l.name, local: l.native, code: l.code });

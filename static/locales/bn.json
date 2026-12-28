@@ -4562,5 +4562,13 @@
   "explore.watch.terms": "একবারে একটি জায়গাতেই সাবস্ক্রাইব করা যায়। এটি নিজে থেকে নবীকরণ হয় না এবং টাকা ফেরত হয় না। শেষ হলে অন্য জায়গায় সাবস্ক্রাইব করার আগে এই জায়গাকে রেটিং দিন (এবং যেখানে চাওয়া হয়, মতামত দিন)।",
   "explore.watch.wallet_after": "পরে ওয়ালেট",
   "explore.watch.wallet_note": "আপনার ওয়ালেট: {n} Qoins। শুধু পড়া: আপনি পোস্ট ও মন্তব্য পড়তে পারবেন, ভোট বা পোস্ট করতে পারবেন না। Qoins যাবে {place}-এর যৌথ ওয়ালেটে।",
-  "explore.watch.watching_until": "{date} পর্যন্ত সাবস্ক্রাইব করা"
+  "explore.watch.watching_until": "{date} পর্যন্ত সাবস্ক্রাইব করা",
+  "err.auth.global_accounts_present_location_2": "গ্লোবাল অ্যাকাউন্টের বর্তমান ঠিকানা শুধু রাজ্য পর্যন্ত হতে পারে",
+  "err.board.posting_zone_state_boards": "উপমহাদেশের বাইরে জোন ও রাজ্য বোর্ডে পোস্ট করা এখনও চালু হয়নি; আপনি পড়তে ও ভোট দিতে পারেন",
+  "err.common.birth_location_needs_continent": "জন্মস্থানে একটি মহাদেশ দরকার",
+  "err.common.birth_location_outside_subcontinent_state": "উপমহাদেশের বাইরে জন্মস্থান শুধু রাজ্য পর্যন্ত হতে পারে",
+  "err.common.present_location_outside_subcontinent_state": "উপমহাদেশের বাইরে বর্তমান ঠিকানা শুধু রাজ্য পর্যন্ত হতে পারে",
+  "err.common.state_not_in_selected_country": "এই রাজ্য বেছে নেওয়া দেশের অন্তর্গত নয়",
+  "err.common.state_not_in_selected_zone": "এই রাজ্য বেছে নেওয়া জোনের অন্তর্গত নয়",
+  "err.common.zone_needs_its_state": "জোনের সঙ্গে তার রাজ্যও বেছে নিন"
 }

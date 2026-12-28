@@ -4562,5 +4562,13 @@
   "explore.watch.terms": "ایک وقت میں ایک ہی جگہ سبسکرائب کی جا سکتی ہے۔ یہ خود بخود تجدید نہیں ہوتی اور پیسے واپس نہیں ہوتے۔ ختم ہونے پر کوئی اور جگہ سبسکرائب کرنے سے پہلے اس جگہ کو ریٹنگ دیں (اور جہاں پوچھا جائے، رائے دیں)۔",
   "explore.watch.wallet_after": "بعد میں والیٹ",
   "explore.watch.wallet_note": "آپ کا والیٹ: {n} Qoins۔ صرف پڑھیں: آپ پوسٹس اور تبصرے پڑھ سکتے ہیں، ووٹ یا پوسٹ نہیں کر سکتے۔ Qoins {place} کے اجتماعی والیٹ میں جاتے ہیں۔",
-  "explore.watch.watching_until": "{date} تک سبسکرپشن"
+  "explore.watch.watching_until": "{date} تک سبسکرپشن",
+  "err.auth.global_accounts_present_location_2": "گلوبل اکاؤنٹ کی موجودہ جگہ صرف صوبے/ریاست تک ہو سکتی ہے",
+  "err.board.posting_zone_state_boards": "برصغیر سے باہر زون اور صوبے/ریاست کے بورڈ پر پوسٹ کرنا ابھی شروع نہیں ہوا؛ آپ پڑھ اور ووٹ دے سکتے ہیں",
+  "err.common.birth_location_needs_continent": "جائے پیدائش کے لیے براعظم ضروری ہے",
+  "err.common.birth_location_outside_subcontinent_state": "برصغیر سے باہر جائے پیدائش صرف صوبے/ریاست تک ہو سکتی ہے",
+  "err.common.present_location_outside_subcontinent_state": "برصغیر سے باہر موجودہ جگہ صرف صوبے/ریاست تک ہو سکتی ہے",
+  "err.common.state_not_in_selected_country": "یہ صوبہ/ریاست منتخب ملک کا حصہ نہیں",
+  "err.common.state_not_in_selected_zone": "یہ صوبہ/ریاست منتخب زون کا حصہ نہیں",
+  "err.common.zone_needs_its_state": "زون کے ساتھ اس کا صوبہ/ریاست بھی چنیں"
 }

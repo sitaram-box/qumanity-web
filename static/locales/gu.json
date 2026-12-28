@@ -4562,5 +4562,13 @@
   "explore.watch.terms": "એક સમયે એક જ જગ્યામાં સબ્સ્ક્રાઇબ કરી શકાય. તે જાતે રિન્યૂ થતું નથી અને પૈસા પાછા મળતા નથી. પૂરું થાય ત્યારે બીજી જગ્યામાં સબ્સ્ક્રાઇબ કરતાં પહેલાં આ જગ્યાને રેટિંગ આપો (અને પૂછાય ત્યાં અભિપ્રાય આપો).",
   "explore.watch.wallet_after": "પછી વૉલેટ",
   "explore.watch.wallet_note": "તમારું વૉલેટ: {n} Qoins. ફક્ત વાંચો: તમે પોસ્ટ અને ટિપ્પણીઓ વાંચી શકો છો, મત કે પોસ્ટ નહીં. Qoins {place}ના સામૂહિક વૉલેટમાં જાય છે.",
-  "explore.watch.watching_until": "{date} સુધી સબ્સ્ક્રાઇબ"
+  "explore.watch.watching_until": "{date} સુધી સબ્સ્ક્રાઇબ",
+  "err.auth.global_accounts_present_location_2": "ગ્લોબલ ખાતાનું હાલનું સ્થળ ફક્ત રાજ્ય સુધી જ હોઈ શકે",
+  "err.board.posting_zone_state_boards": "ઉપખંડની બહાર ઝોન અને રાજ્ય બોર્ડ પર પોસ્ટ કરવાનું હજી શરૂ થયું નથી; તમે વાંચી અને મત આપી શકો છો",
+  "err.common.birth_location_needs_continent": "જન્મસ્થળમાં ખંડ જરૂરી છે",
+  "err.common.birth_location_outside_subcontinent_state": "ઉપખંડની બહાર જન્મસ્થળ ફક્ત રાજ્ય સુધી જ હોઈ શકે",
+  "err.common.present_location_outside_subcontinent_state": "ઉપખંડની બહાર હાલનું સ્થળ ફક્ત રાજ્ય સુધી જ હોઈ શકે",
+  "err.common.state_not_in_selected_country": "આ રાજ્ય પસંદ કરેલા દેશનું નથી",
+  "err.common.state_not_in_selected_zone": "આ રાજ્ય પસંદ કરેલા ઝોનનું નથી",
+  "err.common.zone_needs_its_state": "ઝોન સાથે તેનું રાજ્ય પણ પસંદ કરો"
 }

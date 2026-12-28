@@ -4562,5 +4562,13 @@
   "explore.watch.terms": "এবাৰত এটা ঠাইৰহে সদস্যতা ল'ব পাৰি। ই নিজে নবীকৰণ নহয় আৰু ধন ঘূৰাই দিয়া নহয়। শেষ হ'লে আন ঠাইৰ সদস্যতা লোৱাৰ আগতে এই ঠাইক ৰেটিং দিয়ক (আৰু য'ত সোধা হয়, মতামত দিয়ক)।",
   "explore.watch.wallet_after": "পিছত ৱালেট",
   "explore.watch.wallet_note": "আপোনাৰ ৱালেট: {n} Qoins। কেৱল পঢ়ক: আপুনি পোষ্ট আৰু মন্তব্য পঢ়িব পাৰে, ভোট বা পোষ্ট কৰিব নোৱাৰে। Qoins {place}ৰ সামূহিক ৱালেটলৈ যায়।",
-  "explore.watch.watching_until": "{date} লৈকে সদস্যতা"
+  "explore.watch.watching_until": "{date} লৈকে সদস্যতা",
+  "err.auth.global_accounts_present_location_2": "গ্লোবেল একাউণ্টৰ বৰ্তমান ঠাই কেৱল ৰাজ্যলৈকে হ'ব পাৰে",
+  "err.board.posting_zone_state_boards": "উপমহাদেশৰ বাহিৰৰ জ'ন আৰু ৰাজ্য ব'ৰ্ডত পোষ্ট কৰা এতিয়াও আৰম্ভ হোৱা নাই; আপুনি পঢ়িব আৰু ভোট দিব পাৰে",
+  "err.common.birth_location_needs_continent": "জন্মস্থানত এখন মহাদেশ প্ৰয়োজন",
+  "err.common.birth_location_outside_subcontinent_state": "উপমহাদেশৰ বাহিৰত জন্মস্থান কেৱল ৰাজ্যলৈকে হ'ব পাৰে",
+  "err.common.present_location_outside_subcontinent_state": "উপমহাদেশৰ বাহিৰত বৰ্তমান ঠাই কেৱল ৰাজ্যলৈকে হ'ব পাৰে",
+  "err.common.state_not_in_selected_country": "এই ৰাজ্য বাছনি কৰা দেশৰ নহয়",
+  "err.common.state_not_in_selected_zone": "এই ৰাজ্য বাছনি কৰা জ'নৰ নহয়",
+  "err.common.zone_needs_its_state": "জ'নৰ লগতে তাৰ ৰাজ্যও বাছনি কৰক"
 }

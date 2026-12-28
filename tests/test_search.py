@@ -289,7 +289,9 @@ for typed in ("puri odisha", "odisha puri", "Puri, Odisa", "puri, orisa"):
 code, r = search(q="Rampur, Bihar")
 check("'Rampur, Bihar' -> only the Bihar Rampur Tehsil", [i["id"] for g in r["groups"] for i in g["items"]] == ["ES.BH.24.D"]
       or all(i["id"].startswith("ES.BH") for g in r["groups"] for i in g["items"] if i["type"] == "place"))
-code, r = search(q="Puri, Atlantis")
+# "Atlantis" was the made-up place here until 29 Dec 2026; the world states made it one letter away
+# from Atlántida (Honduras), a real State, so the typo match is now right. Use a name nothing is near.
+code, r = search(q="Puri, Xyzzyquorn")
 check("unknown qualifier -> nothing, and read_as says so", r["groups"] == [] and r["read_as"][0]["places"] == [])
 
 print("\n6. Location IDs")

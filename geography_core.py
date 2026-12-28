@@ -38,6 +38,9 @@ sideways questions get_children() was never asked. Built for the new Public/Glob
 find who decides the next strike) -- both need these, so they live here rather than being
 duplicated in chat_core.py. Reuse the EXACT SAME static JSON files and the same dot-suffix
 convention documented above; never a second, independently-maintained copy of the hierarchy.
+Zones and States of the countries outside the 10 (static/data/world_states.json, 29 Dec 2026) come
+through account_core.zone_state_countries() with the 10's own, so country->zone->state and back work
+the same everywhere; those countries have nothing below State.
 get_parent() additionally accepts level == "earth" (get_children() never did, and still doesn't --
 Earth has no children to list, but it IS the parent of every continent, so get_parent() needs to
 know about it where get_children() never had to).
@@ -69,14 +72,14 @@ def _children_continent_country(continent_id: str) -> list[str]:
 
 
 def _children_country_zone(country_id: str) -> list[str]:
-    for country in _load_json(account_core.SUBCONTINENT_STATES_FILE)["countries"]:
+    for country in account_core.zone_state_countries():
         if country["id"] == country_id:
             return [z["id"] for z in country.get("zones", [])]
-    return []  # a Global (non-subcontinent) country has no zones at all -- an empty list, not an error
+    return []  # a country with no zones (none since 29 Dec 2026, world_states.json) -- an empty list, not an error
 
 
 def _children_zone_state(zone_id: str) -> list[str]:
-    for country in _load_json(account_core.SUBCONTINENT_STATES_FILE)["countries"]:
+    for country in account_core.zone_state_countries():
         for zone in country.get("zones", []):
             if zone["id"] == zone_id:
                 return [st["id"] for st in zone.get("states", [])]
@@ -145,7 +148,7 @@ def _parent_by_dot_suffix(location_id: str, parent_level: str) -> dict | None:
 
 
 def _parent_state_zone(state_id: str) -> dict | None:
-    for country in _load_json(account_core.SUBCONTINENT_STATES_FILE)["countries"]:
+    for country in account_core.zone_state_countries():
         for zone in country.get("zones", []):
             if any(st["id"] == state_id for st in zone.get("states", [])):
                 return {"level": "zone", "id": zone["id"]}
@@ -153,7 +156,7 @@ def _parent_state_zone(state_id: str) -> dict | None:
 
 
 def _parent_zone_country(zone_id: str) -> dict | None:
-    for country in _load_json(account_core.SUBCONTINENT_STATES_FILE)["countries"]:
+    for country in account_core.zone_state_countries():
         if any(z["id"] == zone_id for z in country.get("zones", [])):
             return {"level": "country", "id": country["id"]}
     return None

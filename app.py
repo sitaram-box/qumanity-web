@@ -4855,12 +4855,10 @@ def api_recovery_admin_ticket():
     present_country_id = (present_location.get("country") or {}).get("id")
     present_continent_id = (present_location.get("continent") or {}).get("id")
     if present_country_id not in SUBCONTINENT_COUNTRY_IDS:
-        if not present_continent_id:
-            return jsonify({"error": "Present location needs a continent"}), 400
-        if any((present_location.get(lvl) or {}).get("id") for lvl in ("state", "zone", "district", "tehsil", "village")):
-            return jsonify({"error": "A Global present location can only be Continent and Country"}), 400
-        if not _is_valid_global_country(present_continent_id, present_country_id):
-            return jsonify({"error": "Unknown continent/country"}), 400
+        # Continent + Country, and an optional State (29 Dec 2026, world states plan G1).
+        ok, reason = account_core.check_global_location(present_location)
+        if not ok:
+            return jsonify({"error": reason}), 400
     else:
         present_state_id = (present_location.get("state") or {}).get("id")
         if present_state_id not in _public_state_ids(present_country_id):
@@ -7419,6 +7417,18 @@ def api_subcontinent():
     return jsonify(_with_local_names(_load_json(SUBCONTINENT_STATES_FILE)))
 
 
+@app.route("/api/world-states")
+def api_world_states():
+    """Zones and States of every country outside the 10 (static/data/world_states.json, built by
+    scripts/build_world_states.py; plan "Zones and states for every country"). English names only
+    for now: native names come with the place-name word lists, so no name is spelled letter by
+    letter."""
+    try:
+        return jsonify(_load_json(account_core.WORLD_STATES_FILE))
+    except OSError:
+        return jsonify({"countries": []})
+
+
 @app.route("/api/subcontinent/districts")
 def api_subcontinent_districts():
     """District/tehsil names per state id for all 9 countries. A district
@@ -8506,16 +8516,15 @@ def api_auth_register():
         # local-location id that board_core.py's/election_core.py's own residency checks
         # (chain_of()/_present_village_id(), which read present_location_json back from the
         # DB, not from any request) might otherwise be fooled by later.
-        if not present_continent_id:
-            return jsonify({"error": "Present location needs a continent"}), 400
-        if new_places or any((present_location.get(lvl) or {}).get("id") for lvl in
-                             ("state", "zone", "district", "tehsil", "village")):
-            return jsonify({"error": "A Global Account's present location can only be Continent and Country"}), 400
-        if not _is_valid_global_country(present_continent_id, present_country_id):
-            return jsonify({"error": "Unknown continent/country"}), 400
-        present_state_id = None  # a Global Account never has one; keeps the name defined for the
-        # provisional-tehsil/village loop below, which never actually runs for a Global Account
-        # (present_tehsil_id/present_village_id are always None here -- rejected above if sent).
+        # 29 Dec 2026 (world states plan G1): an optional State from world_states.json is allowed;
+        # check_global_location() fills the Zone from it and still refuses District and below.
+        if new_places:
+            return jsonify({"error": "A Global Account's present location can only go down to State"}), 400
+        ok, reason = account_core.check_global_location(present_location)
+        if not ok:
+            return jsonify({"error": reason}), 400
+        present_state_id = None  # never used for a Global Account: the provisional-tehsil/village
+        # loop below only runs for one of the 10 countries (District and below are refused above).
     else:
         present_state_id = (present_location.get("state") or {}).get("id")
         if present_state_id not in _public_state_ids(present_country_id):

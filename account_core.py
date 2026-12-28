@@ -33,11 +33,89 @@ BASE_DIR = Path(__file__).resolve().parent
 WORLD_DATA_FILE = BASE_DIR / "static" / "data" / "global_countries.json"
 SUBCONTINENT_STATES_FILE = BASE_DIR / "static" / "data" / "subcontinent_states.json"
 SUBCONTINENT_DISTRICTS_FILE = BASE_DIR / "static" / "data" / "subcontinent_districts.json"
+# Zones and States of every country outside the 10 (plan "Zones and states for every country",
+# owner approved G0-G8, 28 Dec 2026). Built by scripts/build_world_states.py from Natural Earth;
+# same shape as subcontinent_states.json. Nothing below State exists for these countries.
+WORLD_STATES_FILE = BASE_DIR / "static" / "data" / "world_states.json"
 
 
 def _load_json(path):
     with open(path, encoding="utf-8") as f:
         return json.load(f)
+
+
+_zone_state_cache = {}
+
+
+def zone_state_countries() -> list:
+    """Every country that has Zones and States: the 10 (subcontinent_states.json) first, then the
+    rest of the world (world_states.json). Each entry: {id, code, name, labels, zones: [{id, name,
+    states: [{id, name}]}]}. Cached per file modification time; a missing world file is an empty
+    list, so an older checkout keeps working."""
+    out = []
+    for path in (SUBCONTINENT_STATES_FILE, WORLD_STATES_FILE):
+        try:
+            mtime = path.stat().st_mtime_ns
+        except OSError:
+            continue
+        hit = _zone_state_cache.get(path)
+        if not hit or hit[0] != mtime:
+            hit = (mtime, _load_json(path).get("countries", []))
+            _zone_state_cache[path] = hit
+        out.extend(hit[1])
+    return out
+
+
+def world_state_zone(country_id: str, state_id: str):
+    """(zone {id, name}, state {id, name}) for a State of a country outside the 10, or None."""
+    if country_id in SUBCONTINENT_COUNTRY_IDS:
+        return None
+    for country in zone_state_countries():
+        if country["id"] != country_id:
+            continue
+        for zone in country.get("zones", []):
+            for st in zone.get("states", []):
+                if st["id"] == state_id:
+                    return {"id": zone["id"], "name": zone["name"]}, dict(st)
+    return None
+
+
+def check_global_location(location: dict, what: str = "Present location") -> tuple[bool, str | None]:
+    # what: "Present location" or "Birth location". The reasons are whole literal sentences (no
+    # {what} inside) so each has its own catalogue key in static/locales/<lang>/errors.json.
+    """The rule for a place outside the 10 countries (Global Account present location, or a birth
+    abroad): Continent and Country, and since 29 Dec 2026 (plan G1) an optional State from
+    world_states.json. The Zone always follows from the State: it is filled in (or checked, when
+    the client sent one) here, and the State's name is set from the data, so a stored location
+    never carries a made-up zone or state. District, Tehsil and Village are refused outright.
+    Changes `location` in place. Returns (True, None) or (False, "<reason>")."""
+    continent_id = (location.get("continent") or {}).get("id")
+    country_id = (location.get("country") or {}).get("id")
+    birth = what == "Birth location"
+    if not continent_id:
+        return False, "Birth location needs a continent" if birth else "Present location needs a continent"
+    if any((location.get(lvl) or {}).get("id") for lvl in ("district", "tehsil", "village")):
+        return False, ("Birth location outside the Sub-continent can only go down to State" if birth
+                       else "Present location outside the Sub-continent can only go down to State")
+    if not is_valid_global_country(continent_id, country_id):
+        return False, "Unknown continent/country"
+    state_id = (location.get("state") or {}).get("id")
+    zone_id = (location.get("zone") or {}).get("id")
+    if not state_id:
+        if zone_id:
+            return False, "A zone needs its State"
+        location.pop("state", None)
+        location.pop("zone", None)
+        return True, None
+    found = world_state_zone(country_id, state_id)
+    if not found:
+        return False, "That State does not belong to the selected Country"
+    zone, st = found
+    if zone_id and zone_id != zone["id"]:
+        return False, "That State does not belong to the selected Zone"
+    location["zone"] = zone
+    location["state"] = {**location["state"], **st}
+    return True, None
 
 
 # The 10 countries of the Indian Sub-continent (Balochistan is its own country in the location
@@ -136,15 +214,8 @@ def validate_birth_location(birth_location: dict) -> tuple[bool, str | None]:
         return False, "Birth location needs a country"
 
     if country_id not in SUBCONTINENT_COUNTRY_IDS:
-        continent_id = (birth_location.get("continent") or {}).get("id")
-        if not continent_id:
-            return False, "Birth location needs a continent"
-        if any((birth_location.get(lvl) or {}).get("id") for lvl in
-               ("state", "zone", "district", "tehsil", "village")):
-            return False, "A birth outside the Sub-continent can only have a Continent and Country"
-        if not is_valid_global_country(continent_id, country_id):
-            return False, "Unknown continent/country"
-        return True, None
+        # Continent + Country, and an optional State (29 Dec 2026, plan G1); the Zone follows.
+        return check_global_location(birth_location, "Birth location")
 
     state_id = (birth_location.get("state") or {}).get("id")
     if state_id not in public_state_ids(country_id):
@@ -248,14 +319,9 @@ def validate_present_location_change(conn, user_id: int, new_present_location: d
                         "isn't supported through this request -- contact Admin.")
 
     if new_type == "global":
-        if not continent_id:
-            return False, "Present location needs a continent"
-        if any((new_present_location.get(lvl) or {}).get("id") for lvl in
-               ("state", "zone", "district", "tehsil", "village")):
-            return False, "A Global Account's present location can only be Continent and Country"
-        if not is_valid_global_country(continent_id, country_id):
-            return False, "Unknown continent/country"
-        return True, ""
+        # Continent + Country, and an optional State (29 Dec 2026, plan G1); the Zone follows.
+        ok, reason = check_global_location(new_present_location)
+        return ok, reason or ""
 
     state_id = (new_present_location.get("state") or {}).get("id")
     if state_id not in public_state_ids(country_id):

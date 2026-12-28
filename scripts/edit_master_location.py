@@ -57,6 +57,17 @@ OPERATIONS:
   add --category Village now goes through the same path with one row, so the new village also
              gets its india_villages row (before 2026-12-22 only the master was written).
 
+  world-batch -- (2026-12-29, plan "Zones and states for every country", owner approved G0-G8)
+             adds Zones and States to the countries OUTSIDE the 10 Public Account countries, from the
+             ops file scripts/build_world_states.py writes (--ops; kept in the repo as
+             scripts/world_states_ops.json). Only those country objects are
+             re-written, in the file's own formatting, so it works on the compact Mac master and on
+             production's pretty-printed one; India and the 9 neighbours stay byte-identical and the
+             dry run prints that check. Refuses any ID already in the master or in
+             location_id_history. Nothing is retired, so no crosswalk rows. Applying needs
+             --approved-by and --evidence, 3x the file size free on disk, and writes a backup and a
+             log next to the master. Logic: scripts/world_zones_splice.py.
+
 reparent/merge never pick a survivor or an id for you, need --approved-by and --evidence to apply,
 refuse any id that is (or ever was) in location_id_history, refuse --apply while any column the
 reference catalogue does not know still holds the id (location_history_core.sweep_unlisted), and
@@ -75,6 +86,8 @@ Usage:
         --evidence "same assembly seat imported twice" [--approved-by NAME --apply]
     python3 scripts/edit_master_location.py batch --ops puri_villages.csv --log /tmp/puri_log.csv \
         --evidence "LGD 2026-12-08, Phase E Puri" [--approved-by NAME --apply]
+    python3 scripts/edit_master_location.py world-batch --ops scripts/world_states_ops.json \
+        --evidence "Natural Earth admin-1 + ISO 3166-2, plan G0-G8" [--approved-by NAME --apply]
 
 Dry-run for reparent/merge also performs the database re-pointing inside a transaction and rolls
 it back, so the printed row counts are the exact ones --apply would change.
@@ -1064,11 +1077,12 @@ def apply_change(master: dict, plan: dict) -> None:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("op", choices=["add", "rename", "remove", "reparent", "merge", "batch"])
+    ap.add_argument("op", choices=["add", "rename", "remove", "reparent", "merge", "batch", "world-batch"])
     ap.add_argument("--category", choices=["State", "District", "Tehsil", "Village"],
                     help="Required for every op except batch")
     ap.add_argument("--id", help="The record's own dotted id (for 'add', the NEW id to create); not for batch")
-    ap.add_argument("--ops", help="batch: CSV of village rows (op,category,id,name,parent,evidence)")
+    ap.add_argument("--ops", help="batch: CSV of village rows (op,category,id,name,parent,evidence); "
+                                  "world-batch: the JSON ops file from scripts/build_world_states.py")
     ap.add_argument("--log", help="batch: write one line per row (todo / already done / refused) to this CSV")
     ap.add_argument("--name", help="Required for 'add' and 'rename'")
     ap.add_argument("--parent", help="Required for 'add' -- the immediate parent's own id")
@@ -1081,6 +1095,20 @@ def main() -> int:
     ap.add_argument("--approved-by", help="reparent/merge: who approved it (required with --apply)")
     ap.add_argument("--apply", action="store_true", help="Write the change. Without this, dry-run only.")
     args = ap.parse_args()
+    if args.op == "world-batch":
+        if not args.ops:
+            print("BLOCKER: world-batch needs --ops <json>", file=sys.stderr)
+            return 2
+        import world_zones_splice as wzs
+        master_path = Path(args.master).expanduser() if args.master else iiv.resolve_master_json_path()
+        if not master_path.is_file():
+            print(f"BLOCKER: {master_path} not found", file=sys.stderr)
+            return 2
+        sys.path.insert(0, str(ROOT))
+        import db as dbmod
+        db_path = Path(args.db_path) if args.db_path else Path(dbmod.DB_PATH)
+        return wzs.run(master_path, Path(args.ops).expanduser(), db_path, apply=args.apply,
+                       approved_by=args.approved_by, evidence=args.evidence)
     if args.op == "batch":
         if not args.ops:
             print("BLOCKER: batch needs --ops <csv>", file=sys.stderr)

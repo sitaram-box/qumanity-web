@@ -4562,5 +4562,13 @@
   "explore.watch.terms": "एक बार में एक ही जगह की सदस्यता ली जा सकती है। यह अपने आप नहीं बढ़ती और पैसे वापस नहीं होते। ख़त्म होने पर दूसरी जगह की सदस्यता लेने से पहले इस जगह को रेटिंग दें (और जहाँ पूछा जाए, धारणा बताएँ)।",
   "explore.watch.wallet_after": "बाद में वॉलेट",
   "explore.watch.wallet_note": "आपका वॉलेट: {n} Qoins। केवल पढ़ें: आप पोस्ट और टिप्पणियाँ पढ़ सकते हैं, वोट या पोस्ट नहीं कर सकते। Qoins {place} के सामूहिक वॉलेट में जाते हैं।",
-  "explore.watch.watching_until": "{date} तक सदस्यता"
+  "explore.watch.watching_until": "{date} तक सदस्यता",
+  "err.auth.global_accounts_present_location_2": "Global Account का वर्तमान स्थान राज्य तक ही हो सकता है",
+  "err.board.posting_zone_state_boards": "उपमहाद्वीप के बाहर ज़ोन और राज्य बोर्ड पर पोस्ट करना अभी शुरू नहीं हुआ है; आप पढ़ और वोट कर सकते हैं",
+  "err.common.birth_location_needs_continent": "जन्म स्थान में महाद्वीप ज़रूरी है",
+  "err.common.birth_location_outside_subcontinent_state": "उपमहाद्वीप के बाहर जन्म स्थान राज्य तक ही हो सकता है",
+  "err.common.present_location_outside_subcontinent_state": "उपमहाद्वीप के बाहर वर्तमान स्थान राज्य तक ही हो सकता है",
+  "err.common.state_not_in_selected_country": "यह राज्य चुने गए देश में नहीं है",
+  "err.common.state_not_in_selected_zone": "यह राज्य चुने गए ज़ोन में नहीं है",
+  "err.common.zone_needs_its_state": "ज़ोन के साथ उसका राज्य भी चुनें"
 }

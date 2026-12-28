@@ -78,6 +78,7 @@ Licences below were read from each package's published metadata (PyPI wheels and
 | earcut 2.2.4 | ISC | Polygon triangulation for the globe |
 | Fraunces and Inter fonts | SIL Open Font License 1.1 | Loaded from Google Fonts |
 | Natural Earth country borders | Public domain | Globe map data |
+| Natural Earth admin-1 states and provinces, with ISO 3166-2 lists via pycountry | Public domain (Natural Earth); the zone grouping is Qumanity's own | Zone and State names and points for countries outside the Sub-continent (`static/data/world_states.json`) |
 
 **Phone app (qumanity-app)**
 

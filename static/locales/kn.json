@@ -4562,5 +4562,13 @@
   "explore.watch.terms": "ಒಮ್ಮೆಗೆ ಒಂದೇ ಸ್ಥಳಕ್ಕೆ ಚಂದಾದಾರರಾಗಬಹುದು. ಇದು ತಾನಾಗಿ ನವೀಕರಣಗೊಳ್ಳುವುದಿಲ್ಲ ಮತ್ತು ಹಣ ಮರಳಿಸುವುದಿಲ್ಲ. ಮುಗಿದಾಗ ಬೇರೆ ಸ್ಥಳಕ್ಕೆ ಚಂದಾದಾರರಾಗುವ ಮೊದಲು ಈ ಸ್ಥಳಕ್ಕೆ ರೇಟಿಂಗ್ ನೀಡಿ (ಕೇಳಿದಲ್ಲಿ ಅಭಿಪ್ರಾಯವನ್ನೂ ನೀಡಿ).",
   "explore.watch.wallet_after": "ನಂತರ ವಾಲೆಟ್",
   "explore.watch.wallet_note": "ನಿಮ್ಮ ವಾಲೆಟ್: {n} Qoins. ಓದಲು ಮಾತ್ರ: ಪೋಸ್ಟ್ ಮತ್ತು ಕಾಮೆಂಟ್‌ಗಳನ್ನು ಓದಬಹುದು, ಮತ ಹಾಕಲು ಅಥವಾ ಪೋಸ್ಟ್ ಮಾಡಲು ಆಗದು. Qoins {place} ನ ಸಾಮೂಹಿಕ ವಾಲೆಟ್‌ಗೆ ಹೋಗುತ್ತವೆ.",
-  "explore.watch.watching_until": "{date} ವರೆಗೆ ಚಂದಾದಾರಿಕೆ"
+  "explore.watch.watching_until": "{date} ವರೆಗೆ ಚಂದಾದಾರಿಕೆ",
+  "err.auth.global_accounts_present_location_2": "ಗ್ಲೋಬಲ್ ಖಾತೆಯ ಈಗಿನ ಸ್ಥಳ ರಾಜ್ಯದವರೆಗೆ ಮಾತ್ರ ಇರಬಹುದು",
+  "err.board.posting_zone_state_boards": "ಉಪಖಂಡದ ಹೊರಗಿನ ವಲಯ ಮತ್ತು ರಾಜ್ಯ ಬೋರ್ಡ್‌ಗಳಲ್ಲಿ ಪೋಸ್ಟ್ ಮಾಡುವುದು ಇನ್ನೂ ಆರಂಭವಾಗಿಲ್ಲ; ನೀವು ಓದಬಹುದು ಮತ್ತು ಮತ ಹಾಕಬಹುದು",
+  "err.common.birth_location_needs_continent": "ಹುಟ್ಟಿದ ಸ್ಥಳಕ್ಕೆ ಒಂದು ಖಂಡ ಬೇಕು",
+  "err.common.birth_location_outside_subcontinent_state": "ಉಪಖಂಡದ ಹೊರಗೆ ಹುಟ್ಟಿದ ಸ್ಥಳ ರಾಜ್ಯದವರೆಗೆ ಮಾತ್ರ ಇರಬಹುದು",
+  "err.common.present_location_outside_subcontinent_state": "ಉಪಖಂಡದ ಹೊರಗೆ ಈಗಿನ ಸ್ಥಳ ರಾಜ್ಯದವರೆಗೆ ಮಾತ್ರ ಇರಬಹುದು",
+  "err.common.state_not_in_selected_country": "ಈ ರಾಜ್ಯ ಆಯ್ಕೆ ಮಾಡಿದ ದೇಶಕ್ಕೆ ಸೇರಿಲ್ಲ",
+  "err.common.state_not_in_selected_zone": "ಈ ರಾಜ್ಯ ಆಯ್ಕೆ ಮಾಡಿದ ವಲಯಕ್ಕೆ ಸೇರಿಲ್ಲ",
+  "err.common.zone_needs_its_state": "ವಲಯದ ಜೊತೆಗೆ ಅದರ ರಾಜ್ಯವನ್ನೂ ಆಯ್ಕೆ ಮಾಡಿ"
 }

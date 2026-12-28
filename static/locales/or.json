@@ -4562,5 +4562,13 @@
   "explore.watch.terms": "ଥରକେ ଗୋଟିଏ ସ୍ଥାନର ସଦସ୍ୟତା ନିଆଯାଇପାରେ। ଏହା ନିଜେ ନବୀକରଣ ହୁଏ ନାହିଁ ଓ ଟଙ୍କା ଫେରସ୍ତ ହୁଏ ନାହିଁ। ଶେଷ ହେଲେ ଅନ୍ୟ ସ୍ଥାନର ସଦସ୍ୟତା ନେବା ପୂର୍ବରୁ ଏହି ସ୍ଥାନକୁ ରେଟିଂ ଦିଅନ୍ତୁ (ଓ ଯେଉଁଠି ପଚରାଯାଏ, ମତାମତ ଦିଅନ୍ତୁ)।",
   "explore.watch.wallet_after": "ପରେ ୱାଲେଟ",
   "explore.watch.wallet_note": "ଆପଣଙ୍କ ୱାଲେଟ: {n} Qoins। କେବଳ ପଢ଼ନ୍ତୁ: ଆପଣ ପୋଷ୍ଟ ଓ ମନ୍ତବ୍ୟ ପଢ଼ିପାରିବେ, ଭୋଟ କିମ୍ବା ପୋଷ୍ଟ କରିପାରିବେ ନାହିଁ। Qoins {place}ର ସାମୂହିକ ୱାଲେଟକୁ ଯାଏ।",
-  "explore.watch.watching_until": "{date} ପର୍ଯ୍ୟନ୍ତ ସଦସ୍ୟତା"
+  "explore.watch.watching_until": "{date} ପର୍ଯ୍ୟନ୍ତ ସଦସ୍ୟତା",
+  "err.auth.global_accounts_present_location_2": "ଗ୍ଲୋବାଲ୍ ଖାତାର ବର୍ତ୍ତମାନ ସ୍ଥାନ କେବଳ ରାଜ୍ୟ ପର୍ଯ୍ୟନ୍ତ ହୋଇପାରେ",
+  "err.board.posting_zone_state_boards": "ଉପମହାଦେଶ ବାହାରେ ଜୋନ୍ ଓ ରାଜ୍ୟ ବୋର୍ଡରେ ପୋଷ୍ଟ କରିବା ଏପର୍ଯ୍ୟନ୍ତ ଆରମ୍ଭ ହୋଇନାହିଁ; ଆପଣ ପଢ଼ି ଓ ଭୋଟ ଦେଇପାରିବେ",
+  "err.common.birth_location_needs_continent": "ଜନ୍ମସ୍ଥାନରେ ଏକ ମହାଦେଶ ଆବଶ୍ୟକ",
+  "err.common.birth_location_outside_subcontinent_state": "ଉପମହାଦେଶ ବାହାରେ ଜନ୍ମସ୍ଥାନ କେବଳ ରାଜ୍ୟ ପର୍ଯ୍ୟନ୍ତ ହୋଇପାରେ",
+  "err.common.present_location_outside_subcontinent_state": "ଉପମହାଦେଶ ବାହାରେ ବର୍ତ୍ତମାନ ସ୍ଥାନ କେବଳ ରାଜ୍ୟ ପର୍ଯ୍ୟନ୍ତ ହୋଇପାରେ",
+  "err.common.state_not_in_selected_country": "ଏହି ରାଜ୍ୟ ବଛା ଯାଇଥିବା ଦେଶର ନୁହେଁ",
+  "err.common.state_not_in_selected_zone": "ଏହି ରାଜ୍ୟ ବଛା ଯାଇଥିବା ଜୋନର ନୁହେଁ",
+  "err.common.zone_needs_its_state": "ଜୋନ୍ ସହିତ ତାହାର ରାଜ୍ୟ ମଧ୍ୟ ବାଛନ୍ତୁ"
 }

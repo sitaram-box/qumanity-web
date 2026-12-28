@@ -159,6 +159,18 @@ def _open_window(conn, author_id, chain, idx, content, origin_id, now, post_kind
 PAID_LEVELS = ("tehsil", "district", "state", "zone")  # text-only paid posting; Country/Continent/Earth are broadcast + voting only
 
 
+def pay_post_open(present_location: dict, level: str) -> bool:
+    """Paid posting at this level for this member? Outside the 10 Public Account countries the
+    Zone and State boards (world_states.json, 29 Dec 2026) are read and vote only for now
+    (owner decision G1b): their posting rules come later."""
+    import account_core
+    if level not in PAID_LEVELS:
+        return False
+    if level in ("zone", "state") and account_core.account_access_type(present_location or {}) != "public":
+        return False
+    return True
+
+
 def create_post(conn, user_id, present_location, content, level="village", now=None, post_kind="member", is_demo_post=False,
                  title=None, lang_code=None):
     """Village posting is free. Tehsil→Zone posting is a paid text-only service (qoin_core.post_price);
@@ -198,6 +210,8 @@ def create_post(conn, user_id, present_location, content, level="village", now=N
     else:
         if level not in PAID_LEVELS:
             raise ValueError("Posts cannot be made on this page")
+        if not pay_post_open(present_location, level):
+            raise ValueError("Posting on Zone and State boards outside the Sub-continent is not open yet; you can read and vote")
         idx = next((i for i, g in enumerate(chain) if g["level"] == level), None)
         if idx is None:
             raise ValueError("You have no group at this level")
@@ -677,7 +691,7 @@ def board_view(conn, user_id, present_location, level, now=None, is_admin=False,
     return {
         "level": level, "label": LEVEL_LABEL[level], "group": g["name"], "group_id": g["id"],
         "members": member_count, "qoins": qoins, "empty_prompt": empty_prompt,
-        "can_post": level == "village", "can_pay_post": level in PAID_LEVELS,
+        "can_post": level == "village", "can_pay_post": pay_post_open(present_location, level),
         # A paid post's price is a number of Qoins (Qoin-only economy, 2026-12-22). post_price_qoins is
         # the physical breakdown; the currency fields are kept only for older phone app builds.
         "post_price": post_price,

@@ -285,6 +285,38 @@ State/Zone gracefully (`.get(level) or {}` throughout).
   add/rename/remove tool (hex-suffix ID validation, duplicate prevention, a full 16-table reference
   audit before any removal, backup + SHA-256 + atomic write). It is a tool for making one
   controlled edit at a time, not a bulk deduplication mechanism.
+- **Zones and States for every other country (29 Dec 2026, owner approved plan G0–G8).** Outside
+  the 10 Sub-continent countries the master held Country only. `scripts/build_world_states.py`
+  (ISO 3166-2 first-level lists from `pycountry`, names and points from Natural Earth admin-1,
+  public domain, hand fixes in `scripts/world_states_overrides.json`) builds
+  `static/data/world_states.json`: 216 countries, 742 zones, 3,038 states. Each country's states
+  are grouped into North/East/West/South zones (a 5th "Central" only for the 9 countries of at
+  least 2 million km² and 10 states; a one-state country has one "Central" zone). IDs: zone
+  `<ISO3>/N|E|W|S|C`, state `<ISO3>.<ISO 3166-2 ending>` (or `.<n>`), so they never clash with
+  India's dotted codes or ISO2 letters that India's zones use (ES, SS, WS). The zones are
+  Qumanity's own grouping, not an official one. The master gets the same Zones through
+  `edit_master_location.py world-batch --ops <file>` (`scripts/world_zones_splice.py`): it
+  splices bytes only inside the changed countries, refuses the 10 countries, any ID already in the
+  master or in `location_id_history`, and proves India and every neighbour stay byte-identical;
+  dry run by default, `--apply --approved-by --evidence` writes a backup and a log. The 9
+  neighbours keep their one pass-through zone until a later, separate step. Readers:
+  `account_core.zone_state_countries()` merges `subcontinent_states.json` and `world_states.json`
+  for geography, account and search code.
+  - *Counts.* The master has 229 countries: the 10 Sub-continent countries + these 216 + 3
+    repeated rows that get no states (Azerbaijan and Cyprus are listed under Asia and Europe;
+    states go under the Asia row; "Bonaire, Saba" `O_NA_SAB` repeats Bonaire). Every one of the
+    216 has at least one state: the 28 with no ISO 3166-2 subdivisions (Monaco, Vatican, Aruba,
+    Bermuda, Guam ...) have one state, the whole country, in one Central zone.
+  - *Central zone* (area >= 2 million km² and >= 10 states): Russia, China, USA, Canada, Brazil,
+    Kazakhstan, Algeria, DR Congo, Argentina.
+  - *Lists for review:* `docs/world_states/states_by_zone.csv` (Country / Zone / State, ISO code,
+    name source, zone set by hand) and `docs/world_states/country_summary.csv` (one row per
+    country, `central_zone` column).
+  - *Boards abroad:* only residents (present location in that Zone/State) vote there, as on every
+    board (`board_core._is_resident`); paid posting on foreign Zone/State boards is closed for now
+    (`board_core.pay_post_open`, plan G1b). Non-residents (heritage or paid view) are view-only.
+  - *Deferred data update:* Vietnam merged its 63 provinces into 34 on 1 July 2025; ISO 3166-2
+    still lists the 63, and so does this file, until ISO publishes the new list.
 
 ---
 
@@ -633,6 +665,13 @@ location. As of the 2026-11-08 hardening pass (below), this function and
 `election_core.py` can import the classification directly without a circular import (`app.py`
 already imports `election_core`); `app.py` re-exports both names unchanged for every existing call
 site. There is now exactly one copy of this logic in the codebase.
+
+*Update 29 Dec 2026 (plan G1/G1b):* a Global Account's present location (and a birth place
+outside the 10 countries) may now go down to **State**, picked from `static/data/world_states.json`
+(§4). `account_core.check_global_location()` is the one rule for registration, recovery and
+profile changes: the Zone is always filled in from the State, District/Tehsil/Village stay refused.
+Foreign Zone and State boards are read + vote only for now (no paid posting there).
+The paragraphs below describe the original Country-only rule.
 
 **Registration** (`api_auth_register` in `app.py`): the existing present-location validation
 branches on `present_country_id in SUBCONTINENT_COUNTRY_IDS`. For a Global country, the location

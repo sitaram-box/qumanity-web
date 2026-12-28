@@ -4562,5 +4562,13 @@
   "explore.watch.terms": "ਇੱਕ ਵਾਰ ਵਿੱਚ ਇੱਕੋ ਥਾਂ ਦੀ ਗਾਹਕੀ ਲਈ ਜਾ ਸਕਦੀ ਹੈ। ਇਹ ਆਪਣੇ ਆਪ ਨਵੀਂ ਨਹੀਂ ਹੁੰਦੀ ਅਤੇ ਪੈਸੇ ਵਾਪਸ ਨਹੀਂ ਹੁੰਦੇ। ਖ਼ਤਮ ਹੋਣ 'ਤੇ ਹੋਰ ਥਾਂ ਦੀ ਗਾਹਕੀ ਲੈਣ ਤੋਂ ਪਹਿਲਾਂ ਇਸ ਥਾਂ ਨੂੰ ਰੇਟਿੰਗ ਦਿਓ (ਅਤੇ ਜਿੱਥੇ ਪੁੱਛਿਆ ਜਾਵੇ, ਰਾਏ ਦਿਓ)।",
   "explore.watch.wallet_after": "ਬਾਅਦ ਵਿੱਚ ਵਾਲਿਟ",
   "explore.watch.wallet_note": "ਤੁਹਾਡਾ ਵਾਲਿਟ: {n} Qoins। ਸਿਰਫ਼ ਪੜ੍ਹੋ: ਤੁਸੀਂ ਪੋਸਟਾਂ ਅਤੇ ਟਿੱਪਣੀਆਂ ਪੜ੍ਹ ਸਕਦੇ ਹੋ, ਵੋਟ ਜਾਂ ਪੋਸਟ ਨਹੀਂ ਕਰ ਸਕਦੇ। Qoins {place} ਦੇ ਸਾਂਝੇ ਵਾਲਿਟ ਵਿੱਚ ਜਾਂਦੇ ਹਨ।",
-  "explore.watch.watching_until": "{date} ਤੱਕ ਗਾਹਕੀ"
+  "explore.watch.watching_until": "{date} ਤੱਕ ਗਾਹਕੀ",
+  "err.auth.global_accounts_present_location_2": "ਗਲੋਬਲ ਖਾਤੇ ਦੀ ਮੌਜੂਦਾ ਥਾਂ ਸਿਰਫ਼ ਰਾਜ ਤੱਕ ਹੀ ਹੋ ਸਕਦੀ ਹੈ",
+  "err.board.posting_zone_state_boards": "ਉਪ-ਮਹਾਂਦੀਪ ਤੋਂ ਬਾਹਰ ਜ਼ੋਨ ਅਤੇ ਰਾਜ ਬੋਰਡਾਂ 'ਤੇ ਪੋਸਟ ਕਰਨਾ ਅਜੇ ਸ਼ੁਰੂ ਨਹੀਂ ਹੋਇਆ; ਤੁਸੀਂ ਪੜ੍ਹ ਅਤੇ ਵੋਟ ਪਾ ਸਕਦੇ ਹੋ",
+  "err.common.birth_location_needs_continent": "ਜਨਮ ਸਥਾਨ ਵਿੱਚ ਮਹਾਂਦੀਪ ਲੋੜੀਂਦਾ ਹੈ",
+  "err.common.birth_location_outside_subcontinent_state": "ਉਪ-ਮਹਾਂਦੀਪ ਤੋਂ ਬਾਹਰ ਜਨਮ ਸਥਾਨ ਸਿਰਫ਼ ਰਾਜ ਤੱਕ ਹੀ ਹੋ ਸਕਦਾ ਹੈ",
+  "err.common.present_location_outside_subcontinent_state": "ਉਪ-ਮਹਾਂਦੀਪ ਤੋਂ ਬਾਹਰ ਮੌਜੂਦਾ ਥਾਂ ਸਿਰਫ਼ ਰਾਜ ਤੱਕ ਹੀ ਹੋ ਸਕਦੀ ਹੈ",
+  "err.common.state_not_in_selected_country": "ਇਹ ਰਾਜ ਚੁਣੇ ਹੋਏ ਦੇਸ਼ ਦਾ ਨਹੀਂ ਹੈ",
+  "err.common.state_not_in_selected_zone": "ਇਹ ਰਾਜ ਚੁਣੇ ਹੋਏ ਜ਼ੋਨ ਦਾ ਨਹੀਂ ਹੈ",
+  "err.common.zone_needs_its_state": "ਜ਼ੋਨ ਦੇ ਨਾਲ ਉਸਦਾ ਰਾਜ ਵੀ ਚੁਣੋ"
 }

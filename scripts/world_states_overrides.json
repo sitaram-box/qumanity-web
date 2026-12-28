@@ -1,0 +1,1196 @@
+{
+ "_about": "Hand decisions for scripts/build_world_states.py (plan 'Zones and states for every country', owner approved G0-G8 on 28 Dec 2026). Each list says why.",
+ "skip_rows": {
+  "O_EU_AZE": "G5: Azerbaijan is listed in Asia and Europe; states go under the Asia row only",
+  "O_EU_CYP": "G5: Cyprus is listed in Asia and Europe; states go under the Asia row only",
+  "O_NA_BES-2": "G5: 'Bonaire, Saba' repeats Bonaire; states go under O_NA_BES only",
+  "O_AS_BAL": "G5: duplicate Balochistan row (the real one, O_AS_BLC, is one of the 10)"
+ },
+ "drop_units": {
+  "FR-CP": "Clipperton, uninhabited",
+  "FR-TF": "French Southern Lands, no residents",
+  "US-UM": "US Minor Outlying Islands, no residents",
+  "NO-22": "Jan Mayen, no residents",
+  "FR-972": "Martinique is its own country row (O_NA_MTQ)",
+  "FR-973": "French Guiana is its own country row (O_SA_GUF)",
+  "FR-NC": "New Caledonia is its own country row",
+  "FR-PF": "French Polynesia is its own country row",
+  "US-VI": "US Virgin Islands is its own country row (O_NA_VIR)",
+  "MU-CC": "Cargados Carajos Shoals, no residents",
+  "RS-KM": "Kosovo is its own country row (O_EU_XKX)",
+  "CN-TW": "Taiwan is its own country row (O_AS_TWN)",
+  "FR-BL": "Saint Barthélemy is its own country row",
+  "FR-MF": "Saint Martin is its own country row",
+  "FR-PM": "Saint Pierre and Miquelon is its own country row",
+  "FR-WF": "Wallis and Futuna is its own country row",
+  "NL-AW": "Aruba is its own country row",
+  "NL-CW": "Curaçao is its own country row",
+  "NL-SX": "Sint Maarten is its own country row",
+  "US-PR": "Puerto Rico is its own country row",
+  "US-AS": "American Samoa is its own country row",
+  "US-MP": "Northern Mariana Islands is its own country row",
+  "US-GU": "Guam is its own country row"
+ },
+ "names": {
+  "US-DC": "District of Columbia",
+  "AU-NSW": "New South Wales",
+  "BR-DF": "Distrito Federal",
+  "AR-C": "Buenos Aires City",
+  "DE-HB": "Bremen",
+  "ES-NC": "Navarra",
+  "ES-AS": "Asturias",
+  "ES-VC": "Valencia",
+  "ES-MC": "Murcia",
+  "ES-MD": "Madrid",
+  "RU-AL": "Altai Republic",
+  "RU-ALT": "Altai Krai",
+  "RU-MOS": "Moscow Oblast",
+  "RU-MOW": "Moscow",
+  "TW-HSQ": "Hsinchu County",
+  "TW-HSZ": "Hsinchu City",
+  "TW-CYQ": "Chiayi County",
+  "TW-CYI": "Chiayi City",
+  "UZ-TK": "Tashkent City",
+  "UZ-TO": "Tashkent Region",
+  "YE-SA": "Sanaa City",
+  "YE-SN": "Sanaa",
+  "SC-13": "Grand'Anse Mahé",
+  "SC-14": "Grand'Anse Praslin",
+  "BY-HM": "Minsk City",
+  "BY-MI": "Minsk Region",
+  "BG-22": "Sofia City",
+  "BG-23": "Sofia Province",
+  "HR-21": "City of Zagreb",
+  "HR-01": "Zagreb County",
+  "HU-VE": "Veszprém County",
+  "HU-VM": "Veszprém City",
+  "UA-30": "Kyiv City",
+  "UA-32": "Kyiv Oblast",
+  "GY-ES": "Essequibo Islands-West Demerara",
+  "SB-CH": "Choiseul",
+  "SB-WE": "Western",
+  "LA-VT": "Vientiane Prefecture",
+  "LA-VI": "Vientiane Province",
+  "KZ-75": "Almaty City",
+  "KZ-19": "Almaty Region",
+  "MZ-MPM": "Maputo City",
+  "MZ-L": "Maputo Province",
+  "SD-DC": "Central Darfur",
+  "SD-DE": "East Darfur",
+  "MD-GA": "Gagauzia",
+  "DK-84": "Capital Region of Denmark",
+  "VE-X": "La Guaira",
+  "CZ-32": "Plzeň",
+  "PE-CUS": "Cusco",
+  "TJ-SU": "Sughd",
+  "PA-1": "Bocas del Toro",
+  "LY-DR": "Derna",
+  "KH-5": "Kampong Speu",
+  "BA-BIH": "Federation of Bosnia and Herzegovina",
+  "BA-SRP": "Republika Srpska",
+  "BA-BRC": "Brčko District",
+  "AE-AZ": "Abu Dhabi",
+  "AE-AJ": "Ajman",
+  "AE-DU": "Dubai",
+  "AE-FU": "Fujairah",
+  "AE-SH": "Sharjah",
+  "AE-UQ": "Umm Al Quwain",
+  "AE-RK": "Ras Al Khaimah",
+  "SG-01": "Central Singapore",
+  "SG-02": "North East",
+  "SG-03": "North West",
+  "SG-04": "South East",
+  "SG-05": "South West",
+  "CO-SAP": "San Andrés and Providencia",
+  "MG-M": "Mahajanga",
+  "MG-U": "Toliara",
+  "MG-F": "Fianarantsoa",
+  "MG-D": "Antsiranana",
+  "MG-A": "Toamasina",
+  "MG-T": "Antananarivo",
+  "ML-3": "Sikasso",
+  "IR-00": "Markazi",
+  "IR-01": "Gilan",
+  "IR-02": "Mazandaran",
+  "IR-03": "East Azerbaijan",
+  "IR-04": "West Azerbaijan",
+  "IR-05": "Kermanshah",
+  "IR-06": "Khuzestan",
+  "IR-07": "Fars",
+  "IR-08": "Kerman",
+  "IR-09": "Razavi Khorasan",
+  "IR-10": "Isfahan",
+  "IR-11": "Sistan and Baluchestan",
+  "IR-12": "Kurdistan",
+  "IR-13": "Hamadan",
+  "IR-14": "Chaharmahal and Bakhtiari",
+  "IR-15": "Lorestan",
+  "IR-16": "Ilam",
+  "IR-17": "Kohgiluyeh and Boyer-Ahmad",
+  "IR-18": "Bushehr",
+  "IR-19": "Zanjan",
+  "IR-20": "Semnan",
+  "IR-21": "Yazd",
+  "IR-22": "Hormozgan",
+  "IR-23": "Tehran",
+  "IR-24": "Ardabil",
+  "IR-25": "Qom",
+  "IR-26": "Qazvin",
+  "IR-27": "Golestan",
+  "IR-28": "North Khorasan",
+  "IR-29": "South Khorasan",
+  "IR-30": "Alborz",
+  "MA-01": "Tanger-Tétouan-Al Hoceïma",
+  "MA-02": "Oriental",
+  "MA-03": "Fès-Meknès",
+  "MA-04": "Rabat-Salé-Kénitra",
+  "MA-05": "Béni Mellal-Khénifra",
+  "MA-06": "Casablanca-Settat",
+  "MA-07": "Marrakech-Safi",
+  "MA-08": "Drâa-Tafilalet",
+  "MA-09": "Souss-Massa",
+  "MA-10": "Guelmim-Oued Noun",
+  "MA-11": "Laâyoune-Sakia El Hamra",
+  "MA-12": "Dakhla-Oued Ed-Dahab",
+  "VN-53": "Bắc Kạn",
+  "VN-66": "Hưng Yên",
+  "RU-YEV": "Jewish Autonomous Oblast"
+ },
+ "points": {
+  "KZ-19": [
+   44.5,
+   77.5
+  ],
+  "LA-VI": [
+   18.92,
+   102.16
+  ],
+  "MZ-L": [
+   -25.0,
+   32.6
+  ],
+  "SD-DC": [
+   12.9,
+   23.5
+  ],
+  "SB-WE": [
+   -8.1,
+   157.0
+  ],
+  "MZ-MPM": [
+   -25.97,
+   32.57
+  ],
+  "IR-00": [
+   34.5595,
+   49.964
+  ],
+  "IR-01": [
+   37.0503,
+   49.5162
+  ],
+  "IR-02": [
+   36.231,
+   52.2123
+  ],
+  "IR-03": [
+   37.8501,
+   46.7723
+  ],
+  "IR-04": [
+   36.6666,
+   45.6734
+  ],
+  "IR-05": [
+   34.2796,
+   46.6893
+  ],
+  "IR-06": [
+   31.3484,
+   48.7558
+  ],
+  "IR-07": [
+   29.4007,
+   53.0793
+  ],
+  "IR-08": [
+   30.1234,
+   56.9567
+  ],
+  "IR-09": [
+   35.584,
+   58.7976
+  ],
+  "IR-10": [
+   32.9837,
+   52.4195
+  ],
+  "IR-11": [
+   27.4268,
+   61.0471
+  ],
+  "IR-12": [
+   35.5778,
+   46.8636
+  ],
+  "IR-13": [
+   34.8342,
+   48.5738
+  ],
+  "IR-14": [
+   31.9975,
+   50.5298
+  ],
+  "IR-15": [
+   33.5323,
+   48.4141
+  ],
+  "IR-16": [
+   33.2369,
+   46.8116
+  ],
+  "IR-17": [
+   30.6977,
+   50.7947
+  ],
+  "IR-18": [
+   28.8273,
+   51.4225
+  ],
+  "IR-19": [
+   36.3989,
+   48.2959
+  ],
+  "IR-20": [
+   35.4243,
+   54.4381
+  ],
+  "IR-21": [
+   32.7074,
+   55.5242
+  ],
+  "IR-22": [
+   27.6455,
+   56.2505
+  ],
+  "IR-23": [
+   35.5146,
+   51.6548
+  ],
+  "IR-24": [
+   38.9113,
+   47.7241
+  ],
+  "IR-25": [
+   34.6662,
+   50.978
+  ],
+  "IR-26": [
+   36.0552,
+   49.6996
+  ],
+  "IR-27": [
+   37.312,
+   55.0042
+  ],
+  "IR-28": [
+   37.5789,
+   57.0475
+  ],
+  "IR-29": [
+   32.4563,
+   59.489
+  ],
+  "IR-30": [
+   35.9651,
+   50.7848
+  ],
+  "MA-01": [
+   35.3,
+   -5.6
+  ],
+  "MA-02": [
+   33.9,
+   -2.4
+  ],
+  "MA-03": [
+   33.9,
+   -4.7
+  ],
+  "MA-04": [
+   34.2,
+   -6.3
+  ],
+  "MA-05": [
+   32.4,
+   -6.3
+  ],
+  "MA-06": [
+   33.0,
+   -7.6
+  ],
+  "MA-07": [
+   31.7,
+   -8.6
+  ],
+  "MA-08": [
+   31.3,
+   -5.0
+  ],
+  "MA-09": [
+   30.2,
+   -8.6
+  ],
+  "MA-10": [
+   28.5,
+   -10.0
+  ],
+  "MA-11": [
+   26.5,
+   -12.5
+  ],
+  "MA-12": [
+   23.5,
+   -15.0
+  ],
+  "LA-VT": [
+   18.1,
+   102.56
+  ]
+ },
+ "zone_fix": {
+  "KHM.25": "E",
+  "CHN.HK": "S",
+  "CHN.MO": "S",
+  "CYP.06": "N",
+  "IDN.PS": "E",
+  "IDN.PT": "E",
+  "IDN.PD": "E",
+  "IDN.PE": "E",
+  "IDN.KU": "N",
+  "KAZ.33": "E",
+  "KAZ.10": "E",
+  "KAZ.47": "W",
+  "KAZ.15": "W",
+  "KAZ.59": "N",
+  "KAZ.61": "S",
+  "KAZ.79": "S",
+  "KAZ.62": "C",
+  "KGZ.GO": "S",
+  "LAO.XS": "N",
+  "LBN.BH": "E",
+  "LBN.AK": "N",
+  "PRK.14": "W",
+  "PRK.15": "S",
+  "OMN.SJ": "E",
+  "OMN.BS": "N",
+  "PSE.NGZ": "W",
+  "PSE.DEB": "W",
+  "PSE.RFH": "W",
+  "PSE.KYS": "W",
+  "PSE.GZA": "W",
+  "PSE.JEN": "N",
+  "PSE.TBS": "N",
+  "PSE.TKM": "N",
+  "PSE.QQA": "N",
+  "PSE.NBS": "N",
+  "PSE.SLT": "N",
+  "PSE.JEM": "E",
+  "PSE.RBH": "E",
+  "PSE.JRH": "E",
+  "PSE.BTH": "S",
+  "PSE.HBN": "S",
+  "PHL.00": "N",
+  "QAT.SH": "W",
+  "TWN.LIE": "N",
+  "TJK.RA": "W",
+  "THA.S": "E",
+  "TKM.S": "S",
+  "YEM.SU": "E",
+  "DZA.53": "S",
+  "DZA.54": "S",
+  "DZA.56": "S",
+  "DZA.50": "S",
+  "DZA.55": "E",
+  "DZA.57": "E",
+  "DZA.51": "E",
+  "DZA.58": "C",
+  "DZA.49": "W",
+  "DZA.52": "W",
+  "BWA.CH": "N",
+  "BDI.RM": "W",
+  "TCD.EE": "E",
+  "TCD.EO": "N",
+  "COD.KS": "C",
+  "COD.SA": "C",
+  "COD.TU": "C",
+  "COD.KC": "C",
+  "COD.LO": "C",
+  "COD.NU": "N",
+  "COD.MO": "N",
+  "COD.TO": "N",
+  "COD.BU": "N",
+  "COD.HU": "N",
+  "COD.SU": "N",
+  "COD.MN": "W",
+  "COD.KL": "W",
+  "COD.KG": "W",
+  "COD.HK": "S",
+  "COD.HL": "S",
+  "COD.LU": "S",
+  "COD.TA": "E",
+  "COD.IT": "E",
+  "CIV.GD": "S",
+  "CIV.AB": "S",
+  "CIV.YM": "S",
+  "CIV.WR": "W",
+  "CIV.MG": "W",
+  "CIV.SM": "W",
+  "ETH.SI": "S",
+  "ETH.SW": "W",
+  "GHA.SV": "N",
+  "GHA.NE": "N",
+  "GHA.BE": "N",
+  "GHA.AF": "W",
+  "GHA.WN": "W",
+  "GHA.BO": "W",
+  "GHA.OT": "E",
+  "KEN.43": "N",
+  "KEN.25": "N",
+  "KEN.24": "N",
+  "KEN.37": "N",
+  "KEN.09": "N",
+  "KEN.46": "N",
+  "KEN.20": "N",
+  "KEN.47": "W",
+  "KEN.42": "W",
+  "KEN.44": "W",
+  "KEN.05": "W",
+  "KEN.32": "W",
+  "KEN.01": "W",
+  "KEN.03": "W",
+  "KEN.04": "W",
+  "KEN.11": "W",
+  "KEN.45": "W",
+  "KEN.38": "W",
+  "KEN.17": "W",
+  "KEN.08": "W",
+  "KEN.27": "W",
+  "KEN.16": "W",
+  "KEN.34": "W",
+  "KEN.12": "W",
+  "KEN.02": "W",
+  "KEN.31": "W",
+  "KEN.33": "W",
+  "KEN.07": "E",
+  "KEN.40": "E",
+  "KEN.21": "E",
+  "KEN.26": "E",
+  "KEN.41": "E",
+  "KEN.06": "E",
+  "KEN.18": "E",
+  "KEN.30": "S",
+  "KEN.10": "S",
+  "KEN.22": "S",
+  "KEN.23": "S",
+  "KEN.13": "S",
+  "KEN.29": "S",
+  "KEN.15": "S",
+  "KEN.36": "S",
+  "KEN.35": "S",
+  "KEN.28": "S",
+  "KEN.14": "S",
+  "KEN.19": "S",
+  "KEN.39": "S",
+  "LBY.NL": "W",
+  "LBY.JG": "W",
+  "LBY.TB": "N",
+  "LBY.WA": "E",
+  "MLI.9": "E",
+  "MLI.10": "N",
+  "MRT.13": "W",
+  "MRT.14": "W",
+  "MRT.15": "W",
+  "NAM.KE": "N",
+  "NAM.KW": "N",
+  "STP.01": "E",
+  "STP.02": "E",
+  "STP.03": "S",
+  "STP.04": "W",
+  "STP.06": "W",
+  "STP.05": "N",
+  "SYC.26": "E",
+  "SYC.27": "E",
+  "SLE.NW": "W",
+  "SOM.SO": "N",
+  "SOM.AW": "N",
+  "SOM.TO": "N",
+  "SOM.WO": "N",
+  "SOM.SA": "N",
+  "SDN.GK": "S",
+  "TZA.31": "S",
+  "TUN.12": "N",
+  "HRV.11": "E",
+  "CZE.10": "W",
+  "EST.56": "W",
+  "EST.64": "E",
+  "FIN.01": "W",
+  "ITA.23": "N",
+  "LUX.RD": "W",
+  "LUX.CA": "W",
+  "LUX.EC": "E",
+  "LUX.RM": "E",
+  "LUX.ES": "S",
+  "LUX.VD": "N",
+  "LUX.WI": "N",
+  "LUX.CL": "N",
+  "LUX.ME": "N",
+  "MDA.DU": "E",
+  "MNE.22": "E",
+  "MNE.23": "E",
+  "MNE.24": "S",
+  "MNE.25": "S",
+  "POL.22": "N",
+  "POL.32": "N",
+  "POL.28": "N",
+  "POL.04": "N",
+  "POL.20": "E",
+  "POL.06": "E",
+  "POL.14": "E",
+  "POL.12": "S",
+  "POL.24": "S",
+  "POL.18": "S",
+  "POL.16": "S",
+  "POL.10": "S",
+  "POL.08": "W",
+  "POL.30": "W",
+  "POL.02": "W",
+  "UKR.40": "S",
+  "UKR.43": "S",
+  "BHS.GC": "N",
+  "BHS.HT": "N",
+  "BES.BO": "W",
+  "BES.SA": "N",
+  "BES.SE": "E",
+  "MEX.CMX": "S",
+  "PAN.NT": "W",
+  "PAN.10": "S",
+  "LCA.12": "W",
+  "PER.LMA": "W",
+  "KIR.G": "W",
+  "KIR.P": "S",
+  "KIR.L": "E",
+  "PNG.HLA": "W",
+  "PNG.JWK": "N",
+  "TUV.NMA": "N",
+  "TUV.NMG": "N",
+  "TUV.NIT": "N",
+  "TUV.NUI": "E",
+  "TUV.VAI": "E",
+  "TUV.NKF": "S",
+  "TUV.FUN": "S",
+  "TUV.NKL": "S",
+  "USA.ND": "N",
+  "USA.SD": "N",
+  "USA.MN": "N",
+  "USA.WI": "N",
+  "USA.MI": "N",
+  "USA.ME": "E",
+  "USA.NH": "E",
+  "USA.VT": "E",
+  "USA.MA": "E",
+  "USA.RI": "E",
+  "USA.CT": "E",
+  "USA.NY": "E",
+  "USA.NJ": "E",
+  "USA.PA": "E",
+  "USA.DE": "E",
+  "USA.MD": "E",
+  "USA.DC": "E",
+  "USA.VA": "E",
+  "USA.WV": "E",
+  "USA.OH": "E",
+  "USA.TX": "S",
+  "USA.OK": "S",
+  "USA.AR": "S",
+  "USA.LA": "S",
+  "USA.MS": "S",
+  "USA.AL": "S",
+  "USA.GA": "S",
+  "USA.FL": "S",
+  "USA.SC": "S",
+  "USA.NC": "S",
+  "USA.TN": "S",
+  "USA.KY": "S",
+  "USA.WA": "W",
+  "USA.OR": "W",
+  "USA.CA": "W",
+  "USA.NV": "W",
+  "USA.ID": "W",
+  "USA.MT": "W",
+  "USA.WY": "W",
+  "USA.UT": "W",
+  "USA.CO": "W",
+  "USA.AZ": "W",
+  "USA.NM": "W",
+  "USA.AK": "W",
+  "USA.HI": "W",
+  "USA.NE": "C",
+  "USA.KS": "C",
+  "USA.IA": "C",
+  "USA.MO": "C",
+  "USA.IL": "C",
+  "USA.IN": "C",
+  "DEU.HB": "N",
+  "DEU.SH": "N",
+  "DEU.HH": "N",
+  "DEU.MV": "N",
+  "DEU.NI": "N",
+  "DEU.BB": "E",
+  "DEU.BE": "E",
+  "DEU.SN": "E",
+  "DEU.ST": "E",
+  "DEU.TH": "E",
+  "DEU.NW": "W",
+  "DEU.RP": "W",
+  "DEU.SL": "W",
+  "DEU.HE": "W",
+  "DEU.BW": "S",
+  "DEU.BY": "S",
+  "ITA.21": "N",
+  "ITA.25": "N",
+  "ITA.32": "N",
+  "ITA.34": "N",
+  "ITA.36": "N",
+  "ITA.42": "N",
+  "ITA.45": "N",
+  "ITA.57": "E",
+  "ITA.65": "E",
+  "ITA.67": "E",
+  "ITA.52": "W",
+  "ITA.55": "W",
+  "ITA.62": "W",
+  "ITA.88": "W",
+  "ITA.72": "S",
+  "ITA.75": "S",
+  "ITA.77": "S",
+  "ITA.78": "S",
+  "ITA.82": "S",
+  "JPN.01": "N",
+  "JPN.02": "N",
+  "JPN.03": "N",
+  "JPN.04": "N",
+  "JPN.05": "N",
+  "JPN.06": "N",
+  "JPN.07": "N",
+  "JPN.08": "E",
+  "JPN.09": "E",
+  "JPN.10": "E",
+  "JPN.11": "E",
+  "JPN.12": "E",
+  "JPN.13": "E",
+  "JPN.14": "E",
+  "JPN.15": "E",
+  "JPN.19": "E",
+  "JPN.20": "E",
+  "JPN.22": "E",
+  "JPN.16": "W",
+  "JPN.17": "W",
+  "JPN.18": "W",
+  "JPN.21": "W",
+  "JPN.23": "W",
+  "JPN.24": "W",
+  "JPN.25": "W",
+  "JPN.26": "W",
+  "JPN.27": "W",
+  "JPN.28": "W",
+  "JPN.29": "W",
+  "JPN.30": "W",
+  "JPN.31": "W",
+  "JPN.32": "W",
+  "JPN.33": "W",
+  "JPN.34": "W",
+  "JPN.35": "W",
+  "JPN.36": "S",
+  "JPN.37": "S",
+  "JPN.38": "S",
+  "JPN.39": "S",
+  "JPN.40": "S",
+  "JPN.41": "S",
+  "JPN.42": "S",
+  "JPN.43": "S",
+  "JPN.44": "S",
+  "JPN.45": "S",
+  "JPN.46": "S",
+  "JPN.47": "S",
+  "GBR.SCT": "N",
+  "GBR.ENG": "S",
+  "GBR.WLS": "W",
+  "GBR.NIR": "W",
+  "ESP.AS": "N",
+  "ESP.CB": "N",
+  "ESP.PV": "N",
+  "ESP.NC": "N",
+  "ESP.RI": "N",
+  "ESP.CL": "N",
+  "ESP.MD": "N",
+  "ESP.CT": "E",
+  "ESP.AR": "E",
+  "ESP.VC": "E",
+  "ESP.IB": "E",
+  "ESP.AN": "S",
+  "ESP.MC": "S",
+  "ESP.CN": "S",
+  "ESP.CE": "S",
+  "ESP.ML": "S",
+  "ESP.CM": "S",
+  "ESP.GA": "W",
+  "ESP.EX": "W",
+  "FRA.HDF": "N",
+  "FRA.IDF": "N",
+  "FRA.NOR": "N",
+  "FRA.CVL": "N",
+  "FRA.BRE": "W",
+  "FRA.PDL": "W",
+  "FRA.NAQ": "W",
+  "FRA.971": "W",
+  "FRA.OCC": "S",
+  "FRA.PAC": "S",
+  "FRA.20R": "S",
+  "FRA.974": "S",
+  "FRA.976": "S",
+  "FRA.GES": "E",
+  "FRA.ARA": "E",
+  "FRA.BFC": "E",
+  "BRA.AC": "W",
+  "BRA.RO": "W",
+  "BRA.AM": "W",
+  "BRA.MT": "W",
+  "BRA.RR": "N",
+  "BRA.AP": "N",
+  "BRA.PA": "N",
+  "BRA.TO": "N",
+  "BRA.MA": "E",
+  "BRA.PI": "E",
+  "BRA.CE": "E",
+  "BRA.RN": "E",
+  "BRA.PB": "E",
+  "BRA.PE": "E",
+  "BRA.AL": "E",
+  "BRA.SE": "E",
+  "BRA.BA": "E",
+  "BRA.GO": "C",
+  "BRA.DF": "C",
+  "BRA.MS": "C",
+  "BRA.SP": "S",
+  "BRA.RJ": "S",
+  "BRA.MG": "S",
+  "BRA.ES": "S",
+  "BRA.PR": "S",
+  "BRA.SC": "S",
+  "BRA.RS": "S",
+  "CHN.JL": "N",
+  "CHN.LN": "N",
+  "AUS.WA": "W",
+  "AUS.NT": "N",
+  "AUS.QLD": "N",
+  "AUS.SA": "S",
+  "AUS.VIC": "S",
+  "AUS.TAS": "S",
+  "AUS.NSW": "E",
+  "AUS.ACT": "E",
+  "ARG.M": "W",
+  "ARG.J": "W",
+  "ARG.X": "C",
+  "ARG.D": "C",
+  "ARG.F": "C",
+  "ARG.L": "C",
+  "ARG.V": "S",
+  "ARG.Z": "S",
+  "ARG.Q": "S",
+  "ARG.R": "S",
+  "ARG.U": "S",
+  "ARG.B": "E",
+  "ARG.C": "E",
+  "ARG.W": "E",
+  "ARG.E": "E",
+  "ARG.N": "E",
+  "ARG.S": "E",
+  "BIH.SRP": "E",
+  "BIH.BIH": "W",
+  "BIH.BRC": "N"
+ },
+ "replace_states": {
+  "SVN": {
+   "type": "Statistical region",
+   "why": "G4: 212 municipalities replaced by the 12 statistical regions",
+   "states": [
+    {
+     "name": "Gorenjska",
+     "zone": "N"
+    },
+    {
+     "name": "Koroška",
+     "zone": "N"
+    },
+    {
+     "name": "Osrednjeslovenska",
+     "zone": "N"
+    },
+    {
+     "name": "Pomurska",
+     "zone": "E"
+    },
+    {
+     "name": "Podravska",
+     "zone": "E"
+    },
+    {
+     "name": "Savinjska",
+     "zone": "E"
+    },
+    {
+     "name": "Zasavska",
+     "zone": "E"
+    },
+    {
+     "name": "Posavska",
+     "zone": "E"
+    },
+    {
+     "name": "Jugovzhodna Slovenija",
+     "zone": "S"
+    },
+    {
+     "name": "Primorsko-notranjska",
+     "zone": "S"
+    },
+    {
+     "name": "Goriška",
+     "zone": "W"
+    },
+    {
+     "name": "Obalno-kraška",
+     "zone": "W"
+    }
+   ]
+  },
+  "MKD": {
+   "type": "Statistical region",
+   "why": "G4: 80 municipalities replaced by the 8 statistical regions",
+   "states": [
+    {
+     "name": "Skopje",
+     "zone": "N"
+    },
+    {
+     "name": "Northeastern",
+     "zone": "N"
+    },
+    {
+     "name": "Eastern",
+     "zone": "E"
+    },
+    {
+     "name": "Southeastern",
+     "zone": "E"
+    },
+    {
+     "name": "Pelagonia",
+     "zone": "S"
+    },
+    {
+     "name": "Vardar",
+     "zone": "S"
+    },
+    {
+     "name": "Polog",
+     "zone": "W"
+    },
+    {
+     "name": "Southwestern",
+     "zone": "W"
+    }
+   ]
+  },
+  "AZE": {
+   "type": "Economic region",
+   "why": "G4: 70 districts and cities replaced by the 14 economic regions (2021)",
+   "states": [
+    {
+     "name": "Guba-Khachmaz",
+     "zone": "N"
+    },
+    {
+     "name": "Shaki-Zagatala",
+     "zone": "N"
+    },
+    {
+     "name": "Mountainous Shirvan",
+     "zone": "N"
+    },
+    {
+     "name": "Baku",
+     "zone": "E"
+    },
+    {
+     "name": "Absheron-Khizi",
+     "zone": "E"
+    },
+    {
+     "name": "Shirvan-Salyan",
+     "zone": "E"
+    },
+    {
+     "name": "Lankaran-Astara",
+     "zone": "S"
+    },
+    {
+     "name": "Mil-Mughan",
+     "zone": "S"
+    },
+    {
+     "name": "Central Aran",
+     "zone": "S"
+    },
+    {
+     "name": "Ganja-Dashkasan",
+     "zone": "W"
+    },
+    {
+     "name": "Gazakh-Tovuz",
+     "zone": "W"
+    },
+    {
+     "name": "Karabakh",
+     "zone": "W"
+    },
+    {
+     "name": "East Zangezur",
+     "zone": "W"
+    },
+    {
+     "name": "Nakhchivan",
+     "zone": "W"
+    }
+   ]
+  },
+  "MLT": {
+   "type": "Statistical district",
+   "why": "G4: 68 local councils replaced by the 6 statistical districts",
+   "states": [
+    {
+     "name": "Northern",
+     "zone": "N"
+    },
+    {
+     "name": "Gozo and Comino",
+     "zone": "N"
+    },
+    {
+     "name": "Northern Harbour",
+     "zone": "E"
+    },
+    {
+     "name": "Southern Harbour",
+     "zone": "E"
+    },
+    {
+     "name": "South Eastern",
+     "zone": "S"
+    },
+    {
+     "name": "Western",
+     "zone": "W"
+    }
+   ]
+  },
+  "LVA": {
+   "type": "Planning region",
+   "why": "G4: 43 municipalities replaced by the 5 planning regions",
+   "states": [
+    {
+     "name": "Riga",
+     "zone": "N"
+    },
+    {
+     "name": "Vidzeme",
+     "zone": "N"
+    },
+    {
+     "name": "Latgale",
+     "zone": "E"
+    },
+    {
+     "name": "Zemgale",
+     "zone": "S"
+    },
+    {
+     "name": "Kurzeme",
+     "zone": "W"
+    }
+   ]
+  },
+  "UGA": {
+   "type": "Region",
+   "why": "G4: 135 districts replaced by the 4 regions",
+   "states": [
+    {
+     "name": "Northern",
+     "iso": "UG-N",
+     "zone": "N"
+    },
+    {
+     "name": "Eastern",
+     "iso": "UG-E",
+     "zone": "E"
+    },
+    {
+     "name": "Western",
+     "iso": "UG-W",
+     "zone": "W"
+    },
+    {
+     "name": "Central",
+     "iso": "UG-C",
+     "zone": "S"
+    }
+   ]
+  },
+  "XKX": {
+   "type": "District",
+   "why": "Kosovo has no ISO 3166-2 codes; its 7 districts",
+   "states": [
+    {
+     "name": "Mitrovica",
+     "zone": "N"
+    },
+    {
+     "name": "Prishtina",
+     "zone": "N"
+    },
+    {
+     "name": "Gjilan",
+     "zone": "E"
+    },
+    {
+     "name": "Ferizaj",
+     "zone": "S"
+    },
+    {
+     "name": "Prizren",
+     "zone": "S"
+    },
+    {
+     "name": "Peja",
+     "zone": "W"
+    },
+    {
+     "name": "Gjakova",
+     "zone": "W"
+    }
+   ]
+  },
+  "MCO": {
+   "type": "Whole country",
+   "why": "Monaco's 17 quarters are too small for states: one state, like G3",
+   "states": [
+    {
+     "name": "Monaco",
+     "zone": "C"
+    }
+   ]
+  },
+  "NOR": {
+   "type": "County",
+   "why": "Norway's 2024 county reform (ISO list in pycountry still has the 2020 counties)",
+   "states": [
+    {
+     "name": "Oslo",
+     "iso": "NO-03",
+     "zone": "E"
+    },
+    {
+     "name": "Akershus",
+     "iso": "NO-32",
+     "zone": "E"
+    },
+    {
+     "name": "Østfold",
+     "iso": "NO-31",
+     "zone": "E"
+    },
+    {
+     "name": "Buskerud",
+     "iso": "NO-33",
+     "zone": "E"
+    },
+    {
+     "name": "Innlandet",
+     "iso": "NO-34",
+     "zone": "E"
+    },
+    {
+     "name": "Vestfold",
+     "iso": "NO-39",
+     "zone": "S"
+    },
+    {
+     "name": "Telemark",
+     "iso": "NO-40",
+     "zone": "S"
+    },
+    {
+     "name": "Agder",
+     "iso": "NO-42",
+     "zone": "S"
+    },
+    {
+     "name": "Rogaland",
+     "iso": "NO-11",
+     "zone": "W"
+    },
+    {
+     "name": "Vestland",
+     "iso": "NO-46",
+     "zone": "W"
+    },
+    {
+     "name": "Møre og Romsdal",
+     "iso": "NO-15",
+     "zone": "W"
+    },
+    {
+     "name": "Trøndelag",
+     "iso": "NO-50",
+     "zone": "N"
+    },
+    {
+     "name": "Nordland",
+     "iso": "NO-18",
+     "zone": "N"
+    },
+    {
+     "name": "Troms",
+     "iso": "NO-55",
+     "zone": "N"
+    },
+    {
+     "name": "Finnmark",
+     "iso": "NO-56",
+     "zone": "N"
+    },
+    {
+     "name": "Svalbard",
+     "iso": "NO-21",
+     "zone": "N"
+    }
+   ]
+  }
+ },
+ "match_by_name_only": {
+  "_why": "Natural Earth's ISO codes for these countries are out of date or shifted (checked 29 Dec 2026 against ISO 3166-2 names), so its units are matched by name, never by code.",
+  "IRN": "NE uses the pre-2018 numbering (IR-22 is Markazi in NE, Hormozgan in ISO); English names and NE points are set per ISO code in names/points",
+  "MAR": "NE has the 16 regions before 2015 under the codes ISO now gives the 12 new regions; names and approximate points (regional capitals) set by hand"
+ }
+}

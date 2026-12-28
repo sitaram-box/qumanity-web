@@ -4562,5 +4562,13 @@
   "explore.watch.terms": "ఒకేసారి ఒక ప్రదేశానికే సబ్‌స్క్రైబ్ చేయవచ్చు. ఇది దానంతట అదే పునరుద్ధరించబడదు, డబ్బు తిరిగి ఇవ్వబడదు. ముగిసినప్పుడు వేరే ప్రదేశానికి సబ్‌స్క్రైబ్ చేసే ముందు ఈ ప్రదేశానికి రేటింగ్ ఇవ్వండి (అడిగిన చోట అభిప్రాయం కూడా).",
   "explore.watch.wallet_after": "తర్వాత వాలెట్",
   "explore.watch.wallet_note": "మీ వాలెట్: {n} Qoins. చదవడం మాత్రమే: పోస్టులు, వ్యాఖ్యలు చదవవచ్చు, ఓటు వేయడం లేదా పోస్ట్ చేయడం కుదరదు. Qoins {place} సామూహిక వాలెట్‌కు వెళ్తాయి.",
-  "explore.watch.watching_until": "{date} వరకు సబ్‌స్క్రిప్షన్"
+  "explore.watch.watching_until": "{date} వరకు సబ్‌స్క్రిప్షన్",
+  "err.auth.global_accounts_present_location_2": "గ్లోబల్ ఖాతా ప్రస్తుత ప్రాంతం రాష్ట్రం వరకు మాత్రమే ఉండగలదు",
+  "err.board.posting_zone_state_boards": "ఉపఖండం బయట జోన్ మరియు రాష్ట్ర బోర్డులపై పోస్ట్ చేయడం ఇంకా మొదలవలేదు; మీరు చదవవచ్చు, ఓటు వేయవచ్చు",
+  "err.common.birth_location_needs_continent": "జన్మస్థలానికి ఒక ఖండం అవసరం",
+  "err.common.birth_location_outside_subcontinent_state": "ఉపఖండం బయట జన్మస్థలం రాష్ట్రం వరకు మాత్రమే ఉండగలదు",
+  "err.common.present_location_outside_subcontinent_state": "ఉపఖండం బయట ప్రస్తుత ప్రాంతం రాష్ట్రం వరకు మాత్రమే ఉండగలదు",
+  "err.common.state_not_in_selected_country": "ఈ రాష్ట్రం ఎంచుకున్న దేశానికి చెందినది కాదు",
+  "err.common.state_not_in_selected_zone": "ఈ రాష్ట్రం ఎంచుకున్న జోన్‌కు చెందినది కాదు",
+  "err.common.zone_needs_its_state": "జోన్‌తో పాటు దాని రాష్ట్రాన్ని కూడా ఎంచుకోండి"
 }

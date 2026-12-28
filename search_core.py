@@ -19,7 +19,7 @@ two Mangol Puri Tehsils keep their own ids):
   place_search_keys   every distinct full name and alternate name, once
   place_search_fuzzy  FTS5 trigram index over place_search_keys (closest-spelling pass)
   place_search_meta   the signature of the sources the index was built from
-Sources: static/data/global_countries.json, subcontinent_states.json,
+Sources: static/data/global_countries.json, subcontinent_states.json, world_states.json,
 subcontinent_districts.json, the india_villages table, and place_alt_names below.
 
 REAL data (kept, never rebuilt):
@@ -86,6 +86,7 @@ BASE_DIR = Path(__file__).resolve().parent
 DATA_DIR = BASE_DIR / "static" / "data"
 WORLD_FILE = DATA_DIR / "global_countries.json"
 STATES_FILE = DATA_DIR / "subcontinent_states.json"
+WORLD_STATES_FILE = DATA_DIR / "world_states.json"   # Zones/States outside the 10 (29 Dec 2026)
 DISTRICTS_FILE = DATA_DIR / "subcontinent_districts.json"
 ALT_NAMES_SEED_FILE = DATA_DIR / "place_alt_names_seed.json"
 
@@ -399,7 +400,7 @@ def _file_digest(path: Path) -> str:
 def _source_signature(conn) -> str:
     row = conn.execute("SELECT COUNT(*), COALESCE(MAX(rowid), 0) FROM india_villages").fetchone()
     return "|".join([INDEX_VERSION, _file_digest(WORLD_FILE), _file_digest(STATES_FILE),
-                     _file_digest(DISTRICTS_FILE), f"v{row[0]}:{row[1]}"])
+                     _file_digest(WORLD_STATES_FILE), _file_digest(DISTRICTS_FILE), f"v{row[0]}:{row[1]}"])
 
 
 def _load(path: Path) -> dict:
@@ -414,6 +415,7 @@ def _iter_places(conn):
     app._resolve_location_id(), which the old LBE and the boards already use."""
     world = _load(WORLD_FILE)
     states = _load(STATES_FILE)
+    world_states = _load(WORLD_STATES_FILE)
     districts = _load(DISTRICTS_FILE)
 
     yield {"id": "EARTH", "level": "earth", "name": "Earth"}
@@ -431,7 +433,7 @@ def _iter_places(conn):
             yield {"id": c["id"], "level": "country", "name": c["name"], "continent_id": cid, "country_id": c["id"]}
 
     state_base = {}
-    for country in states.get("countries", []):
+    for country in states.get("countries", []) + world_states.get("countries", []):
         ctry_id = country.get("id")
         if not ctry_id:
             continue
