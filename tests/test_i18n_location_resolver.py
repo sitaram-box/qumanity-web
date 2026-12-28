@@ -54,7 +54,10 @@ conn.set_trace_callback(None)
 selects = [s for s in trace if s.lstrip().upper().startswith("SELECT")]
 commits = [s for s in trace if s.strip().upper() == "COMMIT"]
 check(f"300 villages resolved ({len(names)})", len(names) == 300)
-check(f"one SELECT ({len(selects)})", len(selects) == 1)
+name_selects = [s for s in selects if "location_translations" in s]
+word_selects = [s for s in selects if "place_words" in s]
+check(f"one SELECT of names ({len(name_selects)}) and one of place words ({len(word_selects)}), nothing else",
+      len(name_selects) == 1 and len(word_selects) == 1 and len(selects) == 2)
 check(f"one COMMIT for all 300 new machine names ({len(commits)})", len(commits) == 1)
 trace = []
 conn.set_trace_callback(trace.append)

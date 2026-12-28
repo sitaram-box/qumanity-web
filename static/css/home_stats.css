@@ -275,3 +275,6 @@ html body .hs .hs-find input:focus, html body .hs .hs-find input:focus-visible {
   .hs-bar { grid-template-columns: 18px minmax(5em, 8em) minmax(24px, 1fr) 3em; }
 }
 @media (prefers-reduced-motion: reduce) { .hs * { scroll-behavior: auto; } }
+/* Spaced-out letters pull apart Indian scripts' vowel signs and joined letters (Hindi आँकड़े read as
+   ऑकड़े on the place card, owner screenshot 28 Dec 2026), so only English text is spaced out. */
+html:not([lang="en"]) .hs-eyebrow, html:not([lang="en"]) .hs-here-level { letter-spacing: 0; }

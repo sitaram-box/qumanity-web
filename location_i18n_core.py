@@ -12,9 +12,12 @@ first (owner-approved quality ladder):
            zones and states, in all 12 languages (read from the file, never copied into the table)
   official a name from an official list (e.g. India's LGD directory), source='official' rows,
            loaded by an import script; none are loaded yet
-  machine  offline transliteration of the English name into the language's script (indic
-           transliteration, no API key), cached as source='machine' rows the first time a place is
-           shown -- approximate by design, and the first thing a better source replaces
+  machine  the English name written in the language's script, word by word, cached as
+           source='machine' rows the first time a place is shown. Each word comes from the
+           place_words table (a spelling for every word in India's place names, loaded from
+           static/data/place_words/<lang>.tsv.gz -- see scripts/build_place_words.py); only a word
+           in no list falls back to letter-by-letter transliteration (indic transliteration, no
+           API key). Approximate by design, and the first thing a better source replaces
 
 A lower source never overwrites a higher one (save_name). translate_many() resolves a whole list
 in one read and stores every new machine name in one write, so a page of 300 villages costs two
@@ -42,12 +45,19 @@ CREATE TABLE IF NOT EXISTS location_translations (
     created_at TEXT NOT NULL,
     PRIMARY KEY (location_id, lang_code)
 );
+CREATE TABLE IF NOT EXISTS place_words (
+    lang_code TEXT NOT NULL,
+    word TEXT NOT NULL,                       -- lowercase English word, e.g. 'rohini'
+    native TEXT NOT NULL,                     -- its spelling in lang_code's script, e.g. 'रोहिणी'
+    PRIMARY KEY (lang_code, word)
+) WITHOUT ROWID;
 """
 
 # The quality ladder: a higher number is a better source. 'curated' lives in the JSON file only.
 RANK = {"manual": 4, "curated": 3, "official": 2, "machine": 1}
 
 _CURATED_FILE = Path(__file__).resolve().parent / "static" / "data" / "location_names_i18n.json"
+PLACE_WORDS_DIR = Path(__file__).resolve().parent / "static" / "data" / "place_words"
 _curated_cache = None
 _CHUNK = 500  # ids per SELECT, under SQLite's bound-parameter limit
 
@@ -98,22 +108,107 @@ def _itrans_word(word: str) -> str:
     return w
 
 
-def _transliterate_fallback(english_name: str, lang_code: str) -> str | None:
-    """Best-effort, offline, no API key -- approximate by design. Only the letters are written in
-    the language's script; digits stay 0-9 (owner decision D5) and punctuation stays as it is.
-    Returns None (never raises) for a language without a script here, or if the library is missing."""
+# Roman numerals in a place name ("Tirur I", "Kalsi Ii") stay as Roman numerals, in capitals.
+_ROMAN = {"i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix", "x", "xi", "xii"}
+# Languages whose writing gives a word-final i its long form (Rohini -> रोहिणी, Puri -> पुरी).
+_LONG_FINAL_I = {"hi", "mr", "gu", "pa", "or"}
+
+
+def _rule_word(word: str, lang_code: str, scheme) -> str:
+    """One word in no word list, letter by letter (the old rules)."""
+    from indic_transliteration import sanscript
+    from indic_transliteration.sanscript import transliterate
+    w = _itrans_word(word)
+    if lang_code in _LONG_FINAL_I and len(w) > 2 and w.endswith("i") and w[-2] not in _VOWELS:
+        w = w[:-1] + "I"
+    return transliterate(w, sanscript.ITRANS, scheme)
+
+
+def _transliterate_fallback(english_name: str, lang_code: str, words: dict | None = None) -> str | None:
+    """Best-effort, offline, no API key. `words` is {lowercase English word: spelling} from the
+    place_words table (see place_words_for); a word found there is used as it is, a Roman numeral
+    stays in capitals, and any other word is spelled letter by letter. Only letters change; digits
+    stay 0-9 (owner decision D5) and punctuation stays as it is. Returns None (never raises) for a
+    language without a script here, or if the library is missing."""
     scheme_name = _TRANSLITERATION_SCHEMES.get(lang_code)
     if not scheme_name or not english_name or not re.search(r"[A-Za-z]", english_name):
         return None
+    words = words or {}
     try:
         from indic_transliteration import sanscript
-        from indic_transliteration.sanscript import transliterate
         scheme = getattr(sanscript, scheme_name)
-        parts = re.split(r"([A-Za-z]+)", english_name)
-        out = "".join(transliterate(_itrans_word(p), sanscript.ITRANS, scheme) if p.isalpha() else p for p in parts)
-        return out or None
+        out = []
+        for p in re.split(r"([A-Za-z]+)", english_name):
+            if not p.isalpha():
+                out.append(p)
+                continue
+            low = p.lower()
+            if low in words:
+                out.append(words[low])
+            elif low in _ROMAN and (p.isupper() or p[0].isupper()) and (len(p) > 1 or p == "I"):
+                out.append(p.upper())
+            else:
+                out.append(_rule_word(p, lang_code, scheme))
+        return "".join(out) or None
     except Exception:
         return None
+
+
+# In a district's name the compass words are translated, not spelled out, as Hindi writes them
+# ("North West Delhi" -> उत्तर पश्चिमी दिल्ली, "East Godavari" -> पूर्वी गोदावरी, "New Delhi" -> नई
+# दिल्ली). Village and tehsil names keep the spelled-out word.
+_DISTRICT_WORDS = {
+    "hi": {"north": "उत्तर", "south": "दक्षिण", "east": "पूर्वी", "eastern": "पूर्वी", "west": "पश्चिमी",
+           "central": "मध्य", "middle": "मध्य", "new": "नई", "and": "और"},
+}
+
+
+def _is_district(location_id: str) -> bool:
+    """District ids have three parts (CS.DL.3); tehsils four, villages five."""
+    return isinstance(location_id, str) and location_id.count(".") == 2 and not location_id.startswith("O_")
+
+
+def _name_words(name: str) -> set:
+    return {w.lower() for w in re.findall(r"[A-Za-z]+", name or "")}
+
+
+def place_words_for(conn, words, lang_code: str) -> dict:
+    """{lowercase word: spelling} from place_words for the words given, one SELECT per 500.
+    {} if the table is missing (a database before migration 086) or the language has no list."""
+    if conn is None or lang_code not in _TRANSLITERATION_SCHEMES:
+        return {}
+    ws = sorted({w.lower() for w in words if w})
+    found = {}
+    try:
+        for i in range(0, len(ws), _CHUNK):
+            chunk = ws[i:i + _CHUNK]
+            marks = ",".join("?" * len(chunk))
+            for r in conn.execute(
+                    f"SELECT word, native FROM place_words WHERE lang_code = ? AND word IN ({marks})",
+                    [lang_code, *chunk]):
+                found[r[0]] = r[1]
+    except Exception:
+        return {}
+    return found
+
+
+def load_place_words(conn, lang_code: str) -> int:
+    """Replaces lang_code's rows in place_words with static/data/place_words/<lang>.tsv.gz.
+    Returns the number of words loaded (0 if there is no file for the language). The caller commits."""
+    import gzip
+    path = PLACE_WORDS_DIR / f"{lang_code}.tsv.gz"
+    if not path.is_file():
+        return 0
+    conn.executescript(SCHEMA)
+    rows = []
+    with gzip.open(path, "rt", encoding="utf-8") as f:
+        for line in f:
+            word, _, native = line.rstrip("\n").partition("\t")
+            if word and native:
+                rows.append((lang_code, word, native))
+    conn.execute("DELETE FROM place_words WHERE lang_code = ?", (lang_code,))
+    conn.executemany("INSERT OR REPLACE INTO place_words (lang_code, word, native) VALUES (?, ?, ?)", rows)
+    return len(rows)
 
 
 def _machine_allowed(location_id: str) -> bool:
@@ -152,6 +247,14 @@ def resolve_many(conn, places, lang_code: str | None, machine: bool = True) -> d
         stored = {}
 
     curated = _curated().get(lang_code, {})
+    lexicon = {}
+    if machine:
+        need = set()
+        for loc_id, english in wanted.items():
+            if not (stored.get(loc_id) or (None,))[0] and not curated.get(loc_id) and _machine_allowed(loc_id):
+                need |= _name_words(english)
+        if need:
+            lexicon = place_words_for(conn, need, lang_code)
     out, new_rows = {}, []
     now = dt.datetime.now(dt.timezone.utc).isoformat()
     for loc_id, english in wanted.items():
@@ -162,7 +265,10 @@ def resolve_many(conn, places, lang_code: str | None, machine: bool = True) -> d
         if curated.get(loc_id) and (best is None or RANK["curated"] > RANK[best[1]]):
             best = (curated[loc_id], "curated")
         if best is None and machine and _machine_allowed(loc_id):
-            made = _transliterate_fallback(english, lang_code)
+            words = lexicon
+            if _is_district(loc_id) and lang_code in _DISTRICT_WORDS:
+                words = {**lexicon, **_DISTRICT_WORDS[lang_code]}
+            made = _transliterate_fallback(english, lang_code, words)
             if made:
                 best = (made, "machine")
                 new_rows.append((loc_id, lang_code, made, "machine", now))
