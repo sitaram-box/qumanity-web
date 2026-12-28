@@ -1161,35 +1161,6 @@
       .catch(function (err) { console.error("Failed to load wallet balance for " + prefix, err); });
   }
 
-  // 2026-11-01: modal-only transaction list -- same GET /api/wallet/history/<level>/<id> and the
-  // same week-grouped rendering board.js's Q-Punch panel's "Group wallet — weekly history" button
-  // already uses, just always-open instead of toggled, and targeting the stats modal's own list.
-  function loadWalletHistoryFor(prefix, locationType, locationId) {
-    var list = document.getElementById(prefix + "-tx-list");
-    var empty = document.getElementById(prefix + "-tx-empty");
-    var note = document.getElementById(prefix + "-tx-note");
-    if (!list) return;
-    list.innerHTML = ""; empty.hidden = true; note.hidden = true;
-    fetch("/api/wallet/history/" + locationType + "/" + encodeURIComponent(locationId))
-      .then(function (r) { return r.json(); })
-      .then(function (h) {
-        if (!h.is_council) { note.textContent = T("dash.stats.last_3_months", "Showing the last 3 months; full history is for council members."); note.hidden = false; }
-        else if (h.older_weeks_hidden) { note.textContent = T("dash.stats.older_weeks_hidden", "{n} older week(s) available to council members.", { n: h.older_weeks_hidden }); note.hidden = false; }
-        empty.hidden = (h.weeks || []).length !== 0;
-        (h.weeks || []).forEach(function (wk) {
-          var box = el("div", "wh-week");
-          box.appendChild(el("b", "", wk.start + " – " + wk.end + " · " + (wk.change >= 0 ? "+" : "") + T("dash.stats.n_qoins", "{n} Qoins", { n: wk.change })));
-          wk.rows.forEach(function (r) {
-            var when = new Date((r.at || "").replace(" ", "T"));
-            var whenText = isNaN(when.getTime()) ? r.at : when.toLocaleString();
-            box.appendChild(el("small", "", (r.amount >= 0 ? "+" : "") + N(r.amount) + " · " + r.reason + " · " + whenText));
-          });
-          list.appendChild(box);
-        });
-      })
-      .catch(function (err) { console.error("Failed to load wallet history for " + prefix, err); });
-  }
-
   function loadCollectiveKarmaFor(prefix, locationType, locationId) {
     var el = document.getElementById(prefix + "-karma");
     if (!el) return;
@@ -1199,42 +1170,16 @@
       .catch(function (err) { console.error("Failed to load collective karma for " + prefix, err); });
   }
 
-  // ==================== Detailed Stats modal (2026-10-27) ====================
-  // The "📊 Stats" button on a board used to just scroll to this same data already loading,
-  // cramped, in the permanent explorer sidebar (qm-dp-stats/qm-dg-stats) -- it still does that
-  // job for the explorer tree itself, untouched. This is a SEPARATE, spacious view of the exact
-  // same three endpoints (loadStatsFor/loadWalletBalanceFor/loadCollectiveKarmaFor, reused
-  // unchanged -- they're already generic over `prefix`), reusing the `stat_block` Jinja macro a
-  // second time with prefix "qm-stats-modal" so no new rendering code was needed, just a new
-  // target.
+  // ==================== Statistics sheet (redesigned 28 Dec 2026) ====================
+  // A board's "Stats" button, the side panel's click-through and selectLocation() all open this
+  // one sheet. board_stats.js draws it (tabs Overview / People / Qoins, from the same public
+  // endpoints); this file only adds Request to Join, which needs the member's own home chain.
   var statsModal = document.getElementById("qm-stats-modal");
-  if (statsModal) {
-    statsModal.addEventListener("click", function (e) {
-      if (e.target === statsModal || e.target.hasAttribute("data-close")) statsModal.hidden = true;
-    });
-  }
 
   function openStatsModal(level, locationId, name) {
     if (!statsModal) return;
-    document.getElementById("qm-stats-modal-heading").textContent = name ? "📊 " + name : "Statistics";
-    // stat_block's Announcements/Report Inbox sections are only ever populated by board.js's
-    // renderAnnouncements()/renderReportInbox(), which are hardcoded to the sidebar's own two
-    // prefixes -- nothing fills them in for this modal's prefix, so they'd just sit empty
-    // forever. Hidden here rather than shown stale, keeping this view to the five items it's
-    // actually for (the explorer sidebar still carries both, unaffected).
-    ["announce", "reportinbox"].forEach(function (s) {
-      var section = document.getElementById("qm-stats-modal-" + s + "-section");
-      if (section) section.hidden = true;
-    });
+    if (window.QMBoardStats) window.QMBoardStats.open(level, locationId, name);
     statsModal.hidden = false;
-    // "earth" has its own dedicated endpoint (no karma/wallet-shape difference -- just not part
-    // of _LOCATION_STATS_LEVELS in app.py, the same special case renderGlobalExplorer() already
-    // carves out for the sidebar version of this exact data).
-    var statsUrl = level === "earth" ? "/api/earth/stats" : "/api/location/stats/" + level + "/" + encodeURIComponent(locationId) + "?basis=present";
-    loadStatsFor("qm-stats-modal", statsUrl);
-    loadWalletBalanceFor("qm-stats-modal", level, locationId, true);
-    loadCollectiveKarmaFor("qm-stats-modal", level, locationId);
-    loadWalletHistoryFor("qm-stats-modal", level, locationId);
     renderRequestJoin(level, locationId);
   }
   window.QMOpenStatsModal = openStatsModal;

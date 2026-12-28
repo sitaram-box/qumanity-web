@@ -69,8 +69,10 @@ check("Global side column has the same headings, map first (owner 28 Dec 2026)",
       re.findall(r'data-pa-item="(\w+)"', gside)[:1] == ["map"] and 'id="qm-dg-stats-where"' in gside
       and 'id="qm-dg-stats-pa-map-btn"' in gside and 'id="qm-dg-stats-sheet-title"' in gside)
 check("Global opens with the map and Who lives here open", 'data-pa-open="map who"' in gside)
-check("the stats window keeps the plain layout", page.count('data-pa-item="glance"') == 2
-      and 'id="qm-stats-modal-content" class="qm-stats-panel">' in page)
+_stats_sheet = page.split('id="qm-stats-modal"', 1)[-1].split('id="qp-modal"', 1)[0]
+check("the stats window is the board Statistics sheet, without the side-panel headings",
+      page.count('data-pa-item="glance"') == 2 and 'class="dq-modal bsh" id="qm-stats-modal"' in page
+      and 'data-pa-item=' not in _stats_sheet)
 check("the heading script is loaded", "js/pub_acc.js" in page)
 
 print("2. One open at a time, scrolling in its own box")
