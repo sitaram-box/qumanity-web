@@ -2064,16 +2064,79 @@ def api_status_post():
     data = request.get_json(silent=True) or {}
     conn, user, loc = _status_user()
     try:
+        import status_media_core
         media_ids = [int(x) for x in (data.get("media_ids") or [])]
+        try:
+            status_media_core.check_drafts(user["id"], media_ids, status_core.config(conn)["status.max_images"])
+        except status_media_core.MediaError as e:
+            raise status_core.StatusError(str(e), e.error_code)
         sid = status_core.post_status(conn, user["id"], loc, text=data.get("text") or "", theme=data.get("theme"),
                                       kind=data.get("kind") or "normal", media_count=len(media_ids),
                                       lang_code=data.get("lang_code"))
         if media_ids:
-            import status_media_core
             status_media_core.attach(user["id"], sid, media_ids)
         return jsonify({"status_id": sid}), 201
     finally:
         conn.close()
+
+
+@app.route("/api/status/media", methods=["POST"])
+@login_required
+@_status_error
+def api_status_media_upload():
+    """One picture per request (the app-wide limit is 3 MB): the composer resizes it first. The
+    server re-encodes it and removes EXIF (status_media_core). Returns a draft id for POST /api/status."""
+    import status_media_core
+    conn, user, _loc = _status_user()
+    try:
+        if minor_core.is_minor(user):
+            raise status_core.StatusForbidden("Posting a status opens at age 18.", "status.minor")
+    finally:
+        conn.close()
+    f = request.files.get("image")
+    try:
+        out = status_media_core.save_draft(user["id"], f.read() if f else b"",
+                                           generated=request.form.get("generated") == "1")
+    except status_media_core.MediaError as e:
+        return jsonify({"error": str(e), "error_code": e.error_code}), 400
+    return jsonify(out), 201
+
+
+@app.route("/api/status/media/<int:media_id>", methods=["GET", "DELETE"])
+@login_required
+@_status_error
+def api_status_media_draft(media_id):
+    """The member's own draft: its thumbnail (GET) or removing it from the composer (DELETE)."""
+    import status_media_core
+    if request.method == "DELETE":
+        return jsonify({"ok": status_media_core.remove_draft(session["user_id"], media_id)})
+    got = status_media_core.get_draft(session["user_id"], media_id)
+    if not got:
+        return jsonify({"error": "Not found", "error_code": "status.not_found"}), 404
+    resp = Response(got[0], mimetype=got[1])
+    resp.headers["Cache-Control"] = "private, no-store"
+    return resp
+
+
+@app.route("/api/status/<int:status_id>/image/<int:position>")
+@login_required
+@_status_error
+def api_status_image(status_id, position):
+    """A status picture, only for someone who may see the status (same rule as opening it)."""
+    import status_media_core
+    conn, user, loc = _status_user()
+    try:
+        if not status_core.can_see(conn, user["id"], loc, status_id):
+            return jsonify({"error": "Not found", "error_code": "status.not_found"}), 404
+    finally:
+        conn.close()
+    got = status_media_core.get(status_id, position, thumb=request.args.get("thumb") == "1")
+    if not got:
+        return jsonify({"error": "Not found", "error_code": "status.not_found"}), 404
+    resp = Response(got[0], mimetype=got[1])
+    resp.headers["Cache-Control"] = "private, max-age=3600"
+    resp.headers["X-Content-Type-Options"] = "nosniff"
+    return resp
 
 
 @app.route("/api/status/level/<level>")
@@ -12021,6 +12084,8 @@ def _run_status_tick():
                 status_core.status_job_done(conn, "round", now, result)
                 print(f"[status] round: {result}")
             purged = status_core.purge_due(conn, now)
+            import status_media_core
+            status_media_core.purge_drafts(now)
             if purged:
                 print(f"[status] purged {purged} status(es) after one year")
     except Exception as e:

@@ -83,7 +83,7 @@
   // What members write, and form fields: never changed.
   var SKIP = ".bd-preview-title, .bd-text, .bd-comment, .bd-comments, .qm-chat-messages, .ql-editor, .bd-msg, " +
     "textarea, input, select, option, script, style, svg, [contenteditable], .pv-name, .qm-dash-brand-name, " +
-    ".bd-preview-who, .bd-read-body, .bd-read-title, .qm-legend-label, .qm-ft-name, .ft-name, code";
+    ".bd-preview-who, .bd-read-body, .bd-read-title, .qm-legend-label, .qm-ft-name, .ft-name, code, [data-qm-keep-emoji]";
   var NS = "http://www.w3.org/2000/svg";
 
   function icon(name) {

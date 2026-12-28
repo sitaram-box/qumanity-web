@@ -718,6 +718,25 @@ def open_status(conn, viewer_id: int, present_location: dict, status_id: int, no
     return status_json(conn, viewer_id, st, rnd, role, now)
 
 
+def can_see(conn, viewer_id: int, present_location: dict, status_id: int, now=None) -> bool:
+    """The same rule as open_status, without marking the status seen (used for its images)."""
+    try:
+        st = conn.execute("SELECT * FROM status_posts WHERE id = ?", (status_id,)).fetchone()
+        if not st or st["author_id"] in _blocked(conn, viewer_id):
+            return False
+        chain = chain_of(present_location)
+        rnd = _open_round_of(conn, status_id) or _latest_round(conn, status_id)
+        if rnd and viewer_role(conn, viewer_id, chain, st, rnd):
+            return True
+        for r in conn.execute("SELECT * FROM status_rounds WHERE status_id = ? AND outcome IN ('top5','earth_top5','frozen')",
+                              (status_id,)):
+            if _resident_of(chain, r["level"], r["location_id"]) or _watch_allows(conn, viewer_id, r["level"], r["location_id"]):
+                return True
+    except Exception:
+        return False
+    return False
+
+
 def _watch_allows(conn, viewer_id, level, location_id) -> bool:
     """Decision 11: the Freeze archive at District and above is also open to members allowed to
     watch that place under the 28 Dec level rule. Tehsil and Village archives never are. The watch
@@ -826,6 +845,10 @@ def _finish(conn, r, outcome, rank, cohort_n, now):
 def _end_run(conn, status_id, level, now, cfg):
     conn.execute("UPDATE status_posts SET state = 'frozen', final_level = ?, run_ended_at = ?, purge_after = ? WHERE id = ?",
                  (level, _iso(now), _iso(now + dt.timedelta(days=cfg["status.freeze_days"])), status_id))
+    media = conn.execute("SELECT media_count FROM status_posts WHERE id = ?", (status_id,)).fetchone()
+    if media and media["media_count"]:
+        import status_media_core
+        status_media_core.shrink_for_freeze(status_id)   # 720 px copy kept for the Freeze year
 
 
 def _pay(conn, payments, level, location_id, day, now, cfg, paid_today) -> int:

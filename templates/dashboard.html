@@ -29,6 +29,7 @@
   {% if theme.enabled() %}<link rel="stylesheet" href="{{ static_versioned('css/vedic_dashboard.css') }}" />{% endif %}
   {% if theme.enabled() %}<link rel="stylesheet" href="{{ static_versioned('css/dashboard_v2.css') }}" />{% endif %}
   <link rel="stylesheet" href="{{ static_versioned('css/board_sheets.css') }}" />
+  <link rel="stylesheet" href="{{ static_versioned('css/status.css') }}" />
 </head>
 <body class="qm-cosmic-dashboard {{ vedic_body_class() }}" data-logo-nav="dashboard-private">
   {#- A place's name in the page's language with its English name on hover (owner decision D6,
@@ -1986,6 +1987,7 @@
   <script src="{{ static_versioned('js/safety.js') }}"></script>
   <script src="{{ static_versioned('js/board_stats.js') }}"></script>
   <script src="{{ static_versioned('js/board_qpunch.js') }}"></script>
+  <script src="{{ static_versioned('js/status_composer.js') }}"></script>
   <script src="{{ url_for('static', filename='js/board.js') }}"></script>
   <script src="{{ url_for('static', filename='js/social.js') }}"></script>
   <script src="{{ url_for('static', filename='js/family.js') }}"></script>

@@ -29,6 +29,7 @@ _fd, _DB_PATH = tempfile.mkstemp(suffix=".db")
 os.close(_fd)
 os.environ["QM_DB_PATH"] = _DB_PATH
 os.environ["QM_DISABLE_SCHEDULER"] = "1"
+os.environ["QM_STATUS_MEDIA_DB_PATH"] = _DB_PATH + ".status_media.db"
 
 import app as appmod  # noqa: E402
 import db as dbmod  # noqa: E402
@@ -419,6 +420,8 @@ for t in (test_amounts, test_post_rules, test_votes_and_hidden_score, test_remem
 
 conn.close()
 os.remove(_DB_PATH)
+if os.path.exists(_DB_PATH + ".status_media.db"):
+    os.remove(_DB_PATH + ".status_media.db")
 print()
 if FAILS:
     print(f"FAILED {len(FAILS)}:")
