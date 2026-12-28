@@ -790,3 +790,15 @@ html[dir="rtl"] .hm-sky-body { border-left-width: 1px; border-right: 4px solid v
    rule had made it white on white). */
 html body.hm .hm-sky .hm-vedic { color: var(--h-ink) !important; text-shadow: none; }
 html body.hm .hm-sky .hm-vedic small { color: var(--h-grey-dark) !important; }
+
+/* ---- 16. The mantra always centred on its own line at the bottom (owner 28 Dec 2026) ----
+   On short, wide windows (sideways tablets, smaller laptop windows) the mantra used to sit at the
+   start of the one-row footer, which put it at the left. It now always takes its own centred row. */
+html body.hm .hm-foot > .qm-foot-mantra { flex: 0 0 100%; width: 100%; margin: 0 0 2px; text-align: center; justify-content: center; order: -1; }
+/* Short wide windows: the extra mantra row is paid for by a tighter footer and a slightly smaller Q. */
+@media (min-width: 601px) and (max-height: 700px) {
+  body.hm .hm-foot { padding-top: 4px; padding-bottom: 6px; row-gap: 0; }
+  html body.hm .hm-foot > .qm-foot-mantra .qm-brand-mantra { font-size: 20px; line-height: 1.2; }
+  body.hm:not(.is-pin):not(.is-error):not(.hm-typing) .hm-q { width: min(150px, 20vh); }
+  html body.hm .hm-band, html body.hm.is-pin .hm-band, html body.hm.is-error .hm-band { --hm-band-min: 24px; }
+}
