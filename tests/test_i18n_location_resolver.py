@@ -54,10 +54,7 @@ conn.set_trace_callback(None)
 selects = [s for s in trace if s.lstrip().upper().startswith("SELECT")]
 commits = [s for s in trace if s.strip().upper() == "COMMIT"]
 check(f"300 villages resolved ({len(names)})", len(names) == 300)
-name_selects = [s for s in selects if "location_translations" in s]
-word_selects = [s for s in selects if "place_words" in s]
-check(f"one SELECT of names ({len(name_selects)}) and one of place words ({len(word_selects)}), nothing else",
-      len(name_selects) == 1 and len(word_selects) == 1 and len(selects) == 2)
+check(f"one SELECT ({len(selects)}) on the main database (place words are read from their own file)", len(selects) == 1)
 check(f"one COMMIT for all 300 new machine names ({len(commits)})", len(commits) == 1)
 trace = []
 conn.set_trace_callback(trace.append)
@@ -85,11 +82,14 @@ check("curated beats official (Punjab)", got["NS.PB"] == ("ପଞ୍ଜାବ", 
 check("manual beats curated (Odisha)", got["ES.OR"] == ("ଓଡିଶା (staff fix)", "manual"))
 
 print("Where machine names are made")
-got = L.resolve_many(conn, {"O_AS_JPN": "Japan", "O_EU": "Europe", "EARTH": "Earth", "NP.BA.1": "Kathmandu"}, "hi")
-check("no machine name for a country or Earth (Japan stays English)", "O_AS_JPN" not in got and "EARTH" not in got)
+got = L.resolve_many(conn, {"O_AS_JPN": "Japan", "O_EU": "Europe", "EARTH": "Earth", "NP.BA.1": "Kathmandu",
+                            "O_AS_ZZZ": "Nowhereland"}, "hi")
+check("no machine name for a country or Earth (an unlisted country stays English)", "O_AS_ZZZ" not in got and "EARTH" not in got)
+check("every country of the world has a curated name (Japan = जापान)", got.get("O_AS_JPN") == ("जापान", "curated"))
 check("a continent's name comes from the curated list (Europe)", got.get("O_EU", ("", ""))[1] == "curated")
 check("a district gets one", got.get("NP.BA.1", ("", ""))[1] == "machine")
-check("Urdu: no machine names", not L.resolve_many(conn, {"CS.DL.3.4.1": "Village B1"}, "ur"))
+check("Urdu: a name with a word missing from its word list stays English",
+      not L.resolve_many(conn, {"CS.DL.3.4.1": "Zzqxvillage Ghrrkt"}, "ur"))
 check("English: nothing", L.translate_many(conn, VILLAGES[:3], "en") == {})
 check("read-only mode makes nothing", "CS.DL.3.4.99" not in L.translate_many(conn, {"CS.DL.3.4.99": "Fresh"}, "ta", machine=False))
 check("old single-name helper still works", L.get_or_translate_location_name(conn, "ES.OR", "Odisha", "hi") == "ओडिशा")

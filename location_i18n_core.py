@@ -14,7 +14,7 @@ first (owner-approved quality ladder):
            loaded by an import script; none are loaded yet
   machine  the English name written in the language's script, word by word, cached as
            source='machine' rows the first time a place is shown. Each word comes from the
-           place_words table (a spelling for every word in India's place names, loaded from
+           place-words file (a spelling for every word in India's place names, built from
            static/data/place_words/<lang>.tsv.gz -- see scripts/build_place_words.py); only a word
            in no list falls back to letter-by-letter transliteration (indic transliteration, no
            API key). Approximate by design, and the first thing a better source replaces
@@ -45,6 +45,12 @@ CREATE TABLE IF NOT EXISTS location_translations (
     created_at TEXT NOT NULL,
     PRIMARY KEY (location_id, lang_code)
 );
+"""
+
+# The word lists live in their own small read-only SQLite file, built from the .tsv.gz files on
+# boot (ensure_place_words), not in the main database: all 11 lists are ~160 MB as rows, and the
+# main database is backed up and copied by the geography tools.
+_PLACE_WORDS_SCHEMA = """
 CREATE TABLE IF NOT EXISTS place_words (
     lang_code TEXT NOT NULL,
     word TEXT NOT NULL,                       -- lowercase English word, e.g. 'rohini'
@@ -124,6 +130,10 @@ def _rule_word(word: str, lang_code: str, scheme) -> str:
     return transliterate(w, sanscript.ITRANS, scheme)
 
 
+# Languages whose place names come from their word list alone (no letter rules): see below.
+_LEXICON_ONLY = {"ur"}
+
+
 def _transliterate_fallback(english_name: str, lang_code: str, words: dict | None = None) -> str | None:
     """Best-effort, offline, no API key. `words` is {lowercase English word: spelling} from the
     place_words table (see place_words_for); a word found there is used as it is, a Roman numeral
@@ -131,9 +141,25 @@ def _transliterate_fallback(english_name: str, lang_code: str, words: dict | Non
     stay 0-9 (owner decision D5) and punctuation stays as it is. Returns None (never raises) for a
     language without a script here, or if the library is missing."""
     scheme_name = _TRANSLITERATION_SCHEMES.get(lang_code)
-    if not scheme_name or not english_name or not re.search(r"[A-Za-z]", english_name):
+    if not english_name or not re.search(r"[A-Za-z]", english_name):
         return None
     words = words or {}
+    if not scheme_name:
+        # Urdu: no letter rules for its script, so a name is written only when its word list has
+        # every word; any other name stays in English rather than half in one script.
+        if lang_code not in _LEXICON_ONLY:
+            return None
+        out = []
+        for p in re.split(r"([A-Za-z]+)", english_name):
+            if not p.isalpha():
+                out.append(p)
+            elif p.lower() in words:
+                out.append(words[p.lower()])
+            elif p.lower() in _ROMAN and (p.isupper() or p[0].isupper()) and (len(p) > 1 or p == "I"):
+                out.append(p.upper())
+            else:
+                return None
+        return "".join(out) or None
     try:
         from indic_transliteration import sanscript
         scheme = getattr(sanscript, scheme_name)
@@ -160,7 +186,71 @@ def _transliterate_fallback(english_name: str, lang_code: str, words: dict | Non
 _DISTRICT_WORDS = {
     "hi": {"north": "उत्तर", "south": "दक्षिण", "east": "पूर्वी", "eastern": "पूर्वी", "west": "पश्चिमी",
            "central": "मध्य", "middle": "मध्य", "new": "नई", "and": "और"},
+    "or": {"north": "ଉତ୍ତର", "south": "ଦକ୍ଷିଣ", "east": "ପୂର୍ବ", "eastern": "ପୂର୍ବ", "west": "ପଶ୍ଚିମ",
+           "central": "ମଧ୍ୟ", "middle": "ମଧ୍ୟ", "new": "ନୂଆ", "and": "ଓ"},
+    "mr": {"new": "नवी", "and": "आणि"},
+    "gu": {"new": "નવી", "and": "અને"},
+    "pa": {"north": "ਉੱਤਰੀ", "south": "ਦੱਖਣੀ", "east": "ਪੂਰਬੀ", "eastern": "ਪੂਰਬੀ", "west": "ਪੱਛਮੀ",
+           "central": "ਕੇਂਦਰੀ", "middle": "ਮੱਧ", "new": "ਨਵੀਂ", "and": "ਅਤੇ"},
+    "bn": {"new": "নয়া", "and": "ও"},
+    "ta": {"new": "புது", "and": "மற்றும்"},
+    "as": {"new": "নতুন", "and": "আৰু"},
+    "te": {"and": "మరియు"},
+    "kn": {"and": "ಮತ್ತು"},
+    "ur": {"north": "شمالی", "south": "جنوبی", "east": "مشرقی", "eastern": "مشرقی", "west": "مغربی",
+           "central": "وسطی", "middle": "وسطی", "new": "نئی", "and": "اور"},
 }
+
+
+# The states, provinces and divisions of the Sub-continent's other countries (NP.KO "Koshi
+# Province", BD.1 "Dhaka Division", LK.1 "Western Province") carry these English words in their
+# names; they are said in each language's own words ("कोशी प्रांत", "ঢাকা বিভাগ"), 28 Dec 2026.
+_REGION_WORDS = {
+    "hi": {"province": "प्रांत", "division": "संभाग", "region": "क्षेत्र", "state": "राज्य", "territory": "क्षेत्र",
+           "capital": "राजधानी", "western": "पश्चिमी", "central": "मध्य", "southern": "दक्षिणी", "northern": "उत्तरी",
+           "eastern": "पूर्वी", "north": "उत्तर", "and": "और"},
+    "bn": {"province": "প্রদেশ", "division": "বিভাগ", "region": "অঞ্চল", "state": "রাজ্য", "territory": "অঞ্চল",
+           "capital": "রাজধানী", "western": "পশ্চিম", "central": "মধ্য", "southern": "দক্ষিণ", "northern": "উত্তর",
+           "eastern": "পূর্ব", "north": "উত্তর", "and": "ও"},
+    "mr": {"province": "प्रांत", "division": "विभाग", "region": "प्रदेश", "state": "राज्य", "territory": "प्रदेश",
+           "capital": "राजधानी", "western": "पश्चिम", "central": "मध्य", "southern": "दक्षिण", "northern": "उत्तर",
+           "eastern": "पूर्व", "north": "उत्तर", "and": "आणि"},
+    "te": {"province": "ప్రావిన్స్", "division": "డివిజన్", "region": "ప్రాంతం", "state": "రాష్ట్రం", "territory": "ప్రాంతం",
+           "capital": "రాజధాని", "western": "పశ్చిమ", "central": "మధ్య", "southern": "దక్షిణ", "northern": "ఉత్తర",
+           "eastern": "తూర్పు", "north": "ఉత్తర", "and": "మరియు"},
+    "ta": {"province": "மாகாணம்", "division": "கோட்டம்", "region": "பிராந்தியம்", "state": "மாநிலம்", "territory": "பிரதேசம்",
+           "capital": "தலைநகர்", "western": "மேற்கு", "central": "மத்திய", "southern": "தெற்கு", "northern": "வடக்கு",
+           "eastern": "கிழக்கு", "north": "வட", "and": "மற்றும்"},
+    "gu": {"province": "પ્રાંત", "division": "વિભાગ", "region": "પ્રદેશ", "state": "રાજ્ય", "territory": "પ્રદેશ",
+           "capital": "રાજધાની", "western": "પશ્ચિમી", "central": "મધ્ય", "southern": "દક્ષિણી", "northern": "ઉત્તરી",
+           "eastern": "પૂર્વી", "north": "ઉત્તર", "and": "અને"},
+    "kn": {"province": "ಪ್ರಾಂತ್ಯ", "division": "ವಿಭಾಗ", "region": "ಪ್ರದೇಶ", "state": "ರಾಜ್ಯ", "territory": "ಪ್ರದೇಶ",
+           "capital": "ರಾಜಧಾನಿ", "western": "ಪಶ್ಚಿಮ", "central": "ಮಧ್ಯ", "southern": "ದಕ್ಷಿಣ", "northern": "ಉತ್ತರ",
+           "eastern": "ಪೂರ್ವ", "north": "ಉತ್ತರ", "and": "ಮತ್ತು"},
+    "or": {"province": "ପ୍ରଦେଶ", "division": "ବିଭାଗ", "region": "ଅଞ୍ଚଳ", "state": "ରାଜ୍ୟ", "territory": "ଅଞ୍ଚଳ",
+           "capital": "ରାଜଧାନୀ", "western": "ପଶ୍ଚିମ", "central": "ମଧ୍ୟ", "southern": "ଦକ୍ଷିଣ", "northern": "ଉତ୍ତର",
+           "eastern": "ପୂର୍ବ", "north": "ଉତ୍ତର", "and": "ଓ"},
+    "ml": {"province": "പ്രവിശ്യ", "division": "ഡിവിഷൻ", "region": "മേഖല", "state": "സംസ്ഥാനം", "territory": "പ്രദേശം",
+           "capital": "തലസ്ഥാന", "western": "പടിഞ്ഞാറൻ", "central": "മധ്യ", "southern": "തെക്കൻ", "northern": "വടക്കൻ",
+           "eastern": "കിഴക്കൻ", "north": "വടക്ക്"},
+    "pa": {"province": "ਪ੍ਰਾਂਤ", "division": "ਡਿਵੀਜ਼ਨ", "region": "ਖੇਤਰ", "state": "ਰਾਜ", "territory": "ਖੇਤਰ",
+           "capital": "ਰਾਜਧਾਨੀ", "western": "ਪੱਛਮੀ", "central": "ਕੇਂਦਰੀ", "southern": "ਦੱਖਣੀ", "northern": "ਉੱਤਰੀ",
+           "eastern": "ਪੂਰਬੀ", "north": "ਉੱਤਰ", "and": "ਅਤੇ"},
+    "as": {"province": "প্ৰদেশ", "division": "বিভাগ", "region": "অঞ্চল", "state": "ৰাজ্য", "territory": "অঞ্চল",
+           "capital": "ৰাজধানী", "western": "পশ্চিম", "central": "মধ্য", "southern": "দক্ষিণ", "northern": "উত্তৰ",
+           "eastern": "পূব", "north": "উত্তৰ", "and": "আৰু"},
+    "ur": {"province": "صوبہ", "division": "ڈویژن", "region": "علاقہ", "state": "ریاست", "territory": "علاقہ",
+           "capital": "دارالحکومت", "western": "مغربی", "central": "وسطی", "southern": "جنوبی", "northern": "شمالی",
+           "eastern": "مشرقی", "north": "شمالی", "and": "اور"},
+}
+
+_INDIA_ZONES = ("CS", "NS", "WS", "SS", "ES")
+
+
+def _is_neighbour_region(location_id: str) -> bool:
+    """A state/province of a Sub-continent country other than India: NP.KO, BD.1, LK.6."""
+    return (isinstance(location_id, str) and location_id.count(".") == 1 and not location_id.startswith("O_")
+            and location_id.split(".")[0] not in _INDIA_ZONES)
 
 
 def _is_district(location_id: str) -> bool:
@@ -172,34 +262,97 @@ def _name_words(name: str) -> set:
     return {w.lower() for w in re.findall(r"[A-Za-z]+", name or "")}
 
 
+def _place_word_files() -> list:
+    return sorted(PLACE_WORDS_DIR.glob("*.tsv.gz"))
+
+
+def place_words_db_path() -> Path:
+    """QM_PLACE_WORDS_DB, or a file in the temp folder named after the word lists' contents, so a
+    changed list gets a new file and every process of one deploy shares the same one."""
+    import hashlib
+    import os
+    import tempfile
+    env = os.environ.get("QM_PLACE_WORDS_DB")
+    if env:
+        return Path(env).expanduser()
+    h = hashlib.sha1()
+    for f in _place_word_files():
+        h.update(f.name.encode())
+        h.update(f.read_bytes())
+    return Path(tempfile.gettempdir()) / f"qm_place_words_{h.hexdigest()[:12]}.db"
+
+
+_place_words_path = None
+
+
+def ensure_place_words() -> Path | None:
+    """Builds the place-words file from every static/data/place_words/<lang>.tsv.gz unless it is
+    already there (about 1 second a language; called once at boot). Returns its path, or None if
+    there are no word lists or it can't be written (then names fall back to the letter rules)."""
+    global _place_words_path
+    import os
+    import sqlite3
+    if _place_words_path is not None and _place_words_path.exists():
+        return _place_words_path
+    files = _place_word_files()
+    if not files:
+        return None
+    try:
+        path = place_words_db_path()
+        if not path.exists():
+            tmp = path.with_name(f"{path.name}.{os.getpid()}.tmp")
+            c = sqlite3.connect(tmp)
+            try:
+                for f in files:
+                    load_place_words(c, f.name.split(".")[0])
+                c.commit()
+            finally:
+                c.close()
+            os.replace(tmp, path)  # atomic: another process never sees a half-built file
+        _place_words_path = path
+        return path
+    except Exception:
+        return None
+
+
 def place_words_for(conn, words, lang_code: str) -> dict:
-    """{lowercase word: spelling} from place_words for the words given, one SELECT per 500.
-    {} if the table is missing (a database before migration 086) or the language has no list."""
-    if conn is None or lang_code not in _TRANSLITERATION_SCHEMES:
+    """{lowercase word: spelling} from the place-words file for the words given, one SELECT per
+    500. {} if the language has no list or the file can't be read. `conn` (the main database) is
+    not used; it is kept so callers read the same as before."""
+    import sqlite3
+    if lang_code not in _TRANSLITERATION_SCHEMES and lang_code not in _LEXICON_ONLY:
         return {}
     ws = sorted({w.lower() for w in words if w})
+    path = ensure_place_words() if ws else None
+    if not path:
+        return {}
     found = {}
     try:
-        for i in range(0, len(ws), _CHUNK):
-            chunk = ws[i:i + _CHUNK]
-            marks = ",".join("?" * len(chunk))
-            for r in conn.execute(
-                    f"SELECT word, native FROM place_words WHERE lang_code = ? AND word IN ({marks})",
-                    [lang_code, *chunk]):
-                found[r[0]] = r[1]
+        c = sqlite3.connect(f"file:{path}?mode=ro", uri=True)
+        try:
+            for i in range(0, len(ws), _CHUNK):
+                chunk = ws[i:i + _CHUNK]
+                marks = ",".join("?" * len(chunk))
+                for r in c.execute(
+                        f"SELECT word, native FROM place_words WHERE lang_code = ? AND word IN ({marks})",
+                        [lang_code, *chunk]):
+                    found[r[0]] = r[1]
+        finally:
+            c.close()
     except Exception:
         return {}
     return found
 
 
 def load_place_words(conn, lang_code: str) -> int:
-    """Replaces lang_code's rows in place_words with static/data/place_words/<lang>.tsv.gz.
-    Returns the number of words loaded (0 if there is no file for the language). The caller commits."""
+    """Replaces lang_code's rows in `conn`'s place_words table with
+    static/data/place_words/<lang>.tsv.gz (used to build the place-words file). Returns the number
+    of words loaded (0 if there is no file for the language). The caller commits."""
     import gzip
     path = PLACE_WORDS_DIR / f"{lang_code}.tsv.gz"
     if not path.is_file():
         return 0
-    conn.executescript(SCHEMA)
+    conn.executescript(_PLACE_WORDS_SCHEMA)
     rows = []
     with gzip.open(path, "rt", encoding="utf-8") as f:
         for line in f:
@@ -209,6 +362,15 @@ def load_place_words(conn, lang_code: str) -> int:
     conn.execute("DELETE FROM place_words WHERE lang_code = ?", (lang_code,))
     conn.executemany("INSERT OR REPLACE INTO place_words (lang_code, word, native) VALUES (?, ?, ?)", rows)
     return len(rows)
+
+
+def clear_machine_names(conn, lang_code: str) -> int:
+    """Deletes lang_code's cached source='machine' names (they are remade on demand); manual,
+    official and curated names stay. Returns the number removed. Commits."""
+    n = conn.execute(
+        "DELETE FROM location_translations WHERE source = 'machine' AND lang_code = ?", (lang_code,)).rowcount
+    conn.commit()
+    return n
 
 
 def _machine_allowed(location_id: str) -> bool:
@@ -268,6 +430,8 @@ def resolve_many(conn, places, lang_code: str | None, machine: bool = True) -> d
             words = lexicon
             if _is_district(loc_id) and lang_code in _DISTRICT_WORDS:
                 words = {**lexicon, **_DISTRICT_WORDS[lang_code]}
+            elif _is_neighbour_region(loc_id) and lang_code in _REGION_WORDS:
+                words = {**lexicon, **_REGION_WORDS[lang_code]}
             made = _transliterate_fallback(english, lang_code, words)
             if made:
                 best = (made, "machine")

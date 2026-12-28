@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
 """Builds static/data/location_names_i18n.json: translated display names for the BOUNDED set of
-location levels (7 continents, 10 Sub-continent countries, India's 5 zones, India's 37 states --
-59 entries total) across the 12 Indian languages. District/Tehsil/Village names (620,000+ entries)
-are deliberately NOT covered here -- there is no feasible way to hand-translate that many names
-accurately; see docs/i18n_multilanguage_2026_10.md for why, and what a real fix would need (a live
-machine-translation API, which needs the Founder's own decision on cost/provider before building).
+location levels (Earth, 7 continents, every country of the world, India's 5 zones, India's 37
+states -- about 290 entries) across the 12 Indian languages. District/Tehsil/Village names (620,000+ entries)
+are not covered here: they are spelled word by word from the word lists in static/data/place_words/
+(see scripts/build_place_words.py and location_i18n_core.py).
 
     python3 scripts/build_location_names_i18n.py
 """
@@ -183,13 +182,24 @@ STATES = {
     },
 }
 
+# Earth itself (same words as the Statistics panel's "Earth" level, home.stats.lv_earth)
+EARTH = {"hi": "पृथ्वी", "bn": "পৃথিবী", "ur": "زمین", "mr": "पृथ्वी", "te": "భూమి", "ta": "பூமி", "gu": "પૃથ્વી",
+         "kn": "ಭೂಮಿ", "or": "ପୃଥିବୀ", "ml": "ഭൂമി", "pa": "ਧਰਤੀ", "as": "পৃথিৱী"}
+
+# Every other country of the world, from static/data/world_country_names_i18n.json (built by
+# scripts/build_world_country_names.py from the Unicode CLDR names, 28 Dec 2026). The hand-written
+# Sub-continent names above win where both have one.
+WORLD = json.loads((BASE_DIR / "static" / "data" / "world_country_names_i18n.json").read_text(encoding="utf-8"))
+
 out = {}
 for lang in LANGS:
-    out[lang] = {}
+    out[lang] = {"O": EARTH[lang]}
+    out[lang].update(WORLD[lang])
     out[lang].update(CONTINENTS[lang])
     out[lang].update(COUNTRIES[lang])
     out[lang].update(ZONES[lang])
     out[lang].update(STATES[lang])
+    out[lang]["O_AS_BAL"] = COUNTRIES[lang]["O_AS_BLC"]   # Balochistan has two ids in global_countries.json
 
 dest = BASE_DIR / "static" / "data" / "location_names_i18n.json"
 dest.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")

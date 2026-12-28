@@ -11541,6 +11541,7 @@ def ensure_database_ready() -> None:
         reports_core.ensure_tables(conn)
         qplay_core.ensure_tables(conn)
         location_i18n_core.ensure_tables(conn)
+        location_i18n_core.ensure_place_words()  # place-name word lists, own file (28 Dec 2026)
         ugc_translate_core.ensure_tables(conn)
     finally:
         conn.close()
