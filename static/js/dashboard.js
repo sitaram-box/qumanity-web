@@ -1047,12 +1047,14 @@
     var box = document.getElementById(prefix + "-where");
     if (!box) return;
     box.hidden = true;
+    var turn = panelTurn[prefix];
     var india = level === "country" && id === INDIA_ID, cont = level === "continent" ? String(id).split("_")[1] : null;
     if (!india && !cont) return;
     var child = india ? "state" : "country";
     Promise.all([india ? whereStateShapes() : whereWorldShapes(),
       fetch("/api/location/stats/" + level + "/" + encodeURIComponent(id) + "?basis=present&children=" + child).then(function (r) { return r.json(); })])
       .then(function (res) {
+        if (turn !== panelTurn[prefix]) return; // the panel moved on to another place meanwhile
         var feats = res[0].features, counts = {}, max = 0;
         if (cont) feats = feats.filter(function (f) { return f.properties.qm_continent_code === cont; });
         if (!feats.length) return;
@@ -1130,19 +1132,31 @@
 
   // The last stats each panel drew, so a language switch can redraw them without a new request.
   var lastStats = {};
+  // Which place each side panel is showing now (bug fix 29 Dec 2026). Every new place bumps the
+  // panel's turn; an answer that comes back after the panel has moved on is dropped, so a slow
+  // answer for an earlier place can never overwrite the numbers of the place now named in the
+  // heading.
+  var panelTurn = {};
+  function nextPanelTurn(prefix) { panelTurn[prefix] = (panelTurn[prefix] || 0) + 1; return panelTurn[prefix]; }
   function loadStatsFor(prefix, url) {
+    var turn = panelTurn[prefix];
     fetch(url)
       .then(function (r) { return r.json(); })
-      .then(function (stats) { lastStats[prefix] = stats; renderRegisteredStats(prefix, stats); })
+      .then(function (stats) {
+        if (turn !== panelTurn[prefix]) return;
+        lastStats[prefix] = stats; renderRegisteredStats(prefix, stats);
+      })
       .catch(function (err) { console.error("Failed to load dashboard stats from " + url, err); });
   }
 
   function loadWalletBalanceFor(prefix, locationType, locationId, showCurrency) {
     var el = document.getElementById(prefix + "-wallet");
     if (!el) return;
+    var turn = panelTurn[prefix];
     fetch("/api/wallet/balance/" + locationType + "/" + encodeURIComponent(locationId))
       .then(function (r) { return r.json(); })
       .then(function (data) {
+        if (turn !== panelTurn[prefix]) return;
         // 2026-10-27: qoin_count is the PUBLIC figure every viewer gets back (board_core.py's own
         // board header already keys off it, never the private balance_qoins -- council/admin
         // only, and simply absent from this response for anyone else).
@@ -1164,9 +1178,10 @@
   function loadCollectiveKarmaFor(prefix, locationType, locationId) {
     var el = document.getElementById(prefix + "-karma");
     if (!el) return;
+    var turn = panelTurn[prefix];
     fetch("/api/karma/collective/" + locationType + "/" + encodeURIComponent(locationId))
       .then(function (r) { return r.json(); })
-      .then(function (data) { el.textContent = N(data.points); })
+      .then(function (data) { if (turn === panelTurn[prefix]) el.textContent = N(data.points); })
       .catch(function (err) { console.error("Failed to load collective karma for " + prefix, err); });
   }
 
@@ -1489,11 +1504,23 @@
     return { li: li, labelBtn: labelBtn };
   }
 
+  // A place picked in the Groups drawer (Sub-Groups) opens on its own (bug fix 29 Dec 2026): today
+  // the Statistics sheet of that place. It used to call selectLocation(), which silently turned the
+  // side Statistics panel to the picked place while the board, the tabs and the heading above
+  // stayed on the member's own level -- so a Zone board could show "Dadra and Nagar Haveli
+  // statistics". The side panel now always follows the level tab (renderXExplorer -> selectLocation).
+  // window.QMPreviewPlace lets a later feature (place preview + Subscribe) take this over; when it
+  // returns false (a tab or place it does not handle) the Statistics sheet opens as before.
+  function previewPlace(tab, level, id, name) {
+    if (typeof window.QMPreviewPlace === "function" && window.QMPreviewPlace(tab, level, id, name) !== false) return;
+    openStatsModal(level, id, name);
+  }
+
   function villageNode(tab, village, depth) {
-    return buildNode(tab, village, village.id, function () { selectLocation(tab, "village", village.id, placeName(village)); }, null, depth);
+    return buildNode(tab, village, village.id, function () { previewPlace(tab, "village", village.id, placeName(village)); }, null, depth);
   }
   function tehsilNode(tab, tehsil, depth) {
-    return buildNode(tab, tehsil, tehsil.id, function () { selectLocation(tab, "tehsil", tehsil.id, placeName(tehsil)); }, function () {
+    return buildNode(tab, tehsil, tehsil.id, function () { previewPlace(tab, "tehsil", tehsil.id, placeName(tehsil)); }, function () {
       return fetch("/api/india-villages/" + encodeURIComponent(tehsil.id))
         .then(function (r) { return r.json(); })
         .then(function (data) { return (data.villages || []).map(function (v) { return villageNode(tab, v, depth + 1); }); });
@@ -1511,21 +1538,21 @@
       });
   }
   function districtNode(tab, district, depth) {
-    return buildNode(tab, district, district.id, function () { selectLocation(tab, "district", district.id, placeName(district)); }, function () {
+    return buildNode(tab, district, district.id, function () { previewPlace(tab, "district", district.id, placeName(district)); }, function () {
       return districtChildren(tab, district, depth + 1);
     }, depth);
   }
   function stateNode(tab, state, depth) {
-    return buildNode(tab, state, state.id, function () { selectLocation(tab, "state", state.id, placeName(state)); }, function () {
+    return buildNode(tab, state, state.id, function () { previewPlace(tab, "state", state.id, placeName(state)); }, function () {
       var stateData = indiaDistricts.states[state.id];
       return (stateData ? stateData.districts : []).map(function (d) { return districtNode(tab, d, depth + 1); });
     }, depth);
   }
   function countryLeafNode(tab, country, depth) {
-    return buildNode(tab, country, country.id, function () { selectLocation(tab, "country", country.id, placeName(country)); }, null, depth);
+    return buildNode(tab, country, country.id, function () { previewPlace(tab, "country", country.id, placeName(country)); }, null, depth);
   }
   function continentNode(tab, continent, depth) {
-    return buildNode(tab, continent, continent.id, function () { selectLocation(tab, "continent", continent.id, placeName(continent)); }, function () {
+    return buildNode(tab, continent, continent.id, function () { previewPlace(tab, "continent", continent.id, placeName(continent)); }, function () {
       return (continent.countries || []).map(function (c) { return countryLeafNode(tab, c, depth + 1); });
     }, depth);
   }
@@ -1548,6 +1575,7 @@
   function renderGlobalExplorer(root) {
     if (root === "earth") {
       renderTreeRoot("global-explorer-tree", (worldData.continents || []).map(function (c) { return continentNode("global", c, 0); }), T("dash.explorer.no_continents", "No continents available."));
+      nextPanelTurn("qm-dg-stats");
       loadStatsFor("qm-dg-stats", "/api/earth/stats");
       loadWalletBalanceFor("qm-dg-stats", "earth", "EARTH");
       loadCollectiveKarmaFor("qm-dg-stats", "earth", "EARTH");
@@ -1564,7 +1592,7 @@
         renderTreeRoot("global-explorer-tree", (indiaStates.zones || []).filter(function (z) {
           return z.country_id === presentLocation.country.id;
         }).map(function (z) {
-          return buildNode("global", z, z.id, function () { selectLocation("global", "zone", z.id, placeName(z)); }, function () {
+          return buildNode("global", z, z.id, function () { previewPlace("global", "zone", z.id, placeName(z)); }, function () {
             return (z.states || []).map(function (s) { return stateNode("global", s, 1); });
           }, 0);
         }), T("dash.explorer.no_zones", "No zones available."));
@@ -1649,6 +1677,7 @@
 
   function selectLocation(tab, level, id, name) {
     var prefix = tab === "global" ? "qm-dg-stats" : "qm-dp-stats";
+    nextPanelTurn(prefix);
     headingState[prefix] = { name: name || "" };
     drawStatsHeading(prefix);
     var panel = document.getElementById(prefix + "-content");

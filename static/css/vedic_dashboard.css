@@ -183,3 +183,8 @@ body.qm-vedic :is(.gs-skip, .gs-go, .gs-label, .gs-tag, .qm-timebox-box, .qm-tim
   .qm-help-icon, .bd-toggle, .bd-sec, .bd-compose-open, .bd-compose-open *, .qm-explorer-label, .qm-explorer-toggle,
   .qm-stats-ribbon, .dr-close, .pv-avatar-upload-btn, .bd-headtext small, .bd-headtext span) { font-family: var(--v-font-body); }
 body.qm-vedic .qm-explorer-node-id { font-family: var(--v-font-mono); }
+/* Groups drawer (Sub-Groups), bug fix 29 Dec 2026: the theme turns --qm-saffron/--qm-gold/--qm-navy
+   all to ink, so the picked place became ink text on an ink bar -- a solid black row. The picked
+   place now keeps its name readable: ink text, bold, a light ocean tint. */
+body.qm-vedic .qm-explorer-label.is-active { background: rgba(12, 45, 82, 0.08); color: var(--v-ink); font-weight: 600; }
+body.qm-vedic .qm-explorer-label.is-active .qm-explorer-node-id { color: var(--v-grey-dark); opacity: 1; }
