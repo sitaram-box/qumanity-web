@@ -215,6 +215,11 @@ REFERENCE_CATALOGUE = (
     ("account_id_requests", "present_location_json", "chain"),
     ("board_posts", "group_id", "id"),
     ("board_posts", "chain_json", "chain"),
+    ("status_posts", "village_id", "id"),      # Status (29 Dec 2026): live statuses follow the place
+    ("status_posts", "chain_json", "chain"),
+    ("status_rounds", "location_id", "id"),
+    ("status_rewards", "location_id", "keep"),   # paid history
+    ("status_counters", "scope_id", "keep"),     # counts kept for ever, read through the crosswalk
     ("volunteers", "group_id", "id"),
     ("subgroups", "location_id", "id"),
     ("subgroups", "village_id", "id"),

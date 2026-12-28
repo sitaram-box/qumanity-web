@@ -85,6 +85,7 @@ import location_access_core
 import location_rating_core
 import qplay_core
 import board_core
+import status_core
 import case_core
 import karma_core
 import theme_core
@@ -2025,6 +2026,141 @@ def api_board_vote():
     finally:
         conn.close()
     return jsonify({"score": score})
+
+
+# ---- Status on the Collective Board (owner approved 29 Dec 2026; status_core.py) ----
+# 24-hour statuses that climb one level a day while they stay in the Top-5. Scores are never sent
+# while a round is open. Errors carry an error_code (status.*) the page translates.
+
+def _status_user():
+    conn = get_db()
+    status_core.ensure_tables(conn)
+    user = _current_user_row(conn)
+    return conn, user, json.loads(user["present_location_json"] or "{}")
+
+
+def _status_error(fn):
+    @functools.wraps(fn)
+    def wrapper(*a, **kw):
+        try:
+            return fn(*a, **kw)
+        except status_core.StatusError as e:
+            return jsonify({"error": str(e), "error_code": e.error_code}), 400
+        except status_core.StatusForbidden as e:
+            return jsonify({"error": str(e), "error_code": e.error_code}), 403
+        except minor_core.MinorNotAllowed as e:
+            return jsonify({"error": str(e), "error_code": "status.minor"}), 403
+        except LookupError as e:
+            return jsonify({"error": str(e), "error_code": "status.not_found"}), 404
+        except ValueError as e:
+            return jsonify({"error": str(e)}), 400
+    return wrapper
+
+
+@app.route("/api/status", methods=["POST"])
+@login_required
+@_status_error
+def api_status_post():
+    data = request.get_json(silent=True) or {}
+    conn, user, loc = _status_user()
+    try:
+        media_ids = [int(x) for x in (data.get("media_ids") or [])]
+        sid = status_core.post_status(conn, user["id"], loc, text=data.get("text") or "", theme=data.get("theme"),
+                                      kind=data.get("kind") or "normal", media_count=len(media_ids),
+                                      lang_code=data.get("lang_code"))
+        if media_ids:
+            import status_media_core
+            status_media_core.attach(user["id"], sid, media_ids)
+        return jsonify({"status_id": sid}), 201
+    finally:
+        conn.close()
+
+
+@app.route("/api/status/level/<level>")
+@login_required
+@_status_error
+def api_status_level(level):
+    if level not in status_core.LEVELS:
+        return jsonify({"error": "Unknown level"}), 404
+    conn, user, loc = _status_user()
+    try:
+        return jsonify(status_core.list_for_level(conn, user["id"], loc, level))
+    finally:
+        conn.close()
+
+
+@app.route("/api/status/family")
+@login_required
+@_status_error
+def api_status_family():
+    conn, user, _loc = _status_user()
+    try:
+        return jsonify({"statuses": status_core.family_list(conn, user["id"])})
+    finally:
+        conn.close()
+
+
+@app.route("/api/status/<int:status_id>")
+@login_required
+@_status_error
+def api_status_open(status_id):
+    conn, user, loc = _status_user()
+    try:
+        return jsonify(status_core.open_status(conn, user["id"], loc, status_id))
+    finally:
+        conn.close()
+
+
+@app.route("/api/status/<int:status_id>/vote", methods=["POST"])
+@login_required
+@_status_error
+def api_status_vote(status_id):
+    data = request.get_json(silent=True) or {}
+    conn, user, loc = _status_user()
+    try:
+        value = data.get("value")
+        if not isinstance(value, int) or isinstance(value, bool):
+            raise status_core.StatusError("A vote is up, down or seen.", "status.bad_vote")
+        return jsonify(status_core.cast_vote(conn, user["id"], loc, status_id, value))
+    finally:
+        conn.close()
+
+
+@app.route("/api/status/<int:status_id>", methods=["DELETE"])
+@login_required
+@_status_error
+def api_status_delete(status_id):
+    conn, user, _loc = _status_user()
+    try:
+        status_core.delete_own(conn, user["id"], status_id)
+        return jsonify({"ok": True})
+    finally:
+        conn.close()
+
+
+@app.route("/api/status/freeze/<level>")
+@login_required
+@_status_error
+def api_status_freeze(level):
+    if level not in status_core.LEVELS:
+        return jsonify({"error": "Unknown level"}), 404
+    conn, user, loc = _status_user()
+    try:
+        return jsonify(status_core.freeze_view(conn, user["id"], loc, level, request.args.get("location_id") or None))
+    finally:
+        conn.close()
+
+
+@app.route("/api/status/history")
+@login_required
+@_status_error
+def api_status_history():
+    conn, user, _loc = _status_user()
+    try:
+        year = request.args.get("year", type=int)
+        return jsonify(status_core.user_history(conn, user["id"], year))
+    finally:
+        conn.close()
 
 
 # ---- The voting lock (board translation plan Step 3, owner decisions B6-B9; board_lock_core) ----
@@ -11791,6 +11927,7 @@ def ensure_database_ready() -> None:
         location_i18n_core.ensure_tables(conn)
         location_i18n_core.ensure_place_words()  # place-name word lists, own file (28 Dec 2026)
         ugc_translate_core.ensure_tables(conn)
+        status_core.ensure_tables(conn)  # Status (29 Dec 2026), migrations 100-104
     finally:
         conn.close()
 
@@ -11865,6 +12002,45 @@ _ensure_search_index()
 # once per worker (running the midnight export N times) and let multiple processes write the same
 # SQLite file at once.
 _start_scheduler()
+
+
+def _run_status_tick():
+    """Every 5 minutes: once the day's round time (06:00 IST, qm_settings status.round_hour_ist) has
+    passed and today's round has not run, run it (status_core.run_round); then purge statuses whose
+    year in the Freeze archive is over. A lock row stops two runs overlapping."""
+    try:
+        with get_db() as conn:
+            status_core.ensure_tables(conn)
+            now = dt.datetime.now(dt.timezone.utc)
+            hour = status_core.config(conn)["status.round_hour_ist"]
+            anchor = status_core.round_anchor(now, hour)
+            row = conn.execute("SELECT finished_at FROM status_job_runs WHERE job = 'round'").fetchone()
+            if (not row or not row["finished_at"] or status_core._parse(row["finished_at"]) < anchor) \
+                    and status_core.status_job_lock(conn, "round", now):
+                result = status_core.run_round(conn, now)
+                status_core.status_job_done(conn, "round", now, result)
+                print(f"[status] round: {result}")
+            purged = status_core.purge_due(conn, now)
+            if purged:
+                print(f"[status] purged {purged} status(es) after one year")
+    except Exception as e:
+        print(f"[status] tick failed: {e}")
+
+
+def _start_status_scheduler():
+    """Status jobs (29 Dec 2026). Not registered when QM_DISABLE_SCHEDULER is set (tests call
+    status_core.run_round() and purge_due() directly)."""
+    if os.environ.get("QM_DISABLE_SCHEDULER"):
+        print("[status] QM_DISABLE_SCHEDULER set -- status round not registered")
+        return
+    if os.environ.get("WERKZEUG_RUN_MAIN") == "true" or not app.debug:
+        from apscheduler.schedulers.background import BackgroundScheduler
+        scheduler = BackgroundScheduler()
+        scheduler.add_job(_run_status_tick, "interval", minutes=5, id="status_tick")
+        scheduler.start()
+
+
+_start_status_scheduler()
 
 # Phase 5 (2026-10-05): the lunar-cycle pipeline's own bootstrap row + daily cron, separate from
 # the folder-export scheduler above. init_bootstrap() only ever creates the row (never activates
