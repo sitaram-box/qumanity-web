@@ -3202,7 +3202,7 @@
   "legal.english_governs": {"state": "machine", "en": "eb4494bd96"},
   "legal.grievance.ack": {"state": "machine", "en": "ce73a7e75d"},
   "legal.grievance.appeal": {"state": "machine", "en": "2f504de89e"},
-  "legal.grievance.contact": {"state": "machine", "en": "8844b0c325"},
+  "legal.grievance.contact": {"state": "machine", "en": "bc34b3b3e3"},
   "legal.grievance.intimate": {"state": "machine", "en": "bd20e18e10"},
   "legal.grievance.intro": {"state": "machine", "en": "c56f077e06"},
   "legal.grievance.report": {"state": "machine", "en": "f3b33a095b"},

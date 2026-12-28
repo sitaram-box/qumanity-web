@@ -41,7 +41,7 @@ for key in ("kind", "spam", "yourself", "respect", "political", "private", "lega
 terms = client.get("/terms").get_data(as_text=True)
 for name, html in (("rules", page), ("terms", terms)):
     check(f"{name}: Grievance Officer named with email and city",
-          "Grievance Officer" in html and "Rohit Mudgal" in html and "founder@qumanity.in" in html and "Delhi" in html)
+          "Grievance Officer" in html and "<strong>RM</strong>" in html and "Rohit Mudgal" not in html and "founder@qumanity.in" in html and "Delhi" in html)
     check(f"{name}: IT Rules times (24 hours, 7 days, 36 hours, 2 hours)",
           all(t in html for t in ("within 24 hours", "within 7 days", "within 36 hours", "within 2 hours")))
     check(f"{name}: no 30-day promise", "30 days" not in html)
