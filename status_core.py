@@ -51,6 +51,7 @@ DEFAULTS = {
     "status.freeze_days": 365,
     "status.voter_karma_min_votes": 3,
     "status.report_hide_count": 3,
+    "status.edit_minutes": 60,           # owner 29 Dec 2026 05:11 IST: the author may edit for 1 hour
 }
 ALL_DEFAULTS = {**DEFAULTS, **status_rewards_core.DEFAULTS}
 
@@ -77,7 +78,9 @@ CREATE TABLE IF NOT EXISTS status_posts (
     purge_after TEXT,
     is_demo INTEGER NOT NULL DEFAULT 0,
     is_test INTEGER NOT NULL DEFAULT 0,
-    hidden_reason TEXT
+    hidden_reason TEXT,
+    edited_at TEXT,                               -- owner 29 Dec 05:11 IST: editable for 1 hour after posting
+    edit_count INTEGER NOT NULL DEFAULT 0
 );
 CREATE INDEX IF NOT EXISTS idx_status_author ON status_posts(author_id, created_at);
 CREATE INDEX IF NOT EXISTS idx_status_purge ON status_posts(purge_after);
@@ -203,6 +206,10 @@ class StatusForbidden(PermissionError):
 
 def ensure_tables(conn) -> None:
     conn.executescript(SCHEMA)
+    cols = {r[1] for r in conn.execute("PRAGMA table_info(status_posts)")}
+    for col, decl in (("edited_at", "TEXT"), ("edit_count", "INTEGER NOT NULL DEFAULT 0")):
+        if col not in cols:   # a database made by an earlier build of this branch
+            conn.execute(f"ALTER TABLE status_posts ADD COLUMN {col} {decl}")
     settings_core.ensure_tables(conn)
     conn.commit()
 
@@ -437,15 +444,58 @@ def _open_round(conn, status_id, level, place, opens, closes):
     return cur.lastrowid
 
 
+def _edit_until(st, cfg) -> dt.datetime:
+    return _parse(st["created_at"]) + dt.timedelta(minutes=cfg["status.edit_minutes"])
+
+
+def _village_open(conn, status_id, now):
+    rnd = conn.execute("SELECT * FROM status_rounds WHERE status_id = ? AND level = 'village'", (status_id,)).fetchone()
+    return rnd if (rnd and rnd["state"] == "open" and _parse(rnd["closes_at"]) > now) else None
+
+
+KEEP = object()   # edit_status: leave this part as it is
+
+
+def edit_status(conn, user_id: int, status_id: int, text: str | None = None, theme=KEEP, media_count: int | None = None,
+                now=None) -> dict:
+    """Owner rule 29 Dec 2026 05:11 IST: the author may edit a status for 1 hour after posting it
+    (text, card design, pictures). After that hour it cannot be changed. Votes already given stay
+    as they are (a vote is never changed); the status shows that it was edited.
+    `media_count` None keeps the pictures; a number means the caller replaces them."""
+    now = now or _utcnow()
+    cfg = config(conn)
+    st = conn.execute("SELECT * FROM status_posts WHERE id = ?", (status_id,)).fetchone()
+    if not st or st["author_id"] != user_id:
+        raise LookupError("Status not found")
+    if now > _edit_until(st, cfg) or st["current_level"] != "village" or not _village_open(conn, status_id, now):
+        raise StatusForbidden(f"A status can be edited only in the first {cfg['status.edit_minutes']} minutes after posting.",
+                              "status.edit_closed")
+    new_text = st["text"] if text is None else (text or "").strip()
+    if len(new_text) > cfg["status.max_text_chars"]:
+        raise StatusError(f"A status can have at most {cfg['status.max_text_chars']} characters.", "status.text_too_long")
+    new_media = st["media_count"] if media_count is None else int(media_count)
+    if not (0 <= new_media <= cfg["status.max_images"]):
+        raise StatusError(f"A status can have at most {cfg['status.max_images']} images.", "status.too_many_images")
+    if not new_text and not new_media:
+        raise StatusError("Write something or add a picture first.", "status.empty")
+    theme_json = st["theme_json"] if theme is KEEP else (json.dumps(theme, ensure_ascii=False, sort_keys=True) if theme else None)
+    conn.execute("UPDATE status_posts SET text = ?, theme_json = ?, media_count = ?, edited_at = ?, edit_count = edit_count + 1 "
+                 "WHERE id = ?", (new_text, theme_json, new_media, _iso(now), status_id))
+    conn.commit()
+    return {"status_id": status_id, "edited_at": _iso(now)}
+
+
 def delete_own(conn, user_id: int, status_id: int, now=None) -> None:
-    """The author may delete their status while its Village round is still open."""
+    """Owner rule 29 Dec 2026: the author may delete their status at any time during its 24 hours
+    in the village. Once it has climbed above the village (or its village voting has closed) it
+    cannot be deleted."""
     now = now or _utcnow()
     st = conn.execute("SELECT * FROM status_posts WHERE id = ?", (status_id,)).fetchone()
     if not st or st["author_id"] != user_id:
         raise LookupError("Status not found")
     rnd = conn.execute("SELECT * FROM status_rounds WHERE status_id = ? AND level = 'village'", (status_id,)).fetchone()
-    if not rnd or rnd["state"] != "open" or _parse(rnd["closes_at"]) <= now:
-        raise StatusForbidden("A status can be deleted only while its village voting is open.", "status.delete_closed")
+    if not rnd or rnd["state"] != "open" or _parse(rnd["closes_at"]) <= now or st["current_level"] != "village":
+        raise StatusForbidden("A status can be deleted only during its 24 hours in the village.", "status.delete_closed")
     conn.execute("UPDATE status_rounds SET state = 'closed', outcome = 'removed', closed_at = ? WHERE status_id = ?",
                  (_iso(now), status_id))
     _delete_status(conn, status_id)
@@ -615,20 +665,26 @@ def status_json(conn, viewer_id: int, st, rnd, role: str, now) -> dict:
     my = conn.execute("SELECT value FROM status_votes WHERE round_id = ? AND voter_id = ?", (rnd["id"], viewer_id)).fetchone()
     seen = conn.execute("SELECT 1 FROM status_views WHERE status_id = ? AND viewer_id = ?", (st["id"], viewer_id)).fetchone()
     rel = None
-    if role == "family":
+    if role in ("family", "resident"):   # a relative living in the same village still shows the relation
         r = conn.execute("SELECT relation FROM status_family_audience WHERE status_id = ? AND user_id = ?",
                          (st["id"], viewer_id)).fetchone()
         rel = r["relation"] if r else None
     journey = [round_json(conn, r, False) for r in conn.execute(
         "SELECT * FROM status_rounds WHERE status_id = ? AND state = 'ranked' ORDER BY id", (st["id"],))]
     can_vote = (open_now and role in ("resident", "family") and my is None and not _is_minor(conn, viewer_id))
+    cfg = config(conn)
+    village_open = role == "author" and st["current_level"] == "village" and _village_open(conn, st["id"], now) is not None
+    edit_until = _edit_until(st, cfg)
     return {
         "id": st["id"], "kind": st["kind"], "text": st["text"], "lang_code": st["lang_code"],
         "theme": json.loads(st["theme_json"]) if st["theme_json"] else None, "media_count": st["media_count"],
         "created_at": st["created_at"], "author": {"id": st["author_id"], "name": _display_name(author)},
         "role": role, "relation": rel, "seen": bool(seen), "my_vote": my["value"] if my else None,
         "can_vote": bool(can_vote), "round": round_json(conn, rnd, open_now), "journey": journey,
-        "next_round_at": _iso(next_round(now, config(conn)["status.round_hour_ist"])),
+        "next_round_at": _iso(next_round(now, cfg["status.round_hour_ist"])),
+        "edited": bool(st["edited_at"]), "edit_count": st["edit_count"],
+        "can_edit": bool(village_open and now <= edit_until), "edit_until": _iso(edit_until) if role == "author" else None,
+        "can_delete": bool(village_open),
     }
 
 
@@ -672,7 +728,8 @@ def list_for_level(conn, viewer_id: int, present_location: dict, level: str, now
 
 
 def family_list(conn, viewer_id: int, now=None) -> list[dict]:
-    """Open (or waiting) Village statuses of the viewer's family, for the Family Status row."""
+    """Village statuses of the viewer's family that are still open for voting, wherever the relative
+    lives (owner 29 Dec 2026: the Status list shows them as their own section, apart from the village)."""
     now = now or _utcnow()
     close_due(conn, now)
     blocked = _blocked(conn, viewer_id)
@@ -686,7 +743,7 @@ def family_list(conn, viewer_id: int, now=None) -> list[dict]:
         if st["author_id"] in blocked:
             continue
         rnd = conn.execute("SELECT * FROM status_rounds WHERE status_id = ? AND level = 'village'", (st["id"],)).fetchone()
-        if not rnd or rnd["state"] == "ranked":
+        if not rnd or rnd["state"] != "open":   # owner 29 Dec: only those still open for voting
             continue
         role = viewer_role(conn, viewer_id, chain, st, rnd)
         if role:
@@ -708,7 +765,7 @@ def open_status(conn, viewer_id: int, present_location: dict, status_id: int, no
         # A frozen status is readable where it froze or was Top-5, by that place's residents.
         for r in conn.execute("SELECT * FROM status_rounds WHERE status_id = ? AND outcome IN ('top5','earth_top5','frozen') "
                               "ORDER BY id DESC", (status_id,)):
-            if _resident_of(chain, r["level"], r["location_id"]) or _watch_allows(conn, viewer_id, r["level"], r["location_id"]):
+            if _resident_of(chain, r["level"], r["location_id"]):
                 rnd, role = r, "archive"
                 break
     if role is None:
@@ -730,30 +787,17 @@ def can_see(conn, viewer_id: int, present_location: dict, status_id: int, now=No
             return True
         for r in conn.execute("SELECT * FROM status_rounds WHERE status_id = ? AND outcome IN ('top5','earth_top5','frozen')",
                               (status_id,)):
-            if _resident_of(chain, r["level"], r["location_id"]) or _watch_allows(conn, viewer_id, r["level"], r["location_id"]):
+            if _resident_of(chain, r["level"], r["location_id"]):
                 return True
     except Exception:
         return False
     return False
 
 
-def _watch_allows(conn, viewer_id, level, location_id) -> bool:
-    """Decision 11: the Freeze archive at District and above is also open to members allowed to
-    watch that place under the 28 Dec level rule. Tehsil and Village archives never are. The watch
-    module is a separate build; until it lands this answers False."""
-    if level not in ("district", "state", "zone", "country", "continent", "earth"):
-        return False
-    try:
-        import location_access_core
-    except ImportError:
-        return False
-    fn = getattr(location_access_core, "can_view_board", None)
-    if not fn:
-        return False
-    try:
-        return bool(fn(conn, viewer_id, level, location_id))
-    except Exception:
-        return False
+# Owner rule 29 Dec 2026 05:18 IST (replaces design decision 11): members who view or subscribe to
+# another place see only its collective board posts and statistics, never its statuses, live or
+# frozen. A status is seen only by the members living in that place, plus the author's family at
+# village level. There is deliberately no hook to the subscription module here.
 
 
 # ---- the daily round ----
@@ -921,7 +965,7 @@ def freeze_view(conn, viewer_id: int, present_location: dict, level: str, locati
         location_id = place["id"] if place else None
     if not location_id:
         return {"level": level, "location_id": None, "statuses": [], "counts": {}}
-    if not (_resident_of(chain, level, location_id) or _watch_allows(conn, viewer_id, level, location_id)):
+    if not _resident_of(chain, level, location_id):
         raise StatusForbidden("This archive is shown to people living here.", "status.not_allowed")
     blocked = _blocked(conn, viewer_id)
     out = []

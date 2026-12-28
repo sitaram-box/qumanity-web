@@ -2189,6 +2189,34 @@ def api_status_vote(status_id):
         conn.close()
 
 
+@app.route("/api/status/<int:status_id>", methods=["PATCH"])
+@login_required
+@_status_error
+def api_status_edit(status_id):
+    """Edit within 1 hour of posting (owner rule 29 Dec 2026). media_ids, when sent, replace the pictures."""
+    data = request.get_json(silent=True) or {}
+    conn, user, _loc = _status_user()
+    try:
+        import status_media_core
+        media_ids = None
+        if data.get("media_ids") is not None:
+            media_ids = [int(x) for x in data.get("media_ids") or []]
+            try:
+                status_media_core.check_drafts(user["id"], media_ids, status_core.config(conn)["status.max_images"])
+            except status_media_core.MediaError as e:
+                raise status_core.StatusError(str(e), e.error_code)
+        result = status_core.edit_status(conn, user["id"], status_id, text=data.get("text"),
+                                         theme=data.get("theme") if "theme" in data else status_core.KEEP,
+                                         media_count=None if media_ids is None else len(media_ids))
+        if media_ids is not None:
+            status_media_core.delete_for_status(status_id)
+            if media_ids:
+                status_media_core.attach(user["id"], status_id, media_ids)
+        return jsonify(result)
+    finally:
+        conn.close()
+
+
 @app.route("/api/status/<int:status_id>", methods=["DELETE"])
 @login_required
 @_status_error

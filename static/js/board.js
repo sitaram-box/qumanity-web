@@ -247,6 +247,14 @@
       if (lastView && window.QMOpenStatsModal) window.QMOpenStatsModal(level, lastView.group_id, lastView.group_local || lastView.group);
     });
 
+    // Status (29 Dec 2026, static/js/status.js): the header button opens this level's statuses;
+    // its badge counts the ones not seen yet. The Frozen view gets a Posts | Statuses switch.
+    var statusBtn = root.querySelector(".bd-status"), frozenPart = "posts";
+    if (statusBtn && window.QMStatus && window.QMStatus.boardButton) {
+      window.QMStatus.boardButton(statusBtn, function () { return (lastView && lastView.level) || level; },
+                                  function () { return lastView ? (lastView.group_local || lastView.group) : ""; });
+    } else if (statusBtn) statusBtn.hidden = true;
+
     function section(text, small) { var h = el("div", "bd-sec", text); if (small) h.appendChild(el("small", "", small)); return h; }
 
     // A paid post's price is a number of Qoins (Qoin-only economy, 2026-12-22). No currency.
@@ -302,10 +310,30 @@
         live.forEach(function (p) { feed.appendChild(p.post_kind === "council_update" ? bubble(p, v) : previewCard(p, v)); });
         feed.scrollTop = 0;
       } else {
-        feed.appendChild(section(T("board.frozen_and_elevated", "❄️ Frozen & elevated posts"), T("board.best_scores_first", "best scores first · comments open")));
-        if (!done.length) feed.appendChild(el("p", "bd-empty", T("board.no_closed_posts", "No closed posts yet.")));
-        done.forEach(function (p, i) { feed.appendChild(p.post_kind === "council_update" ? bubble(p, v, i) : previewCard(p, v, i)); });
+        if (window.QMStatus && window.QMStatus.renderFreeze) {
+          var parts = el("div", "st-subtabs");
+          parts.setAttribute("role", "tablist");
+          [["posts", T("status.freeze.posts", "Posts")], ["statuses", T("status.freeze.statuses", "Statuses")]].forEach(function (pt) {
+            var b = el("button", "st-subtab" + (frozenPart === pt[0] ? " is-on" : ""), pt[1]);
+            b.type = "button";
+            b.setAttribute("role", "tab");
+            b.setAttribute("aria-selected", frozenPart === pt[0] ? "true" : "false");
+            b.addEventListener("click", function () { if (frozenPart !== pt[0]) { frozenPart = pt[0]; render(v); } });
+            parts.appendChild(b);
+          });
+          feed.appendChild(parts);
+        }
+        if (frozenPart === "statuses" && window.QMStatus && window.QMStatus.renderFreeze) {
+          var stBox = el("div", "st-freeze");
+          feed.appendChild(stBox);
+          window.QMStatus.renderFreeze(stBox, v.level || level, v.group_id);
+        } else {
+          feed.appendChild(section(T("board.frozen_and_elevated", "❄️ Frozen & elevated posts"), T("board.best_scores_first", "best scores first · comments open")));
+          if (!done.length) feed.appendChild(el("p", "bd-empty", T("board.no_closed_posts", "No closed posts yet.")));
+          done.forEach(function (p, i) { feed.appendChild(p.post_kind === "council_update" ? bubble(p, v, i) : previewCard(p, v, i)); });
+        }
       }
+      if (statusBtn && window.QMStatus && window.QMStatus.refreshBadge) window.QMStatus.refreshBadge(statusBtn);
       renderAnnouncements(v);
       renderReportInbox(v);
     }

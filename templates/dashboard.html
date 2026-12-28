@@ -348,6 +348,8 @@
           <button data-i18n="dash.pv_identity_card.past_account_ids" type="button" class="sg-btn" id="account-history-btn" style="margin-top:6px;">Past Account IDs →</button>
           <div id="account-history-box" hidden></div>
         </article>
+        {# Status history (owner decision, 29 Dec 2026): numbers only, filled by static/js/status.js. #}
+        <article class="pv-card st-hist-card" id="status-history-card" data-qm-keep-emoji></article>
           </div>
           <div class="pv-panel" role="tabpanel" id="pv-panel-qmail" aria-labelledby="pv-tab-qmail" hidden>
         <article class="pv-card" id="qm-qmail-card">
@@ -747,6 +749,7 @@
         <button data-i18n-attr="title:dash.page.village_groups_and_places" type="button" class="bd-groups" title="Village groups and places"><svg class="qm-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg> <span data-i18n="dash.qm_dash_home.groups" class="bd-groups-label">Groups</span></button>
         <div class="bd-headtext"><b data-i18n="dash.qm_chat_list.loading" class="bd-title">Loading…</b><small class="bd-sub"></small></div>
         <button data-i18n-attr="title:dash.page.statistics_for_this_place" type="button" class="bd-stats" title="Statistics for this place"><svg class="qm-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M10 20V5M15 20v-7M20 20V9M3 20h18"/></svg> <span data-i18n="dash.page.stats">Stats</span></button>
+        <button data-i18n-attr="title:status.button_title" type="button" class="bd-status" title="Statuses of this place, open for 24 hours"><svg class="qm-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke-dasharray="4 2.2"/><circle cx="12" cy="12" r="4"/></svg> <span data-i18n="status.button">Status</span><b class="bd-status-n" hidden></b></button>
         <span class="qm-help-trigger">
           <button data-i18n-attr="title:dash.page.quantum_punch_council_of_this" type="button" class="bd-qp" title="Quantum Punch council of this group"><svg class="qm-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M5 20h14M4 8h16M7 8l-3 6h6zM17 8l-3 6h6z"/></svg> <span data-i18n="dash.page.q_punch">Q-Punch</span></button>
           <a data-i18n-attr="title:dash.page.learn_about_q_punch|aria-label:dash.page.learn_about_q_punch" class="qm-help-icon" href="{{ url_for('about') }}?from=dashboard#q-punch" title="Learn about Q-Punch" aria-label="Learn about Q-Punch">?</a>
@@ -1039,6 +1042,9 @@
           </div>
 
           <div class="pt-panel" id="pt-family-panel">
+            {# Family statuses (owner decision 3, 29 Dec 2026): open Village statuses of everyone the
+               kinship walk reaches; hidden when there are none. Filled by static/js/status.js. #}
+            <div class="st-fam" id="family-status-row" data-qm-keep-emoji hidden></div>
 
             <div id="family-activation-gate">
               <div class="qm-intro-card qm-help-trigger">
@@ -1988,6 +1994,7 @@
   <script src="{{ static_versioned('js/board_stats.js') }}"></script>
   <script src="{{ static_versioned('js/board_qpunch.js') }}"></script>
   <script src="{{ static_versioned('js/status_composer.js') }}"></script>
+  <script src="{{ static_versioned('js/status.js') }}"></script>
   <script src="{{ url_for('static', filename='js/board.js') }}"></script>
   <script src="{{ url_for('static', filename='js/social.js') }}"></script>
   <script src="{{ url_for('static', filename='js/family.js') }}"></script>

@@ -239,6 +239,10 @@ def test_round_ladder():
     teh = conn.execute("SELECT * FROM status_rounds WHERE status_id = ? AND level = 'tehsil'", (sids[0],)).fetchone()
     check("Top-5 opened at tehsil from the round time, score 0", teh and teh["state"] == "open" and teh["opens_at"] == sc._iso(ROUND1)
           and teh["closes_at"] == sc._iso(ROUND1 + dt.timedelta(days=1)) and teh["score"] is None)
+    raises("a status that climbed to the tehsil cannot be deleted",
+           lambda: sc.delete_own(conn, authors[0], sids[0], now=ROUND1 + dt.timedelta(hours=1)), "status.delete_closed")
+    raises("nor edited", lambda: sc.edit_status(conn, authors[0], sids[0], text="x", now=ROUND1 + dt.timedelta(hours=1)),
+           "status.edit_closed")
     check("frozen status has a one-year purge date", conn.execute("SELECT purge_after FROM status_posts WHERE id = ?",
                                                                   (sids[5],)).fetchone()[0] == sc._iso(ROUND1 + dt.timedelta(days=365)))
     again = sc.run_round(conn, ROUND1 + dt.timedelta(minutes=5))
@@ -413,9 +417,59 @@ def test_api():
     check("history 200", client.get("/api/status/history").status_code == 200)
     check("freeze 200", client.get("/api/status/freeze/village").status_code == 200)
 
+def test_edit_and_delete_windows():
+    print("Edit for 1 hour, delete only during the village 24 hours (owner 29 Dec 2026)")
+    a, voter, other = member(), member(), member()
+    sid = sc.post_status(conn, a, V1, "first words", now=T0)
+    sc.cast_vote(conn, voter, V1, sid, 1, now=T0 + dt.timedelta(minutes=10))
+    sc.edit_status(conn, a, sid, text="better words", now=T0 + dt.timedelta(minutes=59))
+    row = conn.execute("SELECT text, edited_at, edit_count FROM status_posts WHERE id = ?", (sid,)).fetchone()
+    check("author edits inside the hour", row["text"] == "better words" and row["edited_at"] and row["edit_count"] == 1)
+    check("the vote given before the edit stays", conn.execute(
+        "SELECT value FROM status_votes v JOIN status_rounds r ON r.id = v.round_id WHERE r.status_id = ? AND v.voter_id = ?",
+        (sid, voter)).fetchone()[0] == 1)
+    raises("someone else cannot edit", lambda: sc.edit_status(conn, other, sid, text="x", now=T0 + dt.timedelta(minutes=5)))
+    raises("edit after 1 hour refused", lambda: sc.edit_status(conn, a, sid, text="late", now=T0 + dt.timedelta(minutes=61)),
+           "status.edit_closed")
+    raises("edit cannot empty the status", lambda: sc.edit_status(conn, a, sid, text=" ", now=T0 + dt.timedelta(minutes=30)),
+           "status.empty")
+    st = sc.status_json(conn, a, conn.execute("SELECT * FROM status_posts WHERE id = ?", (sid,)).fetchone(),
+                        conn.execute("SELECT * FROM status_rounds WHERE status_id = ?", (sid,)).fetchone(), "author",
+                        T0 + dt.timedelta(hours=3))
+    check("after the hour: shown as edited, no Edit, Delete still offered", st["edited"] and not st["can_edit"] and st["can_delete"])
+    sc.delete_own(conn, a, sid, now=T0 + dt.timedelta(hours=23, minutes=50))
+    check("author deletes late in the 24 hours", conn.execute("SELECT COUNT(*) FROM status_posts WHERE id = ?", (sid,)).fetchone()[0] == 0)
+    b = member()
+    sid2 = sc.post_status(conn, b, V1, "kept", now=T0)
+    raises("no delete after the village 24 hours", lambda: sc.delete_own(conn, b, sid2, now=T0 + dt.timedelta(hours=24, minutes=1)),
+           "status.delete_closed")
+
+
+def test_outside_viewers_never_see_statuses():
+    print("Viewers of another place see its board and statistics, never its statuses (owner 29 Dec 2026)")
+    import types
+    stub = types.ModuleType("location_access_core")
+    stub.can_view_board = lambda *a, **k: True     # even a paid subscription to the place opens nothing here
+    sys.modules["location_access_core"] = stub
+    try:
+        a, outsider = member(V1), member(V3)
+        sid = sc.post_status(conn, a, V1, "Only for Chandanpur", now=T0 - dt.timedelta(days=3))
+        raises("outsider cannot open a live status", lambda: sc.open_status(conn, outsider, V3, sid, now=T0 - dt.timedelta(days=3, hours=-1)),
+               "status.not_allowed")
+        check("outsider cannot load its pictures", not sc.can_see(conn, outsider, V3, sid, now=T0 - dt.timedelta(days=3, hours=-1)))
+        raises("outsider cannot open the village Freeze archive",
+               lambda: sc.freeze_view(conn, outsider, V3, "village", V1["village"]["id"], now=T0), "status.not_allowed")
+        raises("outsider cannot open the tehsil Freeze archive",
+               lambda: sc.freeze_view(conn, outsider, V3, "tehsil", V1["tehsil"]["id"], now=T0), "status.not_allowed")
+        check("the level list shows only the viewer's own place",
+              all(x["id"] != sid for x in sc.list_for_level(conn, outsider, V3, "village", now=T0 - dt.timedelta(days=3, hours=-1))["statuses"]))
+    finally:
+        sys.modules.pop("location_access_core", None)
+
 
 for t in (test_amounts, test_post_rules, test_votes_and_hidden_score, test_remembrance, test_round_ladder,
-          test_village_cap, test_family, test_demo_and_privacy, test_api):
+          test_village_cap, test_family, test_demo_and_privacy, test_api, test_edit_and_delete_windows,
+          test_outside_viewers_never_see_statuses):
     t()
 
 conn.close()

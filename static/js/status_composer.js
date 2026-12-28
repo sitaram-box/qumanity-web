@@ -227,7 +227,8 @@
     var send = el("button", "qm-btn qm-btn-primary stc-send", T("status.composer.send", "Send"));
     send.type = "button";
     send.addEventListener("click", submit);
-    foot.appendChild(el("small", "stc-note", T("status.composer.one_a_day", "One status every 24 hours. You cannot edit it after sending.")));
+    var note = el("small", "stc-note");
+    foot.appendChild(note);
     foot.appendChild(send);
 
     body.appendChild(left); body.appendChild(right);
@@ -239,7 +240,7 @@
     document.body.appendChild(modal);
     refs = { canvas: canvas, ta: ta, count: count, tplSel: tplSel, tCard: tCard, tPhoto: tPhoto, sw: sw, fmt: fmt,
              strip: photoStrip, err: err, send: send, txtWrap: txtWrap, thWrap: thWrap, emWrap: emWrap, bgBox: bgBox,
-             tplWrap: tplWrap };
+             tplWrap: tplWrap, h: h, sub: sub, note: note };
   }
 
   function insertAtCursor(ta, s) {
@@ -418,7 +419,8 @@
     refs.tCard.classList.toggle("is-on", state.mode === "card");
     refs.tPhoto.classList.toggle("is-on", state.mode === "photos");
     var card = state.mode === "card";
-    [refs.txtWrap, refs.thWrap, refs.emWrap, refs.fmt, refs.tplWrap].forEach(function (x) { x.hidden = !card; });
+    // The words box stays in both tabs: on Photos it is the caption shown under the pictures.
+    [refs.thWrap, refs.emWrap, refs.fmt, refs.tplWrap].forEach(function (x) { x.hidden = !card; });
     refs.canvas.hidden = !card;
     Array.prototype.forEach.call(refs.sw.children, function (b) { b.classList.toggle("is-on", b.dataset.theme === state.theme); });
     Array.prototype.forEach.call(refs.fmt.children, function (b) {
@@ -443,7 +445,10 @@
     var text = (state.text || "").trim();
     var photoIds = state.photos.filter(function (p) { return p.id; }).map(function (p) { return p.id; });
     var useCard = state.mode === "card" && (text || state.sticker);
-    if (!useCard && !photoIds.length) { showErr(T("status.err.empty", "Write something or add a picture first.")); return; }
+    var keepPictures = editing && !useCard && !photoIds.length && (editing.media_count || 0) > 0;
+    if (!useCard && !photoIds.length && !keepPictures && !(editing && text)) {
+      showErr(T("status.err.empty", "Write something or add a picture first.")); return;
+    }
     state.sending = true; paint();
     var cardPromise = Promise.resolve(null);
     if (useCard) {
@@ -454,11 +459,17 @@
     }
     cardPromise.then(function (card) {
       var ids = card ? [card.id].concat(photoIds.filter(function (id) { return !state.bgPhoto || id !== state.bgPhoto.id; })) : photoIds;
-      return fetch("/api/status", {
-        method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ text: text, kind: state.kind, media_ids: ids.slice(0, MAX_IMAGES),
-                               theme: useCard ? { template: state.template, theme: state.theme, sticker: state.sticker,
-                                                  size: state.size, align: state.align, photo_bg: !!state.bgPhoto } : null })
+      var theme = useCard ? { template: state.template, theme: state.theme, sticker: state.sticker,
+                              size: state.size, align: state.align, photo_bg: !!state.bgPhoto } : null;
+      var body = { text: text, kind: state.kind, media_ids: ids.slice(0, MAX_IMAGES), theme: theme };
+      if (editing) {
+        // Edit: the kind never changes; pictures are replaced only when new ones were made or added.
+        delete body.kind;
+        if (keepPictures || (!useCard && !ids.length)) { delete body.media_ids; delete body.theme; }
+      }
+      return fetch(editing ? "/api/status/" + editing.id : "/api/status", {
+        method: editing ? "PATCH" : "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body)
       }).then(function (r) { return r.json().then(function (d) { if (!r.ok) throw new Error(errText(d)); return d; }); });
     }).then(function (d) {
       state.sending = false;
@@ -469,13 +480,37 @@
     });
   }
 
+  var editing = null;   // the status being edited (owner rule 29 Dec 2026: editable for 1 hour after posting)
+
   function show(opts) {
     if (!modal) build();
     onPosted = opts && opts.onPosted;
+    editing = (opts && opts.edit) || null;
     reset();
     refs.ta.value = "";
     refs.tplSel.value = "plain";
     refs.bgBox.checked = false;
+    if (editing) {
+      var th = editing.theme || null;
+      state.text = editing.text || "";
+      state.kind = editing.kind || "normal";
+      if (th) {
+        state.mode = "card";
+        ["template", "theme", "sticker", "size", "align"].forEach(function (k) { if (th[k]) state[k] = th[k]; });
+        if (refs.tplSel.querySelector('option[value="' + state.template + '"]')) refs.tplSel.value = state.template;
+      } else {
+        state.mode = "photos";
+      }
+      refs.ta.value = state.text;
+    }
+    refs.h.textContent = editing ? T("status.composer.edit_title", "Edit your status") : T("status.composer.title", "Post a status");
+    refs.sub.textContent = editing
+      ? T("status.composer.edit_sub", "You can edit for 1 hour after posting. Votes already given stay as they are.")
+      : T("status.composer.sub", "Open for 24 hours in your village and your family. Score shown after the 6:00 AM round.");
+    refs.note.textContent = editing
+      ? (editing.theme ? "" : T("status.composer.edit_photos_note", "Your pictures stay as they are unless you add new ones here."))
+      : T("status.composer.rules", "One status every 24 hours. You can edit it for 1 hour, and delete it during its 24 hours in your village.");
+    refs.send.textContent = editing ? T("status.composer.save", "Save changes") : T("status.composer.send", "Send");
     showErr("");
     modal.hidden = false;
     paint();
