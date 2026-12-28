@@ -33,7 +33,9 @@ LEVEL_LABEL = {"village": "Village", "tehsil": "Tehsil", "district": "District",
 WINDOW_DAYS = {"village": 7, "tehsil": 8, "district": 9, "state": 10, "zone": 11, "country": 12, "continent": 13, "earth": 14}
 THRESHOLD = {"village": 10, "tehsil": 100, "district": 1_000, "state": 10_000, "zone": 100_000,
              "country": 1_000_000, "continent": 10_000_000, "earth": 100_000_000}
-MIN_RESIDENTS = {"village": 100, "tehsil": 1_000, "district": 10_000, "state": 100_000, "zone": 100_000,
+# Village 120 (owner 28 Dec 2026): the council election opens at the same 120 members as the
+# "Road to the village council" bar (VILLAGE_GOAL in dashboard.js and board_stats.js).
+MIN_RESIDENTS = {"village": 120, "tehsil": 1_000, "district": 10_000, "state": 100_000, "zone": 100_000,
                  "country": 1_000_000, "continent": 1_000_000, "earth": 10_000_000}
 MAX_POST_CHARS = 100_000  # 2026-12-01: raised from 10,000 per Founder decision -- a hard ceiling stays (SQLite TEXT has no practical limit either way), but 100,000 is generous enough for a genuine long-form article
 MAX_COMMENT_CHARS = 500

@@ -69,6 +69,13 @@ check("age groups are Balak, Yuvak, Varishth, Vridh (Mentor is only a council ro
       'A3: "dash.age_short.varishth", A4: "dash.age_short.vridh"' in stats_js and "age_short.mentor" not in stats_js
       and '"Mentor"' not in stats_js)
 
+import board_core as _bc  # noqa: E402
+check("a village council election opens at 120 members, the same as the Road to the village council",
+      _bc.MIN_RESIDENTS["village"] == 120 and "var VILLAGE_GOAL = 120;" in stats_js
+      and "var VILLAGE_GOAL = 120;" in dash)
+qp = c.get("/api/qpunch/village").get_json() or {}
+check("Q-Punch reports 120 for the village", qp.get("election_min") == 120)
+
 print("3. Sheet colours follow the owner rule (white on ocean)")
 css = open(os.path.join(ROOT, "static/css/board_sheets.css"), encoding="utf-8").read()
 check("ocean token and white header text", "#0C2D52" in css and re.search(r"bsh-head[^{]*\{[^}]*color:\s*#fff", css, re.I) is not None)
