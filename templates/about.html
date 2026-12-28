@@ -25,6 +25,19 @@
       {{ brand_lockup(size="md", href=None) }}
     </a>
     <nav class="ab-icons" data-i18n-attr="aria-label:home.hm_nav.primary" aria-label="Primary">
+      {#- Home (owner 29 Dec 2026): the first icon, left of Language, goes back where the visitor came
+          from: the homepage (which holds Sign in) when signed out, the Dashboard when signed in. -#}
+      {% if session.get("user_id") %}
+      <a class="ab-icon ab-icon-home" href="{{ url_for('dashboard') }}" id="ab-home">
+        <span class="ab-icon-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg></span>
+        <span class="ab-icon-label" data-i18n="about.v3.nav_dashboard">Dashboard</span>
+      </a>
+      {% else %}
+      <a class="ab-icon ab-icon-home" href="{{ url_for('index') }}" id="ab-home">
+        <span class="ab-icon-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg></span>
+        <span class="ab-icon-label" data-i18n="about.page.home">Home</span>
+      </a>
+      {% endif %}
       <div class="ab-icon ab-icon-lang">
         {% with picker_btn_class="ab-icon-btn", picker_icon="अA" %}{% include "partials/_lang_picker.html" %}{% endwith %}
         <span class="ab-icon-label" data-i18n="common.language" aria-hidden="true">Language</span>
@@ -46,6 +59,13 @@
 
   {# ---- Opening: one sentence, three questions, two buttons ---- #}
   <section class="a3-hero" id="overview">
+    {#- Close (owner 29 Dec 2026): a round × in the About section's own top-right corner, like the
+        homepage Statistics view, back to the homepage (signed in: the Dashboard). -#}
+    {% if session.get("user_id") %}
+    <a class="a3-close" id="ab-close" href="{{ url_for('dashboard') }}" data-i18n-attr="aria-label:about.v3.close_dash|title:about.v3.close_dash" aria-label="Close and go back to your Dashboard" title="Close and go back to your Dashboard"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></a>
+    {% else %}
+    <a class="a3-close" id="ab-close" href="{{ url_for('index') }}" data-i18n-attr="aria-label:about.v3.close_home|title:about.v3.close_home" aria-label="Close and go back to the homepage" title="Close and go back to the homepage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></a>
+    {% endif %}
     <div class="a3-hero-in">
       <p class="a3-eyebrow" data-i18n="about.v3.hero_eyebrow">About Qumanity · Quantum + Humanity</p>
       <h1 class="a3-hero-title" data-i18n="about.v3.hero_title">One honest record for the whole of humanity.</h1>

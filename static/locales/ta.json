@@ -4461,5 +4461,8 @@
   "err.election.no_zodiac_sign_covers": "No zodiac sign covers {day}",
   "err.election.unknown_action": "Unknown action.",
   "err.election.village_id_required": "Village ID is required.",
-  "err.election.villages_elections_not_started": "This village's elections have not started, so there is nothing to resume."
+  "err.election.villages_elections_not_started": "This village's elections have not started, so there is nothing to resume.",
+  "about.v3.close_home": "மூடிவிட்டு முகப்புப் பக்கத்துக்குத் திரும்புங்கள்",
+  "about.v3.close_dash": "மூடிவிட்டு உங்கள் டாஷ்போர்டுக்குத் திரும்புங்கள்",
+  "about.v3.nav_dashboard": "டாஷ்போர்டு"
 }

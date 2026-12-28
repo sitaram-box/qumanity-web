@@ -4461,5 +4461,8 @@
   "err.election.no_zodiac_sign_covers": "No zodiac sign covers {day}",
   "err.election.unknown_action": "Unknown action.",
   "err.election.village_id_required": "Village ID is required.",
-  "err.election.villages_elections_not_started": "This village's elections have not started, so there is nothing to resume."
+  "err.election.villages_elections_not_started": "This village's elections have not started, so there is nothing to resume.",
+  "about.v3.close_home": "ବନ୍ଦ କରି ମୁଖ୍ୟ ପୃଷ୍ଠାକୁ ଫେରନ୍ତୁ",
+  "about.v3.close_dash": "ବନ୍ଦ କରି ଆପଣଙ୍କ ଡ୍ୟାସବୋର୍ଡକୁ ଫେରନ୍ତୁ",
+  "about.v3.nav_dashboard": "ଡ୍ୟାସବୋର୍ଡ"
 }

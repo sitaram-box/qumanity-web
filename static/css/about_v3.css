@@ -144,7 +144,7 @@ body.ab-pothi .ab-back-dashboard { background: var(--b-ink) !important; color: v
   html { scroll-padding-top: 116px; }
 }
 @media print {
-  .ab-head, .ab-toc, .ab-top-btn, .ab-back-dashboard { display: none !important; }
+  .ab-head, .ab-toc, .ab-top-btn, .ab-back-dashboard, .a3-close { display: none !important; }
   .ab-wrap { display: block; padding: 0; }
   .a3-more { display: block; }
 }
@@ -166,6 +166,16 @@ body.a3 code { font-family: var(--b-mono); font-size: 0.92em; background: #EEF2F
 .a3-hero::before { content: ""; position: absolute; left: 50%; top: 40%; width: 640px; height: 640px; transform: translate(-50%, -50%);
   background: url("../images/vedic/earth-subcontinent.svg") center / contain no-repeat; opacity: 0.35; pointer-events: none; }
 .a3-hero-in { position: relative; max-width: 880px; margin: 0 auto; }
+/* Close (29 Dec 2026): the homepage Statistics view's × -- a round ocean button with a white
+   cross -- in the About section's own top-right corner, in every language (as the icons above). */
+.a3-close {
+  position: absolute; top: 16px; right: 20px; z-index: 2; width: 44px; height: 44px; border-radius: 50%;
+  display: grid; place-items: center; background: #0C2D52; border: 1.5px solid #0C2D52; color: #FFFFFF !important;
+  text-decoration: none; box-shadow: 0 4px 14px rgba(12, 45, 82, 0.25); transition: background 0.15s;
+}
+.a3-close svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+.a3-close:hover { background: #133B66; border-color: #133B66; }
+.a3-close:focus-visible { outline: 2px solid #F2B705 !important; outline-offset: 3px; }
 .a3-eyebrow { display: inline-block; margin: 0 0 14px; padding: 5px 12px; border: 1px solid var(--o); color: var(--o); background: #fff;
   font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; border-radius: 2px; }
 html:not([lang="en"]) .a3-eyebrow { letter-spacing: 0.02em; text-transform: none; font-size: 13.5px; }
@@ -386,7 +396,8 @@ body.a3 .ab-toc a.is-active b { background: var(--o); color: #fff; border-radius
 /* ---- Phones ---- */
 @media (max-width: 600px) {
   body.a3 { font-size: 16px; }
-  .a3-hero { padding: 30px 16px 26px; }
+  .a3-hero { padding: 62px 16px 26px; } /* top room for the close (×) above the first line */
+  .a3-close { top: 10px; right: 10px; width: 40px; height: 40px; }
   .a3-hero::before { width: 420px; height: 420px; }
   .a3-three { grid-template-columns: 1fr; gap: 8px; }
   .a3-three li { flex-direction: row; align-items: baseline; gap: 10px; text-align: start; padding: 12px 14px; }
@@ -416,3 +427,11 @@ html[lang="ur"] body.a3 p, html[lang="ur"] body.a3 li, html[lang="ur"] body.a3 d
 html[lang="ur"] body.a3 td, html[lang="ur"] body.a3 summary, html[lang="ur"] .a3-short p:last-child { line-height: 2.15; }
 html[lang="ur"] .a3-hero-title, html[lang="ur"] .ab-ch > h2 { line-height: 1.6; }
 html[lang="ur"] .a3-three span, html[lang="ur"] .a3-facts dd, html[lang="ur"] .a3-steps span, html[lang="ur"] .a3-tattvas span { line-height: 1.9; }
+
+/* Five round icons with Home (29 Dec 2026): the narrowest phones (under 400 px) take them a
+   little smaller and closer, so the row never runs past the screen edge. */
+@media (max-width: 400px) {
+  .ab-icons { gap: 5px; }
+  .ab-icon-btn, .ab-icons .qm-lang-pop .ab-icon-btn { width: 34px; height: 34px; }
+  .ab-icon-btn svg { width: 17px; height: 17px; }
+}
