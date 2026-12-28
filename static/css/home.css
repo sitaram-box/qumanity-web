@@ -842,3 +842,38 @@ html body.hm .hm-foot > .qm-foot-mantra { flex: 0 0 100%; width: 100%; margin: 0
   html body.hm .hm-time .hm-dial { width: 44px; height: 44px; }
   html body.hm .hm-time .hm-time-digital { flex: 1; text-align: center; }
 }
+
+/* ---- 18. Clock below the time, in ocean blue (owner 28 Dec 2026, 18:28 IST) ----
+   Screens 760 px and wider: the top right corner holds the date and time with the chart icon
+   beside them, inside the top bar; the analogue clock sits just below them, under the top bar,
+   bigger so it reads easily. Phones and narrow tablets keep their single strip.
+   Everywhere: the clock's ticks, numbers, hands and hub, and the chart icon, are ocean blue. */
+@media (min-width: 760px) {
+  html body.hm { --hm-clock-w: 220px; }
+  html body.hm .hm-time {
+    height: auto; display: grid; grid-template-columns: auto auto; grid-template-rows: var(--hm-top-h) auto;
+    grid-template-areas: "time chart" "dial dial"; justify-content: end; align-items: center; column-gap: 14px; row-gap: 14px;
+    padding: 0; border-left: 0;
+  }
+  html body.hm .hm-time .hm-time-digital { grid-area: time; font-size: 18px; }
+  html body.hm .hm-time .hm-date { font-size: 13px; }
+  html body.hm .hm-time .hm-sky-icons { grid-area: chart; }
+  html body.hm .hm-time .hm-dial { grid-area: dial; justify-self: center; width: 128px; height: 128px; }
+  html body.hm .hm-time .hm-dial .hm-dial-num, html body.hm .hm-time .hm-dial .hm-tick-m { display: inline; }
+}
+@media (min-width: 760px) and (max-width: 1099px) {
+  html body.hm { --hm-clock-w: 200px; }
+  html body.hm .hm-time { padding-left: 0; }
+  html body.hm .hm-time .hm-dial { width: 108px; height: 108px; }
+  /* the thin strokes of the big clock, not the thick ones of the small strip clock */
+  html body.hm .hm-time .hm-dial .hm-hand-h { stroke-width: 4; }
+  html body.hm .hm-time .hm-dial .hm-hand-m { stroke-width: 2.6; }
+  html body.hm .hm-time .hm-dial .hm-hand-s { stroke-width: 0.9; }
+  html body.hm .hm-time .hm-dial .hm-dial-rim { stroke-width: 4; }
+  html body.hm .hm-time .hm-dial .hm-tick-h { stroke-width: 2.2; }
+}
+@media (min-width: 760px) and (max-height: 720px) { html body.hm .hm-time .hm-dial { width: 100px; height: 100px; } }
+html body.hm .hm-tick-h, html body.hm .hm-tick-m, html body.hm .hm-hand-h, html body.hm .hm-hand-m, html body.hm .hm-hand-s { stroke: #0C2D52; }
+html body.hm .hm-dial-num { fill: #0C2D52; }
+html body.hm .hm-dial-hub { fill: #0C2D52; }
+html body.hm .hm-sky-btn { color: #0C2D52; }
