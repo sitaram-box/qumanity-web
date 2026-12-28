@@ -1362,7 +1362,8 @@
   // per-tehsil village fetch stays lazy (fetched on expand/on root load),
   // everything else is fetched once and cached.
   var presentLocation = window.QM_PRESENT_LOCATION || {};
-  var pilotVillageId = window.QM_PILOT_VILLAGE_ID || "";
+  // The member's own village once its council elections run (or its demo runs); "" otherwise.
+  var electionVillageId = window.QM_ELECTION_VILLAGE_ID || "";
   var worldData = null, indiaStates = null, indiaDistricts = null;
   // The 9 Indian Sub-continent countries have a Public timeline (zones down to
   // villages); indiaStates/indiaDistricts hold all of them, zones tagged with
@@ -1659,7 +1660,7 @@
     if (tab === "public") {
       var isVillage = level === "village";
       var mc = document.getElementById("qm-village-members-card"); if (mc) mc.hidden = !isVillage;
-      document.getElementById("qm-elections-card").hidden = !(isVillage && id === pilotVillageId);
+      document.getElementById("qm-elections-card").hidden = !(isVillage && electionVillageId && id === electionVillageId);
       if (isVillage && document.getElementById("qm-village-member-list")) loadVillageMembers(id);
 
       var zoneCard = document.getElementById("qm-perception-zone-card");

@@ -161,18 +161,40 @@
     return [s.title, s.text];
   }
 
+  // Village elections (owner rule, 28 Dec 2026): every village starts by itself in the zodiac month
+  // it reaches {min} real members, then holds one every month. Only the Founder can pause one.
+  function villageState() { return (d && d.election_state) || null; }
+  function villageStateText(st) {
+    var v = { min: N(st.min), n: N(st.members) };
+    switch (st.state) {
+      case "running": return T("board.qp.state_running", "Council elections run here every zodiac month, by themselves.");
+      case "starting": return T("board.qp.state_starting", "This village has reached {min} real members. Its first council election begins on {date}.", { min: v.min, date: shortDate(st.first_nomination_start) });
+      case "paused": return T("board.qp.state_paused", "The Founder has paused this village's council elections.");
+      case "demo": return T("board.qp.state_demo", "This is a demo election: only demo accounts take part. Real elections start by themselves when {min} real members live here ({n} now).", v);
+    }
+    return T("board.qp.state_waiting", "Council elections start by themselves in the zodiac month this village reaches {min} real members ({n} now).", v);
+  }
+  function villageChip(st) {
+    if (st.state === "running") return [true, T("board.qp.open", "Open")];
+    if (st.state === "paused") return [false, T("board.qp.paused", "Paused")];
+    if (st.state === "demo") return [false, T("board.qp.demo", "Demo")];
+    return [false, T("board.qp.not_yet", "Not yet")];
+  }
+
   function drawCouncil() {
     var box = $("bqp-council-main");
     box.innerHTML = "";
     if (!d) return;
+    var vst = villageState();
+    var chip = vst ? villageChip(vst) : [d.election_open, d.election_open ? T("board.qp.open", "Open") : T("board.qp.not_yet", "Not yet")];
     var prog = card("bqp-progress", T("board.qp.elections_title", "Council election"),
-      el("span", "bst-chip" + (d.election_open ? " is-on" : ""), d.election_open ? T("board.qp.open", "Open") : T("board.qp.not_yet", "Not yet")));
+      el("span", "bst-chip" + (chip[0] ? " is-on" : ""), chip[1]));
     var line = el("p", "bst-road-line");
     line.appendChild(el("b", "", N(d.residents)));
     line.appendChild(document.createTextNode(" " + T("board.qp.of_residents", "of {min} residents", { min: N(d.election_min) })));
     prog.appendChild(line);
     prog.appendChild(progress(d.residents, d.election_min));
-    prog.appendChild(note(d.election_open
+    prog.appendChild(note(vst ? villageStateText(vst) : d.election_open
       ? T("board.qp.elections_open_note", "Enough people live here: the council is chosen by election.")
       : T("board.qp.elections_note", "The council election opens when {min} people live here.", { min: N(d.election_min) })));
     box.appendChild(prog);
@@ -290,6 +312,7 @@
     var sign = signName(e.sign);
     var head = card("bqp-elec-head", T("board.qp.elec_title", "{sign} election {year}", { sign: sign, year: String(N(e.year)).replace(/[,٬\s]/g, "") }),
       el("span", "bst-chip is-on", T("board.qp.week_n", "Week {n} of 4", { n: N(e.week) })));
+    if (e.demo) head.appendChild(note(villageStateText(e.state)));
     var steps = el("ol", "bqp-steps");
     e.weeks.forEach(function (w) {
       var ww = weekWords(w, sign);
@@ -502,7 +525,8 @@
       if (d.election) box.appendChild(villageElection(d.election, d.guide));
       else {
         var c = card("bqp-none", T("board.qp.no_election_title", "No election this month"));
-        c.appendChild(note(T("board.qp.no_election", "The monthly election starts when {min} people live in this village. {n} live here now.", { min: N(d.election_min), n: N(d.residents) })));
+        c.appendChild(note(villageState() ? villageStateText(villageState())
+          : T("board.qp.no_election", "The monthly election starts when {min} people live in this village. {n} live here now.", { min: N(d.election_min), n: N(d.residents) })));
         c.appendChild(progress(d.residents, d.election_min));
         box.appendChild(c);
       }

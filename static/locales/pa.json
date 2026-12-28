@@ -4448,5 +4448,18 @@
   "board.st.third_gender": "ਤੀਜਾ ਲਿੰਗ: {n}",
   "board.st.times": "×{n}",
   "board.st.women": "ਔਰਤਾਂ",
-  "board.st.women_men": "ਔਰਤਾਂ ਅਤੇ ਪੁਰਸ਼"
+  "board.st.women_men": "ਔਰਤਾਂ ਅਤੇ ਪੁਰਸ਼",
+  "board.qp.demo": "ਡੈਮੋ",
+  "board.qp.paused": "ਰੁਕਿਆ ਹੋਇਆ",
+  "board.qp.state_demo": "ਇਹ ਡੈਮੋ ਚੋਣ ਹੈ: ਇਸ ਵਿੱਚ ਸਿਰਫ਼ ਡੈਮੋ ਖਾਤੇ ਹਿੱਸਾ ਲੈਂਦੇ ਹਨ। ਜਦੋਂ ਇੱਥੇ {min} ਅਸਲੀ ਮੈਂਬਰ ਰਹਿਣ ਲੱਗਣਗੇ, ਅਸਲੀ ਚੋਣ ਆਪਣੇ-ਆਪ ਸ਼ੁਰੂ ਹੋ ਜਾਵੇਗੀ (ਹੁਣ {n})।",
+  "board.qp.state_paused": "ਸੰਸਥਾਪਕ ਨੇ ਇਸ ਪਿੰਡ ਦੀਆਂ ਪਰਿਸ਼ਦ ਚੋਣਾਂ ਹਾਲੇ ਰੋਕ ਰੱਖੀਆਂ ਹਨ।",
+  "board.qp.state_running": "ਇੱਥੇ ਹਰ ਰਾਸ਼ੀ-ਮਹੀਨੇ ਪਰਿਸ਼ਦ ਦੀ ਚੋਣ ਆਪਣੇ-ਆਪ ਹੁੰਦੀ ਹੈ।",
+  "board.qp.state_starting": "ਇਸ ਪਿੰਡ ਵਿੱਚ {min} ਅਸਲੀ ਮੈਂਬਰ ਹੋ ਗਏ ਹਨ। ਪਹਿਲੀ ਪਰਿਸ਼ਦ ਚੋਣ {date} ਤੋਂ ਸ਼ੁਰੂ ਹੋਵੇਗੀ।",
+  "board.qp.state_waiting": "ਜਿਸ ਰਾਸ਼ੀ-ਮਹੀਨੇ ਇਸ ਪਿੰਡ ਵਿੱਚ {min} ਅਸਲੀ ਮੈਂਬਰ ਹੋ ਜਾਣਗੇ, ਉਸੇ ਮਹੀਨੇ ਤੋਂ ਪਰਿਸ਼ਦ ਦੀ ਚੋਣ ਆਪਣੇ-ਆਪ ਸ਼ੁਰੂ ਹੋਵੇਗੀ (ਹੁਣ {n})।",
+  "err.election.council_elections_held_village": "ਪਰਿਸ਼ਦ ਦੀ ਚੋਣ ਉਸ ਪਿੰਡ ਵਿੱਚ ਹੁੰਦੀ ਹੈ ਜਿੱਥੇ ਤੁਸੀਂ ਰਹਿੰਦੇ ਹੋ, ਅਤੇ ਤੁਹਾਡੇ ਖਾਤੇ ਵਿੱਚ ਕੋਈ ਪਿੰਡ ਨਹੀਂ ਹੈ।",
+  "err.election.demo_elections_run_only": "Demo elections run only in a demo village that has not started real elections.",
+  "err.election.no_zodiac_sign_covers": "No zodiac sign covers {day}",
+  "err.election.unknown_action": "Unknown action.",
+  "err.election.village_id_required": "Village ID is required.",
+  "err.election.villages_elections_not_started": "This village's elections have not started, so there is nothing to resume."
 }

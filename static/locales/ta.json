@@ -4448,5 +4448,18 @@
   "board.st.third_gender": "மூன்றாம் பாலினம்: {n}",
   "board.st.times": "×{n}",
   "board.st.women": "பெண்கள்",
-  "board.st.women_men": "பெண்களும் ஆண்களும்"
+  "board.st.women_men": "பெண்களும் ஆண்களும்",
+  "board.qp.demo": "டெமோ",
+  "board.qp.paused": "நிறுத்தப்பட்டது",
+  "board.qp.state_demo": "இது ஒரு டெமோ தேர்தல்: டெமோ கணக்குகள் மட்டுமே இதில் பங்கேற்கும். இங்கு {min} உண்மையான உறுப்பினர்கள் வசிக்கும்போது உண்மையான தேர்தல் தானாகவே தொடங்கும் (இப்போது {n}).",
+  "board.qp.state_paused": "நிறுவனர் இந்த ஊரின் மன்றத் தேர்தல்களை இப்போது நிறுத்தி வைத்துள்ளார்.",
+  "board.qp.state_running": "இங்கு ஒவ்வொரு ராசி மாதமும் மன்றத் தேர்தல் தானாகவே நடக்கிறது.",
+  "board.qp.state_starting": "இந்த ஊரில் {min} உண்மையான உறுப்பினர்கள் சேர்ந்துவிட்டனர். முதல் மன்றத் தேர்தல் {date} அன்று தொடங்கும்.",
+  "board.qp.state_waiting": "இந்த ஊரில் {min} உண்மையான உறுப்பினர்கள் ஆகும் ராசி மாதத்திலேயே மன்றத் தேர்தல் தானாகவே தொடங்கும் (இப்போது {n}).",
+  "err.election.council_elections_held_village": "மன்றத் தேர்தல் நீங்கள் வசிக்கும் ஊரில் நடக்கும்; உங்கள் கணக்கில் எந்த ஊரும் இல்லை.",
+  "err.election.demo_elections_run_only": "Demo elections run only in a demo village that has not started real elections.",
+  "err.election.no_zodiac_sign_covers": "No zodiac sign covers {day}",
+  "err.election.unknown_action": "Unknown action.",
+  "err.election.village_id_required": "Village ID is required.",
+  "err.election.villages_elections_not_started": "This village's elections have not started, so there is nothing to resume."
 }

@@ -4448,5 +4448,18 @@
   "board.st.third_gender": "তৃতীয় লিংগ: {n}",
   "board.st.times": "×{n}",
   "board.st.women": "মহিলা",
-  "board.st.women_men": "মহিলা আৰু পুৰুষ"
+  "board.st.women_men": "মহিলা আৰু পুৰুষ",
+  "board.qp.demo": "ডেমো",
+  "board.qp.paused": "ৰখোৱা হৈছে",
+  "board.qp.state_demo": "এইটো এটা ডেমো নিৰ্বাচন: ইয়াত কেৱল ডেমো একাউণ্টেহে অংশ লয়। ইয়াত {min} জন প্ৰকৃত সদস্য থাকিলে প্ৰকৃত নিৰ্বাচন নিজে নিজে আৰম্ভ হ'ব (এতিয়া {n})।",
+  "board.qp.state_paused": "প্ৰতিষ্ঠাপকে এই গাঁৱৰ পৰিষদ নিৰ্বাচন এতিয়া ৰখাই ৰাখিছে।",
+  "board.qp.state_running": "ইয়াত প্ৰতি ৰাশি-মাহত পৰিষদৰ নিৰ্বাচন নিজে নিজে হয়।",
+  "board.qp.state_starting": "এই গাঁৱত {min} জন প্ৰকৃত সদস্য হ'ল। প্ৰথম পৰিষদ নিৰ্বাচন {date}ৰ পৰা আৰম্ভ হ'ব।",
+  "board.qp.state_waiting": "যি ৰাশি-মাহত এই গাঁৱত {min} জন প্ৰকৃত সদস্য হ'ব, সেই মাহৰ পৰাই পৰিষদৰ নিৰ্বাচন নিজে নিজে আৰম্ভ হ'ব (এতিয়া {n})।",
+  "err.election.council_elections_held_village": "পৰিষদৰ নিৰ্বাচন আপুনি থকা গাঁৱত হয়, আৰু আপোনাৰ একাউণ্টত কোনো গাঁও নাই।",
+  "err.election.demo_elections_run_only": "Demo elections run only in a demo village that has not started real elections.",
+  "err.election.no_zodiac_sign_covers": "No zodiac sign covers {day}",
+  "err.election.unknown_action": "Unknown action.",
+  "err.election.village_id_required": "Village ID is required.",
+  "err.election.villages_elections_not_started": "This village's elections have not started, so there is nothing to resume."
 }

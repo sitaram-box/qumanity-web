@@ -4448,5 +4448,18 @@
   "board.st.third_gender": "तृतीयपंथी: {n}",
   "board.st.times": "×{n}",
   "board.st.women": "स्त्रिया",
-  "board.st.women_men": "स्त्रिया आणि पुरुष"
+  "board.st.women_men": "स्त्रिया आणि पुरुष",
+  "board.qp.demo": "डेमो",
+  "board.qp.paused": "थांबवलेले",
+  "board.qp.state_demo": "ही डेमो निवडणूक आहे: यात फक्त डेमो खाती भाग घेतात. इथे {min} खरे सदस्य राहू लागले की खरी निवडणूक आपोआप सुरू होईल (आता {n}).",
+  "board.qp.state_paused": "संस्थापकांनी या गावाच्या परिषद निवडणुका सध्या थांबवल्या आहेत.",
+  "board.qp.state_running": "इथे परिषदेची निवडणूक दर राशी-महिन्यात आपोआप होते.",
+  "board.qp.state_starting": "या गावात {min} खरे सदस्य झाले आहेत. पहिली परिषद निवडणूक {date} पासून सुरू होईल.",
+  "board.qp.state_waiting": "ज्या राशी-महिन्यात या गावात {min} खरे सदस्य होतील, त्याच महिन्यापासून परिषदेची निवडणूक आपोआप सुरू होईल (आता {n}).",
+  "err.election.council_elections_held_village": "परिषदेची निवडणूक तुम्ही राहता त्या गावात होते, आणि तुमच्या खात्यात कोणतेही गाव नाही.",
+  "err.election.demo_elections_run_only": "Demo elections run only in a demo village that has not started real elections.",
+  "err.election.no_zodiac_sign_covers": "No zodiac sign covers {day}",
+  "err.election.unknown_action": "Unknown action.",
+  "err.election.village_id_required": "Village ID is required.",
+  "err.election.villages_elections_not_started": "This village's elections have not started, so there is nothing to resume."
 }

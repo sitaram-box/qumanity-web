@@ -4448,5 +4448,18 @@
   "board.st.third_gender": "മൂന്നാം ലിംഗം: {n}",
   "board.st.times": "×{n}",
   "board.st.women": "സ്ത്രീകൾ",
-  "board.st.women_men": "സ്ത്രീകളും പുരുഷന്മാരും"
+  "board.st.women_men": "സ്ത്രീകളും പുരുഷന്മാരും",
+  "board.qp.demo": "ഡെമോ",
+  "board.qp.paused": "നിർത്തിവെച്ചു",
+  "board.qp.state_demo": "ഇതൊരു ഡെമോ തിരഞ്ഞെടുപ്പാണ്: ഡെമോ അക്കൗണ്ടുകൾ മാത്രമേ ഇതിൽ പങ്കെടുക്കൂ. ഇവിടെ {min} യഥാർഥ അംഗങ്ങൾ താമസമാകുമ്പോൾ യഥാർഥ തിരഞ്ഞെടുപ്പ് തനിയെ തുടങ്ങും (ഇപ്പോൾ {n}).",
+  "board.qp.state_paused": "സ്ഥാപകൻ ഈ ഗ്രാമത്തിലെ സമിതി തിരഞ്ഞെടുപ്പുകൾ ഇപ്പോൾ നിർത്തിവെച്ചിരിക്കുന്നു.",
+  "board.qp.state_running": "ഇവിടെ ഓരോ രാശി-മാസത്തിലും സമിതി തിരഞ്ഞെടുപ്പ് തനിയെ നടക്കുന്നു.",
+  "board.qp.state_starting": "ഈ ഗ്രാമത്തിൽ {min} യഥാർഥ അംഗങ്ങളായി. ആദ്യ സമിതി തിരഞ്ഞെടുപ്പ് {date} മുതൽ തുടങ്ങും.",
+  "board.qp.state_waiting": "ഈ ഗ്രാമത്തിൽ {min} യഥാർഥ അംഗങ്ങളാകുന്ന രാശി-മാസം മുതൽ സമിതി തിരഞ്ഞെടുപ്പ് തനിയെ തുടങ്ങും (ഇപ്പോൾ {n}).",
+  "err.election.council_elections_held_village": "സമിതി തിരഞ്ഞെടുപ്പ് നിങ്ങൾ താമസിക്കുന്ന ഗ്രാമത്തിലാണ്; നിങ്ങളുടെ അക്കൗണ്ടിൽ ഒരു ഗ്രാമവുമില്ല.",
+  "err.election.demo_elections_run_only": "Demo elections run only in a demo village that has not started real elections.",
+  "err.election.no_zodiac_sign_covers": "No zodiac sign covers {day}",
+  "err.election.unknown_action": "Unknown action.",
+  "err.election.village_id_required": "Village ID is required.",
+  "err.election.villages_elections_not_started": "This village's elections have not started, so there is nothing to resume."
 }

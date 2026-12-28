@@ -548,6 +548,7 @@ _AUDITED_ENDPOINTS = {
     "api_admin_q_card_mark_delivered": ("q_card", "mark_delivered"),
     "api_admin_q_card_revoke": ("q_card", "revoke"),
     "api_admin_q_card_replace": ("q_card", "replace"),
+    "api_admin_village_election_override": ("village_election", lambda b: "election_" + str(b.get("action") or "")),
 }
 
 
@@ -2445,11 +2446,15 @@ def api_qpunch(level):
     mine = conn.execute("SELECT 1 FROM volunteers WHERE user_id = ? AND level = ? AND group_id = ? AND kind = 'volunteer'", (user["id"], level, g["id"])).fetchone()
     # The monthly 4-week election (piloted in one village): timeline, candidates, winners, and what
     # THIS member should do this month.
-    election = guide = None
-    if level == "village" and g["id"] == election_core.PILOT_VILLAGE_ID:
-        election = election_core.election_summary(conn, g["id"])
-        cycle = election_core.current_cycle_for_village(conn, g["id"])
-        guide = election_core.member_guide(conn, user, cycle)
+    # Every village (owner rule, 28 Dec 2026): it starts by itself in the zodiac month it reaches
+    # 120 real members; the demo village shows its demo election until then.
+    election = guide = election_state = None
+    if level == "village":
+        election_state = election_core.village_election_state(conn, g["id"])
+        if election_state["mode"]:
+            election = election_core.election_summary(conn, g["id"])
+            cycle = election_core.current_cycle_for_village(conn, g["id"])
+            guide = election_core.member_guide(conn, user, cycle)
 
     # Q-Punch council address (2026-10-18): only shown once a row exists -- a level that hasn't
     # crossed its member-count threshold yet has no row, and the residents/election_min progress
@@ -2478,7 +2483,9 @@ def api_qpunch(level):
     lead_kind = "sun-sign" if village else "element"
     return jsonify({
         "level": level, "label": board_core.LEVEL_LABEL[level], "group": g["name"], "group_id": g["id"], "residents": residents,
-        "election_min": board_core.MIN_RESIDENTS[level], "election_open": residents >= board_core.MIN_RESIDENTS[level],
+        "election_min": board_core.MIN_RESIDENTS[level],
+        "election_open": (election_state["state"] == "running") if election_state else residents >= board_core.MIN_RESIDENTS[level],
+        "election_state": election_state,
         "cycle": {"sign": today["sign"], "element": today["element"], "lead": lead, "kind": lead_kind},
         "volunteers": vols, "agents": agents, "can_volunteer": village and not mine, "is_volunteer": bool(mine),
         "is_admin": _is_admin(),
@@ -3764,8 +3771,9 @@ def api_notifications_summary():
     user = _current_user_row(conn)
     try:
         loc = json.loads(user["present_location_json"])
-        if (loc.get("village") or {}).get("id") == election_core.PILOT_VILLAGE_ID:
-            cycle = election_core.current_cycle_for_village(conn, election_core.PILOT_VILLAGE_ID)
+        my_village = (loc.get("village") or {}).get("id")
+        if my_village and election_core.village_election_state(conn, my_village)["mode"]:
+            cycle = election_core.current_cycle_for_village(conn, my_village)
             guide = election_core.member_guide(conn, user, cycle)
             if guide["action"]:
                 result["election"] = {"sign": cycle["zodiac_sign"], "week": guide["week"], "action": guide["action"], "text": guide["text"]}
@@ -5127,6 +5135,10 @@ def dashboard_for_account(account_id):
         me = _current_user_row(conn)
         minor = minor_core.is_minor(me)
         has_wards = bool(minor_core.links_for_guardian(conn, me["id"]))
+        # The village election card shows for the member's own village once its elections run
+        # (or its demo runs) -- every village, owner rule 28 Dec 2026.
+        election_village_id = qplay_location_id if election_core.village_election_state(
+            conn, qplay_location_id)["mode"] else ""
     finally:
         conn.close()
     return render_template(
@@ -5135,6 +5147,7 @@ def dashboard_for_account(account_id):
         is_staff=_has_staff_role(),
         qplay_level="village", qplay_location_id=qplay_location_id,
         is_minor=minor, show_guardians_link=minor or has_wards,
+        election_village_id=election_village_id,
     )
 
 
@@ -8661,6 +8674,12 @@ def api_auth_register():
 
     elemental_core.update_location_stats(conn, birth_location, tropical["element"])
 
+    # A village starts its council elections by itself the day it reaches 120 real members.
+    try:
+        election_core.note_village_members(conn, (present_location.get("village") or {}).get("id"))
+    except Exception as e:
+        print(f"[election_core] village election check failed after registration: {e}")
+
     folders = {"born_here": None, "living_here": None}
     try:
         # A Global Account's present_location has no on-disk folder of its own to resolve to
@@ -10410,7 +10429,22 @@ def api_admin_ledger_check():
         conn.close()
     return jsonify({**result, "recent": recent})
 
-# ---- Village elections API (piloted on election_core.PILOT_VILLAGE_ID) ----
+# ---- Village elections API: the member's own village (every village, owner rule 28 Dec 2026) ----
+
+def _my_election_village(conn, user):
+    """(village_id, state) for the signed-in member's own present village. state["mode"] is None
+    when no election runs there this month."""
+    village_id = election_core._present_village_id(user)
+    return village_id, election_core.village_election_state(conn, village_id)
+
+
+def _no_election_status(state):
+    reason = election_core._state_reason(state)
+    return {"cycle": None, "election_state": state,
+            "eligibility": {"can_nominate": False, "nominate_reason": reason, "already_nominated": False,
+                            "can_vote": False, "vote_reason": reason, "voted_genders": []},
+            "guide": None, "weeks": [], "week": None}
+
 
 @app.route("/api/election/status")
 @login_required
@@ -10434,7 +10468,11 @@ def api_election_status():
 
     conn = get_db()
     user = _current_user_row(conn)
-    cycle = election_core.current_cycle_for_village(conn, election_core.PILOT_VILLAGE_ID)
+    village_id, state = _my_election_village(conn, user)
+    if not state["mode"]:
+        conn.close()
+        return jsonify(_no_election_status(state))
+    cycle = election_core.current_cycle_for_village(conn, village_id)
 
     nomination_ok, nomination_reason = election_core.nomination_eligible(conn, user, cycle)
     voting_ok, voting_reason = election_core.voting_eligible(conn, user, cycle)
@@ -10465,7 +10503,7 @@ def api_election_status():
             "vote_reason": "" if voting_ok else voting_reason,
             "voted_genders": voted_genders,
         },
-        "guide": guide, "weeks": weeks, "week": guide["week"],
+        "guide": guide, "weeks": weeks, "week": guide["week"], "election_state": state,
     })
 
 
@@ -10498,7 +10536,11 @@ def api_election_candidates():
 
     conn = get_db()
     user = _current_user_row(conn)
-    cycle = election_core.current_cycle_for_village(conn, election_core.PILOT_VILLAGE_ID)
+    village_id, state = _my_election_village(conn, user)
+    if not state["mode"]:
+        conn.close()
+        return jsonify({"restricted": True, "no_election": True, "election_state": state, "male": [], "female": []})
+    cycle = election_core.current_cycle_for_village(conn, village_id)
     zodiac = conn.execute("SELECT sun_sign FROM user_zodiac WHERE user_id = ?", (user["id"],)).fetchone()
     my_sign = zodiac["sun_sign"] if zodiac else None
     if my_sign != cycle["zodiac_sign"]:
@@ -10581,7 +10623,10 @@ def api_election_vote():
 def api_election_summary():
     conn = get_db()
     try:
-        return jsonify(election_core.election_summary(conn, election_core.PILOT_VILLAGE_ID))
+        village_id, state = _my_election_village(conn, _current_user_row(conn))
+        if not state["mode"]:
+            return jsonify({"village_id": village_id, "state": state, "cycle_id": None})
+        return jsonify(election_core.election_summary(conn, village_id))
     finally:
         conn.close()
 
@@ -10595,7 +10640,8 @@ def api_admin_election_auto_nominate():
         return jsonify({"error": "Admin only"}), 403
     conn = get_db()
     try:
-        return jsonify({"picked": election_core.auto_nominate(conn, election_core.PILOT_VILLAGE_ID)})
+        village_id = (request.get_json(silent=True) or {}).get("village_id") or election_core.PILOT_VILLAGE_ID
+        return jsonify({"picked": election_core.auto_nominate(conn, village_id)})
     except ValueError as e:
         return jsonify({"error": str(e)}), 400
     finally:
@@ -10613,7 +10659,8 @@ def api_admin_election_auto_vote():
     conn = get_db()
     try:
         turnout = float((request.get_json(silent=True) or {}).get("turnout", 1.0))
-        return jsonify({"cast": election_core.auto_vote(conn, election_core.PILOT_VILLAGE_ID, turnout=turnout)})
+        village_id = (request.get_json(silent=True) or {}).get("village_id") or election_core.PILOT_VILLAGE_ID
+        return jsonify({"cast": election_core.auto_vote(conn, village_id, turnout=turnout)})
     except ValueError as e:
         return jsonify({"error": str(e)}), 400
     finally:
@@ -10642,10 +10689,53 @@ def api_admin_election_test_tick():
 
 @app.route("/api/election/council")
 def api_election_council():
+    """Public, like the winners archive. ?village_id= picks the village; without it, a signed-in
+    member gets their own village and a visitor the demo village."""
     conn = get_db()
-    roster = election_core.council_roster(conn, election_core.PILOT_VILLAGE_ID)
+    village_id = request.args.get("village_id")
+    if not village_id and session.get("user_id"):
+        user = _current_user_row(conn)
+        village_id = election_core._present_village_id(user) if user else None
+    village_id = village_id or election_core.PILOT_VILLAGE_ID
+    roster = election_core.council_roster(conn, village_id)
     conn.close()
-    return jsonify({"village_id": election_core.PILOT_VILLAGE_ID, "council": roster})
+    return jsonify({"village_id": village_id, "council": roster})
+
+
+@app.route("/api/admin/village-elections")
+@login_required
+def api_admin_village_elections():
+    """Founder/Admin: every village whose elections have started (or are paused), plus the demo
+    village. ?village_id= gives one village with its change log."""
+    if not _is_admin():
+        return jsonify({"error": "Admin only"}), 403
+    conn = get_db()
+    try:
+        village_id = request.args.get("village_id")
+        if village_id:
+            return jsonify({**election_core.village_election_state(conn, village_id),
+                            "log": election_core.village_election_log(conn, village_id)})
+        return jsonify({"min": election_core.VILLAGE_ELECTION_MIN, "villages": election_core.village_election_list(conn)})
+    finally:
+        conn.close()
+
+
+@app.route("/api/admin/village-elections/<village_id>", methods=["POST"])
+@login_required
+def api_admin_village_election_override(village_id):
+    """Founder/Admin only -- never a Mentor or anyone else (owner rule, 28 Dec 2026).
+    Body: {"action": "start" | "pause" | "resume", "note": "..."}."""
+    if not _is_admin():
+        return jsonify({"error": "Admin only"}), 403
+    data = request.get_json(silent=True) or {}
+    conn = get_db()
+    try:
+        return jsonify(election_core.set_village_election_override(
+            conn, village_id, (data.get("action") or "").strip().lower(), session["user_id"], data.get("note") or ""))
+    except ValueError as e:
+        return jsonify({"error": str(e)}), 400
+    finally:
+        conn.close()
 
 
 @app.route("/api/village/<village_id>/winners-archive")

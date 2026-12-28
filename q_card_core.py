@@ -11,8 +11,8 @@ which derives WHY a user may get a free card (never an admin-supplied string) fr
 sources: _is_admin_user() (this module's own Flask-independent mirror of app.py's _is_admin(), see
 its own docstring for why it isn't a shared import), family_core.recursive_member_node_ids() (the
 Family Tree cascade -- reused, not reimplemented, see that function's own docstring), and
-announcements_core.is_council_member() against election_core.PILOT_VILLAGE_ID (the one existing
-village-council-membership check, already used by the Announcements feature). The batch
+a sitting village council head of any village (_council_eligible(), every village holds elections
+since 28 Dec 2026). The batch
 PDF/QR-rendering flow remains Stage 4's.
 """
 from __future__ import annotations
@@ -211,10 +211,14 @@ def family_eligible_user_ids(conn) -> set[int]:
 
 
 def _council_eligible(conn, user_id) -> bool:
-    """Reuses announcements_core.is_council_member() -- the one existing village-council-
-    membership check in this codebase (already powering the Announcements feature) -- scoped to
-    election_core.PILOT_VILLAGE_ID, the one village this whole platform currently pilots on."""
-    return announcements_core.is_council_member(conn, user_id, election_core.PILOT_VILLAGE_ID, "village")
+    """A sitting village council head of ANY village (every village holds elections since the
+    owner's rule of 28 Dec 2026), checked with the same leadership window as
+    announcements_core.is_council_member()."""
+    today = dt.date.today().isoformat()
+    return conn.execute(
+        """SELECT 1 FROM village_council WHERE leadership_start <= ? AND leadership_end >= ?
+           AND (male_head_user_id = ? OR female_head_user_id = ?) LIMIT 1""",
+        (today, today, str(user_id), str(user_id))).fetchone() is not None
 
 
 def free_eligibility(conn, user_id) -> str | None:

@@ -4448,5 +4448,18 @@
   "board.st.third_gender": "మూడో లింగం: {n}",
   "board.st.times": "×{n}",
   "board.st.women": "స్త్రీలు",
-  "board.st.women_men": "స్త్రీలు, పురుషులు"
+  "board.st.women_men": "స్త్రీలు, పురుషులు",
+  "board.qp.demo": "డెమో",
+  "board.qp.paused": "ఆపబడింది",
+  "board.qp.state_demo": "ఇది డెమో ఎన్నిక: ఇందులో డెమో ఖాతాలు మాత్రమే పాల్గొంటాయి. ఇక్కడ {min} మంది నిజమైన సభ్యులు నివసించినప్పుడు నిజమైన ఎన్నిక దానంతట అదే మొదలవుతుంది (ఇప్పుడు {n}).",
+  "board.qp.state_paused": "వ్యవస్థాపకులు ఈ గ్రామ మండలి ఎన్నికలను ప్రస్తుతం ఆపారు.",
+  "board.qp.state_running": "ఇక్కడ ప్రతి రాశి-నెలలో మండలి ఎన్నిక దానంతట అదే జరుగుతుంది.",
+  "board.qp.state_starting": "ఈ గ్రామంలో {min} మంది నిజమైన సభ్యులు అయ్యారు. మొదటి మండలి ఎన్నిక {date} నుండి మొదలవుతుంది.",
+  "board.qp.state_waiting": "ఈ గ్రామంలో {min} మంది నిజమైన సభ్యులు అయిన రాశి-నెల నుండే మండలి ఎన్నిక దానంతట అదే మొదలవుతుంది (ఇప్పుడు {n}).",
+  "err.election.council_elections_held_village": "మండలి ఎన్నిక మీరు నివసించే గ్రామంలో జరుగుతుంది, మీ ఖాతాలో ఏ గ్రామమూ లేదు.",
+  "err.election.demo_elections_run_only": "Demo elections run only in a demo village that has not started real elections.",
+  "err.election.no_zodiac_sign_covers": "No zodiac sign covers {day}",
+  "err.election.unknown_action": "Unknown action.",
+  "err.election.village_id_required": "Village ID is required.",
+  "err.election.villages_elections_not_started": "This village's elections have not started, so there is nothing to resume."
 }

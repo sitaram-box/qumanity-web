@@ -982,7 +982,7 @@
 
     <script>
       var QM_PRESENT_LOCATION = {{ profile.present_location_struct | tojson }};
-      var QM_PILOT_VILLAGE_ID = "CS.DL.3.4.1A";
+      var QM_ELECTION_VILLAGE_ID = {{ (election_village_id or "") | tojson }};
     </script>
 
     <section class="qm-dash-panel" id="qm-dash-personal" hidden>

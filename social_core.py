@@ -165,6 +165,7 @@ def regenerate_account_id(conn, user_id, present_location: dict) -> str:
     conn.execute("UPDATE users SET account_id = ?, present_location_json = ? WHERE id = ?",
                  (new_account_id, json.dumps(present_location), user_id))
     conn.commit()
+    _note_village_members((present_location.get("village") or {}).get("id"), conn)
 
     # Qmail (2026-10-18): the one choke point both account_id-change paths funnel through, so
     # Qmail addressing can never develop the same two-path divergence bug that was just fixed for
@@ -992,6 +993,18 @@ def request_rejoin(conn, user_id, chat_id):
     conn.commit()
 
 
+def _note_village_members(village_id, conn=None):
+    """A member moving into a village can be the one that brings it to 120 real members, which
+    starts its council elections (owner rule, 28 Dec 2026). Never fails the move itself."""
+    if not village_id or conn is None:
+        return
+    try:
+        import election_core
+        election_core.note_village_members(conn, village_id)
+    except Exception as e:  # noqa: BLE001 -- a failed check is retried on the next read
+        print(f"[election_core] village election check failed after a move: {e}")
+
+
 # ---- Switching between a user's Account IDs (only one is ever "current"/active) ----
 
 def switch_account(conn, user_id, account_row_id):
@@ -1006,6 +1019,8 @@ def switch_account(conn, user_id, account_row_id):
     conn.execute("UPDATE account_ids SET is_current=1 WHERE id=?", (account_row_id,))
     conn.execute("UPDATE users SET account_id=?, present_location_json=? WHERE id=?", (row["account_id"], row["present_location_json"], user_id))
     conn.commit()
+    import json
+    _note_village_members((json.loads(row["present_location_json"] or "{}").get("village") or {}).get("id"), conn)
 
 
 ACCOUNT_REQUEST_SCHEMA = """

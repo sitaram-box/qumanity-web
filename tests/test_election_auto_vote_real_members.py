@@ -165,12 +165,33 @@ check("a simulated vote did NOT unlock any demo voter's Qoins",
 
 print("\n=== 5. A real member voting by their own hand still unlocks Qoins ===")
 voter = conn.execute("SELECT * FROM users WHERE id = ?", (real_ids[1],)).fetchone()
+# Rohini Sector 24 is the demo village (owner rule, 28 Dec 2026): until it has 120 real members,
+# a real member takes no part in its demo election.
+try:
+    election_core.cast_vote(conn, voter, real_candidate, "male", VOTE_DAY)
+    refused = False
+except ValueError as e:
+    refused = "demo election" in str(e)
+check("a real member cannot vote in the demo village's demo election", refused)
+# Once the Founder starts its real elections, the same member votes by their own hand.
+election_core.set_village_election_override(conn, PILOT_VILLAGE, "start", by_user_id=real_ids[0], today=VOTE_DAY)
 election_core.cast_vote(conn, voter, real_candidate, "male", VOTE_DAY)
 check("the manual vote was recorded",
       conn.execute("SELECT 1 FROM election_votes WHERE election_cycle_id = ? AND voter_user_id = ?",
                    (cycle["id"], real_ids[1])).fetchone() is not None)
 check("the manual first vote unlocked that member's share",
       not wallet_core.has_locked_share(conn, real_ids[1]) and balance(conn, real_ids[1]) == 5)
+
+try:
+    election_core.auto_vote(conn, PILOT_VILLAGE, rng=random.Random(7), today=VOTE_DAY)
+    auto_refused = False
+except ValueError:
+    auto_refused = True
+check("demo automation refuses to run once the village's real elections have started", auto_refused)
+CLOSED_DAY = dt.date(2027, 4, 15)
+closed = election_core.current_cycle_for_village(conn, PILOT_VILLAGE, CLOSED_DAY)
+check("the real tally counts only real votes: the real candidate wins the male seat with 1 vote",
+      closed["male_winner_user_id"] == real_candidate)
 
 print("\n=== 6. The election-test cron is no longer registered in app.py ===")
 app_src = open(os.path.join(ROOT, "app.py")).read()

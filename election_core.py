@@ -5,11 +5,11 @@ cycle: an 8-day nomination window, then a 14-day voting window, electing one
 Male "Nayak" and one Female "Nayika" for that sign's council seat (24 seats
 across a full year, repeating annually).
 
-Scoped to PILOT_VILLAGE_ID rather than every village, per the product
-decision to pilot first — the old prototype did the same thing (hardcoded
-to a single demo village). Everything here takes a village_id parameter
-rather than assuming the constant, so lifting that restriction later is a
-matter of passing a different id in, not restructuring this module.
+Every village holds them (owner rule, 28 Dec 2026): a village starts by
+itself in the zodiac month it reaches 120 real members, then every month,
+every year -- see "Which villages hold council elections" below.
+PILOT_VILLAGE_ID (Rohini Sector 24) is now the demo village: until it has
+120 real members of its own, its election runs with demo accounts only.
 """
 
 from __future__ import annotations
@@ -20,6 +20,7 @@ import logging
 import sqlite3
 
 import account_core
+import board_core
 import cycle_middleware
 import elemental_core
 import geography_core
@@ -271,25 +272,249 @@ def _sign_window(sign: str, today: dt.date) -> tuple[dt.date, dt.date]:
     return start, end
 
 
+def _sign_on(day: dt.date) -> dict:
+    """The ZODIAC_RANGES entry (tropical sun sign) that `day` falls in."""
+    date_str = f"{day.month:02d}-{day.day:02d}"
+    for z in ZODIAC_RANGES:
+        sm, sd = (int(p) for p in z["start"].split("-"))
+        em, ed = (int(p) for p in z["end"].split("-"))
+        if sm <= em:
+            if z["start"] <= date_str <= z["end"]:
+                return z
+        elif date_str >= z["start"] or date_str <= z["end"]:
+            return z
+    raise ValueError(f"No zodiac sign covers {day}")
+
+
+# ---- Which villages hold council elections (owner rule, 28 Dec 2026) -------------------------------
+#
+# Every village on Earth, in India or outside it, starts its monthly council elections BY ITSELF in
+# the zodiac month in which it reaches VILLAGE_ELECTION_MIN real members (is_demo = 0,
+# is_removed = 0, present village = this village). From then on a new election runs every zodiac
+# month, every year. Nobody presses a button: a Mentor cannot start or stop it. Only the
+# Founder/Admin (app._is_admin(), the QM_ADMIN_PRIVATE_IDS accounts) may change it, through
+# set_village_election_override() -- start it early, pause it, or resume it. Every change is logged.
+#
+# Choices the owner's message left open (told to the owner, 28 Dec 2026):
+#   - Crossing late in a zodiac month: that month's election still runs if at least
+#     SHORT_NOMINATION_DAYS + SHORT_VOTING_DAYS days are left (a short nomination week from the
+#     crossing day, voting to the usual end or 7 days, whichever is later). With fewer days left
+#     there is no time for a fair vote, and the first election is the next zodiac month.
+#   - Falling below 120 later: elections keep running. Councils serve one-year terms, and the
+#     count moving up and down by a few people must not switch democracy on and off. The Founder
+#     can pause a village if that is ever needed.
+#
+# Demo village: Rohini Sector 24 (PILOT_VILLAGE_ID) runs a demo election with demo accounts only
+# until it reaches 120 real members itself. Real members there are not nominated and do not vote in
+# the demo. Once any village's real elections run, demo accounts take no part in them.
+VILLAGE_ELECTION_MIN = board_core.MIN_RESIDENTS["village"]  # one source of truth: 120
+DEMO_ELECTION_VILLAGE_IDS = frozenset({PILOT_VILLAGE_ID})
+SHORT_NOMINATION_DAYS = 3
+SHORT_VOTING_DAYS = 7
+
+VILLAGE_ELECTION_SCHEMA = """
+CREATE TABLE IF NOT EXISTS village_election_start (
+    village_id TEXT PRIMARY KEY,
+    started_on TEXT NOT NULL,              -- the day the village reached 120 (or the Founder started it)
+    members_at_start INTEGER NOT NULL,
+    started_by TEXT NOT NULL DEFAULT 'auto',  -- 'auto' | 'founder'
+    first_sign TEXT NOT NULL,              -- the first election month
+    first_year INTEGER NOT NULL,
+    first_nomination_start TEXT NOT NULL,
+    first_nomination_end TEXT NOT NULL,
+    first_voting_start TEXT NOT NULL,
+    first_voting_end TEXT NOT NULL,
+    paused INTEGER NOT NULL DEFAULT 0,     -- 1 only by the Founder/Admin
+    updated_at TEXT DEFAULT CURRENT_TIMESTAMP
+);
+CREATE TABLE IF NOT EXISTS village_election_log (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    village_id TEXT NOT NULL,
+    event TEXT NOT NULL,                   -- started | founder_start | paused | resumed
+    members INTEGER,
+    by_user_id INTEGER,                    -- NULL when the system started it by itself
+    note TEXT,
+    created_at TEXT DEFAULT CURRENT_TIMESTAMP
+);
+CREATE INDEX IF NOT EXISTS idx_village_election_log_village ON village_election_log(village_id, id);
+"""
+
+
+def ensure_village_election_tables(conn) -> None:
+    conn.executescript(VILLAGE_ELECTION_SCHEMA)
+
+
+def real_member_count(conn, village_id: str) -> int:
+    """Real people living in this village now: never demo accounts, never removed accounts."""
+    return conn.execute(
+        "SELECT COUNT(*) FROM users WHERE json_extract(present_location_json, '$.village.id') = ? "
+        "AND is_demo = 0 AND is_removed = 0", (village_id,)).fetchone()[0]
+
+
+def _plan_first_cycle(started_on: dt.date) -> tuple[str, int, dt.date, dt.date, dt.date, dt.date]:
+    """(sign, year, nomination_start, nomination_end, voting_start, voting_end) of a village's first
+    election, for a start on `started_on`. The same zodiac month when there is time for a fair vote,
+    else the next zodiac month on its usual calendar."""
+    sign = _sign_on(started_on)["sign"]
+    start, end = _sign_window(sign, started_on)
+    nom_s = max(start, started_on)
+    nom_e = max(start + dt.timedelta(days=NOMINATION_DAYS - 1), started_on + dt.timedelta(days=SHORT_NOMINATION_DAYS - 1))
+    vot_s = nom_e + dt.timedelta(days=1)
+    vot_e = max(start + dt.timedelta(days=NOMINATION_DAYS + VOTING_DAYS - 1), vot_s + dt.timedelta(days=SHORT_VOTING_DAYS - 1))
+    if vot_e <= end:
+        return sign, start.year, nom_s, nom_e, vot_s, vot_e
+    nxt = end + dt.timedelta(days=1)
+    sign = _sign_on(nxt)["sign"]
+    start, _ = _sign_window(sign, nxt)
+    nom_e = start + dt.timedelta(days=NOMINATION_DAYS - 1)
+    vot_s = nom_e + dt.timedelta(days=1)
+    return sign, start.year, start, nom_e, vot_s, vot_s + dt.timedelta(days=VOTING_DAYS - 1)
+
+
+def _start_row(conn, village_id: str):
+    sql = "SELECT * FROM village_election_start WHERE village_id = ?"
+    try:
+        return conn.execute(sql, (village_id,)).fetchone()
+    except sqlite3.OperationalError:  # first use on this database: create the two tables
+        ensure_village_election_tables(conn)
+        return conn.execute(sql, (village_id,)).fetchone()
+
+
+def _insert_start(conn, village_id: str, day: dt.date, members: int, started_by: str) -> None:
+    sign, year, nom_s, nom_e, vot_s, vot_e = _plan_first_cycle(day)
+    conn.execute(
+        """INSERT OR IGNORE INTO village_election_start
+           (village_id, started_on, members_at_start, started_by, first_sign, first_year,
+            first_nomination_start, first_nomination_end, first_voting_start, first_voting_end)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+        (village_id, day.isoformat(), members, started_by, sign, year,
+         nom_s.isoformat(), nom_e.isoformat(), vot_s.isoformat(), vot_e.isoformat()))
+
+
+def note_village_members(conn, village_id: str | None, today: dt.date | None = None) -> bool:
+    """Starts a village's elections the first time it has VILLAGE_ELECTION_MIN real members.
+    Called whenever someone joins or moves into a village, and again on every read of the village's
+    election, so the start is never missed. Idempotent; returns True only on the call that started it."""
+    if not village_id:
+        return False
+    if _start_row(conn, village_id):
+        return False
+    members = real_member_count(conn, village_id)
+    if members < VILLAGE_ELECTION_MIN:
+        return False
+    today = today or dt.date.today()
+    _insert_start(conn, village_id, today, members, "auto")
+    conn.execute("INSERT INTO village_election_log (village_id, event, members, note) VALUES (?, 'started', ?, ?)",
+                 (village_id, members, f"Reached {VILLAGE_ELECTION_MIN} real members"))
+    conn.commit()
+    logger.info("village %s reached %s real members: elections start", village_id, members)
+    return True
+
+
+def _first_cycle_dates(conn, village_id: str, sign: str, year: int):
+    row = _start_row(conn, village_id)
+    if not row or row["first_sign"] != sign or row["first_year"] != year:
+        return None
+    return tuple(dt.date.fromisoformat(row[k]) for k in
+                 ("first_nomination_start", "first_nomination_end", "first_voting_start", "first_voting_end"))
+
+
+def village_election_state(conn, village_id: str | None, today: dt.date | None = None) -> dict:
+    """Where a village stands. `state` is one of:
+         running   real elections are on this zodiac month (demo accounts take no part)
+         starting  the village has started, and its first election is next zodiac month
+         paused    stopped by the Founder/Admin
+         demo      a demo village before it has 120 real members: only demo accounts take part
+         waiting   fewer than 120 real members so far
+       `mode` is what Q-Punch runs this month: 'real', 'demo' or None."""
+    today = today or dt.date.today()
+    out = {"village_id": village_id, "min": VILLAGE_ELECTION_MIN, "members": 0, "state": "waiting", "mode": None,
+           "started_on": None, "started_by": None, "first_sign": None, "first_nomination_start": None}
+    if not village_id:
+        return out
+    note_village_members(conn, village_id, today)
+    out["members"] = real_member_count(conn, village_id)
+    row = _start_row(conn, village_id)
+    if row:
+        first_start = dt.date.fromisoformat(row["first_nomination_start"])
+        first_window = _sign_window(row["first_sign"], first_start)[0]
+        this_window = _sign_window(_sign_on(today)["sign"], today)[0]
+        out.update(started_on=row["started_on"], started_by=row["started_by"], first_sign=row["first_sign"],
+                   first_nomination_start=row["first_nomination_start"])
+        if row["paused"]:
+            out["state"] = "paused"
+        elif this_window >= first_window:
+            out["state"], out["mode"] = "running", "real"
+        else:
+            out["state"] = "starting"
+    if out["mode"] is None and out["state"] != "paused" and village_id in DEMO_ELECTION_VILLAGE_IDS:
+        out["state"], out["mode"] = "demo", "demo"
+    return out
+
+
+def _village_mode(conn, village_id: str | None, today: dt.date | None = None) -> str | None:
+    return village_election_state(conn, village_id, today)["mode"]
+
+
+def set_village_election_override(conn, village_id: str, action: str, by_user_id: int,
+                                  note: str = "", today: dt.date | None = None) -> dict:
+    """Founder/Admin only (the caller checks app._is_admin()). action:
+         start   start this village's elections now, even below 120 (or lift a pause)
+         pause   stop them until resumed (also stops a village that has not started yet from
+                 starting by itself; resume then starts it)
+         resume  lift a pause
+    Never used by a Mentor, an agent or the system itself."""
+    if action not in ("start", "pause", "resume"):
+        raise ValueError("Unknown action.")
+    if not village_id or not str(village_id).strip():
+        raise ValueError("Village ID is required.")
+    today = today or dt.date.today()
+    row = _start_row(conn, village_id)
+    members = real_member_count(conn, village_id)
+    if action == "start":
+        if row:
+            conn.execute("UPDATE village_election_start SET paused = 0, updated_at = CURRENT_TIMESTAMP WHERE village_id = ?", (village_id,))
+        else:
+            _insert_start(conn, village_id, today, members, "founder")
+        event = "founder_start"
+    elif action == "pause":
+        if not row:
+            _insert_start(conn, village_id, today, members, "founder")
+        conn.execute("UPDATE village_election_start SET paused = 1, updated_at = CURRENT_TIMESTAMP WHERE village_id = ?", (village_id,))
+        event = "paused"
+    else:
+        if not row:
+            raise ValueError("This village's elections have not started, so there is nothing to resume.")
+        conn.execute("UPDATE village_election_start SET paused = 0, updated_at = CURRENT_TIMESTAMP WHERE village_id = ?", (village_id,))
+        event = "resumed"
+    conn.execute("INSERT INTO village_election_log (village_id, event, members, by_user_id, note) VALUES (?, ?, ?, ?, ?)",
+                 (village_id, event, members, by_user_id, (note or "").strip()[:500] or None))
+    conn.commit()
+    return village_election_state(conn, village_id, today)
+
+
+def village_election_list(conn, today: dt.date | None = None) -> list[dict]:
+    """Every village whose elections have started or been paused, plus the demo village(s)."""
+    ensure_village_election_tables(conn)
+    ids = [r["village_id"] for r in conn.execute("SELECT village_id FROM village_election_start ORDER BY started_on, village_id")]
+    ids += [v for v in sorted(DEMO_ELECTION_VILLAGE_IDS) if v not in ids]
+    return [village_election_state(conn, v, today) for v in ids]
+
+
+def village_election_log(conn, village_id: str) -> list[dict]:
+    ensure_village_election_tables(conn)
+    return [dict(r) for r in conn.execute(
+        "SELECT event, members, by_user_id, note, created_at FROM village_election_log WHERE village_id = ? ORDER BY id",
+        (village_id,))]
+
+
 def current_cycle_for_village(conn, village_id: str, today: dt.date | None = None) -> dict:
     """Get-or-create today's active election_cycles row for this village,
     recomputing its status (nomination/voting/closed) from today's date.
     Tallies and writes village_council results the first time a cycle is
     seen as closed."""
     today = today or dt.date.today()
-    tropical = None
-    for z in ZODIAC_RANGES:
-        sm, sd = (int(p) for p in z["start"].split("-"))
-        em, ed = (int(p) for p in z["end"].split("-"))
-        date_str = f"{today.month:02d}-{today.day:02d}"
-        if sm <= em:
-            if z["start"] <= date_str <= z["end"]:
-                tropical = z
-                break
-        else:
-            if date_str >= z["start"] or date_str <= z["end"]:
-                tropical = z
-                break
+    tropical = _sign_on(today)
     sign, element = tropical["sign"], tropical["element"]
     start, _end = _sign_window(sign, today)
     nomination_start = start
@@ -297,6 +522,11 @@ def current_cycle_for_village(conn, village_id: str, today: dt.date | None = Non
     voting_start = nomination_end + dt.timedelta(days=1)
     voting_end = voting_start + dt.timedelta(days=VOTING_DAYS - 1)
     year = start.year
+    # The month a village reaches 120 real members can start late (owner rule, 28 Dec 2026): its
+    # first cycle keeps the shortened dates planned on the day it started (_plan_first_cycle()).
+    first = _first_cycle_dates(conn, village_id, sign, year)
+    if first:
+        nomination_start, nomination_end, voting_start, voting_end = first
 
     row = conn.execute(
         """SELECT * FROM election_cycles WHERE village_id = ? AND zodiac_sign = ? AND year = ?""",
@@ -317,8 +547,8 @@ def current_cycle_for_village(conn, village_id: str, today: dt.date | None = Non
             (village_id, sign, year),
         ).fetchone()
 
-    if (row["nomination_end"], row["voting_start"], row["voting_end"]) != (
-        nomination_end.isoformat(), voting_start.isoformat(), voting_end.isoformat()
+    if (row["nomination_start"], row["nomination_end"], row["voting_start"], row["voting_end"]) != (
+        nomination_start.isoformat(), nomination_end.isoformat(), voting_start.isoformat(), voting_end.isoformat()
     ) and not conn.execute("SELECT 1 FROM election_votes WHERE election_cycle_id = ? LIMIT 1", (row["id"],)).fetchone():
         conn.execute(
             "UPDATE election_cycles SET nomination_start = ?, nomination_end = ?, voting_start = ?, voting_end = ? WHERE id = ?",
@@ -326,6 +556,10 @@ def current_cycle_for_village(conn, village_id: str, today: dt.date | None = Non
         )
         conn.commit()
         row = conn.execute("SELECT * FROM election_cycles WHERE id = ?", (row["id"],)).fetchone()
+    # Once votes exist the stored dates are frozen, so the status follows the stored row (a village
+    # that starts mid-month keeps a demo cycle's dates that already have votes).
+    nomination_end = dt.date.fromisoformat(row["nomination_end"])
+    voting_end = dt.date.fromisoformat(row["voting_end"])
 
     if today <= nomination_end:
         status = "nomination"
@@ -436,13 +670,19 @@ def _ensure_tallied(conn, cycle: dict) -> None:
     result, is safe and correct, not a new election mechanism or a policy change."""
     ensure_council_columns(conn)
 
+    # A real election (owner rule, 28 Dec 2026) counts real people only: a vote by or for a demo
+    # account never decides a real council seat, even if one was cast before the village started.
+    real_only = _cycle_is_real(conn, cycle)
     winners = {}
     for gender in ("male", "female"):
         row = conn.execute(
-            """SELECT candidate_user_id, COUNT(*) AS votes FROM election_votes
-               WHERE election_cycle_id = ? AND gender = ?
-               GROUP BY candidate_user_id ORDER BY votes DESC, MIN(id) ASC LIMIT 1""",
-            (cycle["id"], gender),
+            """SELECT ev.candidate_user_id, COUNT(*) AS votes FROM election_votes ev
+               JOIN users voter ON voter.id = ev.voter_user_id
+               JOIN users cand ON cand.id = ev.candidate_user_id
+               WHERE ev.election_cycle_id = ? AND ev.gender = ?
+                 AND (? = 0 OR (voter.is_demo = 0 AND cand.is_demo = 0))
+               GROUP BY ev.candidate_user_id ORDER BY votes DESC, MIN(ev.id) ASC LIMIT 1""",
+            (cycle["id"], gender, int(real_only)),
         ).fetchone()
         winners[gender] = row["candidate_user_id"] if row else None
 
@@ -504,6 +744,53 @@ def _age_years(dob_iso: str, today: dt.date) -> int:
     return today.year - dob.year - ((today.month, today.day) < (dob.month, dob.day))
 
 
+def _is_demo_account(user_row) -> bool:
+    try:
+        return bool(user_row["is_demo"])
+    except (IndexError, KeyError):
+        return False
+
+
+def _cycle_is_real(conn, cycle: dict) -> bool:
+    """True when this village cycle falls on or after the village's first real election month."""
+    row = _start_row(conn, cycle["village_id"])
+    if not row:
+        return False
+    first_window = _sign_window(row["first_sign"], dt.date.fromisoformat(row["first_nomination_start"]))[0]
+    return dt.date.fromisoformat(cycle["nomination_start"]) >= first_window
+
+
+def _village_gate(conn, user_row, village_id: str, today: dt.date | None = None) -> str:
+    """'' when this member may take part in this village's election this month, else the reason.
+    Real elections: real members only. Demo village before 120: demo accounts only."""
+    return _state_reason(village_election_state(conn, village_id, today), user_row)
+
+
+NO_VILLAGE_REASON = "Council elections are only open to residents of a village, and your account has none."
+
+
+def _state_reason(st: dict, user_row=None) -> str:
+    """The reason a member cannot take part this month, from village_election_state(); '' if they can."""
+    if not st.get("village_id"):
+        return NO_VILLAGE_REASON
+    if st["state"] == "paused":
+        return "This village's council elections are paused by the Founder."
+    if st["mode"] is None:
+        if st["state"] == "starting":
+            minimum, date = VILLAGE_ELECTION_MIN, st["first_nomination_start"]
+            return f"This village has reached {minimum} real members. Its first council election begins on {date}."
+        members, minimum = st["members"], VILLAGE_ELECTION_MIN
+        return f"Council elections start by themselves in the zodiac month this village reaches {minimum} real members ({members} now)."
+    if user_row is None:
+        return ""
+    if st["mode"] == "demo" and not _is_demo_account(user_row):
+        members, minimum = st["members"], VILLAGE_ELECTION_MIN
+        return f"This is a demo election run only with demo accounts. Real members take part once {minimum} real members live here ({members} now)."
+    if st["mode"] == "real" and _is_demo_account(user_row):
+        return "Demo accounts take no part in a real election."
+    return ""
+
+
 def nomination_eligible(conn, user_row, cycle: dict) -> tuple[bool, str]:
     # Members under 18 never stand, at any level (owner policy 24 Dec 2026, minor_core.py).
     if minor_core.is_minor(user_row):
@@ -524,7 +811,7 @@ def nomination_eligible(conn, user_row, cycle: dict) -> tuple[bool, str]:
             return False, "Nomination is open to Male and Female candidates only."
         return True, ""
     if _present_village_id(user_row) != cycle["village_id"]:
-        return False, "Nomination is only open to residents of this pilot village."
+        return False, "Nomination is only open to residents of this village."
     age = _age_years(user_row["dob"], dt.date.today())
     if age < 25 or age > 60:
         return False, "Candidates must be Yuvak or Varishth, aged 25 to 60."
@@ -543,6 +830,9 @@ def nomination_eligible(conn, user_row, cycle: dict) -> tuple[bool, str]:
         return False, f"Only members born under {cycle['zodiac_sign']} can stand in this cycle."
     if (user_row["gender"] or "").lower() not in ("male", "female"):
         return False, "Nomination is open to Male and Female candidates only."
+    gate = _village_gate(conn, user_row, cycle["village_id"])
+    if gate:
+        return False, gate
     return True, ""
 
 
@@ -565,13 +855,16 @@ def voting_eligible(conn, user_row, cycle: dict, today: dt.date | None = None) -
             return False, f"Voting for {level} is only open to currently-serving {child_level}-level council members here."
         return True, ""
     if _present_village_id(user_row) != cycle["village_id"]:
-        return False, "Voting is only open to residents of this pilot village."
+        return False, "Voting is only open to residents of this village."
     today = today or dt.date.today()
     if _age_years(user_row["dob"], today) < 5:
         return False, "Voting is open to members aged 5 and up."
     zodiac = conn.execute("SELECT sun_sign FROM user_zodiac WHERE user_id = ?", (user_row["id"],)).fetchone()
     if not zodiac or zodiac["sun_sign"] != cycle["zodiac_sign"]:
         return False, f"Only members born under {cycle['zodiac_sign']} vote in this cycle."
+    gate = _village_gate(conn, user_row, cycle["village_id"], today)
+    if gate:
+        return False, gate
     return True, ""
 
 
@@ -582,14 +875,20 @@ def nominate(conn, user_row, reason: str, why_vote: str, changes: str, past_work
     populated from `reason` so any legacy reader still sees something sensible.
 
     level/location_id (2026-11-16, Q-Punch cascade Phase 3): level='village' (the default) keeps
-    nominating for PILOT_VILLAGE_ID exactly as before -- every existing caller that never passes
+    nominating for the member's own present village (every village, owner rule 28 Dec 2026) -- every existing caller that never passes
     these two keywords is unaffected. level='tehsil'..'earth' nominates for that location's
     current multi-year-term cycle instead (current_cycle_for_location()), and skips the
     village-only CANDIDATES_PER_GENDER cap -- the approved brief names no equivalent cap for
     Tehsil+, where "the top Male/Female per element wins" already bounds the field naturally."""
     ensure_council_columns(conn)
     if level == "village":
-        cycle = current_cycle_for_village(conn, PILOT_VILLAGE_ID)
+        village_id = _present_village_id(user_row)
+        if not village_id:
+            raise ValueError(NO_VILLAGE_REASON)
+        gate = _village_gate(conn, user_row, village_id)
+        if gate:
+            raise ValueError(gate)
+        cycle = current_cycle_for_village(conn, village_id)
     else:
         if not location_id:
             raise ValueError("location_id is required for a non-village nomination")
@@ -694,7 +993,13 @@ def cast_vote(conn, user_row, candidate_user_id: int, gender: str, today: dt.dat
         conn.commit()
         return
 
-    cycle = current_cycle_for_village(conn, PILOT_VILLAGE_ID, today)
+    village_id = _present_village_id(user_row)
+    if not village_id:
+        raise ValueError(NO_VILLAGE_REASON)
+    gate = _village_gate(conn, user_row, village_id, today)
+    if gate:
+        raise ValueError(gate)
+    cycle = current_cycle_for_village(conn, village_id, today)
     if cycle["status"] != "voting":
         raise ValueError("Voting is not open for the current cycle.")
     ok, reason = voting_eligible(conn, user_row, cycle, today)
@@ -1826,9 +2131,12 @@ def election_summary(conn, village_id: str, today: dt.date | None = None) -> dic
                       "votes": votes.get(c["user_id"], 0) if show_votes else None} for c in lst]
                  for g, lst in cands.items() if g in ("male", "female")}
     turnout = conn.execute("SELECT COUNT(DISTINCT voter_user_id) FROM election_votes WHERE election_cycle_id = ?", (cycle["id"],)).fetchone()[0]
+    state = village_election_state(conn, village_id, today)
+    demo = 1 if state["mode"] == "demo" else 0
     eligible_voters = 0
     for u in conn.execute("SELECT u.id, u.dob, u.present_location_json, z.sun_sign FROM users u JOIN user_zodiac z ON z.user_id = u.id "
-                          "WHERE json_extract(u.present_location_json, '$.village.id') = ? AND z.sun_sign = ?", (village_id, cycle["zodiac_sign"])):
+                          "WHERE json_extract(u.present_location_json, '$.village.id') = ? AND z.sun_sign = ? "
+                          "AND u.is_demo = ? AND u.is_removed = 0", (village_id, cycle["zodiac_sign"], demo)):
         if _age_years(u["dob"], today) >= 5:
             eligible_voters += 1
     winners = None
@@ -1842,10 +2150,12 @@ def election_summary(conn, village_id: str, today: dt.date | None = None) -> dic
     return {"village_id": village_id, "sign": cycle["zodiac_sign"], "element": cycle["element"], "year": cycle["year"],
             "status": cycle["status"], "week": current_week(cycle, today), "weeks": election_weeks(cycle),
             "candidates": out_cands, "turnout": turnout, "eligible_voters": eligible_voters, "winners": winners,
-            "cycle_id": cycle["id"]}
+            "cycle_id": cycle["id"], "demo": state["mode"] == "demo", "state": state}
 
 
-# ---- Automation (pilot village): pick candidates in week 1, cast votes in weeks 2-3 --------------------
+# ---- Demo automation (demo village only): pick demo candidates in week 1, cast demo votes in weeks 2-3 ---
+# Never runs in a village whose real elections have started (owner rule, 28 Dec 2026): a real
+# election is real members by their own hand only.
 
 _FORM_REASONS = ["I want our lanes clean and lit at night.", "Our children need a safe park and a library.",
                  "I will make the village water supply reliable.", "I want every elder to get help on time.",
@@ -1865,6 +2175,11 @@ _SIMULATION_POOL_SQL = ("SELECT u.* FROM users u JOIN user_zodiac z ON z.user_id
                         "AND u.is_demo = 1 AND u.is_removed = 0")
 
 
+def _require_demo_mode(conn, village_id: str, today: dt.date) -> None:
+    if _village_mode(conn, village_id, today) != "demo":
+        raise ValueError("Demo elections run only in a demo village that has not started real elections.")
+
+
 def _is_simulation_account(user_row) -> bool:
     return bool(user_row["is_demo"]) and not bool(user_row["is_removed"])
 
@@ -1877,6 +2192,7 @@ def auto_nominate(conn, village_id: str, per_gender: int = CANDIDATES_PER_GENDER
     rng = rng or random.Random()
     ensure_council_columns(conn)
     today = today or dt.date.today()
+    _require_demo_mode(conn, village_id, today)
     cycle = current_cycle_for_village(conn, village_id, today)
     if cycle["status"] != "nomination":
         raise ValueError("Candidates are chosen in week 1 (nomination) only.")
@@ -1913,6 +2229,7 @@ def auto_vote(conn, village_id: str, rng=None, today: dt.date | None = None, tur
     import random
     rng = rng or random.Random()
     today = today or dt.date.today()
+    _require_demo_mode(conn, village_id, today)
     cycle = current_cycle_for_village(conn, village_id, today)
     if cycle["status"] != "voting":
         raise ValueError("Automated voting runs in weeks 2-3 (voting) only.")
