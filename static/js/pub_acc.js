@@ -6,29 +6,30 @@
    (the pull tab opens it, Close or Escape shuts it). */
 (function () {
   "use strict";
-  var KEY = "qm.pub.acc";
 
   function setup(root) {
     var items = Array.prototype.slice.call(root.querySelectorAll(":scope > .pa-item"));
     if (!items.length) return;
+    // Open on arrival (owner 28 Dec 2026): Public "Who lives here"; Global the map and "Who lives
+    // here". The first heading the member opens closes them; from then on one at a time.
+    var defaults = (root.getAttribute("data-pa-open") || "").split(/\s+/).filter(Boolean);
     var chosen = null;
-    try { chosen = sessionStorage.getItem(KEY); } catch (e) { /* private mode */ }
 
     function btnOf(it) { return it.querySelector(".pa-btn"); }
     function bodyOf(it) { return it.querySelector(".pa-body"); }
     function visible() { return items.filter(function (it) { return !it.hidden; }); }
 
     function open(it, remember) {
+      var set = Array.isArray(it) ? it : [it];
       items.forEach(function (x) {
-        var on = x === it;
+        var on = set.indexOf(x) >= 0;
         x.classList.toggle("is-open", on);
         btnOf(x).setAttribute("aria-expanded", on ? "true" : "false");
         bodyOf(x).hidden = !on;
       });
-      if (it && remember) {
-        chosen = it.getAttribute("data-pa-item");
-        try { sessionStorage.setItem(KEY, chosen); } catch (e) { /* ignore */ }
-      }
+      if (it && remember) chosen = it.getAttribute("data-pa-item");
+      // Two open at once (the arrival defaults): the column scrolls as one instead of squeezing.
+      root.classList.toggle("pa--multi", set.filter(Boolean).length > 1);
     }
 
     // A heading shows only while at least one of its blocks is shown.
@@ -37,13 +38,16 @@
         var kids = Array.prototype.slice.call(bodyOf(it).children);
         it.hidden = !kids.some(function (k) { return !k.hidden && k.tagName !== "SCRIPT"; });
       });
-      var vis = visible(), cur = items.filter(function (x) { return x.classList.contains("is-open") && !x.hidden; })[0];
-      // Until the member picks a heading, the first shown heading is the open one (blocks
-      // appear as the place's numbers arrive, so the first one can change while loading).
-      if (!cur || !chosen) {
-        var want = vis.filter(function (x) { return x.getAttribute("data-pa-item") === chosen; })[0];
-        var pick = want || vis[0] || null;
-        if (pick !== cur) open(pick, false);
+      var vis = visible(), cur = items.filter(function (x) { return x.classList.contains("is-open") && !x.hidden; });
+      // Until the member picks a heading, the default headings that are shown are open, or else
+      // the first shown heading (blocks appear as the place's numbers arrive).
+      if (!chosen) {
+        var want = vis.filter(function (x) { return defaults.indexOf(x.getAttribute("data-pa-item")) >= 0; });
+        if (!want.length && vis[0]) want = [vis[0]];
+        var same = want.length === cur.length && want.every(function (x) { return cur.indexOf(x) >= 0; });
+        if (!same) open(want, false);
+      } else if (!cur.length && vis[0]) {
+        open(vis.filter(function (x) { return x.getAttribute("data-pa-item") === chosen; })[0] || vis[0], false);
       }
       var list = root.querySelector('[id$="-reportinbox-list"]'), badge = root.querySelector('[id$="-pa-inbox-count"]');
       if (list && badge) { var n = list.children.length; badge.textContent = n ? String(n) : ""; badge.hidden = !n; }
@@ -51,7 +55,7 @@
 
     items.forEach(function (it) {
       btnOf(it).addEventListener("click", function () {
-        if (it.classList.contains("is-open")) return;   // one is always open
+        if (it.classList.contains("is-open") && chosen) return;   // one is always open
         open(it, true);
       });
       btnOf(it).addEventListener("keydown", function (e) {
@@ -91,6 +95,12 @@
       var top = bd.getBoundingClientRect().top + window.scrollY;
       var h = Math.max(360, Math.floor(window.innerHeight - top - dockH - pending - 14));
       bd.style.height = h + "px";
+    });
+    // Wide screens: the side column also ends just above the timeline bar.
+    Array.prototype.forEach.call(document.querySelectorAll(".qm-pub-side"), function (col) {
+      if (!col.offsetParent || window.innerWidth < 1100) { col.style.maxHeight = ""; return; }
+      var top = col.getBoundingClientRect().top + window.scrollY;
+      col.style.maxHeight = Math.max(360, Math.floor(window.innerHeight - top - dockH - 14)) + "px";
     });
   }
   var fitTimer = null;

@@ -1035,32 +1035,53 @@
     if (!whereShapes) whereShapes = fetch("/static/data/india_states.geojson").then(function (r) { return r.json(); });
     return whereShapes;
   }
+  var worldShapes = null;
+  function whereWorldShapes() {
+    if (!worldShapes) worldShapes = fetch("/static/data/world_borders.geojson").then(function (r) { return r.json(); });
+    return worldShapes;
+  }
+  // Where members live: India's states (country level) or a continent's countries (continent
+  // level, owner 28 Dec 2026: the Asia map large and clear), shaded by members living there.
+  // Asia is framed on its lived-in part, and Russia's far east (past 180°) is kept in one piece.
   function renderWhere(prefix, level, id) {
     var box = document.getElementById(prefix + "-where");
     if (!box) return;
     box.hidden = true;
-    if (level !== "country" || id !== INDIA_ID) return;
-    Promise.all([whereStateShapes(), fetch("/api/location/stats/country/" + encodeURIComponent(id) + "?basis=present&children=state").then(function (r) { return r.json(); })])
+    var india = level === "country" && id === INDIA_ID, cont = level === "continent" ? String(id).split("_")[1] : null;
+    if (!india && !cont) return;
+    var child = india ? "state" : "country";
+    Promise.all([india ? whereStateShapes() : whereWorldShapes(),
+      fetch("/api/location/stats/" + level + "/" + encodeURIComponent(id) + "?basis=present&children=" + child).then(function (r) { return r.json(); })])
       .then(function (res) {
-        var geo = res[0], counts = {}, max = 0;
+        var feats = res[0].features, counts = {}, max = 0;
+        if (cont) feats = feats.filter(function (f) { return f.properties.qm_continent_code === cont; });
+        if (!feats.length) return;
+        function keyOf(f) { return india ? f.properties.qm_state_id : f.properties.qm_country_id; }
         (res[1].children || []).forEach(function (c) { counts[c.id] = c; if (typeof c.count === "number" && c.count > max) max = c.count; });
-        var minX = 999, maxX = -999, minY = 999, maxY = -999, K = Math.cos(22 * Math.PI / 180);
+        var wrap = cont === "AS" || cont === "OC";
+        function lon(x) { return wrap && x < -30 ? x + 360 : x; }
         function each(geom, fn) {
           var polys = geom.type === "Polygon" ? [geom.coordinates] : geom.type === "MultiPolygon" ? geom.coordinates : [];
           polys.forEach(function (poly) { poly.forEach(function (ring) { fn(ring); }); });
         }
-        geo.features.forEach(function (f) { each(f.geometry, function (ring) { ring.forEach(function (pt) {
-          var x = pt[0] * K, y = -pt[1]; if (x < minX) minX = x; if (x > maxX) maxX = x; if (y < minY) minY = y; if (y > maxY) maxY = y; }); }); });
+        var minX = 999, maxX = -999, minY = 999, maxY = -999;
+        if (cont === "AS") { minY = -11; maxY = 56; }
+        else feats.forEach(function (f) { each(f.geometry, function (ring) { ring.forEach(function (pt) {
+          if (pt[1] < minY) minY = pt[1]; if (pt[1] > maxY) maxY = pt[1]; }); }); });
+        var K = Math.cos(((minY + maxY) / 2) * Math.PI / 180);
+        if (cont === "AS") { minX = 26 * K; maxX = 146 * K; }
+        else feats.forEach(function (f) { each(f.geometry, function (ring) { ring.forEach(function (pt) {
+          var x = lon(pt[0]) * K; if (x < minX) minX = x; if (x > maxX) maxX = x; }); }); });
         var W = 300, S = W / (maxX - minX), H = Math.round((maxY - minY) * S);
         var NS = "http://www.w3.org/2000/svg", svg = document.createElementNS(NS, "svg");
-        svg.setAttribute("viewBox", "0 0 " + W + " " + H); svg.setAttribute("class", "qm-where-svg");
-        geo.features.forEach(function (f) {
+        svg.setAttribute("viewBox", "0 0 " + W + " " + H); svg.setAttribute("class", "qm-where-svg" + (cont ? " qm-where-svg--world" : ""));
+        feats.forEach(function (f) {
           var d = "";
           each(f.geometry, function (ring) {
-            ring.forEach(function (pt, i) { d += (i ? "L" : "M") + ((pt[0] * K - minX) * S).toFixed(1) + "," + ((-pt[1] - minY) * S).toFixed(1); });
+            ring.forEach(function (pt, i) { d += (i ? "L" : "M") + ((lon(pt[0]) * K - minX) * S).toFixed(1) + "," + ((-pt[1] + maxY) * S).toFixed(1); });
             d += "Z";
           });
-          var c = counts[f.properties.qm_state_id], n = c ? c.count : 0;
+          var c = counts[keyOf(f)], n = c ? c.count : 0;
           var fill = isSuppressed(n) ? "#DEDAD1" : (typeof n === "number" && n > 0)
             ? "rgb(" + [0, 1, 2].map(function () { return Math.round(190 - 173 * (n / (max || 1))); }).join(",") + ")" : "#F4F1EA";
           var path = document.createElementNS(NS, "path");

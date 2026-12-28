@@ -558,8 +558,26 @@
     {#- acc=True (Public side column, UI/UX Phase 2, owner approved 27 Dec 2026): the same blocks in
         six headings, one open at a time (static/js/pub_acc.js). A heading whose blocks are all
         hidden is hidden too. The council card comes in through caller(). -#}
-    {% macro stat_block(prefix, acc=False) %}
-    <div id="{{ prefix }}-content" class="qm-stats-panel{% if acc %} pa{% endif %}"{% if acc %} data-pa{% endif %}>
+    {% macro stat_block(prefix, acc=False, open="") %}
+    <div id="{{ prefix }}-content" class="qm-stats-panel{% if acc %} pa{% endif %}"{% if acc %} data-pa data-pa-open="{{ open }}"{% endif %}>
+{%- if acc %}
+      <section class="pa-item" data-pa-item="map" hidden>
+        <h3 class="pa-h"><button type="button" class="pa-btn" id="{{ prefix }}-pa-map-btn" aria-expanded="false" aria-controls="{{ prefix }}-pa-map"><span data-i18n="dash.v2.where_members_live">Where members live</span><svg class="pa-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></h3>
+        <div class="pa-body" id="{{ prefix }}-pa-map" role="region" aria-labelledby="{{ prefix }}-pa-map-btn" hidden>
+      {%- endif %}
+      {#- Where members live (dashboard v2 mockup): India's states shaded by members living there,
+          from /api/location/stats/country/<id>?children=state (the same public, rounded counts;
+          1-4 shows "<5"). Country level, India only (the map file is India's). renderWhere(). -#}
+      <section class="qm-v2-frame qm-where" id="{{ prefix }}-where" hidden>
+        <p class="qm-v2-kicker" data-i18n="dash.v2.where_members_live">Where members live</p>
+        <div class="qm-where-map" id="{{ prefix }}-where-map" role="img" data-i18n-attr="aria-label:dash.v2.where_members_live" aria-label="Where members live"></div>
+        <p class="qm-where-note" data-i18n="dash.v2.where_note">Counts under 5 show as &lt;5</p>
+        <div class="qm-where-top" id="{{ prefix }}-where-top"></div>
+      </section>
+      {%- if acc %}
+        </div>
+      </section>
+      {%- endif %}
 {%- if acc %}
       <section class="pa-item" data-pa-item="glance" hidden>
         <h3 class="pa-h"><button type="button" class="pa-btn" id="{{ prefix }}-pa-glance-btn" aria-expanded="false" aria-controls="{{ prefix }}-pa-glance"><span data-i18n="dash.v2.at_a_glance">At a glance</span><svg class="pa-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></h3>
@@ -574,15 +592,6 @@
         <p class="qm-road-line"><b class="qm-road-n" id="{{ prefix }}-road-n">0</b> <span id="{{ prefix }}-road-of">of 120 members</span> <small class="qm-road-togo" id="{{ prefix }}-road-togo"></small></p>
         <div class="qm-road-bar" aria-hidden="true"><i id="{{ prefix }}-road-fill"></i></div>
         <p class="qm-road-note" id="{{ prefix }}-road-note"></p>
-      </section>
-      {#- Where members live (dashboard v2 mockup): India's states shaded by members living there,
-          from /api/location/stats/country/<id>?children=state (the same public, rounded counts;
-          1-4 shows "<5"). Country level, India only (the map file is India's). renderWhere(). -#}
-      <section class="qm-v2-frame qm-where" id="{{ prefix }}-where" hidden>
-        <p class="qm-v2-kicker" data-i18n="dash.v2.where_members_live">Where members live</p>
-        <div class="qm-where-map" id="{{ prefix }}-where-map" role="img" data-i18n-attr="aria-label:dash.v2.where_members_live" aria-label="Where members live"></div>
-        <p class="qm-where-note" data-i18n="dash.v2.where_note">Counts under 5 show as &lt;5</p>
-        <div class="qm-where-top" id="{{ prefix }}-where-top"></div>
       </section>
       {#- Who lives here (dashboard v2 mockup): women and men, the four age groups and the four
           elements in one card, from the same stats answer (so the same public, rounded figures).
@@ -797,7 +806,15 @@
            itself translates off-screen; board.js's own ribbon wiring finds it via
            .closest(".qm-dash-3col") + .querySelector(".qm-stats-col"), not DOM adjacency. -->
       <button data-i18n-attr="title:dash.page.statistics|aria-label:dash.qm_dash_global.show_statistics" type="button" class="qm-stats-ribbon" data-stats-ribbon title="Statistics" aria-label="Show statistics"><svg class="qm-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M10 20V5M15 20v-7M20 20V9M3 20h18"/></svg></button>
-      <div class="qm-stats-col">{{ stat_block("qm-dg-stats") }}</div>
+      <div class="qm-stats-col qm-pub-side">
+        {#- Same six-heading side column as Public (owner 28 Dec 2026); the map heading first. -#}
+        <div class="pa-sheet-head">
+          <span class="pa-grip" aria-hidden="true"></span>
+          <b class="pa-sheet-title" id="qm-dg-stats-sheet-title" data-i18n="dash.page.statistics">Statistics</b>
+          <button type="button" class="qm-btn qm-btn-ghost pa-sheet-close" data-i18n="dash.pa.close">Close</button>
+        </div>
+        {{ stat_block("qm-dg-stats", acc=True, open="map who") }}
+      </div>
     </section>
 
     {% if not profile.is_global_account %}
@@ -864,7 +881,7 @@
           <b class="pa-sheet-title" id="qm-dp-stats-sheet-title" data-i18n="dash.page.statistics">Statistics</b>
           <button type="button" class="qm-btn qm-btn-ghost pa-sheet-close" data-i18n="dash.pa.close">Close</button>
         </div>
-        {% call stat_block("qm-dp-stats", acc=True) %}
+        {% call stat_block("qm-dp-stats", acc=True, open="who") %}
         <!-- Q-Punch 5-profile widget (2026-12-02, replacing the old full-width "Village Council
              Elections" card that used to sit below the board): always exactly 5 rows --
              Mentor/Manager/Agent are permanent placeholder seats with no backend data at all

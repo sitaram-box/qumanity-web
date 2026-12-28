@@ -811,7 +811,7 @@ body.qm-vedic .pa-body { padding: 12px 14px 14px; border-top: 1px solid var(--v-
 body.qm-vedic .qm-stats-col .pa-body > :is(.qm-v2-frame, .qm-stats-section, .qm-dash-card) {
   border: 0 !important; outline: 0 !important; box-shadow: none !important; background: transparent !important; padding: 0 !important; margin: 0 0 14px !important; }
 body.qm-vedic .qm-stats-col .pa-body > :last-child { margin-bottom: 0 !important; }
-body.qm-vedic .pa-body :is(.qm-road, .qm-who) > .qm-v2-kicker,
+body.qm-vedic .pa-body :is(.qm-road, .qm-who, .qm-where) > .qm-v2-kicker,
 body.qm-vedic .pa-body > .qm-stats-location-header,
 body.qm-vedic .pa-body > .qp5-widget > h2,
 body.qm-vedic [data-pa-item="announce"] .qm-stats-section-title,
@@ -869,3 +869,22 @@ body.qm-vedic .bd-send-btn { margin-left: auto; justify-content: center; min-wid
 
 /* Private account > Reports: the one place to report a concern (owner 27 Dec 2026). */
 body.qm-vedic .pv-report-new { margin: 4px 0 12px; min-height: 44px; }
+
+/* Continent map in the side column (owner 28 Dec 2026): the full column width, finer borders. */
+body.qm-vedic .qm-where-map:has(.qm-where-svg--world) { max-width: none; }
+body.qm-vedic .qm-where-svg--world path { stroke: #9A9A9A; stroke-width: 0.35; }
+/* With the map and "Who lives here" both open, the map keeps its size and "Who lives here" scrolls. */
+body.qm-vedic .qm-pub-side .pa-item[data-pa-item="map"].is-open,
+body.qm-vedic .qm-pub-side .pa-item[data-pa-item="map"].is-open > .pa-body { flex-shrink: 0; }
+body.qm-vedic .qm-pub-side .qm-where-svg { max-height: 32dvh; width: auto; max-width: 100%; margin: 0 auto; }
+@media (max-width: 1099.98px) { body.qm-vedic .qm-pub-side .qm-where-svg { max-height: 26dvh; } }
+/* In the sheet (below 1100 px) open sections keep their full height and the sheet scrolls as one,
+   so two open sections (Global: map + Who lives here) are both readable on a phone. */
+@media (max-width: 1099.98px) {
+  body.qm-vedic .qm-pub-side > .pa { overflow-y: auto; overscroll-behavior: contain; }
+  body.qm-vedic .qm-pub-side .pa-item.is-open, body.qm-vedic .qm-pub-side .pa-item.is-open > .pa-body { flex-shrink: 0; overflow: visible; }
+}
+/* Two sections open (arrival defaults): the whole column scrolls, no section is squeezed. */
+body.qm-vedic .qm-pub-side > .pa.pa--multi { overflow-y: auto; overscroll-behavior: contain; }
+body.qm-vedic .qm-pub-side > .pa.pa--multi .pa-item.is-open,
+body.qm-vedic .qm-pub-side > .pa.pa--multi .pa-item.is-open > .pa-body { flex-shrink: 0; overflow: visible; }

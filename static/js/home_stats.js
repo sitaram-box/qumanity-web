@@ -426,12 +426,17 @@
     return [];
   }
   // Equirectangular, squashed by cos(middle latitude), fitted into the square with a margin.
-  function projector(features, focus) {
+  // wrap (Asia, owner 28 Dec 2026): Russia's far east crosses the 180° line, so its few points
+  // at -170° stretched the Asia map across the whole Earth and left Asia a small patch. With wrap,
+  // longitudes west of -30° are counted east of 180° instead, so Asia stays in one piece.
+  function projector(features, focus, wrap) {
     var minX = 999, maxX = -999, minY = 999, maxY = -999;
+    var lon = wrap ? function (x) { return x < -30 ? x + 360 : x; } : function (x) { return x; };
     (focus || features).forEach(function (f) {
       rings(f.geometry).forEach(function (r) {
         r.forEach(function (pt) {
-          if (pt[0] < minX) minX = pt[0]; if (pt[0] > maxX) maxX = pt[0];
+          var x = lon(pt[0]);
+          if (x < minX) minX = x; if (x > maxX) maxX = x;
           if (pt[1] < minY) minY = pt[1]; if (pt[1] > maxY) maxY = pt[1];
         });
       });
@@ -441,7 +446,7 @@
     var w = (maxX - minX) * k || 1, h = (maxY - minY) || 1;
     var pad = 18, s = (W - 2 * pad) / Math.max(w, h);
     var ox = (W - w * s) / 2, oy = (W - h * s) / 2;
-    return function (pt) { return [ox + (pt[0] - minX) * k * s, oy + (maxY - pt[1]) * s]; };
+    return function (pt) { return [ox + (lon(pt[0]) - minX) * k * s, oy + (maxY - pt[1]) * s]; };
   }
   function pathD(geom, P) {
     return rings(geom).map(function (r) {
@@ -451,7 +456,7 @@
   function drawMap(features, opts) {
     var svg = $("hm-map");
     while (svg.firstChild) svg.removeChild(svg.firstChild);
-    var P = projector(features, opts.focus);
+    var P = projector(features, opts.focus, opts.wrap);
     features.forEach(function (f) {
       var d = pathD(f.geometry, P);
       if (!d) return;
@@ -496,9 +501,13 @@
         if (cur === "continent") feats = feats.filter(function (f) { return f.properties.qm_continent_code === cont; });
         var focus = cur === "country" ? feats.filter(function (f) { return f.properties.qm_country_id === path.country.id; }) : null;
         if (cur === "country" && focus && !focus.length) focus = null;
+        // Asia: frame the lived-in part (Turkey to Japan, Indonesia to Kazakhstan) so India and
+        // its neighbours are large and clear; Russia's empty north and far east run off the edge.
+        var asiaBox = cont === "AS" && cur === "continent" ? [{ geometry: { type: "Polygon", coordinates: [[[26, -11], [146, -11], [146, 56], [26, 56], [26, -11]]] } }] : null;
         if (cur === "country") feats = feats.filter(function (f) { return f.properties.qm_continent_code === cont; });
         drawMap(feats, {
-          focus: focus && focus.length ? focus : null,
+          focus: focus && focus.length ? focus : asiaBox,
+          wrap: cont === "AS" || cont === "OC",
           cls: function (f) {
             if (path.country && f.properties.qm_country_id === path.country.id) return "on";
             if (cur === "earth") return "z" + ("ASEUAFNASAOCAN".indexOf(f.properties.qm_continent_code) / 2 % 5);

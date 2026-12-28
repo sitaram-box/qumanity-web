@@ -50,7 +50,8 @@ print("1. Six headings in the Public side column")
 side = pub[pub.index('class="qm-stats-col qm-pub-side"'):]
 side = side[:side.index('id="qm-stats-modal"')] if 'id="qm-stats-modal"' in side else side
 keys = re.findall(r'data-pa-item="(\w+)"', side)
-check("headings in the approved order", keys == ["glance", "who", "council", "stats", "announce", "inbox"])
+check("headings in the approved order", keys == ["map", "glance", "who", "council", "stats", "announce", "inbox"])
+check("Public opens with Who lives here open", 'data-pa-open="who"' in side)
 check("each heading is a button that controls its own box", all(
     f'id="qm-dp-stats-pa-{k}-btn" aria-expanded="false" aria-controls="qm-dp-stats-pa-{k}"' in side
     and f'id="qm-dp-stats-pa-{k}" role="region"' in side for k in keys))
@@ -63,14 +64,26 @@ check("the stats heading carries the place name label", 'id="qm-dp-stats-pa-stat
 check("bottom sheet head with Close (shown below 1100 px)", 'class="pa-sheet-head"' in side and "dash.pa.close" in side)
 check("every Public id is still on the page once", all(page.count(f'id="{i}"') == 1 for i in (
     "qm-elections-card", "qp5-details-toggle", "qm-dp-stats-road", "qm-dp-stats-who", "qm-dp-stats-announce-list", "qm-dp-stats-reportinbox-list")))
-check("Global side column and the stats window keep the plain layout", "data-pa-item" not in glob_
-      and page.count('data-pa-item="glance"') == 1)
+gside = glob_[glob_.index('class="qm-stats-col qm-pub-side"'):] if 'class="qm-stats-col qm-pub-side"' in glob_ else ""
+check("Global side column has the same headings, map first (owner 28 Dec 2026)",
+      re.findall(r'data-pa-item="(\w+)"', gside)[:1] == ["map"] and 'id="qm-dg-stats-where"' in gside
+      and 'id="qm-dg-stats-pa-map-btn"' in gside and 'id="qm-dg-stats-sheet-title"' in gside)
+check("Global opens with the map and Who lives here open", 'data-pa-open="map who"' in gside)
+check("the stats window keeps the plain layout", page.count('data-pa-item="glance"') == 2
+      and 'id="qm-stats-modal-content" class="qm-stats-panel">' in page)
 check("the heading script is loaded", "js/pub_acc.js" in page)
 
 print("2. One open at a time, scrolling in its own box")
 js = open(os.path.join(ROOT, "static", "js", "pub_acc.js"), encoding="utf-8").read()
-check("one open, the others close; open one cannot be closed to nothing", 'x.classList.toggle("is-open", on)' in js and 'if (it.classList.contains("is-open")) return;' in js)
+check("one open, the others close; open one cannot be closed to nothing", 'x.classList.toggle("is-open", on)' in js and 'if (it.classList.contains("is-open") && chosen) return;' in js)
 check("a heading hides when all its blocks are hidden", "it.hidden = !kids.some(" in js)
+check("defaults open together until the member opens a heading; then one at a time",
+      'root.getAttribute("data-pa-open")' in js and "if (!chosen)" in js and 'root.classList.toggle("pa--multi"' in js)
+djs = open(os.path.join(ROOT, "static", "js", "dashboard.js"), encoding="utf-8").read()
+check("continent map (Asia) in Where members live, kept in one piece past 180°",
+      'cont = level === "continent"' in djs and "x < -30 ? x + 360 : x" in djs and "world_borders.geojson" in djs)
+hjs = open(os.path.join(ROOT, "static", "js", "home_stats.js"), encoding="utf-8").read()
+check("homepage Statistics Asia map: wrapped past 180° and framed on Asia", "wrap: cont === \"AS\"" in hjs and "asiaBox" in hjs)
 check("arrow, Home and End move between headings", all(k in js for k in ('"ArrowDown"', '"ArrowUp"', '"Home"', '"End"')))
 css = open(os.path.join(ROOT, "static", "css", "dashboard_v2.css"), encoding="utf-8").read()
 check("open heading is deep ocean with white words", ".pa-item.is-open:not(#qm-none) > .pa-h .pa-btn { background: var(--qm-ocean, #0C2D52); color: #FFFFFF; }" in css)
