@@ -63,7 +63,7 @@
     var h = Math.floor(ms / 3600000), m = Math.floor((ms % 3600000) / 60000);
     return h >= 1 ? T("status.hours_left", "{n} h left", { n: N(h) }) : T("status.minutes_left", "{n} min left", { n: N(Math.max(1, m)) });
   }
-  var VOTE_ICON = { "1": "▲", "-1": "▼", "0": "👁" };
+  var VOTE_ICON = { "1": "▲", "-1": "▼", "0": "🙏" };
   function voteName(v, kind) {
     if (kind === "remembrance") return T("status.pranam", "Pranam");
     return v === 1 ? T("status.vote_up", "Up") : v === -1 ? T("status.vote_down", "Down") : T("status.vote_seen", "Seen");
@@ -75,7 +75,8 @@
       ended: T("status.out.ended", "Run ended")
     }[o] || o;
   }
-  function relationName(r) { return r ? T("status.rel." + r.toLowerCase().replace(/[^a-z]+/g, "_"), r) : ""; }
+  // The server already names the relation in the member's language, from their own Family Tree.
+  function relationName(r) { return r || ""; }
 
   /* A small picture of a status: its first image, or its text on the theme's colours. */
   function thumb(s, big) {
@@ -175,6 +176,7 @@
     if (x.relation) meta.appendChild(el("small", "st-item-rel", relationName(x.relation)));
     var line = x.round.state === "open" ? hoursLeft(x.round.closes_at) : T("status.waiting_round", "Waiting for the round");
     if (x.my_vote != null) line = VOTE_ICON[String(x.my_vote)] + " " + T("status.voted", "Voted");
+    else if (x.seen && x.can_vote) line += " · " + T("status.not_voted_yet", "not voted yet");
     meta.appendChild(el("small", "st-item-line", line));
     b.appendChild(meta);
     b.addEventListener("click", function () { openViewer(all, all.indexOf(x)); });
@@ -182,7 +184,36 @@
   }
 
   // ---------------------------------------------------------------- viewer
-  var V = null;   // { list, i, img, data, root, ... }
+  // Owner rule 29 Dec 2026: each picture shows for 5 seconds, then the next one (or the next
+  // member's status) comes by itself. Tapping moves on at once. Looking without voting is not a
+  // vote: the member may come back and vote later while voting is open. The clock stops while a
+  // vote is being confirmed, while the status is being edited and while the page is hidden.
+  var SHOW_MS = 5000;
+  var V = null;
+
+  function stopTimer() {
+    if (!V) return;
+    clearTimeout(V.timer);
+    V.timer = null;
+    var on = V.bars.querySelector(".stv-bar.is-on i");
+    if (on) { var w = getComputedStyle(on).width; on.style.animation = "none"; on.style.width = w; }
+  }
+  function startTimer(ms) {
+    if (!V) return;
+    clearTimeout(V.timer);
+    ms = ms || SHOW_MS;
+    var on = V.bars.querySelector(".stv-bar.is-on i");
+    if (on) {
+      on.style.animation = "none"; on.style.width = "0";
+      void on.offsetWidth;   // restart the fill
+      on.style.animation = "stv-fill " + ms + "ms linear forwards";
+    }
+    V.timer = setTimeout(function () { if (V && !V.paused) step(1); }, ms);
+  }
+  document.addEventListener("visibilitychange", function () {
+    if (!V) return;
+    if (document.hidden) { V.paused = true; stopTimer(); } else if (V.paused && !V.confirming) { V.paused = false; startTimer(); }
+  });   // { list, i, img, data, root, ... }
 
   function openViewer(list, index) {
     closeViewer();
@@ -196,7 +227,11 @@
     var who = el("div", "stv-who");
     var close = btn("stv-close", "×", T("status.close", "Close"));
     close.addEventListener("click", closeViewer);
+    var tools = el("span", "stv-tools");
+    // Report or block: the status pauses while the dialog is open and goes on after it closes.
+    tools.addEventListener("click", function () { if (V) { V.confirming = true; stopTimer(); watchSafety(); } }, true);
     head.appendChild(who);
+    head.appendChild(tools);
     head.appendChild(close);
     var stage = el("div", "stv-stage");
     var img = el("img", "stv-img");
@@ -219,14 +254,28 @@
     root.appendChild(foot);
     document.body.appendChild(root);
     document.body.classList.add("stv-open");
-    V = { list: list, i: index, img: 0, root: root, bars: bars, who: who, imgEl: img, textCard: textCard,
+    V = { list: list, i: index, img: 0, root: root, bars: bars, who: who, tools: tools, imgEl: img, textCard: textCard,
           caption: caption, foot: foot, changed: false };
     document.addEventListener("keydown", onKey);
     load();
   }
 
+  function watchSafety() {
+    var seen = false;
+    var t = setInterval(function () {
+      var open = !!document.querySelector(".qs-back");
+      if (open) { seen = true; return; }
+      if (!seen && !V) { clearInterval(t); return; }
+      if (seen || !V) {
+        clearInterval(t);
+        if (V && V.confirming) { V.confirming = false; if (!V.paused) startTimer(); }
+      }
+    }, 250);
+  }
+
   function onKey(e) {
     if (!V) return;
+    if (document.querySelector(".qs-back")) return;   // the Report dialog has the keys
     if (e.key === "Escape") closeViewer();
     else if (e.key === "ArrowRight") step(1);
     else if (e.key === "ArrowLeft") step(-1);
@@ -238,6 +287,7 @@
     V.root.remove();
     document.body.classList.remove("stv-open");
     document.removeEventListener("keydown", onKey);
+    clearTimeout(V.timer);
     V = null;
     if (changed) {
       if (document.getElementById("status-list-sheet") && lastListOpts) openList(lastListOpts);
@@ -289,6 +339,13 @@
     if (d.round.state === "open") bits.push(hoursLeft(d.round.closes_at));
     if (d.edited) bits.push(T("status.edited", "Edited"));
     V.who.appendChild(el("small", "stv-where", bits.join(" · ")));
+    V.tools.innerHTML = "";
+    if (d.role !== "author" && d.author && d.author.id && window.QMSafety) {
+      V.tools.appendChild(window.QMSafety.button({
+        kind: "status", target_id: d.id, user_id: d.author.id, name: d.author.name,
+        onBlocked: function () { if (V) V.changed = true; closeViewer(); }
+      }));
+    }
   }
 
   function paintImage() {
@@ -296,6 +353,7 @@
     V.bars.innerHTML = "";
     for (var k = 0; k < Math.max(1, n); k++) {
       var seg = el("span", "stv-bar" + (k < V.img ? " is-done" : k === V.img ? " is-on" : ""));
+      seg.appendChild(el("i"));
       V.bars.appendChild(seg);
     }
     if (n) {
@@ -311,6 +369,7 @@
     var showCaption = n && !d.theme && d.text;
     V.caption.hidden = !showCaption;
     V.caption.textContent = showCaption ? d.text : "";
+    if (!V.confirming && !V.paused) startTimer();
   }
 
   function paintFoot() {
@@ -328,7 +387,8 @@
         var ed = btn("stv-edit", T("status.edit_until", "Edit (until {time})", { time: timeOf(d.edit_until) }));
         ed.addEventListener("click", function () {
           if (!window.QMStatus.openComposer) return;
-          window.QMStatus.openComposer({ edit: d, onPosted: function () { V.changed = true; V.img = 0; load(); } });
+          V.paused = true; stopTimer();
+          window.QMStatus.openComposer({ edit: d, onPosted: function () { V.paused = false; V.changed = true; V.img = 0; load(); } });
         });
         acts.appendChild(ed);
       }
@@ -363,7 +423,7 @@
       return;
     }
     var row = el("div", "stv-votes");
-    var opts = d.kind === "remembrance" ? [[0, "🙏"]] : [[1, "▲"], [-1, "▼"], [0, "👁"]];
+    var opts = d.kind === "remembrance" ? [[0, "🙏"]] : [[1, "▲"], [-1, "▼"]];
     opts.forEach(function (o) {
       var b = btn("stv-vote stv-vote-" + (o[0] === 1 ? "up" : o[0] === -1 ? "down" : "seen"));
       b.appendChild(el("span", "stv-vote-ico", o[1]));
@@ -375,7 +435,9 @@
               method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ value: o[0] })
             }).then(function (r) {
               d.my_vote = r.my_vote; d.can_vote = false; V.list[V.i].my_vote = r.my_vote; V.changed = true;
+              V.confirming = false;
               paintFoot();
+              startTimer(1500);   // a moment to see "You gave", then the next status
             });
           }, function () { paintFoot(); });
       });
@@ -384,7 +446,7 @@
     f.appendChild(row);
     f.appendChild(el("p", "stv-hint", d.kind === "remembrance"
       ? T("status.remembrance_note", "A remembrance status is not scored and does not climb.")
-      : T("status.vote_note", "Scores stay hidden until {time}. Your vote is final.", { time: timeOf(d.next_round_at) })));
+      : T("status.vote_note_look", "Vote ▲ or ▼, or just look: it moves on in 5 seconds and you can come back to vote. A vote is final; scores show at {time}.", { time: timeOf(d.next_round_at) })));
   }
 
   function lockedVote(v, kind, d) {
@@ -398,6 +460,7 @@
   }
 
   function confirmStrip(container, question, yesText, onYes, onNo) {
+    if (V) { V.confirming = true; stopTimer(); }
     container.innerHTML = "";
     var strip = el("div", "stv-confirm");
     strip.appendChild(el("p", null, question));
@@ -406,7 +469,11 @@
     var yes = btn("stv-yes", yesText);
     var err = el("p", "stv-err");
     err.hidden = true;
-    no.addEventListener("click", function () { if (onNo) onNo(); else paintFoot(); });
+    no.addEventListener("click", function () {
+      if (V) { V.confirming = false; }
+      if (onNo) onNo(); else paintFoot();
+      if (V && !V.paused) startTimer();
+    });
     yes.addEventListener("click", function () {
       yes.disabled = no.disabled = true;
       onYes().catch(function (e) { err.textContent = e.message; err.hidden = false; no.disabled = false; });
@@ -429,7 +496,12 @@
       top.appendChild(el("span", null, " " + T("status.rank_of", "Rank {rank} of {n} · score {score}",
         { rank: N(r.rank), n: N(r.cohort), score: (r.score > 0 ? "+" : "") + N(r.score) })));
       box.appendChild(top);
-      if (r.counts) box.appendChild(el("small", "stv-hint", "▲ " + r.counts.up + "  ▼ " + r.counts.down + "  👁 " + r.counts.eye));
+      if (r.counts) {
+        box.appendChild(el("small", "stv-hint", d.kind === "remembrance"
+          ? T("status.counts_pranam", "🙏 {pranam} · seen by {views}", { pranam: r.counts.pranam, views: r.counts.views })
+          : T("status.counts", "▲ {up} · ▼ {down} · seen by {views} · looked without voting {no_vote}",
+              { up: r.counts.up, down: r.counts.down, views: r.counts.views, no_vote: r.counts.no_vote })));
+      }
     }
     if (d.journey && d.journey.length > 1) {
       var j = el("ol", "stv-journey");

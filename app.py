@@ -2242,6 +2242,21 @@ def api_status_freeze(level):
         conn.close()
 
 
+@app.route("/api/status/stats/<level>/<path:location_id>")
+@login_required
+@_status_error
+def api_status_stats(level, location_id):
+    """Numbers only (open now, kept in Freeze, Top 5, arrived this year) for the Statistics sheet."""
+    if level not in status_core.LEVELS:
+        return jsonify({"error": "Unknown level"}), 404
+    conn = get_db()
+    try:
+        status_core.ensure_tables(conn)
+        return jsonify(status_core.place_stats(conn, level, location_id))
+    finally:
+        conn.close()
+
+
 @app.route("/api/status/history")
 @login_required
 @_status_error
@@ -7446,9 +7461,12 @@ def api_safety_report():
     data = request.get_json(silent=True) or {}
     conn = get_db()
     try:
+        me = conn.execute("SELECT present_location_json FROM users WHERE id = ?", (session["user_id"],)).fetchone()
+        my_loc = json.loads((me["present_location_json"] if me else None) or "{}")
         result = safety_core.report(conn, session["user_id"], data.get("kind"), data.get("target_id"),
                                     data.get("category"), data.get("details"),
-                                    can_see_post=_report_can_see_post(conn, session["user_id"]))
+                                    can_see_post=_report_can_see_post(conn, session["user_id"]),
+                                    can_see_status=lambda sid: status_core.can_see(conn, session["user_id"], my_loc, sid))
     finally:
         conn.close()
     return jsonify({"status": "received", "ref": result["ref"], "already": result["already"]}), 200 if result["already"] else 201
@@ -7510,7 +7528,88 @@ def api_office_abuse_report(report_id):
         conn.close()
     if not report:
         return jsonify({"error": "Report not found"}), 404
+    if report.get("target_kind") == "status":
+        conn = get_db()
+        try:
+            st = conn.execute("SELECT id, state, hidden_reason, current_level, media_count FROM status_posts WHERE id = ?",
+                              (report["target_id"],)).fetchone()
+        finally:
+            conn.close()
+        report["status_post"] = dict(st) if st else None   # None: already deleted or expired
     return jsonify({"report": report})
+
+
+# ---- Status in the Back Office (29 Dec 2026): Mentor removes / restores, Founder settings ----
+
+@app.route("/api/office/status/<int:status_id>/remove", methods=["POST"])
+@login_required
+@_board_error
+def api_office_status_remove(status_id):
+    data = request.get_json(silent=True) or {}
+    conn = get_db()
+    try:
+        user, _viewer = _mentor_viewer(conn)
+        status_core.staff_hide(conn, status_id, user["id"], data.get("reason") or "", actor_role="mentor")
+    except status_core.StatusError as e:
+        return jsonify({"error": str(e), "error_code": e.error_code}), 400
+    finally:
+        conn.close()
+    return jsonify({"ok": True})
+
+
+@app.route("/api/office/status/<int:status_id>/restore", methods=["POST"])
+@login_required
+@_board_error
+def api_office_status_restore(status_id):
+    data = request.get_json(silent=True) or {}
+    conn = get_db()
+    try:
+        user, _viewer = _mentor_viewer(conn)
+        status_core.staff_restore(conn, status_id, user["id"], data.get("note") or "", actor_role="mentor")
+    except status_core.StatusError as e:
+        return jsonify({"error": str(e), "error_code": e.error_code}), 400
+    finally:
+        conn.close()
+    return jsonify({"ok": True})
+
+
+def _founder_user(conn):
+    user = _current_user_row(conn)
+    if not staff_core.is_founder(user):
+        raise PermissionError("Founder only")
+    return user
+
+
+@app.route("/api/office/status/settings", methods=["GET", "POST"])
+@login_required
+@_board_error
+def api_office_status_settings():
+    """Status numbers the Founder may change (owner decision 15): every change is logged in
+    qm_settings_log and in the staff audit log. POST {key, value} or {key, reset: true}."""
+    import settings_core
+    conn = get_db()
+    try:
+        user = _founder_user(conn)
+        status_core.ensure_tables(conn)
+        if request.method == "POST":
+            data = request.get_json(silent=True) or {}
+            key = data.get("key")
+            if key not in status_core.ALL_DEFAULTS:
+                raise ValueError("Unknown setting")
+            before = status_core.config(conn)[key]
+            if data.get("reset"):
+                settings_core.reset(conn, key, user["id"])
+            else:
+                settings_core.set_value(conn, key, data.get("value"), status_core.ALL_DEFAULTS[key], user["id"],
+                                        note=(data.get("note") or "")[:300] or None)
+            staff_core.log_action(conn, user["id"], "founder", "status_setting", "setting", None, target_ref=key,
+                                  before={"value": before}, after={"value": status_core.config(conn)[key]})
+        cfg = status_core.config(conn)
+        items = [{"key": k, "value": cfg[k], "default": d, "changed": cfg[k] != d} for k, d in status_core.ALL_DEFAULTS.items()]
+        log = settings_core.history(conn, "status.", 50)
+    finally:
+        conn.close()
+    return jsonify({"items": items, "log": log})
 
 
 @app.route("/api/office/abuse/<int:report_id>/resolve", methods=["POST"])

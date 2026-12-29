@@ -97,6 +97,7 @@ CREATE TABLE IF NOT EXISTS status_rounds (
     score INTEGER,
     up_n INTEGER, down_n INTEGER, eye_n INTEGER,
     family_up_n INTEGER, family_down_n INTEGER, family_eye_n INTEGER,
+    views_n INTEGER,                              -- owner 29 Dec: everyone who looked, voted or not
     cohort_n INTEGER,
     rank INTEGER,
     outcome TEXT,                                 -- top5 | earth_top5 | frozen | ended | removed
@@ -126,6 +127,16 @@ CREATE TABLE IF NOT EXISTS status_views (
     viewer_id INTEGER NOT NULL,
     first_seen_at TEXT NOT NULL,
     PRIMARY KEY (status_id, viewer_id)
+);
+
+-- Owner rule 29 Dec 2026 05:32 IST: every status keeps total score, positive, negative and total
+-- views per round. A view is one member (resident or family) who opened it in that round, whether
+-- they voted or not; looking without voting is not a vote and the member may come back to vote.
+CREATE TABLE IF NOT EXISTS status_round_views (
+    round_id INTEGER NOT NULL REFERENCES status_rounds(id) ON DELETE CASCADE,
+    viewer_id INTEGER NOT NULL,
+    first_seen_at TEXT NOT NULL,
+    PRIMARY KEY (round_id, viewer_id)
 );
 
 CREATE TABLE IF NOT EXISTS status_family_audience (
@@ -210,6 +221,8 @@ def ensure_tables(conn) -> None:
     for col, decl in (("edited_at", "TEXT"), ("edit_count", "INTEGER NOT NULL DEFAULT 0")):
         if col not in cols:   # a database made by an earlier build of this branch
             conn.execute(f"ALTER TABLE status_posts ADD COLUMN {col} {decl}")
+    if "views_n" not in {r[1] for r in conn.execute("PRAGMA table_info(status_rounds)")}:
+        conn.execute("ALTER TABLE status_rounds ADD COLUMN views_n INTEGER")
     settings_core.ensure_tables(conn)
     conn.commit()
 
@@ -328,6 +341,45 @@ def family_reach(conn, author_id: int) -> dict:
                     label = None
                 out[r["claimed_user_id"]] = label
     return out
+
+
+_KIN_CACHE: dict = {}
+
+
+def _viewer_lang():
+    try:
+        from flask import g, has_request_context
+        return (g.get("lang") if has_request_context() else None) or "en"
+    except Exception:
+        return "en"
+
+
+def relation_to_viewer(conn, viewer_id: int, author_id: int) -> str | None:
+    """What the author is to the viewer ("Mother", "माँ"), from the VIEWER's own kinship walk and in
+    the viewer's language. Walks are cached for a minute (a list shows many statuses)."""
+    import family_kinship
+    import time
+    lang = _viewer_lang()
+    key = (viewer_id, lang)
+    hit = _KIN_CACHE.get(key)
+    if not hit or time.time() - hit[0] > 60:
+        if len(_KIN_CACHE) > 200:
+            _KIN_CACHE.clear()
+        try:
+            hit = (time.time(), family_kinship.kinship_for(conn, viewer_id, lang))
+        except Exception:
+            hit = (time.time(), None)
+        _KIN_CACHE[key] = hit
+    kin = hit[1]
+    if not kin:
+        return None
+    for r in conn.execute("SELECT id FROM family_nodes WHERE claimed_user_id = ?", (author_id,)):
+        if r["id"] in kin.paths:
+            try:
+                return kin.person_label(r["id"])
+            except Exception:
+                return None
+    return None
 
 
 def _claimed_at(conn, user_id):
@@ -506,6 +558,7 @@ def _delete_status(conn, status_id):
     """Everything about one status: votes, rounds, views, audience, images. Rounds must not be
     'open' (the vote trigger refuses deleting votes of an open round)."""
     conn.execute("DELETE FROM status_votes WHERE round_id IN (SELECT id FROM status_rounds WHERE status_id = ?)", (status_id,))
+    conn.execute("DELETE FROM status_round_views WHERE round_id IN (SELECT id FROM status_rounds WHERE status_id = ?)", (status_id,))
     conn.execute("DELETE FROM status_rounds WHERE status_id = ?", (status_id,))
     conn.execute("DELETE FROM status_views WHERE status_id = ?", (status_id,))
     conn.execute("DELETE FROM status_family_audience WHERE status_id = ?", (status_id,))
@@ -559,11 +612,12 @@ def close_due(conn, now=None) -> int:
                              (r["id"],)).fetchall()
         res = [v["value"] for v in votes if v["voter_type"] == "resident"]
         fam = [v["value"] for v in votes if v["voter_type"] == "family"][:cap]
+        views = conn.execute("SELECT COUNT(*) FROM status_round_views WHERE round_id = ?", (r["id"],)).fetchone()[0]
         conn.execute(
             """UPDATE status_rounds SET state = 'closed', closed_at = ?, score = ?, up_n = ?, down_n = ?, eye_n = ?,
-                                       family_up_n = ?, family_down_n = ?, family_eye_n = ? WHERE id = ?""",
+                                       family_up_n = ?, family_down_n = ?, family_eye_n = ?, views_n = ? WHERE id = ?""",
             (_iso(now), sum(res) + sum(fam), res.count(1), res.count(-1), res.count(0),
-             fam.count(1), fam.count(-1), fam.count(0), r["id"]))
+             fam.count(1), fam.count(-1), fam.count(0), max(views, len(votes)), r["id"]))
     if due:
         conn.commit()
     return len(due)
@@ -573,11 +627,15 @@ def cast_vote(conn, voter_id: int, present_location: dict, status_id: int, value
     now = now or _utcnow()
     cfg = config(conn)
     if value not in VOTE_VALUES:
-        raise StatusError("A vote is up, down or seen.", "status.bad_vote")
+        raise StatusError("A vote is up or down.", "status.bad_vote")
     close_due(conn, now)
     st = conn.execute("SELECT * FROM status_posts WHERE id = ?", (status_id,)).fetchone()
     if not st:
         raise LookupError("Status not found")
+    # Owner rule 29 Dec 2026: looking is not a vote. A normal status takes up or down only; a
+    # remembrance status takes Pranam only (stored as 0, never scored).
+    if st["kind"] != "remembrance" and value == 0:
+        raise StatusError("A vote is up or down. Just looking is counted as a view.", "status.bad_vote")
     rnd = _open_round_of(conn, status_id)
     if not rnd or _parse(rnd["closes_at"]) <= now:
         raise StatusForbidden("Voting on this status has closed.", "status.closed")
@@ -608,6 +666,8 @@ def cast_vote(conn, voter_id: int, present_location: dict, status_id: int, value
                  (rnd["id"], voter_id, value, role, _iso(now)))
     conn.execute("INSERT OR IGNORE INTO status_views (status_id, viewer_id, first_seen_at) VALUES (?, ?, ?)",
                  (status_id, voter_id, _iso(now)))
+    conn.execute("INSERT OR IGNORE INTO status_round_views (round_id, viewer_id, first_seen_at) VALUES (?, ?, ?)",
+                 (rnd["id"], voter_id, _iso(now)))
     _voter_karma(conn, voter_id, now, cfg)
     conn.commit()
     return {"status_id": status_id, "my_vote": value, "level": rnd["level"], "closes_at": rnd["closes_at"]}
@@ -630,10 +690,14 @@ def _voter_karma(conn, voter_id, now, cfg):
         karma_core.add_individual_karma(conn, voter_id, "noncommercial", 1, f"Voted on statuses ({day})")
 
 
-def mark_seen(conn, viewer_id: int, status_id: int, now=None) -> None:
+def mark_seen(conn, viewer_id: int, status_id: int, now=None, round_id: int | None = None) -> None:
+    """Seen by this member (New/Seen in the list) and, for an open round, one view in its count."""
     now = now or _utcnow()
     conn.execute("INSERT OR IGNORE INTO status_views (status_id, viewer_id, first_seen_at) VALUES (?, ?, ?)",
                  (status_id, viewer_id, _iso(now)))
+    if round_id:
+        conn.execute("INSERT OR IGNORE INTO status_round_views (round_id, viewer_id, first_seen_at) VALUES (?, ?, ?)",
+                     (round_id, viewer_id, _iso(now)))
     conn.commit()
 
 
@@ -644,9 +708,13 @@ def _counts_public(conn, rnd) -> dict:
     from count_privacy import public_count, HIDDEN
     small = place_member_count(conn, rnd["level"], rnd["location_id"]) < 5
     out = {}
-    for k in ("up_n", "down_n", "eye_n"):
-        total = (rnd[k] or 0) + (rnd["family_" + k] or 0)
-        out[k.replace("_n", "")] = HIDDEN if small and total else public_count(total)
+    ups = (rnd["up_n"] or 0) + (rnd["family_up_n"] or 0)
+    downs = (rnd["down_n"] or 0) + (rnd["family_down_n"] or 0)
+    pranam = (rnd["eye_n"] or 0) + (rnd["family_eye_n"] or 0)
+    views = max(rnd["views_n"] or 0, ups + downs + pranam)
+    raw = {"up": ups, "down": downs, "views": views, "no_vote": views - ups - downs, "pranam": pranam}
+    for k, total in raw.items():
+        out[k] = HIDDEN if small and total else public_count(total)
     return out
 
 
@@ -666,9 +734,9 @@ def status_json(conn, viewer_id: int, st, rnd, role: str, now) -> dict:
     seen = conn.execute("SELECT 1 FROM status_views WHERE status_id = ? AND viewer_id = ?", (st["id"], viewer_id)).fetchone()
     rel = None
     if role in ("family", "resident"):   # a relative living in the same village still shows the relation
-        r = conn.execute("SELECT relation FROM status_family_audience WHERE status_id = ? AND user_id = ?",
-                         (st["id"], viewer_id)).fetchone()
-        rel = r["relation"] if r else None
+        if conn.execute("SELECT 1 FROM status_family_audience WHERE status_id = ? AND user_id = ?",
+                        (st["id"], viewer_id)).fetchone():
+            rel = relation_to_viewer(conn, viewer_id, st["author_id"])
     journey = [round_json(conn, r, False) for r in conn.execute(
         "SELECT * FROM status_rounds WHERE status_id = ? AND state = 'ranked' ORDER BY id", (st["id"],))]
     can_vote = (open_now and role in ("resident", "family") and my is None and not _is_minor(conn, viewer_id))
@@ -682,6 +750,7 @@ def status_json(conn, viewer_id: int, st, rnd, role: str, now) -> dict:
         "role": role, "relation": rel, "seen": bool(seen), "my_vote": my["value"] if my else None,
         "can_vote": bool(can_vote), "round": round_json(conn, rnd, open_now), "journey": journey,
         "next_round_at": _iso(next_round(now, cfg["status.round_hour_ist"])),
+        "hidden": st["state"] == "hidden" and role == "author",
         "edited": bool(st["edited_at"]), "edit_count": st["edit_count"],
         "can_edit": bool(village_open and now <= edit_until), "edit_until": _iso(edit_until) if role == "author" else None,
         "can_delete": bool(village_open),
@@ -711,8 +780,9 @@ def list_for_level(conn, viewer_id: int, present_location: dict, level: str, now
     blocked = _blocked(conn, viewer_id)
     rows = conn.execute(
         """SELECT r.id AS rid FROM status_rounds r JOIN status_posts s ON s.id = r.status_id
-           WHERE r.level = ? AND r.location_id = ? AND r.state IN ('open', 'closed') AND s.state = 'live'""",
-        (level, place["id"])).fetchall()
+           WHERE r.level = ? AND r.location_id = ? AND r.state IN ('open', 'closed')
+             AND (s.state = 'live' OR (s.state = 'hidden' AND s.author_id = ?))""",
+        (level, place["id"], viewer_id)).fetchall()
     out = []
     for row in rows:
         rnd = conn.execute("SELECT * FROM status_rounds WHERE id = ?", (row["rid"],)).fetchone()
@@ -771,7 +841,8 @@ def open_status(conn, viewer_id: int, present_location: dict, status_id: int, no
     if role is None:
         raise StatusForbidden("This status is not shown to you.", "status.not_allowed")
     if role != "archive":
-        mark_seen(conn, viewer_id, status_id, now)
+        counts = role in ("resident", "family") and rnd["state"] == "open" and _parse(rnd["closes_at"]) > now
+        mark_seen(conn, viewer_id, status_id, now, rnd["id"] if counts else None)
     return status_json(conn, viewer_id, st, rnd, role, now)
 
 
@@ -832,7 +903,7 @@ def run_round(conn, now=None) -> dict:
                                    (r["down_n"] or 0) + (r["family_down_n"] or 0), r["posted_at"], r["status_id"]))
         top = []
         for r in cohort:
-            votes = sum((r[k] or 0) for k in ("up_n", "down_n", "eye_n", "family_up_n", "family_down_n", "family_eye_n"))
+            votes = sum((r[k] or 0) for k in ("up_n", "down_n", "family_up_n", "family_down_n"))   # up/down votes only
             if len(top) < 5 and (r["score"] or 0) >= 1 and votes >= cfg["status.min_votes_to_climb"]:
                 top.append(r["id"])
         payments = []
@@ -1006,6 +1077,31 @@ def place_counts(conn, level: str, location_id: str) -> dict:
             "years": {y: {m: shown(n) for m, n in d.items()} for y, d in sorted(years.items(), reverse=True)}}
 
 
+def place_stats(conn, level: str, location_id: str, now=None) -> dict:
+    """Numbers only, for the Statistics sheet: no status text, picture or author ever leaves here, so the
+    numbers may be shown to anyone who may see the place's statistics. The <5 rule hides small places."""
+    from count_privacy import HIDDEN, public_count
+    now = now or _utcnow()
+    small = place_member_count(conn, level, location_id) < 5
+    open_n = conn.execute(
+        """SELECT COUNT(*) FROM status_rounds r JOIN status_posts s ON s.id = r.status_id
+           WHERE r.level = ? AND r.location_id = ? AND r.state = 'open' AND s.state = 'live'""",
+        (level, location_id)).fetchone()[0]
+    counts = place_counts(conn, level, location_id)
+    year = ist_year(now)
+    this_year = {}
+    for row in conn.execute("SELECT metric, n FROM status_counters WHERE scope = 'place' AND scope_id = ? AND level = ? AND year = ?",
+                            (location_id, level, year)):
+        this_year[row["metric"]] = row["n"]
+
+    def shown(n):   # the public Statistics rule: <5 hidden, the rest rounded to the nearest 5
+        return HIDDEN if small and n else public_count(n)
+    arrived = this_year.get("posted", 0) if level == "village" else this_year.get("reached", 0)
+    return {"level": level, "location_id": location_id, "year": year,
+            "open_now": shown(open_n), "frozen_now": shown(counts["frozen_now"]), "top5_now": shown(counts["top5_now"]),
+            "arrived_this_year": shown(arrived), "top5_this_year": shown(this_year.get("top5", 0))}
+
+
 def user_history(conn, user_id: int, year: int | None = None, now=None) -> dict:
     """Numbers only (owner rule): posted, reached, Top-5, frozen now, removed per level, Qoins."""
     now = now or _utcnow()
@@ -1056,6 +1152,36 @@ def staff_hide(conn, status_id: int, staff_user_id: int, reason: str, actor_role
                           location_id=rnd["location_id"] if rnd else st["village_id"],
                           before={"text": st["text"][:200], "author_id": st["author_id"]}, note=reason, commit=False)
     _delete_status(conn, status_id)
+    conn.commit()
+
+
+def hide_if_reported(conn, status_id: int, now=None) -> bool:
+    """Called after a report is filed. When `status.report_hide_count` different members have open
+    reports on a live status, it is hidden from everyone but its author until a Mentor removes or
+    restores it. Its round keeps its time; a hidden status is not ranked (run_round ranks live ones)."""
+    now = now or _utcnow()
+    n = conn.execute("SELECT COUNT(DISTINCT reporter_user_id) FROM abuse_reports WHERE target_kind = 'status' "
+                     "AND target_id = ? AND status = 'open'", (status_id,)).fetchone()[0]
+    if n < config(conn)["status.report_hide_count"]:
+        return False
+    cur = conn.execute("UPDATE status_posts SET state = 'hidden', hidden_reason = 'reports' WHERE id = ? AND state = 'live'",
+                       (status_id,))
+    conn.commit()
+    return bool(cur.rowcount)
+
+
+def staff_restore(conn, status_id: int, staff_user_id: int, note: str = "", actor_role: str = "staff") -> None:
+    """A Mentor finds nothing wrong with a status hidden by reports: it shows again. If its round
+    closed meanwhile it is ranked at the next daily round."""
+    st = conn.execute("SELECT * FROM status_posts WHERE id = ?", (status_id,)).fetchone()
+    if not st:
+        raise LookupError("Status not found")
+    if st["state"] != "hidden":
+        raise StatusError("This status is not hidden.", "status.not_hidden")
+    conn.execute("UPDATE status_posts SET state = 'live', hidden_reason = NULL WHERE id = ?", (status_id,))
+    import staff_core
+    staff_core.log_action(conn, staff_user_id, actor_role, "status_restore", "status", status_id,
+                          location_id=st["village_id"], note=note or None, commit=False)
     conn.commit()
 
 

@@ -2931,3 +2931,54 @@ the 13 languages (`explore.watch.*`, `explore.rating.*`, `explore.perception.*`,
 *This document supersedes all prior versions of `docs/HANDOVER.md`. For the concise, frequently
 updated status tracker, see `docs/MASTER_STATUS.md`. For a partner- and public-facing overview of
 the project, see `docs/QUMANITY_WHITEPAPER.md`.*
+
+## 25. Status: 24-hour posts that climb from Village to Earth — December 2026
+
+*Added 29 December 2026.* A member may post one **Status** (words, up to 5 pictures, or a card made
+in the composer) every 24 hours. It opens in the member's village and among their family for 24
+hours. One daily world round at 06:00 IST ranks every closed round: the Top 5 of each place climb to
+the next level (Village → Tehsil → District → State → Zone → Country → Continent → Earth) with a
+fresh 24 hours there. Design and the owner's 15 decisions:
+https://claude.ai/artifact/8sdN2r8r65NhERd9HuGYdn. Owner corrections after the design are listed
+below and win over the design where they differ.
+
+**Files.** `status_core.py` (posting, edit/delete windows, votes, views, rounds, ladder, Freeze,
+counters, reports, settings), `status_rewards_core.py` (Qoin amounts; minting only through
+`wallet_core.mint_qoins`), `status_media_core.py` (pictures in the separate `status_media.db`,
+EXIF stripped, drafts purged), `static/js/status.js` (list, 5-second viewer, family row, Freeze tab,
+Private-account history), `static/js/status_composer.js`, `static/css/status.css`. Migrations
+100–104. Tests: `tests/test_status_core.py`, `tests/test_status_media.py`.
+
+**Rules held by the server (never by the page):**
+- Posting and voting from age 18; accounts older than 24 hours; demo members never mint.
+- **Edit** for the first `status.edit_minutes` (60) minutes; votes given before an edit stay.
+  **Delete** any time during its 24 hours at Village. Once it has climbed, neither.
+- **Who sees statuses:** only people whose present place is in the status's chain (and, at Village,
+  the author's family through the kinship walk, link at least 72 hours old, at most 25 family votes).
+  Subscribers and other outside viewers of a place see its board posts and statistics, **never** its
+  statuses, live or in Freeze (owner 29 Dec 2026, replaces decision 11).
+- **Votes:** ▲ or ▼, final, hidden until the round. Looking is not a vote: every resident or family
+  viewer of an open round is counted once in `status_round_views`. Each round keeps score, up, down,
+  views (`status_rounds.views_n`) and "looked without voting". Remembrance statuses take Pranam only,
+  are not scored and do not climb.
+- **Climb:** score ≥ 1 and at least `status.min_votes_to_climb` (3) up/down votes. Positive
+  non-Top-5 rounds are kept in **Freeze** for `status.freeze_days` (365); a score ≤ 0 at Village is
+  deleted, at Tehsil or above it ends the run. Rewards per `status_rewards_core.DEFAULTS` (Village
+  6-5-4-3-2 … Earth 300-240-180-135-90, village cap 40 a day). Voters earn Karma only.
+- **Reports:** `safety_core` kind `status`. When `status.report_hide_count` (3) different members
+  have open reports, the status is hidden from everyone but its author until a Mentor removes it
+  (`/api/office/status/<id>/remove`, audit-logged, pays nothing) or restores it (`.../restore`).
+- **Settings:** every number above lives in `qm_settings`; Back Office → Status settings is
+  Founder-only and every change is written to `qm_settings_log` and `staff_actions`.
+- **Statistics:** `/api/status/stats/<level>/<id>` gives numbers only (open now, arrived this year,
+  Top 5 this year, kept in Freeze) with the <5 rule; it is the only status data an outsider can get.
+
+**Job.** `_run_status_tick` every 5 minutes (off under `QM_DISABLE_SCHEDULER`): runs the day's round
+once after 06:00 IST (lock row in `status_job_runs`), then purges Freeze rounds whose year is over
+(counters in `status_counters` are kept for ever) and old picture drafts.
+
+**Screens.** Board: "Status" button with a badge for unseen ones. Status list: Your status · My
+family (open for voting) · My village (New / Seen). Viewer: each status (each picture) shows for
+5 seconds, then the next; tapping moves on; it pauses while a vote is confirmed, the Report dialog
+is open, or the page is hidden. Frozen view: Posts | Statuses. Private account: yearly Status record.
+All labels are in the 13-language catalogue (area `board`, `office`, `errors`).

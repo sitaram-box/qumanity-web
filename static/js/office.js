@@ -154,11 +154,12 @@
     officeShowList();
     apDetail.innerHTML = "";
     apDetail.appendChild(apEl("p", "qm-dash-empty", T("office.select_item", "Select an item from the list.")));
-    if (key === "staff" || key === "audit" || key === "agents" || key === "suppliers" || key === "explorer" || key === "stamps") {
+    if (key === "staff" || key === "audit" || key === "agents" || key === "suppliers" || key === "explorer" || key === "stamps" || key === "status_settings") {
       shell.classList.add("is-tool");
       listTitle.textContent = { staff: T("office.tool.staff", "Staff and roles"), audit: T("office.tool.audit", "Audit log"),
         agents: T("office.tool.agents", "Agents"), suppliers: T("office.tool.suppliers", "Supplier directory"),
-        explorer: T("office.tool.explorer", "Location Explorer"), stamps: T("office.tool.stamps", "Stamps") }[key];
+        explorer: T("office.tool.explorer", "Location Explorer"), stamps: T("office.tool.stamps", "Stamps"),
+        status_settings: T("office.tool.status_settings", "Status settings") }[key];
       listCount.textContent = "";
       apList.innerHTML = "";
       if (key === "staff") apOpenStaff();
@@ -166,6 +167,7 @@
       else if (key === "suppliers") openSuppliers();
       else if (key === "explorer") openExplorer();
       else if (key === "stamps") openStamps();
+      else if (key === "status_settings") openStatusSettings();
       else openAgents();
       officeShowDetail();
       return;
@@ -497,6 +499,7 @@
       if (r.details) apDetail.appendChild(apEl("p", "ap-detail-body", T("office.abuse.details", "What the reporter said: {text}", { text: r.details })));
       apDetail.appendChild(apEl("p", "ap-detail-meta", T("office.abuse.snapshot", "Copy of what was reported, taken when the report was made:")));
       apDetail.appendChild(apEl("pre", "ap-detail-body", r.snapshot || "—"));
+      if (r.target_kind === "status") apDetail.appendChild(statusReportBox(r, id));
       if (r.status !== "open") {
         if (r.resolution_note) apDetail.appendChild(apEl("p", "ap-detail-meta", T("office.note_is", "Note: {note}", { note: r.resolution_note })));
         return;
@@ -520,6 +523,103 @@
       actions.appendChild(note); actions.appendChild(dismiss); actions.appendChild(act);
       apDetail.appendChild(actions);
     }).catch(function (e) { apDetail.innerHTML = ""; apDetail.appendChild(apEl("p", "qm-dash-empty", e.message)); });
+  }
+
+  // ---- Status (29 Dec 2026): a reported status can be removed or, if reports hid it, restored ----
+  function statusReportBox(r, reportId) {
+    var box = apEl("div", "ap-status-box");
+    var st = r.status_post;
+    if (!st) { box.appendChild(apEl("p", "ap-detail-meta", T("office.status.gone", "This status is no longer there (deleted, removed or expired)."))); return box; }
+    box.appendChild(apEl("p", "ap-detail-meta", st.state === "hidden"
+      ? T("office.status.hidden", "Hidden from members after reports, until you decide. Level: {level}.", { level: T("office.level." + st.current_level, st.current_level) })
+      : T("office.status.live", "Live now at {level} level.", { level: T("office.level." + st.current_level, st.current_level) })));
+    var reason = document.createElement("input");
+    reason.type = "text"; reason.className = "ap-reply-input"; reason.maxLength = 300;
+    reason.placeholder = T("office.status.reason_ph", "Reason (shown in the audit log)");
+    var row = apEl("div", "ap-actions");
+    var remove = apEl("button", "qm-btn qm-btn-primary", T("office.status.remove", "Remove status"));
+    remove.type = "button";
+    remove.addEventListener("click", function () {
+      if (!reason.value.trim()) { reason.focus(); return; }
+      remove.disabled = true;
+      apApi("/api/office/status/" + st.id + "/remove", { reason: reason.value.trim() })
+        .then(function () { return r.status === "open" ? apApi("/api/office/abuse/" + reportId + "/resolve", { resolution: "actioned", note: T("office.status.removed_note", "Status removed: {reason}", { reason: reason.value.trim() }) }) : null; })
+        .then(function () { apLoadFeed(); apOpenAbuse(reportId); })
+        .catch(function (e) { remove.disabled = false; alert(e.message); });
+    });
+    row.appendChild(reason);
+    row.appendChild(remove);
+    if (st.state === "hidden") {
+      var restore = apEl("button", "qm-btn qm-btn-ghost", T("office.status.restore", "Restore status"));
+      restore.type = "button";
+      restore.addEventListener("click", function () {
+        restore.disabled = true;
+        apApi("/api/office/status/" + st.id + "/restore", { note: reason.value.trim() })
+          .then(function () { apLoadFeed(); apOpenAbuse(reportId); })
+          .catch(function (e) { restore.disabled = false; alert(e.message); });
+      });
+      row.appendChild(restore);
+    }
+    box.appendChild(row);
+    return box;
+  }
+
+  // Founder-only Status settings (owner decision 15). Every change is logged; "Back to default" too.
+  function openStatusSettings() {
+    apDetail.innerHTML = "";
+    apDetail.appendChild(apEl("p", "qm-dash-empty", T("office.loading", "Loading…")));
+    function render(d) {
+      apDetail.innerHTML = "";
+      apDetail.appendChild(apEl("h3", "ap-detail-title", T("office.tool.status_settings", "Status settings")));
+      apDetail.appendChild(apEl("p", "ap-detail-meta", T("office.status.settings_intro", "Founder only. Numbers take effect at once; the daily round uses them from its next run. Lists keep their length.")));
+      var tbl = apEl("table", "of-table of-status-settings");
+      var head = apEl("tr");
+      [T("office.status.col_setting", "Setting"), T("office.status.col_value", "Value"), T("office.status.col_default", "Default"), ""].forEach(function (h) { head.appendChild(apEl("th", null, h)); });
+      tbl.appendChild(head);
+      d.items.forEach(function (it) {
+        var tr = apEl("tr", it.changed ? "is-changed" : "");
+        var name = apEl("td", null, T("office.status.key." + it.key.replace(/\./g, "_"), it.key));
+        name.style.minWidth = "14em"; name.title = it.key;
+        tr.appendChild(name);
+        var td = apEl("td");
+        var input = document.createElement("input");
+        input.className = "ap-reply-input"; input.value = JSON.stringify(it.value);
+        input.size = Math.max(4, Math.min(48, input.value.length + 2));
+        input.style.width = "auto";
+        input.setAttribute("aria-label", it.key);
+        td.appendChild(input);
+        tr.appendChild(td);
+        tr.appendChild(apEl("td", null, JSON.stringify(it.default)));
+        var act = apEl("td");
+        var save = apEl("button", "qm-btn qm-btn-primary of-small-btn", T("office.status.save", "Save"));
+        save.type = "button";
+        save.addEventListener("click", function () {
+          var v;
+          try { v = JSON.parse(input.value); } catch (e) { alert(T("office.status.bad_value", "Write a number, or a list like [100, 80, 60, 45, 30].")); return; }
+          save.disabled = true;
+          apApi("/api/office/status/settings", { key: it.key, value: v }).then(render).catch(function (e) { save.disabled = false; alert(e.message); });
+        });
+        act.appendChild(save);
+        if (it.changed) {
+          var back = apEl("button", "qm-btn qm-btn-ghost of-small-btn", T("office.status.reset", "Back to default"));
+          back.type = "button";
+          back.addEventListener("click", function () { apApi("/api/office/status/settings", { key: it.key, reset: true }).then(render).catch(function (e) { alert(e.message); }); });
+          act.appendChild(back);
+        }
+        tr.appendChild(act);
+        tbl.appendChild(tr);
+      });
+      var wrap = apEl("div", "of-table-wrap");
+      wrap.style.overflowX = "auto";
+      wrap.appendChild(tbl);
+      apDetail.appendChild(wrap);
+      apDetail.appendChild(apEl("h4", null, T("office.status.log", "Changes")));
+      if (!d.log.length) apDetail.appendChild(apEl("p", "qm-dash-empty", T("office.status.no_changes", "No changes yet.")));
+      d.log.forEach(function (l) {
+        apDetail.appendChild(apEl("p", "ap-detail-meta", l.changed_at.slice(0, 16).replace("T", " ") + " · " + T("office.status.key." + l.key.replace(/\./g, "_"), l.key) + ": " + (l.old_json || "—") + " → " + (l.new_json || T("office.status.default_word", "default"))));
+      });
+    }
+    apGet("/api/office/status/settings").then(render).catch(function (e) { apDetail.innerHTML = ""; apDetail.appendChild(apEl("p", "qm-dash-empty", e.message)); });
   }
 
   // ---- new in the Back Office: Local Area moves, Cases (read-only), Agents roster ----

@@ -481,6 +481,7 @@ def sidebar(conn, v) -> dict:
             {"key": "audit", "label": _t("office.tool.audit")},
             {"key": "q_cards", "label": _t("office.tool.q_cards"), "href": "/admin/q-cards"},
             {"key": "database", "label": _t("office.tool.database"), "href": "/admin/database"},
+            {"key": "status_settings", "label": _t("office.tool.status_settings")},   # Status, owner decision 15
         ]
     if v["agent"]:
         tools.append({"key": "suppliers", "label": _t("office.tool.suppliers")})

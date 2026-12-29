@@ -43,7 +43,7 @@ CREATE TABLE IF NOT EXISTS abuse_reports (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     reporter_user_id INTEGER NOT NULL,     -- staff only; never shown to the reported member
     reported_user_id INTEGER,              -- the author of the reported item (NULL if unknown)
-    target_kind TEXT NOT NULL,             -- member | qmail | board_post | board_comment | chat
+    target_kind TEXT NOT NULL,             -- member | qmail | board_post | board_comment | chat | status
     target_id INTEGER NOT NULL,
     category TEXT NOT NULL,                -- see CATEGORIES
     details TEXT,                          -- the reporter's own words
@@ -62,7 +62,7 @@ CREATE UNIQUE INDEX IF NOT EXISTS idx_abuse_reports_open_once
     ON abuse_reports(reporter_user_id, target_kind, target_id) WHERE status = 'open';
 """
 
-TARGET_KINDS = ("member", "qmail", "board_post", "board_comment", "chat")
+TARGET_KINDS = ("member", "qmail", "board_post", "board_comment", "chat", "status")
 
 # category -> priority. Rule 3(2)(b): content exposing a person's private area, nudity or sexual
 # acts, or impersonation, must be removed within 2 hours of an individual's complaint. Rule 3(2)(a)
@@ -172,7 +172,7 @@ def my_blocks(conn, user_id) -> list:
 
 # ---- reporting ----
 
-def _snapshot_and_author(conn, reporter_user_id, kind, target_id, can_see_post=None):
+def _snapshot_and_author(conn, reporter_user_id, kind, target_id, can_see_post=None, can_see_status=None):
     """(reported_user_id, snapshot text) for a target the reporter can see; LookupError otherwise.
     `can_see_post(post_row)` is the board residency check, passed in by the caller so this module
     stays free of the board's own rules."""
@@ -205,6 +205,14 @@ def _snapshot_and_author(conn, reporter_user_id, kind, target_id, can_see_post=N
         if not row or row["user_id"] == reporter_user_id or (can_see_post and not can_see_post(row)):
             raise LookupError("Comment not found")
         return row["user_id"], f"Comment on post {row['id']} ({row['level']} {row['group_id']}):\n\n{row['text'] or ''}"
+    if kind == "status":
+        # A 24-hour Status (status_core, 29 Dec 2026). `can_see_status(status_id)` is the caller's
+        # status_core.can_see with the reporter's present location.
+        row = conn.execute("SELECT * FROM status_posts WHERE id = ?", (target_id,)).fetchone()
+        if not row or row["author_id"] == reporter_user_id or (can_see_status and not can_see_status(target_id)):
+            raise LookupError("Status not found")
+        return row["author_id"], (f"Status ({row['kind']}, {row['media_count']} picture(s)) at {row['current_level']}\n"
+                                  f"Posted: {row['created_at']}\n\n{row['text'] or ''}")
     if kind == "chat":
         chat = conn.execute("SELECT * FROM private_chats WHERE id = ?", (target_id,)).fetchone()
         if not chat or reporter_user_id not in (chat["user_lo"], chat["user_hi"]):
@@ -221,7 +229,7 @@ def _snapshot_and_author(conn, reporter_user_id, kind, target_id, can_see_post=N
     raise ValueError("Choose what you are reporting")
 
 
-def report(conn, reporter_user_id, kind, target_id, category, details=None, can_see_post=None) -> dict:
+def report(conn, reporter_user_id, kind, target_id, category, details=None, can_see_post=None, can_see_status=None) -> dict:
     """Files one report. Reporting the same item again while the first report is open answers with
     that report instead of making a second one."""
     ensure_tables(conn)
@@ -244,7 +252,7 @@ def report(conn, reporter_user_id, kind, target_id, category, details=None, can_
     ).fetchone()
     if existing:
         return {"id": existing["id"], "ref": ref(existing["id"]), "due_at": existing["due_at"], "already": True}
-    reported_user_id, snapshot = _snapshot_and_author(conn, reporter_user_id, kind, target_id, can_see_post)
+    reported_user_id, snapshot = _snapshot_and_author(conn, reporter_user_id, kind, target_id, can_see_post, can_see_status)
     now = _now()
     priority = CATEGORIES[category]
     due = now + dt.timedelta(hours=PRIORITY_HOURS[priority])
@@ -256,6 +264,10 @@ def report(conn, reporter_user_id, kind, target_id, category, details=None, can_
          (snapshot or "")[:MAX_SNAPSHOT], priority, _iso(due), _iso(now)),
     )
     conn.commit()
+    if kind == "status":
+        # Three reports from different members hide a status until a Mentor looks (Status design).
+        import status_core
+        status_core.hide_if_reported(conn, target_id)
     return {"id": cur.lastrowid, "ref": ref(cur.lastrowid), "due_at": _iso(due), "already": False}
 
 

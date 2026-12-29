@@ -157,6 +157,23 @@
       if (kids.length > 12) placesCard.appendChild(el("p", "bsh-note", T("board.st.places_more", "and {n} more", { n: N(kids.length - 12) })));
       box.appendChild(placesCard);
     }
+
+    var st = data.status;
+    if (st) {
+      var stCard = card("bst-status", T("board.st.status_title", "Statuses"), T("board.st.status_sub", "Numbers only. Statuses themselves are seen only by people who live here."));
+      var grid = el("div", "bst-st-grid");
+      [[T("board.st.status_open", "Open for voting now"), st.open_now],
+       [cur.level === "village" ? T("board.st.status_posted_year", "Posted here in {year}", { year: String(st.year) }) : T("board.st.status_reached_year", "Reached here in {year}", { year: String(st.year) }), st.arrived_this_year],
+       [T("board.st.status_top5_year", "Top 5 here in {year}", { year: String(st.year) }), st.top5_this_year],
+       [T("board.st.status_frozen", "Kept in Freeze now"), st.frozen_now]].forEach(function (r) {
+        var c = el("div", "bst-st-cell");
+        c.appendChild(el("b", "bst-st-n", count(r[1])));
+        c.appendChild(el("span", "bst-st-label", r[0]));
+        grid.appendChild(c);
+      });
+      stCard.appendChild(grid);
+      box.appendChild(stCard);
+    }
   }
 
   function drawPeople() {
@@ -350,6 +367,7 @@
     getJSON(statsUrl).then(done("stats")).catch(function () { done("stats")({ total_humans: 0 }); });
     getJSON("/api/wallet/balance/" + level + "/" + encodeURIComponent(id)).then(done("wallet")).catch(function () {});
     getJSON("/api/karma/collective/" + level + "/" + encodeURIComponent(id)).then(done("karma")).catch(function () {});
+    getJSON("/api/status/stats/" + level + "/" + encodeURIComponent(id)).then(done("status")).catch(function () {});
     setTimeout(function () { var c = sheet.querySelector(".bsh-close"); if (c) c.focus(); }, 30);
   }
 

@@ -171,10 +171,21 @@ def test_votes_and_hidden_score():
     check("resident's view has no score while open", "score" not in v["round"] and v["can_vote"] is True)
     raw = json.dumps(v)
     check("no score anywhere in the open JSON", '"score"' not in raw and '"up"' not in raw)
+    raises("just looking is not a vote (0 refused on a normal status)",
+           lambda: sc.cast_vote(conn, r2, V1, sid, 0, now=T0 + dt.timedelta(hours=3)), "status.bad_vote")
+    sc.cast_vote(conn, r2, V1, sid, 1, now=T0 + dt.timedelta(hours=4))
+    check("a member who only looked can come back and vote later", True)
+    r3 = member()
+    sc.open_status(conn, r3, V1, sid, now=T0 + dt.timedelta(hours=5))
+    sc.open_status(conn, r3, V1, sid, now=T0 + dt.timedelta(hours=6))
+    sc.open_status(conn, a, V1, sid, now=T0 + dt.timedelta(hours=6))
     raises("voting after 24 hours refused", lambda: sc.cast_vote(conn, r2, V1, sid, 1, now=T0 + dt.timedelta(hours=25)),
            "status.closed")
     v = sc.open_status(conn, r2, V1, sid, now=T0 + dt.timedelta(hours=25))
-    check("after the close the score is shown", v["round"]["score"] == 1 and v["round"]["state"] == "closed")
+    check("after the close the score is shown", v["round"]["score"] == 2 and v["round"]["state"] == "closed")
+    rr = conn.execute("SELECT * FROM status_rounds WHERE status_id = ?", (sid,)).fetchone()
+    check(f"round keeps score, positive, negative and views (views {rr['views_n']}: 2 voters + 1 looker, once each, author not counted)",
+          rr["score"] == 2 and rr["up_n"] == 2 and rr["down_n"] == 0 and rr["views_n"] == 3)
     check("counts use the <5 rule", v["round"]["counts"]["up"] == "<5")
     sc.run_round(conn, ROUND1)  # tidy up for the later tests
 
@@ -220,7 +231,7 @@ def test_round_ladder():
         for j in range(ups):
             sc.cast_vote(conn, voters[j], v1, sid, 1, now=T0 + dt.timedelta(hours=2))
         if score == 0:
-            sc.cast_vote(conn, voters[0], v1, sid, 0, now=T0 + dt.timedelta(hours=2))
+            sc.open_status(conn, voters[0], v1, sid, now=T0 + dt.timedelta(hours=2))   # looked, did not vote
         if score < 0:
             for j in range(2):
                 sc.cast_vote(conn, voters[j], v1, sid, -1, now=T0 + dt.timedelta(hours=2))
@@ -341,7 +352,7 @@ def test_family():
     sid = sc.post_status(conn, people["Author"], v1, "Happy birthday Maa", now=T0)
     fam = sc.family_list(conn, people["Father"], now=T0)
     check("father in another village sees it in Family Status", [s["id"] for s in fam] == [sid] and fam[0]["role"] == "family"
-          and fam[0]["relation"] == "Father")
+          and fam[0]["relation"] == "Son")   # what the author is to the viewer, from the viewer's own walk
     check("stranger sees nothing", sc.family_list(conn, stranger, now=T0) == [])
     sc.cast_vote(conn, people["Father"], v2, sid, 1, now=T0 + dt.timedelta(hours=1))
     sc.cast_vote(conn, people["Mother"], V3, sid, 1, now=T0 + dt.timedelta(hours=1))
@@ -416,6 +427,11 @@ def test_api():
     check("level list 200", res.status_code == 200 and any(s["id"] == sid for s in res.get_json()["statuses"]))
     check("history 200", client.get("/api/status/history").status_code == 200)
     check("freeze 200", client.get("/api/status/freeze/village").status_code == 200)
+    res = client.get("/api/status/stats/village/" + V1["village"]["id"])
+    j = res.get_json() or {}
+    check("statistics numbers 200, numbers only", res.status_code == 200 and "open_now" in j and "statuses" not in j
+          and "API check" not in res.get_data(as_text=True))
+    check("statistics unknown level 404", client.get("/api/status/stats/moon/X").status_code == 404)
 
 def test_edit_and_delete_windows():
     print("Edit for 1 hour, delete only during the village 24 hours (owner 29 Dec 2026)")
@@ -467,9 +483,51 @@ def test_outside_viewers_never_see_statuses():
         sys.modules.pop("location_access_core", None)
 
 
+def test_reports_hide_and_staff():
+    print("Reports: 3 members hide a status; a Mentor restores or removes it")
+    import safety_core
+    now = dt.datetime.now(dt.timezone.utc)
+    a = member(base=now)
+    rs = [member(base=now) for _ in range(4)]
+    staff = member(base=now)
+    sid = sc.post_status(conn, a, V1, "Reported status", now=now - dt.timedelta(minutes=2))
+    yes = lambda *_a, **_k: True
+    for r in rs[:2]:
+        safety_core.report(conn, r, "status", sid, "spam", can_see_status=yes)
+    st = conn.execute("SELECT state FROM status_posts WHERE id = ?", (sid,)).fetchone()["state"]
+    check("two reports do not hide it", st == "live")
+    again = safety_core.report(conn, rs[0], "status", sid, "spam", can_see_status=yes)
+    check("the same member reporting again counts once", again["already"] and
+          conn.execute("SELECT state FROM status_posts WHERE id = ?", (sid,)).fetchone()["state"] == "live")
+    safety_core.report(conn, rs[2], "status", sid, "spam", can_see_status=yes)
+    st = conn.execute("SELECT state, hidden_reason FROM status_posts WHERE id = ?", (sid,)).fetchone()
+    check("three members' reports hide it", st["state"] == "hidden" and st["hidden_reason"] == "reports")
+    check("hidden from other members", all(x["id"] != sid for x in sc.list_for_level(conn, rs[3], V1, "village", now=now)["statuses"]))
+    check("its author still sees it", any(x["id"] == sid for x in sc.list_for_level(conn, a, V1, "village", now=now)["statuses"]))
+    sc.staff_restore(conn, sid, staff, "nothing wrong")
+    check("a Mentor restores it", conn.execute("SELECT state FROM status_posts WHERE id = ?", (sid,)).fetchone()["state"] == "live")
+    check("restore is in the staff log", conn.execute(
+        "SELECT COUNT(*) FROM staff_actions WHERE action = 'status_restore' AND CAST(target_id AS TEXT) = ?", (str(sid),)).fetchone()[0] == 1)
+    sc.staff_hide(conn, sid, staff, "rule break")
+    gone = conn.execute("SELECT state FROM status_posts WHERE id = ?", (sid,)).fetchone()
+    check("a Mentor removes it", gone is None or gone["state"] not in ("live", "hidden"))
+    raises("a removed status cannot be voted on", lambda: sc.cast_vote(conn, rs[3], V1, sid, 1, now=now))
+
+
+def test_settings_founder_only():
+    print("Status settings: Founder only")
+    client = appmod.app.test_client()
+    m = member(base=dt.datetime.now(dt.timezone.utc))
+    with client.session_transaction() as s:
+        s["user_id"] = m
+    check("a member gets no settings", client.get("/api/office/status/settings").status_code in (401, 403))
+    check("a member cannot change one", client.post("/api/office/status/settings",
+          json={"key": "status.edit_minutes", "value": 5}).status_code in (401, 403))
+
+
 for t in (test_amounts, test_post_rules, test_votes_and_hidden_score, test_remembrance, test_round_ladder,
           test_village_cap, test_family, test_demo_and_privacy, test_api, test_edit_and_delete_windows,
-          test_outside_viewers_never_see_statuses):
+          test_outside_viewers_never_see_statuses, test_reports_hide_and_staff, test_settings_founder_only):
     t()
 
 conn.close()
