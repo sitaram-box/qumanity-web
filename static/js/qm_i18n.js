@@ -350,7 +350,28 @@
     wrap.__qmPicker = true;
     var p = { btn: btn, menu: menu };
     pickers.push(p);
-    function close() { menu.hidden = true; btn.setAttribute("aria-expanded", "false"); }
+    // Visitors' menu (owner 29 Dec 2026): two choices, Indian Sub-continent and World; the chosen
+    // group's languages show below them. Each opening starts again from the two choices.
+    var tabs = menu.querySelectorAll("[data-qm-lang-tab]");
+    function showGroup(group) {
+      if (group) menu.setAttribute("data-qm-group", group); else menu.removeAttribute("data-qm-group");
+      Array.prototype.forEach.call(tabs, function (t) {
+        var on = t.getAttribute("data-qm-lang-tab") === group;
+        t.classList.toggle("is-on", on);
+        t.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      Array.prototype.forEach.call(menu.querySelectorAll("[data-qm-lang-in]"), function (li) {
+        li.hidden = li.getAttribute("data-qm-lang-in") !== group;
+      });
+    }
+    menu.addEventListener("click", function (e) {
+      var t = e.target.closest("[data-qm-lang-tab]");
+      if (!t) return;
+      e.stopPropagation();
+      showGroup(t.getAttribute("data-qm-lang-tab"));
+      fit();
+    });
+    function close() { menu.hidden = true; btn.setAttribute("aria-expanded", "false"); if (tabs.length) showGroup(null); }
     // Keep the open menu on screen (owner 27 Dec 2026): where the button sits near the left edge
     // (Q-Mail on phones), a right-aligned menu ran off the left side, so it opens rightwards instead.
     function fit() {

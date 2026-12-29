@@ -43,3 +43,15 @@ body.qm-vedic .qm-lang-pop .qm-lang-btn[aria-expanded="true"] { border-color: #0
   border-top: 1px solid rgba(127, 127, 127, 0.35);
   font: 0.82rem/1.35 system-ui, -apple-system, "Segoe UI", sans-serif; opacity: 0.85;
 }
+
+/* Visitors' language menu: first the two groups, then the chosen group's languages below
+   (owner 29 Dec 2026). Loaded wherever the visitor menu can show (home, About, public pages). */
+.qm-lang-menu .qm-lang-tabs { display: flex; gap: 6px; padding: 4px; list-style: none; }
+.qm-lang-menu .qm-lang-tabs .qm-lang-tab {
+  flex: 1 1 0; justify-content: center; min-height: 44px; padding: 8px 10px; line-height: 1.25;
+  border: 1.5px solid #0C2D52; border-radius: 9px; background: #FFFFFF; color: #0C2D52; text-shadow: none;
+  font-weight: 600; text-align: center; cursor: pointer;
+}
+.qm-lang-menu .qm-lang-tabs .qm-lang-tab.is-on { background: #0C2D52; border-color: #0C2D52; color: #FFFFFF; }
+.qm-lang-menu[data-qm-group] .qm-lang-tabs { margin-bottom: 4px; padding-bottom: 8px; border-bottom: 1px solid rgba(127, 127, 127, 0.35); }
+.qm-lang-menu li[data-qm-lang-in][hidden] { display: none; }

@@ -147,6 +147,15 @@ finally:
 home = appmod.app.test_client().get("/").get_data(as_text=True)
 check("Spanish is ready, so the visitor menu has the World heading and ends with Spanish",
       "common.lang.group_world" in home and menu_codes(home)[-1] == "es")
+check("visitor menu opens on two choices: Indian Sub-continent and World (owner 29 Dec)",
+      re.findall(r'data-qm-lang-tab="([a-z]+)"', home) == ["subcontinent", "world"])
+_menu = re.search(r'<ul class="dq-menu qm-lang-menu" data-qm-lang-menu.*?</ul>', home, re.S).group(0)
+check("...every language waits hidden under its group until one is chosen",
+      _menu.count("data-qm-lang-in=") == len(menu_codes(home)) and _menu.count(" hidden><button") == len(menu_codes(home)))
+check("...English is in both groups; Hindi under Sub-continent, Spanish under World",
+      re.findall(r'data-qm-lang-in="([a-z]+)" hidden><button type="button" role="option" data-code="en"', _menu) == ["subcontinent", "world"]
+      and 'data-qm-lang-in="subcontinent" hidden><button type="button" role="option" data-code="hi"' in _menu
+      and 'data-qm-lang-in="world" hidden><button type="button" role="option" data-code="es"' in _menu)
 
 print("A member from Spain (the app)")
 SPAIN = {"continent": {"id": "O_EU", "name": "Europe"}, "country": {"id": "O_EU_ESP", "code": "ESP", "name": "Spain"}}
