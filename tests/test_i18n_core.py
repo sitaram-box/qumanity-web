@@ -47,15 +47,15 @@ with open(os.path.join(ROOT, "i18n", "status", "or.json"), encoding="utf-8") as 
 check("an Odia key still marked todo exists", bool(_todo_or))
 check("a key not translated yet falls back to English",
       bool(_todo_or) and i18n_core.t("or", _todo_or[0]) == i18n_core.t("en", _todo_or[0]))
-check("an unknown language falls back to English", i18n_core.t("fr", "tab_global") == "Global")
+check("an unknown language falls back to English", i18n_core.t("ja", "tab_global") == "Global")
 check("an unknown key returns the default, else the key", i18n_core.t("hi", "zz.none", "Hello") == "Hello" and i18n_core.t("hi", "zz.none") == "zz.none")
 check("placeholders are filled", i18n_core.t("en", "future.slide_of", n=2, total=12) == "Slide 2 of 12")
 check("a placeholder with no value stays as it is", i18n_core.t("en", "future.slide_of", n=2) == "Slide 2 of {total}")
 
 print("Languages")
-check("exactly English and the 12 existing languages", i18n_core.SUPPORTED == ("en", "hi", "bn", "ur", "mr", "te", "ta", "gu", "kn", "or", "ml", "pa", "as"))
+check("English, the 12 languages of India, then the finished foreign ones (Nepali, Sinhala, Arabic, French, German, Portuguese, Russian, Spanish)", i18n_core.SUPPORTED == ("en", "hi", "bn", "ur", "mr", "te", "ta", "gu", "kn", "or", "ml", "pa", "as", "ne", "si", "ar", "fr", "de", "pt", "ru", "es"))
 check("normalize keeps a supported code, drops anything else", i18n_core.normalize(" OR ") == "or" and i18n_core.normalize("ps") is None and i18n_core.normalize(None) is None)
-check("the signed-out list has 13 entries, English first", [l["code"] for l in i18n_core.public_languages()][:2] == ["en", "hi"] and len(i18n_core.public_languages()) == 13)
+check("the signed-out list has 21 entries, English first", [l["code"] for l in i18n_core.public_languages()][:2] == ["en", "hi"] and len(i18n_core.public_languages()) == 21)
 check("Urdu text runs right to left, other text left to right", i18n_core.text_dir("ur") == "rtl" and i18n_core.text_dir("hi") == "ltr")
 check("the page layout stays left to right for now (D8)", i18n_core.page_dir("ur") == "ltr")
 

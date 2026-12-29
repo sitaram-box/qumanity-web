@@ -50,6 +50,8 @@
   }
   function countryName() {
     var b = $('#global-root-tabs [data-root="country"]');
+    var nm = b && b.querySelector(".qm-lvl-name");  /* the name only, not the "Country" label before it */
+    if (nm) return nm.textContent.trim();
     return b ? b.textContent.replace(/^[^\wÀ-ɏऀ-ॿ]+/, "").trim() : "";
   }
 

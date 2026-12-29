@@ -645,3 +645,11 @@ html, body {
   font-family: "Fraunces", Georgia, serif;
 }
 .qm-confirm-actions .qm-btn { flex: 1; min-width: 120px; }
+
+/* Right-to-left text (Urdu, Arabic) on a page whose layout is not mirrored (owner decision D8).
+   Text that a script writes after the page loads carries no dir="rtl", so such a block takes its
+   direction from its own first letter. Blocks that already say dir="rtl" (and what is inside
+   them) keep it, and so do the profile chips, whose "·" separators sit
+   between them. */
+html[lang="ur"] body *:not([dir]):not([dir="rtl"] *):not(.pv-chip):not(.pv-chip *),
+html[lang="ar"] body *:not([dir]):not([dir="rtl"] *):not(.pv-chip):not(.pv-chip *) { unicode-bidi: plaintext; }

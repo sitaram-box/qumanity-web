@@ -613,7 +613,7 @@
   "dash.qm_qmail_card.qmail": "Q-Mail",
   "dash.qm_qmail_inactive.activate_qmail": "Q-Mail চালু করুন",
   "dash.qm_qmail_inactive.choose_a_username_8_15": "আপনার Qumanity ঠিকানা চালু করতে একটি ইউজারনেম বেছে নিন (8–15 অক্ষর: অক্ষর, সংখ্যা, ডট, আন্ডারস্কোর বা হাইফেন)।",
-  "dash.qm_qmail_inactive.e_g_rohit_delhi": "যেমন rohit.delhi",
+  "dash.qm_qmail_inactive.e_g_sita_delhi": "যেমন sita.delhi",
   "dash.qm_qmail_inactive.username": "ইউজারনেম",
   "dash.qm_request_join_modal.cancel": "বাতিল",
   "dash.qm_request_join_modal.reason_for_requesting_access": "প্রবেশাধিকার চাওয়ার কারণ",

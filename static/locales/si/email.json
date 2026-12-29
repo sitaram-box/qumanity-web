@@ -1,0 +1,11 @@
+{
+  "email.id_change.greeting": "ආයුබෝවන් {name},",
+  "email.id_change.help": "කිසියම් ගැටලුවක් ඇත්නම්, {link} හි ඇති ප්‍රතිසාධන ක්‍රමය භාවිත කරන්න.",
+  "email.id_change.login": "ඔබට දැන් මෙම ID සහ ඔබේ පවතින PIN සමඟ පිවිසිය හැක.",
+  "email.id_change.new_id": "ඔබේ අලුත් Private ID: {id}",
+  "email.id_change.subject": "ඔබේ Qumanity Private ID යාවත්කාලීන කර ඇත",
+  "email.id_change.updated": "උපන් දිනය මත පදනම් වූ අපගේ අලුත් අනන්‍යතා ක්‍රමයේ කොටසක් ලෙස ඔබේ Private ID යාවත්කාලීන කර ඇත.",
+  "email.ticket_reply.intro": "ඔබේ Qumanity සහාය ටිකට්පත <b>{ref}</b> සඳහා පිළිතුරක් ඇත:",
+  "email.ticket_reply.one_way": "මෙය එක් දිශාවකට පමණක් යන දැනුම්දීමකි — මෙම ඊමේල් එකට පිළිතුරු දීමෙන් එය අපට ළඟා නොවේ.",
+  "email.ticket_reply.subject": "Qumanity සහාය — ටිකට්පත {ref} සඳහා පිළිතුර"
+}

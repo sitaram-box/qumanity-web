@@ -96,6 +96,7 @@ body.hm :focus-visible { outline: 2px solid var(--h-ink); outline-offset: 3px; }
 .hm-icons .qm-lang-menu button i { display: none; font-style: normal; }
 .hm-icons .qm-lang-menu button.is-active { background: var(--h-ink); color: var(--h-white); }
 .hm-icons .qm-lang-menu button.is-active i { display: inline; }
+.hm-icons .qm-lang-menu .qm-lang-group, .hm-icons .qm-lang-menu .qm-lang-note { color: var(--h-ink); text-shadow: none; }
 
 /* ---- 3. Q icon + eyes ---- */
 .hm-main { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 20px; text-align: center; }

@@ -100,7 +100,8 @@
   {
    "name": "Nepali",
    "native": "नेपाली",
-   "code": "ne"
+   "code": "ne",
+   "screens": "member"
   },
   {
    "name": "Burmese",
@@ -110,7 +111,8 @@
   {
    "name": "Sinhala",
    "native": "සිංහල",
-   "code": "si"
+   "code": "si",
+   "screens": "member"
   },
   {
    "name": "Dari",
@@ -162,7 +164,8 @@
   {
    "name": "Arabic",
    "native": "العربية",
-   "code": "ar"
+   "code": "ar",
+   "screens": "member"
   },
   {
    "name": "Armenian",
@@ -257,7 +260,8 @@
   {
    "name": "French",
    "native": "Français",
-   "code": "fr"
+   "code": "fr",
+   "screens": "member"
   },
   {
    "name": "Fula",
@@ -272,7 +276,8 @@
   {
    "name": "German",
    "native": "Deutsch",
-   "code": "de"
+   "code": "de",
+   "screens": "member"
   },
   {
    "name": "Greek",
@@ -467,7 +472,8 @@
   {
    "name": "Portuguese",
    "native": "Português",
-   "code": "pt"
+   "code": "pt",
+   "screens": "member"
   },
   {
    "name": "Quechua",
@@ -487,7 +493,8 @@
   {
    "name": "Russian",
    "native": "Русский",
-   "code": "ru"
+   "code": "ru",
+   "screens": "member"
   },
   {
    "name": "Sango",
@@ -527,7 +534,8 @@
   {
    "name": "Spanish",
    "native": "Español",
-   "code": "es"
+   "code": "es",
+   "screens": "member"
   },
   {
    "name": "Swahili",

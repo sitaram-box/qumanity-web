@@ -41,10 +41,10 @@ LOCALES = os.path.join(ROOT, "static", "locales")
 VARS = re.compile(r"\{(\w+)\}")
 
 print("Languages and files")
-EXPECTED_LANGS = ["hi", "bn", "ur", "mr", "te", "ta", "gu", "kn", "or", "ml", "pa", "as"]
-check("the tool knows exactly the 12 existing languages", cat.LANGS == EXPECTED_LANGS)
+EXPECTED_LANGS = ["hi", "bn", "ur", "mr", "te", "ta", "gu", "kn", "or", "ml", "pa", "as", "ne", "si", "ar", "fr", "de", "pt", "ru", "es"]
+check("the tool knows the 12 languages of India, Nepali, Sinhala and the six world languages", cat.LANGS == EXPECTED_LANGS)
 dirs = sorted(d for d in os.listdir(LOCALES) if os.path.isdir(os.path.join(LOCALES, d)))
-check("static/locales has English plus the 12 languages, nothing else", dirs == sorted(["en"] + EXPECTED_LANGS), short(dirs))
+check("static/locales has English plus those languages, nothing else", dirs == sorted(["en"] + EXPECTED_LANGS), short(dirs))
 flat = sorted(f[:-5] for f in os.listdir(LOCALES) if f.endswith(".json"))
 check("one flat file per language, none for a new language", flat == sorted(EXPECTED_LANGS), short(flat))
 missing_files = [f"{lang}/{a}.json" for lang in ["en"] + EXPECTED_LANGS for a in cat.AREAS

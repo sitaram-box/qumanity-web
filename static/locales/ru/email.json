@@ -1,0 +1,11 @@
+{
+  "email.id_change.greeting": "Здравствуйте, {name}!",
+  "email.id_change.help": "Если возникнут проблемы, воспользуйтесь восстановлением по ссылке {link}.",
+  "email.id_change.login": "Теперь вы можете входить с этим ID и вашим прежним PIN.",
+  "email.id_change.new_id": "Ваш новый Private ID: {id}",
+  "email.id_change.subject": "Ваш Private ID в Qumanity обновлён",
+  "email.id_change.updated": "Ваш Private ID обновлён в рамках нашей новой системы идентификации по дате рождения.",
+  "email.ticket_reply.intro": "Пришёл ответ на ваше обращение в Поддержку Qumanity <b>{ref}</b>:",
+  "email.ticket_reply.one_way": "Это одностороннее уведомление — ответ на это письмо до нас не дойдёт.",
+  "email.ticket_reply.subject": "Поддержка Qumanity — ответ на обращение {ref}"
+}

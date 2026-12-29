@@ -33,6 +33,7 @@ os.environ["QM_DISABLE_SCHEDULER"] = "1"
 
 import app as appmod  # noqa: E402
 import board_core  # noqa: E402
+import i18n_core  # noqa: E402
 import db as dbmod  # noqa: E402
 import post_lang_core as P  # noqa: E402
 
@@ -58,6 +59,8 @@ def test_detector():
     cases = [
         ("गली नंबर 4 की स्ट्रीट लाइटें बंद हैं", None, "hi"),
         ("गली नंबर 4 की स्ट्रीट लाइटें बंद हैं", "mr", "mr"),
+        ("टोलको बत्ती अझै बलेको छैन", "ne", "ne"),
+        ("අපේ ගමේ වතුර නැහැ", None, "si"),
         ("आमच्या गावात पाणी नाही", "hi", "hi"),            # Devanagari + Hindi author: Hindi (the author can change it)
         ("आमच्या गावात पाणी नाही", "kn", "hi"),            # tie-break not in the pair: Hindi
         ("আমাদের গ্রামে জল নেই", None, "bn"),
@@ -72,6 +75,16 @@ def test_detector():
         ("અમારી શેરીમાં લાઇટ નથી", None, "gu"),
         ("ଆମ ଗାଁରେ ପାଣି ନାହିଁ", None, "or"),
         ("ہماری گلی میں بتیاں نہیں ہیں", None, "ur"),
+        ("ہماری گلی میں بتیاں نہیں ہیں", "ar", "ur"),      # ں ے are Urdu letters, whoever writes
+        ("لا توجد إنارة في شارعنا", None, "ar"),           # ة ي: Arabic letters
+        ("أصلحوا الشارع", "ar", "ar"),                      # no telling letter: the Arabic author's mother tongue
+        ("أصلحوا الشارع", None, "ur"),                      # ...and Urdu for anyone else
+        ("Arreglad las farolas de la calle", "es", "es"),   # Latin + Spanish author: Spanish
+        ("Réparez les lampadaires", "fr", "fr"),
+        ("Fix the street lights", "es", "es"),             # the author can change it on the chip
+        ("Conserte as luzes da rua", "pt", "pt"),          # Portuguese author, Latin script: Portuguese
+        ("Почините фонари на нашей улице", None, "ru"),    # Cyrillic: Russian, whoever writes
+        ("Reparieren Sie die Straßenlampen", "de", "de"),  # German author, Latin script: German
         ("Fix the street lights in lane 4", None, "en"),
         ("Gali number 4 ki lights band hain", "hi", "en"),  # Hinglish reads as English; the chip lets the author fix it
         ("12345 !!! 🙂", None, None),
@@ -150,10 +163,10 @@ def test_board_core():
     board_core.edit_post(conn, marathi["id"], pid, None, "Water has not come for a week", now=now, lang_code="mr")
     check("edit with lang_code makes it the author's choice", tuple(post_row(pid))[:2] == ("mr", "author"))
     try:
-        board_core.create_post(conn, marathi["id"], DELHI, "text", lang_code="fr", now=now)
-        check("a language outside the 13 is refused", False)
+        board_core.create_post(conn, marathi["id"], DELHI, "text", lang_code="ja", now=now)
+        check("a language with no screens is refused", False)
     except ValueError:
-        check("a language outside the 13 is refused", True)
+        check("a language with no screens is refused", True)
     cu = board_core.create_council_update(conn, marathi["id"], DELHI, "ಸಭೆ ನಾಳೆ ಸಂಜೆ", now=now)
     check("council update gets its language too", tuple(post_row(cu))[:2] == ("kn", "detected"))
     view = board_core.board_view(conn, marathi["id"], DELHI, "village", now=now)
@@ -184,7 +197,7 @@ def test_routes():
     r = client.post("/api/board/detect-language", json={"title": "", "content": "ನಮ್ಮ ಬೀದಿ"})
     d = r.get_json()
     check("detect-language answers for the chip", r.status_code == 200 and d["lang_code"] == "kn"
-          and d["language"]["native"] and len(d["choices"]) == 13)
+          and d["language"]["native"] and len(d["choices"]) == len(i18n_core.public_languages()))
     r = client.post("/api/board/detect-language", json={"content": "123"})
     check("no letters: lang_code null", r.get_json()["lang_code"] is None)
     client.get("/logout")

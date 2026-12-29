@@ -1,0 +1,11 @@
+{
+  "email.id_change.greeting": "Hallo {name},",
+  "email.id_change.help": "Bei Problemen nutzen Sie die Wiederherstellung unter {link}.",
+  "email.id_change.login": "Sie können sich jetzt mit dieser ID und Ihrer bisherigen PIN anmelden.",
+  "email.id_change.new_id": "Ihre neue Private ID lautet: {id}",
+  "email.id_change.subject": "Ihre Qumanity Private ID wurde aktualisiert",
+  "email.id_change.updated": "Ihre Private ID wurde im Rahmen unseres neuen, auf dem Geburtsdatum beruhenden Identitätssystems aktualisiert.",
+  "email.ticket_reply.intro": "Es gibt eine Antwort auf Ihre Qumanity-Supportanfrage <b>{ref}</b>:",
+  "email.ticket_reply.one_way": "Dies ist eine reine Benachrichtigung — Antworten auf diese E-Mail erreichen uns nicht.",
+  "email.ticket_reply.subject": "Qumanity Support — Antwort auf Anfrage {ref}"
+}

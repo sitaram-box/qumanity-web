@@ -142,9 +142,12 @@ if res.status_code == 201:
 res = register("English")
 if res.status_code == 201:
     check("English speaker: preferred_language left unset", stored(res)["preferred_language"] is None)
+res = register("Pashto")
+if res.status_code == 201:
+    check("language without interface text (Pashto): left unset", stored(res)["preferred_language"] is None)
 res = register("Nepali")
 if res.status_code == 201:
-    check("language without interface text (Nepali): left unset", stored(res)["preferred_language"] is None)
+    check("Nepali, now finished: stored as the interface language", stored(res)["preferred_language"] == "ne")
 
 print("/register page")
 client.set_cookie("qm_lang", "or")

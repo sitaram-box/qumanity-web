@@ -613,7 +613,7 @@
   "dash.qm_qmail_card.qmail": "Q-Mail",
   "dash.qm_qmail_inactive.activate_qmail": "Activate Q-Mail",
   "dash.qm_qmail_inactive.choose_a_username_8_15": "Choose a username (8–15 characters: letters, numbers, dots, underscores or hyphens) to activate your Qumanity address.",
-  "dash.qm_qmail_inactive.e_g_rohit_delhi": "e.g. rohit.delhi",
+  "dash.qm_qmail_inactive.e_g_sita_delhi": "e.g. sita.delhi",
   "dash.qm_qmail_inactive.username": "Username",
   "dash.qm_request_join_modal.cancel": "Cancel",
   "dash.qm_request_join_modal.reason_for_requesting_access": "Reason for requesting access",

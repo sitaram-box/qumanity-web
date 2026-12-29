@@ -1,21 +1,24 @@
 """Which language a member's post is written in (board translation plan, Step 2, owner decision B4).
 
-Every one of Qumanity's 13 languages is written in a script of its own, except two pairs:
+Every one of Qumanity's languages is written in a script of its own, except these groups:
 
-    Devanagari  Hindi or Marathi        Bengali script  Bengali or Assamese
+    Devanagari  Hindi, Marathi or Nepali        Bengali script  Bengali or Assamese
+    Arabic      Urdu or Arabic                  Latin           English, Spanish, French, ...
 
 So detect() counts the letters of each script in the text (URLs, numbers, punctuation and
 markup ignored) and takes the script with the most letters:
 
-  * a script used by one language names it (Kannada script -> kn, Perso-Arabic -> ur, Latin -> en);
+  * a script used by one language names it (Kannada script -> kn, Sinhala script -> si,
+    Cyrillic -> ru, the only Cyrillic language with screens);
   * Bengali script with ৰ or ৱ is Assamese -- Bengali has neither letter;
-  * otherwise a shared script goes to the author's mother tongue when it is one of the pair,
-    and to Hindi / Bengali when it is not;
+  * Arabic script with ٹ ڈ ڑ ں ے is Urdu, and with ة ي ك (Arabic forms Urdu does not use) is Arabic;
+  * otherwise a shared script goes to the author's mother tongue when it is one of the group and
+    has screens, and to Hindi / Bengali / Urdu / English when it is not;
   * no letters at all (only numbers, links or emoji) gives None: the language is unknown and the
     translation engine is told to detect it.
 
-Latin letters always mean English here, so a Hindi post typed in Latin letters ("Hinglish") is
-read as English; the compose box shows what was detected and the author can change it, which is
+Latin letters mean English unless the author's mother tongue is a Latin-script language with
+screens, so a Hindi post typed in Latin letters ("Hinglish") is read as English; the compose box shows what was detected and the author can change it, which is
 then kept as lang_source='author'. Detection is local and free: no call to any service.
 """
 from __future__ import annotations
@@ -35,13 +38,18 @@ _RANGES = [
     (0x0C00, 0x0C7F, "telu"),
     (0x0C80, 0x0CFF, "knda"),
     (0x0D00, 0x0D7F, "mlym"),
+    (0x0D80, 0x0DFF, "sinh"),
+    (0x0400, 0x04FF, "cyrl"), (0x0500, 0x052F, "cyrl"),
     (0x0600, 0x06FF, "arab"), (0x0750, 0x077F, "arab"), (0xFB50, 0xFDFF, "arab"), (0xFE70, 0xFEFF, "arab"),
     (0x0041, 0x005A, "latn"), (0x0061, 0x007A, "latn"), (0x00C0, 0x024F, "latn"),
 ]
 SCRIPT_LANG = {"guru": "pa", "gujr": "gu", "orya": "or", "taml": "ta", "telu": "te", "knda": "kn",
-               "mlym": "ml", "arab": "ur", "latn": "en"}
-SHARED = {"deva": ("hi", "mr"), "beng": ("bn", "as")}
+               "mlym": "ml", "sinh": "si", "cyrl": "ru"}
+SHARED = {"deva": ("hi", "mr", "ne"), "beng": ("bn", "as"), "arab": ("ur", "ar"),
+          "latn": ("en", "es", "fr", "pt", "de")}
 ASSAMESE_ONLY = ("ৰ", "ৱ")   # ৰ ৱ
+URDU_ONLY = ("ٹ", "ڈ", "ڑ", "ں", "ے")   # ٹ ڈ ڑ ں ے
+ARABIC_ONLY = ("ة", "ي", "ك")         # ة ي ك (Urdu writes ی and ک)
 SOURCES = ("author", "detected", "backfill")
 
 _URL = re.compile(r"https?://\S+|www\.\S+", re.IGNORECASE)
@@ -68,8 +76,8 @@ def script_counts(text: str) -> dict[str, int]:
 
 def detect(text: str, mother_tongue: str | None = None) -> str | None:
     """The language code of `text`, or None when it has no letters. mother_tongue is the author's
-    code (i18n_core.mother_tongue_code), used only to tell Hindi from Marathi and Bengali from
-    Assamese."""
+    code (i18n_core.mother_tongue_code), used only to tell apart the languages that share a
+    script (see SHARED)."""
     counts = script_counts(text)
     if not counts:
         return None
@@ -79,7 +87,12 @@ def detect(text: str, mother_tongue: str | None = None) -> str | None:
     pair = SHARED[script]
     if script == "beng" and any(ch in (text or "") for ch in ASSAMESE_ONLY):
         return "as"
-    if mother_tongue in pair:
+    if script == "arab":
+        if any(ch in (text or "") for ch in URDU_ONLY):
+            return "ur"
+        if any(ch in (text or "") for ch in ARABIC_ONLY):
+            return "ar"
+    if mother_tongue in pair and mother_tongue in i18n_core.SUPPORTED:
         return mother_tongue
     return pair[0]
 
@@ -122,5 +135,5 @@ def describe(code: str | None) -> dict | None:
 
 
 def choices() -> list[dict]:
-    """English and the 12 languages, for the chip's "change" list."""
+    """Every language with finished screens, for the chip's "change" list."""
     return i18n_core.public_languages()
