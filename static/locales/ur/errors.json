@@ -241,6 +241,8 @@
   "err.election.youve_voted_quarters_head": "آپ اس سہ ماہی کی سربراہ منظوری پر پہلے ہی ووٹ دے چکے ہیں۔",
   "err.election_sentiment.sentiment_only_shown_country": "رجحان صرف ملک اور صوبے/ریاست کے صفحات پر دکھایا جاتا ہے",
   "err.explore.location_id_required_when": "جب level، earth نہ ہو تو location_id ضروری ہے",
+  "err.explore.perception.subscribe_first": "سبسکرپشن ختم ہونے کے بعد رائے دینے کے لیے یہ جگہ سبسکرائب کریں۔",
+  "err.explore.perception.watching": "سبسکرپشن ختم ہونے پر آپ اپنی رائے دے سکتے ہیں۔",
   "err.explore.write_message_5_4000": "5 سے 4000 حروف کا پیغام لکھیں",
   "err.explore.write_notice_5_4000": "5 سے 4000 حروف کا نوٹس لکھیں",
   "err.family.activate_family_timeline_before": "فیملی گروپ میں شامل ہونے سے پہلے اپنی فیملی ٹائم لائن فعال کریں",

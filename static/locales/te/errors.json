@@ -241,6 +241,8 @@
   "err.election.youve_voted_quarters_head": "ఈ త్రైమాసిక అధిపతి ఆమోదంలో మీరు ఇప్పటికే ఓటు వేశారు.",
   "err.election_sentiment.sentiment_only_shown_country": "ప్రజాభిప్రాయం దేశం మరియు రాష్ట్ర పేజీలలో మాత్రమే చూపబడుతుంది",
   "err.explore.location_id_required_when": "level earth కాకపోతే location_id అవసరం",
+  "err.explore.perception.subscribe_first": "సబ్‌స్క్రిప్షన్ ముగిసిన తర్వాత అభిప్రాయం ఇవ్వడానికి ఈ ప్రదేశానికి సబ్‌స్క్రైబ్ చేయండి.",
+  "err.explore.perception.watching": "సబ్‌స్క్రిప్షన్ ముగిసినప్పుడు మీరు మీ అభిప్రాయం ఇవ్వవచ్చు.",
   "err.explore.write_message_5_4000": "5 నుండి 4000 అక్షరాల సందేశం రాయండి",
   "err.explore.write_notice_5_4000": "5 నుండి 4000 అక్షరాల నోటీసు రాయండి",
   "err.family.activate_family_timeline_before": "కుటుంబ గ్రూప్‌లో చేరే ముందు మీ ఫ్యామిలీ టైమ్‌లైన్‌ను ప్రారంభించండి",

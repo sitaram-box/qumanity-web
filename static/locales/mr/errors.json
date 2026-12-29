@@ -241,6 +241,8 @@
   "err.election.youve_voted_quarters_head": "या तिमाहीच्या प्रमुख मान्यतेत तुम्ही आधीच मत दिले आहे.",
   "err.election_sentiment.sentiment_only_shown_country": "जनभावना फक्त देश आणि राज्याच्या पानांवर दाखवली जाते",
   "err.explore.location_id_required_when": "level earth नसल्यास location_id आवश्यक आहे",
+  "err.explore.perception.subscribe_first": "सदस्यता संपल्यावर मत देण्यासाठी या ठिकाणाची सदस्यता घ्या.",
+  "err.explore.perception.watching": "सदस्यता संपल्यावर तुम्ही तुमचे मत देऊ शकता.",
   "err.explore.write_message_5_4000": "5 ते 4000 अक्षरांचा संदेश लिहा",
   "err.explore.write_notice_5_4000": "5 ते 4000 अक्षरांची सूचना लिहा",
   "err.family.activate_family_timeline_before": "कुटुंब गटात सामील होण्यापूर्वी तुमची फॅमिली टाइमलाइन सुरू करा",

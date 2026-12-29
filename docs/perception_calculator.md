@@ -67,3 +67,12 @@ node's level/id, mirroring the same 10-country id list as `perception_core.py`.
 
 - App (React Native) equivalent.
 - State-level Perception (dropped from this pass, see Scope above).
+
+## On the place page (28 December 2026)
+
+The owner asked to connect Perception with viewing and rating other places, and chose to keep its
+own rule. `/api/explore/<id>` now returns `perception` (the same answer as the routes above, plus
+`kind`, `pro_pct`, `anti_pct`) on the country page of each of the 10 countries and on India's zone
+pages, and `/explore` shows it beside the Community Rating. Counts there follow the <5 rule and the
+percentages show only from 5 votes. Voting, the yearly window and the Founder's results gate are
+unchanged. See HANDOVER §25.

@@ -241,6 +241,8 @@
   "err.election.youve_voted_quarters_head": "ಈ ತ್ರೈಮಾಸಿಕದ ಮುಖ್ಯಸ್ಥರ ಅನುಮೋದನೆಯಲ್ಲಿ ನೀವು ಈಗಾಗಲೇ ಮತ ಹಾಕಿದ್ದೀರಿ.",
   "err.election_sentiment.sentiment_only_shown_country": "ಜನಾಭಿಪ್ರಾಯ ದೇಶ ಮತ್ತು ರಾಜ್ಯದ ಪುಟಗಳಲ್ಲಿ ಮಾತ್ರ ಕಾಣುತ್ತದೆ",
   "err.explore.location_id_required_when": "level earth ಅಲ್ಲದಿದ್ದರೆ location_id ಬೇಕು",
+  "err.explore.perception.subscribe_first": "ಚಂದಾದಾರಿಕೆ ಮುಗಿದ ನಂತರ ಅಭಿಪ್ರಾಯ ನೀಡಲು ಈ ಸ್ಥಳಕ್ಕೆ ಚಂದಾದಾರರಾಗಿ.",
+  "err.explore.perception.watching": "ಚಂದಾದಾರಿಕೆ ಮುಗಿದಾಗ ನೀವು ನಿಮ್ಮ ಅಭಿಪ್ರಾಯ ನೀಡಬಹುದು.",
   "err.explore.write_message_5_4000": "5 ರಿಂದ 4000 ಅಕ್ಷರಗಳ ಸಂದೇಶ ಬರೆಯಿರಿ",
   "err.explore.write_notice_5_4000": "5 ರಿಂದ 4000 ಅಕ್ಷರಗಳ ಸೂಚನೆ ಬರೆಯಿರಿ",
   "err.family.activate_family_timeline_before": "ಕುಟುಂಬ ಗುಂಪಿಗೆ ಸೇರುವ ಮೊದಲು ನಿಮ್ಮ ಫ್ಯಾಮಿಲಿ ಟೈಮ್‌ಲೈನ್ ಆರಂಭಿಸಿ",

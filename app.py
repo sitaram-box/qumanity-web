@@ -81,6 +81,8 @@ import device_core
 import minor_core
 import search_core
 import explore_core
+import location_access_core
+import location_rating_core
 import qplay_core
 import board_core
 import case_core
@@ -9256,11 +9258,17 @@ def explore_page(location_id):
     finally:
         conn.close()
     embed = request.args.get("embed") == "1"  # inside the Back Office Location Explorer's pane
+    # view=1: the dashboard's view mode (places_i_view.js). A subscription opens one place only
+    # (owner, 29 Dec 2026), so that pane hides the breadcrumb, the Public/Global switch and the
+    # level tiles, which would suggest the places above and below are open too.
+    one_place = embed and request.args.get("view") == "1"
     if place and place["id"] != location_id:
         # e.g. typed lower-case
-        return redirect(url_for("explore_page", location_id=place["id"], **({"embed": 1} if embed else {})))
+        extra = {"embed": 1, "view": 1} if one_place else ({"embed": 1} if embed else {})
+        return redirect(url_for("explore_page", location_id=place["id"], **extra))
     return render_template("explore.html", location_id=location_id,
-                           place_name=place["name"] if place else location_id, embed=embed)
+                           place_name=place["name"] if place else location_id, embed=embed,
+                           one_place=one_place)
 
 
 def _explore_stats(conn, place):
@@ -9297,14 +9305,50 @@ def api_explore(location_id):
         if not place:
             return jsonify({"error": "No place has the Location ID " + location_id}), 404
         resident = explore_core.is_resident(viewer_loc, place)
-        board = explore_core.read_only_board(conn, viewer, place, resident)
-        stats = _explore_stats(conn, place)
         staff = _explore_staff(conn, viewer, place)
-        announcements_core.ensure_tables(conn)
-        notices = announcements_core.list_for_location(conn, viewer["id"], place["level"], place["id"], limit=5)
+        # Who may read this Board (owner, 28 Dec 2026, location_access_core): residents, heritage,
+        # a live watch, or staff whose role covers the place. Statistics stay open to everyone.
+        is_staff = _is_admin() or bool(staff and staff.get("role"))
+        access = location_access_core.access_for(conn, viewer, place, is_staff=is_staff)
+        board = explore_core.read_only_board(conn, viewer, place, resident) if location_access_core.can_read(access) else None
+        stats = _explore_stats(conn, place)
+        summary = explore_core.place_summary(conn, place, resident)
+        locked = None
+        if board is None:
+            locked = explore_core.locked_teaser(conn, place)
+            locked["wallet"] = wallet_core.wallet_balance(conn, "user", str(viewer["id"]))
+            locked["watching"] = len(location_access_core.my_watches(conn, viewer["id"]))
+            locked["max_places"] = location_access_core.MAX_ACTIVE
+            locked["is_minor"] = minor_core.is_minor(viewer)
+        rating = None
+        if place["level"] in location_rating_core.RATEABLE_LEVELS:
+            rating = dict(location_rating_core.score_for(conn, place["id"]),
+                          me=location_rating_core.rate_status(conn, viewer, place, access))
+        perception = _explore_perception(conn, place, viewer["id"])
+        if perception and perception.get("can_vote") and not (access.get("mode") == "none" and access.get("ended")):
+            # Owner, 29 Dec 2026: rating and Perception only from a subscriber, once the subscription ends.
+            perception["can_vote"] = False
+            perception["vote_reason"] = "watching" if access.get("mode") == "watch" else "subscribe_first"
+        if board is not None:
+            announcements_core.ensure_tables(conn)
+            notices = announcements_core.list_for_location(conn, viewer["id"], place["level"], place["id"], limit=5)
+        else:
+            notices = []
+        if access["mode"] == "watch":
+            access["watching"] = len(location_access_core.my_watches(conn, viewer["id"]))
+        if access.get("busy"):
+            busy_place = explore_core.place_for(conn, access["busy"]["id"])
+            access["busy"] = dict(access["busy"], name=busy_place["name"] if busy_place else access["busy"]["id"])
     finally:
         conn.close()
+    # The place page says only "by birth" or "by family", never which relative.
+    access_out = dict(access, via=None if not access["via"] else ("birth" if access["via"] == "self" else "family"))
     return jsonify(_with_local_names({
+        "access": access_out,
+        "locked": locked,
+        "rating": rating,
+        "perception": perception,
+        "summary": summary,
         "place": {"id": place["id"], "level": place["level"], "name": place["name"],
                   "label": board_core.LEVEL_LABEL[place["level"]]},
         "breadcrumb": explore_core.breadcrumb(place),
@@ -9315,6 +9359,106 @@ def api_explore(location_id):
         "staff": staff,
         "notices": [{"id": n["id"], "title": n["title"], "body": n["body"], "at": n["created_at"]} for n in notices],
     }))
+
+
+# ---- Watching another place for Qoins, heritage places, Community Rating (owner, 28 Dec 2026) ----
+# Rules and prices live in location_access_core.py and location_rating_core.py.
+
+def _place_or_404(conn, location_id):
+    search_core.ensure_index(conn)
+    if not search_core.index_ready(conn):
+        raise ValueError("Places are still loading. Please try again in a minute.")
+    place = explore_core.place_for(conn, location_id)
+    if not place:
+        raise LookupError("No place has the Location ID " + location_id)
+    return place
+
+
+@app.route("/api/watch", methods=["POST"])
+@login_required
+def api_watch():
+    """POST {location_id, days: 1|7|30, idem_key} -- pay Qoins to read that place's Board.
+    400 {error, error_code: watch.err.<code>} when refused; 403 for a member under 18 without an
+    approved spend request (error_code minor.spend, with the amount and purpose to ask for)."""
+    data = request.get_json(silent=True) or {}
+    conn, viewer, _ = _board_user()
+    try:
+        try:
+            place = _place_or_404(conn, str(data.get("location_id") or ""))
+        except LookupError as e:
+            return jsonify({"error": str(e)}), 404
+        except ValueError as e:
+            return jsonify({"error": str(e), "warming_up": True}), 503
+        try:
+            row = location_access_core.watch(conn, viewer, place, data.get("days"), data.get("idem_key"))
+        except location_access_core.WatchError as e:
+            return jsonify({"error": str(e), "error_code": "watch.err." + e.code}), 400
+        except minor_core.MinorNotAllowed as e:
+            plans = location_access_core.plans_for(viewer, place, location_access_core.birth_countries(conn, viewer)) or {"plans": []}
+            days = int(data.get("days") or 0)
+            amount = next((p["qoins"] for p in plans["plans"] if p["days"] == days), None)
+            return jsonify({"error": str(e), "error_code": "minor.spend", "amount": amount,
+                            "purpose": f"watch:{place['id']}:{days}"}), 403
+        out = {"location_id": row["location_id"], "level": row["level"], "days": row["days"], "qoins": row["qoins"],
+               "ends_at": location_access_core.watch_end(conn, viewer["id"], place["id"]),
+               "wallet": wallet_core.wallet_balance(conn, "user", str(viewer["id"]))}
+    finally:
+        conn.close()
+    return jsonify(out), 201
+
+
+@app.route("/api/watch/mine")
+@login_required
+def api_watch_mine():
+    """{watching: [{id, level, name, ends_at, days_left}], heritage: [{id, level, name, via}],
+    feedback: the rating/Perception owed for the last ended watch or null, max_places}
+    for the dashboard's "Places I can view" lists. Only the member's own data."""
+    conn, viewer, _ = _board_user()
+    try:
+        search_core.ensure_index(conn)
+        ready = search_core.index_ready(conn)
+        watching = location_access_core.my_watches(conn, viewer["id"])
+        for w in watching:
+            place = explore_core.place_for(conn, w["id"]) if ready else None
+            w["name"] = place["name"] if place else w["id"]
+        heritage = []   # owner, 29 Dec 2026: birthplaces are no longer free; they are subscribed like any place
+        feedback = location_access_core.feedback_due(conn, viewer) if ready else None
+    finally:
+        conn.close()
+    return jsonify(_with_local_names({"watching": watching, "heritage": heritage, "feedback": feedback,
+                                      "max_places": location_access_core.MAX_ACTIVE}))
+
+
+@app.route("/api/places/<path:location_id>/rating", methods=["GET", "POST"])
+@login_required
+def api_place_rating(location_id):
+    """GET: the Community Rating box {score, raters, bars, shown, me}. POST {stars: 1-5}: rate as an
+    outsider with heritage or a live watch (location_rating_core has the rules)."""
+    conn, viewer, _ = _board_user()
+    try:
+        try:
+            place = _place_or_404(conn, location_id)
+        except LookupError as e:
+            return jsonify({"error": str(e)}), 404
+        except ValueError as e:
+            return jsonify({"error": str(e), "warming_up": True}), 503
+        if place["level"] not in location_rating_core.RATEABLE_LEVELS:
+            return jsonify({"error": location_rating_core.REASON_TEXT["level"], "error_code": "rating.err.level"}), 400
+        staff = _explore_staff(conn, viewer, place)
+        access = location_access_core.access_for(conn, viewer, place,
+                                                 is_staff=_is_admin() or bool(staff and staff.get("role")))
+        if request.method == "POST":
+            data = request.get_json(silent=True) or {}
+            try:
+                location_rating_core.rate(conn, viewer, place, access, data.get("stars"))
+            except location_rating_core.RatingError as e:
+                return jsonify({"error": str(e), "error_code": "rating.err." + e.code}), 400
+        out = dict(location_rating_core.score_for(conn, place["id"]),
+                   me=location_rating_core.rate_status(conn, viewer, place, access),
+                   feedback=location_access_core.feedback_due(conn, viewer))
+    finally:
+        conn.close()
+    return jsonify(out)
 
 
 # ---- Staff actions on a visited board (2026-12-04, Search plan step 5, owner decision #8) ----
@@ -10884,6 +11028,29 @@ def _gate_perception_result(conn, result: dict) -> dict:
     return result
 
 
+def _explore_perception(conn, place, user_id):
+    """The Perception Calculator on a place page, beside the Community Rating (owner, 28 Dec 2026:
+    "connect it with viewing and rating"; its own rule kept: free, yearly, anyone not born there,
+    results only when the Founder opens them). Country pages of the 10 countries and India's zones
+    only, as before. The shown tally follows the <5 rule."""
+    if place["level"] == "country" and place["id"] in perception_core.SUBCONTINENT_COUNTRY_IDS:
+        kind, result = "country", perception_core.country_results(conn, place["id"], user_id)
+    elif place["level"] == "zone" and ((place.get("chain") or {}).get("country") or {}).get("id") == perception_core.INDIA_COUNTRY_ID:
+        kind, result = "zone", perception_core.zone_results(conn, place["id"], user_id)
+    else:
+        return None
+    result = _gate_perception_result(conn, result)
+    total = (result["pro_count"] or 0) + (result["anti_count"] or 0)
+    if result["pro_count"] is not None:
+        # Shares only from 5 votes up, so a tiny tally cannot be worked back from the percentages.
+        result["pro_pct"] = round(100 * result["pro_count"] / total) if total >= 5 else None
+        result["anti_pct"] = 100 - result["pro_pct"] if total >= 5 else None
+        result["pro_count"] = count_privacy.public_count(result["pro_count"])
+        result["anti_count"] = count_privacy.public_count(result["anti_count"])
+    result["kind"] = kind
+    return result
+
+
 @app.route("/api/perception/country/<country_id>")
 def api_perception_country(country_id):
     conn = get_db()
@@ -10898,6 +11065,19 @@ def api_perception_country(country_id):
 def api_perception_country_vote(country_id):
     data = request.get_json(force=True) or {}
     conn = get_db()
+    try:
+        perception_core._no_minors(conn, session["user_id"])   # the age rule answers first
+    except ValueError as e:
+        conn.close()
+        return jsonify({"error": str(e)}), 400
+    if location_access_core.watch_end(conn, session["user_id"], country_id):
+        conn.close()   # owner, 29 Dec 2026: Perception on a subscribed place comes after it ends
+        return jsonify({"error": "You can give your Perception when your subscription ends.",
+                        "error_code": "explore.perception.watching"}), 400
+    if not location_access_core.last_ended_watch(conn, session["user_id"], country_id):
+        conn.close()   # owner, 29 Dec 2026: only a member who subscribed to this place gives Perception
+        return jsonify({"error": "Subscribe to this place to give your Perception after it ends.",
+                        "error_code": "explore.perception.subscribe_first"}), 400
     try:
         result = perception_core.cast_country_vote(conn, session["user_id"], country_id, (data.get("vote") or "").strip().lower())
     except ValueError as e:
@@ -10921,6 +11101,19 @@ def api_perception_zone(zone_id):
 def api_perception_zone_vote(zone_id):
     data = request.get_json(force=True) or {}
     conn = get_db()
+    try:
+        perception_core._no_minors(conn, session["user_id"])   # the age rule answers first
+    except ValueError as e:
+        conn.close()
+        return jsonify({"error": str(e)}), 400
+    if location_access_core.watch_end(conn, session["user_id"], zone_id):
+        conn.close()   # owner, 29 Dec 2026: Perception on a subscribed place comes after it ends
+        return jsonify({"error": "You can give your Perception when your subscription ends.",
+                        "error_code": "explore.perception.watching"}), 400
+    if not location_access_core.last_ended_watch(conn, session["user_id"], zone_id):
+        conn.close()   # owner, 29 Dec 2026: only a member who subscribed to this place gives Perception
+        return jsonify({"error": "Subscribe to this place to give your Perception after it ends.",
+                        "error_code": "explore.perception.subscribe_first"}), 400
     try:
         result = perception_core.cast_zone_vote(conn, session["user_id"], zone_id, (data.get("vote") or "").strip().lower())
     except ValueError as e:
@@ -11400,7 +11593,19 @@ def _start_scheduler():
         scheduler.add_job(_run_ledger_check, "cron", hour=0, minute=30)
         scheduler.add_job(_run_qmail_purge, "cron", hour=0, minute=45)
         scheduler.add_job(_run_minor_sweep, "cron", hour=0, minute=50)
+        scheduler.add_job(_run_watch_reminders, "cron", minute=5)
         scheduler.start()
+
+
+def _run_watch_reminders():
+    """Hourly: Q-Mail to members whose watch of a place ends within a day (location_access_core)."""
+    try:
+        with get_db() as conn:
+            n = location_access_core.send_reminders(conn)
+        if n:
+            print(f"[watch] sent {n} reminder(s)")
+    except Exception as e:
+        print(f"[watch] reminders failed: {e}")
 
 
 def _run_minor_sweep():

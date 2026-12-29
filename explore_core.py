@@ -1,8 +1,9 @@
 """The /explore/<Location ID> page (Search plan step 2, 2026-12-04).
 
-Any signed-in member can open any place's Collective Board read-only: posts, the level chain,
-and the place's statistics. Posting and voting stay with residents, on their own dashboard
-(owner decision #9: viewing is open to all; council actions keep the sign-month rule).
+Any signed-in member can open any place: its level chain and statistics. The Collective Board itself
+is shown only to residents, heritage viewers, members watching the place and staff
+(location_access_core, owner 28 Dec 2026; this replaced decision #9's "viewing open to all").
+Posting and voting stay with residents, on their own dashboard.
 
 Privacy for visitors (owner decisions #5 and #6):
   - a hide_identity author or commenter is shown as "Private member" with no name, Public ID,
@@ -78,7 +79,7 @@ def _suppress(value):
 def read_only_board(conn, viewer, place, resident):
     """The place's board, with every write flag off and, for a visitor, hidden members masked.
     None when board_core has no group for the place (should not happen for an indexed place)."""
-    view = board_core.board_view(conn, viewer["id"], place["chain"], place["level"])
+    view = board_core.board_view(conn, viewer["id"], place["chain"], place["level"], readonly=not resident)
     if view is None:
         return None
     view["can_post"] = False
@@ -105,6 +106,31 @@ def read_only_board(conn, viewer, place, resident):
                     c.update({"who": PRIVATE_NAME, "user_id": None, "gender": None,
                               "profile_picture_url": None, "private": True})
     return view
+
+
+def place_summary(conn, place, resident):
+    """{"members", "qoins"} for the place header, also when the Board itself is locked. Members are
+    counted like board_view() does (real members living there), rounded for a visitor."""
+    import wallet_core
+    if place["level"] == "earth":
+        n = conn.execute("SELECT COUNT(*) FROM users WHERE is_demo = 0 AND is_removed = 0").fetchone()[0]
+    else:
+        n = conn.execute(
+            f"SELECT COUNT(*) FROM users WHERE json_extract(present_location_json, '$.{place['level']}.id') = ? "
+            "AND is_demo = 0 AND is_removed = 0", (place["id"],)).fetchone()[0]
+    return {"members": n if resident else _suppress(n),
+            "qoins": wallet_core.public_wallet_view(conn, place["level"], place["id"])["qoin_count"]}
+
+
+def locked_teaser(conn, place):
+    """What a visitor without access sees in place of the Board (owner, 28 Dec 2026): how many posts
+    were made here in the last 7 days, rounded like every other count. No title, author or text."""
+    import datetime as dt
+    since = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=7)).isoformat()
+    n = conn.execute(
+        """SELECT COUNT(*) FROM board_posts WHERE group_id = ? AND level = ? AND created_at >= ?
+             AND status != 'returned_to_author' AND is_test = 0""", (place["id"], place["level"], since)).fetchone()[0]
+    return {"posts_week": _suppress(n)}
 
 
 # ---- staff actions on a visited board (2026-12-04, Search plan step 5, owner decision #8) ----

@@ -241,6 +241,8 @@
   "err.election.youve_voted_quarters_head": "You've already voted on this quarter's Head approval.",
   "err.election_sentiment.sentiment_only_shown_country": "Sentiment is only shown on Country and State pages",
   "err.explore.location_id_required_when": "location_id is required when level is not earth",
+  "err.explore.perception.subscribe_first": "Subscribe to this place to give your Perception after it ends.",
+  "err.explore.perception.watching": "You can give your Perception when your subscription ends.",
   "err.explore.write_message_5_4000": "Write a message of 5 to 4000 characters",
   "err.explore.write_notice_5_4000": "Write a notice of 5 to 4000 characters",
   "err.family.activate_family_timeline_before": "Activate your Family Timeline before joining a Family Group",

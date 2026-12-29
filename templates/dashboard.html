@@ -561,6 +561,21 @@
         hidden is hidden too. The council card comes in through caller(). -#}
     {% macro stat_block(prefix, acc=False, open="") %}
     <div id="{{ prefix }}-content" class="qm-stats-panel{% if acc %} pa{% endif %}"{% if acc %} data-pa data-pa-open="{{ open }}"{% endif %}>
+{%- if acc and prefix == "qm-dp-stats" %}
+      {#- Places I can view (owner, 29 Dec 2026): in this side list on every screen, as its own
+          heading. The subscribed place with its plan and start and end, and a place whose
+          subscription ended and still needs its rating. View swaps the
+          dashboard to that place; "Close and go back" returns. places_i_view.js. -#}
+      <section class="pa-item" data-pa-item="places" hidden>
+        <h3 class="pa-h"><button type="button" class="pa-btn" id="{{ prefix }}-pa-places-btn" aria-expanded="false" aria-controls="{{ prefix }}-pa-places"><span data-i18n="dash.view.title">Places I can view</span> <span class="pa-count qm-view-due-dot" id="qm-view-due-dot" hidden>!</span><svg class="pa-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></h3>
+        <div class="pa-body" id="{{ prefix }}-pa-places" role="region" aria-labelledby="{{ prefix }}-pa-places-btn" hidden>
+          <div class="qm-view-list" id="qm-view-list">
+            <div id="qm-view-items"></div>
+            <p class="qm-view-empty" id="qm-view-empty" hidden data-i18n="dash.view.empty">You have no subscription now. To view another place, open Sub-Groups or Search, choose a place and subscribe with Qoins.</p>
+          </div>
+        </div>
+      </section>
+{%- endif %}
 {%- if acc %}
       <section class="pa-item" data-pa-item="map" hidden>
         <h3 class="pa-h"><button type="button" class="pa-btn" id="{{ prefix }}-pa-map-btn" aria-expanded="false" aria-controls="{{ prefix }}-pa-map"><span data-i18n="dash.v2.where_members_live">Where members live</span><svg class="pa-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></h3>
@@ -828,11 +843,24 @@
          below) while Zone/State never are (this whole section is gated on p.zone existing). #}
       {% set default_level = 'village' if p.village else ('tehsil' if p.tehsil else ('district' if p.district else ('state' if p.state else 'zone'))) %}
       <div class="qm-panel-tabs qm-location-tabs-row" id="public-root-tabs">
-        <button class="qm-panel-tab{{ ' is-active' if default_level == 'village' else '' }}" data-root="village" type="button" {{ "disabled" if not p.village }}><small class="qm-lvl" data-i18n="dash.level.village">Village</small> <span class="qm-lvl-name">{{ place_name(p.village, t("dash.level.village", "Village")) }}</span></button>
-        <button class="qm-panel-tab{{ ' is-active' if default_level == 'tehsil' else '' }}" data-root="tehsil" type="button" {{ "disabled" if not p.tehsil }}><small class="qm-lvl" data-i18n="dash.level.tehsil">Tehsil</small> <span class="qm-lvl-name">{{ place_name(p.tehsil, t("dash.level.tehsil", "Tehsil")) }}</span></button>
-        <button class="qm-panel-tab{{ ' is-active' if default_level == 'district' else '' }}" data-root="district" type="button" {{ "disabled" if not p.district }}><small class="qm-lvl" data-i18n="dash.level.district">District</small> <span class="qm-lvl-name">{{ place_name(p.district, t("dash.level.district", "District")) }}</span></button>
-        <button class="qm-panel-tab{{ ' is-active' if default_level == 'state' else '' }}" data-root="state" type="button"><small class="qm-lvl" data-i18n="dash.level.state">State</small> <span class="qm-lvl-name">{{ place_name(p.state) }}</span></button>
-        <button class="qm-panel-tab{{ ' is-active' if default_level == 'zone' else '' }}" data-root="zone" type="button"><small class="qm-lvl" data-i18n="dash.level.zone">Zone</small> <span class="qm-lvl-name">{{ place_name(p.zone) }}</span></button>
+        <button class="qm-panel-tab{{ ' is-active' if default_level == 'village' else '' }}" data-root="village" data-id="{{ p.village.id if p.village else "" }}" type="button" {{ "disabled" if not p.village }}><small class="qm-lvl" data-i18n="dash.level.village">Village</small> <span class="qm-lvl-name">{{ place_name(p.village, t("dash.level.village", "Village")) }}</span></button>
+        <button class="qm-panel-tab{{ ' is-active' if default_level == 'tehsil' else '' }}" data-root="tehsil" data-id="{{ p.tehsil.id if p.tehsil else "" }}" type="button" {{ "disabled" if not p.tehsil }}><small class="qm-lvl" data-i18n="dash.level.tehsil">Tehsil</small> <span class="qm-lvl-name">{{ place_name(p.tehsil, t("dash.level.tehsil", "Tehsil")) }}</span></button>
+        <button class="qm-panel-tab{{ ' is-active' if default_level == 'district' else '' }}" data-root="district" data-id="{{ p.district.id if p.district else "" }}" type="button" {{ "disabled" if not p.district }}><small class="qm-lvl" data-i18n="dash.level.district">District</small> <span class="qm-lvl-name">{{ place_name(p.district, t("dash.level.district", "District")) }}</span></button>
+        <button class="qm-panel-tab{{ ' is-active' if default_level == 'state' else '' }}" data-root="state" data-id="{{ p.state.id if p.state else "" }}" type="button"><small class="qm-lvl" data-i18n="dash.level.state">State</small> <span class="qm-lvl-name">{{ place_name(p.state) }}</span></button>
+        <button class="qm-panel-tab{{ ' is-active' if default_level == 'zone' else '' }}" data-root="zone" data-id="{{ p.zone.id if p.zone else "" }}" type="button"><small class="qm-lvl" data-i18n="dash.level.zone">Zone</small> <span class="qm-lvl-name">{{ place_name(p.zone) }}</span></button>
+      </div>
+      {#- View mode (owner, 29 Dec 2026): another place the member may view, shown inside the
+          dashboard -- its Collective Board (read only), Statistics, Community Rating and
+          Perception, from /explore/<id>?embed=1 -- with Close to come back to the member's own
+          place. Opened from "Places I can view" in the side list (beside Statistics and
+          Announcements), or from a place in Sub-Groups.
+          places_i_view.js. -#}
+      <div class="qm-view-pane" id="qm-view-pane" hidden>
+        <div class="qm-view-bar">
+          <div class="qm-view-bar-text"><small id="qm-view-pane-note"></small><b id="qm-view-pane-name"></b></div>
+          <button type="button" class="qm-view-close" id="qm-view-close" data-i18n-attr="aria-label:dash.view.close|title:dash.view.close" aria-label="Close and go back" title="Close and go back"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg></button>
+        </div>
+        <iframe class="qm-view-frame" id="qm-view-frame" title="" loading="lazy"></iframe>
       </div>
       <div class="dr-backdrop" hidden></div>
       <div class="qm-explorer-col dr">
@@ -1966,6 +1994,7 @@
   <script src="{{ url_for('static', filename='js/mobile_keyboard.js') }}"></script>
   <script src="{{ url_for('static', filename='js/logo_nav.js') }}"></script>
   <script src="{{ static_versioned('js/search.js') }}"></script>
+  <script src="{{ static_versioned('js/places_i_view.js') }}"></script>
   {% if theme.enabled() %}<script src="{{ static_versioned('js/qm_line_icons.js') }}"></script>{% endif %}
 </body>
 </html>

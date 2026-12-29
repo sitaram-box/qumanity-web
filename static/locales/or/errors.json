@@ -241,6 +241,8 @@
   "err.election.youve_voted_quarters_head": "ଏହି ତ୍ରୈମାସିକର ମୁଖ୍ୟ ଅନୁମୋଦନରେ ଆପଣ ପୂର୍ବରୁ ଭୋଟ୍ ଦେଇସାରିଛନ୍ତି।",
   "err.election_sentiment.sentiment_only_shown_country": "ଜନଭାବନା କେବଳ ଦେଶ ଏବଂ ରାଜ୍ୟ ପୃଷ୍ଠାରେ ଦେଖାଯାଏ",
   "err.explore.location_id_required_when": "level earth ନ ହେଲେ location_id ଆବଶ୍ୟକ",
+  "err.explore.perception.subscribe_first": "ସଦସ୍ୟତା ଶେଷ ହେବା ପରେ ମତାମତ ଦେବାକୁ ଏହି ସ୍ଥାନର ସଦସ୍ୟତା ନିଅନ୍ତୁ।",
+  "err.explore.perception.watching": "ସଦସ୍ୟତା ଶେଷ ହେଲେ ଆପଣ ନିଜ ମତାମତ ଦେଇପାରିବେ।",
   "err.explore.write_message_5_4000": "5 ରୁ 4000 ଅକ୍ଷରର ଏକ ବାର୍ତ୍ତା ଲେଖନ୍ତୁ",
   "err.explore.write_notice_5_4000": "5 ରୁ 4000 ଅକ୍ଷରର ଏକ ସୂଚନା ଲେଖନ୍ତୁ",
   "err.family.activate_family_timeline_before": "ପରିବାର ଗ୍ରୁପରେ ଯୋଗଦେବା ପୂର୍ବରୁ ଆପଣଙ୍କ ଫ୍ୟାମିଲି ଟାଇମଲାଇନ୍ ଆରମ୍ଭ କରନ୍ତୁ",

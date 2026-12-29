@@ -1647,7 +1647,8 @@
   function wireRootTabs(groupId, onPick) {
     var group = document.getElementById(groupId);
     if (!group) return;
-    var buttons = Array.prototype.slice.call(group.querySelectorAll(".qm-panel-tab"));
+    // [data-root] only: the "Places I can view" tab at the end of the Public row is not a level.
+    var buttons = Array.prototype.slice.call(group.querySelectorAll(".qm-panel-tab[data-root]"));
     buttons.forEach(function (btn) {
       btn.addEventListener("click", function () {
         if (btn.disabled) return;

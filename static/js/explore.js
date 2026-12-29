@@ -131,10 +131,11 @@
     $("ex-place-id").textContent = T("explore.ex.location_id", "Location ID {id}", { id: p.id });
     var counts = $("ex-place-counts");
     counts.innerHTML = "";
-    if (data.board) {
-      counts.appendChild(el("span", "ex-count", "👥 " + (data.board.members === 1 ? T("explore.ex.one_member", "{n} member", { n: count(1) })
-        : T("explore.ex.members_count", "{n} members", { n: count(data.board.members) }))));
-      counts.appendChild(el("span", "ex-count", "🔷 " + T("explore.ex.qoins", "{n} Qoins", { n: count(data.board.qoins) })));
+    var head = data.board || data.summary;
+    if (head) {
+      counts.appendChild(el("span", "ex-count", "👥 " + (head.members === 1 ? T("explore.ex.one_member", "{n} member", { n: count(1) })
+        : T("explore.ex.members_count", "{n} members", { n: count(head.members) }))));
+      counts.appendChild(el("span", "ex-count", "🔷 " + T("explore.ex.qoins", "{n} Qoins", { n: count(head.qoins) })));
     }
     var banner = $("ex-banner");
     banner.hidden = false;
@@ -148,9 +149,315 @@
       a.href = "/dashboard";
       a.target = "_top";
       banner.appendChild(a);
+    } else if (data.access && data.access.feedback && data.access.feedback.id === p.id) {
+      // Owner, 29 Dec 2026: after a paid watch ends, its rating (and Perception) comes first.
+      banner.className = "ex-banner is-due";
+      banner.textContent = data.access.feedback.needs_perception
+        ? (data.access.feedback.needs_rating
+          ? T("explore.watch.due_both", "Your subscription to {place} has ended. Please rate it and give your Perception below. You can subscribe to another place after that.", { place: placeName(p) })
+          : T("explore.watch.due_perception", "Your subscription to {place} has ended. Please give your Perception below. You can subscribe to another place after that.", { place: placeName(p) }))
+        : T("explore.watch.due_rating", "Your subscription to {place} has ended. Please rate it below. You can subscribe to another place after that.", { place: placeName(p) });
+    } else if (data.access && data.access.mode === "none" && data.access.ended) {
+      banner.className = "ex-banner is-access";
+      banner.textContent = T("explore.watch.ended", "Your subscription to {place} has ended. You can rate it below.", { place: placeName(p) });
+    } else if (data.access && data.access.mode === "watch") {
+      banner.className = "ex-banner is-access";
+      banner.textContent = T("explore.watch.watching_until", "Subscribed until {date}", { date: day(data.access.ends_at) })
+        + " · " + T("explore.watch.read_only", "Read only");
     } else {
       banner.className = "ex-banner";
       banner.textContent = T("explore.ex.visiting", "You are visiting {place}. Posting and voting are for residents.", { place: placeName(p) });
+    }
+  }
+
+  function day(iso) {
+    if (!iso) return "";
+    var d = new Date(iso);
+    try { return d.toLocaleDateString((window.QM && QM.i18n && QM.i18n.lang) || "en", { day: "numeric", month: "short" }); }
+    catch (e) { return d.toDateString(); }
+  }
+
+  // ---- watching another place for Qoins (owner, 28 Dec 2026) ----
+  function renderLocked(feed) {
+    var a = data.access || {};
+    var box = el("div", "ex-lock");
+    var head = el("div", "ex-lock-head");
+    head.appendChild(el("span", "ex-lock-icon", "🔒"));
+    var txt = el("div", "");
+    txt.appendChild(el("b", "", T("explore.page.collective_board", "Collective Board")));
+    if (a.closed === "closed_level") {
+      txt.appendChild(el("p", "", T("explore.watch.closed_level", "Tehsil and village boards are open only to the people who live there.")));
+    } else if (a.closed === "abroad_district") {
+      txt.appendChild(el("p", "", T("explore.watch.closed_abroad_district", "In another country you can read boards down to State. District boards are for members living in that country.")));
+    } else if (a.closed === "no_birth_link") {
+      txt.appendChild(el("p", "", T("explore.watch.closed_no_birth", "You can subscribe to places in another country only if you or a parent were born in that country. Statistics stay open to everyone.")));
+    } else if (a.closed === "continent" || !a.plans) {
+      txt.appendChild(el("p", "", T("explore.watch.closed_other", "This board is open only to the people who live here.")));
+    } else {
+      var n = data.locked && data.locked.posts_week;
+      txt.appendChild(el("p", "", n === 0 ? T("explore.watch.no_posts_week", "No posts this week. Subscribe to this place to read its board.")
+        : T("explore.watch.posts_week", "About {n} posts this week. Subscribe to this place to read them.", { n: count(n) })));
+    }
+    head.appendChild(txt);
+    box.appendChild(head);
+    if (a.plans) box.appendChild(planPicker());
+    feed.appendChild(box);
+  }
+
+  var chosenDays = 7;
+  function planPicker() {
+    var a = data.access, wrap = el("div", "ex-plans-wrap");
+    wrap.appendChild(el("p", "ex-plan-group", a.plans.group === "home"
+      ? T("explore.watch.group_home", "In your own country") : T("explore.watch.group_abroad", "In another country")));
+    var row = el("div", "ex-plans");
+    a.plans.plans.forEach(function (pl) {
+      var b = el("button", "ex-plan" + (pl.days === chosenDays ? " is-on" : ""));
+      b.type = "button";
+      b.setAttribute("aria-pressed", pl.days === chosenDays ? "true" : "false");
+      b.appendChild(el("span", "", pl.days === 1 ? T("explore.watch.one_day", "1 day") : T("explore.watch.n_days", "{n} days", { n: count(pl.days) })));
+      b.appendChild(el("big", "", count(pl.qoins)));
+      b.appendChild(el("span", "", pl.qoins === 1 ? "Qoin" : "Qoins"));
+      b.addEventListener("click", function () { chosenDays = pl.days; renderBoard(); });
+      row.appendChild(b);
+    });
+    wrap.appendChild(row);
+    var price = priceOf(chosenDays);
+    if (data.locked) {
+      wrap.appendChild(el("p", "ex-plan-note", T("explore.watch.wallet_note",
+        "Your wallet: {n} Qoins. Read only: you can read posts and comments, not vote or post. The Qoins go to {place}'s collective wallet.",
+        { n: count(data.locked.wallet), place: placeName(data.place) })));
+    }
+    if (a.feedback) {
+      // Owner, 29 Dec 2026: the last watch must be rated before the next one is bought.
+      row.classList.add("is-busy");
+      var due = a.feedback;
+      if (due.id === data.place.id) {
+        wrap.appendChild(el("p", "ex-plan-note ex-busy", T("explore.watch.rate_first_here",
+          "Rate this place below first. Then you can subscribe to it, or another place, again.")));
+      } else {
+        wrap.appendChild(el("p", "ex-plan-note ex-busy", T("explore.watch.rate_first",
+          "Before you subscribe to another place, rate {place}, where your last subscription ended.", { place: due.name || due.id })));
+        var link = el("a", "ex-watch-btn ex-watch-link", T("explore.watch.go_rate", "Rate {place} now", { place: due.name || due.id }));
+        link.href = "/explore/" + due.id.split("/").map(encodeURIComponent).join("/") + (body.getAttribute("data-embed") === "1" ? "?embed=1" + (body.classList.contains("ex-one-place") ? "&view=1" : "") : "");
+        wrap.appendChild(link);
+      }
+      return wrap;
+    }
+    if (a.busy) {
+      // One paid place at a time (owner, 29 Dec 2026): the plans show, but buying waits for the end.
+      row.classList.add("is-busy");
+      var note = el("p", "ex-plan-note ex-busy", T("explore.watch.busy",
+        "You are subscribed to {place} until {date}. You can subscribe to one place at a time, so you can subscribe to this place after that.",
+        { place: a.busy.name || a.busy.id, date: day(a.busy.ends_at) }));
+      wrap.appendChild(note);
+      return wrap;
+    }
+    var go = el("button", "ex-watch-btn", T("explore.watch.cta", "Subscribe to {place} for {days} · {n} Qoins",
+      { place: placeName(data.place), days: chosenDays === 1 ? T("explore.watch.one_day", "1 day") : T("explore.watch.n_days", "{n} days", { n: count(chosenDays) }), n: count(price) }));
+    go.type = "button";
+    go.addEventListener("click", openConfirm);
+    wrap.appendChild(go);
+    return wrap;
+  }
+  function priceOf(days) {
+    var p = (data.access.plans.plans || []).filter(function (x) { return x.days === days; })[0];
+    return p ? p.qoins : 0;
+  }
+
+  var wmodal = $("ex-watch-modal");
+  function kv(k, v) { var r = el("div", "ex-kv"); r.appendChild(el("span", "", k)); r.appendChild(el("b", "", v)); return r; }
+  function openConfirm() {
+    var a = data.access, card = $("ex-watch-card");
+    card.innerHTML = "";
+    var price = priceOf(chosenDays);
+    card.appendChild(el("h3", "", T("explore.watch.confirm_title", "Subscribe to {place}?", { place: placeName(data.place) })));
+    var start = new Date();
+    var end = new Date(start.getTime() + chosenDays * 86400000);
+    card.appendChild(kv(T("explore.watch.plan", "Plan"), chosenDays === 1 ? T("explore.watch.one_day", "1 day") : T("explore.watch.n_days", "{n} days", { n: count(chosenDays) })));
+    card.appendChild(kv(T("explore.watch.from_to", "From – to"), day(start.toISOString()) + " – " + day(end.toISOString())));
+    card.appendChild(kv(T("explore.watch.price", "Price"), count(price) + (price === 1 ? " Qoin" : " Qoins")));
+    var wallet = data.locked ? data.locked.wallet : null;
+    if (wallet != null) card.appendChild(kv(T("explore.watch.wallet_after", "Wallet after"), count(Math.max(0, wallet - price)) + " Qoins"));
+    card.appendChild(el("p", "ex-plan-note", T("explore.watch.terms", "You can subscribe to one place at a time. It does not renew by itself and there are no refunds. When it ends, rate this place (and give your Perception where asked) before you subscribe to another place.")));
+    var msg = el("p", "ex-watch-msg", "");
+    var pay = el("button", "ex-watch-btn", T("explore.watch.pay", "Pay {n} Qoins and subscribe", { n: count(price) }));
+    pay.type = "button";
+    var key = "w" + Date.now() + Math.random().toString(36).slice(2, 8);
+    pay.addEventListener("click", function () {
+      pay.disabled = true;
+      msg.textContent = "";
+      fetch("/api/watch", { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ location_id: data.place.id, days: chosenDays, idem_key: key }) })
+        .then(function (r) { return r.json().then(function (j) { return { status: r.status, body: j }; }); })
+        .then(function (res) {
+          if (res.status === 201) { closeConfirm(); flashMsg(T("explore.watch.done", "You are subscribed to {place}.", { place: placeName(data.place) })); load(); return; }
+          if (res.body.error_code === "minor.spend") { askApproval(card, msg, res.body); return; }
+          msg.textContent = res.body.error_code ? T("explore." + res.body.error_code, res.body.error) : (res.body.error || "");
+          pay.disabled = false;
+        })
+        .catch(function () { msg.textContent = T("explore.ex.cannot_open_conn", "This place could not be opened. Check your connection and reload."); pay.disabled = false; });
+    });
+    var no = el("button", "ex-watch-btn is-ghost", T("explore.watch.not_now", "Not now"));
+    no.type = "button";
+    no.addEventListener("click", closeConfirm);
+    card.appendChild(msg);
+    card.appendChild(pay);
+    card.appendChild(no);
+    wmodal.hidden = false;
+  }
+  function askApproval(card, msg, info) {
+    msg.textContent = T("explore.watch.minor", "Members under 18 need a guardian's or the council's approval to spend Qoins.");
+    var ask = el("button", "ex-watch-btn", T("explore.watch.ask_approval", "Ask for approval"));
+    ask.type = "button";
+    ask.addEventListener("click", function () {
+      ask.disabled = true;
+      postJSONRaw("/api/minor/spend", { amount: info.amount, purpose: info.purpose }).then(function (res) {
+        msg.textContent = res.ok ? T("explore.watch.asked", "Request sent. Come back here once it is approved.") : (res.body.error || "");
+        if (!res.ok) ask.disabled = false;
+      });
+    });
+    card.insertBefore(ask, msg.nextSibling);
+  }
+  function postJSONRaw(url, payload) {
+    return fetch(url, { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, body: j }; }); });
+  }
+  function closeConfirm() { wmodal.hidden = true; }
+  $("ex-watch-modal").addEventListener("click", function (e) { if (e.target === wmodal) closeConfirm(); });
+  function flashMsg(t) { if (typeof flash === "function") flash(t); }
+
+  // ---- Perception Calculator beside the rating (owner, 28 Dec 2026). Its own rule: a free
+  // Pro/Anti vote once a year (1 Oct - 31 Dec) by anyone not born here; last year's tally is shown
+  // only when the Founder opens it. Country pages of the 10 countries and India's zones. ----
+  function renderPerception() {
+    var box = $("ex-perception"), pc = data.perception;
+    box.innerHTML = "";
+    box.hidden = !pc;
+    if (!pc) return;
+    box.appendChild(el("h2", "ex-stats-title", T("explore.perception.title", "Perception")));
+    box.appendChild(el("p", "ex-stats-note", T("explore.perception.note",
+      "A yearly Pro or Anti vote by members born elsewhere. Voting is open 1 October to 31 December.")));
+    if (pc.pro_count === null || pc.pro_pct === undefined) {
+      box.appendChild(el("p", "ex-stats-note", T("explore.perception.hidden", "Results for {year} are not shown yet.", { year: String(pc.voting_year) })));
+    } else if (pc.pro_pct === null) {
+      box.appendChild(el("p", "ex-stats-note", T("explore.perception.few", "Fewer than 5 votes in {year}.", { year: String(pc.voting_year) })));
+    } else {
+      box.appendChild(el("p", "ex-perc-year", T("explore.perception.results_for", "Results for {year}", { year: String(pc.voting_year) })));
+      [["pro", "👍 " + T("explore.perception.pro", "Pro"), pc.pro_pct], ["anti", "👎 " + T("explore.perception.anti", "Anti"), pc.anti_pct]].forEach(function (r) {
+        var row = el("div", "ex-stat-row ex-perc-row is-" + r[0]);
+        row.appendChild(el("span", "", r[1]));
+        var bar = el("div", "ex-stat-bar"), fill = el("i");
+        fill.style.width = r[2] + "%";
+        bar.appendChild(fill);
+        row.appendChild(bar);
+        row.appendChild(el("b", "", r[2] + "%"));
+        box.appendChild(row);
+      });
+    }
+    var msg = el("p", "ex-watch-msg", "");
+    if (pc.my_vote) {
+      box.appendChild(el("p", "ex-rating-mine", pc.my_vote === "pro"
+        ? T("explore.perception.you_voted_pro", "You voted Pro this year.")
+        : T("explore.perception.you_voted_anti", "You voted Anti this year.")));
+    } else if (pc.can_vote) {
+      var row2 = el("div", "ex-perc-vote");
+      [["pro", "👍 " + T("explore.perception.vote_pro", "Vote Pro")], ["anti", "👎 " + T("explore.perception.vote_anti", "Vote Anti")]].forEach(function (v) {
+        var b = el("button", "ex-watch-btn is-ghost", v[1]);
+        b.type = "button";
+        b.addEventListener("click", function () {
+          b.disabled = true;
+          postJSONRaw("/api/perception/" + pc.kind + "/" + locationPath() + "/vote", { vote: v[0] }).then(function (res) {
+            if (res.ok) { pc.my_vote = v[0]; pc.can_vote = false; renderPerception(); load(); return; }
+            msg.textContent = res.body.error || ""; b.disabled = false;
+          });
+        });
+        row2.appendChild(b);
+      });
+      box.appendChild(row2);
+      box.appendChild(el("p", "ex-stats-note", T("explore.perception.once", "One vote a year. It cannot be changed.")));
+    } else if (pc.vote_reason) {
+      box.appendChild(el("p", "ex-stats-note", PERC_REASON[pc.vote_reason] ? PERC_REASON[pc.vote_reason]() : pc.vote_reason));
+    }
+    box.appendChild(msg);
+  }
+  var PERC_REASON = {
+    "Perception voting opens October 1.": function () { return T("explore.perception.opens", "Voting opens on 1 October."); },
+    "You can't vote Perception on your own birth country.": function () { return T("explore.perception.own_country", "You were born in this country, so you do not vote here."); },
+    "You can't vote Perception on your own birth zone.": function () { return T("explore.perception.own_zone", "You were born in this zone, so you do not vote here."); },
+    "You've already voted this year.": function () { return T("explore.perception.already", "You have already voted this year."); },
+    watching: function () { return T("explore.perception.watching", "You can give your Perception when your subscription ends."); },
+    subscribe_first: function () { return T("explore.perception.subscribe_first", "Subscribe to this place to give your Perception after it ends."); }
+  };
+
+  // ---- Community Rating ----
+  var RATING_REASON = {
+    no_access: "Subscribe to this place to rate it.", watching: "You can rate this place when your subscription ends.", demo: "Demo accounts do not rate.", minor: "Rating opens at 18.",
+    new_account: "Rating opens 7 days after you join.", wait: "You can change your rating once every 30 days.",
+    daily: "You have given 10 new ratings today. Try again tomorrow."
+  };
+  function stars(n, cls) {
+    var s = el("span", "ex-stars " + (cls || ""));
+    for (var i = 1; i <= 5; i++) s.appendChild(el("span", i <= n ? "is-on" : "", "★"));
+    return s;
+  }
+  function renderRating() {
+    var box = $("ex-rating");
+    var r = data.rating;
+    box.innerHTML = "";
+    box.hidden = !r;
+    if (!r) return;
+    box.appendChild(el("h2", "ex-stats-title", T("explore.rating.title", "Community Rating")));
+    var top = el("div", "ex-rating-top");
+    if (r.shown) {
+      top.appendChild(el("b", "ex-rating-score", (window.QM && QM.i18n ? QM.i18n.fmtNum(r.score, { minimumFractionDigits: 1, maximumFractionDigits: 1 }) : r.score.toFixed(1))));
+      var side = el("div", "");
+      side.appendChild(stars(Math.round(r.score)));
+      side.appendChild(el("p", "ex-stats-note", T("explore.rating.from_n", "from {n} outside members", { n: count(r.raters) })));
+      top.appendChild(side);
+      box.appendChild(top);
+      [5, 4, 3, 2, 1].forEach(function (k) {
+        var row = el("div", "ex-stat-row");
+        row.appendChild(el("span", "", String(k) + "★"));
+        var bar = el("div", "ex-stat-bar"), fill = el("i");
+        fill.style.width = (r.bars[k] || 0) + "%";
+        bar.appendChild(fill);
+        row.appendChild(bar);
+        row.appendChild(el("b", "", (r.bars[k] || 0) + "%"));
+        box.appendChild(row);
+      });
+    } else {
+      top.appendChild(el("b", "ex-rating-score is-none", "–"));
+      top.appendChild(el("p", "ex-stats-note", T("explore.rating.hidden", "Shown once {n} outside members have rated.", { n: count(r.min_raters || 5) })));
+      box.appendChild(top);
+    }
+    var me = r.me || {};
+    if (me.my_stars) {
+      var mine = el("div", "ex-rating-mine");
+      mine.appendChild(el("span", "", T("explore.rating.yours", "Your rating:") + " "));
+      mine.appendChild(stars(me.my_stars, "is-small"));
+      box.appendChild(mine);
+      if (me.next_change) box.appendChild(el("p", "ex-stats-note", T("explore.rating.next_change", "You can change it again on {date}.", { date: day(me.next_change) })));
+    }
+    if (me.can_rate) {
+      var pick = el("div", "ex-rate");
+      pick.appendChild(el("span", "", T("explore.rating.rate_this", "Rate {place}:", { place: placeName(data.place) }) + " "));
+      var msg = el("p", "ex-watch-msg", "");
+      for (var i = 1; i <= 5; i++) (function (n) {
+        var b = el("button", "ex-rate-star", "★");
+        b.type = "button";
+        b.setAttribute("aria-label", T("explore.rating.n_stars", "{n} stars", { n: count(n) }));
+        b.addEventListener("click", function () {
+          postJSONRaw("/api/places/" + locationPath() + "/rating", { stars: n }).then(function (res) {
+            if (res.ok) { data.rating = res.body; renderRating(); load(); return; }
+            msg.textContent = res.body.error_code ? T("explore." + res.body.error_code, res.body.error) : (res.body.error || "");
+          });
+        });
+        pick.appendChild(b);
+      })(i);
+      box.appendChild(pick);
+      box.appendChild(msg);
+    } else if (!me.my_stars && me.reason && me.reason !== "resident" && me.reason !== "level") {
+      box.appendChild(el("p", "ex-stats-note", T("explore.rating.err." + me.reason, RATING_REASON[me.reason] || "")));
     }
   }
 
@@ -211,6 +518,7 @@
     var feed = $("ex-feed");
     var toggle = $("ex-toggle");
     feed.innerHTML = "";
+    if (!v && data.access && data.access.mode === "none") { renderLocked(feed); toggle.hidden = true; return; }
     if (!v) { feed.appendChild(el("p", "bd-empty", T("explore.ex.no_board", "This place has no Collective Board."))); toggle.hidden = true; return; }
     $("ex-board-title").textContent = (v.group_local || v.group) + " · " + T("explore.page.collective_board", "Collective Board");
     var live = v.posts.filter(function (p) { return p.status === "active"; });
@@ -510,6 +818,8 @@
     renderStaff();
     renderNotices();
     renderBoard();
+    renderRating();
+    renderPerception();
     renderStats();
   }
 

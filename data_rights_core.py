@@ -130,6 +130,8 @@ EXPORT_SOURCES = [
     ("guardians", "minor_guardians", "minor_user_id"),
     ("guardian_of", "minor_guardians", "guardian_user_id"),
     ("qoin_spend_requests", "minor_spend_requests", "minor_user_id"),
+    ("places_watched", "location_watch", "user_id"),
+    ("place_ratings", "location_ratings", "user_id"),
 ]
 # Columns left out of particular sections: another member's identity, or staff-only notes.
 _SECTION_DROP = {
@@ -139,6 +141,7 @@ _SECTION_DROP = {
     "guardians": {"decided_by"},
     "guardian_of": {"decided_by"},
     "qoin_spend_requests": {"decided_by"},
+    "places_watched": {"idem_key"},
 }
 
 
@@ -365,7 +368,10 @@ def erase(conn, request_id, staff_user_id, note=None, now=None) -> dict:
     for table in ("user_zodiac", "user_elemental_profile", "user_location_observations", "user_osm_proximity",
                   "osm_proximity_jobs", "otp_requests", "user_onboarding", "chat_hidden_conversations",
                   "announcement_reads", "ugc_translation_member_hour", "qmail_drafts", "local_area_members",
-                  "provisional_location_members", "device_links"):
+                  "provisional_location_members", "device_links",
+                  # Watching other places and Community Ratings (28 Dec 2026). Qoins already paid
+                  # stay in the watched place's wallet; the score updates on its next read.
+                  "location_watch", "location_ratings", "location_rating_log"):
         _exec_if(conn, t, table, ("user_id",), f"DELETE FROM {table} WHERE user_id = ?", (uid,))
     # Under-18 records (minor_core): guardian links either way, and the member's spend requests.
     _exec_if(conn, t, "minor_guardians", ("minor_user_id",),

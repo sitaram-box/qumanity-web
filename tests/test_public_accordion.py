@@ -50,7 +50,8 @@ print("1. Six headings in the Public side column")
 side = pub[pub.index('class="qm-stats-col qm-pub-side"'):]
 side = side[:side.index('id="qm-stats-modal"')] if 'id="qm-stats-modal"' in side else side
 keys = re.findall(r'data-pa-item="(\w+)"', side)
-check("headings in the approved order", keys == ["map", "glance", "who", "council", "stats", "announce", "inbox"])
+# "Places I can view" (owner 29 Dec 2026) comes first: the member's subscription and its dates.
+check("headings in the approved order", keys == ["places", "map", "glance", "who", "council", "stats", "announce", "inbox"])
 check("Public opens with Who lives here open", 'data-pa-open="who"' in side)
 check("each heading is a button that controls its own box", all(
     f'id="qm-dp-stats-pa-{k}-btn" aria-expanded="false" aria-controls="qm-dp-stats-pa-{k}"' in side

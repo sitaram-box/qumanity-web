@@ -2166,3 +2166,46 @@ body.has-bd-pending .pt-main .bd { height: calc(100vh - 380px - 96px); }
 .bd-note { padding: 6px 8px; border-radius: 8px; margin-bottom: 4px; background: rgba(0,0,0,0.04); }
 .bd-note-staff { border-left: 3px solid #7B1E1E; }
 .bd-note-member { border-left: 3px solid #F2B705; }
+
+/* Places I can view (owner, 29 Dec 2026): the last tab of the Public row opens a list; a place
+   chosen there shows in the view pane (an embedded /explore page) until Close. */
+.qm-view-list { display: flex; flex-direction: column; gap: 10px; }
+#qm-view-items { display: flex; flex-direction: column; gap: 10px; }
+.qm-view-card { border: 1px solid rgba(17, 17, 17, 0.25); border-radius: 12px; padding: 12px 14px; background: #fff; display: flex; flex-direction: column; gap: 6px; }
+.qm-view-card.is-watch { border: 2px solid #0C2D52; }
+.qm-view-card.is-due { border: 2px solid #8A6300; background: rgba(242, 183, 5, 0.10); }
+.qm-view-card.is-on { box-shadow: 0 0 0 3px rgba(12, 45, 82, 0.25); }
+.qm-view-kicker { font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--qm-text-dim); }
+.qm-view-card.is-watch .qm-view-kicker { color: #0C2D52; font-weight: 700; }
+.qm-view-name { font-size: 1.05rem; }
+.qm-view-dates { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; margin: 2px 0 0; font-size: 0.85rem; }
+.qm-view-dates dt { color: var(--qm-text-dim); }
+.qm-view-dates dd { margin: 0; font-weight: 600; }
+.qm-view-meter { height: 6px; border-radius: 3px; background: rgba(12, 45, 82, 0.12); overflow: hidden; }
+.qm-view-meter > i { display: block; height: 100%; background: #0C2D52; }
+.qm-view-go { align-self: flex-start; min-height: 40px; padding: 0 16px; border-radius: 10px; border: 0; background: #111; color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+.qm-view-card.is-due .qm-view-go { background: #8A6300; }
+.qm-view-go:hover { background: #0C2D52; }
+.qm-view-note { margin: 0; font-size: 0.85rem; color: var(--qm-text-dim); }
+.qm-view-empty { margin: 4px 0; font-size: 0.875rem; color: var(--qm-text-dim); }
+.qm-view-due-dot { background: #F2B705 !important; color: #111 !important; }
+.qm-view-pane { grid-column: 1 / -1; margin-top: 10px; border: 2px solid #0C2D52; border-radius: 14px; overflow: hidden; background: var(--qm-panel-bg); }
+.qm-view-pane[hidden] { display: none; }
+.qm-view-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 10px 14px; background: #0C2D52; color: #fff; }
+.qm-view-bar-text { display: flex; flex-direction: column; min-width: 0; }
+.qm-view-bar-text small { font-size: 0.8rem; opacity: 0.85; }
+.qm-view-bar-text b { font-size: 1.05rem; overflow-wrap: anywhere; }
+.qm-view-close { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 2px solid #fff; border-radius: 50%; background: transparent; color: #fff; cursor: pointer; }
+.qm-view-close:hover { background: #fff; color: #0C2D52; }
+.qm-view-close:focus-visible { outline: 3px solid #F2B705; outline-offset: 2px; }
+/* While another place is in view, none of the member's own level tabs is the open one:
+   all white; clicking any of them closes the view and opens that tab. */
+body #qm-dash-public.is-viewing #public-root-tabs .qm-panel-tab.is-active { background: var(--v-white, #fff) !important; color: var(--v-ink, #111) !important; font-weight: 400; border-color: transparent var(--v-grey-light, #E6E3DC) transparent transparent !important; box-shadow: none !important; }
+body #qm-dash-public.is-viewing #public-root-tabs .qm-panel-tab.is-active:last-child { border-right-color: transparent !important; }
+body #qm-dash-public.is-viewing #public-root-tabs .qm-panel-tab.is-active .qm-lvl-name { color: var(--v-ink, #111) !important; font-weight: 400; }
+body #qm-dash-public.is-viewing #public-root-tabs .qm-panel-tab.is-active .qm-lvl { color: var(--v-grey-dark, #555) !important; font-weight: 400; }
+@media (max-width: 640px) { body #qm-dash-public.is-viewing #public-root-tabs .qm-panel-tab.is-active .qm-lvl { color: var(--v-ink, #111) !important; } }
+.qm-view-frame { display: block; width: 100%; min-height: 480px; border: 0; background: transparent; }
+/* While viewing another place, the member's own place stays out of sight (tabs stay, to go back). */
+#qm-dash-public.is-viewing > :not(#public-root-tabs):not(#qm-view-pane):not(.qm-location-tabs-row) { display: none !important; }
+@media (max-width: 600px) { .qm-view-bar { flex-wrap: nowrap; align-items: flex-start; } }

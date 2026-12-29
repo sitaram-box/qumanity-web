@@ -241,6 +241,8 @@
   "err.election.youve_voted_quarters_head": "এই ত্ৰৈমাসিকৰ মুখ্য অনুমোদনত আপুনি ইতিমধ্যে ভোট দিছে।",
   "err.election_sentiment.sentiment_only_shown_country": "জনমনোভাৱ কেৱল দেশ আৰু ৰাজ্যৰ পৃষ্ঠাত দেখুওৱা হয়",
   "err.explore.location_id_required_when": "level earth নহ'লে location_id প্ৰয়োজন",
+  "err.explore.perception.subscribe_first": "সদস্যতা শেষ হোৱাৰ পিছত মতামত দিবলৈ এই ঠাইৰ সদস্যতা লওক।",
+  "err.explore.perception.watching": "সদস্যতা শেষ হ'লে আপুনি আপোনাৰ মতামত দিব পাৰিব।",
   "err.explore.write_message_5_4000": "৫ৰ পৰা ৪০০০ আখৰৰ এটা বাৰ্তা লিখক",
   "err.explore.write_notice_5_4000": "৫ৰ পৰা ৪০০০ আখৰৰ এটা জাননী লিখক",
   "err.family.activate_family_timeline_before": "পৰিয়াল গোটত যোগ দিয়াৰ আগতে আপোনাৰ ফেমিলি টাইমলাইন আৰম্ভ কৰক",

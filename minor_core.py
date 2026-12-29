@@ -661,8 +661,14 @@ def links_for_guardian(conn, guardian_user_id) -> list:
 _PURPOSE_RE = re.compile(r"^case:(\d+)$")
 
 
+# Watching another place for Qoins (location_access_core, 28 Dec 2026): "watch:<Location ID>:<days>".
+_WATCH_PURPOSE_RE = re.compile(r"^watch:([A-Za-z0-9_./-]{1,60}):(1|7|30)$")
+
+
 def _check_purpose(conn, minor_user_id, purpose) -> str:
     purpose = str(purpose or "").strip()
+    if _WATCH_PURPOSE_RE.match(purpose):
+        return purpose
     m = _PURPOSE_RE.match(purpose)
     if not m:
         raise ValueError("Choose what the Qoins are for.")

@@ -241,6 +241,8 @@
   "err.election.youve_voted_quarters_head": "આ ત્રિમાસિકની વડા મંજૂરીમાં તમે પહેલેથી મત આપ્યો છે.",
   "err.election_sentiment.sentiment_only_shown_country": "લોકમિજાજ ફક્ત દેશ અને રાજ્યના પાના પર દેખાય છે",
   "err.explore.location_id_required_when": "level earth ન હોય તો location_id જરૂરી છે",
+  "err.explore.perception.subscribe_first": "સબ્સ્ક્રિપ્શન પૂરું થયા પછી અભિપ્રાય આપવા આ જગ્યામાં સબ્સ્ક્રાઇબ કરો.",
+  "err.explore.perception.watching": "સબ્સ્ક્રિપ્શન પૂરું થાય ત્યારે તમે તમારો અભિપ્રાય આપી શકો.",
   "err.explore.write_message_5_4000": "5 થી 4000 અક્ષરનો સંદેશ લખો",
   "err.explore.write_notice_5_4000": "5 થી 4000 અક્ષરની સૂચના લખો",
   "err.family.activate_family_timeline_before": "કુટુંબ ગ્રુપમાં જોડાતા પહેલાં તમારી ફેમિલી ટાઇમલાઇન શરૂ કરો",

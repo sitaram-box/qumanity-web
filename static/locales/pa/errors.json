@@ -241,6 +241,8 @@
   "err.election.youve_voted_quarters_head": "ਇਸ ਤਿਮਾਹੀ ਦੀ ਮੁਖੀ ਮਨਜ਼ੂਰੀ ਵਿੱਚ ਤੁਸੀਂ ਪਹਿਲਾਂ ਹੀ ਵੋਟ ਪਾ ਚੁੱਕੇ ਹੋ।",
   "err.election_sentiment.sentiment_only_shown_country": "ਲੋਕ-ਰਾਏ ਸਿਰਫ਼ ਦੇਸ਼ ਅਤੇ ਰਾਜ ਦੇ ਪੰਨਿਆਂ 'ਤੇ ਦਿਖਾਈ ਜਾਂਦੀ ਹੈ",
   "err.explore.location_id_required_when": "level earth ਨਾ ਹੋਵੇ ਤਾਂ location_id ਲੋੜੀਂਦਾ ਹੈ",
+  "err.explore.perception.subscribe_first": "ਗਾਹਕੀ ਖ਼ਤਮ ਹੋਣ ਤੋਂ ਬਾਅਦ ਰਾਏ ਦੇਣ ਲਈ ਇਸ ਥਾਂ ਦੀ ਗਾਹਕੀ ਲਓ।",
+  "err.explore.perception.watching": "ਗਾਹਕੀ ਖ਼ਤਮ ਹੋਣ 'ਤੇ ਤੁਸੀਂ ਆਪਣੀ ਰਾਏ ਦੇ ਸਕਦੇ ਹੋ।",
   "err.explore.write_message_5_4000": "5 ਤੋਂ 4000 ਅੱਖਰਾਂ ਦਾ ਸੁਨੇਹਾ ਲਿਖੋ",
   "err.explore.write_notice_5_4000": "5 ਤੋਂ 4000 ਅੱਖਰਾਂ ਦਾ ਨੋਟਿਸ ਲਿਖੋ",
   "err.family.activate_family_timeline_before": "ਪਰਿਵਾਰਕ ਗਰੁੱਪ ਵਿੱਚ ਸ਼ਾਮਲ ਹੋਣ ਤੋਂ ਪਹਿਲਾਂ ਆਪਣੀ ਫ਼ੈਮਿਲੀ ਟਾਈਮਲਾਈਨ ਸ਼ੁਰੂ ਕਰੋ",

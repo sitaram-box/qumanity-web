@@ -241,6 +241,8 @@
   "err.election.youve_voted_quarters_head": "এই ত্রৈমাসিকের প্রধান অনুমোদনে আপনি আগেই ভোট দিয়েছেন।",
   "err.election_sentiment.sentiment_only_shown_country": "জনমত শুধু দেশ ও রাজ্যের পাতায় দেখানো হয়",
   "err.explore.location_id_required_when": "level earth না হলে location_id দরকার",
+  "err.explore.perception.subscribe_first": "সাবস্ক্রিপশন শেষ হলে মতামত দিতে এই জায়গায় সাবস্ক্রাইব করুন।",
+  "err.explore.perception.watching": "সাবস্ক্রিপশন শেষ হলে আপনি আপনার মতামত দিতে পারবেন।",
   "err.explore.write_message_5_4000": "৫ থেকে ৪০০০ অক্ষরের একটি বার্তা লিখুন",
   "err.explore.write_notice_5_4000": "৫ থেকে ৪০০০ অক্ষরের একটি নোটিস লিখুন",
   "err.family.activate_family_timeline_before": "পারিবারিক গ্রুপে যোগ দেওয়ার আগে আপনার ফ্যামিলি টাইমলাইন চালু করুন",

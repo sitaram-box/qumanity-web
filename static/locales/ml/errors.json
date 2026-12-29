@@ -241,6 +241,8 @@
   "err.election.youve_voted_quarters_head": "ഈ പാദത്തിലെ തലവൻ അംഗീകാരത്തിൽ നിങ്ങൾ ഇതിനകം വോട്ട് ചെയ്തു.",
   "err.election_sentiment.sentiment_only_shown_country": "ജനവികാരം രാജ്യ, സംസ്ഥാന പേജുകളിൽ മാത്രമേ കാണിക്കൂ",
   "err.explore.location_id_required_when": "level earth അല്ലെങ്കിൽ location_id ആവശ്യമാണ്",
+  "err.explore.perception.subscribe_first": "സബ്‌സ്‌ക്രിപ്ഷൻ അവസാനിച്ച ശേഷം അഭിപ്രായം നൽകാൻ ഈ സ്ഥലത്ത് സബ്‌സ്‌ക്രൈബ് ചെയ്യുക.",
+  "err.explore.perception.watching": "സബ്‌സ്‌ക്രിപ്ഷൻ അവസാനിക്കുമ്പോൾ നിങ്ങൾക്ക് അഭിപ്രായം നൽകാം.",
   "err.explore.write_message_5_4000": "5 മുതൽ 4000 അക്ഷരങ്ങളുള്ള ഒരു സന്ദേശം എഴുതുക",
   "err.explore.write_notice_5_4000": "5 മുതൽ 4000 അക്ഷരങ്ങളുള്ള ഒരു അറിയിപ്പ് എഴുതുക",
   "err.family.activate_family_timeline_before": "കുടുംബ ഗ്രൂപ്പിൽ ചേരുന്നതിന് മുമ്പ് നിങ്ങളുടെ ഫാമിലി ടൈംലൈൻ ആരംഭിക്കുക",

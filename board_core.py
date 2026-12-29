@@ -497,7 +497,9 @@ def add_comment(conn, user_id, present_location, post_id, text, now=None):
     conn.commit()
 
 
-def board_view(conn, user_id, present_location, level, now=None, is_admin=False):
+def board_view(conn, user_id, present_location, level, now=None, is_admin=False, readonly=False):
+    """readonly (28 Dec 2026): an outsider reading this board on /explore (heritage, watching or
+    staff) -- never votes here, so no post is marked votable and the B8 body lock never applies."""
     now = now or dt.datetime.now(dt.timezone.utc)
     settle(conn, now)
     chain = chain_of(present_location)
@@ -633,7 +635,8 @@ def board_view(conn, user_id, present_location, level, now=None, is_admin=False)
             # flag just never matched it, which is exactly why an escalated test post couldn't be
             # voted on at its new level: the vote buttons were hidden client-side even though the
             # backend would have accepted the vote). Also now excludes the post's own author.
-            "can_vote": active and p["post_kind"] in ("member", "test") and p["author_id"] != user_id and not viewer_minor,
+            "can_vote": active and p["post_kind"] in ("member", "test") and p["author_id"] != user_id and not viewer_minor
+                        and not readonly,
             "can_comment": not active, "post_kind": p["post_kind"],
             "is_demo_post": bool(p["is_demo_post"]),
             "can_edit": within_edit_window, "can_delete": within_edit_window,

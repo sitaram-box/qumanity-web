@@ -17,7 +17,7 @@
      read-only, with its level chain and statistics. Everything below is filled by explore.js
      from GET /api/explore/<id>; nothing on this page can post, vote or comment as a member.
      Staff tools (Search plan step 5) appear only when /api/explore says this viewer may act. -->
-<body class="{{ vedic_body_class() }} qm-cosmic-dashboard ex-body{% if embed %} ex-embed{% endif %}" data-location-id="{{ location_id }}"{% if embed %} data-embed="1"{% endif %}>
+<body class="{{ vedic_body_class() }} qm-cosmic-dashboard ex-body{% if embed %} ex-embed{% endif %}{% if one_place %} ex-one-place{% endif %}" data-location-id="{{ location_id }}"{% if embed %} data-embed="1"{% endif %}>
 {% from "partials/_brand_lockup.html" import brand_lockup, brand_mantra with context %}
   {% if not embed %}
   <header class="ex-header">
@@ -66,11 +66,17 @@
         <div class="bd-feed ex-feed" id="ex-feed"></div>
       </section>
 
+      <div class="ex-side">
+      <!-- Community Rating (owner, 28 Dec 2026): Country to District, rated by outside members who
+           can view this place. Filled by explore.js from data.rating. -->
+      <aside class="ex-stats ex-rating" id="ex-rating" hidden data-i18n-attr="aria-label:explore.rating.title" aria-label="Community Rating"></aside>
+      <aside class="ex-stats ex-perception" id="ex-perception" hidden data-i18n-attr="aria-label:explore.perception.title" aria-label="Perception"></aside>
       <aside class="ex-stats" data-i18n-attr="aria-label:explore.page.statistics" aria-label="Statistics">
         <h2 class="ex-stats-title" data-i18n="explore.page.statistics">Statistics</h2>
         <p class="ex-stats-note" data-i18n="explore.page.stats_note">People who live here now. Counts under 5 show as “&lt;5”.</p>
         <div id="ex-stats-body"></div>
       </aside>
+      </div>
     </div>
   </main>
 
@@ -86,6 +92,11 @@
       <div class="ex-read-comments" id="ex-read-comments"></div>
       <div class="ex-read-mod" id="ex-read-mod" hidden></div>
     </div>
+  </div>
+
+  <!-- Watch this place for Qoins: confirm sheet (bottom sheet on phones). -->
+  <div class="ex-modal ex-sheet" id="ex-watch-modal" hidden>
+    <div class="ex-modal-card" id="ex-watch-card" role="dialog" aria-modal="true"></div>
   </div>
 
   {% with i18n_areas="common explore" %}{% include "partials/_i18n.html" %}{% endwith %}

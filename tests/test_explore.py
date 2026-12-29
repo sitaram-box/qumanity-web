@@ -142,11 +142,23 @@ check("page redirects to sign-in", res.status_code == 302 and "/login" in res.he
 res = client.get("/api/explore/CS.DL.3.4.1B")
 check("API redirects to sign-in", res.status_code == 302)
 
-print("Visitor opens another village")
+print("A member who does not live there: statistics only, the Board stays closed (owner, 28 Dec 2026)")
 login(visitor["private_code"])
+status, d = explore("CS.DL.3.4.1B")
+check("200 with the place and its statistics", status == 200 and d["place"]["id"] == "CS.DL.3.4.1B" and "total_humans" in d["stats"])
+check("no Board for an outsider at village level", d["board"] is None and d["access"]["mode"] == "none")
+check("village is closed to outsiders, nothing to buy", d["access"]["closed"] == "closed_level" and d["access"]["plans"] is None)
+check("no post text leaks", "Fix the street lights" not in json.dumps(d) and "Clean the pond" not in json.dumps(d))
+check("header count rounded", d["summary"]["members"] == "<5")
+
+# The visitor checks below read the Board as staff (the Back Office Location Explorer embeds this
+# page): the visitor privacy rules still apply to anyone who does not live there.
+os.environ["QM_ADMIN_PRIVATE_IDS"] = visitor["private_code"]
+print("Staff opens another village")
 posts_before = raw("SELECT COUNT(*) FROM board_posts")[0]
 votes_before = raw("SELECT COUNT(*) FROM board_votes")[0]
 status, d = explore("CS.DL.3.4.1B")
+check("staff reads the Board", d["access"]["mode"] == "staff")
 check("200", status == 200)
 check("place is the village", d["place"] == {"id": "CS.DL.3.4.1B", "level": "village", "name": "Rohini Sector 25", "label": "Village"})
 check("not a resident", d["resident"] is False)
@@ -217,6 +229,7 @@ res = client.get("/explore")
 check("/explore opens your own village", res.status_code == 302 and res.headers["Location"].endswith("/explore/CS.DL.3.4.1A"))
 
 print("Resident of the village")
+os.environ.pop("QM_ADMIN_PRIVATE_IDS", None)
 logout()
 login(resident["private_code"])
 status, d = explore("CS.DL.3.4.1B")

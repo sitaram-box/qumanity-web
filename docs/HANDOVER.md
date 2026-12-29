@@ -2812,6 +2812,81 @@ in `431d195`. Full run on 24 December 2026, after the launch stack on
 `d1df7ef` (each `tests/test_*.py` run on its own): **106 files, 106 pass, 0 failures**, including
 Phase D Tier 2 and Tier 3.
 
+## 25. Reading other places: heritage, watching for Qoins, Community Rating and Perception — 28 December 2026
+
+Owner decisions of 28 December 2026 (plan "Watching other places, heritage access and Community
+Rating", D1-D18, all approved as recommended). This **replaces** Search plan decision #9 ("viewing
+open to all") for members: `/explore/<id>` no longer shows every Board to every signed-in member.
+Statistics stay free and need no sign-in. The staff Explorer (Back Office) is unchanged.
+
+**Who reads which Board** (`location_access_core.access_for`, enforced on the server):
+
+| Mode | Who | Levels |
+|---|---|---|
+| resident | lives there (present location) | every level of their own chain |
+| watch | paid subscription that has not ended | exactly the one page bought: own present country Country, Zone, State or District; another country Country, Zone or State, only with a birth link |
+| staff | Admin, Mentor, Manager, council in their area | as before |
+| none | everyone else | statistics and a lock card only |
+
+Tehsil and Village Boards are never open to a non-resident (`closed_level`). **Birth link** (owner,
+29 Dec 2026): a member may subscribe to a page in another country only if they or a confirmed
+registered parent were born in that country (`birth_countries`, both directions; otherwise
+`closed = "no_birth_link"`, no plans, purchase refused `watch.err.no_birth_link`). Birthplace pages
+are not free: they are paid like any other page. Statistics of every country stay open to everyone,
+including through Sub-Groups. A subscription opens only its own location id, never parents or
+children (`active_watch`). Outsiders read only:
+`board_core.board_view(readonly=True)` also keeps strict open-before-vote from hiding post text.
+
+**Watching** (`location_watch`, migration 088). Owner, 29 Dec 2026: in the member's own country
+1 / 7 / 30 days cost 10 / 20 / 50 Qoins, in another country 20 / 50 / 100. One transaction:
+`wallet_core.debit_qoins` from the member and `credit_qoins` to the watched place's wallet (nothing
+minted). **One paid place at a time**: no purchase at all (not even more days for the same place)
+while a watch runs (`watch.err.one_at_a_time`); no auto-renew, no refunds; a paid watch runs to its
+end even if the member moves (D16). Q-Mail reminder one day before the end (hourly job
+`_run_watch_reminders`). Under 18: the spend gate asks for approval with purpose `watch:<id>:<days>`
+(`minor_core._WATCH_PURPOSE_RE`); `POST /api/minor/spend` sends the request.
+
+**Rating after a watch** (owner, 29 Dec 2026). A paid watch is rated only after it ends (while it
+runs: `rating.err.watching`), and that rating is required before the next watch
+(`location_access_core.feedback_due`, `watch.err.feedback_needed`). Perception is required too when
+the place has it (country pages of the 10 countries, India's zones), its yearly window is open and
+the member may vote and has not. Nobody is stuck: demo accounts, members under 18, accounts under 7
+days old and members who now live there owe nothing; a rating given in the last 30 days counts.
+UI wording is "subscribe/subscription" in every language; code and tables keep `watch`.
+
+**Community Rating** (`location_ratings`, `location_rating_log`, migration 089): 1-5 stars,
+Country to District only, by outsiders with an ended subscription (up to 12 months after),
+18+, account at least 7 days old, one rating per member per place, changeable every 30 days, 10 new
+ratings a day, counts 12 months. Score = Bayesian average (m 3.0, C 10), hidden below 5 raters,
+rater count rounded to 5. Each level is scored on its own.
+
+**Perception Calculator on the place page** (owner, 28 Dec 2026: "connect it with viewing and
+rating"; owner chose to keep its own rule). `/api/explore` now carries `perception` on the country
+pages of the 10 countries and on India's zone pages, beside `rating`. Its rule is unchanged: a free
+Pro/Anti vote once a year (1 Oct - 31 Dec) by anyone not born there, last year's tally shown only
+when the Founder opens it (`visibility_core.perception_visibility`). New on this page: counts follow
+the <5 rule and percentages show only from 5 votes. The dashboard cards stay off
+(`PERCEPTION_CALC_ENABLED = false` in dashboard.js).
+
+**Routes** (all sign-in): `GET /api/explore/<id>` (new keys `access`, `locked`, `rating`,
+`perception`, `summary`; `board` is `null` without access), `POST /api/watch` `{location_id, days,
+idem_key}` (201; 400 `error_code` `watch.err.<code>`; 403 `minor.spend` with `amount`, `purpose`),
+`GET /api/watch/mine` (`watching` with `starts_at`/`ends_at`, `feedback`, `max_places`; `heritage` is always `[]`), `GET/POST
+/api/places/<id>/rating` `{stars}` (400 `rating.err.<code>`). Your data: export has
+`places_watched` and `place_ratings`; erase removes both and the rating log.
+
+**Screens**: `/explore` lock card with the three plans (greyed with a note while another watch
+runs or a rating is owed), confirm sheet (bottom sheet on phones), subscribed / "please
+rate" banners, Community Rating and Perception boxes above Statistics. Dashboard Public timeline:
+"Places I can view" is the first heading of the right-side list (beside Statistics and
+Announcements; bottom sheet on phones) and shows the subscription's plan, start and end; it opens a place in view mode inside
+the dashboard (`/explore/<id>?embed=1` in a frame) with "Close and go back"
+(`static/js/places_i_view.js`). A Sub-Groups row calls `window.QMPreviewPlace`: same view with
+statistics, a locked board and Subscribe plans only when allowed. Global Accounts have no Public timeline and use `/explore`. All labels in
+the 13 languages (`explore.watch.*`, `explore.rating.*`, `explore.perception.*`, `dash.view.*`).
+
+**Tests**: `tests/test_location_watch.py`; `tests/test_explore.py` updated for the closed Board.
+
 ---
 
 *This document supersedes all prior versions of `docs/HANDOVER.md`. For the concise, frequently

@@ -241,6 +241,8 @@
   "err.election.youve_voted_quarters_head": "आप इस तिमाही के मुखिया अनुमोदन पर पहले ही वोट कर चुके हैं।",
   "err.election_sentiment.sentiment_only_shown_country": "जनमत सिर्फ़ देश और राज्य के पेज पर दिखता है",
   "err.explore.location_id_required_when": "जब स्तर पृथ्वी न हो तो location_id ज़रूरी है",
+  "err.explore.perception.subscribe_first": "सदस्यता ख़त्म होने के बाद धारणा बताने के लिए इस जगह की सदस्यता लें।",
+  "err.explore.perception.watching": "सदस्यता ख़त्म होने पर आप अपनी धारणा बता सकते हैं।",
   "err.explore.write_message_5_4000": "5 से 4000 अक्षरों का संदेश लिखें",
   "err.explore.write_notice_5_4000": "5 से 4000 अक्षरों की सूचना लिखें",
   "err.family.activate_family_timeline_before": "परिवार समूह में जुड़ने से पहले अपनी फ़ैमिली टाइमलाइन चालू करें",

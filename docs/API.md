@@ -6,6 +6,11 @@ Every JSON route in qumanity-web's `app.py`, read from the code on 11 October 20
 
 **25 October 2026**: re-counted against a live `url_map` — 195 routes under `/api`, 7 of them `GET/POST`, 202 method-and-path pairs. This pass added table rows for the Family Tree section's full route set (13 routes, most pre-dating this pass but never previously documented here) and the new Profile pictures section (2 routes); the remaining gap between 185 and 202 is routes added by other, earlier work this count did not individually trace — flagged here rather than silently left at the stale 178/185 figure.
 
+**28 December 2026**: reading other places, watching for Qoins, Community Rating and Perception on
+the place page: `GET /api/explore/<id>` (new `access`, `locked`, `rating`, `perception`, `summary`;
+`board` is null without access), `POST /api/watch`, `GET /api/watch/mine`, `GET/POST
+/api/places/<id>/rating`. Rules and error codes: HANDOVER §25.
+
 ## Conventions
 
 - **Base URL:** `https://qumanity.in` in production, `http://localhost:5000` locally.

@@ -241,6 +241,8 @@
   "err.election.youve_voted_quarters_head": "இந்தக் காலாண்டின் தலைவர் ஒப்புதலில் நீங்கள் ஏற்கனவே வாக்களித்துள்ளீர்கள்.",
   "err.election_sentiment.sentiment_only_shown_country": "மக்கள் மனநிலை நாடு மற்றும் மாநிலப் பக்கங்களில் மட்டுமே காட்டப்படும்",
   "err.explore.location_id_required_when": "level earth இல்லையென்றால் location_id தேவை",
+  "err.explore.perception.subscribe_first": "சந்தா முடிந்த பின் கருத்துத் தர இந்த இடத்துக்கு சந்தா செலுத்துங்கள்.",
+  "err.explore.perception.watching": "சந்தா முடிந்ததும் உங்கள் கருத்தைத் தரலாம்.",
   "err.explore.write_message_5_4000": "5 முதல் 4000 எழுத்துகளில் ஒரு செய்தி எழுதவும்",
   "err.explore.write_notice_5_4000": "5 முதல் 4000 எழுத்துகளில் ஒரு அறிவிப்பு எழுதவும்",
   "err.family.activate_family_timeline_before": "குடும்பக் குழுவில் சேரும் முன் உங்கள் குடும்ப டைம்லைனை இயக்கவும்",
