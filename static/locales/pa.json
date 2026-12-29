@@ -2496,7 +2496,7 @@
   "err.karma.unknown_karma_kind": "ਅਣਜਾਣ Karma ਕਿਸਮ",
   "err.auth.too_many_wrong_pins": "ਕਈ ਵਾਰ ਗਲਤ PIN। ਕੁਝ ਮਿੰਟਾਂ ਬਾਅਦ ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
   "err.lang.daily_retired": "ਰੋਜ਼ਾਨਾ ਵਰਤੋਂ ਦੀ ਭਾਸ਼ਾ ਹੁਣ ਉਪਲਬਧ ਨਹੀਂ। English ਜਾਂ ਆਪਣੀ ਮਾਂ-ਬੋਲੀ ਚੁਣੋ।",
-  "err.lang.not_allowed": "English ਜਾਂ ਆਪਣੀ ਮਾਂ-ਬੋਲੀ ਚੁਣੋ।",
+  "err.lang.not_allowed": "ਆਪਣੀ ਸੂਚੀ ਵਿੱਚੋਂ ਕੋਈ ਭਾਸ਼ਾ ਚੁਣੋ।",
   "err.local_area.can_only_join_local": "ਤੁਸੀਂ ਸਿਰਫ਼ ਉਸ ਪਿੰਡ ਦੇ ਲੋਕਲ ਏਰੀਆ ਵਿੱਚ ਸ਼ਾਮਲ ਹੋ ਸਕਦੇ ਹੋ ਜਿੱਥੇ ਤੁਸੀਂ ਹੁਣ ਰਹਿੰਦੇ ਹੋ",
   "err.local_area.can_only_move_local": "ਤੁਸੀਂ ਸਿਰਫ਼ ਉਸ ਪਿੰਡ ਦੇ ਲੋਕਲ ਏਰੀਆ ਵਿੱਚ ਜਾ ਸਕਦੇ ਹੋ ਜਿੱਥੇ ਤੁਸੀਂ ਹੁਣ ਰਹਿੰਦੇ ਹੋ",
   "err.local_area.local_area_name_exists": "ਇਸ ਪਿੰਡ ਵਿੱਚ ਇਸ ਨਾਮ ਦਾ ਲੋਕਲ ਏਰੀਆ ਪਹਿਲਾਂ ਹੀ ਹੈ",
@@ -4570,5 +4570,9 @@
   "err.common.present_location_outside_subcontinent_state": "ਉਪ-ਮਹਾਂਦੀਪ ਤੋਂ ਬਾਹਰ ਮੌਜੂਦਾ ਥਾਂ ਸਿਰਫ਼ ਰਾਜ ਤੱਕ ਹੀ ਹੋ ਸਕਦੀ ਹੈ",
   "err.common.state_not_in_selected_country": "ਇਹ ਰਾਜ ਚੁਣੇ ਹੋਏ ਦੇਸ਼ ਦਾ ਨਹੀਂ ਹੈ",
   "err.common.state_not_in_selected_zone": "ਇਹ ਰਾਜ ਚੁਣੇ ਹੋਏ ਜ਼ੋਨ ਦਾ ਨਹੀਂ ਹੈ",
-  "err.common.zone_needs_its_state": "ਜ਼ੋਨ ਦੇ ਨਾਲ ਉਸਦਾ ਰਾਜ ਵੀ ਚੁਣੋ"
+  "err.common.zone_needs_its_state": "ਜ਼ੋਨ ਦੇ ਨਾਲ ਉਸਦਾ ਰਾਜ ਵੀ ਚੁਣੋ",
+  "common.lang.group_subcontinent": "ਭਾਰਤੀ ਉਪ-ਮਹਾਂਦੀਪ",
+  "common.lang.group_world": "ਦੁਨੀਆ",
+  "common.lang.waiting_english_shown": "{names}: ਜਲਦੀ ਆ ਰਹੀ ਹੈ। ਤਦ ਤੱਕ ਅੰਗਰੇਜ਼ੀ ਵਿੱਚ ਦਿਖੇਗਾ।",
+  "common.lang.waiting_more": "ਤੁਹਾਡੀਆਂ ਹੋਰ ਭਾਸ਼ਾਵਾਂ ਜਲਦੀ ਜੁੜਨਗੀਆਂ: {names}।"
 }

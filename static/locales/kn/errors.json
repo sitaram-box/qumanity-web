@@ -337,7 +337,7 @@
   "err.karma.rate_business_1_5": "ವ್ಯಾಪಾರಕ್ಕೆ 1 ರಿಂದ 5 ನಕ್ಷತ್ರಗಳನ್ನು ನೀಡಿ",
   "err.karma.unknown_karma_kind": "ಗೊತ್ತಿಲ್ಲದ Karma ಪ್ರಕಾರ",
   "err.lang.daily_retired": "ದಿನನಿತ್ಯ ಬಳಕೆಯ ಭಾಷೆ ಇನ್ನು ಲಭ್ಯವಿಲ್ಲ. English ಅಥವಾ ನಿಮ್ಮ ಮಾತೃಭಾಷೆಯನ್ನು ಆರಿಸಿ.",
-  "err.lang.not_allowed": "English ಅಥವಾ ನಿಮ್ಮ ಮಾತೃಭಾಷೆಯನ್ನು ಆರಿಸಿ.",
+  "err.lang.not_allowed": "ನಿಮ್ಮ ಪಟ್ಟಿಯಿಂದ ಒಂದು ಭಾಷೆಯನ್ನು ಆರಿಸಿ.",
   "err.local_area.can_only_join_local": "ನೀವು ಈಗ ವಾಸಿಸುವ ಹಳ್ಳಿಯ ಸ್ಥಳೀಯ ಪ್ರದೇಶಕ್ಕೆ ಮಾತ್ರ ಸೇರಬಹುದು",
   "err.local_area.can_only_move_local": "ನೀವು ಈಗ ವಾಸಿಸುವ ಹಳ್ಳಿಯ ಸ್ಥಳೀಯ ಪ್ರದೇಶಕ್ಕೆ ಮಾತ್ರ ಹೋಗಬಹುದು",
   "err.local_area.local_area_name_exists": "ಈ ಹಳ್ಳಿಯಲ್ಲಿ ಈ ಹೆಸರಿನ ಸ್ಥಳೀಯ ಪ್ರದೇಶ ಈಗಾಗಲೇ ಇದೆ",

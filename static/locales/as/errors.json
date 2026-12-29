@@ -337,7 +337,7 @@
   "err.karma.rate_business_1_5": "ব্যৱসায়ক ১ৰ পৰা ৫টা তৰা দিয়ক",
   "err.karma.unknown_karma_kind": "অজ্ঞাত Karma প্ৰকাৰ",
   "err.lang.daily_retired": "দৈনন্দিন ব্যৱহাৰৰ ভাষা আৰু দিয়া নহয়। English বা আপোনাৰ মাতৃভাষা বাছক।",
-  "err.lang.not_allowed": "English বা আপোনাৰ মাতৃভাষা বাছক।",
+  "err.lang.not_allowed": "আপোনাৰ তালিকাৰ পৰা এটা ভাষা বাছক।",
   "err.local_area.can_only_join_local": "আপুনি এতিয়া বাস কৰা গাঁওৰ লোকেল এৰিয়াতহে যোগ দিব পাৰে",
   "err.local_area.can_only_move_local": "আপুনি এতিয়া বাস কৰা গাঁওৰ লোকেল এৰিয়ালৈহে যাব পাৰে",
   "err.local_area.local_area_name_exists": "এই গাঁওত এই নামৰ লোকেল এৰিয়া ইতিমধ্যে আছে",

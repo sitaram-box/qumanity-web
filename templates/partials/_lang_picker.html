@@ -1,6 +1,9 @@
-{#- The language menu (localization plan Step 2), driven by static/js/qm_i18n.js. Lists English
-    and the 12 languages for a signed-out visitor, English and the mother tongue for a signed-in
-    member (ui_langs, from app.py). Optional before including:
+{#- The language menu (localization plan Step 2), driven by static/js/qm_i18n.js. A signed-in member
+    sees English and their own languages (mother tongue, languages of their present and birth places)
+    that have screens, plus one line when one of theirs is still being written (owner decisions L1,
+    L9, 28 Dec 2026). A visitor sees every ready language, in two groups once world languages are
+    ready: Indian Sub-continent, then World (L2). ui_langs / ui_lang_note come from app.py.
+    Optional before including:
       picker_btn_class      the button's classes (default "qm-lang-btn")
       picker_show_current   true: the button shows the current language's name; false: the अA icon
       picker_icon           text shown instead of the globe (the homepage's "अA" icon); with
@@ -13,8 +16,18 @@
     {%- if picker_show_current and picker_icon %}<span class="qm-lang-icon" aria-hidden="true">{{ picker_icon }}</span><span class="qm-lang-under"><span class="qm-lang-current">{{ _current.native }}</span></span>{% elif picker_show_current %}<span class="qm-lang-current">{{ _current.native }}</span>{% elif picker_icon %}<span class="qm-lang-icon" aria-hidden="true">{{ picker_icon }}</span>{% else %}<span class="qm-lang-icon" aria-hidden="true">अA</span>{% endif -%}
   </button>
   <ul class="dq-menu qm-lang-menu" data-qm-lang-menu role="listbox" data-i18n-attr="aria-label:common.language" aria-label="Language" hidden>
+    {%- set _grouped = (_langs | selectattr('group', 'defined') | selectattr('group', 'equalto', 'world') | list | length) > 0 -%}
     {%- for l in _langs %}
+    {%- if _grouped and l.group == 'world' and loop.previtem is defined and loop.previtem.group != 'world' %}
+    <li class="qm-lang-group" role="presentation" data-i18n="common.lang.group_world">World</li>
+    {%- elif _grouped and loop.first %}
+    <li class="qm-lang-group" role="presentation" data-i18n="common.lang.group_subcontinent">Indian Sub-continent</li>
+    {%- endif %}
     <li><button type="button" role="option" data-code="{{ l.code }}" data-native="{{ l.native }}" lang="{{ l.code }}"{% if l.code == lang %} class="is-active" aria-selected="true"{% else %} aria-selected="false"{% endif %}><span>{{ l.native }}{% if l.native != l.name %} · {{ l.name }}{% endif %}</span><i>✓</i></button></li>
     {%- endfor %}
+    {%- set _note = ui_lang_note() if ui_lang_note is defined else "" %}
+    {%- if _note %}
+    <li class="qm-lang-note" role="presentation">{{ _note }}</li>
+    {%- endif %}
   </ul>
 </div>

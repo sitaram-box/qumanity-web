@@ -2496,7 +2496,7 @@
   "err.karma.unknown_karma_kind": "ಗೊತ್ತಿಲ್ಲದ Karma ಪ್ರಕಾರ",
   "err.auth.too_many_wrong_pins": "ಹಲವು ಬಾರಿ ತಪ್ಪು PIN. ಕೆಲವು ನಿಮಿಷಗಳ ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
   "err.lang.daily_retired": "ದಿನನಿತ್ಯ ಬಳಕೆಯ ಭಾಷೆ ಇನ್ನು ಲಭ್ಯವಿಲ್ಲ. English ಅಥವಾ ನಿಮ್ಮ ಮಾತೃಭಾಷೆಯನ್ನು ಆರಿಸಿ.",
-  "err.lang.not_allowed": "English ಅಥವಾ ನಿಮ್ಮ ಮಾತೃಭಾಷೆಯನ್ನು ಆರಿಸಿ.",
+  "err.lang.not_allowed": "ನಿಮ್ಮ ಪಟ್ಟಿಯಿಂದ ಒಂದು ಭಾಷೆಯನ್ನು ಆರಿಸಿ.",
   "err.local_area.can_only_join_local": "ನೀವು ಈಗ ವಾಸಿಸುವ ಹಳ್ಳಿಯ ಸ್ಥಳೀಯ ಪ್ರದೇಶಕ್ಕೆ ಮಾತ್ರ ಸೇರಬಹುದು",
   "err.local_area.can_only_move_local": "ನೀವು ಈಗ ವಾಸಿಸುವ ಹಳ್ಳಿಯ ಸ್ಥಳೀಯ ಪ್ರದೇಶಕ್ಕೆ ಮಾತ್ರ ಹೋಗಬಹುದು",
   "err.local_area.local_area_name_exists": "ಈ ಹಳ್ಳಿಯಲ್ಲಿ ಈ ಹೆಸರಿನ ಸ್ಥಳೀಯ ಪ್ರದೇಶ ಈಗಾಗಲೇ ಇದೆ",
@@ -4570,5 +4570,9 @@
   "err.common.present_location_outside_subcontinent_state": "ಉಪಖಂಡದ ಹೊರಗೆ ಈಗಿನ ಸ್ಥಳ ರಾಜ್ಯದವರೆಗೆ ಮಾತ್ರ ಇರಬಹುದು",
   "err.common.state_not_in_selected_country": "ಈ ರಾಜ್ಯ ಆಯ್ಕೆ ಮಾಡಿದ ದೇಶಕ್ಕೆ ಸೇರಿಲ್ಲ",
   "err.common.state_not_in_selected_zone": "ಈ ರಾಜ್ಯ ಆಯ್ಕೆ ಮಾಡಿದ ವಲಯಕ್ಕೆ ಸೇರಿಲ್ಲ",
-  "err.common.zone_needs_its_state": "ವಲಯದ ಜೊತೆಗೆ ಅದರ ರಾಜ್ಯವನ್ನೂ ಆಯ್ಕೆ ಮಾಡಿ"
+  "err.common.zone_needs_its_state": "ವಲಯದ ಜೊತೆಗೆ ಅದರ ರಾಜ್ಯವನ್ನೂ ಆಯ್ಕೆ ಮಾಡಿ",
+  "common.lang.group_subcontinent": "ಭಾರತ ಉಪಖಂಡ",
+  "common.lang.group_world": "ಜಗತ್ತು",
+  "common.lang.waiting_english_shown": "{names}: ಶೀಘ್ರದಲ್ಲೇ ಬರಲಿದೆ. ಅಲ್ಲಿಯವರೆಗೆ ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿ ತೋರಿಸಲಾಗುತ್ತದೆ.",
+  "common.lang.waiting_more": "ನಿಮ್ಮ ಇನ್ನಷ್ಟು ಭಾಷೆಗಳು ಶೀಘ್ರದಲ್ಲೇ ಸೇರಲಿವೆ: {names}."
 }

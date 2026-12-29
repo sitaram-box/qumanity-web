@@ -120,14 +120,15 @@ INDIA_DISTRICTS_FILE = BASE_DIR / "static" / "data" / "india_districts_tehsils.j
 # NOT the same district taxonomy as INDIA_DISTRICTS_FILE (that's SITAXML-
 # derived), so this is never used to resolve or validate a district selection.
 INDIA_DISTRICT_SHAPES_FILE = BASE_DIR / "scripts" / "_india_districts_source.geojson"
-# Mother-tongue choices offered at registration: English (common to all), 12 Indian
-# languages and 10 other Indian Sub-continent languages.
+# Mother-tongue choices offered at registration: English (common to all), 12 Indian languages,
+# 10 other Indian Sub-continent languages and, since 28 Dec 2026, the official languages of every
+# Global-timeline country (the "world" group; owner decision L3).
 LANGUAGES_FILE = BASE_DIR / "static" / "data" / "languages.json"
 
 
 def _language_names():
     data = _load_json(LANGUAGES_FILE)
-    return {l["name"] for g in ("common", "indian", "subcontinent") for l in data[g]}
+    return {l["name"] for g in i18n_core.GROUPS for l in data.get(g, [])}
 
 
 def _load_json(path):
@@ -138,7 +139,7 @@ def _load_json(path):
 def _language_table():
     """{english name: {code, name, native}} for every selectable language."""
     data = _load_json(LANGUAGES_FILE)
-    return {l["name"]: l for g in ("common", "indian", "subcontinent") for l in data[g]}
+    return {l["name"]: l for g in i18n_core.GROUPS for l in data.get(g, [])}
 
 
 def _ensure_user_columns():
@@ -196,10 +197,17 @@ def _ensure_user_columns():
     conn.close()
 
 
+# The users columns i18n_core needs to decide a member's languages (owner decision L1, 28 Dec 2026).
+_LANG_USER_SQL = ("SELECT language, preferred_language, birth_location_json, present_location_json "
+                  "FROM users WHERE id = ?")
+
+
 def _user_languages(user):
-    """The languages a member's interface can show: English, plus the mother tongue when it is one
-    of the 12 with interface text (owner's 2-language rule, 2026-12-06; the old optional third
-    "daily-use" language is no longer offered). Each entry {kind, name, code, native}, English first."""
+    """The languages a member's interface can show: English, then the mother tongue and the languages
+    of the member's present and birth places that have member screens (owner decision L1, 28 Dec
+    2026; the old optional third "daily-use" language is no longer offered). Each entry {kind, name,
+    code, native}, English first. `user` must carry language, birth_location_json and
+    present_location_json."""
     return i18n_core.ui_languages(user)
 
 
@@ -349,8 +357,8 @@ def _retired_session_guard():
 
 @app.before_request
 def _set_request_language():
-    """Sets g.lang for every page and API request: the signed-in member's own choice (English or
-    their mother tongue), else ?lang=, else the qm_lang cookie, else English. g.lang_param keeps a
+    """Sets g.lang for every page and API request: the signed-in member's own choice (one of
+    i18n_core.ui_languages), else ?lang=, else the qm_lang cookie, else English. g.lang_param keeps a
     valid ?lang= from a signed-out visitor so _remember_language() can store it in the cookie."""
     if request.endpoint == "static":
         return None
@@ -358,7 +366,7 @@ def _set_request_language():
     uid = session.get("user_id")
     if uid is not None:
         conn = get_db()
-        user = conn.execute("SELECT language, preferred_language FROM users WHERE id = ?", (uid,)).fetchone()
+        user = conn.execute(_LANG_USER_SQL, (uid,)).fetchone()
         conn.close()
     param = request.args.get("lang")
     g.lang = i18n_core.resolve_lang(user, param, request.cookies.get(i18n_core.COOKIE_NAME))
@@ -467,18 +475,44 @@ def inject_language():
     lang = g.get("lang") or i18n_core.DEFAULT_LANG
     return {"lang": lang, "html_dir": i18n_core.page_dir(lang), "text_dir": i18n_core.text_dir(lang),
             "lang_signed_in": bool(g.get("lang_signed_in")), "i18n_version": i18n_core.catalog_version(),
-            "ui_langs": _picker_languages}
+            "ui_langs": _picker_languages, "ui_lang_note": _picker_note}
+
+
+def _picker_user():
+    """The signed-in member's language columns, read once per request for the menu."""
+    if "lang_picker_user" not in g:
+        conn = get_db()
+        g.lang_picker_user = conn.execute(_LANG_USER_SQL, (session.get("user_id"),)).fetchone()
+        conn.close()
+    return g.lang_picker_user
 
 
 def _picker_languages():
     """What templates/partials/_lang_picker.html lists (called from the template, so pages without
-    a picker never pay for it): English + mother tongue when signed in, English + the 12 when not."""
+    a picker never pay for it): for a member, English + their own languages (i18n_core.ui_languages,
+    owner decision L1); for a visitor, every ready language, each marked with its menu group."""
     if not g.get("lang_signed_in"):
         return i18n_core.public_languages()
-    conn = get_db()
-    user = conn.execute("SELECT language FROM users WHERE id = ?", (session.get("user_id"),)).fetchone()
-    conn.close()
+    user = _picker_user()
     return i18n_core.ui_languages(user) if user else i18n_core.public_languages()
+
+
+def _picker_note():
+    """The one line under a member's menu when one of their own languages has no screens yet (owner
+    decision L9), in the page's language; "" when nothing is waiting or for a visitor."""
+    if not g.get("lang_signed_in"):
+        return ""
+    user = _picker_user()
+    waiting = i18n_core.waiting_languages(user) if user else []
+    if not waiting:
+        return ""
+    lang = g.get("lang") or i18n_core.DEFAULT_LANG
+    names = ", ".join(w["native"] for w in waiting)
+    only_english = len(i18n_core.ui_languages(user)) == 1
+    key = "common.lang.waiting_english_shown" if only_english else "common.lang.waiting_more"
+    default = ("{names}: being added. English is shown until then." if only_english
+               else "More of your languages are being added: {names}.")
+    return i18n_core.t(lang, key, default, names=names)
 
 
 @app.after_request
@@ -5038,8 +5072,9 @@ def api_qoins_preview():
 @login_required
 def api_user_languages():
     """GET the member's interface languages and which one is in use. POST {"preferred": "<code>"}
-    switches it. Owner's 2-language rule (2026-12-06): the code must be English or the member's
-    mother tongue (i18n_core.ui_languages); anything else is refused, and the retired third
+    switches it. The code must be one of the member's own languages (i18n_core.ui_languages:
+    English, the mother tongue and the languages of their places, owner decision L1 of 28 Dec 2026);
+    anything else is refused, and the retired third
     "daily-use" language can no longer be set ({"daily": ...} is refused too).
 
     Answers {"languages": [...], "preferred": <stored code or null>, "current": <code in use>};
@@ -5058,7 +5093,7 @@ def api_user_languages():
             available = {l["code"] for l in i18n_core.ui_languages(user)}
             if code and code not in available:
                 conn.close()
-                return jsonify({"error": "Choose English or your mother tongue.", "error_code": "lang.not_allowed"}), 400
+                return jsonify({"error": "Choose a language from your list.", "error_code": "lang.not_allowed"}), 400
             conn.execute("UPDATE users SET preferred_language = ? WHERE id = ?", (code or None, user["id"]))
             conn.commit()
             user = _current_user_row(conn)
@@ -5111,7 +5146,7 @@ def dashboard_for_account(account_id):
         return redirect(url_for("login"))
     if account_id != profile["account_id"]:
         return redirect(url_for("dashboard_for_account", account_id=profile["account_id"]))
-    all_langs = [l for g in ("common", "indian", "subcontinent") for l in _load_json(LANGUAGES_FILE)[g]]
+    all_langs = [l for g in i18n_core.GROUPS for l in _load_json(LANGUAGES_FILE).get(g, [])]
     # Q-Play (Phase 7, 2026-11-30): the ribbon tracks the member's own VILLAGE, not whichever
     # level tab happens to be selected in the Public board widget below it -- News/Announcements/
     # Winners are a property of a real place the member belongs to, not of whatever location
@@ -5413,10 +5448,9 @@ def api_admin_review_approve(review_id):
 
 
 def _mother_tongue_native(user) -> str:
-    """The member's mother tongue in its own script (e.g. "ଓଡ଼ିଆ" for Odia) when it is one of the
-    interface languages, else the stored English name."""
-    code = i18n_core.mother_tongue_code(user)
-    info = i18n_core.language_info(code) if code else None
+    """The member's mother tongue in its own script (e.g. "ଓଡ଼ିଆ" for Odia, "Español" for Spanish),
+    else the stored English name."""
+    info = i18n_core.named_language(user["language"])
     return (info or {}).get("native") or user["language"] or "—"
 
 

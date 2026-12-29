@@ -337,7 +337,7 @@
   "err.karma.rate_business_1_5": "कारोबार को 1 से 5 स्टार दें",
   "err.karma.unknown_karma_kind": "Karma का प्रकार अज्ञात है",
   "err.lang.daily_retired": "रोज़ की भाषा का विकल्प अब नहीं है। English या अपनी मातृभाषा चुनें।",
-  "err.lang.not_allowed": "English या अपनी मातृभाषा चुनें।",
+  "err.lang.not_allowed": "अपनी सूची में से कोई भाषा चुनें।",
   "err.local_area.can_only_join_local": "आप सिर्फ़ उसी गाँव के लोकल एरिया में जुड़ सकते हैं जहाँ आप अभी रहते हैं",
   "err.local_area.can_only_move_local": "आप सिर्फ़ उसी गाँव के लोकल एरिया में जा सकते हैं जहाँ आप अभी रहते हैं",
   "err.local_area.local_area_name_exists": "इस गाँव में इस नाम का लोकल एरिया पहले से है",

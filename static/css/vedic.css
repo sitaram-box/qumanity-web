@@ -136,6 +136,9 @@ body.qm-vedic:lang(gu), body.qm-vedic [lang="gu"] { --v-font-display: "Noto Seri
 body.qm-vedic:lang(or), body.qm-vedic [lang="or"] { --v-font-display: "Noto Serif Oriya", "Noto Serif", serif; --v-font-body: "Noto Serif Oriya", "Noto Serif", serif; }
 body.qm-vedic:lang(ml), body.qm-vedic [lang="ml"] { --v-font-display: "Noto Serif Malayalam", "Noto Serif", serif; --v-font-body: "Noto Serif Malayalam", "Noto Serif", serif; }
 body.qm-vedic:lang(ur), body.qm-vedic [lang="ur"] { --v-font-display: "Noto Nastaliq Urdu", "Noto Serif", serif; --v-font-body: "Noto Nastaliq Urdu", "Noto Serif", serif; }
+body.qm-vedic:lang(ne), body.qm-vedic [lang="ne"] { --v-font-display: "Tiro Devanagari Hindi", "Noto Serif Devanagari", serif; --v-font-body: "Noto Serif Devanagari", "Noto Serif", serif; }
+body.qm-vedic:lang(si), body.qm-vedic [lang="si"] { --v-font-display: "Noto Serif Sinhala", "Noto Serif", serif; --v-font-body: "Noto Serif Sinhala", "Noto Serif", serif; }
+body.qm-vedic:lang(ar), body.qm-vedic [lang="ar"] { --v-font-display: "Noto Naskh Arabic", "Noto Serif", serif; --v-font-body: "Noto Naskh Arabic", "Noto Serif", serif; }
 
 /* An element marked with its own language (a board post, a sample) takes that script's fonts. */
 body.qm-vedic [lang]:not(html) { font-family: var(--v-font-body); }

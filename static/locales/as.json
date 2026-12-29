@@ -2496,7 +2496,7 @@
   "err.karma.unknown_karma_kind": "অজ্ঞাত Karma প্ৰকাৰ",
   "err.auth.too_many_wrong_pins": "বহুবাৰ ভুল PIN। কেইমিনিটমান পিছত পুনৰ চেষ্টা কৰক।",
   "err.lang.daily_retired": "দৈনন্দিন ব্যৱহাৰৰ ভাষা আৰু দিয়া নহয়। English বা আপোনাৰ মাতৃভাষা বাছক।",
-  "err.lang.not_allowed": "English বা আপোনাৰ মাতৃভাষা বাছক।",
+  "err.lang.not_allowed": "আপোনাৰ তালিকাৰ পৰা এটা ভাষা বাছক।",
   "err.local_area.can_only_join_local": "আপুনি এতিয়া বাস কৰা গাঁওৰ লোকেল এৰিয়াতহে যোগ দিব পাৰে",
   "err.local_area.can_only_move_local": "আপুনি এতিয়া বাস কৰা গাঁওৰ লোকেল এৰিয়ালৈহে যাব পাৰে",
   "err.local_area.local_area_name_exists": "এই গাঁওত এই নামৰ লোকেল এৰিয়া ইতিমধ্যে আছে",
@@ -4570,5 +4570,9 @@
   "err.common.present_location_outside_subcontinent_state": "উপমহাদেশৰ বাহিৰত বৰ্তমান ঠাই কেৱল ৰাজ্যলৈকে হ'ব পাৰে",
   "err.common.state_not_in_selected_country": "এই ৰাজ্য বাছনি কৰা দেশৰ নহয়",
   "err.common.state_not_in_selected_zone": "এই ৰাজ্য বাছনি কৰা জ'নৰ নহয়",
-  "err.common.zone_needs_its_state": "জ'নৰ লগতে তাৰ ৰাজ্যও বাছনি কৰক"
+  "err.common.zone_needs_its_state": "জ'নৰ লগতে তাৰ ৰাজ্যও বাছনি কৰক",
+  "common.lang.group_subcontinent": "ভাৰতীয় উপমহাদেশ",
+  "common.lang.group_world": "বিশ্ব",
+  "common.lang.waiting_english_shown": "{names}: সোনকালে আহি আছে। তেতিয়ালৈ ইংৰাজীত দেখুওৱা হ'ব।",
+  "common.lang.waiting_more": "আপোনাৰ আৰু ভাষা সোনকালে যোগ হ'ব: {names}।"
 }

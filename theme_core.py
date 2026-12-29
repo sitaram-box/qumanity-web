@@ -27,8 +27,8 @@ LATIN_FAMILIES = (
     "Noto+Sans+Mono:wght@400;600",
 )
 
-# Per language: the families its headings and body need beyond the Latin set. The 12 languages of
-# i18n_core.LANGS; Gujarati, Odia and Malayalam have no Tiro cut, so Noto Serif serves both roles.
+# Per language: the families its headings and body need beyond the Latin set. The 12 Indian
+# languages plus the later non-Latin ones; Gujarati, Odia and Malayalam have no Tiro cut, so Noto Serif serves both roles.
 LANG_FAMILIES: dict[str, tuple[str, ...]] = {
     "hi": ("Tiro+Devanagari+Hindi" + _TIRO, "Noto+Serif+Devanagari" + _NOTO),
     "mr": ("Tiro+Devanagari+Marathi" + _TIRO, "Noto+Serif+Devanagari" + _NOTO),
@@ -42,6 +42,11 @@ LANG_FAMILIES: dict[str, tuple[str, ...]] = {
     "or": ("Noto+Serif+Oriya" + _NOTO,),
     "ml": ("Noto+Serif+Malayalam" + _NOTO,),
     "ur": ("Noto+Nastaliq+Urdu" + _NOTO,),
+    # Languages added by owner decision L4 (28 Dec 2026). Spanish, French, Portuguese, German and
+    # Russian are covered by the Latin set (Noto Serif includes Cyrillic).
+    "ne": ("Tiro+Devanagari+Hindi" + _TIRO, "Noto+Serif+Devanagari" + _NOTO),
+    "si": ("Noto+Serif+Sinhala" + _NOTO,),
+    "ar": ("Noto+Naskh+Arabic" + _NOTO,),
 }
 
 

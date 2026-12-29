@@ -337,7 +337,7 @@
   "err.karma.rate_business_1_5": "Rate a business 1 to 5 stars",
   "err.karma.unknown_karma_kind": "Unknown karma kind",
   "err.lang.daily_retired": "The daily-use language is no longer offered. Choose English or your mother tongue.",
-  "err.lang.not_allowed": "Choose English or your mother tongue.",
+  "err.lang.not_allowed": "Choose a language from your list.",
   "err.local_area.can_only_join_local": "You can only join a Local Area in the village you currently live in",
   "err.local_area.can_only_move_local": "You can only move to a Local Area in the village you currently live in",
   "err.local_area.local_area_name_exists": "A Local Area with this name already exists in this village",

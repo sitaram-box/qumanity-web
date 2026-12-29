@@ -26,8 +26,8 @@
  * for the scripts written against i18n.js.
  *
  * Switching language never reloads the page: a signed-out visitor's choice goes into the qm_lang
- * cookie; a signed-in member's is saved with POST /api/user/languages (English or the mother
- * tongue only). The next page the server draws is already in that language.
+ * cookie; a signed-in member's is saved with POST /api/user/languages (only a language from the
+ * member's own list, i18n_core.ui_languages). The next page the server draws is already in that language.
  */
 (function () {
   "use strict";
@@ -42,12 +42,18 @@
     signedIn: !!(me && me.getAttribute("data-signed-in") === "true"),
   };
   var COOKIE = "qm_lang";
-  var RTL = { ur: true };
+  // Right-to-left scripts (i18n_core.RTL_LANGS). Latin, Cyrillic and Greek need no extra font.
+  var RTL = { ur: true, ar: true, fa: true, ps: true, prs: true, sd: true, dv: true, bal: true, skr: true, he: true };
   var FONTS = {
     hi: "Noto Sans Devanagari", mr: "Noto Sans Devanagari", bn: "Noto Sans Bengali", as: "Noto Sans Bengali",
     ur: "Noto Nastaliq Urdu", te: "Noto Sans Telugu", ta: "Noto Sans Tamil", gu: "Noto Sans Gujarati",
     kn: "Noto Sans Kannada", or: "Noto Sans Oriya", ml: "Noto Sans Malayalam", pa: "Noto Sans Gurmukhi",
+    ne: "Noto Sans Devanagari", si: "Noto Sans Sinhala", ar: "Noto Naskh Arabic",
   };
+  // Languages written in India use Indian number grouping (12,34,567, owner decision D5); the
+  // others use their own country's grouping. Digits are always 0-9.
+  var INDIAN = { en: true, hi: true, bn: true, ur: true, mr: true, te: true, ta: true, gu: true, kn: true,
+    or: true, ml: true, pa: true, as: true, ne: true };
 
   var root = document.documentElement;
   var lang = (root.getAttribute("lang") || "en").toLowerCase();
@@ -80,7 +86,7 @@
   }
 
   // ---------- numbers and dates: 0-9 digits, Indian grouping (owner decision D5) ----------
-  function locale() { return (lang === "en" ? "en" : lang) + "-IN-u-nu-latn"; }
+  function locale() { return (lang === "en" ? "en" : lang) + (INDIAN[lang] ? "-IN" : "") + "-u-nu-latn"; }
   var numCache = {};
   function fmtNum(n, opts) {
     var x = typeof n === "number" ? n : Number(n);

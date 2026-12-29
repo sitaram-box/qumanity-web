@@ -337,7 +337,7 @@
   "err.karma.rate_business_1_5": "વ્યવસાયને 1 થી 5 તારા આપો",
   "err.karma.unknown_karma_kind": "અજાણ્યો Karma પ્રકાર",
   "err.lang.daily_retired": "રોજના વપરાશની ભાષા હવે ઉપલબ્ધ નથી. English અથવા તમારી માતૃભાષા પસંદ કરો.",
-  "err.lang.not_allowed": "English અથવા તમારી માતૃભાષા પસંદ કરો.",
+  "err.lang.not_allowed": "તમારી યાદીમાંથી એક ભાષા પસંદ કરો.",
   "err.local_area.can_only_join_local": "તમે હાલમાં જે ગામમાં રહો છો ત્યાંના લોકલ એરિયામાં જ જોડાઈ શકો",
   "err.local_area.can_only_move_local": "તમે હાલમાં જે ગામમાં રહો છો ત્યાંના લોકલ એરિયામાં જ જઈ શકો",
   "err.local_area.local_area_name_exists": "આ ગામમાં આ નામનો લોકલ એરિયા પહેલેથી છે",

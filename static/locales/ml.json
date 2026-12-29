@@ -2496,7 +2496,7 @@
   "err.karma.unknown_karma_kind": "അറിയാത്ത Karma തരം",
   "err.auth.too_many_wrong_pins": "പലതവണ തെറ്റായ PIN. കുറച്ച് മിനിറ്റിന് ശേഷം വീണ്ടും ശ്രമിക്കുക.",
   "err.lang.daily_retired": "ദൈനംദിന ഉപയോഗ ഭാഷ ഇനി ലഭ്യമല്ല. English അല്ലെങ്കിൽ നിങ്ങളുടെ മാതൃഭാഷ തിരഞ്ഞെടുക്കുക.",
-  "err.lang.not_allowed": "English അല്ലെങ്കിൽ നിങ്ങളുടെ മാതൃഭാഷ തിരഞ്ഞെടുക്കുക.",
+  "err.lang.not_allowed": "നിങ്ങളുടെ പട്ടികയിൽ നിന്ന് ഒരു ഭാഷ തിരഞ്ഞെടുക്കുക.",
   "err.local_area.can_only_join_local": "നിങ്ങൾ ഇപ്പോൾ താമസിക്കുന്ന ഗ്രാമത്തിലെ ലോക്കൽ ഏരിയയിൽ മാത്രമേ ചേരാനാകൂ",
   "err.local_area.can_only_move_local": "നിങ്ങൾ ഇപ്പോൾ താമസിക്കുന്ന ഗ്രാമത്തിലെ ലോക്കൽ ഏരിയയിലേക്ക് മാത്രമേ മാറാനാകൂ",
   "err.local_area.local_area_name_exists": "ഈ ഗ്രാമത്തിൽ ഈ പേരിൽ ഇതിനകം ഒരു ലോക്കൽ ഏരിയ ഉണ്ട്",
@@ -4570,5 +4570,9 @@
   "err.common.present_location_outside_subcontinent_state": "ഉപഭൂഖണ്ഡത്തിന് പുറത്ത് ഇപ്പോഴത്തെ സ്ഥലം സംസ്ഥാനം വരെ മാത്രമേ ആകാവൂ",
   "err.common.state_not_in_selected_country": "ഈ സംസ്ഥാനം തിരഞ്ഞെടുത്ത രാജ്യത്തിലേതല്ല",
   "err.common.state_not_in_selected_zone": "ഈ സംസ്ഥാനം തിരഞ്ഞെടുത്ത മേഖലയിലേതല്ല",
-  "err.common.zone_needs_its_state": "മേഖലയ്ക്കൊപ്പം അതിന്റെ സംസ്ഥാനവും തിരഞ്ഞെടുക്കുക"
+  "err.common.zone_needs_its_state": "മേഖലയ്ക്കൊപ്പം അതിന്റെ സംസ്ഥാനവും തിരഞ്ഞെടുക്കുക",
+  "common.lang.group_subcontinent": "ഇന്ത്യൻ ഉപഭൂഖണ്ഡം",
+  "common.lang.group_world": "ലോകം",
+  "common.lang.waiting_english_shown": "{names}: ഉടൻ വരുന്നു. അതുവരെ ഇംഗ്ലീഷിൽ കാണിക്കും.",
+  "common.lang.waiting_more": "നിങ്ങളുടെ കൂടുതൽ ഭാഷകൾ ഉടൻ ചേർക്കും: {names}."
 }

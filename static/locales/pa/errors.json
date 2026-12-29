@@ -337,7 +337,7 @@
   "err.karma.rate_business_1_5": "ਕਾਰੋਬਾਰ ਨੂੰ 1 ਤੋਂ 5 ਤਾਰੇ ਦਿਓ",
   "err.karma.unknown_karma_kind": "ਅਣਜਾਣ Karma ਕਿਸਮ",
   "err.lang.daily_retired": "ਰੋਜ਼ਾਨਾ ਵਰਤੋਂ ਦੀ ਭਾਸ਼ਾ ਹੁਣ ਉਪਲਬਧ ਨਹੀਂ। English ਜਾਂ ਆਪਣੀ ਮਾਂ-ਬੋਲੀ ਚੁਣੋ।",
-  "err.lang.not_allowed": "English ਜਾਂ ਆਪਣੀ ਮਾਂ-ਬੋਲੀ ਚੁਣੋ।",
+  "err.lang.not_allowed": "ਆਪਣੀ ਸੂਚੀ ਵਿੱਚੋਂ ਕੋਈ ਭਾਸ਼ਾ ਚੁਣੋ।",
   "err.local_area.can_only_join_local": "ਤੁਸੀਂ ਸਿਰਫ਼ ਉਸ ਪਿੰਡ ਦੇ ਲੋਕਲ ਏਰੀਆ ਵਿੱਚ ਸ਼ਾਮਲ ਹੋ ਸਕਦੇ ਹੋ ਜਿੱਥੇ ਤੁਸੀਂ ਹੁਣ ਰਹਿੰਦੇ ਹੋ",
   "err.local_area.can_only_move_local": "ਤੁਸੀਂ ਸਿਰਫ਼ ਉਸ ਪਿੰਡ ਦੇ ਲੋਕਲ ਏਰੀਆ ਵਿੱਚ ਜਾ ਸਕਦੇ ਹੋ ਜਿੱਥੇ ਤੁਸੀਂ ਹੁਣ ਰਹਿੰਦੇ ਹੋ",
   "err.local_area.local_area_name_exists": "ਇਸ ਪਿੰਡ ਵਿੱਚ ਇਸ ਨਾਮ ਦਾ ਲੋਕਲ ਏਰੀਆ ਪਹਿਲਾਂ ਹੀ ਹੈ",

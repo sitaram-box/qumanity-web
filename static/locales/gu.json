@@ -2496,7 +2496,7 @@
   "err.karma.unknown_karma_kind": "અજાણ્યો Karma પ્રકાર",
   "err.auth.too_many_wrong_pins": "ઘણી વાર ખોટો PIN. થોડી મિનિટ પછી ફરી પ્રયાસ કરો.",
   "err.lang.daily_retired": "રોજના વપરાશની ભાષા હવે ઉપલબ્ધ નથી. English અથવા તમારી માતૃભાષા પસંદ કરો.",
-  "err.lang.not_allowed": "English અથવા તમારી માતૃભાષા પસંદ કરો.",
+  "err.lang.not_allowed": "તમારી યાદીમાંથી એક ભાષા પસંદ કરો.",
   "err.local_area.can_only_join_local": "તમે હાલમાં જે ગામમાં રહો છો ત્યાંના લોકલ એરિયામાં જ જોડાઈ શકો",
   "err.local_area.can_only_move_local": "તમે હાલમાં જે ગામમાં રહો છો ત્યાંના લોકલ એરિયામાં જ જઈ શકો",
   "err.local_area.local_area_name_exists": "આ ગામમાં આ નામનો લોકલ એરિયા પહેલેથી છે",
@@ -4570,5 +4570,9 @@
   "err.common.present_location_outside_subcontinent_state": "ઉપખંડની બહાર હાલનું સ્થળ ફક્ત રાજ્ય સુધી જ હોઈ શકે",
   "err.common.state_not_in_selected_country": "આ રાજ્ય પસંદ કરેલા દેશનું નથી",
   "err.common.state_not_in_selected_zone": "આ રાજ્ય પસંદ કરેલા ઝોનનું નથી",
-  "err.common.zone_needs_its_state": "ઝોન સાથે તેનું રાજ્ય પણ પસંદ કરો"
+  "err.common.zone_needs_its_state": "ઝોન સાથે તેનું રાજ્ય પણ પસંદ કરો",
+  "common.lang.group_subcontinent": "ભારતીય ઉપખંડ",
+  "common.lang.group_world": "દુનિયા",
+  "common.lang.waiting_english_shown": "{names}: ટૂંક સમયમાં આવે છે. ત્યાં સુધી અંગ્રેજીમાં દેખાશે.",
+  "common.lang.waiting_more": "તમારી વધુ ભાષાઓ ટૂંક સમયમાં ઉમેરાશે: {names}."
 }

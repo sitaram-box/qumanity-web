@@ -145,7 +145,10 @@ res, tag = html_tag("/privacy")
 check("chose Odia: lang=\"or\"", 'lang="or"' in tag)
 set_pref("hi")
 res, tag = html_tag("/privacy")
-check("an old preference outside English/Odia: Odia", 'lang="or"' in tag)
+check("Hindi, one of Delhi's languages (the member lives in Delhi): lang=\"hi\"", 'lang="hi"' in tag)
+set_pref("ta")
+res, tag = html_tag("/privacy")
+check("an old preference outside the member's languages (Tamil): Odia, the mother tongue", 'lang="or"' in tag)
 
 print("Jinja t() and g.lang")
 with appmod.app.test_request_context("/?lang=hi"):

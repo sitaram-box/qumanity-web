@@ -337,7 +337,7 @@
   "err.karma.rate_business_1_5": "کاروبار کو 1 سے 5 ستارے دیں",
   "err.karma.unknown_karma_kind": "نامعلوم Karma کی قسم",
   "err.lang.daily_retired": "روزمرہ استعمال کی زبان اب دستیاب نہیں۔ English یا اپنی مادری زبان چنیں۔",
-  "err.lang.not_allowed": "English یا اپنی مادری زبان چنیں۔",
+  "err.lang.not_allowed": "اپنی فہرست میں سے کوئی زبان چنیں۔",
   "err.local_area.can_only_join_local": "آپ صرف اسی گاؤں کے لوکل ایریا میں شامل ہو سکتے ہیں جہاں آپ ابھی رہتے ہیں",
   "err.local_area.can_only_move_local": "آپ صرف اسی گاؤں کے لوکل ایریا میں جا سکتے ہیں جہاں آپ ابھی رہتے ہیں",
   "err.local_area.local_area_name_exists": "اس گاؤں میں اس نام کا لوکل ایریا پہلے سے موجود ہے",

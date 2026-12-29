@@ -154,7 +154,7 @@ for name in ("favicon-32.png", "apple-touch-icon-180.png", "favicon-ocean-32.png
 print("Fonts")
 import i18n_core  # noqa: E402
 import theme_core  # noqa: E402
-check("every one of the 12 languages has a font set", set(theme_core.LANG_FAMILIES) == set(i18n_core.LANGS))
+check("every language outside the Latin/Cyrillic set has a font set", set(i18n_core.LANGS) - {"es", "fr", "pt", "de", "ru"} <= set(theme_core.LANG_FAMILIES))
 check("English needs no extra set", theme_core.lang_font_url("en") is None)
 check("Latin set has the heading, body and ID faces",
       all(f in theme_core.latin_font_url() for f in ("Tiro+Devanagari+Sanskrit", "Noto+Serif:", "Noto+Sans+Mono")))

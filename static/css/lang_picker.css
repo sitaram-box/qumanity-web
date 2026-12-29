@@ -31,3 +31,15 @@ body.qm-vedic .qm-lang-pop .qm-lang-btn {
 }
 body.qm-vedic .qm-lang-pop .qm-lang-btn:hover,
 body.qm-vedic .qm-lang-pop .qm-lang-btn[aria-expanded="true"] { border-color: #0C2D52; color: #0C2D52; }
+
+/* Language menu: group headings for visitors and the "being added" line for members (owner
+   decisions L2, L9, 28 Dec 2026). Colours follow the menu's own text. */
+.qm-lang-menu .qm-lang-group {
+  padding: 10px 12px 4px; font: 600 0.72rem/1.2 system-ui, -apple-system, "Segoe UI", sans-serif;
+  letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.72; list-style: none;
+}
+.qm-lang-menu .qm-lang-note {
+  max-width: 240px; margin-top: 4px; padding: 8px 12px; list-style: none;
+  border-top: 1px solid rgba(127, 127, 127, 0.35);
+  font: 0.82rem/1.35 system-ui, -apple-system, "Segoe UI", sans-serif; opacity: 0.85;
+}

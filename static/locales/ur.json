@@ -2496,7 +2496,7 @@
   "err.karma.unknown_karma_kind": "نامعلوم Karma کی قسم",
   "err.auth.too_many_wrong_pins": "بہت زیادہ غلط PIN۔ چند منٹ بعد دوبارہ کوشش کریں۔",
   "err.lang.daily_retired": "روزمرہ استعمال کی زبان اب دستیاب نہیں۔ English یا اپنی مادری زبان چنیں۔",
-  "err.lang.not_allowed": "English یا اپنی مادری زبان چنیں۔",
+  "err.lang.not_allowed": "اپنی فہرست میں سے کوئی زبان چنیں۔",
   "err.local_area.can_only_join_local": "آپ صرف اسی گاؤں کے لوکل ایریا میں شامل ہو سکتے ہیں جہاں آپ ابھی رہتے ہیں",
   "err.local_area.can_only_move_local": "آپ صرف اسی گاؤں کے لوکل ایریا میں جا سکتے ہیں جہاں آپ ابھی رہتے ہیں",
   "err.local_area.local_area_name_exists": "اس گاؤں میں اس نام کا لوکل ایریا پہلے سے موجود ہے",
@@ -4570,5 +4570,9 @@
   "err.common.present_location_outside_subcontinent_state": "برصغیر سے باہر موجودہ جگہ صرف صوبے/ریاست تک ہو سکتی ہے",
   "err.common.state_not_in_selected_country": "یہ صوبہ/ریاست منتخب ملک کا حصہ نہیں",
   "err.common.state_not_in_selected_zone": "یہ صوبہ/ریاست منتخب زون کا حصہ نہیں",
-  "err.common.zone_needs_its_state": "زون کے ساتھ اس کا صوبہ/ریاست بھی چنیں"
+  "err.common.zone_needs_its_state": "زون کے ساتھ اس کا صوبہ/ریاست بھی چنیں",
+  "common.lang.group_subcontinent": "برصغیر ہند",
+  "common.lang.group_world": "دنیا",
+  "common.lang.waiting_english_shown": "{names}: جلد آ رہی ہے۔ تب تک انگریزی میں دکھایا جائے گا۔",
+  "common.lang.waiting_more": "آپ کی مزید زبانیں جلد شامل ہوں گی: {names}۔"
 }

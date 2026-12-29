@@ -1,5 +1,5 @@
 {
- "_comment": "Best-effort majority/official-language defaults used only to pre-order the mother-tongue dropdown at registration (static/js/register.js computeSuggestedLanguages()). Every name here must exist in static/data/languages.json. Not a census -- the full language list is always still available, this only changes what's suggested first.",
+ "_comment": "Languages of each place, most spoken first, by English name (every name must exist in static/data/languages.json). by_state: India's states, hand-made. by_country: every Global-timeline country, built by scripts/build_country_languages.py from Unicode CLDR (the 10 Public Account countries hand-made). Used to suggest the mother tongue at registration and, since 28 Dec 2026, to choose which interface languages a member is offered (i18n_core.place_languages).",
  "by_state": {
   "CS.CH": [
    "Punjabi",
@@ -441,35 +441,799 @@
   ]
  },
  "by_country": {
-  "IND": [
-   "Hindi"
+  "AFG": [
+   "Pashto",
+   "Dari"
   ],
-  "NPL": [
-   "Nepali"
+  "ARM": [
+   "Armenian",
+   "Russian"
   ],
-  "BTN": [
-   "Dzongkha"
+  "AZE": [
+   "Azerbaijani"
+  ],
+  "BHR": [
+   "Arabic"
   ],
   "BGD": [
    "Bengali"
   ],
+  "BTN": [
+   "Dzongkha"
+  ],
+  "BRN": [
+   "Malay"
+  ],
+  "KHM": [
+   "Khmer"
+  ],
+  "CHN": [
+   "Chinese"
+  ],
+  "CYP": [
+   "Greek",
+   "Turkish"
+  ],
+  "GEO": [
+   "Georgian"
+  ],
+  "IND": [
+   "Hindi"
+  ],
+  "IDN": [
+   "Indonesian",
+   "Javanese"
+  ],
+  "IRN": [
+   "Persian"
+  ],
+  "IRQ": [
+   "Arabic"
+  ],
+  "ISR": [
+   "Hebrew",
+   "Arabic"
+  ],
+  "JPN": [
+   "Japanese"
+  ],
+  "JOR": [
+   "Arabic"
+  ],
+  "KAZ": [
+   "Russian",
+   "Kazakh"
+  ],
+  "KWT": [
+   "Arabic"
+  ],
+  "KGZ": [
+   "Kyrgyz",
+   "Russian"
+  ],
+  "LAO": [
+   "Lao"
+  ],
+  "LBN": [
+   "Arabic",
+   "French"
+  ],
+  "MYS": [
+   "Malay",
+   "English",
+   "Chinese",
+   "Tamil"
+  ],
+  "MDV": [
+   "Dhivehi"
+  ],
+  "MNG": [
+   "Mongolian"
+  ],
   "MMR": [
    "Burmese"
   ],
-  "LKA": [
-   "Sinhala"
+  "NPL": [
+   "Nepali"
+  ],
+  "PRK": [
+   "Korean"
+  ],
+  "OMN": [
+   "Arabic"
   ],
   "PAK": [
    "Urdu"
   ],
+  "BAL": [
+   "Balochi",
+   "Urdu"
+  ],
+  "PSE": [
+   "Arabic"
+  ],
+  "PHL": [
+   "Filipino",
+   "English"
+  ],
+  "QAT": [
+   "Arabic"
+  ],
+  "RUS": [
+   "Russian"
+  ],
+  "SAU": [
+   "Arabic"
+  ],
+  "SGP": [
+   "English",
+   "Chinese",
+   "Malay",
+   "Tamil"
+  ],
+  "KOR": [
+   "Korean"
+  ],
+  "LKA": [
+   "Sinhala",
+   "Tamil"
+  ],
+  "SYR": [
+   "Arabic"
+  ],
+  "TWN": [
+   "Chinese"
+  ],
+  "TJK": [
+   "Tajik"
+  ],
+  "THA": [
+   "Thai"
+  ],
+  "TLS": [
+   "Portuguese"
+  ],
+  "TUR": [
+   "Turkish"
+  ],
+  "TKM": [
+   "Turkmen"
+  ],
+  "ARE": [
+   "Arabic"
+  ],
+  "UZB": [
+   "Uzbek"
+  ],
+  "VNM": [
+   "Vietnamese"
+  ],
+  "YEM": [
+   "Arabic"
+  ],
   "BLC": [
    "Balochi"
   ],
-  "AFG": [
-   "Pashto"
+  "DZA": [
+   "Arabic",
+   "French"
   ],
-  "MDV": [
-   "Dhivehi"
+  "AGO": [
+   "Portuguese"
+  ],
+  "BEN": [
+   "French"
+  ],
+  "BWA": [
+   "English",
+   "Tswana"
+  ],
+  "BFA": [
+   "French"
+  ],
+  "BDI": [
+   "Rundi",
+   "French",
+   "English"
+  ],
+  "CPV": [
+   "Kabuverdianu",
+   "Portuguese"
+  ],
+  "CMR": [
+   "French",
+   "English"
+  ],
+  "CAF": [
+   "Sango",
+   "French"
+  ],
+  "TCD": [
+   "Arabic",
+   "French"
+  ],
+  "COM": [
+   "Arabic",
+   "French"
+  ],
+  "COD": [
+   "French",
+   "Swahili"
+  ],
+  "COG": [
+   "French"
+  ],
+  "CIV": [
+   "French"
+  ],
+  "DJI": [
+   "French",
+   "Afar",
+   "Somali",
+   "Arabic"
+  ],
+  "EGY": [
+   "Arabic"
+  ],
+  "GNQ": [
+   "Spanish",
+   "French",
+   "Portuguese"
+  ],
+  "ERI": [
+   "Tigrinya",
+   "English",
+   "Arabic"
+  ],
+  "ETH": [
+   "Amharic",
+   "Oromo"
+  ],
+  "GAB": [
+   "French"
+  ],
+  "GMB": [
+   "English"
+  ],
+  "GHA": [
+   "Akan",
+   "English"
+  ],
+  "GIN": [
+   "French",
+   "Fula"
+  ],
+  "GNB": [
+   "Portuguese"
+  ],
+  "KEN": [
+   "Swahili",
+   "English"
+  ],
+  "LSO": [
+   "Southern Sotho",
+   "English"
+  ],
+  "LBR": [
+   "English"
+  ],
+  "LBY": [
+   "Arabic"
+  ],
+  "MDG": [
+   "Malagasy",
+   "French",
+   "English"
+  ],
+  "MWI": [
+   "English",
+   "Nyanja"
+  ],
+  "MLI": [
+   "Bambara",
+   "French"
+  ],
+  "MRT": [
+   "Arabic"
+  ],
+  "MUS": [
+   "English",
+   "French",
+   "Hindi"
+  ],
+  "MAR": [
+   "Arabic",
+   "French",
+   "Central Atlas Tamazight"
+  ],
+  "MOZ": [
+   "Portuguese"
+  ],
+  "NAM": [
+   "Afrikaans",
+   "English"
+  ],
+  "NER": [
+   "Hausa",
+   "French"
+  ],
+  "NGA": [
+   "English",
+   "Yoruba"
+  ],
+  "RWA": [
+   "Kinyarwanda",
+   "English",
+   "French"
+  ],
+  "STP": [
+   "Portuguese"
+  ],
+  "SEN": [
+   "Wolof",
+   "French"
+  ],
+  "SYC": [
+   "French",
+   "English"
+  ],
+  "SLE": [
+   "English"
+  ],
+  "SOM": [
+   "Somali",
+   "Arabic"
+  ],
+  "ZAF": [
+   "Zulu",
+   "Xhosa",
+   "Afrikaans",
+   "English"
+  ],
+  "SSD": [
+   "Arabic",
+   "English"
+  ],
+  "SDN": [
+   "Arabic",
+   "English"
+  ],
+  "SWZ": [
+   "English",
+   "Swati"
+  ],
+  "TZA": [
+   "Swahili",
+   "English"
+  ],
+  "TGO": [
+   "French"
+  ],
+  "TUN": [
+   "Arabic",
+   "French"
+  ],
+  "UGA": [
+   "Swahili",
+   "English"
+  ],
+  "ZMB": [
+   "Bemba",
+   "English"
+  ],
+  "ZWE": [
+   "Shona",
+   "English",
+   "North Ndebele"
+  ],
+  "ALB": [
+   "Albanian"
+  ],
+  "AND": [
+   "Catalan",
+   "Spanish"
+  ],
+  "AUT": [
+   "German"
+  ],
+  "BLR": [
+   "Russian",
+   "Belarusian"
+  ],
+  "BEL": [
+   "Dutch",
+   "French",
+   "German"
+  ],
+  "BIH": [
+   "Bosnian",
+   "Croatian",
+   "Serbian"
+  ],
+  "BGR": [
+   "Bulgarian"
+  ],
+  "HRV": [
+   "Croatian"
+  ],
+  "CZE": [
+   "Czech"
+  ],
+  "DNK": [
+   "Danish",
+   "German"
+  ],
+  "EST": [
+   "Estonian",
+   "Russian"
+  ],
+  "FIN": [
+   "Finnish",
+   "Swedish"
+  ],
+  "FRA": [
+   "French"
+  ],
+  "DEU": [
+   "German"
+  ],
+  "GRC": [
+   "Greek"
+  ],
+  "HUN": [
+   "Hungarian"
+  ],
+  "ISL": [
+   "Icelandic"
+  ],
+  "IRL": [
+   "English",
+   "Irish"
+  ],
+  "ITA": [
+   "Italian"
+  ],
+  "XKX": [
+   "Albanian",
+   "Serbian"
+  ],
+  "LVA": [
+   "Latvian",
+   "Russian"
+  ],
+  "LIE": [
+   "German"
+  ],
+  "LTU": [
+   "Lithuanian",
+   "Russian"
+  ],
+  "LUX": [
+   "French",
+   "Luxembourgish",
+   "German"
+  ],
+  "MKD": [
+   "Macedonian",
+   "Albanian"
+  ],
+  "MLT": [
+   "Maltese",
+   "English",
+   "Italian"
+  ],
+  "MDA": [
+   "Romanian"
+  ],
+  "MCO": [
+   "French"
+  ],
+  "MNE": [
+   "Serbian"
+  ],
+  "NLD": [
+   "Dutch",
+   "German"
+  ],
+  "NOR": [
+   "Norwegian",
+   "Norwegian Nynorsk"
+  ],
+  "POL": [
+   "Polish"
+  ],
+  "PRT": [
+   "Portuguese"
+  ],
+  "ROU": [
+   "Romanian"
+  ],
+  "SMR": [
+   "Italian"
+  ],
+  "SRB": [
+   "Serbian"
+  ],
+  "SVK": [
+   "Slovak",
+   "Czech"
+  ],
+  "SVN": [
+   "Slovenian",
+   "Croatian",
+   "German"
+  ],
+  "ESP": [
+   "Spanish"
+  ],
+  "SWE": [
+   "Swedish"
+  ],
+  "CHE": [
+   "German",
+   "French",
+   "Italian"
+  ],
+  "UKR": [
+   "Ukrainian",
+   "Russian"
+  ],
+  "GBR": [
+   "English"
+  ],
+  "VAT": [
+   "Italian",
+   "Latin"
+  ],
+  "ATG": [
+   "English"
+  ],
+  "ABW": [
+   "Dutch",
+   "Papiamento"
+  ],
+  "BHS": [
+   "English"
+  ],
+  "BRB": [
+   "English"
+  ],
+  "BLZ": [
+   "English",
+   "Spanish"
+  ],
+  "BMU": [
+   "English"
+  ],
+  "BES": [
+   "Papiamento",
+   "Dutch"
+  ],
+  "VGB": [
+   "English"
+  ],
+  "CAN": [
+   "English",
+   "French"
+  ],
+  "CRI": [
+   "Spanish"
+  ],
+  "CUB": [
+   "Spanish"
+  ],
+  "CYM": [
+   "English"
+  ],
+  "CUW": [
+   "Papiamento",
+   "Dutch"
+  ],
+  "DMA": [
+   "English"
+  ],
+  "DOM": [
+   "Spanish"
+  ],
+  "SLV": [
+   "Spanish"
+  ],
+  "GRD": [
+   "English"
+  ],
+  "GTM": [
+   "Spanish"
+  ],
+  "HTI": [
+   "Haitian Creole",
+   "French"
+  ],
+  "HND": [
+   "Spanish"
+  ],
+  "JAM": [
+   "English"
+  ],
+  "MEX": [
+   "Spanish"
+  ],
+  "MTQ": [
+   "French"
+  ],
+  "MSR": [
+   "English"
+  ],
+  "NIC": [
+   "Spanish"
+  ],
+  "PAN": [
+   "Spanish"
+  ],
+  "PRI": [
+   "Spanish",
+   "English"
+  ],
+  "KNA": [
+   "English"
+  ],
+  "LCA": [
+   "English"
+  ],
+  "VCT": [
+   "English"
+  ],
+  "BLM": [
+   "French"
+  ],
+  "MAF": [
+   "French"
+  ],
+  "SPM": [
+   "French"
+  ],
+  "SXM": [
+   "English",
+   "Dutch"
+  ],
+  "TTO": [
+   "English"
+  ],
+  "TCA": [
+   "English"
+  ],
+  "USA": [
+   "English"
+  ],
+  "VIR": [
+   "English"
+  ],
+  "ARG": [
+   "Spanish"
+  ],
+  "BOL": [
+   "Spanish",
+   "Quechua"
+  ],
+  "BRA": [
+   "Portuguese"
+  ],
+  "CHL": [
+   "Spanish"
+  ],
+  "COL": [
+   "Spanish"
+  ],
+  "ECU": [
+   "Spanish",
+   "Quechua"
+  ],
+  "FLK": [
+   "English"
+  ],
+  "GUF": [
+   "French"
+  ],
+  "GUY": [
+   "English"
+  ],
+  "PRY": [
+   "Guarani",
+   "Spanish"
+  ],
+  "PER": [
+   "Spanish",
+   "Quechua"
+  ],
+  "SUR": [
+   "Dutch"
+  ],
+  "URY": [
+   "Spanish"
+  ],
+  "VEN": [
+   "Spanish"
+  ],
+  "AUS": [
+   "English"
+  ],
+  "ASM": [
+   "English"
+  ],
+  "COK": [
+   "English"
+  ],
+  "FJI": [
+   "English",
+   "Fijian",
+   "Hindi"
+  ],
+  "PYF": [
+   "French"
+  ],
+  "GUM": [
+   "English"
+  ],
+  "KIR": [
+   "English"
+  ],
+  "MHL": [
+   "English"
+  ],
+  "FSM": [
+   "English"
+  ],
+  "NRU": [
+   "English"
+  ],
+  "NZL": [
+   "English",
+   "Māori"
+  ],
+  "NCL": [
+   "French"
+  ],
+  "NIU": [
+   "English"
+  ],
+  "NFK": [
+   "English"
+  ],
+  "MNP": [
+   "English"
+  ],
+  "PLW": [
+   "English"
+  ],
+  "PNG": [
+   "Tok Pisin",
+   "English"
+  ],
+  "PCN": [
+   "English"
+  ],
+  "WSM": [
+   "English"
+  ],
+  "SLB": [
+   "English",
+   "Pijin"
+  ],
+  "TON": [
+   "Tongan",
+   "English"
+  ],
+  "TUV": [
+   "English"
+  ],
+  "TKL": [
+   "English"
+  ],
+  "VUT": [
+   "English",
+   "French"
+  ],
+  "WLF": [
+   "French"
   ]
  }
 }

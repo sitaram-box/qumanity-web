@@ -337,7 +337,7 @@
   "err.karma.rate_business_1_5": "ব্যবসাকে ১ থেকে ৫ তারা দিন",
   "err.karma.unknown_karma_kind": "অজানা Karma ধরন",
   "err.lang.daily_retired": "দৈনন্দিন ব্যবহারের ভাষা আর দেওয়া হয় না। English অথবা আপনার মাতৃভাষা বেছে নিন।",
-  "err.lang.not_allowed": "English অথবা আপনার মাতৃভাষা বেছে নিন।",
+  "err.lang.not_allowed": "আপনার তালিকা থেকে একটি ভাষা বেছে নিন।",
   "err.local_area.can_only_join_local": "আপনি শুধু যে গ্রামে এখন থাকেন সেখানকার লোকাল এরিয়ায় যোগ দিতে পারেন",
   "err.local_area.can_only_move_local": "আপনি শুধু যে গ্রামে এখন থাকেন সেখানকার লোকাল এরিয়ায় যেতে পারেন",
   "err.local_area.local_area_name_exists": "এই গ্রামে এই নামের একটি লোকাল এরিয়া আগেই আছে",

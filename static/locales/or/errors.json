@@ -337,7 +337,7 @@
   "err.karma.rate_business_1_5": "ବ୍ୟବସାୟକୁ 1 ରୁ 5 ତାରା ଦିଅନ୍ତୁ",
   "err.karma.unknown_karma_kind": "ଅଜଣା Karma ପ୍ରକାର",
   "err.lang.daily_retired": "ଦୈନନ୍ଦିନ ବ୍ୟବହାରର ଭାଷା ଆଉ ଦିଆଯାଉନାହିଁ। English କିମ୍ବା ଆପଣଙ୍କ ମାତୃଭାଷା ବାଛନ୍ତୁ।",
-  "err.lang.not_allowed": "English କିମ୍ବା ଆପଣଙ୍କ ମାତୃଭାଷା ବାଛନ୍ତୁ।",
+  "err.lang.not_allowed": "ଆପଣଙ୍କ ତାଲିକାରୁ ଗୋଟିଏ ଭାଷା ବାଛନ୍ତୁ।",
   "err.local_area.can_only_join_local": "ଆପଣ ଏବେ ରହୁଥିବା ଗାଁର ଲୋକାଲ୍ ଏରିଆରେ ହିଁ ଯୋଗଦେଇପାରିବେ",
   "err.local_area.can_only_move_local": "ଆପଣ ଏବେ ରହୁଥିବା ଗାଁର ଲୋକାଲ୍ ଏରିଆକୁ ହିଁ ଯାଇପାରିବେ",
   "err.local_area.local_area_name_exists": "ଏହି ଗାଁରେ ଏହି ନାମର ଲୋକାଲ୍ ଏରିଆ ପୂର୍ବରୁ ଅଛି",

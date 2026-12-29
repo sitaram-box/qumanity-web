@@ -2209,3 +2209,14 @@ body #qm-dash-public.is-viewing #public-root-tabs .qm-panel-tab.is-active .qm-lv
 /* While viewing another place, the member's own place stays out of sight (tabs stay, to go back). */
 #qm-dash-public.is-viewing > :not(#public-root-tabs):not(#qm-view-pane):not(.qm-location-tabs-row) { display: none !important; }
 @media (max-width: 600px) { .qm-view-bar { flex-wrap: nowrap; align-items: flex-start; } }
+/* Language menu: group headings for visitors and the "being added" line for members (owner
+   decisions L2, L9, 28 Dec 2026). Colours follow the menu's own text. */
+.qm-lang-menu .qm-lang-group {
+  padding: 10px 12px 4px; font: 600 0.72rem/1.2 system-ui, -apple-system, "Segoe UI", sans-serif;
+  letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.72; list-style: none;
+}
+.qm-lang-menu .qm-lang-note {
+  max-width: 240px; margin-top: 4px; padding: 8px 12px; list-style: none;
+  border-top: 1px solid rgba(127, 127, 127, 0.35);
+  font: 0.82rem/1.35 system-ui, -apple-system, "Segoe UI", sans-serif; opacity: 0.85;
+}

@@ -55,7 +55,9 @@ import api_errors  # noqa: E402  (scan(): error text in the server code, area "e
 LOCALES = BASE_DIR / "static" / "locales"
 STATUS_DIR = BASE_DIR / "i18n" / "status"
 
-LANGS = ["hi", "bn", "ur", "mr", "te", "ta", "gu", "kn", "or", "ml", "pa", "as"]
+# Every language with a catalogue: the 12 Indian ones, then those static/data/languages.json gives a
+# "screens" value (drafts included), owner decision L4 (28 Dec 2026).
+LANGS = list(i18n_core.LANGS)
 AREAS = ["common", "home", "about", "auth", "register", "dash", "board", "family", "chat",
          "explore", "future", "office", "legal", "email", "errors"]
 STATES = ("todo", "machine", "reviewed")

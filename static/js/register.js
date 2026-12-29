@@ -1596,7 +1596,9 @@
       });
       locationLanguages = results[4];
       var langs = results[5];
-      ["common", "indian", "subcontinent"].forEach(function (group) {
+      // "world" (28 Dec 2026, owner decision L3): every country's own languages, so a member from
+      // Spain can say Spanish even before Spanish has screens.
+      ["common", "indian", "subcontinent", "world"].forEach(function (group) {
         (langs[group] || []).forEach(function (l) {
           languageList.push({ id: l.name, label: l.name, local: l.native, code: l.code });
         });

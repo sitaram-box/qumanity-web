@@ -78,7 +78,7 @@ check(f"values filled into Hindi: {p['error']!r}", "9 Qoins" in p["error"] and "
 p = {"error": "Only people living in this village can ask to join"}
 api_errors.localize(p, "hi", 403)
 check(f"place level translated too: {p['error']!r}", "गाँव" in p["error"])
-p = {"error": "Choose English or your mother tongue.", "error_code": "lang.not_allowed"}
+p = {"error": "Choose a language from your list.", "error_code": "lang.not_allowed"}
 api_errors.localize(p, "hi", 400)
 check("a route's own error_code is kept", p["error_code"] == "lang.not_allowed")
 check(f"...and its text translated: {p['error']!r}", DEV.search(p["error"]))

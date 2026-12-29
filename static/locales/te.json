@@ -2496,7 +2496,7 @@
   "err.karma.unknown_karma_kind": "తెలియని Karma రకం",
   "err.auth.too_many_wrong_pins": "చాలాసార్లు తప్పు PIN. కొన్ని నిమిషాల తర్వాత మళ్ళీ ప్రయత్నించండి.",
   "err.lang.daily_retired": "రోజువారీ వాడుక భాష ఇక అందుబాటులో లేదు. English లేదా మీ మాతృభాషను ఎంచుకోండి.",
-  "err.lang.not_allowed": "English లేదా మీ మాతృభాషను ఎంచుకోండి.",
+  "err.lang.not_allowed": "మీ జాబితాలోంచి ఒక భాషను ఎంచుకోండి.",
   "err.local_area.can_only_join_local": "మీరు ఇప్పుడు నివసిస్తున్న గ్రామంలోని స్థానిక ప్రాంతంలో మాత్రమే చేరగలరు",
   "err.local_area.can_only_move_local": "మీరు ఇప్పుడు నివసిస్తున్న గ్రామంలోని స్థానిక ప్రాంతానికి మాత్రమే మారగలరు",
   "err.local_area.local_area_name_exists": "ఈ గ్రామంలో ఈ పేరుతో ఇప్పటికే ఒక స్థానిక ప్రాంతం ఉంది",
@@ -4570,5 +4570,9 @@
   "err.common.present_location_outside_subcontinent_state": "ఉపఖండం బయట ప్రస్తుత ప్రాంతం రాష్ట్రం వరకు మాత్రమే ఉండగలదు",
   "err.common.state_not_in_selected_country": "ఈ రాష్ట్రం ఎంచుకున్న దేశానికి చెందినది కాదు",
   "err.common.state_not_in_selected_zone": "ఈ రాష్ట్రం ఎంచుకున్న జోన్‌కు చెందినది కాదు",
-  "err.common.zone_needs_its_state": "జోన్‌తో పాటు దాని రాష్ట్రాన్ని కూడా ఎంచుకోండి"
+  "err.common.zone_needs_its_state": "జోన్‌తో పాటు దాని రాష్ట్రాన్ని కూడా ఎంచుకోండి",
+  "common.lang.group_subcontinent": "భారత ఉపఖండం",
+  "common.lang.group_world": "ప్రపంచం",
+  "common.lang.waiting_english_shown": "{names}: త్వరలో వస్తోంది. అప్పటివరకు ఇంగ్లీష్‌లో చూపిస్తాం.",
+  "common.lang.waiting_more": "మీ మరిన్ని భాషలు త్వరలో చేరతాయి: {names}."
 }

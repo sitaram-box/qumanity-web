@@ -337,7 +337,7 @@
   "err.karma.rate_business_1_5": "వ్యాపారానికి 1 నుండి 5 నక్షత్రాలు ఇవ్వండి",
   "err.karma.unknown_karma_kind": "తెలియని Karma రకం",
   "err.lang.daily_retired": "రోజువారీ వాడుక భాష ఇక అందుబాటులో లేదు. English లేదా మీ మాతృభాషను ఎంచుకోండి.",
-  "err.lang.not_allowed": "English లేదా మీ మాతృభాషను ఎంచుకోండి.",
+  "err.lang.not_allowed": "మీ జాబితాలోంచి ఒక భాషను ఎంచుకోండి.",
   "err.local_area.can_only_join_local": "మీరు ఇప్పుడు నివసిస్తున్న గ్రామంలోని స్థానిక ప్రాంతంలో మాత్రమే చేరగలరు",
   "err.local_area.can_only_move_local": "మీరు ఇప్పుడు నివసిస్తున్న గ్రామంలోని స్థానిక ప్రాంతానికి మాత్రమే మారగలరు",
   "err.local_area.local_area_name_exists": "ఈ గ్రామంలో ఈ పేరుతో ఇప్పటికే ఒక స్థానిక ప్రాంతం ఉంది",
